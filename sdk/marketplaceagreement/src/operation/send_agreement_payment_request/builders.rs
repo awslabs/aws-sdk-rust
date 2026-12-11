@@ -201,4 +201,18 @@ impl SendAgreementPaymentRequestFluentBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_description()
     }
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub fn invoice_description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.invoice_description(input.into());
+        self
+    }
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub fn set_invoice_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_invoice_description(input);
+        self
+    }
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub fn get_invoice_description(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_invoice_description()
+    }
 }

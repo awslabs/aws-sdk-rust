@@ -95,6 +95,10 @@ pub(crate) mod shape_cancel_domain_config_change_input_input;
 
 pub(crate) mod shape_cancel_domain_config_change_output_output;
 
+pub(crate) mod shape_cancel_ingestion_job_input_input;
+
+pub(crate) mod shape_cancel_ingestion_job_output_output;
+
 pub(crate) mod shape_cancel_service_software_update_input_input;
 
 pub(crate) mod shape_cancel_service_software_update_output_output;
@@ -163,6 +167,14 @@ pub(crate) mod shape_create_index_input_input;
 
 pub(crate) mod shape_create_index_output_output;
 
+pub(crate) mod shape_create_ingestion_job_input_input;
+
+pub(crate) mod shape_create_ingestion_job_output_output;
+
+pub(crate) mod shape_create_ingestion_stream_input_input;
+
+pub(crate) mod shape_create_ingestion_stream_output_output;
+
 pub(crate) mod shape_create_outbound_connection_input_input;
 
 pub(crate) mod shape_create_outbound_connection_output_output;
@@ -212,6 +224,10 @@ pub(crate) mod shape_delete_inbound_connection_output_output;
 pub(crate) mod shape_delete_index_input_input;
 
 pub(crate) mod shape_delete_index_output_output;
+
+pub(crate) mod shape_delete_ingestion_stream_input_input;
+
+pub(crate) mod shape_delete_ingestion_stream_output_output;
 
 pub(crate) mod shape_delete_outbound_connection_input_input;
 
@@ -413,6 +429,14 @@ pub(crate) mod shape_get_index_input_input;
 
 pub(crate) mod shape_get_index_output_output;
 
+pub(crate) mod shape_get_ingestion_job_input_input;
+
+pub(crate) mod shape_get_ingestion_job_output_output;
+
+pub(crate) mod shape_get_ingestion_stream_input_input;
+
+pub(crate) mod shape_get_ingestion_stream_output_output;
+
 pub(crate) mod shape_get_migration_input_input;
 
 pub(crate) mod shape_get_migration_output_output;
@@ -446,6 +470,30 @@ pub(crate) mod shape_identity_center_options_status;
 pub(crate) mod shape_inbound_connection;
 
 pub(crate) mod shape_inbound_connection_status;
+
+pub(crate) mod shape_ingestion_issue;
+
+pub(crate) mod shape_ingestion_job_detail;
+
+pub(crate) mod shape_ingestion_job_s3_source;
+
+pub(crate) mod shape_ingestion_job_source;
+
+pub(crate) mod shape_ingestion_job_summary;
+
+pub(crate) mod shape_ingestion_s3_statistics;
+
+pub(crate) mod shape_ingestion_statistics;
+
+pub(crate) mod shape_ingestion_stream_bucket_config;
+
+pub(crate) mod shape_ingestion_stream_detail;
+
+pub(crate) mod shape_ingestion_stream_s3_source;
+
+pub(crate) mod shape_ingestion_stream_source;
+
+pub(crate) mod shape_ingestion_stream_summary;
 
 pub(crate) mod shape_insight;
 
@@ -512,6 +560,14 @@ pub(crate) mod shape_list_domain_names_output_output;
 pub(crate) mod shape_list_domains_for_package_input_input;
 
 pub(crate) mod shape_list_domains_for_package_output_output;
+
+pub(crate) mod shape_list_ingestion_jobs_input_input;
+
+pub(crate) mod shape_list_ingestion_jobs_output_output;
+
+pub(crate) mod shape_list_ingestion_streams_input_input;
+
+pub(crate) mod shape_list_ingestion_streams_output_output;
 
 pub(crate) mod shape_list_insights_input_input;
 

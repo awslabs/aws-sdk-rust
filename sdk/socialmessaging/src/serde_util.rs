@@ -71,6 +71,15 @@ pub(crate) fn list_whats_app_flows_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_whats_app_username_suggestions_output_output_correct_errors(
+    mut builder: crate::operation::list_whats_app_username_suggestions::builders::ListWhatsAppUsernameSuggestionsOutputBuilder,
+) -> crate::operation::list_whats_app_username_suggestions::builders::ListWhatsAppUsernameSuggestionsOutputBuilder {
+    if builder.meta_username_suggestions.is_none() {
+        builder.meta_username_suggestions = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn send_whats_app_call_event_output_output_correct_errors(
     mut builder: crate::operation::send_whats_app_call_event::builders::SendWhatsAppCallEventOutputBuilder,
 ) -> crate::operation::send_whats_app_call_event::builders::SendWhatsAppCallEventOutputBuilder {

@@ -481,11 +481,15 @@ pub use crate::types::_virtual_edge_network_route_server_peer_endpoint::VirtualE
 
 pub use crate::types::_virtual_edge_network_route_server_peer::VirtualEdgeNetworkRouteServerPeer;
 
+pub use crate::types::_volume_placement::VolumePlacement;
+
 pub use crate::types::_multi_availability_zone_volume_configuration_request::MultiAvailabilityZoneVolumeConfigurationRequest;
 
 pub use crate::types::_trim_on_attach::TrimOnAttach;
 
 pub use crate::types::_operator_response::OperatorResponse;
+
+pub use crate::types::_volume_placement_response::VolumePlacementResponse;
 
 pub use crate::types::_multi_availability_zone_volume_configuration::MultiAvailabilityZoneVolumeConfiguration;
 
@@ -6212,6 +6216,10 @@ mod _volume_failover_info;
 mod _volume_modification;
 
 mod _volume_modification_state;
+
+mod _volume_placement;
+
+mod _volume_placement_response;
 
 mod _volume_recycle_bin_info;
 

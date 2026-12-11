@@ -513,6 +513,20 @@ impl CreateVolumeFluentBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }
+    /// <p>Reserved for future use.</p>
+    pub fn volume_placement(mut self, input: crate::types::VolumePlacement) -> Self {
+        self.inner = self.inner.volume_placement(input);
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn set_volume_placement(mut self, input: ::std::option::Option<crate::types::VolumePlacement>) -> Self {
+        self.inner = self.inner.set_volume_placement(input);
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn get_volume_placement(&self) -> &::std::option::Option<crate::types::VolumePlacement> {
+        self.inner.get_volume_placement()
+    }
     /// <p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as <i>volume initialization</i>. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.</p>
     /// <p>This parameter is supported only for volumes created from snapshots. Omit this parameter if:</p>
     /// <ul>

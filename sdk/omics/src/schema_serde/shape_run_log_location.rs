@@ -15,10 +15,24 @@ static RUNLOGLOCATION_MEMBER_RUN_LOG_STREAM: ::aws_smithy_schema::Schema<'static
     "runLogStream",
     1,
 );
+static RUNLOGLOCATION_MEMBER_MANIFEST_LOG_STREAM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.omics#RunLogLocation$manifestLogStream",
+        "com.amazonaws.omics",
+        "RunLogLocation",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "manifestLogStream",
+    2,
+);
 static RUNLOGLOCATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.omics#RunLogLocation", "com.amazonaws.omics", "RunLogLocation"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&RUNLOGLOCATION_MEMBER_ENGINE_LOG_STREAM, &RUNLOGLOCATION_MEMBER_RUN_LOG_STREAM],
+    &[
+        &RUNLOGLOCATION_MEMBER_ENGINE_LOG_STREAM,
+        &RUNLOGLOCATION_MEMBER_RUN_LOG_STREAM,
+        &RUNLOGLOCATION_MEMBER_MANIFEST_LOG_STREAM,
+    ],
 );
 impl crate::types::RunLogLocation {
     /// The schema for this shape.
@@ -39,6 +53,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::RunLogLoca
         }
         if let Some(ref val) = self.run_log_stream {
             ser.write_string(&RUNLOGLOCATION_MEMBER_RUN_LOG_STREAM, val)?;
+        }
+        if let Some(ref val) = self.manifest_log_stream {
+            ser.write_string(&RUNLOGLOCATION_MEMBER_MANIFEST_LOG_STREAM, val)?;
         }
         Ok(())
     }
@@ -69,6 +86,13 @@ impl crate::types::builders::RunLogLocationBuilder {
                         deser.read_null()?;
                     } else {
                         self.run_log_stream = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.manifest_log_stream = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

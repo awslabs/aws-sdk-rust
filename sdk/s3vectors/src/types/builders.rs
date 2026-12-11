@@ -3,6 +3,8 @@ pub use crate::types::_encryption_configuration::EncryptionConfigurationBuilder;
 
 pub use crate::types::_vector_bucket::VectorBucketBuilder;
 
+pub use crate::types::_vector_bucket_logging_status::VectorBucketLoggingStatusBuilder;
+
 pub use crate::types::_validation_exception_field::ValidationExceptionFieldBuilder;
 
 pub use crate::types::_metadata_configuration::MetadataConfigurationBuilder;
@@ -12,6 +14,8 @@ pub use crate::types::_index::IndexBuilder;
 pub use crate::types::_metadata_configuration_add::MetadataConfigurationAddBuilder;
 
 pub use crate::types::_metadata_configuration_delete::MetadataConfigurationDeleteBuilder;
+
+pub use crate::types::_logging_enabled::LoggingEnabledBuilder;
 
 pub use crate::types::_vector_bucket_summary::VectorBucketSummaryBuilder;
 
@@ -27,10 +31,14 @@ pub use crate::types::_query_text::QueryTextBuilder;
 
 pub use crate::types::_query_output_vector::QueryOutputVectorBuilder;
 
+pub use crate::types::_target_object_key_format::TargetObjectKeyFormatBuilder;
+
 pub use crate::types::_text_search_configuration::TextSearchConfigurationBuilder;
 
 pub use crate::types::_text_search_configuration_key::TextSearchConfigurationKeyBuilder;
 
 pub use crate::types::_query_scores::QueryScoresBuilder;
+
+pub use crate::types::_partitioned_prefix::PartitionedPrefixBuilder;
 
 pub use crate::types::_bm25_score::Bm25ScoreBuilder;

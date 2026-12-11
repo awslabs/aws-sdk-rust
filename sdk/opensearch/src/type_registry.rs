@@ -572,6 +572,78 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::InboundConnectionStatus>(),
                 )
 .insert(
+                    crate::types::IngestionIssue::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionIssue::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionIssue::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionIssue>(),
+                )
+.insert(
+                    crate::types::IngestionJobDetail::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionJobDetail::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionJobDetail::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionJobDetail>(),
+                )
+.insert(
+                    crate::types::IngestionJobS3Source::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionJobS3Source::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionJobS3Source::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionJobS3Source>(),
+                )
+.insert(
+                    crate::types::IngestionJobSource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionJobSource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionJobSource::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionJobSource>(),
+                )
+.insert(
+                    crate::types::IngestionJobSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionJobSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionJobSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionJobSummary>(),
+                )
+.insert(
+                    crate::types::IngestionS3Statistics::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionS3Statistics::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionS3Statistics::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionS3Statistics>(),
+                )
+.insert(
+                    crate::types::IngestionStatistics::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionStatistics::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionStatistics::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionStatistics>(),
+                )
+.insert(
+                    crate::types::IngestionStreamBucketConfig::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionStreamBucketConfig::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionStreamBucketConfig::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionStreamBucketConfig>(),
+                )
+.insert(
+                    crate::types::IngestionStreamDetail::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionStreamDetail::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionStreamDetail::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionStreamDetail>(),
+                )
+.insert(
+                    crate::types::IngestionStreamS3Source::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionStreamS3Source::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionStreamS3Source::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionStreamS3Source>(),
+                )
+.insert(
+                    crate::types::IngestionStreamSource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionStreamSource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionStreamSource::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionStreamSource>(),
+                )
+.insert(
+                    crate::types::IngestionStreamSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IngestionStreamSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IngestionStreamSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::IngestionStreamSummary>(),
+                )
+.insert(
                     crate::types::Insight::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::Insight::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::Insight::deserialize(d)?))

@@ -119,6 +119,11 @@ pub fn ser_create_target_group_input_input_input(
             ::aws_smithy_types::Number::NegInt((*var_39).into()),
         );
     }
+    #[allow(unused_mut)]
+    let mut scope_40 = writer.prefix("QuicCidEncryptionEnabled");
+    if let Some(var_41) = &input.quic_cid_encryption_enabled {
+        scope_40.boolean(*var_41);
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

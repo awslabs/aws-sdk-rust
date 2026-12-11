@@ -121,6 +121,8 @@ pub use crate::types::_host_header_rewrite_config::HostHeaderRewriteConfig;
 
 pub use crate::types::_url_rewrite_config::UrlRewriteConfig;
 
+pub use crate::types::_quic_cid_encryption::QuicCidEncryption;
+
 pub use crate::types::_trust_store_status::TrustStoreStatus;
 
 pub use crate::types::_capacity_reservation_status::CapacityReservationStatus;
@@ -148,6 +150,10 @@ pub use crate::types::_client_certificate_identity_filter_match_type::ClientCert
 pub use crate::types::_load_balancer_state_enum::LoadBalancerStateEnum;
 
 pub use crate::types::_source_ip_address_type_enum::SourceIpAddressTypeEnum;
+
+pub use crate::types::_quic_cid_encryption_secret_status_enum::QuicCidEncryptionSecretStatusEnum;
+
+pub use crate::types::_quic_cid_encryption_secret_reason_enum::QuicCidEncryptionSecretReasonEnum;
 
 pub use crate::types::_capacity_reservation_state_enum::CapacityReservationStateEnum;
 
@@ -280,6 +286,12 @@ mod _protocol_enum;
 mod _query_string_condition_config;
 
 mod _query_string_key_value_pair;
+
+mod _quic_cid_encryption;
+
+mod _quic_cid_encryption_secret_reason_enum;
+
+mod _quic_cid_encryption_secret_status_enum;
 
 mod _redirect_action_config;
 

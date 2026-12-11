@@ -497,6 +497,8 @@ pub(crate) mod shape_load_balancer_arns;
 
 pub(crate) mod shape_load_balancer_state;
 
+pub(crate) mod shape_quic_cid_encryption;
+
 pub(crate) mod shape_rule_condition_list;
 
 pub(crate) mod shape_rule_transform_list;

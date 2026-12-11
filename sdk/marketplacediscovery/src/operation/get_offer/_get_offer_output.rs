@@ -23,10 +23,15 @@ pub struct GetOfferOutput {
     pub agreement_proposal_id: ::std::string::String,
     /// <p>The identifier of the existing agreement that this offer would replace.</p>
     pub replacement_agreement_id: ::std::option::Option<::std::string::String>,
+    /// <p>The identifier of the existing agreement that this offer would amend.</p>
+    pub amendment_agreement_id: ::std::option::Option<::std::string::String>,
     /// <p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
     pub pricing_model: ::std::option::Option<crate::types::PricingModel>,
     /// <p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>
     pub badges: ::std::vec::Vec<crate::types::PurchaseOptionBadge>,
+    /// <p>Compliance documents provided by the seller.</p>
+    pub seller_compliance_documents:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<crate::types::SellerComplianceDocument>>>,
     _request_id: Option<String>,
 }
 impl GetOfferOutput {
@@ -74,6 +79,10 @@ impl GetOfferOutput {
     pub fn replacement_agreement_id(&self) -> ::std::option::Option<&str> {
         self.replacement_agreement_id.as_deref()
     }
+    /// <p>The identifier of the existing agreement that this offer would amend.</p>
+    pub fn amendment_agreement_id(&self) -> ::std::option::Option<&str> {
+        self.amendment_agreement_id.as_deref()
+    }
     /// <p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
     pub fn pricing_model(&self) -> ::std::option::Option<&crate::types::PricingModel> {
         self.pricing_model.as_ref()
@@ -82,6 +91,12 @@ impl GetOfferOutput {
     pub fn badges(&self) -> &[crate::types::PurchaseOptionBadge] {
         use std::ops::Deref;
         self.badges.deref()
+    }
+    /// <p>Compliance documents provided by the seller.</p>
+    pub fn seller_compliance_documents(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::vec::Vec<crate::types::SellerComplianceDocument>>> {
+        self.seller_compliance_documents.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for GetOfferOutput {
@@ -110,8 +125,11 @@ pub struct GetOfferOutputBuilder {
     pub(crate) associated_entities: ::std::option::Option<::std::vec::Vec<crate::types::OfferAssociatedEntity>>,
     pub(crate) agreement_proposal_id: ::std::option::Option<::std::string::String>,
     pub(crate) replacement_agreement_id: ::std::option::Option<::std::string::String>,
+    pub(crate) amendment_agreement_id: ::std::option::Option<::std::string::String>,
     pub(crate) pricing_model: ::std::option::Option<crate::types::PricingModel>,
     pub(crate) badges: ::std::option::Option<::std::vec::Vec<crate::types::PurchaseOptionBadge>>,
+    pub(crate) seller_compliance_documents:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<crate::types::SellerComplianceDocument>>>,
     _request_id: Option<String>,
 }
 impl GetOfferOutputBuilder {
@@ -265,6 +283,20 @@ impl GetOfferOutputBuilder {
     pub fn get_replacement_agreement_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.replacement_agreement_id
     }
+    /// <p>The identifier of the existing agreement that this offer would amend.</p>
+    pub fn amendment_agreement_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.amendment_agreement_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the existing agreement that this offer would amend.</p>
+    pub fn set_amendment_agreement_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.amendment_agreement_id = input;
+        self
+    }
+    /// <p>The identifier of the existing agreement that this offer would amend.</p>
+    pub fn get_amendment_agreement_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.amendment_agreement_id
+    }
     /// <p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
     /// This field is required.
     pub fn pricing_model(mut self, input: crate::types::PricingModel) -> Self {
@@ -299,6 +331,35 @@ impl GetOfferOutputBuilder {
     /// <p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>
     pub fn get_badges(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::PurchaseOptionBadge>> {
         &self.badges
+    }
+    /// Adds a key-value pair to `seller_compliance_documents`.
+    ///
+    /// To override the contents of this collection use [`set_seller_compliance_documents`](Self::set_seller_compliance_documents).
+    ///
+    /// <p>Compliance documents provided by the seller.</p>
+    pub fn seller_compliance_documents(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: ::std::vec::Vec<crate::types::SellerComplianceDocument>,
+    ) -> Self {
+        let mut hash_map = self.seller_compliance_documents.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.seller_compliance_documents = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>Compliance documents provided by the seller.</p>
+    pub fn set_seller_compliance_documents(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<crate::types::SellerComplianceDocument>>>,
+    ) -> Self {
+        self.seller_compliance_documents = input;
+        self
+    }
+    /// <p>Compliance documents provided by the seller.</p>
+    pub fn get_seller_compliance_documents(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<crate::types::SellerComplianceDocument>>> {
+        &self.seller_compliance_documents
     }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
@@ -348,6 +409,7 @@ impl GetOfferOutputBuilder {
                 )
             })?,
             replacement_agreement_id: self.replacement_agreement_id,
+            amendment_agreement_id: self.amendment_agreement_id,
             pricing_model: self.pricing_model,
             badges: self.badges.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
@@ -355,6 +417,7 @@ impl GetOfferOutputBuilder {
                     "badges was not specified but it is required when building GetOfferOutput",
                 )
             })?,
+            seller_compliance_documents: self.seller_compliance_documents,
             _request_id: self._request_id,
         })
     }

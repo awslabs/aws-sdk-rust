@@ -4,12 +4,14 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UntagResourceInput {
     /// <p>The ARN of the resource from which the specified tags should be removed.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub arn: ::std::option::Option<::std::string::String>,
     /// <p>The list of tag keys that should be removed from the resource.</p>
     pub tag_keys: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl UntagResourceInput {
     /// <p>The ARN of the resource from which the specified tags should be removed.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn arn(&self) -> ::std::option::Option<&str> {
         self.arn.as_deref()
     }
@@ -36,17 +38,20 @@ pub struct UntagResourceInputBuilder {
 }
 impl UntagResourceInputBuilder {
     /// <p>The ARN of the resource from which the specified tags should be removed.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     /// This field is required.
     pub fn arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.arn = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The ARN of the resource from which the specified tags should be removed.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn set_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.arn = input;
         self
     }
     /// <p>The ARN of the resource from which the specified tags should be removed.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.arn
     }

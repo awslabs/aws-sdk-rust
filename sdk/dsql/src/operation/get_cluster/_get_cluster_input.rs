@@ -5,11 +5,17 @@
 pub struct GetClusterInput {
     /// <p>The ID of the cluster to retrieve.</p>
     pub identifier: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub include_deleted: ::std::option::Option<bool>,
 }
 impl GetClusterInput {
     /// <p>The ID of the cluster to retrieve.</p>
     pub fn identifier(&self) -> ::std::option::Option<&str> {
         self.identifier.as_deref()
+    }
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub fn include_deleted(&self) -> ::std::option::Option<bool> {
+        self.include_deleted
     }
 }
 impl GetClusterInput {
@@ -24,6 +30,7 @@ impl GetClusterInput {
 #[non_exhaustive]
 pub struct GetClusterInputBuilder {
     pub(crate) identifier: ::std::option::Option<::std::string::String>,
+    pub(crate) include_deleted: ::std::option::Option<bool>,
 }
 impl GetClusterInputBuilder {
     /// <p>The ID of the cluster to retrieve.</p>
@@ -41,8 +48,25 @@ impl GetClusterInputBuilder {
     pub fn get_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.identifier
     }
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub fn include_deleted(mut self, input: bool) -> Self {
+        self.include_deleted = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub fn set_include_deleted(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.include_deleted = input;
+        self
+    }
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub fn get_include_deleted(&self) -> &::std::option::Option<bool> {
+        &self.include_deleted
+    }
     /// Consumes the builder and constructs a [`GetClusterInput`](crate::operation::get_cluster::GetClusterInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::get_cluster::GetClusterInput, ::aws_smithy_types::error::operation::BuildError> {
-        ::std::result::Result::Ok(crate::operation::get_cluster::GetClusterInput { identifier: self.identifier })
+        ::std::result::Result::Ok(crate::operation::get_cluster::GetClusterInput {
+            identifier: self.identifier,
+            include_deleted: self.include_deleted,
+        })
     }
 }

@@ -72,6 +72,26 @@ static CREATECLUSTERINPUT_MEMBER_POLICY: ::aws_smithy_schema::Schema<'static> = 
     "policy",
     5,
 );
+static CREATECLUSTERINPUT_MEMBER_RECOVERY_PERIOD_IN_DAYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#CreateClusterInput$recoveryPeriodInDays",
+        "com.amazonaws.dsql.synthetic",
+        "CreateClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "recoveryPeriodInDays",
+    6,
+);
+static CREATECLUSTERINPUT_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#CreateClusterInput$source",
+        "com.amazonaws.dsql.synthetic",
+        "CreateClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "source",
+    7,
+);
 static CREATECLUSTERINPUT_MEMBER_METRIC_GROUPS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql#MetricGroupRequestList$member",
@@ -90,7 +110,7 @@ static CREATECLUSTERINPUT_MEMBER_METRIC_GROUPS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::List,
     "metricGroups",
-    6,
+    8,
 )
 .with_list_member(&CREATECLUSTERINPUT_MEMBER_METRIC_GROUPS_MEMBER);
 static CREATECLUSTERINPUT_MEMBER_BYPASS_POLICY_LOCKOUT_SAFETY_CHECK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -101,7 +121,7 @@ static CREATECLUSTERINPUT_MEMBER_BYPASS_POLICY_LOCKOUT_SAFETY_CHECK: ::aws_smith
     ),
     ::aws_smithy_schema::ShapeType::Boolean,
     "bypassPolicyLockoutSafetyCheck",
-    7,
+    9,
 );
 static CREATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -117,6 +137,8 @@ static CREATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &CREATECLUSTERINPUT_MEMBER_CLIENT_TOKEN,
         &CREATECLUSTERINPUT_MEMBER_MULTI_REGION_PROPERTIES,
         &CREATECLUSTERINPUT_MEMBER_POLICY,
+        &CREATECLUSTERINPUT_MEMBER_RECOVERY_PERIOD_IN_DAYS,
+        &CREATECLUSTERINPUT_MEMBER_SOURCE,
         &CREATECLUSTERINPUT_MEMBER_METRIC_GROUPS,
         &CREATECLUSTERINPUT_MEMBER_BYPASS_POLICY_LOCKOUT_SAFETY_CHECK,
     ],
@@ -164,6 +186,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.policy {
             ser.write_string(&CREATECLUSTERINPUT_MEMBER_POLICY, val)?;
+        }
+        if let Some(ref val) = self.recovery_period_in_days {
+            ser.write_integer(&CREATECLUSTERINPUT_MEMBER_RECOVERY_PERIOD_IN_DAYS, *val)?;
+        }
+        if let Some(ref val) = self.source {
+            ser.write_struct(&CREATECLUSTERINPUT_MEMBER_SOURCE, val)?;
         }
         if let Some(ref val) = self.metric_groups {
             ser.write_list(
@@ -242,6 +270,20 @@ impl crate::operation::create_cluster::builders::CreateClusterInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.recovery_period_in_days = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.source = Some(crate::types::ClusterSource::deserialize(deser)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.metric_groups = Some({
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
@@ -252,7 +294,7 @@ impl crate::operation::create_cluster::builders::CreateClusterInputBuilder {
                         });
                     }
                 }
-                Some(7) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

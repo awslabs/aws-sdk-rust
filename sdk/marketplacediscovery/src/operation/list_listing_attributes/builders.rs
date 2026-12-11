@@ -22,7 +22,9 @@ impl crate::operation::list_listing_attributes::builders::ListListingAttributesI
 }
 /// Fluent builder constructing a request to `ListListingAttributes`.
 ///
-/// <p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
+/// <p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p><important>
+/// <p><b>Do not depend on the order of attribute types in the response.</b> The order does not follow the order of the values in <code>attributeTypes</code>. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.</p>
+/// </important>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListListingAttributesFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -199,6 +201,7 @@ impl ListListingAttributesFluentBuilder {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     pub fn attribute_types(mut self, input: crate::types::ListingAttributeType) -> Self {
         self.inner = self.inner.attribute_types(input);
         self
@@ -254,6 +257,7 @@ impl ListListingAttributesFluentBuilder {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     pub fn set_attribute_types(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ListingAttributeType>>) -> Self {
         self.inner = self.inner.set_attribute_types(input);
         self
@@ -309,6 +313,7 @@ impl ListListingAttributesFluentBuilder {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     pub fn get_attribute_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ListingAttributeType>> {
         self.inner.get_attribute_types()
     }

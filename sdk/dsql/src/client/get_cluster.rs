@@ -4,16 +4,22 @@ impl super::Client {
     ///
     /// - The fluent builder is configurable:
     ///   - [`identifier(impl Into<String>)`](crate::operation::get_cluster::builders::GetClusterFluentBuilder::identifier) / [`set_identifier(Option<String>)`](crate::operation::get_cluster::builders::GetClusterFluentBuilder::set_identifier):<br>required: **true**<br><p>The ID of the cluster to retrieve.</p><br>
+    ///   - [`include_deleted(bool)`](crate::operation::get_cluster::builders::GetClusterFluentBuilder::include_deleted) / [`set_include_deleted(Option<bool>)`](crate::operation::get_cluster::builders::GetClusterFluentBuilder::set_include_deleted):<br>required: **false**<br><p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p><br>
     /// - On success, responds with [`GetClusterOutput`](crate::operation::get_cluster::GetClusterOutput) with field(s):
     ///   - [`identifier(String)`](crate::operation::get_cluster::GetClusterOutput::identifier): <p>The ID of the retrieved cluster.</p>
     ///   - [`arn(String)`](crate::operation::get_cluster::GetClusterOutput::arn): <p>The ARN of the retrieved cluster.</p>
     ///   - [`status(ClusterStatus)`](crate::operation::get_cluster::GetClusterOutput::status): <p>The status of the retrieved cluster.</p>
     ///   - [`creation_time(DateTime)`](crate::operation::get_cluster::GetClusterOutput::creation_time): <p>The time of when the cluster was created.</p>
     ///   - [`deletion_protection_enabled(bool)`](crate::operation::get_cluster::GetClusterOutput::deletion_protection_enabled): <p>Whether deletion protection is enabled in this cluster.</p>
+    ///   - [`deletion_time(Option<DateTime>)`](crate::operation::get_cluster::GetClusterOutput::deletion_time): <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
     ///   - [`multi_region_properties(Option<MultiRegionProperties>)`](crate::operation::get_cluster::GetClusterOutput::multi_region_properties): <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
     ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_cluster::GetClusterOutput::tags): <p>Map of tags.</p>
     ///   - [`encryption_details(Option<EncryptionDetails>)`](crate::operation::get_cluster::GetClusterOutput::encryption_details): <p>The current encryption configuration details for the cluster.</p>
     ///   - [`endpoint(Option<String>)`](crate::operation::get_cluster::GetClusterOutput::endpoint): <p>The connection endpoint for the cluster.</p>
+    ///   - [`recovery_details(Option<RecoveryDetails>)`](crate::operation::get_cluster::GetClusterOutput::recovery_details): <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+    ///   - [`source(Option<ClusterSourceDetails>)`](crate::operation::get_cluster::GetClusterOutput::source): <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    ///   - [`creation_progress_percent(Option<i32>)`](crate::operation::get_cluster::GetClusterOutput::creation_progress_percent): <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+    ///   - [`status_reason(Option<ClusterStatusReason>)`](crate::operation::get_cluster::GetClusterOutput::status_reason): <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
     ///   - [`metric_groups(Option<Vec::<MetricGroupResponse>>)`](crate::operation::get_cluster::GetClusterOutput::metric_groups): <p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>
     /// - On failure, responds with [`SdkError<GetClusterError>`](crate::operation::get_cluster::GetClusterError)
     pub fn get_cluster(&self) -> crate::operation::get_cluster::builders::GetClusterFluentBuilder {

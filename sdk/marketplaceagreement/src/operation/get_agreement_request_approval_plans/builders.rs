@@ -22,7 +22,7 @@ impl crate::operation::get_agreement_request_approval_plans::builders::GetAgreem
 }
 /// Fluent builder constructing a request to `GetAgreementRequestApprovalPlans`.
 ///
-/// <p>Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
+/// <p>Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetAgreementRequestApprovalPlansFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

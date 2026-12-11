@@ -415,4 +415,21 @@ impl CreateTargetGroupFluentBuilder {
     pub fn get_target_control_port(&self) -> &::std::option::Option<i32> {
         self.inner.get_target_control_port()
     }
+    /// <p>Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is <code>QUIC</code> or <code>TCP_QUIC</code> and the IP address type is <code>ipv4</code>. The default is <code>false</code>.</p>
+    /// <p>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt QUIC connection IDs for your Network Load Balancer target groups</a>.</p>
+    pub fn quic_cid_encryption_enabled(mut self, input: bool) -> Self {
+        self.inner = self.inner.quic_cid_encryption_enabled(input);
+        self
+    }
+    /// <p>Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is <code>QUIC</code> or <code>TCP_QUIC</code> and the IP address type is <code>ipv4</code>. The default is <code>false</code>.</p>
+    /// <p>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt QUIC connection IDs for your Network Load Balancer target groups</a>.</p>
+    pub fn set_quic_cid_encryption_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_quic_cid_encryption_enabled(input);
+        self
+    }
+    /// <p>Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is <code>QUIC</code> or <code>TCP_QUIC</code> and the IP address type is <code>ipv4</code>. The default is <code>false</code>.</p>
+    /// <p>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt QUIC connection IDs for your Network Load Balancer target groups</a>.</p>
+    pub fn get_quic_cid_encryption_enabled(&self) -> &::std::option::Option<bool> {
+        self.inner.get_quic_cid_encryption_enabled()
+    }
 }

@@ -99,6 +99,8 @@ pub struct EbsBlockDevice {
     pub availability_zone_id: ::std::option::Option<::std::string::String>,
     /// <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
     pub ebs_card_index: ::std::option::Option<i32>,
+    /// <p>Reserved for future use.</p>
+    pub volume_placement: ::std::option::Option<crate::types::VolumePlacement>,
 }
 impl EbsBlockDevice {
     /// <p>Indicates whether the EBS volume is deleted on instance termination. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#preserving-volumes-on-termination">Preserving Amazon EBS volumes on instance termination</a> in the <i>Amazon EC2 User Guide</i>.</p>
@@ -224,6 +226,10 @@ impl EbsBlockDevice {
     pub fn ebs_card_index(&self) -> ::std::option::Option<i32> {
         self.ebs_card_index
     }
+    /// <p>Reserved for future use.</p>
+    pub fn volume_placement(&self) -> ::std::option::Option<&crate::types::VolumePlacement> {
+        self.volume_placement.as_ref()
+    }
 }
 impl EbsBlockDevice {
     /// Creates a new builder-style object to manufacture [`EbsBlockDevice`](crate::types::EbsBlockDevice).
@@ -250,6 +256,7 @@ pub struct EbsBlockDeviceBuilder {
     pub(crate) volume_initialization_rate: ::std::option::Option<i32>,
     pub(crate) availability_zone_id: ::std::option::Option<::std::string::String>,
     pub(crate) ebs_card_index: ::std::option::Option<i32>,
+    pub(crate) volume_placement: ::std::option::Option<crate::types::VolumePlacement>,
 }
 impl EbsBlockDeviceBuilder {
     /// <p>Indicates whether the EBS volume is deleted on instance termination. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#preserving-volumes-on-termination">Preserving Amazon EBS volumes on instance termination</a> in the <i>Amazon EC2 User Guide</i>.</p>
@@ -652,6 +659,20 @@ impl EbsBlockDeviceBuilder {
     pub fn get_ebs_card_index(&self) -> &::std::option::Option<i32> {
         &self.ebs_card_index
     }
+    /// <p>Reserved for future use.</p>
+    pub fn volume_placement(mut self, input: crate::types::VolumePlacement) -> Self {
+        self.volume_placement = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn set_volume_placement(mut self, input: ::std::option::Option<crate::types::VolumePlacement>) -> Self {
+        self.volume_placement = input;
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn get_volume_placement(&self) -> &::std::option::Option<crate::types::VolumePlacement> {
+        &self.volume_placement
+    }
     /// Consumes the builder and constructs a [`EbsBlockDevice`](crate::types::EbsBlockDevice).
     pub fn build(self) -> crate::types::EbsBlockDevice {
         crate::types::EbsBlockDevice {
@@ -669,6 +690,7 @@ impl EbsBlockDeviceBuilder {
             volume_initialization_rate: self.volume_initialization_rate,
             availability_zone_id: self.availability_zone_id,
             ebs_card_index: self.ebs_card_index,
+            volume_placement: self.volume_placement,
         }
     }
 }

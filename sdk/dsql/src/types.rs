@@ -21,23 +21,49 @@ pub use crate::types::_kinesis_target_definition::KinesisTargetDefinition;
 
 pub use crate::types::_multi_region_properties::MultiRegionProperties;
 
+pub use crate::types::_cluster_source::ClusterSource;
+
+pub use crate::types::_recovery_details::RecoveryDetails;
+
+pub use crate::types::_cluster_source_details::ClusterSourceDetails;
+
+pub use crate::types::_cluster_status_reason::ClusterStatusReason;
+
 pub use crate::types::_status_reason::StatusReason;
 
 pub use crate::types::_validation_exception_field::ValidationExceptionField;
 
 pub use crate::types::_cluster_summary::ClusterSummary;
 
+pub use crate::types::_point_in_time_source::PointInTimeSource;
+
 pub use crate::types::_metric_group_request::MetricGroupRequest;
 
+pub use crate::types::_point_in_time_source_details::PointInTimeSourceDetails;
+
 pub use crate::types::_metric_group_response::MetricGroupResponse;
+
+pub use crate::types::_cluster_status_reason_code::ClusterStatusReasonCode;
 
 pub use crate::types::_stream_summary::StreamSummary;
 
 pub use crate::types::_stream_failure_error_code::StreamFailureErrorCode;
 
+pub use crate::types::_point_in_time_target::PointInTimeTarget;
+
 pub use crate::types::_metric_group::MetricGroup;
 
+pub use crate::types::_timespec::Timespec;
+
+mod _cluster_source;
+
+mod _cluster_source_details;
+
 mod _cluster_status;
+
+mod _cluster_status_reason;
+
+mod _cluster_status_reason_code;
 
 mod _cluster_summary;
 
@@ -57,6 +83,14 @@ mod _metric_group_response;
 
 mod _multi_region_properties;
 
+mod _point_in_time_source;
+
+mod _point_in_time_source_details;
+
+mod _point_in_time_target;
+
+mod _recovery_details;
+
 mod _status_reason;
 
 mod _stream_failure_error_code;
@@ -70,6 +104,8 @@ mod _stream_status;
 mod _stream_summary;
 
 mod _target_definition;
+
+mod _timespec;
 
 mod _validation_exception_field;
 

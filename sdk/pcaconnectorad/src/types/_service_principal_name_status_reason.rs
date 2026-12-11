@@ -13,6 +13,7 @@
 /// # let serviceprincipalnamestatusreason = unimplemented!();
 /// match serviceprincipalnamestatusreason {
 ///     ServicePrincipalNameStatusReason::DirectoryAccessDenied => { /* ... */ },
+///     ServicePrincipalNameStatusReason::DirectoryNotActive => { /* ... */ },
 ///     ServicePrincipalNameStatusReason::DirectoryNotReachable => { /* ... */ },
 ///     ServicePrincipalNameStatusReason::DirectoryResourceNotFound => { /* ... */ },
 ///     ServicePrincipalNameStatusReason::InternalFailure => { /* ... */ },
@@ -49,6 +50,8 @@ pub enum ServicePrincipalNameStatusReason {
     #[allow(missing_docs)] // documentation missing in model
     DirectoryAccessDenied,
     #[allow(missing_docs)] // documentation missing in model
+    DirectoryNotActive,
+    #[allow(missing_docs)] // documentation missing in model
     DirectoryNotReachable,
     #[allow(missing_docs)] // documentation missing in model
     DirectoryResourceNotFound,
@@ -66,6 +69,7 @@ impl ::std::convert::From<&str> for ServicePrincipalNameStatusReason {
     fn from(s: &str) -> Self {
         match s {
             "DIRECTORY_ACCESS_DENIED" => ServicePrincipalNameStatusReason::DirectoryAccessDenied,
+            "DIRECTORY_NOT_ACTIVE" => ServicePrincipalNameStatusReason::DirectoryNotActive,
             "DIRECTORY_NOT_REACHABLE" => ServicePrincipalNameStatusReason::DirectoryNotReachable,
             "DIRECTORY_RESOURCE_NOT_FOUND" => ServicePrincipalNameStatusReason::DirectoryResourceNotFound,
             "INTERNAL_FAILURE" => ServicePrincipalNameStatusReason::InternalFailure,
@@ -87,6 +91,7 @@ impl ServicePrincipalNameStatusReason {
     pub fn as_str(&self) -> &str {
         match self {
             ServicePrincipalNameStatusReason::DirectoryAccessDenied => "DIRECTORY_ACCESS_DENIED",
+            ServicePrincipalNameStatusReason::DirectoryNotActive => "DIRECTORY_NOT_ACTIVE",
             ServicePrincipalNameStatusReason::DirectoryNotReachable => "DIRECTORY_NOT_REACHABLE",
             ServicePrincipalNameStatusReason::DirectoryResourceNotFound => "DIRECTORY_RESOURCE_NOT_FOUND",
             ServicePrincipalNameStatusReason::InternalFailure => "INTERNAL_FAILURE",
@@ -99,6 +104,7 @@ impl ServicePrincipalNameStatusReason {
     pub const fn values() -> &'static [&'static str] {
         &[
             "DIRECTORY_ACCESS_DENIED",
+            "DIRECTORY_NOT_ACTIVE",
             "DIRECTORY_NOT_REACHABLE",
             "DIRECTORY_RESOURCE_NOT_FOUND",
             "INTERNAL_FAILURE",
@@ -128,6 +134,7 @@ impl ::std::fmt::Display for ServicePrincipalNameStatusReason {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             ServicePrincipalNameStatusReason::DirectoryAccessDenied => write!(f, "DIRECTORY_ACCESS_DENIED"),
+            ServicePrincipalNameStatusReason::DirectoryNotActive => write!(f, "DIRECTORY_NOT_ACTIVE"),
             ServicePrincipalNameStatusReason::DirectoryNotReachable => write!(f, "DIRECTORY_NOT_REACHABLE"),
             ServicePrincipalNameStatusReason::DirectoryResourceNotFound => write!(f, "DIRECTORY_RESOURCE_NOT_FOUND"),
             ServicePrincipalNameStatusReason::InternalFailure => write!(f, "INTERNAL_FAILURE"),

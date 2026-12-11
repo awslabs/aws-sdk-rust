@@ -3833,6 +3833,8 @@ pub(crate) mod shape_virtual_edge_network_route_server_peer_bgp_options_request;
 
 pub(crate) mod shape_volume_detail;
 
+pub(crate) mod shape_volume_placement;
+
 pub(crate) mod shape_vpc_encryption_control_configuration;
 
 pub(crate) mod shape_vpn_connection_options_specification;
@@ -4954,6 +4956,8 @@ pub(crate) mod shape_volume_list;
 pub(crate) mod shape_volume_modification;
 
 pub(crate) mod shape_volume_modification_list;
+
+pub(crate) mod shape_volume_placement_response;
 
 pub(crate) mod shape_volume_recycle_bin_info_list;
 

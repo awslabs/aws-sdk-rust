@@ -418,6 +418,38 @@ impl From<crate::operation::cancel_domain_config_change::CancelDomainConfigChang
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_ingestion_job::CancelIngestionJobError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_ingestion_job::CancelIngestionJobError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::cancel_ingestion_job::CancelIngestionJobError> for Error {
+    fn from(err: crate::operation::cancel_ingestion_job::CancelIngestionJobError) -> Self {
+        match err {
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::DisabledOperationException(inner) => {
+                Error::DisabledOperationException(inner)
+            }
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::cancel_ingestion_job::CancelIngestionJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_service_software_update::CancelServiceSoftwareUpdateError, R>>
     for Error
@@ -575,6 +607,90 @@ impl From<crate::operation::create_index::CreateIndexError> for Error {
             crate::operation::create_index::CreateIndexError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::create_index::CreateIndexError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::create_index::CreateIndexError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_ingestion_job::CreateIngestionJobError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_ingestion_job::CreateIngestionJobError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_ingestion_job::CreateIngestionJobError> for Error {
+    fn from(err: crate::operation::create_ingestion_job::CreateIngestionJobError) -> Self {
+        match err {
+            crate::operation::create_ingestion_job::CreateIngestionJobError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_ingestion_job::CreateIngestionJobError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_ingestion_job::CreateIngestionJobError::DependencyFailureException(inner) => {
+                Error::DependencyFailureException(inner)
+            }
+            crate::operation::create_ingestion_job::CreateIngestionJobError::DisabledOperationException(inner) => {
+                Error::DisabledOperationException(inner)
+            }
+            crate::operation::create_ingestion_job::CreateIngestionJobError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::create_ingestion_job::CreateIngestionJobError::LimitExceededException(inner) => Error::LimitExceededException(inner),
+            crate::operation::create_ingestion_job::CreateIngestionJobError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_ingestion_job::CreateIngestionJobError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_ingestion_job::CreateIngestionJobError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_ingestion_job::CreateIngestionJobError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_ingestion_job::CreateIngestionJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_ingestion_stream::CreateIngestionStreamError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_ingestion_stream::CreateIngestionStreamError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_ingestion_stream::CreateIngestionStreamError> for Error {
+    fn from(err: crate::operation::create_ingestion_stream::CreateIngestionStreamError) -> Self {
+        match err {
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::DependencyFailureException(inner) => {
+                Error::DependencyFailureException(inner)
+            }
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::DisabledOperationException(inner) => {
+                Error::DisabledOperationException(inner)
+            }
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_ingestion_stream::CreateIngestionStreamError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -853,6 +969,42 @@ impl From<crate::operation::delete_index::DeleteIndexError> for Error {
             crate::operation::delete_index::DeleteIndexError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::delete_index::DeleteIndexError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::delete_index::DeleteIndexError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_ingestion_stream::DeleteIngestionStreamError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_ingestion_stream::DeleteIngestionStreamError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_ingestion_stream::DeleteIngestionStreamError> for Error {
+    fn from(err: crate::operation::delete_ingestion_stream::DeleteIngestionStreamError) -> Self {
+        match err {
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::DisabledOperationException(inner) => {
+                Error::DisabledOperationException(inner)
+            }
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_ingestion_stream::DeleteIngestionStreamError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1934,6 +2086,64 @@ impl From<crate::operation::get_index::GetIndexError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_ingestion_job::GetIngestionJobError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_ingestion_job::GetIngestionJobError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_ingestion_job::GetIngestionJobError> for Error {
+    fn from(err: crate::operation::get_ingestion_job::GetIngestionJobError) -> Self {
+        match err {
+            crate::operation::get_ingestion_job::GetIngestionJobError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_ingestion_job::GetIngestionJobError::DisabledOperationException(inner) => Error::DisabledOperationException(inner),
+            crate::operation::get_ingestion_job::GetIngestionJobError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::get_ingestion_job::GetIngestionJobError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_ingestion_job::GetIngestionJobError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_ingestion_job::GetIngestionJobError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_ingestion_job::GetIngestionJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_ingestion_stream::GetIngestionStreamError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_ingestion_stream::GetIngestionStreamError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_ingestion_stream::GetIngestionStreamError> for Error {
+    fn from(err: crate::operation::get_ingestion_stream::GetIngestionStreamError) -> Self {
+        match err {
+            crate::operation::get_ingestion_stream::GetIngestionStreamError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_ingestion_stream::GetIngestionStreamError::DisabledOperationException(inner) => {
+                Error::DisabledOperationException(inner)
+            }
+            crate::operation::get_ingestion_stream::GetIngestionStreamError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::get_ingestion_stream::GetIngestionStreamError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_ingestion_stream::GetIngestionStreamError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_ingestion_stream::GetIngestionStreamError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_ingestion_stream::GetIngestionStreamError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_migration::GetMigrationError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -2294,6 +2504,68 @@ impl From<crate::operation::list_domains_for_package::ListDomainsForPackageError
             }
             crate::operation::list_domains_for_package::ListDomainsForPackageError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::list_domains_for_package::ListDomainsForPackageError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_ingestion_jobs::ListIngestionJobsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_ingestion_jobs::ListIngestionJobsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_ingestion_jobs::ListIngestionJobsError> for Error {
+    fn from(err: crate::operation::list_ingestion_jobs::ListIngestionJobsError) -> Self {
+        match err {
+            crate::operation::list_ingestion_jobs::ListIngestionJobsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_ingestion_jobs::ListIngestionJobsError::DisabledOperationException(inner) => {
+                Error::DisabledOperationException(inner)
+            }
+            crate::operation::list_ingestion_jobs::ListIngestionJobsError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::list_ingestion_jobs::ListIngestionJobsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_ingestion_jobs::ListIngestionJobsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_ingestion_jobs::ListIngestionJobsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_ingestion_jobs::ListIngestionJobsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_ingestion_streams::ListIngestionStreamsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_ingestion_streams::ListIngestionStreamsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_ingestion_streams::ListIngestionStreamsError> for Error {
+    fn from(err: crate::operation::list_ingestion_streams::ListIngestionStreamsError) -> Self {
+        match err {
+            crate::operation::list_ingestion_streams::ListIngestionStreamsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_ingestion_streams::ListIngestionStreamsError::DisabledOperationException(inner) => {
+                Error::DisabledOperationException(inner)
+            }
+            crate::operation::list_ingestion_streams::ListIngestionStreamsError::InternalException(inner) => Error::InternalException(inner),
+            crate::operation::list_ingestion_streams::ListIngestionStreamsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_ingestion_streams::ListIngestionStreamsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_ingestion_streams::ListIngestionStreamsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_ingestion_streams::ListIngestionStreamsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

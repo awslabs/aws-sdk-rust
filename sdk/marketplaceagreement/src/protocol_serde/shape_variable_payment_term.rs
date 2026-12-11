@@ -32,6 +32,14 @@ pub(crate) fn de_variable_payment_term(
                         crate::protocol_serde::shape_variable_payment_term_configuration::de_variable_payment_term_configuration(decoder, depth + 1)?,
                     )))
                 })?,
+                "paymentRequestApprovalStrategies" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(builder.set_payment_request_approval_strategies(Some(
+                        crate::protocol_serde::shape_payment_request_approval_strategy_list::de_payment_request_approval_strategy_list(
+                            decoder,
+                            depth + 1,
+                        )?,
+                    )))
+                })?,
                 _ => {
                     decoder.skip()?;
                     builder

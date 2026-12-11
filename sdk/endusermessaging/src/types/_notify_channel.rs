@@ -37,17 +37,17 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Channel used to deliver an OTP to the end user.
+/// <p>The channel that delivers a verification code to the recipient.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum NotifyChannel {
-    /// SMS / text message.
+    /// <p>Delivers the code in an SMS text message.</p>
     Text,
-    /// Voice call.
+    /// <p>Delivers the code in a voice call.</p>
     Voice,
-    /// WhatsApp authentication template.
+    /// <p>Delivers the code in a WhatsApp message that uses an authentication template.</p>
     Whatsapp,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

@@ -209,13 +209,19 @@ mod get_connection;
 
 mod get_environment;
 
+mod get_partner_availability_search;
+
 mod list_attach_points;
 
 mod list_connections;
 
 mod list_environments;
 
+mod list_partner_availability_searches;
+
 mod list_tags_for_resource;
+
+mod start_partner_availability_search;
 
 mod tag_resource;
 

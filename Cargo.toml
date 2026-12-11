@@ -3,9 +3,9 @@ resolver = "2"
 exclude = [
     "tests/no-http-02x",
     "tests/telemetry",
+    "tests/webassembly-wstd",
     "tests/no-default-features",
-    "tests/webassembly-no-os",
-    "tests/webassembly-wstd"
+    "tests/webassembly-no-os"
 ]
 members = [
     "sdk/abusesignal",

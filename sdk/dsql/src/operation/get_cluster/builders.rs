@@ -123,4 +123,18 @@ impl GetClusterFluentBuilder {
     pub fn get_identifier(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_identifier()
     }
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub fn include_deleted(mut self, input: bool) -> Self {
+        self.inner = self.inner.include_deleted(input);
+        self
+    }
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub fn set_include_deleted(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_include_deleted(input);
+        self
+    }
+    /// <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+    pub fn get_include_deleted(&self) -> &::std::option::Option<bool> {
+        self.inner.get_include_deleted()
+    }
 }

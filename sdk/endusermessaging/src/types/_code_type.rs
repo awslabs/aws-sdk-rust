@@ -37,17 +37,17 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// OTP character alphabet used by a NotifyCodeConfiguration.
+/// <p>The characters that a verification code can contain.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum CodeType {
-    /// Letters A–Z (uppercase).
+    /// <p>Uppercase letters A to Z.</p>
     Alpha,
-    /// Letters A–Z and digits 0–9.
+    /// <p>Uppercase letters A to Z and digits 0 to 9.</p>
     Alphanumeric,
-    /// Digits 0–9.
+    /// <p>Digits 0 to 9.</p>
     Numeric,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

@@ -110,6 +110,16 @@ static GETOFFEROUTPUT_MEMBER_REPLACEMENT_AGREEMENT_ID: ::aws_smithy_schema::Sche
     "replacementAgreementId",
     9,
 );
+static GETOFFEROUTPUT_MEMBER_AMENDMENT_AGREEMENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery.synthetic#GetOfferOutput$amendmentAgreementId",
+        "com.amazonaws.marketplacediscovery.synthetic",
+        "GetOfferOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "amendmentAgreementId",
+    10,
+);
 static GETOFFEROUTPUT_MEMBER_PRICING_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacediscovery.synthetic#GetOfferOutput$pricingModel",
@@ -118,7 +128,7 @@ static GETOFFEROUTPUT_MEMBER_PRICING_MODEL: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "pricingModel",
-    10,
+    11,
 );
 static GETOFFEROUTPUT_MEMBER_BADGES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -138,9 +148,54 @@ static GETOFFEROUTPUT_MEMBER_BADGES: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::List,
     "badges",
-    11,
+    12,
 )
 .with_list_member(&GETOFFEROUTPUT_MEMBER_BADGES_MEMBER);
+static GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_VALUE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#SellerComplianceDocumentList$member",
+        "com.amazonaws.marketplacediscovery",
+        "SellerComplianceDocumentList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#SellerComplianceDocumentMap$key",
+        "com.amazonaws.marketplacediscovery",
+        "SellerComplianceDocumentMap",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#SellerComplianceDocumentMap$value",
+        "com.amazonaws.marketplacediscovery",
+        "SellerComplianceDocumentMap",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "value",
+    1,
+)
+.with_list_member(&GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_VALUE_MEMBER);
+static GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery.synthetic#GetOfferOutput$sellerComplianceDocuments",
+        "com.amazonaws.marketplacediscovery.synthetic",
+        "GetOfferOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "sellerComplianceDocuments",
+    13,
+)
+.with_map_members(
+    &GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_KEY,
+    &GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_VALUE,
+);
 static GETOFFEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacediscovery.synthetic#GetOfferOutput",
@@ -159,8 +214,10 @@ static GETOFFEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &GETOFFEROUTPUT_MEMBER_ASSOCIATED_ENTITIES,
         &GETOFFEROUTPUT_MEMBER_AGREEMENT_PROPOSAL_ID,
         &GETOFFEROUTPUT_MEMBER_REPLACEMENT_AGREEMENT_ID,
+        &GETOFFEROUTPUT_MEMBER_AMENDMENT_AGREEMENT_ID,
         &GETOFFEROUTPUT_MEMBER_PRICING_MODEL,
         &GETOFFEROUTPUT_MEMBER_BADGES,
+        &GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS,
     ],
 )
 .with_original_name("GetOfferOutput");
@@ -221,6 +278,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_of
         if let Some(ref val) = self.replacement_agreement_id {
             ser.write_string(&GETOFFEROUTPUT_MEMBER_REPLACEMENT_AGREEMENT_ID, val)?;
         }
+        if let Some(ref val) = self.amendment_agreement_id {
+            ser.write_string(&GETOFFEROUTPUT_MEMBER_AMENDMENT_AGREEMENT_ID, val)?;
+        }
         if let Some(ref val) = self.pricing_model {
             ser.write_struct(&GETOFFEROUTPUT_MEMBER_PRICING_MODEL, val)?;
         }
@@ -232,6 +292,27 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_of
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::PurchaseOptionBadge::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.seller_compliance_documents {
+            ser.write_map(
+                &GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+
+                        ser.write_list(
+                            &GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_VALUE,
+                            &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                                for item in value {
+                                    ser.write_struct(crate::types::SellerComplianceDocument::SCHEMA, item)?;
+                                }
+                                Ok(())
+                            },
+                        )?;
                     }
                     Ok(())
                 },
@@ -319,10 +400,17 @@ impl crate::operation::get_offer::builders::GetOfferOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.pricing_model = Some(crate::types::PricingModel::deserialize(deser)?);
+                        self.amendment_agreement_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.pricing_model = Some(crate::types::PricingModel::deserialize(deser)?);
+                    }
+                }
+                Some(12) => {
                     self.badges = Some({
                         let mut container = Vec::new();
                         deser.read_list(member, &mut |deser| {
@@ -331,6 +419,27 @@ impl crate::operation::get_offer::builders::GetOfferOutputBuilder {
                         })?;
                         container
                     });
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.seller_compliance_documents = Some({
+                            let mut container = std::collections::HashMap::new();
+                            deser.read_map(member, &mut |key, deser| {
+                                container.insert(key, {
+                                    let mut list = Vec::new();
+                                    deser.read_list(&GETOFFEROUTPUT_MEMBER_SELLER_COMPLIANCE_DOCUMENTS_VALUE, &mut |deser| {
+                                        list.push(crate::types::SellerComplianceDocument::deserialize(deser)?);
+                                        Ok(())
+                                    })?;
+                                    list
+                                });
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
                 }
                 _ => {}
             }

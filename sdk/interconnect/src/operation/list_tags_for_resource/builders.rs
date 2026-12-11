@@ -22,7 +22,8 @@ impl crate::operation::list_tags_for_resource::builders::ListTagsForResourceInpu
 }
 /// Fluent builder constructing a request to `ListTagsForResource`.
 ///
-/// <p>List all current tags on the specified resource. Currently this supports <code>Connection</code> resources.</p>
+/// <p>List all current tags on the specified resource.</p>
+/// <p>Currently this only supports <code>Connection</code> resources.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListTagsForResourceFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -110,16 +111,19 @@ impl ListTagsForResourceFluentBuilder {
         self
     }
     /// <p>The resource ARN for which to list tags.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.arn(input.into());
         self
     }
     /// <p>The resource ARN for which to list tags.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn set_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_arn(input);
         self
     }
     /// <p>The resource ARN for which to list tags.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_arn()
     }

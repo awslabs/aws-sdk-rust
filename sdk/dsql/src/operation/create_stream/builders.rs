@@ -22,7 +22,7 @@ impl crate::operation::create_stream::builders::CreateStreamInputBuilder {
 }
 /// Fluent builder constructing a request to `CreateStream`.
 ///
-/// <p>Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination.</p>
+/// <p>Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.</p>
 /// <p><b>Required permissions</b></p>
 /// <dl>
 /// <dt>
@@ -36,7 +36,7 @@ impl crate::operation::create_stream::builders::CreateStreamInputBuilder {
 /// iam:PassRole
 /// </dt>
 /// <dd>
-/// <p>Permission to pass the IAM role specified in the target definition to the service.</p>
+/// <p>Permission to pass the IAM role specified in the target definition to the Aurora DSQL service.</p>
 /// <p>Resources: ARN of the IAM role specified in <code>targetDefinition.kinesis.roleArn</code></p>
 /// </dd>
 /// <dt>

@@ -21,6 +21,14 @@ pub(crate) fn de_buyer_agreement_approval_plan(
             "levels" => builder.set_levels(Some(
                 crate::protocol_serde::shape_buyer_agreement_approval_plan_levels::de_buyer_agreement_approval_plan_levels(decoder, depth + 1)?,
             )),
+            "policySource" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_policy_source(Some(
+                    crate::protocol_serde::shape_buyer_agreement_approval_policy_source::de_buyer_agreement_approval_policy_source(
+                        decoder,
+                        depth + 1,
+                    )?,
+                )))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

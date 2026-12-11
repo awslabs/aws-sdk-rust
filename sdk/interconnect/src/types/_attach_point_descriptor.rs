@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AttachPointDescriptor {
-    /// <p>The type of this AttachPoint, which will dictate the syntax of the identifier.</p>
+    /// <p>The type of identifier for the AttachPoint, which will dictate the syntax of the identifier.</p>
     /// <p>Current types include:</p>
     /// <ul>
     /// <li>
@@ -19,7 +19,7 @@ pub struct AttachPointDescriptor {
     pub name: ::std::string::String,
 }
 impl AttachPointDescriptor {
-    /// <p>The type of this AttachPoint, which will dictate the syntax of the identifier.</p>
+    /// <p>The type of identifier for the AttachPoint, which will dictate the syntax of the identifier.</p>
     /// <p>Current types include:</p>
     /// <ul>
     /// <li>
@@ -57,7 +57,7 @@ pub struct AttachPointDescriptorBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
 }
 impl AttachPointDescriptorBuilder {
-    /// <p>The type of this AttachPoint, which will dictate the syntax of the identifier.</p>
+    /// <p>The type of identifier for the AttachPoint, which will dictate the syntax of the identifier.</p>
     /// <p>Current types include:</p>
     /// <ul>
     /// <li>
@@ -70,7 +70,7 @@ impl AttachPointDescriptorBuilder {
         self.r#type = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The type of this AttachPoint, which will dictate the syntax of the identifier.</p>
+    /// <p>The type of identifier for the AttachPoint, which will dictate the syntax of the identifier.</p>
     /// <p>Current types include:</p>
     /// <ul>
     /// <li>
@@ -82,7 +82,7 @@ impl AttachPointDescriptorBuilder {
         self.r#type = input;
         self
     }
-    /// <p>The type of this AttachPoint, which will dictate the syntax of the identifier.</p>
+    /// <p>The type of identifier for the AttachPoint, which will dictate the syntax of the identifier.</p>
     /// <p>Current types include:</p>
     /// <ul>
     /// <li>

@@ -8,20 +8,28 @@ pub enum FulfillmentOption {
     AmazonMachineImageFulfillmentOption(crate::types::AmazonMachineImageFulfillmentOption),
     /// <p>An API-based fulfillment option for programmatic integration.</p>
     ApiFulfillmentOption(crate::types::ApiFulfillmentOption),
+    /// <p>An AWS VPC SSE Connect fulfillment option.</p>
+    AwsVpcSseConnectFulfillmentOption(crate::types::AwsVpcSseConnectFulfillmentOption),
     /// <p>An AWS CloudFormation template fulfillment option for infrastructure deployment.</p>
     CloudFormationFulfillmentOption(crate::types::CloudFormationFulfillmentOption),
     /// <p>A container image fulfillment option for container-based deployment.</p>
     ContainerFulfillmentOption(crate::types::ContainerFulfillmentOption),
+    /// <p>A Data as a Service fulfillment option for data that the seller delivers to you as a service.</p>
+    DataAsAServiceFulfillmentOption(crate::types::DataAsAServiceFulfillmentOption),
     /// <p>An AWS Data Exchange fulfillment option for data set delivery.</p>
     DataExchangeFulfillmentOption(crate::types::DataExchangeFulfillmentOption),
     /// <p>An Amazon Elastic Compute Cloud (Amazon EC2) Image Builder component fulfillment option.</p>
     Ec2ImageBuilderComponentFulfillmentOption(crate::types::Ec2ImageBuilderComponentFulfillmentOption),
+    /// <p>An Amazon ECR Public fulfillment option for container images that you pull from Amazon ECR Public.</p>
+    EcrPublicFulfillmentOption(crate::types::EcrPublicFulfillmentOption),
     /// <p>An Amazon EKS add-on fulfillment option.</p>
     EksAddOnFulfillmentOption(crate::types::EksAddOnFulfillmentOption),
     /// <p>A Helm chart fulfillment option for Kubernetes deployment.</p>
     HelmFulfillmentOption(crate::types::HelmFulfillmentOption),
     /// <p>A professional services fulfillment option.</p>
     ProfessionalServicesFulfillmentOption(crate::types::ProfessionalServicesFulfillmentOption),
+    /// <p>An AWS RTB Fabric Module fulfillment option for a module that you attach to your AWS RTB Fabric links.</p>
+    RtbModuleFulfillmentOption(crate::types::RtbModuleFulfillmentOption),
     /// <p>A Software as a Service (SaaS) fulfillment option.</p>
     SaasFulfillmentOption(crate::types::SaasFulfillmentOption),
     /// <p>An Amazon SageMaker algorithm fulfillment option.</p>
@@ -65,6 +73,19 @@ impl FulfillmentOption {
     pub fn is_api_fulfillment_option(&self) -> bool {
         self.as_api_fulfillment_option().is_ok()
     }
+    /// Tries to convert the enum instance into [`AwsVpcSseConnectFulfillmentOption`](crate::types::FulfillmentOption::AwsVpcSseConnectFulfillmentOption), extracting the inner [`AwsVpcSseConnectFulfillmentOption`](crate::types::AwsVpcSseConnectFulfillmentOption).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_aws_vpc_sse_connect_fulfillment_option(&self) -> ::std::result::Result<&crate::types::AwsVpcSseConnectFulfillmentOption, &Self> {
+        if let FulfillmentOption::AwsVpcSseConnectFulfillmentOption(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`AwsVpcSseConnectFulfillmentOption`](crate::types::FulfillmentOption::AwsVpcSseConnectFulfillmentOption).
+    pub fn is_aws_vpc_sse_connect_fulfillment_option(&self) -> bool {
+        self.as_aws_vpc_sse_connect_fulfillment_option().is_ok()
+    }
     /// Tries to convert the enum instance into [`CloudFormationFulfillmentOption`](crate::types::FulfillmentOption::CloudFormationFulfillmentOption), extracting the inner [`CloudFormationFulfillmentOption`](crate::types::CloudFormationFulfillmentOption).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_cloud_formation_fulfillment_option(&self) -> ::std::result::Result<&crate::types::CloudFormationFulfillmentOption, &Self> {
@@ -90,6 +111,19 @@ impl FulfillmentOption {
     /// Returns true if this is a [`ContainerFulfillmentOption`](crate::types::FulfillmentOption::ContainerFulfillmentOption).
     pub fn is_container_fulfillment_option(&self) -> bool {
         self.as_container_fulfillment_option().is_ok()
+    }
+    /// Tries to convert the enum instance into [`DataAsAServiceFulfillmentOption`](crate::types::FulfillmentOption::DataAsAServiceFulfillmentOption), extracting the inner [`DataAsAServiceFulfillmentOption`](crate::types::DataAsAServiceFulfillmentOption).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_data_as_a_service_fulfillment_option(&self) -> ::std::result::Result<&crate::types::DataAsAServiceFulfillmentOption, &Self> {
+        if let FulfillmentOption::DataAsAServiceFulfillmentOption(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`DataAsAServiceFulfillmentOption`](crate::types::FulfillmentOption::DataAsAServiceFulfillmentOption).
+    pub fn is_data_as_a_service_fulfillment_option(&self) -> bool {
+        self.as_data_as_a_service_fulfillment_option().is_ok()
     }
     /// Tries to convert the enum instance into [`DataExchangeFulfillmentOption`](crate::types::FulfillmentOption::DataExchangeFulfillmentOption), extracting the inner [`DataExchangeFulfillmentOption`](crate::types::DataExchangeFulfillmentOption).
     /// Returns `Err(&Self)` if it can't be converted.
@@ -118,6 +152,19 @@ impl FulfillmentOption {
     /// Returns true if this is a [`Ec2ImageBuilderComponentFulfillmentOption`](crate::types::FulfillmentOption::Ec2ImageBuilderComponentFulfillmentOption).
     pub fn is_ec2_image_builder_component_fulfillment_option(&self) -> bool {
         self.as_ec2_image_builder_component_fulfillment_option().is_ok()
+    }
+    /// Tries to convert the enum instance into [`EcrPublicFulfillmentOption`](crate::types::FulfillmentOption::EcrPublicFulfillmentOption), extracting the inner [`EcrPublicFulfillmentOption`](crate::types::EcrPublicFulfillmentOption).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_ecr_public_fulfillment_option(&self) -> ::std::result::Result<&crate::types::EcrPublicFulfillmentOption, &Self> {
+        if let FulfillmentOption::EcrPublicFulfillmentOption(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`EcrPublicFulfillmentOption`](crate::types::FulfillmentOption::EcrPublicFulfillmentOption).
+    pub fn is_ecr_public_fulfillment_option(&self) -> bool {
+        self.as_ecr_public_fulfillment_option().is_ok()
     }
     /// Tries to convert the enum instance into [`EksAddOnFulfillmentOption`](crate::types::FulfillmentOption::EksAddOnFulfillmentOption), extracting the inner [`EksAddOnFulfillmentOption`](crate::types::EksAddOnFulfillmentOption).
     /// Returns `Err(&Self)` if it can't be converted.
@@ -157,6 +204,19 @@ impl FulfillmentOption {
     /// Returns true if this is a [`ProfessionalServicesFulfillmentOption`](crate::types::FulfillmentOption::ProfessionalServicesFulfillmentOption).
     pub fn is_professional_services_fulfillment_option(&self) -> bool {
         self.as_professional_services_fulfillment_option().is_ok()
+    }
+    /// Tries to convert the enum instance into [`RtbModuleFulfillmentOption`](crate::types::FulfillmentOption::RtbModuleFulfillmentOption), extracting the inner [`RtbModuleFulfillmentOption`](crate::types::RtbModuleFulfillmentOption).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_rtb_module_fulfillment_option(&self) -> ::std::result::Result<&crate::types::RtbModuleFulfillmentOption, &Self> {
+        if let FulfillmentOption::RtbModuleFulfillmentOption(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`RtbModuleFulfillmentOption`](crate::types::FulfillmentOption::RtbModuleFulfillmentOption).
+    pub fn is_rtb_module_fulfillment_option(&self) -> bool {
+        self.as_rtb_module_fulfillment_option().is_ok()
     }
     /// Tries to convert the enum instance into [`SaasFulfillmentOption`](crate::types::FulfillmentOption::SaasFulfillmentOption), extracting the inner [`SaasFulfillmentOption`](crate::types::SaasFulfillmentOption).
     /// Returns `Err(&Self)` if it can't be converted.

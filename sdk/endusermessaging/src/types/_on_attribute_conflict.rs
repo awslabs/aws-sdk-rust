@@ -36,15 +36,15 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Strategy for merging registration data into brand profile attributes.
+/// <p>Specifies how to resolve a conflict between a value in a registration and an existing value in a brand profile attribute.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum OnAttributeConflict {
-    /// Existing attribute value is kept; the registration value is ignored.
+    /// <p>Keeps the existing attribute value and ignores the registration value.</p>
     Preserve,
-    /// New registration value replaces the existing attribute value (default).
+    /// <p>Replaces the existing attribute value with the registration value. This is the default.</p>
     Replace,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

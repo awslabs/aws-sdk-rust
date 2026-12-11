@@ -19,13 +19,13 @@ pub use crate::types::error::_access_denied_exception::AccessDeniedException;
 
 pub use crate::types::error::_conflict_exception::ConflictException;
 
-pub use crate::types::error::_invalid_type_exception::InvalidTypeException;
-
 pub use crate::types::error::_throttling_exception::ThrottlingException;
 
-pub use crate::types::error::_invalid_pagination_token_exception::InvalidPaginationTokenException;
+pub use crate::types::error::_invalid_type_exception::InvalidTypeException;
 
 pub use crate::types::error::_service_quota_exceeded_exception::ServiceQuotaExceededException;
+
+pub use crate::types::error::_invalid_pagination_token_exception::InvalidPaginationTokenException;
 
 pub use crate::types::error::_slot_not_available_exception::SlotNotAvailableException;
 

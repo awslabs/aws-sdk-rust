@@ -5,14 +5,24 @@ pub use crate::types::_kinesis_target_definition::KinesisTargetDefinitionBuilder
 
 pub use crate::types::_multi_region_properties::MultiRegionPropertiesBuilder;
 
+pub use crate::types::_recovery_details::RecoveryDetailsBuilder;
+
+pub use crate::types::_cluster_status_reason::ClusterStatusReasonBuilder;
+
 pub use crate::types::_status_reason::StatusReasonBuilder;
 
 pub use crate::types::_validation_exception_field::ValidationExceptionFieldBuilder;
 
 pub use crate::types::_cluster_summary::ClusterSummaryBuilder;
 
+pub use crate::types::_point_in_time_source::PointInTimeSourceBuilder;
+
 pub use crate::types::_metric_group_request::MetricGroupRequestBuilder;
+
+pub use crate::types::_point_in_time_source_details::PointInTimeSourceDetailsBuilder;
 
 pub use crate::types::_metric_group_response::MetricGroupResponseBuilder;
 
 pub use crate::types::_stream_summary::StreamSummaryBuilder;
+
+pub use crate::types::_timespec::TimespecBuilder;

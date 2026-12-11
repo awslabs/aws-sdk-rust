@@ -28,6 +28,9 @@ pub mod delete_whats_app_message_media;
 /// Types for the `DeleteWhatsAppMessageTemplate` operation.
 pub mod delete_whats_app_message_template;
 
+/// Types for the `DeleteWhatsAppUsername` operation.
+pub mod delete_whats_app_username;
+
 /// Types for the `DeprecateWhatsAppFlow` operation.
 pub mod deprecate_whats_app_flow;
 
@@ -76,6 +79,9 @@ pub mod list_whats_app_message_templates;
 /// Types for the `ListWhatsAppTemplateLibrary` operation.
 pub mod list_whats_app_template_library;
 
+/// Types for the `ListWhatsAppUsernameSuggestions` operation.
+pub mod list_whats_app_username_suggestions;
+
 /// Types for the `PostWhatsAppMessageMedia` operation.
 pub mod post_whats_app_message_media;
 
@@ -114,3 +120,6 @@ pub mod update_whats_app_flow_assets;
 
 /// Types for the `UpdateWhatsAppMessageTemplate` operation.
 pub mod update_whats_app_message_template;
+
+/// Types for the `UpdateWhatsAppUsername` operation.
+pub mod update_whats_app_username;

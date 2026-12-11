@@ -270,6 +270,16 @@ pub fn de_target_group(
                 builder = builder.set_target_control_port(var_19);
             }
             ,
+            s if s.matches("QuicCidEncryption") /* QuicCidEncryption com.amazonaws.elasticloadbalancingv2#TargetGroup$QuicCidEncryption */ =>  {
+                let var_20 =
+                    Some(
+                        crate::protocol_serde::shape_quic_cid_encryption::de_quic_cid_encryption(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_quic_cid_encryption(var_20);
+            }
+            ,
             _ => {}
         }
     }

@@ -15,7 +15,7 @@ pub enum Error {
     ServiceQuotaExceededException(crate::types::error::ServiceQuotaExceededException),
     /// <p>The request was denied because it exceeded the allowed request rate.</p>
     ThrottlingException(crate::types::error::ThrottlingException),
-    /// A standard error for input validation failures. This should be thrown by services when a member of the input structure falls outside of the modeled or documented constraints.
+    /// <p>The input fails to satisfy the constraints specified by the service. Check your request parameters and retry the request.</p>
     ValidationException(crate::types::error::ValidationException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \
@@ -65,6 +65,48 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::ThrottlingException(inner) => inner.meta(),
             Self::ValidationException(inner) => inner.meta(),
             Self::Unhandled(inner) => &inner.meta,
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError> for Error {
+    fn from(err: crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError) -> Self {
+        match err {
+            crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_agreement_acceptance::CreateAgreementAcceptanceError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -300,6 +342,45 @@ impl From<crate::operation::create_registrations_from_brand_profile::CreateRegis
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError> for Error {
+    fn from(err: crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError) -> Self {
+        match err {
+            crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_agreement_acceptance::DeleteAgreementAcceptanceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_brand_profile::DeleteBrandProfileError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -419,6 +500,65 @@ impl From<crate::operation::delete_notify_code_configuration::DeleteNotifyCodeCo
                 Error::ValidationException(inner)
             }
             crate::operation::delete_notify_code_configuration::DeleteNotifyCodeConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agreement::GetAgreementError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agreement::GetAgreementError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_agreement::GetAgreementError> for Error {
+    fn from(err: crate::operation::get_agreement::GetAgreementError) -> Self {
+        match err {
+            crate::operation::get_agreement::GetAgreementError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_agreement::GetAgreementError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_agreement::GetAgreementError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_agreement::GetAgreementError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_agreement::GetAgreementError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError> for Error {
+    fn from(err: crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError) -> Self {
+        match err {
+            crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_agreement_acceptance::GetAgreementAcceptanceError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -549,6 +689,67 @@ impl From<crate::operation::get_notify_code_configuration::GetNotifyCodeConfigur
                 Error::ValidationException(inner)
             }
             crate::operation::get_notify_code_configuration::GetNotifyCodeConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError> for Error {
+    fn from(err: crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError) -> Self {
+        match err {
+            crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_agreement_acceptances::ListAgreementAcceptancesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agreements::ListAgreementsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agreements::ListAgreementsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_agreements::ListAgreementsError> for Error {
+    fn from(err: crate::operation::list_agreements::ListAgreementsError) -> Self {
+        match err {
+            crate::operation::list_agreements::ListAgreementsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_agreements::ListAgreementsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_agreements::ListAgreementsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_agreements::ListAgreementsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_agreements::ListAgreementsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -855,6 +1056,48 @@ impl From<crate::operation::untag_resource::UntagResourceError> for Error {
             crate::operation::untag_resource::UntagResourceError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::untag_resource::UntagResourceError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::untag_resource::UntagResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError> for Error {
+    fn from(err: crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError) -> Self {
+        match err {
+            crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::update_agreement_acceptance::UpdateAgreementAcceptanceError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

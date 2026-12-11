@@ -36,7 +36,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// <p>The type of purchase condition that applies to a product or listing.</p> <dl> <dt>AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION</dt> <dd> <p>Indicates the product can be used without a subscription.</p> </dd> <dt>NOT_AVAILABLE_FOR_SUBSCRIPTION</dt> <dd> <p>Indicates the product is not available for new subscriptions.</p> </dd> </dl>
+/// <p>The type of purchase condition that applies to a product or listing. This field has one of the following values:</p> <dl> <dt>AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION</dt> <dd> <p>Indicates the product can be used without a subscription.</p> </dd> <dt>NOT_AVAILABLE_FOR_SUBSCRIPTION</dt> <dd> <p>Indicates the product is not available for new subscriptions.</p> </dd> </dl>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,

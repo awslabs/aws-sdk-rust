@@ -15,6 +15,8 @@ pub(crate) mod shape_api_fulfillment_option;
 
 pub(crate) mod shape_aws_supported_service;
 
+pub(crate) mod shape_aws_vpc_sse_connect_fulfillment_option;
+
 pub(crate) mod shape_byol_pricing_term;
 
 pub(crate) mod shape_case_studies_summary;
@@ -39,6 +41,8 @@ pub(crate) mod shape_container_operating_system;
 
 pub(crate) mod shape_data_artifact;
 
+pub(crate) mod shape_data_as_a_service_fulfillment_option;
+
 pub(crate) mod shape_data_exchange_fulfillment_option;
 
 pub(crate) mod shape_dimension_label;
@@ -46,6 +50,8 @@ pub(crate) mod shape_dimension_label;
 pub(crate) mod shape_document_item;
 
 pub(crate) mod shape_ec2_image_builder_component_fulfillment_option;
+
+pub(crate) mod shape_ecr_public_fulfillment_option;
 
 pub(crate) mod shape_eks_add_on_fulfillment_option;
 
@@ -179,6 +185,8 @@ pub(crate) mod shape_review_source_summary;
 
 pub(crate) mod shape_review_summary;
 
+pub(crate) mod shape_rtb_module_fulfillment_option;
+
 pub(crate) mod shape_saas_cloud_formation_deployment_template;
 
 pub(crate) mod shape_saas_deployment_template;
@@ -206,6 +214,8 @@ pub(crate) mod shape_search_listings_input_input;
 pub(crate) mod shape_search_listings_output_output;
 
 pub(crate) mod shape_selector;
+
+pub(crate) mod shape_seller_compliance_document;
 
 pub(crate) mod shape_seller_engagement;
 

@@ -79,6 +79,26 @@ static WHATSAPPPHONENUMBERDETAIL_MEMBER_DATA_LOCALIZATION_REGION: ::aws_smithy_s
     "dataLocalizationRegion",
     7,
 );
+static WHATSAPPPHONENUMBERDETAIL_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.socialmessaging#WhatsAppPhoneNumberDetail$username",
+        "com.amazonaws.socialmessaging",
+        "WhatsAppPhoneNumberDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "username",
+    8,
+);
+static WHATSAPPPHONENUMBERDETAIL_MEMBER_USERNAME_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.socialmessaging#WhatsAppPhoneNumberDetail$usernameStatus",
+        "com.amazonaws.socialmessaging",
+        "WhatsAppPhoneNumberDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "usernameStatus",
+    9,
+);
 static WHATSAPPPHONENUMBERDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging#WhatsAppPhoneNumberDetail",
@@ -95,6 +115,8 @@ static WHATSAPPPHONENUMBERDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = 
         &WHATSAPPPHONENUMBERDETAIL_MEMBER_DISPLAY_PHONE_NUMBER,
         &WHATSAPPPHONENUMBERDETAIL_MEMBER_QUALITY_RATING,
         &WHATSAPPPHONENUMBERDETAIL_MEMBER_DATA_LOCALIZATION_REGION,
+        &WHATSAPPPHONENUMBERDETAIL_MEMBER_USERNAME,
+        &WHATSAPPPHONENUMBERDETAIL_MEMBER_USERNAME_STATUS,
     ],
 );
 impl crate::types::WhatsAppPhoneNumberDetail {
@@ -142,6 +164,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::WhatsAppPh
         if let Some(ref val) = self.data_localization_region {
             ser.write_string(&WHATSAPPPHONENUMBERDETAIL_MEMBER_DATA_LOCALIZATION_REGION, val)?;
         }
+        if let Some(ref val) = self.username {
+            ser.write_string(&WHATSAPPPHONENUMBERDETAIL_MEMBER_USERNAME, val)?;
+        }
+        if let Some(ref val) = self.username_status {
+            ser.write_string(&WHATSAPPPHONENUMBERDETAIL_MEMBER_USERNAME_STATUS, val)?;
+        }
         Ok(())
     }
 }
@@ -185,6 +213,20 @@ impl crate::types::builders::WhatsAppPhoneNumberDetailBuilder {
                         deser.read_null()?;
                     } else {
                         self.data_localization_region = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.username = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.username_status = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

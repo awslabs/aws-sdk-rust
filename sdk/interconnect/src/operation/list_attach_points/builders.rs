@@ -22,7 +22,7 @@ impl crate::operation::list_attach_points::builders::ListAttachPointsInputBuilde
 }
 /// Fluent builder constructing a request to `ListAttachPoints`.
 ///
-/// <p>Lists all Attach Points the caller has access to that are valid for the specified <code>Environment</code>.</p>
+/// <p>Lists all <code>AttachPoint</code> options the caller has access to that are valid for the specified <code>Environment</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListAttachPointsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

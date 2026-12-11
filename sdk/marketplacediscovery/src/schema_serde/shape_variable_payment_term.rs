@@ -39,6 +39,29 @@ static VARIABLEPAYMENTTERM_MEMBER_MAX_TOTAL_CHARGE_AMOUNT: ::aws_smithy_schema::
     "maxTotalChargeAmount",
     3,
 );
+static VARIABLEPAYMENTTERM_MEMBER_PAYMENT_REQUEST_APPROVAL_STRATEGIES_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.marketplacediscovery#VariablePaymentRequestApprovalStrategyList$member",
+            "com.amazonaws.marketplacediscovery",
+            "VariablePaymentRequestApprovalStrategyList",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "member",
+        0,
+    );
+static VARIABLEPAYMENTTERM_MEMBER_PAYMENT_REQUEST_APPROVAL_STRATEGIES: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.marketplacediscovery#VariablePaymentTerm$paymentRequestApprovalStrategies",
+            "com.amazonaws.marketplacediscovery",
+            "VariablePaymentTerm",
+        ),
+        ::aws_smithy_schema::ShapeType::List,
+        "paymentRequestApprovalStrategies",
+        4,
+    )
+    .with_list_member(&VARIABLEPAYMENTTERM_MEMBER_PAYMENT_REQUEST_APPROVAL_STRATEGIES_MEMBER);
 static VARIABLEPAYMENTTERM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacediscovery#VariablePaymentTerm",
@@ -51,6 +74,7 @@ static VARIABLEPAYMENTTERM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &VARIABLEPAYMENTTERM_MEMBER_TYPE,
         &VARIABLEPAYMENTTERM_MEMBER_CURRENCY_CODE,
         &VARIABLEPAYMENTTERM_MEMBER_MAX_TOTAL_CHARGE_AMOUNT,
+        &VARIABLEPAYMENTTERM_MEMBER_PAYMENT_REQUEST_APPROVAL_STRATEGIES,
     ],
 );
 impl crate::types::VariablePaymentTerm {
@@ -83,6 +107,19 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::VariablePa
             let val = &self.max_total_charge_amount;
             ser.write_string(&VARIABLEPAYMENTTERM_MEMBER_MAX_TOTAL_CHARGE_AMOUNT, val)?;
         }
+        {
+            let val = &self.payment_request_approval_strategies;
+
+            ser.write_list(
+                &VARIABLEPAYMENTTERM_MEMBER_PAYMENT_REQUEST_APPROVAL_STRATEGIES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
         Ok(())
     }
 }
@@ -112,6 +149,18 @@ impl crate::types::builders::VariablePaymentTermBuilder {
                 Some(3) => {
                     self.max_total_charge_amount = Some(deser.read_string(member)?);
                 }
+                Some(4) => {
+                    self.payment_request_approval_strategies = Some({
+                        let mut container = Vec::new();
+                        deser.read_list(member, &mut |deser| {
+                            container.push(crate::types::VariablePaymentRequestApprovalStrategy::from(
+                                deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                            ));
+                            Ok(())
+                        })?;
+                        container
+                    });
+                }
                 _ => {}
             }
             Ok(())
@@ -129,6 +178,7 @@ impl crate::types::VariablePaymentTerm {
         builder.id = builder.id.or(Some(String::new()));
         builder.currency_code = builder.currency_code.or(Some(String::new()));
         builder.max_total_charge_amount = builder.max_total_charge_amount.or(Some(String::new()));
+        builder.payment_request_approval_strategies = builder.payment_request_approval_strategies.or(Some(Vec::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }
 }

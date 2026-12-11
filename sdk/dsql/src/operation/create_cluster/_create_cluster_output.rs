@@ -10,7 +10,7 @@ pub struct CreateClusterOutput {
     pub arn: ::std::string::String,
     /// <p>The status of the created cluster.</p>
     pub status: crate::types::ClusterStatus,
-    /// <p>The time of when created the cluster.</p>
+    /// <p>The time when Aurora DSQL created the cluster.</p>
     pub creation_time: ::aws_smithy_types::DateTime,
     /// <p>The multi-Region cluster configuration details that were set during cluster creation</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
@@ -20,6 +20,10 @@ pub struct CreateClusterOutput {
     pub deletion_protection_enabled: bool,
     /// <p>The connection endpoint for the created cluster.</p>
     pub endpoint: ::std::option::Option<::std::string::String>,
+    /// <p>The point-in-time recovery settings of the created cluster.</p>
+    pub recovery_details: ::std::option::Option<crate::types::RecoveryDetails>,
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub source: ::std::option::Option<crate::types::ClusterSourceDetails>,
     /// <p>The metric groups that you enabled for advanced monitoring on the created cluster.</p>
     pub metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
     _request_id: Option<String>,
@@ -39,7 +43,7 @@ impl CreateClusterOutput {
     pub fn status(&self) -> &crate::types::ClusterStatus {
         &self.status
     }
-    /// <p>The time of when created the cluster.</p>
+    /// <p>The time when Aurora DSQL created the cluster.</p>
     pub fn creation_time(&self) -> &::aws_smithy_types::DateTime {
         &self.creation_time
     }
@@ -58,6 +62,14 @@ impl CreateClusterOutput {
     /// <p>The connection endpoint for the created cluster.</p>
     pub fn endpoint(&self) -> ::std::option::Option<&str> {
         self.endpoint.as_deref()
+    }
+    /// <p>The point-in-time recovery settings of the created cluster.</p>
+    pub fn recovery_details(&self) -> ::std::option::Option<&crate::types::RecoveryDetails> {
+        self.recovery_details.as_ref()
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn source(&self) -> ::std::option::Option<&crate::types::ClusterSourceDetails> {
+        self.source.as_ref()
     }
     /// <p>The metric groups that you enabled for advanced monitoring on the created cluster.</p>
     ///
@@ -90,6 +102,8 @@ pub struct CreateClusterOutputBuilder {
     pub(crate) encryption_details: ::std::option::Option<crate::types::EncryptionDetails>,
     pub(crate) deletion_protection_enabled: ::std::option::Option<bool>,
     pub(crate) endpoint: ::std::option::Option<::std::string::String>,
+    pub(crate) recovery_details: ::std::option::Option<crate::types::RecoveryDetails>,
+    pub(crate) source: ::std::option::Option<crate::types::ClusterSourceDetails>,
     pub(crate) metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
     _request_id: Option<String>,
 }
@@ -139,18 +153,18 @@ impl CreateClusterOutputBuilder {
     pub fn get_status(&self) -> &::std::option::Option<crate::types::ClusterStatus> {
         &self.status
     }
-    /// <p>The time of when created the cluster.</p>
+    /// <p>The time when Aurora DSQL created the cluster.</p>
     /// This field is required.
     pub fn creation_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.creation_time = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The time of when created the cluster.</p>
+    /// <p>The time when Aurora DSQL created the cluster.</p>
     pub fn set_creation_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.creation_time = input;
         self
     }
-    /// <p>The time of when created the cluster.</p>
+    /// <p>The time when Aurora DSQL created the cluster.</p>
     pub fn get_creation_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.creation_time
     }
@@ -210,6 +224,34 @@ impl CreateClusterOutputBuilder {
     /// <p>The connection endpoint for the created cluster.</p>
     pub fn get_endpoint(&self) -> &::std::option::Option<::std::string::String> {
         &self.endpoint
+    }
+    /// <p>The point-in-time recovery settings of the created cluster.</p>
+    pub fn recovery_details(mut self, input: crate::types::RecoveryDetails) -> Self {
+        self.recovery_details = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The point-in-time recovery settings of the created cluster.</p>
+    pub fn set_recovery_details(mut self, input: ::std::option::Option<crate::types::RecoveryDetails>) -> Self {
+        self.recovery_details = input;
+        self
+    }
+    /// <p>The point-in-time recovery settings of the created cluster.</p>
+    pub fn get_recovery_details(&self) -> &::std::option::Option<crate::types::RecoveryDetails> {
+        &self.recovery_details
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn source(mut self, input: crate::types::ClusterSourceDetails) -> Self {
+        self.source = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn set_source(mut self, input: ::std::option::Option<crate::types::ClusterSourceDetails>) -> Self {
+        self.source = input;
+        self
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn get_source(&self) -> &::std::option::Option<crate::types::ClusterSourceDetails> {
+        &self.source
     }
     /// Appends an item to `metric_groups`.
     ///
@@ -284,6 +326,8 @@ impl CreateClusterOutputBuilder {
                 )
             })?,
             endpoint: self.endpoint,
+            recovery_details: self.recovery_details,
+            source: self.source,
             metric_groups: self.metric_groups,
             _request_id: self._request_id,
         })

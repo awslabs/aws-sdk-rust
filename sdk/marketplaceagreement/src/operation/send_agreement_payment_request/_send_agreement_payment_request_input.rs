@@ -17,6 +17,8 @@ pub struct SendAgreementPaymentRequestInput {
     pub charge_amount: ::std::option::Option<::std::string::String>,
     /// <p>An optional detailed description of the payment request (1-2000 characters).</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub invoice_description: ::std::option::Option<::std::string::String>,
 }
 impl SendAgreementPaymentRequestInput {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
@@ -45,6 +47,10 @@ impl SendAgreementPaymentRequestInput {
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub fn invoice_description(&self) -> ::std::option::Option<&str> {
+        self.invoice_description.as_deref()
+    }
 }
 impl ::std::fmt::Debug for SendAgreementPaymentRequestInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -55,6 +61,7 @@ impl ::std::fmt::Debug for SendAgreementPaymentRequestInput {
         formatter.field("name", &self.name);
         formatter.field("charge_amount", &self.charge_amount);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
+        formatter.field("invoice_description", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }
@@ -75,6 +82,7 @@ pub struct SendAgreementPaymentRequestInputBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) charge_amount: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) invoice_description: ::std::option::Option<::std::string::String>,
 }
 impl SendAgreementPaymentRequestInputBuilder {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
@@ -171,6 +179,20 @@ impl SendAgreementPaymentRequestInputBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub fn invoice_description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.invoice_description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub fn set_invoice_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.invoice_description = input;
+        self
+    }
+    /// <p>An optional description to include on the invoice generated for the payment request.</p>
+    pub fn get_invoice_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.invoice_description
+    }
     /// Consumes the builder and constructs a [`SendAgreementPaymentRequestInput`](crate::operation::send_agreement_payment_request::SendAgreementPaymentRequestInput).
     pub fn build(
         self,
@@ -185,6 +207,7 @@ impl SendAgreementPaymentRequestInputBuilder {
             name: self.name,
             charge_amount: self.charge_amount,
             description: self.description,
+            invoice_description: self.invoice_description,
         })
     }
 }
@@ -197,6 +220,7 @@ impl ::std::fmt::Debug for SendAgreementPaymentRequestInputBuilder {
         formatter.field("name", &self.name);
         formatter.field("charge_amount", &self.charge_amount);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
+        formatter.field("invoice_description", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }

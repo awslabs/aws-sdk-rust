@@ -31,6 +31,9 @@ pub mod authorize_vpc_endpoint_access;
 /// Types for the `CancelDomainConfigChange` operation.
 pub mod cancel_domain_config_change;
 
+/// Types for the `CancelIngestionJob` operation.
+pub mod cancel_ingestion_job;
+
 /// Types for the `CancelServiceSoftwareUpdate` operation.
 pub mod cancel_service_software_update;
 
@@ -45,6 +48,12 @@ pub mod create_domain;
 
 /// Types for the `CreateIndex` operation.
 pub mod create_index;
+
+/// Types for the `CreateIngestionJob` operation.
+pub mod create_ingestion_job;
+
+/// Types for the `CreateIngestionStream` operation.
+pub mod create_ingestion_stream;
 
 /// Types for the `CreateOutboundConnection` operation.
 pub mod create_outbound_connection;
@@ -72,6 +81,9 @@ pub mod delete_inbound_connection;
 
 /// Types for the `DeleteIndex` operation.
 pub mod delete_index;
+
+/// Types for the `DeleteIngestionStream` operation.
+pub mod delete_ingestion_stream;
 
 /// Types for the `DeleteOutboundConnection` operation.
 pub mod delete_outbound_connection;
@@ -175,6 +187,12 @@ pub mod get_domain_maintenance_status;
 /// Types for the `GetIndex` operation.
 pub mod get_index;
 
+/// Types for the `GetIngestionJob` operation.
+pub mod get_ingestion_job;
+
+/// Types for the `GetIngestionStream` operation.
+pub mod get_ingestion_stream;
+
 /// Types for the `GetMigration` operation.
 pub mod get_migration;
 
@@ -210,6 +228,12 @@ pub mod list_domain_names;
 
 /// Types for the `ListDomainsForPackage` operation.
 pub mod list_domains_for_package;
+
+/// Types for the `ListIngestionJobs` operation.
+pub mod list_ingestion_jobs;
+
+/// Types for the `ListIngestionStreams` operation.
+pub mod list_ingestion_streams;
 
 /// Types for the `ListInsights` operation.
 pub mod list_insights;

@@ -14,7 +14,7 @@ impl super::Client {
     ///   - [`stream_identifier(String)`](crate::operation::create_stream::CreateStreamOutput::stream_identifier): <p>The ID of the created stream.</p>
     ///   - [`arn(String)`](crate::operation::create_stream::CreateStreamOutput::arn): <p>The ARN of the created stream.</p>
     ///   - [`status(StreamStatus)`](crate::operation::create_stream::CreateStreamOutput::status): <p>The status of the created stream.</p>
-    ///   - [`creation_time(DateTime)`](crate::operation::create_stream::CreateStreamOutput::creation_time): <p>The time when created the stream.</p>
+    ///   - [`creation_time(DateTime)`](crate::operation::create_stream::CreateStreamOutput::creation_time): <p>The time when Aurora DSQL created the stream.</p>
     ///   - [`ordering(StreamOrdering)`](crate::operation::create_stream::CreateStreamOutput::ordering): <p>The ordering mode of the created stream.</p>
     ///   - [`format(StreamFormat)`](crate::operation::create_stream::CreateStreamOutput::format): <p>The format of the created stream records.</p>
     /// - On failure, responds with [`SdkError<CreateStreamError>`](crate::operation::create_stream::CreateStreamError)

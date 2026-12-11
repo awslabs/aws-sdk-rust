@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-endusermessaging = "1.11.0"
+//! aws-sdk-endusermessaging = "1.12.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -152,14 +152,14 @@ pub use config::Config;
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`CreateBrandProfile`](crate::operation::create_brand_profile) operation has
-/// a [`Client::create_brand_profile`], function which returns a builder for that operation.
+/// For example, the [`CreateAgreementAcceptance`](crate::operation::create_agreement_acceptance) operation has
+/// a [`Client::create_agreement_acceptance`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.create_brand_profile()
-///     .brand_profile_name("example")
+/// let result = client.create_agreement_acceptance()
+///     .agreement_name("example")
 ///     .send()
 ///     .await;
 /// ```

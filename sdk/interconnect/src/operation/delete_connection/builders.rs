@@ -22,7 +22,7 @@ impl crate::operation::delete_connection::builders::DeleteConnectionInputBuilder
 }
 /// Fluent builder constructing a request to `DeleteConnection`.
 ///
-/// <p>Deletes an existing Connection with the supplied identifier.</p>
+/// <p>Deletes an existing <code>Connection</code> with the supplied identifier.</p>
 /// <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <code>Connection</code> will cease to exist.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteConnectionFluentBuilder {

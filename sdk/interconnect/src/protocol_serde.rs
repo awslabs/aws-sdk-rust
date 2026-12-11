@@ -27,13 +27,19 @@ pub(crate) mod shape_get_connection;
 
 pub(crate) mod shape_get_environment;
 
+pub(crate) mod shape_get_partner_availability_search;
+
 pub(crate) mod shape_list_attach_points;
 
 pub(crate) mod shape_list_connections;
 
 pub(crate) mod shape_list_environments;
 
+pub(crate) mod shape_list_partner_availability_searches;
+
 pub(crate) mod shape_list_tags_for_resource;
+
+pub(crate) mod shape_start_partner_availability_search;
 
 pub(crate) mod shape_tag_resource;
 
@@ -45,6 +51,8 @@ pub(crate) mod shape_accept_connection_proposal_input;
 
 pub(crate) mod shape_access_denied_exception;
 
+pub(crate) mod shape_conflict_exception;
+
 pub(crate) mod shape_create_connection_input;
 
 pub(crate) mod shape_delete_connection_input;
@@ -54,6 +62,8 @@ pub(crate) mod shape_describe_connection_proposal_input;
 pub(crate) mod shape_get_connection_input;
 
 pub(crate) mod shape_get_environment_input;
+
+pub(crate) mod shape_get_partner_availability_search_input;
 
 pub(crate) mod shape_interconnect_client_exception;
 
@@ -67,11 +77,15 @@ pub(crate) mod shape_list_connections_input;
 
 pub(crate) mod shape_list_environments_input;
 
+pub(crate) mod shape_list_partner_availability_searches_input;
+
 pub(crate) mod shape_list_tags_for_resource_input;
 
 pub(crate) mod shape_resource_not_found_exception;
 
 pub(crate) mod shape_service_quota_exceeded_exception;
+
+pub(crate) mod shape_start_partner_availability_search_input;
 
 pub(crate) mod shape_tag_resource_input;
 
@@ -80,6 +94,8 @@ pub(crate) mod shape_throttling_exception;
 pub(crate) mod shape_untag_resource_input;
 
 pub(crate) mod shape_update_connection_input;
+
+pub(crate) mod shape_address;
 
 pub(crate) mod shape_attach_point;
 
@@ -93,6 +109,12 @@ pub(crate) mod shape_environment;
 
 pub(crate) mod shape_environment_list;
 
+pub(crate) mod shape_partner_availability_search_metadata;
+
+pub(crate) mod shape_partner_availability_search_result_list;
+
+pub(crate) mod shape_partner_availability_search_summary_list;
+
 pub(crate) mod shape_provider;
 
 pub(crate) mod shape_remote_account_identifier;
@@ -105,4 +127,12 @@ pub(crate) mod shape_bandwidths;
 
 pub(crate) mod shape_connection_summary;
 
+pub(crate) mod shape_partner_availability_search_result;
+
+pub(crate) mod shape_partner_availability_search_summary;
+
 pub(crate) mod shape_bandwidth_list;
+
+pub(crate) mod shape_estimated_installation_time;
+
+pub(crate) mod shape_port_type_list;

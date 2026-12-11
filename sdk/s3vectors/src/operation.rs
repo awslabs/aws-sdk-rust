@@ -25,6 +25,9 @@ pub mod get_index;
 /// Types for the `GetVectorBucket` operation.
 pub mod get_vector_bucket;
 
+/// Types for the `GetVectorBucketLogging` operation.
+pub mod get_vector_bucket_logging;
+
 /// Types for the `GetVectorBucketPolicy` operation.
 pub mod get_vector_bucket_policy;
 
@@ -45,6 +48,9 @@ pub mod list_vectors;
 
 /// Types for the `PutVectorBucketDefaultIndexMode` operation.
 pub mod put_vector_bucket_default_index_mode;
+
+/// Types for the `PutVectorBucketLogging` operation.
+pub mod put_vector_bucket_logging;
 
 /// Types for the `PutVectorBucketPolicy` operation.
 pub mod put_vector_bucket_policy;

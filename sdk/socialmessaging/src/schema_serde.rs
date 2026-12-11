@@ -41,6 +41,10 @@ pub(crate) mod shape_delete_whats_app_message_template_input_input;
 
 pub(crate) mod shape_delete_whats_app_message_template_output_output;
 
+pub(crate) mod shape_delete_whats_app_username_input_input;
+
+pub(crate) mod shape_delete_whats_app_username_output_output;
+
 pub(crate) mod shape_dependency_exception;
 
 pub(crate) mod shape_deprecate_whats_app_flow_input_input;
@@ -125,6 +129,10 @@ pub(crate) mod shape_list_whats_app_template_library_input_input;
 
 pub(crate) mod shape_list_whats_app_template_library_output_output;
 
+pub(crate) mod shape_list_whats_app_username_suggestions_input_input;
+
+pub(crate) mod shape_list_whats_app_username_suggestions_output_output;
+
 pub(crate) mod shape_meta_flow_application_info;
 
 pub(crate) mod shape_meta_flow_asset;
@@ -206,6 +214,10 @@ pub(crate) mod shape_update_whats_app_flow_output_output;
 pub(crate) mod shape_update_whats_app_message_template_input_input;
 
 pub(crate) mod shape_update_whats_app_message_template_output_output;
+
+pub(crate) mod shape_update_whats_app_username_input_input;
+
+pub(crate) mod shape_update_whats_app_username_output_output;
 
 pub(crate) mod shape_validation_exception;
 

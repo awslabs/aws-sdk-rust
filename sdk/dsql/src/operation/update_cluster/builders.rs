@@ -22,7 +22,8 @@ impl crate::operation::update_cluster::builders::UpdateClusterInputBuilder {
 }
 /// Fluent builder constructing a request to `UpdateCluster`.
 ///
-/// <p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.</p><note>
+/// <p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set the witness Region and peer clusters of a multi-Region cluster.</p><note>
+/// <p><i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster is in the <code>PENDING_SETUP</code> state. After peering completes, <i>UpdateCluster</i> rejects any request that includes <i>multiRegionProperties</i>. To use a different witness Region or peer clusters, create a new multi-Region cluster.</p>
 /// <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p>
 /// </note>
 /// <p><b>Required permissions</b></p>
@@ -32,6 +33,15 @@ impl crate::operation::update_cluster::builders::UpdateClusterInputBuilder {
 /// </dt>
 /// <dd>
 /// <p>Permission to update a DSQL cluster.</p>
+/// <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code></p>
+/// </dd>
+/// </dl>
+/// <dl>
+/// <dt>
+/// dsql:UpdateClusterRecoveryConfiguration
+/// </dt>
+/// <dd>
+/// <p>With this permission, you can set the cluster's recovery period. You need this permission when you specify <code>recoveryPeriodInDays</code>.</p>
 /// <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code></p>
 /// </dd>
 /// </dl>
@@ -256,6 +266,20 @@ impl UpdateClusterFluentBuilder {
     /// <p>The new multi-Region cluster configuration settings to be applied during an update operation.</p>
     pub fn get_multi_region_properties(&self) -> &::std::option::Option<crate::types::MultiRegionProperties> {
         self.inner.get_multi_region_properties()
+    }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub fn recovery_period_in_days(mut self, input: i32) -> Self {
+        self.inner = self.inner.recovery_period_in_days(input);
+        self
+    }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub fn set_recovery_period_in_days(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.inner = self.inner.set_recovery_period_in_days(input);
+        self
+    }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub fn get_recovery_period_in_days(&self) -> &::std::option::Option<i32> {
+        self.inner.get_recovery_period_in_days()
     }
     ///
     /// Appends an item to `metricGroups`.

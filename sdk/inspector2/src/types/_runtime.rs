@@ -32,6 +32,7 @@
 ///     Runtime::Nodejs20X => { /* ... */ },
 ///     Runtime::Nodejs22X => { /* ... */ },
 ///     Runtime::Nodejs24X => { /* ... */ },
+///     Runtime::Nodejs26X => { /* ... */ },
 ///     Runtime::Python310 => { /* ... */ },
 ///     Runtime::Python311 => { /* ... */ },
 ///     Runtime::Python312 => { /* ... */ },
@@ -113,6 +114,8 @@ pub enum Runtime {
     #[allow(missing_docs)] // documentation missing in model
     Nodejs24X,
     #[allow(missing_docs)] // documentation missing in model
+    Nodejs26X,
+    #[allow(missing_docs)] // documentation missing in model
     Python310,
     #[allow(missing_docs)] // documentation missing in model
     Python311,
@@ -163,6 +166,7 @@ impl ::std::convert::From<&str> for Runtime {
             "NODEJS_20_X" => Runtime::Nodejs20X,
             "NODEJS_22_X" => Runtime::Nodejs22X,
             "NODEJS_24_X" => Runtime::Nodejs24X,
+            "NODEJS_26_X" => Runtime::Nodejs26X,
             "PYTHON_3_10" => Runtime::Python310,
             "PYTHON_3_11" => Runtime::Python311,
             "PYTHON_3_12" => Runtime::Python312,
@@ -210,6 +214,7 @@ impl Runtime {
             Runtime::Nodejs20X => "NODEJS_20_X",
             Runtime::Nodejs22X => "NODEJS_22_X",
             Runtime::Nodejs24X => "NODEJS_24_X",
+            Runtime::Nodejs26X => "NODEJS_26_X",
             Runtime::Python310 => "PYTHON_3_10",
             Runtime::Python311 => "PYTHON_3_11",
             Runtime::Python312 => "PYTHON_3_12",
@@ -248,6 +253,7 @@ impl Runtime {
             "NODEJS_20_X",
             "NODEJS_22_X",
             "NODEJS_24_X",
+            "NODEJS_26_X",
             "PYTHON_3_10",
             "PYTHON_3_11",
             "PYTHON_3_12",
@@ -303,6 +309,7 @@ impl ::std::fmt::Display for Runtime {
             Runtime::Nodejs20X => write!(f, "NODEJS_20_X"),
             Runtime::Nodejs22X => write!(f, "NODEJS_22_X"),
             Runtime::Nodejs24X => write!(f, "NODEJS_24_X"),
+            Runtime::Nodejs26X => write!(f, "NODEJS_26_X"),
             Runtime::Python310 => write!(f, "PYTHON_3_10"),
             Runtime::Python311 => write!(f, "PYTHON_3_11"),
             Runtime::Python312 => write!(f, "PYTHON_3_12"),

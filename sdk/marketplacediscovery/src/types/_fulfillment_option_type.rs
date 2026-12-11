@@ -14,13 +14,17 @@
 /// match fulfillmentoptiontype {
 ///     FulfillmentOptionType::AmazonMachineImage => { /* ... */ },
 ///     FulfillmentOptionType::Api => { /* ... */ },
+///     FulfillmentOptionType::AwsVpcSseConnect => { /* ... */ },
 ///     FulfillmentOptionType::CloudformationTemplate => { /* ... */ },
 ///     FulfillmentOptionType::Container => { /* ... */ },
+///     FulfillmentOptionType::DataAsAService => { /* ... */ },
 ///     FulfillmentOptionType::DataExchange => { /* ... */ },
 ///     FulfillmentOptionType::Ec2ImageBuilderComponent => { /* ... */ },
+///     FulfillmentOptionType::EcrPublic => { /* ... */ },
 ///     FulfillmentOptionType::EksAddOn => { /* ... */ },
 ///     FulfillmentOptionType::Helm => { /* ... */ },
 ///     FulfillmentOptionType::ProfessionalServices => { /* ... */ },
+///     FulfillmentOptionType::RtbModule => { /* ... */ },
 ///     FulfillmentOptionType::Saas => { /* ... */ },
 ///     FulfillmentOptionType::SagemakerAlgorithm => { /* ... */ },
 ///     FulfillmentOptionType::SagemakerModel => { /* ... */ },
@@ -46,7 +50,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// <p>The type of a fulfillment option, which is how you deploy or access the product. This field has one of the following values:</p> <dl> <dt>AMAZON_MACHINE_IMAGE</dt> <dd> <p>An Amazon Machine Image (AMI) that you launch on Amazon EC2.</p> </dd> <dt>API</dt> <dd> <p>An API that you call, such as an agent, a guardrail, a knowledge base, or a Model Context Protocol (MCP) server.</p> </dd> <dt>CLOUDFORMATION_TEMPLATE</dt> <dd> <p>An AWS CloudFormation template that you deploy.</p> </dd> <dt>CONTAINER</dt> <dd> <p>A container image.</p> </dd> <dt>DATA_EXCHANGE</dt> <dd> <p>A data set that you access through AWS Data Exchange.</p> </dd> <dt>EC2_IMAGE_BUILDER_COMPONENT</dt> <dd> <p>An EC2 Image Builder component.</p> </dd> <dt>EKS_ADD_ON</dt> <dd> <p>An Amazon EKS add-on.</p> </dd> <dt>HELM</dt> <dd> <p>A Helm chart.</p> </dd> <dt>PROFESSIONAL_SERVICES</dt> <dd> <p>A professional service that the seller delivers to you.</p> </dd> <dt>SAAS</dt> <dd> <p>A Software as a Service (SaaS) product that you access through the seller's website.</p> </dd> <dt>SAGEMAKER_ALGORITHM</dt> <dd> <p>An Amazon SageMaker algorithm.</p> </dd> <dt>SAGEMAKER_MODEL</dt> <dd> <p>An Amazon SageMaker model.</p> </dd> </dl>
+/// <p>The type of a fulfillment option, which is how you deploy or access the product. This field has one of the following values:</p> <dl> <dt>AMAZON_MACHINE_IMAGE</dt> <dd> <p>An Amazon Machine Image (AMI) that you launch on Amazon EC2.</p> </dd> <dt>API</dt> <dd> <p>An API that you call, such as an agent, a guardrail, a knowledge base, or a Model Context Protocol (MCP) server.</p> </dd> <dt>AWS_VPC_SSE_CONNECT</dt> <dd> <p>An AWS VPC SSE Connect fulfillment option.</p> </dd> <dt>CLOUDFORMATION_TEMPLATE</dt> <dd> <p>An AWS CloudFormation template that you deploy.</p> </dd> <dt>CONTAINER</dt> <dd> <p>A container image.</p> </dd> <dt>DATA_AS_A_SERVICE</dt> <dd> <p>A Data as a Service fulfillment option.</p> </dd> <dt>DATA_EXCHANGE</dt> <dd> <p>A data set that you access through AWS Data Exchange.</p> </dd> <dt>EC2_IMAGE_BUILDER_COMPONENT</dt> <dd> <p>An EC2 Image Builder component.</p> </dd> <dt>ECR_PUBLIC</dt> <dd> <p>An Amazon Elastic Container Registry (Amazon ECR) Public fulfillment option.</p> </dd> <dt>EKS_ADD_ON</dt> <dd> <p>An Amazon EKS add-on.</p> </dd> <dt>HELM</dt> <dd> <p>A Helm chart.</p> </dd> <dt>PROFESSIONAL_SERVICES</dt> <dd> <p>A professional service that the seller delivers to you.</p> </dd> <dt>RTB_MODULE</dt> <dd> <p>An AWS RTB Fabric Module fulfillment option.</p> </dd> <dt>SAAS</dt> <dd> <p>A Software as a Service (SaaS) product that you access through the seller's website.</p> </dd> <dt>SAGEMAKER_ALGORITHM</dt> <dd> <p>An Amazon SageMaker algorithm.</p> </dd> <dt>SAGEMAKER_MODEL</dt> <dd> <p>An Amazon SageMaker model.</p> </dd> </dl>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
@@ -57,19 +61,27 @@ pub enum FulfillmentOptionType {
     #[allow(missing_docs)] // documentation missing in model
     Api,
     #[allow(missing_docs)] // documentation missing in model
+    AwsVpcSseConnect,
+    #[allow(missing_docs)] // documentation missing in model
     CloudformationTemplate,
     #[allow(missing_docs)] // documentation missing in model
     Container,
     #[allow(missing_docs)] // documentation missing in model
+    DataAsAService,
+    #[allow(missing_docs)] // documentation missing in model
     DataExchange,
     #[allow(missing_docs)] // documentation missing in model
     Ec2ImageBuilderComponent,
+    #[allow(missing_docs)] // documentation missing in model
+    EcrPublic,
     #[allow(missing_docs)] // documentation missing in model
     EksAddOn,
     #[allow(missing_docs)] // documentation missing in model
     Helm,
     #[allow(missing_docs)] // documentation missing in model
     ProfessionalServices,
+    #[allow(missing_docs)] // documentation missing in model
+    RtbModule,
     #[allow(missing_docs)] // documentation missing in model
     Saas,
     #[allow(missing_docs)] // documentation missing in model
@@ -85,13 +97,17 @@ impl ::std::convert::From<&str> for FulfillmentOptionType {
         match s {
             "AMAZON_MACHINE_IMAGE" => FulfillmentOptionType::AmazonMachineImage,
             "API" => FulfillmentOptionType::Api,
+            "AWS_VPC_SSE_CONNECT" => FulfillmentOptionType::AwsVpcSseConnect,
             "CLOUDFORMATION_TEMPLATE" => FulfillmentOptionType::CloudformationTemplate,
             "CONTAINER" => FulfillmentOptionType::Container,
+            "DATA_AS_A_SERVICE" => FulfillmentOptionType::DataAsAService,
             "DATA_EXCHANGE" => FulfillmentOptionType::DataExchange,
             "EC2_IMAGE_BUILDER_COMPONENT" => FulfillmentOptionType::Ec2ImageBuilderComponent,
+            "ECR_PUBLIC" => FulfillmentOptionType::EcrPublic,
             "EKS_ADD_ON" => FulfillmentOptionType::EksAddOn,
             "HELM" => FulfillmentOptionType::Helm,
             "PROFESSIONAL_SERVICES" => FulfillmentOptionType::ProfessionalServices,
+            "RTB_MODULE" => FulfillmentOptionType::RtbModule,
             "SAAS" => FulfillmentOptionType::Saas,
             "SAGEMAKER_ALGORITHM" => FulfillmentOptionType::SagemakerAlgorithm,
             "SAGEMAKER_MODEL" => FulfillmentOptionType::SagemakerModel,
@@ -112,13 +128,17 @@ impl FulfillmentOptionType {
         match self {
             FulfillmentOptionType::AmazonMachineImage => "AMAZON_MACHINE_IMAGE",
             FulfillmentOptionType::Api => "API",
+            FulfillmentOptionType::AwsVpcSseConnect => "AWS_VPC_SSE_CONNECT",
             FulfillmentOptionType::CloudformationTemplate => "CLOUDFORMATION_TEMPLATE",
             FulfillmentOptionType::Container => "CONTAINER",
+            FulfillmentOptionType::DataAsAService => "DATA_AS_A_SERVICE",
             FulfillmentOptionType::DataExchange => "DATA_EXCHANGE",
             FulfillmentOptionType::Ec2ImageBuilderComponent => "EC2_IMAGE_BUILDER_COMPONENT",
+            FulfillmentOptionType::EcrPublic => "ECR_PUBLIC",
             FulfillmentOptionType::EksAddOn => "EKS_ADD_ON",
             FulfillmentOptionType::Helm => "HELM",
             FulfillmentOptionType::ProfessionalServices => "PROFESSIONAL_SERVICES",
+            FulfillmentOptionType::RtbModule => "RTB_MODULE",
             FulfillmentOptionType::Saas => "SAAS",
             FulfillmentOptionType::SagemakerAlgorithm => "SAGEMAKER_ALGORITHM",
             FulfillmentOptionType::SagemakerModel => "SAGEMAKER_MODEL",
@@ -130,13 +150,17 @@ impl FulfillmentOptionType {
         &[
             "AMAZON_MACHINE_IMAGE",
             "API",
+            "AWS_VPC_SSE_CONNECT",
             "CLOUDFORMATION_TEMPLATE",
             "CONTAINER",
+            "DATA_AS_A_SERVICE",
             "DATA_EXCHANGE",
             "EC2_IMAGE_BUILDER_COMPONENT",
+            "ECR_PUBLIC",
             "EKS_ADD_ON",
             "HELM",
             "PROFESSIONAL_SERVICES",
+            "RTB_MODULE",
             "SAAS",
             "SAGEMAKER_ALGORITHM",
             "SAGEMAKER_MODEL",
@@ -165,13 +189,17 @@ impl ::std::fmt::Display for FulfillmentOptionType {
         match self {
             FulfillmentOptionType::AmazonMachineImage => write!(f, "AMAZON_MACHINE_IMAGE"),
             FulfillmentOptionType::Api => write!(f, "API"),
+            FulfillmentOptionType::AwsVpcSseConnect => write!(f, "AWS_VPC_SSE_CONNECT"),
             FulfillmentOptionType::CloudformationTemplate => write!(f, "CLOUDFORMATION_TEMPLATE"),
             FulfillmentOptionType::Container => write!(f, "CONTAINER"),
+            FulfillmentOptionType::DataAsAService => write!(f, "DATA_AS_A_SERVICE"),
             FulfillmentOptionType::DataExchange => write!(f, "DATA_EXCHANGE"),
             FulfillmentOptionType::Ec2ImageBuilderComponent => write!(f, "EC2_IMAGE_BUILDER_COMPONENT"),
+            FulfillmentOptionType::EcrPublic => write!(f, "ECR_PUBLIC"),
             FulfillmentOptionType::EksAddOn => write!(f, "EKS_ADD_ON"),
             FulfillmentOptionType::Helm => write!(f, "HELM"),
             FulfillmentOptionType::ProfessionalServices => write!(f, "PROFESSIONAL_SERVICES"),
+            FulfillmentOptionType::RtbModule => write!(f, "RTB_MODULE"),
             FulfillmentOptionType::Saas => write!(f, "SAAS"),
             FulfillmentOptionType::SagemakerAlgorithm => write!(f, "SAGEMAKER_ALGORITHM"),
             FulfillmentOptionType::SagemakerModel => write!(f, "SAGEMAKER_MODEL"),

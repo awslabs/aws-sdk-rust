@@ -120,6 +120,46 @@ static FULFILLMENTOPTION_MEMBER_SAGEMAKERMODELFULFILLMENTOPTION: ::aws_smithy_sc
     "sageMakerModelFulfillmentOption",
     11,
 );
+static FULFILLMENTOPTION_MEMBER_RTBMODULEFULFILLMENTOPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#FulfillmentOption$rtbModuleFulfillmentOption",
+        "com.amazonaws.marketplacediscovery",
+        "FulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "rtbModuleFulfillmentOption",
+    12,
+);
+static FULFILLMENTOPTION_MEMBER_ECRPUBLICFULFILLMENTOPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#FulfillmentOption$ecrPublicFulfillmentOption",
+        "com.amazonaws.marketplacediscovery",
+        "FulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ecrPublicFulfillmentOption",
+    13,
+);
+static FULFILLMENTOPTION_MEMBER_DATAASASERVICEFULFILLMENTOPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#FulfillmentOption$dataAsAServiceFulfillmentOption",
+        "com.amazonaws.marketplacediscovery",
+        "FulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "dataAsAServiceFulfillmentOption",
+    14,
+);
+static FULFILLMENTOPTION_MEMBER_AWSVPCSSECONNECTFULFILLMENTOPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#FulfillmentOption$awsVpcSseConnectFulfillmentOption",
+        "com.amazonaws.marketplacediscovery",
+        "FulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "awsVpcSseConnectFulfillmentOption",
+    15,
+);
 static FULFILLMENTOPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacediscovery#FulfillmentOption",
@@ -140,6 +180,10 @@ static FULFILLMENTOPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &FULFILLMENTOPTION_MEMBER_SAASFULFILLMENTOPTION,
         &FULFILLMENTOPTION_MEMBER_SAGEMAKERALGORITHMFULFILLMENTOPTION,
         &FULFILLMENTOPTION_MEMBER_SAGEMAKERMODELFULFILLMENTOPTION,
+        &FULFILLMENTOPTION_MEMBER_RTBMODULEFULFILLMENTOPTION,
+        &FULFILLMENTOPTION_MEMBER_ECRPUBLICFULFILLMENTOPTION,
+        &FULFILLMENTOPTION_MEMBER_DATAASASERVICEFULFILLMENTOPTION,
+        &FULFILLMENTOPTION_MEMBER_AWSVPCSSECONNECTFULFILLMENTOPTION,
     ],
 );
 impl crate::types::FulfillmentOption {
@@ -193,6 +237,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Fulfillmen
             Self::SageMakerModelFulfillmentOption(val) => {
                 ser.write_struct(&FULFILLMENTOPTION_MEMBER_SAGEMAKERMODELFULFILLMENTOPTION, val)?;
             }
+            Self::RtbModuleFulfillmentOption(val) => {
+                ser.write_struct(&FULFILLMENTOPTION_MEMBER_RTBMODULEFULFILLMENTOPTION, val)?;
+            }
+            Self::EcrPublicFulfillmentOption(val) => {
+                ser.write_struct(&FULFILLMENTOPTION_MEMBER_ECRPUBLICFULFILLMENTOPTION, val)?;
+            }
+            Self::DataAsAServiceFulfillmentOption(val) => {
+                ser.write_struct(&FULFILLMENTOPTION_MEMBER_DATAASASERVICEFULFILLMENTOPTION, val)?;
+            }
+            Self::AwsVpcSseConnectFulfillmentOption(val) => {
+                ser.write_struct(&FULFILLMENTOPTION_MEMBER_AWSVPCSSECONNECTFULFILLMENTOPTION, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -228,6 +284,10 @@ impl crate::types::FulfillmentOption {
                 Some(9) => Self::SaasFulfillmentOption(crate::types::SaasFulfillmentOption::deserialize(deser)?),
                 Some(10) => Self::SageMakerAlgorithmFulfillmentOption(crate::types::SageMakerAlgorithmFulfillmentOption::deserialize(deser)?),
                 Some(11) => Self::SageMakerModelFulfillmentOption(crate::types::SageMakerModelFulfillmentOption::deserialize(deser)?),
+                Some(12) => Self::RtbModuleFulfillmentOption(crate::types::RtbModuleFulfillmentOption::deserialize(deser)?),
+                Some(13) => Self::EcrPublicFulfillmentOption(crate::types::EcrPublicFulfillmentOption::deserialize(deser)?),
+                Some(14) => Self::DataAsAServiceFulfillmentOption(crate::types::DataAsAServiceFulfillmentOption::deserialize(deser)?),
+                Some(15) => Self::AwsVpcSseConnectFulfillmentOption(crate::types::AwsVpcSseConnectFulfillmentOption::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

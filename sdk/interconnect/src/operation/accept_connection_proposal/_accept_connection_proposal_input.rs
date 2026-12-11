@@ -3,7 +3,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct AcceptConnectionProposalInput {
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     pub attach_point: ::std::option::Option<crate::types::AttachPoint>,
     /// <p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p>
     /// <p>The details of this request can be described using with <code>DescribeConnectionProposal</code>.</p>
@@ -16,7 +16,7 @@ pub struct AcceptConnectionProposalInput {
     pub client_token: ::std::option::Option<::std::string::String>,
 }
 impl AcceptConnectionProposalInput {
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     pub fn attach_point(&self) -> ::std::option::Option<&crate::types::AttachPoint> {
         self.attach_point.as_ref()
     }
@@ -67,18 +67,18 @@ pub struct AcceptConnectionProposalInputBuilder {
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
 }
 impl AcceptConnectionProposalInputBuilder {
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     /// This field is required.
     pub fn attach_point(mut self, input: crate::types::AttachPoint) -> Self {
         self.attach_point = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     pub fn set_attach_point(mut self, input: ::std::option::Option<crate::types::AttachPoint>) -> Self {
         self.attach_point = input;
         self
     }
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     pub fn get_attach_point(&self) -> &::std::option::Option<crate::types::AttachPoint> {
         &self.attach_point
     }

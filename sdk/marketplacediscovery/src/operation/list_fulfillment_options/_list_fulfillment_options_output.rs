@@ -4,7 +4,7 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListFulfillmentOptionsOutput {
     /// <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p>
-    /// <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p>
+    /// <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p>
     /// <ul>
     /// <li>
     /// <p><b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p></li>
@@ -85,7 +85,7 @@ pub struct ListFulfillmentOptionsOutput {
 }
 impl ListFulfillmentOptionsOutput {
     /// <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p>
-    /// <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p>
+    /// <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p>
     /// <ul>
     /// <li>
     /// <p><b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p></li>
@@ -193,7 +193,7 @@ pub struct ListFulfillmentOptionsOutputBuilder {
 }
 impl ListFulfillmentOptionsOutputBuilder {
     /// <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p>
-    /// <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p>
+    /// <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p>
     /// <ul>
     /// <li>
     /// <p><b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p></li>
@@ -270,7 +270,7 @@ impl ListFulfillmentOptionsOutputBuilder {
         self
     }
     /// <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p>
-    /// <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p>
+    /// <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p>
     /// <ul>
     /// <li>
     /// <p><b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p></li>
@@ -347,7 +347,7 @@ impl ListFulfillmentOptionsOutputBuilder {
         self
     }
     /// <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p>
-    /// <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p>
+    /// <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p>
     /// <ul>
     /// <li>
     /// <p><b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p></li>

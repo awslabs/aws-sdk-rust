@@ -29,6 +29,16 @@ pub(crate) fn reflens_list_environments_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_partner_availability_searches_output_output_next_token(
+    input: &crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_attach_points_output_output_attach_points(
     input: crate::operation::list_attach_points::ListAttachPointsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::AttachPointDescriptor>> {
@@ -47,5 +57,12 @@ pub(crate) fn lens_list_environments_output_output_environments(
     input: crate::operation::list_environments::ListEnvironmentsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::Environment>> {
     let input = input.environments;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_partner_availability_searches_output_output_items(
+    input: crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PartnerAvailabilitySearchSummary>> {
+    let input = input.items;
     ::std::option::Option::Some(input)
 }

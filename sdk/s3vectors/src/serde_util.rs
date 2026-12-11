@@ -158,6 +158,18 @@ pub(crate) fn get_vector_bucket_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_vector_bucket_logging_output_output_correct_errors(
+    mut builder: crate::operation::get_vector_bucket_logging::builders::GetVectorBucketLoggingOutputBuilder,
+) -> crate::operation::get_vector_bucket_logging::builders::GetVectorBucketLoggingOutputBuilder {
+    if builder.vector_bucket_logging_status.is_none() {
+        builder.vector_bucket_logging_status = {
+            let builder = crate::types::builders::VectorBucketLoggingStatusBuilder::default();
+            Some(builder.build())
+        }
+    }
+    builder
+}
+
 pub(crate) fn get_vectors_output_output_correct_errors(
     mut builder: crate::operation::get_vectors::builders::GetVectorsOutputBuilder,
 ) -> crate::operation::get_vectors::builders::GetVectorsOutputBuilder {

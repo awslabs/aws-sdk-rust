@@ -19,6 +19,9 @@ pub mod get_connection;
 /// Types for the `GetEnvironment` operation.
 pub mod get_environment;
 
+/// Types for the `GetPartnerAvailabilitySearch` operation.
+pub mod get_partner_availability_search;
+
 /// Types for the `ListAttachPoints` operation.
 pub mod list_attach_points;
 
@@ -28,8 +31,14 @@ pub mod list_connections;
 /// Types for the `ListEnvironments` operation.
 pub mod list_environments;
 
+/// Types for the `ListPartnerAvailabilitySearches` operation.
+pub mod list_partner_availability_searches;
+
 /// Types for the `ListTagsForResource` operation.
 pub mod list_tags_for_resource;
+
+/// Types for the `StartPartnerAvailabilitySearch` operation.
+pub mod start_partner_availability_search;
 
 /// Types for the `TagResource` operation.
 pub mod tag_resource;

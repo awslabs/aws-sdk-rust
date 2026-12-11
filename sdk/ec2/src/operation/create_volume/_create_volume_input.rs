@@ -100,6 +100,8 @@ pub struct CreateVolumeInput {
     pub throughput: ::std::option::Option<i32>,
     /// <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
+    /// <p>Reserved for future use.</p>
+    pub volume_placement: ::std::option::Option<crate::types::VolumePlacement>,
     /// <p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as <i>volume initialization</i>. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.</p>
     /// <p>This parameter is supported only for volumes created from snapshots. Omit this parameter if:</p>
     /// <ul>
@@ -256,6 +258,10 @@ impl CreateVolumeInput {
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
+    /// <p>Reserved for future use.</p>
+    pub fn volume_placement(&self) -> ::std::option::Option<&crate::types::VolumePlacement> {
+        self.volume_placement.as_ref()
+    }
     /// <p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as <i>volume initialization</i>. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.</p>
     /// <p>This parameter is supported only for volumes created from snapshots. Omit this parameter if:</p>
     /// <ul>
@@ -320,6 +326,7 @@ pub struct CreateVolumeInputBuilder {
     pub(crate) multi_attach_enabled: ::std::option::Option<bool>,
     pub(crate) throughput: ::std::option::Option<i32>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) volume_placement: ::std::option::Option<crate::types::VolumePlacement>,
     pub(crate) volume_initialization_rate: ::std::option::Option<i32>,
     pub(crate) operator: ::std::option::Option<crate::types::OperatorRequest>,
     pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationRequest>,
@@ -728,6 +735,20 @@ impl CreateVolumeInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// <p>Reserved for future use.</p>
+    pub fn volume_placement(mut self, input: crate::types::VolumePlacement) -> Self {
+        self.volume_placement = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn set_volume_placement(mut self, input: ::std::option::Option<crate::types::VolumePlacement>) -> Self {
+        self.volume_placement = input;
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn get_volume_placement(&self) -> &::std::option::Option<crate::types::VolumePlacement> {
+        &self.volume_placement
+    }
     /// <p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as <i>volume initialization</i>. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.</p>
     /// <p>This parameter is supported only for volumes created from snapshots. Omit this parameter if:</p>
     /// <ul>
@@ -876,6 +897,7 @@ impl CreateVolumeInputBuilder {
             multi_attach_enabled: self.multi_attach_enabled,
             throughput: self.throughput,
             client_token: self.client_token,
+            volume_placement: self.volume_placement,
             volume_initialization_rate: self.volume_initialization_rate,
             operator: self.operator,
             multi_availability_zone_configuration: self.multi_availability_zone_configuration,

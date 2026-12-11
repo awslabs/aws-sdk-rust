@@ -10,6 +10,17 @@ static GETCLUSTERINPUT_MEMBER_IDENTIFIER: ::aws_smithy_schema::Schema<'static> =
     0,
 )
 .with_http_label();
+static GETCLUSTERINPUT_MEMBER_INCLUDE_DELETED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterInput$includeDeleted",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "includeDeleted",
+    1,
+)
+.with_http_query("include-deleted");
 static GETCLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql.synthetic#GetClusterInput",
@@ -17,7 +28,7 @@ static GETCLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smit
         "GetClusterInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&GETCLUSTERINPUT_MEMBER_IDENTIFIER],
+    &[&GETCLUSTERINPUT_MEMBER_IDENTIFIER, &GETCLUSTERINPUT_MEMBER_INCLUDE_DELETED],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("GET", "/cluster/{identifier}", None))
 .with_no_body_members()
@@ -39,6 +50,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_cl
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.identifier {
             ser.write_string(&GETCLUSTERINPUT_MEMBER_IDENTIFIER, val)?;
+        }
+        if let Some(ref val) = self.include_deleted {
+            ser.write_boolean(&GETCLUSTERINPUT_MEMBER_INCLUDE_DELETED, *val)?;
         }
         Ok(())
     }
@@ -62,6 +76,13 @@ impl crate::operation::get_cluster::builders::GetClusterInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.identifier = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.include_deleted = Some(deser.read_boolean(member)?);
                     }
                 }
                 _ => {}

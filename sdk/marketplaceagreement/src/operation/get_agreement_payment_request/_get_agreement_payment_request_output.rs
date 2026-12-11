@@ -29,12 +29,16 @@ pub struct GetAgreementPaymentRequestOutput {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The detailed description of the payment request, if provided.</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub invoice_description: ::std::option::Option<::std::string::String>,
     /// <p>The unique identifier of the charge created after the payment request is approved. This field is only present for approved payment requests and follows the pattern <code>ch-\[a-zA-Z0-9\]+</code>.</p>
     pub charge_id: ::std::option::Option<::std::string::String>,
     /// <p>The amount charged or to be charged to the buyer.</p>
     pub charge_amount: ::std::option::Option<::std::string::String>,
     /// <p>The currency code for the charge amount.</p>
     pub currency_code: ::std::option::Option<::std::string::String>,
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub invoice_id: ::std::option::Option<::std::string::String>,
     /// <p>The date and time when the payment request was created.</p>
     pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The date and time when the payment request was last updated.</p>
@@ -80,6 +84,10 @@ impl GetAgreementPaymentRequestOutput {
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn invoice_description(&self) -> ::std::option::Option<&str> {
+        self.invoice_description.as_deref()
+    }
     /// <p>The unique identifier of the charge created after the payment request is approved. This field is only present for approved payment requests and follows the pattern <code>ch-\[a-zA-Z0-9\]+</code>.</p>
     pub fn charge_id(&self) -> ::std::option::Option<&str> {
         self.charge_id.as_deref()
@@ -91,6 +99,10 @@ impl GetAgreementPaymentRequestOutput {
     /// <p>The currency code for the charge amount.</p>
     pub fn currency_code(&self) -> ::std::option::Option<&str> {
         self.currency_code.as_deref()
+    }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn invoice_id(&self) -> ::std::option::Option<&str> {
+        self.invoice_id.as_deref()
     }
     /// <p>The date and time when the payment request was created.</p>
     pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
@@ -110,9 +122,11 @@ impl ::std::fmt::Debug for GetAgreementPaymentRequestOutput {
         formatter.field("status_message", &self.status_message);
         formatter.field("name", &self.name);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
+        formatter.field("invoice_description", &"*** Sensitive Data Redacted ***");
         formatter.field("charge_id", &self.charge_id);
         formatter.field("charge_amount", &self.charge_amount);
         formatter.field("currency_code", &self.currency_code);
+        formatter.field("invoice_id", &self.invoice_id);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.field("_request_id", &self._request_id);
@@ -141,9 +155,11 @@ pub struct GetAgreementPaymentRequestOutputBuilder {
     pub(crate) status_message: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) invoice_description: ::std::option::Option<::std::string::String>,
     pub(crate) charge_id: ::std::option::Option<::std::string::String>,
     pub(crate) charge_amount: ::std::option::Option<::std::string::String>,
     pub(crate) currency_code: ::std::option::Option<::std::string::String>,
+    pub(crate) invoice_id: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
@@ -275,6 +291,20 @@ impl GetAgreementPaymentRequestOutputBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn invoice_description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.invoice_description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn set_invoice_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.invoice_description = input;
+        self
+    }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn get_invoice_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.invoice_description
+    }
     /// <p>The unique identifier of the charge created after the payment request is approved. This field is only present for approved payment requests and follows the pattern <code>ch-\[a-zA-Z0-9\]+</code>.</p>
     pub fn charge_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.charge_id = ::std::option::Option::Some(input.into());
@@ -316,6 +346,20 @@ impl GetAgreementPaymentRequestOutputBuilder {
     /// <p>The currency code for the charge amount.</p>
     pub fn get_currency_code(&self) -> &::std::option::Option<::std::string::String> {
         &self.currency_code
+    }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn invoice_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.invoice_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn set_invoice_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.invoice_id = input;
+        self
+    }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn get_invoice_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.invoice_id
     }
     /// <p>The date and time when the payment request was created.</p>
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
@@ -363,9 +407,11 @@ impl GetAgreementPaymentRequestOutputBuilder {
             status_message: self.status_message,
             name: self.name,
             description: self.description,
+            invoice_description: self.invoice_description,
             charge_id: self.charge_id,
             charge_amount: self.charge_amount,
             currency_code: self.currency_code,
+            invoice_id: self.invoice_id,
             created_at: self.created_at,
             updated_at: self.updated_at,
             _request_id: self._request_id,
@@ -381,9 +427,11 @@ impl ::std::fmt::Debug for GetAgreementPaymentRequestOutputBuilder {
         formatter.field("status_message", &self.status_message);
         formatter.field("name", &self.name);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
+        formatter.field("invoice_description", &"*** Sensitive Data Redacted ***");
         formatter.field("charge_id", &self.charge_id);
         formatter.field("charge_amount", &self.charge_amount);
         formatter.field("currency_code", &self.currency_code);
+        formatter.field("invoice_id", &self.invoice_id);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.field("_request_id", &self._request_id);

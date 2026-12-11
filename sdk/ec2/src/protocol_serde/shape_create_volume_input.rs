@@ -88,34 +88,39 @@ pub fn ser_create_volume_input_input_input(
         scope_28.string(var_29);
     }
     #[allow(unused_mut)]
-    let mut scope_30 = writer.prefix("VolumeInitializationRate");
-    if let Some(var_31) = &input.volume_initialization_rate {
-        scope_30.number(
+    let mut scope_30 = writer.prefix("VolumePlacement");
+    if let Some(var_31) = &input.volume_placement {
+        crate::protocol_serde::shape_volume_placement::ser_volume_placement(scope_30, var_31)?;
+    }
+    #[allow(unused_mut)]
+    let mut scope_32 = writer.prefix("VolumeInitializationRate");
+    if let Some(var_33) = &input.volume_initialization_rate {
+        scope_32.number(
             #[allow(clippy::useless_conversion)]
-            ::aws_smithy_types::Number::NegInt((*var_31).into()),
+            ::aws_smithy_types::Number::NegInt((*var_33).into()),
         );
     }
     #[allow(unused_mut)]
-    let mut scope_32 = writer.prefix("Operator");
-    if let Some(var_33) = &input.operator {
-        crate::protocol_serde::shape_operator_request::ser_operator_request(scope_32, var_33)?;
+    let mut scope_34 = writer.prefix("Operator");
+    if let Some(var_35) = &input.operator {
+        crate::protocol_serde::shape_operator_request::ser_operator_request(scope_34, var_35)?;
     }
     #[allow(unused_mut)]
-    let mut scope_34 = writer.prefix("MultiAvailabilityZoneConfiguration");
-    if let Some(var_35) = &input.multi_availability_zone_configuration {
+    let mut scope_36 = writer.prefix("MultiAvailabilityZoneConfiguration");
+    if let Some(var_37) = &input.multi_availability_zone_configuration {
         crate::protocol_serde::shape_multi_availability_zone_volume_configuration_request::ser_multi_availability_zone_volume_configuration_request(
-            scope_34, var_35,
+            scope_36, var_37,
         )?;
     }
     #[allow(unused_mut)]
-    let mut scope_36 = writer.prefix("TrimOnAttach");
-    if let Some(var_37) = &input.trim_on_attach {
-        scope_36.string(var_37.as_str());
+    let mut scope_38 = writer.prefix("TrimOnAttach");
+    if let Some(var_39) = &input.trim_on_attach {
+        scope_38.string(var_39.as_str());
     }
     #[allow(unused_mut)]
-    let mut scope_38 = writer.prefix("DryRun");
-    if let Some(var_39) = &input.dry_run {
-        scope_38.boolean(*var_39);
+    let mut scope_40 = writer.prefix("DryRun");
+    if let Some(var_41) = &input.dry_run {
+        scope_40.boolean(*var_41);
     }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))

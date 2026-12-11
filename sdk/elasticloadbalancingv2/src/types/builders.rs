@@ -91,6 +91,8 @@ pub use crate::types::_host_header_rewrite_config::HostHeaderRewriteConfigBuilde
 
 pub use crate::types::_url_rewrite_config::UrlRewriteConfigBuilder;
 
+pub use crate::types::_quic_cid_encryption::QuicCidEncryptionBuilder;
+
 pub use crate::types::_capacity_reservation_status::CapacityReservationStatusBuilder;
 
 pub use crate::types::_target_health::TargetHealthBuilder;

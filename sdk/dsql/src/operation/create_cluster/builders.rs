@@ -62,6 +62,26 @@ impl crate::operation::create_cluster::builders::CreateClusterInputBuilder {
 /// </ul>
 /// </dd>
 /// <dt>
+/// dsql:UpdateClusterRecoveryConfiguration
+/// </dt>
+/// <dd>
+/// <p>With this permission, you can set the cluster's recovery period. You need this permission in the following cases:</p>
+/// <ul>
+/// <li>
+/// <p>You create an empty cluster and specify <code>recoveryPeriodInDays</code>.</p></li>
+/// <li>
+/// <p>You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify <code>recoveryPeriodInDays</code>, the new cluster copies the source cluster's recovery period.</p></li>
+/// </ul>
+/// <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code></p>
+/// </dd>
+/// <dt>
+/// dsql:CreateClusterFromSource
+/// </dt>
+/// <dd>
+/// <p>With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify <code>source</code>.</p>
+/// <p>Resources: exact ARN of the source cluster</p>
+/// </dd>
+/// <dt>
 /// dsql:PutWitnessRegion
 /// </dt>
 /// <dd>
@@ -253,22 +273,59 @@ impl CreateClusterFluentBuilder {
     pub fn get_policy(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_policy()
     }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    pub fn recovery_period_in_days(mut self, input: i32) -> Self {
+        self.inner = self.inner.recovery_period_in_days(input);
+        self
+    }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    pub fn set_recovery_period_in_days(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.inner = self.inner.set_recovery_period_in_days(input);
+        self
+    }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    pub fn get_recovery_period_in_days(&self) -> &::std::option::Option<i32> {
+        self.inner.get_recovery_period_in_days()
+    }
+    /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
+    /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
+    pub fn source(mut self, input: crate::types::ClusterSource) -> Self {
+        self.inner = self.inner.source(input);
+        self
+    }
+    /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
+    /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
+    pub fn set_source(mut self, input: ::std::option::Option<crate::types::ClusterSource>) -> Self {
+        self.inner = self.inner.set_source(input);
+        self
+    }
+    /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
+    /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
+    pub fn get_source(&self) -> &::std::option::Option<crate::types::ClusterSource> {
+        self.inner.get_source()
+    }
     ///
     /// Appends an item to `metricGroups`.
     ///
     /// To override the contents of this collection use [`set_metric_groups`](Self::set_metric_groups).
     ///
-    /// <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
+    /// <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
     pub fn metric_groups(mut self, input: crate::types::MetricGroupRequest) -> Self {
         self.inner = self.inner.metric_groups(input);
         self
     }
-    /// <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
+    /// <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
     pub fn set_metric_groups(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupRequest>>) -> Self {
         self.inner = self.inner.set_metric_groups(input);
         self
     }
-    /// <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
+    /// <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
     pub fn get_metric_groups(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MetricGroupRequest>> {
         self.inner.get_metric_groups()
     }

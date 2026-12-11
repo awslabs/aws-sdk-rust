@@ -5,11 +5,15 @@ pub use crate::types::_connection::Connection;
 
 pub use crate::types::_provider::Provider;
 
+pub use crate::types::_address::Address;
+
 pub use crate::types::_connection_state::ConnectionState;
 
 pub use crate::types::_remote_account_identifier::RemoteAccountIdentifier;
 
 pub use crate::types::_environment::Environment;
+
+pub use crate::types::_partner_availability_search_metadata::PartnerAvailabilitySearchMetadata;
 
 pub use crate::types::_attach_point_descriptor::AttachPointDescriptor;
 
@@ -21,7 +25,19 @@ pub use crate::types::_bandwidths::Bandwidths;
 
 pub use crate::types::_remote_account_identifier_type::RemoteAccountIdentifierType;
 
+pub use crate::types::_partner_availability_search_summary::PartnerAvailabilitySearchSummary;
+
+pub use crate::types::_search_status::SearchStatus;
+
+pub use crate::types::_partner_availability_search_result::PartnerAvailabilitySearchResult;
+
 pub use crate::types::_attach_point_type::AttachPointType;
+
+pub use crate::types::_estimated_installation_time::EstimatedInstallationTime;
+
+pub use crate::types::_estimated_installation_time_unit::EstimatedInstallationTimeUnit;
+
+mod _address;
 
 mod _attach_point;
 
@@ -41,11 +57,23 @@ mod _environment;
 
 mod _environment_state;
 
+mod _estimated_installation_time;
+
+mod _estimated_installation_time_unit;
+
+mod _partner_availability_search_metadata;
+
+mod _partner_availability_search_result;
+
+mod _partner_availability_search_summary;
+
 mod _provider;
 
 mod _remote_account_identifier;
 
 mod _remote_account_identifier_type;
+
+mod _search_status;
 
 /// Builders
 pub mod builders;

@@ -39,6 +39,10 @@ pub(crate) mod shape_get_output_vector;
 
 pub(crate) mod shape_get_vector_bucket_input_input;
 
+pub(crate) mod shape_get_vector_bucket_logging_input_input;
+
+pub(crate) mod shape_get_vector_bucket_logging_output_output;
+
 pub(crate) mod shape_get_vector_bucket_output_output;
 
 pub(crate) mod shape_get_vector_bucket_policy_input_input;
@@ -81,6 +85,8 @@ pub(crate) mod shape_list_vectors_input_input;
 
 pub(crate) mod shape_list_vectors_output_output;
 
+pub(crate) mod shape_logging_enabled;
+
 pub(crate) mod shape_metadata_configuration;
 
 pub(crate) mod shape_metadata_configuration_add;
@@ -89,11 +95,17 @@ pub(crate) mod shape_metadata_configuration_delete;
 
 pub(crate) mod shape_not_found_exception;
 
+pub(crate) mod shape_partitioned_prefix;
+
 pub(crate) mod shape_put_input_vector;
 
 pub(crate) mod shape_put_vector_bucket_default_index_mode_input_input;
 
 pub(crate) mod shape_put_vector_bucket_default_index_mode_output_output;
+
+pub(crate) mod shape_put_vector_bucket_logging_input_input;
+
+pub(crate) mod shape_put_vector_bucket_logging_output_output;
 
 pub(crate) mod shape_put_vector_bucket_policy_input_input;
 
@@ -123,6 +135,8 @@ pub(crate) mod shape_tag_resource_input_input;
 
 pub(crate) mod shape_tag_resource_output_output;
 
+pub(crate) mod shape_target_object_key_format;
+
 pub(crate) mod shape_text_search_configuration;
 
 pub(crate) mod shape_text_search_configuration_key;
@@ -146,6 +160,8 @@ pub(crate) mod shape_validation_exception;
 pub(crate) mod shape_validation_exception_field;
 
 pub(crate) mod shape_vector_bucket;
+
+pub(crate) mod shape_vector_bucket_logging_status;
 
 pub(crate) mod shape_vector_bucket_summary;
 

@@ -7,6 +7,7 @@ pub struct ListListingAttributesOutput {
     /// <p>The locale of the returned content. See <code>Locale</code> for details.</p>
     pub locale: ::std::option::Option<::std::string::String>,
     /// <p>The requested attributes. Each entry contains one attribute type.</p>
+    /// <p>The order of attribute types in this list is not guaranteed.</p>
     pub listing_attributes: ::std::vec::Vec<crate::types::ListingAttributeResults>,
     /// <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
@@ -18,6 +19,7 @@ impl ListListingAttributesOutput {
         self.locale.as_deref()
     }
     /// <p>The requested attributes. Each entry contains one attribute type.</p>
+    /// <p>The order of attribute types in this list is not guaranteed.</p>
     pub fn listing_attributes(&self) -> &[crate::types::ListingAttributeResults] {
         use std::ops::Deref;
         self.listing_attributes.deref()
@@ -68,6 +70,7 @@ impl ListListingAttributesOutputBuilder {
     /// To override the contents of this collection use [`set_listing_attributes`](Self::set_listing_attributes).
     ///
     /// <p>The requested attributes. Each entry contains one attribute type.</p>
+    /// <p>The order of attribute types in this list is not guaranteed.</p>
     pub fn listing_attributes(mut self, input: crate::types::ListingAttributeResults) -> Self {
         let mut v = self.listing_attributes.unwrap_or_default();
         v.push(input);
@@ -75,11 +78,13 @@ impl ListListingAttributesOutputBuilder {
         self
     }
     /// <p>The requested attributes. Each entry contains one attribute type.</p>
+    /// <p>The order of attribute types in this list is not guaranteed.</p>
     pub fn set_listing_attributes(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ListingAttributeResults>>) -> Self {
         self.listing_attributes = input;
         self
     }
     /// <p>The requested attributes. Each entry contains one attribute type.</p>
+    /// <p>The order of attribute types in this list is not guaranteed.</p>
     pub fn get_listing_attributes(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ListingAttributeResults>> {
         &self.listing_attributes
     }

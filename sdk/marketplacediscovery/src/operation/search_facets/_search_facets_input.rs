@@ -9,7 +9,87 @@ pub struct SearchFacetsInput {
     pub search_text: ::std::option::Option<::std::string::String>,
     /// <p>Filters to apply before retrieving facets. A result must match every filter. Within one filter, a result matches if it has any of the values.</p>
     pub filters: ::std::option::Option<::std::vec::Vec<crate::types::SearchFilter>>,
-    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>
+    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p>
+    /// <dl>
+    /// <dt>
+    /// AVERAGE_CUSTOMER_RATING
+    /// </dt>
+    /// <dd>
+    /// <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// CERTIFICATES
+    /// </dt>
+    /// <dd>
+    /// <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// DEPLOYED_ON_AWS
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p>
+    /// </dd>
+    /// <dt>
+    /// FULFILLMENT_OPTION_TYPE
+    /// </dt>
+    /// <dd>
+    /// <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// NUMBER_OF_PRODUCTS
+    /// </dt>
+    /// <dd>
+    /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_MODEL
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_UNIT
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PUBLISHER
+    /// </dt>
+    /// <dd>
+    /// <p>Publisher identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SELLER_ENGAGEMENT
+    /// </dt>
+    /// <dd>
+    /// <p><code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION_CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// TRUST_CENTER
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p>
+    /// </dd>
+    /// </dl>
     pub facet_types: ::std::option::Option<::std::vec::Vec<crate::types::SearchFacetType>>,
     /// <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
@@ -29,7 +109,87 @@ impl SearchFacetsInput {
     pub fn filters(&self) -> &[crate::types::SearchFilter] {
         self.filters.as_deref().unwrap_or_default()
     }
-    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>
+    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p>
+    /// <dl>
+    /// <dt>
+    /// AVERAGE_CUSTOMER_RATING
+    /// </dt>
+    /// <dd>
+    /// <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// CERTIFICATES
+    /// </dt>
+    /// <dd>
+    /// <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// DEPLOYED_ON_AWS
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p>
+    /// </dd>
+    /// <dt>
+    /// FULFILLMENT_OPTION_TYPE
+    /// </dt>
+    /// <dd>
+    /// <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// NUMBER_OF_PRODUCTS
+    /// </dt>
+    /// <dd>
+    /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_MODEL
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_UNIT
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PUBLISHER
+    /// </dt>
+    /// <dd>
+    /// <p>Publisher identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SELLER_ENGAGEMENT
+    /// </dt>
+    /// <dd>
+    /// <p><code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION_CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// TRUST_CENTER
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p>
+    /// </dd>
+    /// </dl>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.facet_types.is_none()`.
     pub fn facet_types(&self) -> &[crate::types::SearchFacetType] {
@@ -110,19 +270,259 @@ impl SearchFacetsInputBuilder {
     ///
     /// To override the contents of this collection use [`set_facet_types`](Self::set_facet_types).
     ///
-    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>
+    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p>
+    /// <dl>
+    /// <dt>
+    /// AVERAGE_CUSTOMER_RATING
+    /// </dt>
+    /// <dd>
+    /// <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// CERTIFICATES
+    /// </dt>
+    /// <dd>
+    /// <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// DEPLOYED_ON_AWS
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p>
+    /// </dd>
+    /// <dt>
+    /// FULFILLMENT_OPTION_TYPE
+    /// </dt>
+    /// <dd>
+    /// <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// NUMBER_OF_PRODUCTS
+    /// </dt>
+    /// <dd>
+    /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_MODEL
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_UNIT
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PUBLISHER
+    /// </dt>
+    /// <dd>
+    /// <p>Publisher identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SELLER_ENGAGEMENT
+    /// </dt>
+    /// <dd>
+    /// <p><code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION_CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// TRUST_CENTER
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p>
+    /// </dd>
+    /// </dl>
     pub fn facet_types(mut self, input: crate::types::SearchFacetType) -> Self {
         let mut v = self.facet_types.unwrap_or_default();
         v.push(input);
         self.facet_types = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>
+    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p>
+    /// <dl>
+    /// <dt>
+    /// AVERAGE_CUSTOMER_RATING
+    /// </dt>
+    /// <dd>
+    /// <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// CERTIFICATES
+    /// </dt>
+    /// <dd>
+    /// <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// DEPLOYED_ON_AWS
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p>
+    /// </dd>
+    /// <dt>
+    /// FULFILLMENT_OPTION_TYPE
+    /// </dt>
+    /// <dd>
+    /// <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// NUMBER_OF_PRODUCTS
+    /// </dt>
+    /// <dd>
+    /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_MODEL
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_UNIT
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PUBLISHER
+    /// </dt>
+    /// <dd>
+    /// <p>Publisher identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SELLER_ENGAGEMENT
+    /// </dt>
+    /// <dd>
+    /// <p><code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION_CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// TRUST_CENTER
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p>
+    /// </dd>
+    /// </dl>
     pub fn set_facet_types(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::SearchFacetType>>) -> Self {
         self.facet_types = input;
         self
     }
-    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>
+    /// <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p>
+    /// <dl>
+    /// <dt>
+    /// AVERAGE_CUSTOMER_RATING
+    /// </dt>
+    /// <dd>
+    /// <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// CERTIFICATES
+    /// </dt>
+    /// <dd>
+    /// <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// DEPLOYED_ON_AWS
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p>
+    /// </dd>
+    /// <dt>
+    /// FULFILLMENT_OPTION_TYPE
+    /// </dt>
+    /// <dd>
+    /// <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// NUMBER_OF_PRODUCTS
+    /// </dt>
+    /// <dd>
+    /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_MODEL
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PRICING_UNIT
+    /// </dt>
+    /// <dd>
+    /// <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// PUBLISHER
+    /// </dt>
+    /// <dd>
+    /// <p>Publisher identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SELLER_ENGAGEMENT
+    /// </dt>
+    /// <dd>
+    /// <p><code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// SPECIALIZATION_CATEGORY
+    /// </dt>
+    /// <dd>
+    /// <p>Specialization category identifiers.</p>
+    /// </dd>
+    /// <dt>
+    /// TRUST_CENTER
+    /// </dt>
+    /// <dd>
+    /// <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p>
+    /// </dd>
+    /// </dl>
     pub fn get_facet_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SearchFacetType>> {
         &self.facet_types
     }
