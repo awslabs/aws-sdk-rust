@@ -4,6 +4,30 @@ pub use ::aws_types::request_id::RequestId;
 /// Types for the `AssociateCollector` operation.
 pub mod associate_collector;
 
+/// Types for the `BatchDeletePentests` operation.
+pub mod batch_delete_pentests;
+
+/// Types for the `BatchGetPentestFindings` operation.
+pub mod batch_get_pentest_findings;
+
+/// Types for the `BatchGetPentestJobTasks` operation.
+pub mod batch_get_pentest_job_tasks;
+
+/// Types for the `BatchGetPentestJobs` operation.
+pub mod batch_get_pentest_jobs;
+
+/// Types for the `BatchGetPentestThreatModelRuns` operation.
+pub mod batch_get_pentest_threat_model_runs;
+
+/// Types for the `BatchGetPentestThreats` operation.
+pub mod batch_get_pentest_threats;
+
+/// Types for the `BatchGetPentests` operation.
+pub mod batch_get_pentests;
+
+/// Types for the `BatchGetTargetDomains` operation.
+pub mod batch_get_target_domains;
+
 /// Types for the `CreateCodeFinding` operation.
 pub mod create_code_finding;
 
@@ -22,11 +46,17 @@ pub mod create_integration;
 /// Types for the `CreatePackageDecision` operation.
 pub mod create_package_decision;
 
+/// Types for the `CreatePentest` operation.
+pub mod create_pentest;
+
 /// Types for the `CreateSupplyChainPolicy` operation.
 pub mod create_supply_chain_policy;
 
 /// Types for the `CreateSupplyChainPolicyException` operation.
 pub mod create_supply_chain_policy_exception;
+
+/// Types for the `CreateTargetDomain` operation.
+pub mod create_target_domain;
 
 /// Types for the `DeleteCollector` operation.
 pub mod delete_collector;
@@ -42,6 +72,9 @@ pub mod delete_supply_chain_policy;
 
 /// Types for the `DeleteSupplyChainPolicyException` operation.
 pub mod delete_supply_chain_policy_exception;
+
+/// Types for the `DeleteTargetDomain` operation.
+pub mod delete_target_domain;
 
 /// Types for the `DisassociateCollector` operation.
 pub mod disassociate_collector;
@@ -121,6 +154,33 @@ pub mod list_integrations;
 /// Types for the `ListPackageDecisions` operation.
 pub mod list_package_decisions;
 
+/// Types for the `ListPentestActorMessages` operation.
+pub mod list_pentest_actor_messages;
+
+/// Types for the `ListPentestDiscoveredEndpoints` operation.
+pub mod list_pentest_discovered_endpoints;
+
+/// Types for the `ListPentestFindings` operation.
+pub mod list_pentest_findings;
+
+/// Types for the `ListPentestIntegratedResources` operation.
+pub mod list_pentest_integrated_resources;
+
+/// Types for the `ListPentestJobTasks` operation.
+pub mod list_pentest_job_tasks;
+
+/// Types for the `ListPentestJobs` operation.
+pub mod list_pentest_jobs;
+
+/// Types for the `ListPentestThreatModelRuns` operation.
+pub mod list_pentest_threat_model_runs;
+
+/// Types for the `ListPentestThreats` operation.
+pub mod list_pentest_threats;
+
+/// Types for the `ListPentests` operation.
+pub mod list_pentests;
+
 /// Types for the `ListSupplyChainPolicies` operation.
 pub mod list_supply_chain_policies;
 
@@ -130,11 +190,29 @@ pub mod list_supply_chain_policy_exceptions;
 /// Types for the `ListTagsForResource` operation.
 pub mod list_tags_for_resource;
 
+/// Types for the `ListTargetDomains` operation.
+pub mod list_target_domains;
+
 /// Types for the `PutResourcePolicy` operation.
 pub mod put_resource_policy;
 
 /// Types for the `StartIntegrationAuthorization` operation.
 pub mod start_integration_authorization;
+
+/// Types for the `StartPentestCodeRemediation` operation.
+pub mod start_pentest_code_remediation;
+
+/// Types for the `StartPentestJob` operation.
+pub mod start_pentest_job;
+
+/// Types for the `StartPentestThreatModelRun` operation.
+pub mod start_pentest_threat_model_run;
+
+/// Types for the `StopPentestJob` operation.
+pub mod stop_pentest_job;
+
+/// Types for the `StopPentestThreatModelRun` operation.
+pub mod stop_pentest_threat_model_run;
 
 /// Types for the `TagResource` operation.
 pub mod tag_resource;
@@ -151,8 +229,23 @@ pub mod update_environment;
 /// Types for the `UpdateIntegration` operation.
 pub mod update_integration;
 
+/// Types for the `UpdatePentest` operation.
+pub mod update_pentest;
+
+/// Types for the `UpdatePentestFinding` operation.
+pub mod update_pentest_finding;
+
+/// Types for the `UpdatePentestIntegratedResources` operation.
+pub mod update_pentest_integrated_resources;
+
 /// Types for the `UpdateSupplyChainPolicy` operation.
 pub mod update_supply_chain_policy;
 
 /// Types for the `UpdateSupplyChainPolicyException` operation.
 pub mod update_supply_chain_policy_exception;
+
+/// Types for the `UpdateTargetDomain` operation.
+pub mod update_target_domain;
+
+/// Types for the `VerifyTargetDomain` operation.
+pub mod verify_target_domain;

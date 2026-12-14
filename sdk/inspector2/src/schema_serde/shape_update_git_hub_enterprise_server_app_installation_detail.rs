@@ -8,7 +8,8 @@ static UPDATEGITHUBENTERPRISESERVERAPPINSTALLATIONDETAIL_MEMBER_CODE: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "code",
     0,
-);
+)
+.with_sensitive();
 static UPDATEGITHUBENTERPRISESERVERAPPINSTALLATIONDETAIL_MEMBER_INSTALLATION_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -30,7 +31,8 @@ static UPDATEGITHUBENTERPRISESERVERAPPINSTALLATIONDETAIL_MEMBER_STATE_TOKEN: ::a
         ::aws_smithy_schema::ShapeType::String,
         "stateToken",
         2,
-    );
+    )
+    .with_sensitive();
 static UPDATEGITHUBENTERPRISESERVERAPPINSTALLATIONDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2#UpdateGitHubEnterpriseServerAppInstallationDetail",

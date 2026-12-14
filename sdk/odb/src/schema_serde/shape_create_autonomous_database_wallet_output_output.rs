@@ -10,7 +10,8 @@ static CREATEAUTONOMOUSDATABASEWALLETOUTPUT_MEMBER_AUTONOMOUS_DATABASE_WALLET_FI
         "autonomousDatabaseWalletFile",
         0,
     )
-    .with_media_type("application/zip");
+    .with_media_type("application/zip")
+    .with_sensitive();
 static CREATEAUTONOMOUSDATABASEWALLETOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.odb.synthetic#CreateAutonomousDatabaseWalletOutput",

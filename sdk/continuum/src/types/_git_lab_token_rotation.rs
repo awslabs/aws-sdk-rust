@@ -36,15 +36,15 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// How a GitLab integration's access token is rotated.
+/// <p>How a GitLab integration's access token is rotated.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum GitLabTokenRotation {
-    /// Continuum rotates the token before it expires.
+    /// <p>Continuum rotates the token before it expires.</p>
     Automatic,
-    /// The token is not rotated and stops working at its expiry.
+    /// <p>The token is not rotated and stops working at its expiry.</p>
     None,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

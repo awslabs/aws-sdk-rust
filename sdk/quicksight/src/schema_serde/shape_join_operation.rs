@@ -44,7 +44,8 @@ static JOINOPERATION_MEMBER_ON_CLAUSE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "OnClause",
     4,
-);
+)
+.with_sensitive();
 static JOINOPERATION_MEMBER_LEFT_OPERAND_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#JoinOperation$LeftOperandProperties",

@@ -28,7 +28,8 @@ static CREATEEVENTTRIGGEROUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static CREATEEVENTTRIGGEROUTPUT_MEMBER_EVENT_TRIGGER_CONDITIONS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -50,6 +51,7 @@ static CREATEEVENTTRIGGEROUTPUT_MEMBER_EVENT_TRIGGER_CONDITIONS: ::aws_smithy_sc
     "EventTriggerConditions",
     3,
 )
+.with_sensitive()
 .with_list_member(&CREATEEVENTTRIGGEROUTPUT_MEMBER_EVENT_TRIGGER_CONDITIONS_MEMBER);
 static CREATEEVENTTRIGGEROUTPUT_MEMBER_SEGMENT_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

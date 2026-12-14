@@ -4,7 +4,8 @@ static VIEWCONTENT_MEMBER_INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "InputSchema",
     0,
-);
+)
+.with_sensitive();
 static VIEWCONTENT_MEMBER_TEMPLATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#ViewContent$Template", "com.amazonaws.connect", "ViewContent"),
     ::aws_smithy_schema::ShapeType::String,
@@ -16,7 +17,8 @@ static VIEWCONTENT_MEMBER_ACTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static VIEWCONTENT_MEMBER_ACTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#ViewContent$Actions", "com.amazonaws.connect", "ViewContent"),
     ::aws_smithy_schema::ShapeType::List,

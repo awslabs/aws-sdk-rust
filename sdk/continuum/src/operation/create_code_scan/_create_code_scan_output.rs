@@ -3,12 +3,12 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreateCodeScanOutput {
-    /// The scan run this request created, or the scan run a previous request with the same clientToken already accepted.
+    /// <p>The scan.</p>
     pub scan: ::std::option::Option<crate::types::CodeScanSummary>,
     _request_id: Option<String>,
 }
 impl CreateCodeScanOutput {
-    /// The scan run this request created, or the scan run a previous request with the same clientToken already accepted.
+    /// <p>The scan.</p>
     pub fn scan(&self) -> ::std::option::Option<&crate::types::CodeScanSummary> {
         self.scan.as_ref()
     }
@@ -33,18 +33,18 @@ pub struct CreateCodeScanOutputBuilder {
     _request_id: Option<String>,
 }
 impl CreateCodeScanOutputBuilder {
-    /// The scan run this request created, or the scan run a previous request with the same clientToken already accepted.
+    /// <p>The scan.</p>
     /// This field is required.
     pub fn scan(mut self, input: crate::types::CodeScanSummary) -> Self {
         self.scan = ::std::option::Option::Some(input);
         self
     }
-    /// The scan run this request created, or the scan run a previous request with the same clientToken already accepted.
+    /// <p>The scan.</p>
     pub fn set_scan(mut self, input: ::std::option::Option<crate::types::CodeScanSummary>) -> Self {
         self.scan = input;
         self
     }
-    /// The scan run this request created, or the scan run a previous request with the same clientToken already accepted.
+    /// <p>The scan.</p>
     pub fn get_scan(&self) -> &::std::option::Option<crate::types::CodeScanSummary> {
         &self.scan
     }

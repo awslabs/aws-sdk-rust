@@ -20,7 +20,8 @@ static ACTIVATEEMAILCONTACTINPUT_MEMBER_CODE: ::aws_smithy_schema::Schema<'stati
     "code",
     1,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static ACTIVATEEMAILCONTACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.notificationscontacts.synthetic#ActivateEmailContactInput",

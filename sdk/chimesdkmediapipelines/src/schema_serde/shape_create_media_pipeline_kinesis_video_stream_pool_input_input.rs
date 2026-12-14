@@ -31,7 +31,8 @@ static CREATEMEDIAPIPELINEKINESISVIDEOSTREAMPOOLINPUT_MEMBER_CLIENT_REQUEST_TOKE
         ::aws_smithy_schema::ShapeType::String,
         "ClientRequestToken",
         2,
-    );
+    )
+    .with_sensitive();
 static CREATEMEDIAPIPELINEKINESISVIDEOSTREAMPOOLINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

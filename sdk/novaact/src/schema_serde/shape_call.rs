@@ -10,7 +10,8 @@ static CALL_MEMBER_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Document,
     "input",
     1,
-);
+)
+.with_sensitive();
 static CALL_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.novaact#Call$name", "com.amazonaws.novaact", "Call"),
     ::aws_smithy_schema::ShapeType::String,

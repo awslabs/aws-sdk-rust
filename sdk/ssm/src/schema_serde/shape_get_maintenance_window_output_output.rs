@@ -28,7 +28,8 @@ static GETMAINTENANCEWINDOWOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static GETMAINTENANCEWINDOWOUTPUT_MEMBER_START_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#GetMaintenanceWindowOutput$StartDate",

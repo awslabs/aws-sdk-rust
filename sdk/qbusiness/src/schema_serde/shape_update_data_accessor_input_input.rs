@@ -61,7 +61,8 @@ static UPDATEDATAACCESSORINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     4,
-);
+)
+.with_sensitive();
 static UPDATEDATAACCESSORINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qbusiness.synthetic#UpdateDataAccessorInput",

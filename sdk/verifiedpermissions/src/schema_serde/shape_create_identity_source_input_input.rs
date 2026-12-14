@@ -38,7 +38,8 @@ static CREATEIDENTITYSOURCEINPUT_MEMBER_PRINCIPAL_ENTITY_TYPE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "principalEntityType",
     3,
-);
+)
+.with_sensitive();
 static CREATEIDENTITYSOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#CreateIdentitySourceInput",

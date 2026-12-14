@@ -8,7 +8,8 @@ static OPTIMIZEDPROMPTSTREAM_MEMBER_OPTIMIZEDPROMPTEVENT: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Structure,
     "optimizedPromptEvent",
     0,
-);
+)
+.with_sensitive();
 static OPTIMIZEDPROMPTSTREAM_MEMBER_ANALYZEPROMPTEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OptimizedPromptStream$analyzePromptEvent",
@@ -18,7 +19,8 @@ static OPTIMIZEDPROMPTSTREAM_MEMBER_ANALYZEPROMPTEVENT: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "analyzePromptEvent",
     1,
-);
+)
+.with_sensitive();
 static OPTIMIZEDPROMPTSTREAM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OptimizedPromptStream",

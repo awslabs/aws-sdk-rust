@@ -40,7 +40,8 @@ static SERVICETEMPLATE_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     4,
-);
+)
+.with_sensitive();
 static SERVICETEMPLATE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServiceTemplate$description",
@@ -50,7 +51,8 @@ static SERVICETEMPLATE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static SERVICETEMPLATE_MEMBER_RECOMMENDED_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServiceTemplate$recommendedVersion",

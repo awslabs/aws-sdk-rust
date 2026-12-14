@@ -58,7 +58,8 @@ static CREATEPROVISIONINGPROFILEOUTPUT_MEMBER_CLAIM_CERTIFICATE: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "ClaimCertificate",
     5,
-);
+)
+.with_sensitive();
 static CREATEPROVISIONINGPROFILEOUTPUT_MEMBER_CLAIM_CERTIFICATE_PRIVATE_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -69,7 +70,8 @@ static CREATEPROVISIONINGPROFILEOUTPUT_MEMBER_CLAIM_CERTIFICATE_PRIVATE_KEY: ::a
         ::aws_smithy_schema::ShapeType::String,
         "ClaimCertificatePrivateKey",
         6,
-    );
+    )
+    .with_sensitive();
 static CREATEPROVISIONINGPROFILEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateProvisioningProfileOutput",

@@ -51,18 +51,37 @@ impl std::cmp::PartialEq for CryptoMode {
 #[cfg(not(all(aws_sdk_unstable, feature = "__rustls")))]
 impl Eq for CryptoMode {}
 
+#[cfg(any(feature = "rustls-aws-lc", feature = "rustls-aws-lc-fips"))]
+fn with_mlkem1024(mut provider: CryptoProvider) -> CryptoProvider {
+    use rustls::crypto::aws_lc_rs::kx_group::MLKEM1024;
+
+    if !provider
+        .kx_groups
+        .iter()
+        .any(|group| group.name() == MLKEM1024.name())
+    {
+        provider.kx_groups.push(MLKEM1024);
+    }
+    provider
+}
+
 impl CryptoMode {
     fn provider(self) -> CryptoProvider {
         match self {
             #[cfg(feature = "rustls-aws-lc")]
-            CryptoMode::AwsLc => rustls::crypto::aws_lc_rs::default_provider(),
+            CryptoMode::AwsLc => with_mlkem1024(rustls::crypto::aws_lc_rs::default_provider()),
 
             #[cfg(feature = "rustls-ring")]
             CryptoMode::Ring => rustls::crypto::ring::default_provider(),
 
             #[cfg(feature = "rustls-aws-lc-fips")]
             CryptoMode::AwsLcFips => {
-                let provider = rustls::crypto::default_fips_provider();
+                let mut provider = rustls::crypto::default_fips_provider();
+                // Safeguard against panics if for some reason MLKEM1024 loses FIPS status (highly
+                // unlikely to happen in practice).
+                if rustls::crypto::aws_lc_rs::kx_group::MLKEM1024.fips() {
+                    provider = with_mlkem1024(provider);
+                }
                 assert!(
                     provider.fips(),
                     "FIPS was requested but the provider did not support FIPS"

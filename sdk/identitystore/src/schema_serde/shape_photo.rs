@@ -4,19 +4,22 @@ static PHOTO_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     0,
-);
+)
+.with_sensitive();
 static PHOTO_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Photo$Type", "com.amazonaws.identitystore", "Photo"),
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     1,
-);
+)
+.with_sensitive();
 static PHOTO_MEMBER_DISPLAY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Photo$Display", "com.amazonaws.identitystore", "Photo"),
     ::aws_smithy_schema::ShapeType::String,
     "Display",
     2,
-);
+)
+.with_sensitive();
 static PHOTO_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Photo$Primary", "com.amazonaws.identitystore", "Photo"),
     ::aws_smithy_schema::ShapeType::Boolean,

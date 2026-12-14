@@ -18,7 +18,8 @@ static ADDUSERPOOLCLIENTSECRETINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static ADDUSERPOOLCLIENTSECRETINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AddUserPoolClientSecretInput$ClientSecret",
@@ -28,7 +29,8 @@ static ADDUSERPOOLCLIENTSECRETINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     2,
-);
+)
+.with_sensitive();
 static ADDUSERPOOLCLIENTSECRETINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AddUserPoolClientSecretInput",

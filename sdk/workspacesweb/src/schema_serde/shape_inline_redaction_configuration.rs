@@ -31,7 +31,8 @@ static INLINEREDACTIONCONFIGURATION_MEMBER_GLOBAL_ENFORCED_URLS_MEMBER: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static INLINEREDACTIONCONFIGURATION_MEMBER_GLOBAL_ENFORCED_URLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#InlineRedactionConfiguration$globalEnforcedUrls",
@@ -52,7 +53,8 @@ static INLINEREDACTIONCONFIGURATION_MEMBER_GLOBAL_EXEMPT_URLS_MEMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static INLINEREDACTIONCONFIGURATION_MEMBER_GLOBAL_EXEMPT_URLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#InlineRedactionConfiguration$globalExemptUrls",

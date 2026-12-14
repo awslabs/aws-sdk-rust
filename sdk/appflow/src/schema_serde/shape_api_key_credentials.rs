@@ -8,7 +8,8 @@ static APIKEYCREDENTIALS_MEMBER_API_KEY: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "apiKey",
     0,
-);
+)
+.with_sensitive();
 static APIKEYCREDENTIALS_MEMBER_API_SECRET_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#ApiKeyCredentials$apiSecretKey",
@@ -18,7 +19,8 @@ static APIKEYCREDENTIALS_MEMBER_API_SECRET_KEY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "apiSecretKey",
     1,
-);
+)
+.with_sensitive();
 static APIKEYCREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appflow#ApiKeyCredentials", "com.amazonaws.appflow", "ApiKeyCredentials"),
     ::aws_smithy_schema::ShapeType::Structure,

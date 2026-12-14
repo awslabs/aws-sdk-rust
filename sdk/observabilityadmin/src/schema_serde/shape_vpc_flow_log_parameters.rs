@@ -29,6 +29,27 @@ static VPCFLOWLOGPARAMETERS_MEMBER_MAX_AGGREGATION_INTERVAL: ::aws_smithy_schema
     "MaxAggregationInterval",
     2,
 );
+static VPCFLOWLOGPARAMETERS_MEMBER_TAG_FIELD_SPECIFICATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.observabilityadmin#VPCFlowLogTagFieldSpecifications$member",
+        "com.amazonaws.observabilityadmin",
+        "VPCFlowLogTagFieldSpecifications",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static VPCFLOWLOGPARAMETERS_MEMBER_TAG_FIELD_SPECIFICATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.observabilityadmin#VPCFlowLogParameters$TagFieldSpecifications",
+        "com.amazonaws.observabilityadmin",
+        "VPCFlowLogParameters",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "TagFieldSpecifications",
+    3,
+)
+.with_list_member(&VPCFLOWLOGPARAMETERS_MEMBER_TAG_FIELD_SPECIFICATIONS_MEMBER);
 static VPCFLOWLOGPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.observabilityadmin#VPCFlowLogParameters",
@@ -40,6 +61,7 @@ static VPCFLOWLOGPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &VPCFLOWLOGPARAMETERS_MEMBER_LOG_FORMAT,
         &VPCFLOWLOGPARAMETERS_MEMBER_TRAFFIC_TYPE,
         &VPCFLOWLOGPARAMETERS_MEMBER_MAX_AGGREGATION_INTERVAL,
+        &VPCFLOWLOGPARAMETERS_MEMBER_TAG_FIELD_SPECIFICATIONS,
     ],
 );
 impl crate::types::VpcFlowLogParameters {
@@ -64,6 +86,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::VpcFlowLog
         }
         if let Some(ref val) = self.max_aggregation_interval {
             ser.write_integer(&VPCFLOWLOGPARAMETERS_MEMBER_MAX_AGGREGATION_INTERVAL, *val)?;
+        }
+        if let Some(ref val) = self.tag_field_specifications {
+            ser.write_list(
+                &VPCFLOWLOGPARAMETERS_MEMBER_TAG_FIELD_SPECIFICATIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::VpcFlowLogTagFieldSpecification::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -101,6 +134,20 @@ impl crate::types::builders::VpcFlowLogParametersBuilder {
                         deser.read_null()?;
                     } else {
                         self.max_aggregation_interval = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tag_field_specifications = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::VpcFlowLogTagFieldSpecification::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

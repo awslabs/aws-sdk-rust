@@ -9,7 +9,8 @@ static OPENIDCONNECTIDENTITYTOKENCONFIGURATION_MEMBER_PRINCIPAL_ID_CLAIM: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "principalIdClaim",
         0,
-    );
+    )
+    .with_sensitive();
 static OPENIDCONNECTIDENTITYTOKENCONFIGURATION_MEMBER_CLIENT_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -20,7 +21,8 @@ static OPENIDCONNECTIDENTITYTOKENCONFIGURATION_MEMBER_CLIENT_IDS_MEMBER: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static OPENIDCONNECTIDENTITYTOKENCONFIGURATION_MEMBER_CLIENT_IDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#OpenIdConnectIdentityTokenConfiguration$clientIds",

@@ -48,7 +48,8 @@ static DESCRIBEGROUPOUTPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     4,
-);
+)
+.with_sensitive();
 static DESCRIBEGROUPOUTPUT_MEMBER_EXTERNAL_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore#ExternalIds$member",
@@ -79,7 +80,8 @@ static DESCRIBEGROUPOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     6,
-);
+)
+.with_sensitive();
 static DESCRIBEGROUPOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeGroupOutput$CreatedAt",

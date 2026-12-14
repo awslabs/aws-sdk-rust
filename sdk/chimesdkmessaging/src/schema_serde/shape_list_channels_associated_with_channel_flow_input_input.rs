@@ -32,7 +32,8 @@ static LISTCHANNELSASSOCIATEDWITHCHANNELFLOWINPUT_MEMBER_NEXT_TOKEN: ::aws_smith
     "NextToken",
     2,
 )
-.with_http_query("next-token");
+.with_http_query("next-token")
+.with_sensitive();
 static LISTCHANNELSASSOCIATEDWITHCHANNELFLOWINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#ListChannelsAssociatedWithChannelFlowInput",

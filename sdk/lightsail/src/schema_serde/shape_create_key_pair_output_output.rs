@@ -28,7 +28,8 @@ static CREATEKEYPAIROUTPUT_MEMBER_PRIVATE_KEY_BASE64: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "privateKeyBase64",
     2,
-);
+)
+.with_sensitive();
 static CREATEKEYPAIROUTPUT_MEMBER_OPERATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail.synthetic#CreateKeyPairOutput$operation",

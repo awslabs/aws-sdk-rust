@@ -34,7 +34,8 @@ static GLOSSARYTERMITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "name",
     3,
-);
+)
+.with_sensitive();
 static GLOSSARYTERMITEM_MEMBER_SHORT_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#GlossaryTermItem$shortDescription",
@@ -44,7 +45,8 @@ static GLOSSARYTERMITEM_MEMBER_SHORT_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "shortDescription",
     4,
-);
+)
+.with_sensitive();
 static GLOSSARYTERMITEM_MEMBER_USAGE_RESTRICTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#GlossaryUsageRestrictions$member",
@@ -75,7 +77,8 @@ static GLOSSARYTERMITEM_MEMBER_LONG_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "longDescription",
     6,
-);
+)
+.with_sensitive();
 static GLOSSARYTERMITEM_MEMBER_TERM_RELATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#GlossaryTermItem$termRelations",

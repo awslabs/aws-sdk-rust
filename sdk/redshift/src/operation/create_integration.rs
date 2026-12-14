@@ -8,6 +8,10 @@ impl CreateIntegration {
     pub fn new() -> Self {
         Self
     }
+    /// The schema for this operation's input shape.
+    pub const INPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::create_integration::CreateIntegrationInput::SCHEMA;
+    /// The schema for this operation's output shape.
+    pub const OUTPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::create_integration::CreateIntegrationOutput::SCHEMA;
     pub(crate) async fn orchestrate(
         runtime_plugins: &::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins,
         input: crate::operation::create_integration::CreateIntegrationInput,
@@ -70,7 +74,23 @@ impl CreateIntegration {
         config_override: ::std::option::Option<crate::config::Builder>,
     ) -> ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins {
         let mut runtime_plugins = client_runtime_plugins.with_operation_plugin(Self::new());
-
+        runtime_plugins = runtime_plugins
+                                        .with_operation_plugin(::aws_smithy_runtime_api::client::runtime_plugin::StaticRuntimePlugin::new().with_runtime_components(
+                    ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("AwsErrorCodeClassifier").with_retry_classifier(
+                        ::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<crate::operation::create_integration::CreateIntegrationError>::builder()
+                            .invalid_credential_errors(
+                                if client_config
+                                    .behavior_version
+                                    .is_some_and(|bv| bv.is_at_least(::aws_smithy_runtime_api::client::behavior_version::BehaviorVersion::v2026_12_14()))
+                                {
+                                    &["ExpiredToken", "ExpiredTokenException"] as &[&'static str]
+                                } else {
+                                    &[]
+                                },
+                            )
+                            .build(),
+                    ),
+                ));
         if let ::std::option::Option::Some(config_override) = config_override {
             for plugin in config_override.runtime_plugins.iter().cloned() {
                 runtime_plugins = runtime_plugins.with_operation_plugin(plugin);
@@ -84,8 +104,150 @@ impl CreateIntegration {
         runtime_plugins
     }
 }
+/// Per-operation error registry. Contains an entry for every modeled
+/// error this operation can throw.
+///
+/// Used by the schema-serde error path as the operation-scoped lookup
+/// for registry-backed error reification: an error code that does not
+/// match one of the operation's modeled errors directly is resolved
+/// against this registry first, then widened to the service-wide error
+/// registry.
+pub(crate) mod error_registry {
+    pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry::TypeRegistry> = ::std::sync::LazyLock::new(|| {
+        ::aws_smithy_schema::registry::TypeRegistry::builder()
+                            .insert(
+                    crate::types::error::IntegrationAlreadyExistsFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::IntegrationAlreadyExistsFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::IntegrationAlreadyExistsFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::IntegrationAlreadyExistsFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::IntegrationAlreadyExistsFault>(),
+                )
+.insert(
+                    crate::types::error::IntegrationConflictOperationFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::IntegrationConflictOperationFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::IntegrationConflictOperationFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::IntegrationConflictOperationFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::IntegrationConflictOperationFault>(),
+                )
+.insert(
+                    crate::types::error::IntegrationQuotaExceededFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::IntegrationQuotaExceededFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::IntegrationQuotaExceededFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::IntegrationQuotaExceededFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::IntegrationQuotaExceededFault>(),
+                )
+.insert(
+                    crate::types::error::IntegrationSourceNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::IntegrationSourceNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::IntegrationSourceNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::IntegrationSourceNotFoundFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::IntegrationSourceNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::IntegrationTargetNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::IntegrationTargetNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::IntegrationTargetNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::IntegrationTargetNotFoundFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::IntegrationTargetNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::InvalidClusterStateFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidClusterStateFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidClusterStateFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidClusterStateFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("InvalidClusterState").with_serializable::<crate::types::error::InvalidClusterStateFault>(),
+                )
+.insert(
+                    crate::types::error::InvalidTagFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidTagFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidTagFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidTagFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidTagFault>(),
+                )
+.insert(
+                    crate::types::error::TagLimitExceededFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::TagLimitExceededFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::TagLimitExceededFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::TagLimitExceededFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::TagLimitExceededFault>(),
+                )
+.insert(
+                    crate::types::error::UnsupportedOperationFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::UnsupportedOperationFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::UnsupportedOperationFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::UnsupportedOperationFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("UnsupportedOperation").with_serializable::<crate::types::error::UnsupportedOperationFault>(),
+                )
+                            .build()
+    });
+}
 impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for CreateIntegration {
     fn config(&self) -> ::std::option::Option<::aws_smithy_types::config_bag::FrozenLayer> {
+        // The layer is the same for every request, so build it once per process.
+        static CONFIG: ::std::sync::OnceLock<::aws_smithy_types::config_bag::FrozenLayer> = ::std::sync::OnceLock::new();
+        ::std::option::Option::Some(CONFIG.get_or_init(Self::build_config).clone())
+    }
+
+    fn runtime_components(
+        &self,
+        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
+    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
+        // As for `config`: the components do not depend on the request.
+        static COMPONENTS: ::std::sync::OnceLock<::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> =
+            ::std::sync::OnceLock::new();
+        ::std::borrow::Cow::Borrowed(COMPONENTS.get_or_init(Self::build_runtime_components))
+    }
+}
+
+impl CreateIntegration {
+    fn build_config() -> ::aws_smithy_types::config_bag::FrozenLayer {
         let mut cfg = ::aws_smithy_types::config_bag::Layer::new("CreateIntegration");
 
         cfg.store_put(::aws_smithy_runtime_api::client::ser_de::SharedRequestSerializer::new(
@@ -117,15 +279,11 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for CreateI
             ..::std::default::Default::default()
         });
 
-        ::std::option::Option::Some(cfg.freeze())
+        cfg.freeze()
     }
 
-    fn runtime_components(
-        &self,
-        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
-    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
-        #[allow(unused_mut)]
-        let mut rcb = ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("CreateIntegration")
+    fn build_runtime_components() -> ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder {
+        ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("CreateIntegration")
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 CreateIntegrationTelemetryInputCaptureInterceptor,
             ))
@@ -135,20 +293,18 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for CreateI
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 CreateIntegrationEndpointParamsInterceptor,
             ))
+            .with_interceptor(::aws_runtime::static_stability::invalidation::CredentialAuthFailureInterceptor::<
+                crate::operation::create_integration::CreateIntegrationError,
+            >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::TransientErrorClassifier::<
                 crate::operation::create_integration::CreateIntegrationError,
             >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::ModeledAsRetryableClassifier::<
                 crate::operation::create_integration::CreateIntegrationError,
             >::new())
-            .with_retry_classifier(::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<
-                crate::operation::create_integration::CreateIntegrationError,
-            >::new())
             .with_retry_classifier(::aws_runtime::service_clock_skew::ServiceClockSkewClassifier::<
                 crate::operation::create_integration::CreateIntegrationError,
-            >::new());
-
-        ::std::borrow::Cow::Owned(rcb)
+            >::new())
     }
 }
 
@@ -224,17 +380,253 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for CreateInt
         _cfg: &::aws_smithy_types::config_bag::ConfigBag,
     ) -> ::aws_smithy_runtime_api::client::interceptors::context::OutputOrError {
         let (success, status) = (response.status().is_success(), response.status().as_u16());
-        let headers = response.headers();
+        // Load body and headers BEFORE BeforeParseResponse so customizations
+        // (e.g., S3's `body_is_error` check that detects errors returned with
+        // HTTP 200) can inspect them. The legacy non-streaming path also
+        // loads `body` before firing this hook.
+        #[allow(unused_variables)]
         let body = response.body().bytes().expect("body loaded");
+        let headers = response.headers();
         #[allow(unused_mut)]
         let mut force_error = false;
         ::tracing::debug!(request_id = ?::aws_types::request_id::RequestId::request_id(response));
-        let parse_result = if !success && status != 200 || force_error {
-            crate::protocol_serde::shape_create_integration::de_create_integration_http_error(status, headers, body, _cfg)
+        if !success && status != 200 || force_error {
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            #[allow(unused_mut)]
+            let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                        crate::operation::create_integration::CreateIntegrationError::unhandled(e),
+                    ),
+                )
+            })?;
+            generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
+            let generic = generic_builder.build();
+            let error_code = match generic.code() {
+                ::std::option::Option::Some(code) => code,
+                ::std::option::Option::None => {
+                    return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                        ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                            crate::operation::create_integration::CreateIntegrationError::unhandled(generic),
+                        ),
+                    ))
+                }
+            };
+            let _error_message = generic.message().map(|msg| msg.to_owned());
+            let err = match error_code {
+                "IntegrationAlreadyExistsFault" => crate::operation::create_integration::CreateIntegrationError::IntegrationAlreadyExistsFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::IntegrationAlreadyExistsFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                "IntegrationConflictOperationFault" => {
+                    crate::operation::create_integration::CreateIntegrationError::IntegrationConflictOperationFault({
+                        let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        let mut tmp = <crate::types::error::builders::IntegrationConflictOperationFaultBuilder>::default();
+                        tmp.deserialize_members(&mut *deser).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        if tmp.message.is_none() {
+                            tmp.message = _error_message;
+                        }
+                        let tmp = tmp.meta(generic);
+                        tmp.build()
+                    })
+                }
+                "IntegrationQuotaExceededFault" => crate::operation::create_integration::CreateIntegrationError::IntegrationQuotaExceededFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::IntegrationQuotaExceededFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                "IntegrationSourceNotFoundFault" => crate::operation::create_integration::CreateIntegrationError::IntegrationSourceNotFoundFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::IntegrationSourceNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                "IntegrationTargetNotFoundFault" => crate::operation::create_integration::CreateIntegrationError::IntegrationTargetNotFoundFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::IntegrationTargetNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                "InvalidClusterState" => crate::operation::create_integration::CreateIntegrationError::InvalidClusterStateFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::InvalidClusterStateFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                "InvalidTagFault" => crate::operation::create_integration::CreateIntegrationError::InvalidTagFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::InvalidTagFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                "TagLimitExceededFault" => crate::operation::create_integration::CreateIntegrationError::TagLimitExceededFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::TagLimitExceededFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                "UnsupportedOperation" => crate::operation::create_integration::CreateIntegrationError::UnsupportedOperationFault({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::UnsupportedOperationFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
+                _ => {
+                    // Registry-backed, operation-scoped reification of an error whose
+                    // code this operation does not model directly: the operation's own
+                    // error registry is consulted first, then the lookup widens to the
+                    // service-wide error registry. On a hit, the reified error is attached
+                    // as the source of the returned unhandled error while its metadata
+                    // (code, message, request id) is preserved; on a miss the generic
+                    // error is returned unchanged.
+                    match protocol
+                        .deserialize_error_response(response, _cfg)
+                        .ok()
+                        .and_then(|mut deser| {
+                            ::aws_smithy_schema::registry::reify_error(crate::operation::create_integration::error_registry::REGISTRY.or(&crate::error_type_registry::REGISTRY), error_code, &mut *deser)
+                        }) {
+                        ::std::option::Option::Some(source) => <crate::operation::create_integration::CreateIntegrationError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
+                        ::std::option::Option::None => crate::operation::create_integration::CreateIntegrationError::generic(generic),
+                    }
+                }
+            };
+            ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(err),
+            ))
         } else {
-            crate::protocol_serde::shape_create_integration::de_create_integration_http_response(status, headers, body, _cfg)
-        };
-        crate::protocol_serde::type_erase_result(parse_result)
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            let mut deser = protocol
+                .deserialize_response(response, CreateIntegration::OUTPUT_SCHEMA, _cfg)
+                .map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+            // `headers` is already in scope from the top of the function; alias it as
+            // `_response_headers` so MutateOutput customizations have a stable name to
+            // read from.
+            let _response_headers = headers;
+            // `mut` is required because `deserialize_members` and the `MutateOutput`
+            // builder setters take `&mut self`. Marked `allow(unused_mut)` because an
+            // empty output has no members and no customizations to run.
+            #[allow(unused_mut)]
+            let mut output = <crate::operation::create_integration::builders::CreateIntegrationOutputBuilder>::default();
+            output.deserialize_members(&mut *deser).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+            })?;
+            output._set_request_id(::aws_types::request_id::RequestId::request_id(_response_headers).map(str::to_string));
+            let output = output.build();
+            ::std::result::Result::Ok(::aws_smithy_runtime_api::client::interceptors::context::Output::erase(output))
+        }
     }
 }
 #[derive(Debug)]
@@ -249,42 +641,15 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for CreateIntegr
         let input = input
             .downcast::<crate::operation::create_integration::CreateIntegrationInput>()
             .expect("correct type");
-        let _header_serialization_settings = _cfg
-            .load::<crate::serialization_settings::HeaderSerializationSettings>()
-            .cloned()
-            .unwrap_or_default();
-        let mut request_builder = {
-            #[allow(clippy::uninlined_format_args)]
-            fn uri_base(
-                _input: &crate::operation::create_integration::CreateIntegrationInput,
-                output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                use ::std::fmt::Write as _;
-                ::std::write!(output, "/").expect("formatting should succeed");
-                ::std::result::Result::Ok(())
-            }
-            #[allow(clippy::unnecessary_wraps)]
-            fn update_http_builder(
-                input: &crate::operation::create_integration::CreateIntegrationInput,
-                builder: ::http_1x::request::Builder,
-            ) -> ::std::result::Result<::http_1x::request::Builder, ::aws_smithy_types::error::operation::BuildError> {
-                let mut uri = ::std::string::String::new();
-                uri_base(input, &mut uri)?;
-                ::std::result::Result::Ok(builder.method("POST").uri(uri))
-            }
-            let mut builder = update_http_builder(&input, ::http_1x::request::Builder::new())?;
-            builder =
-                _header_serialization_settings.set_default_header(builder, ::http_1x::header::CONTENT_TYPE, "application/x-www-form-urlencoded");
-            builder
-        };
-        let body = ::aws_smithy_types::body::SdkBody::from(
-            crate::protocol_serde::shape_create_integration_input::ser_create_integration_input_input_input(&input)?,
-        );
-        if let Some(content_length) = body.content_length() {
-            let content_length = content_length.to_string();
-            request_builder = _header_serialization_settings.set_default_header(request_builder, ::http_1x::header::CONTENT_LENGTH, &content_length);
-        }
-        ::std::result::Result::Ok(request_builder.body(body).expect("valid request").try_into().unwrap())
+
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        let mut request = protocol
+            .serialize_request(&input, CreateIntegration::INPUT_SCHEMA, "/", _cfg)
+            .map_err(::aws_smithy_runtime_api::box_error::BoxError::from)?;
+
+        return ::std::result::Result::Ok(request);
     }
 }
 #[derive(Debug)]

@@ -8,7 +8,8 @@ static GUARDRAILMANAGEDWORDSCONFIG_MEMBER_TYPE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "type",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILMANAGEDWORDSCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailManagedWordsConfig",

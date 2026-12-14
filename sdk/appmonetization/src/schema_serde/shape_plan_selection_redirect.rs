@@ -8,7 +8,8 @@ static PLANSELECTIONREDIRECT_MEMBER_PRICING_URL: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "pricingUrl",
     0,
-);
+)
+.with_sensitive();
 static PLANSELECTIONREDIRECT_MEMBER_SESSION_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#PlanSelectionRedirect$sessionToken",
@@ -18,7 +19,8 @@ static PLANSELECTIONREDIRECT_MEMBER_SESSION_TOKEN: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "sessionToken",
     1,
-);
+)
+.with_sensitive();
 static PLANSELECTIONREDIRECT_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#PlanSelectionRedirect$expiresAt",

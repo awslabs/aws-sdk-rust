@@ -8,7 +8,8 @@ static RANGECONSTANT_MEMBER_MINIMUM: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Minimum",
     0,
-);
+)
+.with_sensitive();
 static RANGECONSTANT_MEMBER_MAXIMUM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#RangeConstant$Maximum",
@@ -18,7 +19,8 @@ static RANGECONSTANT_MEMBER_MAXIMUM: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Maximum",
     1,
-);
+)
+.with_sensitive();
 static RANGECONSTANT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#RangeConstant", "com.amazonaws.quicksight", "RangeConstant"),
     ::aws_smithy_schema::ShapeType::Structure,

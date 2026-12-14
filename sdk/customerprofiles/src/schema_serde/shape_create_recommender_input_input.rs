@@ -50,7 +50,8 @@ static CREATERECOMMENDERINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     4,
-);
+)
+.with_sensitive();
 static CREATERECOMMENDERINPUT_MEMBER_RECOMMENDER_SCHEMA_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#CreateRecommenderInput$RecommenderSchemaName",

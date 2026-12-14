@@ -29,7 +29,8 @@ static CONNECTIONTYPEDETAIL_MEMBER_INVITER_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "InviterName",
     2,
-);
+)
+.with_sensitive();
 static CONNECTIONTYPEDETAIL_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount#ConnectionTypeDetail$Status",

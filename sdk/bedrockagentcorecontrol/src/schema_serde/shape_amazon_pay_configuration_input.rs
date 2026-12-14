@@ -28,7 +28,8 @@ static AMAZONPAYCONFIGURATIONINPUT_MEMBER_AUTHORIZATION_TOKEN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "authorizationToken",
     2,
-);
+)
+.with_sensitive();
 static AMAZONPAYCONFIGURATIONINPUT_MEMBER_AUTHORIZATION_TOKEN_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#AmazonPayConfigurationInput$authorizationTokenSource",

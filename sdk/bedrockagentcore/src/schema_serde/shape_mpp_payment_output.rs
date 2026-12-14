@@ -28,7 +28,8 @@ static MPPPAYMENTOUTPUT_MEMBER_PAYMENT_CREDENTIAL: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "paymentCredential",
     2,
-);
+)
+.with_sensitive();
 static MPPPAYMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#MppPaymentOutput",

@@ -8,7 +8,8 @@ static SALESFORCECONNECTORPROFILECREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     0,
-);
+)
+.with_sensitive();
 static SALESFORCECONNECTORPROFILECREDENTIALS_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#SalesforceConnectorProfileCredentials$refreshToken",
@@ -39,7 +40,8 @@ static SALESFORCECONNECTORPROFILECREDENTIALS_MEMBER_CLIENT_CREDENTIALS_ARN: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "clientCredentialsArn",
         3,
-    );
+    )
+    .with_sensitive();
 static SALESFORCECONNECTORPROFILECREDENTIALS_MEMBER_O_AUTH2_GRANT_TYPE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -60,7 +62,8 @@ static SALESFORCECONNECTORPROFILECREDENTIALS_MEMBER_JWT_TOKEN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "jwtToken",
     5,
-);
+)
+.with_sensitive();
 static SALESFORCECONNECTORPROFILECREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#SalesforceConnectorProfileCredentials",

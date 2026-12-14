@@ -19,7 +19,8 @@ static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Text",
     1,
-);
+)
+.with_sensitive();
 static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_BIAS_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -36,6 +37,7 @@ static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_BIAS_POSITION: ::aws_smithy_schema::S
     "BiasPosition",
     2,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_BIAS_POSITION_MEMBER);
 static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_B_BOX_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#BoundingBox$member", "com.amazonaws.location", "BoundingBox"),
@@ -53,6 +55,7 @@ static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_B_BOX: ::aws_smithy_schema::Sc
     "FilterBBox",
     3,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_B_BOX_MEMBER);
 static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_COUNTRIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -63,7 +66,8 @@ static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_COUNTRIES_MEMBER: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#SearchPlaceIndexForTextInput$FilterCountries",
@@ -104,7 +108,8 @@ static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_CATEGORIES_MEMBER: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_FILTER_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#SearchPlaceIndexForTextInput$FilterCategories",
@@ -126,7 +131,8 @@ static SEARCHPLACEINDEXFORTEXTINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'sta
     "Key",
     8,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static SEARCHPLACEINDEXFORTEXTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#SearchPlaceIndexForTextInput",

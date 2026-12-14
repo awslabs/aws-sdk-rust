@@ -229,6 +229,7 @@ static JOBSEARCHSUMMARY_MEMBER_JOB_PARAMETERS: ::aws_smithy_schema::Schema<'stat
     "jobParameters",
     18,
 )
+.with_sensitive()
 .with_map_members(&JOBSEARCHSUMMARY_MEMBER_JOB_PARAMETERS_KEY, &JOBSEARCHSUMMARY_MEMBER_JOB_PARAMETERS_VALUE);
 static JOBSEARCHSUMMARY_MEMBER_MAX_WORKER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

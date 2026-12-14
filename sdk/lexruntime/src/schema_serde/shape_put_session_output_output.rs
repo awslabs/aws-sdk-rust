@@ -55,7 +55,8 @@ static PUTSESSIONOUTPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = :
     "message",
     4,
 )
-.with_http_header("x-amz-lex-message");
+.with_http_header("x-amz-lex-message")
+.with_sensitive();
 static PUTSESSIONOUTPUT_MEMBER_ENCODED_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PutSessionOutput$encodedMessage",
@@ -66,7 +67,8 @@ static PUTSESSIONOUTPUT_MEMBER_ENCODED_MESSAGE: ::aws_smithy_schema::Schema<'sta
     "encodedMessage",
     5,
 )
-.with_http_header("x-amz-lex-encoded-message");
+.with_http_header("x-amz-lex-encoded-message")
+.with_sensitive();
 static PUTSESSIONOUTPUT_MEMBER_MESSAGE_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PutSessionOutput$messageFormat",
@@ -134,7 +136,8 @@ static PUTSESSIONOUTPUT_MEMBER_ACTIVE_CONTEXTS: ::aws_smithy_schema::Schema<'sta
     11,
 )
 .with_http_header("x-amz-lex-active-contexts")
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static PUTSESSIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PutSessionOutput",

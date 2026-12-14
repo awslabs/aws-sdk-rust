@@ -4,7 +4,8 @@ static EVENTINPUT_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "Payload",
     0,
-);
+)
+.with_sensitive();
 static EVENTINPUT_MEMBER_TRUNCATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#EventInput$Truncated", "com.amazonaws.lambda", "EventInput"),
     ::aws_smithy_schema::ShapeType::Boolean,

@@ -18,7 +18,8 @@ static SEARCHFORTEXTRESULT_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Double,
     "Distance",
     1,
-);
+)
+.with_sensitive();
 static SEARCHFORTEXTRESULT_MEMBER_RELEVANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForTextResult$Relevance",
@@ -28,7 +29,8 @@ static SEARCHFORTEXTRESULT_MEMBER_RELEVANCE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Double,
     "Relevance",
     2,
-);
+)
+.with_sensitive();
 static SEARCHFORTEXTRESULT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForTextResult$PlaceId",
@@ -38,7 +40,8 @@ static SEARCHFORTEXTRESULT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     3,
-);
+)
+.with_sensitive();
 static SEARCHFORTEXTRESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForTextResult",

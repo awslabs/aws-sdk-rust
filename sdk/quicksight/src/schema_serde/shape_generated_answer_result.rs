@@ -8,7 +8,8 @@ static GENERATEDANSWERRESULT_MEMBER_QUESTION_TEXT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "QuestionText",
     0,
-);
+)
+.with_sensitive();
 static GENERATEDANSWERRESULT_MEMBER_ANSWER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#GeneratedAnswerResult$AnswerStatus",
@@ -48,7 +49,8 @@ static GENERATEDANSWERRESULT_MEMBER_RESTATEMENT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Restatement",
     4,
-);
+)
+.with_sensitive();
 static GENERATEDANSWERRESULT_MEMBER_QUESTION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#GeneratedAnswerResult$QuestionId",

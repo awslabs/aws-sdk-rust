@@ -4,7 +4,8 @@ static RELATEDPLACE_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     0,
-);
+)
+.with_sensitive();
 static RELATEDPLACE_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#RelatedPlace$PlaceType",
@@ -14,13 +15,15 @@ static RELATEDPLACE_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "PlaceType",
     1,
-);
+)
+.with_sensitive();
 static RELATEDPLACE_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#RelatedPlace$Title", "com.amazonaws.geoplaces", "RelatedPlace"),
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     2,
-);
+)
+.with_sensitive();
 static RELATEDPLACE_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#RelatedPlace$Address", "com.amazonaws.geoplaces", "RelatedPlace"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -39,6 +42,7 @@ static RELATEDPLACE_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::aw
     "Position",
     4,
 )
+.with_sensitive()
 .with_list_member(&RELATEDPLACE_MEMBER_POSITION_MEMBER);
 static RELATEDPLACE_MEMBER_ACCESS_POINTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

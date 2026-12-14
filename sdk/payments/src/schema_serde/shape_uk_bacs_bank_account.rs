@@ -8,7 +8,8 @@ static UKBACSBANKACCOUNT_MEMBER_ACCOUNT_NUMBER_TAIL: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "accountNumberTail",
     0,
-);
+)
+.with_sensitive();
 static UKBACSBANKACCOUNT_MEMBER_ACCOUNT_HOLDER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.payments#UkBacsBankAccount$accountHolderName",
@@ -18,7 +19,8 @@ static UKBACSBANKACCOUNT_MEMBER_ACCOUNT_HOLDER_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "accountHolderName",
     1,
-);
+)
+.with_sensitive();
 static UKBACSBANKACCOUNT_MEMBER_BANK_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.payments#UkBacsBankAccount$bankName",

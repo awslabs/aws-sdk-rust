@@ -51,7 +51,8 @@ static STARTAGENTRECOMMENDATIONGENERATIONINPUT_MEMBER_ADDITIONAL_CONTEXT: ::aws_
         ::aws_smithy_schema::ShapeType::Document,
         "additionalContext",
         3,
-    );
+    )
+    .with_sensitive();
 static STARTAGENTRECOMMENDATIONGENERATIONINPUT_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#StartAgentRecommendationGenerationInput$scope",

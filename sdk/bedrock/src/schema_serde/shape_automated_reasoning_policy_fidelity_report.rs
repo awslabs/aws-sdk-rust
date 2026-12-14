@@ -64,7 +64,8 @@ static AUTOMATEDREASONINGPOLICYFIDELITYREPORT_MEMBER_VARIABLE_REPORTS_KEY: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "key",
         0,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYFIDELITYREPORT_MEMBER_VARIABLE_REPORTS_VALUE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

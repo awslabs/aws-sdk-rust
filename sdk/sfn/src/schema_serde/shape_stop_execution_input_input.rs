@@ -18,7 +18,8 @@ static STOPEXECUTIONINPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "error",
     1,
-);
+)
+.with_sensitive();
 static STOPEXECUTIONINPUT_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#StopExecutionInput$cause",
@@ -28,7 +29,8 @@ static STOPEXECUTIONINPUT_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "cause",
     2,
-);
+)
+.with_sensitive();
 static STOPEXECUTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#StopExecutionInput",

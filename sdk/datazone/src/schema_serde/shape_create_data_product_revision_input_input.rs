@@ -30,7 +30,8 @@ static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateDataProductRevisionInput$description",
@@ -40,7 +41,8 @@ static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_GLOSSARY_TERMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GlossaryTerms$member", "com.amazonaws.datazone", "GlossaryTerms"),
     ::aws_smithy_schema::ShapeType::String,
@@ -84,7 +86,8 @@ static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_FORMS_INPUT_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_FORMS_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateDataProductRevisionInput$formsInput",
@@ -95,6 +98,7 @@ static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_FORMS_INPUT: ::aws_smithy_schema::S
     "formsInput",
     6,
 )
+.with_sensitive()
 .with_list_member(&CREATEDATAPRODUCTREVISIONINPUT_MEMBER_FORMS_INPUT_MEMBER);
 static CREATEDATAPRODUCTREVISIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

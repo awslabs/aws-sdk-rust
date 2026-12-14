@@ -8,7 +8,8 @@ static ROUTETRANSITINCIDENT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINCIDENT_MEMBER_EFFECT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIncident$Effect",
@@ -18,7 +19,8 @@ static ROUTETRANSITINCIDENT_MEMBER_EFFECT: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Effect",
     1,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINCIDENT_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIncident$EndTime",
@@ -28,7 +30,8 @@ static ROUTETRANSITINCIDENT_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "EndTime",
     2,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINCIDENT_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIncident$StartTime",
@@ -38,7 +41,8 @@ static ROUTETRANSITINCIDENT_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "StartTime",
     3,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINCIDENT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIncident$Type",
@@ -48,7 +52,8 @@ static ROUTETRANSITINCIDENT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     4,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINCIDENT_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIncident$Url",
@@ -58,7 +63,8 @@ static ROUTETRANSITINCIDENT_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Url",
     5,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINCIDENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIncident",

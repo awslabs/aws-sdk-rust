@@ -49,6 +49,7 @@ static DIALOGACTION_MEMBER_SLOTS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     "slots",
     2,
 )
+.with_sensitive()
 .with_map_members(&DIALOGACTION_MEMBER_SLOTS_KEY, &DIALOGACTION_MEMBER_SLOTS_VALUE);
 static DIALOGACTION_MEMBER_SLOT_TO_ELICIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -79,7 +80,8 @@ static DIALOGACTION_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "message",
     5,
-);
+)
+.with_sensitive();
 static DIALOGACTION_MEMBER_MESSAGE_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice#DialogAction$messageFormat",

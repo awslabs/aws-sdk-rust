@@ -20,7 +20,8 @@ static DELETEBRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_sche
     "attributeName",
     1,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static DELETEBRANDPROFILEATTRIBUTEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#DeleteBrandProfileAttributeInput",

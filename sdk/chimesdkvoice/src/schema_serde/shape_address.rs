@@ -4,7 +4,8 @@ static ADDRESS_MEMBER_STREET_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "streetName",
     0,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_STREET_SUFFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#Address$streetSuffix",
@@ -14,7 +15,8 @@ static ADDRESS_MEMBER_STREET_SUFFIX: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "streetSuffix",
     1,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_POST_DIRECTIONAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#Address$postDirectional",
@@ -24,7 +26,8 @@ static ADDRESS_MEMBER_POST_DIRECTIONAL: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "postDirectional",
     2,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_PRE_DIRECTIONAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#Address$preDirectional",
@@ -34,7 +37,8 @@ static ADDRESS_MEMBER_PRE_DIRECTIONAL: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "preDirectional",
     3,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_STREET_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#Address$streetNumber",
@@ -44,25 +48,29 @@ static ADDRESS_MEMBER_STREET_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "streetNumber",
     4,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chimesdkvoice#Address$city", "com.amazonaws.chimesdkvoice", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "city",
     5,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chimesdkvoice#Address$state", "com.amazonaws.chimesdkvoice", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "state",
     6,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chimesdkvoice#Address$postalCode", "com.amazonaws.chimesdkvoice", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "postalCode",
     7,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_POSTAL_CODE_PLUS4: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#Address$postalCodePlus4",
@@ -72,13 +80,15 @@ static ADDRESS_MEMBER_POSTAL_CODE_PLUS4: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "postalCodePlus4",
     8,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chimesdkvoice#Address$country", "com.amazonaws.chimesdkvoice", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "country",
     9,
-);
+)
+.with_sensitive();
 static ADDRESS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chimesdkvoice#Address", "com.amazonaws.chimesdkvoice", "Address"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -227,6 +227,8 @@ pub use crate::types::_context_type::ContextType;
 
 pub use crate::types::_container_attribute::ContainerAttribute;
 
+pub use crate::types::_container_attribute_filter_group::ContainerAttributeFilterGroup;
+
 pub use crate::types::_listener_property_type::ListenerPropertyType;
 
 pub use crate::types::_attachment::Attachment;
@@ -301,6 +303,8 @@ pub use crate::types::_server_certificate_scope::ServerCertificateScope;
 
 pub use crate::types::_revocation_check_action::RevocationCheckAction;
 
+pub use crate::types::_container_attribute_predicate::ContainerAttributePredicate;
+
 pub use crate::types::_per_object_sync_status::PerObjectSyncStatus;
 
 pub use crate::types::_nat_gateway_attachment_status::NatGatewayAttachmentStatus;
@@ -364,6 +368,10 @@ mod _container_association_status;
 mod _container_association_summary;
 
 mod _container_attribute;
+
+mod _container_attribute_filter_group;
+
+mod _container_attribute_predicate;
 
 mod _container_monitoring_configuration;
 

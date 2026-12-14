@@ -29,7 +29,8 @@ static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateCalculatedAttributeDefinitionOutput$CreatedAt",
@@ -60,7 +61,8 @@ static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_STATISTIC: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Statistic",
     5,
-);
+)
+.with_sensitive();
 static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_CONDITIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateCalculatedAttributeDefinitionOutput$Conditions",
@@ -70,7 +72,8 @@ static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_CONDITIONS: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Structure,
     "Conditions",
     6,
-);
+)
+.with_sensitive();
 static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_ATTRIBUTE_DETAILS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -81,7 +84,8 @@ static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_ATTRIBUTE_DETAILS: ::aws
         ::aws_smithy_schema::ShapeType::Structure,
         "AttributeDetails",
         7,
-    );
+    )
+    .with_sensitive();
 static UPDATECALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_USE_HISTORICAL_DATA: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

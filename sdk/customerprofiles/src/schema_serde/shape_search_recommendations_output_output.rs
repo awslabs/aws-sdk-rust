@@ -29,6 +29,7 @@ static SEARCHRECOMMENDATIONSOUTPUT_MEMBER_RECOMMENDATIONS: ::aws_smithy_schema::
     "Recommendations",
     1,
 )
+.with_sensitive()
 .with_list_member(&SEARCHRECOMMENDATIONSOUTPUT_MEMBER_RECOMMENDATIONS_MEMBER);
 static SEARCHRECOMMENDATIONSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

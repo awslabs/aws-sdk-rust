@@ -19,7 +19,8 @@ static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_TEXT: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "Text",
     1,
-);
+)
+.with_sensitive();
 static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_BIAS_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
@@ -37,6 +38,7 @@ static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_BIAS_POSITION: ::aws_smithy_sc
     "BiasPosition",
     2,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_BIAS_POSITION_MEMBER);
 static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_B_BOX_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#BoundingBox$member", "com.amazonaws.location", "BoundingBox"),
@@ -54,6 +56,7 @@ static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_B_BOX: ::aws_smithy_sch
     "FilterBBox",
     3,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_B_BOX_MEMBER);
 static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_COUNTRIES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -65,7 +68,8 @@ static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_COUNTRIES_MEMBER: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#SearchPlaceIndexForSuggestionsInput$FilterCountries",
@@ -107,7 +111,8 @@ static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_CATEGORIES_MEMBER: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_FILTER_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#SearchPlaceIndexForSuggestionsInput$FilterCategories",
@@ -129,7 +134,8 @@ static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_MEMBER_KEY: ::aws_smithy_schema::Sche
     "Key",
     8,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static SEARCHPLACEINDEXFORSUGGESTIONSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#SearchPlaceIndexForSuggestionsInput",

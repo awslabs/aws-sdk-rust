@@ -10,7 +10,8 @@ static KEYPAIR_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "PrivateKey",
     1,
-);
+)
+.with_sensitive();
 static KEYPAIR_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.iot#KeyPair", "com.amazonaws.iot", "KeyPair"),
     ::aws_smithy_schema::ShapeType::Structure,

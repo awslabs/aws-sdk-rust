@@ -38,7 +38,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     3,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$State",
@@ -108,7 +109,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     10,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$LastName",
@@ -118,7 +120,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     11,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_HIDDEN_FROM_GLOBAL_ADDRESS_LIST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$HiddenFromGlobalAddressList",
@@ -138,7 +141,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_INITIALS: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Initials",
     13,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_TELEPHONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$Telephone",
@@ -148,7 +152,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_TELEPHONE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Telephone",
     14,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$Street",
@@ -158,7 +163,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_STREET: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Street",
     15,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_JOB_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$JobTitle",
@@ -168,7 +174,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_JOB_TITLE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "JobTitle",
     16,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$City",
@@ -178,7 +185,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "City",
     17,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_COMPANY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$Company",
@@ -188,7 +196,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_COMPANY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Company",
     18,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_ZIP_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$ZipCode",
@@ -198,7 +207,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_ZIP_CODE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "ZipCode",
     19,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_DEPARTMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$Department",
@@ -208,7 +218,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_DEPARTMENT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Department",
     20,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$Country",
@@ -218,7 +229,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     21,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_OFFICE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$Office",
@@ -228,7 +240,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_OFFICE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Office",
     22,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_IDENTITY_PROVIDER_USER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#DescribeUserOutput$IdentityProviderUserId",

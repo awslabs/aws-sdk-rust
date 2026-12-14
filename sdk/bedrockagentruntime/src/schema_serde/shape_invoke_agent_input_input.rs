@@ -71,7 +71,8 @@ static INVOKEAGENTINPUT_MEMBER_INPUT_TEXT: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "inputText",
     6,
-);
+)
+.with_sensitive();
 static INVOKEAGENTINPUT_MEMBER_MEMORY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#InvokeAgentInput$memoryId",

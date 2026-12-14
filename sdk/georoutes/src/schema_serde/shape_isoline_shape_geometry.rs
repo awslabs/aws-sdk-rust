@@ -11,6 +11,7 @@ static ISOLINESHAPEGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER: ::aws_smithy_schema::S
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&ISOLINESHAPEGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER_MEMBER);
 static ISOLINESHAPEGEOMETRY_MEMBER_POLYGON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#LinearRings$member", "com.amazonaws.georoutes", "LinearRings"),
@@ -39,7 +40,8 @@ static ISOLINESHAPEGEOMETRY_MEMBER_POLYLINE_POLYGON_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ISOLINESHAPEGEOMETRY_MEMBER_POLYLINE_POLYGON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineShapeGeometry$PolylinePolygon",

@@ -32,7 +32,8 @@ static UPDATEPUBLISHERASSOCIATIONAPPROVALSTATUSINPUT_MEMBER_APPROVAL_STATUS_REAS
         ::aws_smithy_schema::ShapeType::String,
         "approvalStatusReason",
         2,
-    );
+    )
+    .with_sensitive();
 static UPDATEPUBLISHERASSOCIATIONAPPROVALSTATUSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#UpdatePublisherAssociationApprovalStatusInput",

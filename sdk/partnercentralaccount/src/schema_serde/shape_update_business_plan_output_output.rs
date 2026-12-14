@@ -69,7 +69,8 @@ static UPDATEBUSINESSPLANOUTPUT_MEMBER_ANALYSIS_DOCUMENT: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "AnalysisDocument",
     6,
-);
+)
+.with_sensitive();
 static UPDATEBUSINESSPLANOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount.synthetic#UpdateBusinessPlanOutput$Status",

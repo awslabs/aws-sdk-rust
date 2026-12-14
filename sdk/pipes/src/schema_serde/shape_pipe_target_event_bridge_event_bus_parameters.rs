@@ -8,7 +8,8 @@ static PIPETARGETEVENTBRIDGEEVENTBUSPARAMETERS_MEMBER_ENDPOINT_ID: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "EndpointId",
     0,
-);
+)
+.with_sensitive();
 static PIPETARGETEVENTBRIDGEEVENTBUSPARAMETERS_MEMBER_DETAIL_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetEventBridgeEventBusParameters$DetailType",
@@ -18,7 +19,8 @@ static PIPETARGETEVENTBRIDGEEVENTBUSPARAMETERS_MEMBER_DETAIL_TYPE: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "DetailType",
     1,
-);
+)
+.with_sensitive();
 static PIPETARGETEVENTBRIDGEEVENTBUSPARAMETERS_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetEventBridgeEventBusParameters$Source",
@@ -28,7 +30,8 @@ static PIPETARGETEVENTBRIDGEEVENTBUSPARAMETERS_MEMBER_SOURCE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "Source",
     2,
-);
+)
+.with_sensitive();
 static PIPETARGETEVENTBRIDGEEVENTBUSPARAMETERS_MEMBER_RESOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

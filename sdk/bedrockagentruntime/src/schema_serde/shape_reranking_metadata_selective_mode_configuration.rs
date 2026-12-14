@@ -21,6 +21,7 @@ static RERANKINGMETADATASELECTIVEMODECONFIGURATION_MEMBER_FIELDSTOINCLUDE: ::aws
         "fieldsToInclude",
         0,
     )
+    .with_sensitive()
     .with_list_member(&RERANKINGMETADATASELECTIVEMODECONFIGURATION_MEMBER_FIELDSTOINCLUDE_MEMBER);
 static RERANKINGMETADATASELECTIVEMODECONFIGURATION_MEMBER_FIELDSTOEXCLUDE_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -44,6 +45,7 @@ static RERANKINGMETADATASELECTIVEMODECONFIGURATION_MEMBER_FIELDSTOEXCLUDE: ::aws
         "fieldsToExclude",
         1,
     )
+    .with_sensitive()
     .with_list_member(&RERANKINGMETADATASELECTIVEMODECONFIGURATION_MEMBER_FIELDSTOEXCLUDE_MEMBER);
 static RERANKINGMETADATASELECTIVEMODECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

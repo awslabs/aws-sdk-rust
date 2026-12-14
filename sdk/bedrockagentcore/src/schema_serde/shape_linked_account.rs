@@ -8,7 +8,8 @@ static LINKEDACCOUNT_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Structure,
     "email",
     0,
-);
+)
+.with_sensitive();
 static LINKEDACCOUNT_MEMBER_SMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#LinkedAccount$sms",
@@ -18,7 +19,8 @@ static LINKEDACCOUNT_MEMBER_SMS: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::Structure,
     "sms",
     1,
-);
+)
+.with_sensitive();
 static LINKEDACCOUNT_MEMBER_DEVELOPERJWT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#LinkedAccount$developerJwt",

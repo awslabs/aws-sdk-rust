@@ -8,7 +8,8 @@ static ISOLINETHRESHOLDS_MEMBER_DISTANCE_MEMBER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Long,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ISOLINETHRESHOLDS_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineThresholds$Distance",
@@ -29,7 +30,8 @@ static ISOLINETHRESHOLDS_MEMBER_TIME_MEMBER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Long,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ISOLINETHRESHOLDS_MEMBER_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineThresholds$Time",

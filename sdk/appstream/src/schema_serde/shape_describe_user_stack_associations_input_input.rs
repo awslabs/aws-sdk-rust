@@ -18,7 +18,8 @@ static DESCRIBEUSERSTACKASSOCIATIONSINPUT_MEMBER_USER_NAME: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "UserName",
     1,
-);
+)
+.with_sensitive();
 static DESCRIBEUSERSTACKASSOCIATIONSINPUT_MEMBER_AUTHENTICATION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#DescribeUserStackAssociationsInput$AuthenticationType",

@@ -21,7 +21,8 @@ static ASSOCIATEPHONENUMBERSWITHVOICECONNECTORGROUPINPUT_MEMBER_E164_PHONE_NUMBE
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static ASSOCIATEPHONENUMBERSWITHVOICECONNECTORGROUPINPUT_MEMBER_E164_PHONE_NUMBERS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

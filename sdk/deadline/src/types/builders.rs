@@ -139,6 +139,8 @@ pub use crate::types::_service_managed_ec2_fleet_configuration::ServiceManagedEc
 
 pub use crate::types::_queue_summary::QueueSummaryBuilder;
 
+pub use crate::types::_multi_region_job_attachment_settings::MultiRegionJobAttachmentSettingsBuilder;
+
 pub use crate::types::_posix_user::PosixUserBuilder;
 
 pub use crate::types::_windows_user::WindowsUserBuilder;
@@ -265,6 +267,10 @@ pub use crate::types::_ec2_ebs_volume::Ec2EbsVolumeBuilder;
 
 pub use crate::types::_accelerator_capabilities::AcceleratorCapabilitiesBuilder;
 
+pub use crate::types::_region_selection_configuration::RegionSelectionConfigurationBuilder;
+
+pub use crate::types::_regional_job_attachment_setting::RegionalJobAttachmentSettingBuilder;
+
 pub use crate::types::_scheduling_max_priority_override_always_schedule_first::SchedulingMaxPriorityOverrideAlwaysScheduleFirstBuilder;
 
 pub use crate::types::_scheduling_min_priority_override_always_schedule_last::SchedulingMinPriorityOverrideAlwaysScheduleLastBuilder;
@@ -290,6 +296,8 @@ pub use crate::types::_fleet_software_add_on::FleetSoftwareAddOnBuilder;
 pub use crate::types::_path_mapping_rule::PathMappingRuleBuilder;
 
 pub use crate::types::_accelerator_selection::AcceleratorSelectionBuilder;
+
+pub use crate::types::_region_configuration::RegionConfigurationBuilder;
 
 pub use crate::types::_assigned_environment_enter_session_action_definition::AssignedEnvironmentEnterSessionActionDefinitionBuilder;
 

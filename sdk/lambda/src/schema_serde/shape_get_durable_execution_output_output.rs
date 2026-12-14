@@ -38,7 +38,8 @@ static GETDURABLEEXECUTIONOUTPUT_MEMBER_INPUT_PAYLOAD: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "InputPayload",
     3,
-);
+)
+.with_sensitive();
 static GETDURABLEEXECUTIONOUTPUT_MEMBER_RESULT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#GetDurableExecutionOutput$Result",
@@ -48,7 +49,8 @@ static GETDURABLEEXECUTIONOUTPUT_MEMBER_RESULT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Result",
     4,
-);
+)
+.with_sensitive();
 static GETDURABLEEXECUTIONOUTPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#GetDurableExecutionOutput$Error",

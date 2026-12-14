@@ -11,7 +11,7 @@ pub struct PointInTimeSource {
     /// <li>
     /// <p>The source cluster ARN.</p></li>
     /// </ul>
-    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>
+    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
     pub source_cluster_identifier: ::std::string::String,
     /// <p>The point in the source cluster's history to create the cluster from.</p>
     pub target: ::std::option::Option<crate::types::PointInTimeTarget>,
@@ -24,7 +24,7 @@ impl PointInTimeSource {
     /// <li>
     /// <p>The source cluster ARN.</p></li>
     /// </ul>
-    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>
+    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
     pub fn source_cluster_identifier(&self) -> &str {
         use std::ops::Deref;
         self.source_cluster_identifier.deref()
@@ -56,7 +56,7 @@ impl PointInTimeSourceBuilder {
     /// <li>
     /// <p>The source cluster ARN.</p></li>
     /// </ul>
-    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>
+    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
     /// This field is required.
     pub fn source_cluster_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.source_cluster_identifier = ::std::option::Option::Some(input.into());
@@ -69,7 +69,7 @@ impl PointInTimeSourceBuilder {
     /// <li>
     /// <p>The source cluster ARN.</p></li>
     /// </ul>
-    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>
+    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
     pub fn set_source_cluster_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.source_cluster_identifier = input;
         self
@@ -81,7 +81,7 @@ impl PointInTimeSourceBuilder {
     /// <li>
     /// <p>The source cluster ARN.</p></li>
     /// </ul>
-    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>
+    /// <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
     pub fn get_source_cluster_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.source_cluster_identifier
     }

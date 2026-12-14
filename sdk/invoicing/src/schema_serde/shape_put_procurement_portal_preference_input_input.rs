@@ -30,7 +30,8 @@ static PUTPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_PROCUREMENT_PORTAL_SHARED_SECR
         ::aws_smithy_schema::ShapeType::String,
         "ProcurementPortalSharedSecret",
         2,
-    );
+    )
+    .with_sensitive();
 static PUTPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_PROCUREMENT_PORTAL_INSTANCE_ENDPOINT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -112,7 +113,8 @@ static PUTPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_CONTACTS_MEMBER: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PUTPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_CONTACTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing.synthetic#PutProcurementPortalPreferenceInput$Contacts",

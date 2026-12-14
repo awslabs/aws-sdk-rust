@@ -28,7 +28,8 @@ static USER_MEMBER_USER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "UserName",
     4,
-);
+)
+.with_sensitive();
 static USER_MEMBER_EXTERNAL_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore#ExternalIds$member",
@@ -57,19 +58,22 @@ static USER_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     7,
-);
+)
+.with_sensitive();
 static USER_MEMBER_NICK_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#User$NickName", "com.amazonaws.identitystore", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "NickName",
     8,
-);
+)
+.with_sensitive();
 static USER_MEMBER_PROFILE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#User$ProfileUrl", "com.amazonaws.identitystore", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "ProfileUrl",
     9,
-);
+)
+.with_sensitive();
 static USER_MEMBER_EMAILS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Emails$member", "com.amazonaws.identitystore", "Emails"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -118,13 +122,15 @@ static USER_MEMBER_USER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "UserType",
     13,
-);
+)
+.with_sensitive();
 static USER_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#User$Title", "com.amazonaws.identitystore", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     14,
-);
+)
+.with_sensitive();
 static USER_MEMBER_PREFERRED_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore#User$PreferredLanguage",
@@ -134,19 +140,22 @@ static USER_MEMBER_PREFERRED_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "PreferredLanguage",
     15,
-);
+)
+.with_sensitive();
 static USER_MEMBER_LOCALE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#User$Locale", "com.amazonaws.identitystore", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "Locale",
     16,
-);
+)
+.with_sensitive();
 static USER_MEMBER_TIMEZONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#User$Timezone", "com.amazonaws.identitystore", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "Timezone",
     17,
-);
+)
+.with_sensitive();
 static USER_MEMBER_USER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#User$UserStatus", "com.amazonaws.identitystore", "User"),
     ::aws_smithy_schema::ShapeType::String,
@@ -171,13 +180,15 @@ static USER_MEMBER_WEBSITE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Website",
     20,
-);
+)
+.with_sensitive();
 static USER_MEMBER_BIRTHDATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#User$Birthdate", "com.amazonaws.identitystore", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "Birthdate",
     21,
-);
+)
+.with_sensitive();
 static USER_MEMBER_ROLES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Roles$member", "com.amazonaws.identitystore", "Roles"),
     ::aws_smithy_schema::ShapeType::Structure,

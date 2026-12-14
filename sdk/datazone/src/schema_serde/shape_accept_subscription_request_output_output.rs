@@ -78,7 +78,8 @@ static ACCEPTSUBSCRIPTIONREQUESTOUTPUT_MEMBER_REQUEST_REASON: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "requestReason",
     7,
-);
+)
+.with_sensitive();
 static ACCEPTSUBSCRIPTIONREQUESTOUTPUT_MEMBER_SUBSCRIBED_PRINCIPALS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -142,7 +143,8 @@ static ACCEPTSUBSCRIPTIONREQUESTOUTPUT_MEMBER_DECISION_COMMENT: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "decisionComment",
     11,
-);
+)
+.with_sensitive();
 static ACCEPTSUBSCRIPTIONREQUESTOUTPUT_MEMBER_EXISTING_SUBSCRIPTION_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

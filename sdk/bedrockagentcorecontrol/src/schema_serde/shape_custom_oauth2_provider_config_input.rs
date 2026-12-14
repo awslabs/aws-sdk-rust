@@ -28,7 +28,8 @@ static CUSTOMOAUTH2PROVIDERCONFIGINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     2,
-);
+)
+.with_sensitive();
 static CUSTOMOAUTH2PROVIDERCONFIGINPUT_MEMBER_CLIENT_SECRET_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#CustomOauth2ProviderConfigInput$clientSecretConfig",

@@ -18,7 +18,8 @@ static SENDNOTIFYCODEVERIFICATIONINPUT_MEMBER_DESTINATION_IDENTITY: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "destinationIdentity",
     1,
-);
+)
+.with_sensitive();
 static SENDNOTIFYCODEVERIFICATIONINPUT_MEMBER_ORIGINATION_IDENTITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#SendNotifyCodeVerificationInput$originationIdentity",
@@ -81,7 +82,8 @@ static SENDNOTIFYCODEVERIFICATIONINPUT_MEMBER_CONTEXT_KEY: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static SENDNOTIFYCODEVERIFICATIONINPUT_MEMBER_CONTEXT_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#ContextMap$value",
@@ -91,7 +93,8 @@ static SENDNOTIFYCODEVERIFICATIONINPUT_MEMBER_CONTEXT_VALUE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static SENDNOTIFYCODEVERIFICATIONINPUT_MEMBER_CONTEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#SendNotifyCodeVerificationInput$context",

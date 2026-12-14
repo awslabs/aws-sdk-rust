@@ -8,7 +8,8 @@ static SIGNUPINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static SIGNUPINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#SignUpInput$SecretHash",
@@ -18,7 +19,8 @@ static SIGNUPINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "SecretHash",
     1,
-);
+)
+.with_sensitive();
 static SIGNUPINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#SignUpInput$Username",
@@ -28,7 +30,8 @@ static SIGNUPINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     2,
-);
+)
+.with_sensitive();
 static SIGNUPINPUT_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#SignUpInput$Password",
@@ -38,7 +41,8 @@ static SIGNUPINPUT_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     3,
-);
+)
+.with_sensitive();
 static SIGNUPINPUT_MEMBER_USER_ATTRIBUTES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#AttributeListType$member",
@@ -100,7 +104,8 @@ static SIGNUPINPUT_MEMBER_USER_CONTEXT_DATA: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "UserContextData",
     7,
-);
+)
+.with_sensitive();
 static SIGNUPINPUT_MEMBER_CLIENT_METADATA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ClientMetadataType$key",

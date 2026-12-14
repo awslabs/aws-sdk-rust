@@ -60,7 +60,8 @@ static PASSTHROUGHTARGETCONFIGURATION_MEMBER_STATIC_QUERY_PARAMETERS_VALUE: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static PASSTHROUGHTARGETCONFIGURATION_MEMBER_STATIC_QUERY_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#PassthroughTargetConfiguration$staticQueryParameters",

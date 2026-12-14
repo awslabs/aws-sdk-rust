@@ -38,7 +38,8 @@ static INGESTCONFIGURATION_MEMBER_STREAM_KEY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "streamKey",
     3,
-);
+)
+.with_sensitive();
 static INGESTCONFIGURATION_MEMBER_STAGE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ivsrealtime#IngestConfiguration$stageArn",

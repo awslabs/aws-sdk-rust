@@ -8,7 +8,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONVARIABLE_MEMBER_NAME: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONVARIABLE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyDefinitionVariable$type",
@@ -18,7 +19,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONVARIABLE_MEMBER_TYPE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "type",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONVARIABLE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyDefinitionVariable$description",
@@ -28,7 +30,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONVARIABLE_MEMBER_DESCRIPTION: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONVARIABLE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyDefinitionVariable",

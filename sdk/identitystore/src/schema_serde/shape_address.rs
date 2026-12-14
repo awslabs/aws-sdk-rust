@@ -8,43 +8,50 @@ static ADDRESS_MEMBER_STREET_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "StreetAddress",
     0,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_LOCALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Address$Locality", "com.amazonaws.identitystore", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "Locality",
     1,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Address$Region", "com.amazonaws.identitystore", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "Region",
     2,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Address$PostalCode", "com.amazonaws.identitystore", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     3,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Address$Country", "com.amazonaws.identitystore", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     4,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_FORMATTED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Address$Formatted", "com.amazonaws.identitystore", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "Formatted",
     5,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Address$Type", "com.amazonaws.identitystore", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     6,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Address$Primary", "com.amazonaws.identitystore", "Address"),
     ::aws_smithy_schema::ShapeType::Boolean,

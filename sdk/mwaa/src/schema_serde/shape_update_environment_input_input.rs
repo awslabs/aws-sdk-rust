@@ -41,7 +41,8 @@ static UPDATEENVIRONMENTINPUT_MEMBER_AIRFLOW_CONFIGURATION_OPTIONS_VALUE: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATEENVIRONMENTINPUT_MEMBER_AIRFLOW_CONFIGURATION_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaa.synthetic#UpdateEnvironmentInput$AirflowConfigurationOptions",
@@ -52,6 +53,7 @@ static UPDATEENVIRONMENTINPUT_MEMBER_AIRFLOW_CONFIGURATION_OPTIONS: ::aws_smithy
     "AirflowConfigurationOptions",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEENVIRONMENTINPUT_MEMBER_AIRFLOW_CONFIGURATION_OPTIONS_KEY,
     &UPDATEENVIRONMENTINPUT_MEMBER_AIRFLOW_CONFIGURATION_OPTIONS_VALUE,

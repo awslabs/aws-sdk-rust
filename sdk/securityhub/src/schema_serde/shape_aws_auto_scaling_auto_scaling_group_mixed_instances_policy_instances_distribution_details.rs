@@ -23,15 +23,15 @@ static AWSAUTOSCALINGAUTOSCALINGGROUPMIXEDINSTANCESPOLICYINSTANCESDISTRIBUTIONDE
     1,
 );
 static AWSAUTOSCALINGAUTOSCALINGGROUPMIXEDINSTANCESPOLICYINSTANCESDISTRIBUTIONDETAILS_MEMBER_ON_DEMAND_PERCENTAGE_ABOVE_BASE_CAPACITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-                            ::aws_smithy_schema::ShapeId::from_parts(
-                                "com.amazonaws.securityhub#AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails$OnDemandPercentageAboveBaseCapacity",
-                                "com.amazonaws.securityhub",
-                                "AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails",
-                            ),
-                            ::aws_smithy_schema::ShapeType::Integer,
-                            "OnDemandPercentageAboveBaseCapacity",
-                            2,
-                        );
+                ::aws_smithy_schema::ShapeId::from_parts(
+                    "com.amazonaws.securityhub#AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails$OnDemandPercentageAboveBaseCapacity",
+                    "com.amazonaws.securityhub",
+                    "AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails",
+                ),
+                ::aws_smithy_schema::ShapeType::Integer,
+                "OnDemandPercentageAboveBaseCapacity",
+                2,
+            );
 static AWSAUTOSCALINGAUTOSCALINGGROUPMIXEDINSTANCESPOLICYINSTANCESDISTRIBUTIONDETAILS_MEMBER_SPOT_ALLOCATION_STRATEGY: ::aws_smithy_schema::Schema<
     'static,
 > = ::aws_smithy_schema::Schema::new_member(

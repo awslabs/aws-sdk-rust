@@ -8,7 +8,8 @@ static HARNESSREMOTEMCPCONFIG_MEMBER_URL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "url",
     0,
-);
+)
+.with_sensitive();
 static HARNESSREMOTEMCPCONFIG_MEMBER_HEADERS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HttpHeadersMap$key",
@@ -39,6 +40,7 @@ static HARNESSREMOTEMCPCONFIG_MEMBER_HEADERS: ::aws_smithy_schema::Schema<'stati
     "headers",
     1,
 )
+.with_sensitive()
 .with_map_members(&HARNESSREMOTEMCPCONFIG_MEMBER_HEADERS_KEY, &HARNESSREMOTEMCPCONFIG_MEMBER_HEADERS_VALUE);
 static HARNESSREMOTEMCPCONFIG_MEMBER_OUTBOUND_AUTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

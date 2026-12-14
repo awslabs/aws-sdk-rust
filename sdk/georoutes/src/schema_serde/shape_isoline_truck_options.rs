@@ -8,7 +8,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_AXLE_COUNT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Integer,
     "AxleCount",
     0,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_ENGINE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$EngineType",
@@ -18,7 +19,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_ENGINE_TYPE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "EngineType",
     1,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_GROSS_WEIGHT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$GrossWeight",
@@ -28,7 +30,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_GROSS_WEIGHT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Long,
     "GrossWeight",
     2,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineHazardousCargoTypeList$member",
@@ -38,7 +41,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$HazardousCargos",
@@ -59,7 +63,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_HEIGHT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Long,
     "Height",
     4,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_HEIGHT_ABOVE_FIRST_AXLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$HeightAboveFirstAxle",
@@ -69,7 +74,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_HEIGHT_ABOVE_FIRST_AXLE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Long,
     "HeightAboveFirstAxle",
     5,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_KPRA_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$KpraLength",
@@ -79,7 +85,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_KPRA_LENGTH: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Long,
     "KpraLength",
     6,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$Length",
@@ -89,7 +96,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Long,
     "Length",
     7,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$LicensePlate",
@@ -99,7 +107,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Structure,
     "LicensePlate",
     8,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$MaxSpeed",
@@ -109,7 +118,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Double,
     "MaxSpeed",
     9,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$Occupancy",
@@ -119,7 +129,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Integer,
     "Occupancy",
     10,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_PAYLOAD_CAPACITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$PayloadCapacity",
@@ -129,7 +140,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_PAYLOAD_CAPACITY: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Long,
     "PayloadCapacity",
     11,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_TIRE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$TireCount",
@@ -139,7 +151,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_TIRE_COUNT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Integer,
     "TireCount",
     12,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_TRAILER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$Trailer",
@@ -169,7 +182,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "TunnelRestrictionCode",
     15,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$WeightPerAxle",
@@ -179,7 +193,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Long,
     "WeightPerAxle",
     16,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE_GROUP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions$WeightPerAxleGroup",
@@ -199,7 +214,8 @@ static ISOLINETRUCKOPTIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Long,
     "Width",
     18,
-);
+)
+.with_sensitive();
 static ISOLINETRUCKOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTruckOptions",

@@ -39,6 +39,12 @@ pub use crate::types::_logging_configuration::LoggingConfiguration;
 
 pub use crate::types::_test::Test;
 
+pub use crate::types::_test_template_test_boundary::TestTemplateTestBoundary;
+
+pub use crate::types::_test_template_evaluation_criteria::TestTemplateEvaluationCriteria;
+
+pub use crate::types::_test_template::TestTemplate;
+
 pub use crate::types::_user_journey::UserJourney;
 
 pub use crate::types::_dependency_insights_status::DependencyInsightsStatus;
@@ -56,8 +62,6 @@ pub use crate::types::_resilience_score::ResilienceScore;
 pub use crate::types::_scoring_configuration::ScoringConfiguration;
 
 pub use crate::types::_test_run::TestRun;
-
-pub use crate::types::_test_template::TestTemplate;
 
 pub use crate::types::_multi_az_disaster_recovery_approach::MultiAzDisasterRecoveryApproach;
 
@@ -84,6 +88,8 @@ pub use crate::types::_assessment_status::AssessmentStatus;
 pub use crate::types::_test_run_source_type::TestRunSourceType;
 
 pub use crate::types::_test_source_type::TestSourceType;
+
+pub use crate::types::_test_template_source::TestTemplateSource;
 
 pub use crate::types::_enablement_status::EnablementStatus;
 
@@ -118,6 +124,12 @@ pub use crate::types::_dev_ops_agent_configuration_view::DevOpsAgentConfiguratio
 pub use crate::types::_service_function_source::ServiceFunctionSource;
 
 pub use crate::types::_stop_condition::StopCondition;
+
+pub use crate::types::_test_evaluation_criteria::TestEvaluationCriteria;
+
+pub use crate::types::_test_boundary::TestBoundary;
+
+pub use crate::types::_test_template_action_input::TestTemplateActionInput;
 
 pub use crate::types::_test_source_input::TestSourceInput;
 
@@ -195,6 +207,8 @@ pub use crate::types::_test_source_summary::TestSourceSummary;
 
 pub use crate::types::_test_template_summary::TestTemplateSummary;
 
+pub use crate::types::_test_template_version_summary::TestTemplateVersionSummary;
+
 pub use crate::types::_user_journey_summary::UserJourneySummary;
 
 pub use crate::types::_resource_tag::ResourceTag;
@@ -231,6 +245,8 @@ pub use crate::types::_stop_condition_source::StopConditionSource;
 
 pub use crate::types::_test_action::TestAction;
 
+pub use crate::types::_test_template_parameter::TestTemplateParameter;
+
 pub use crate::types::_success_criteria_alarm_input::SuccessCriteriaAlarmInput;
 
 pub use crate::types::_observability_alarm_input::ObservabilityAlarmInput;
@@ -262,8 +278,6 @@ pub use crate::types::_dev_ops_agent_verdict::DevOpsAgentVerdict;
 pub use crate::types::_dev_ops_agent_confidence::DevOpsAgentConfidence;
 
 pub use crate::types::_dev_ops_agent_investigation_status::DevOpsAgentInvestigationStatus;
-
-pub use crate::types::_test_template_parameter::TestTemplateParameter;
 
 pub use crate::types::_query_range::QueryRange;
 
@@ -309,13 +323,13 @@ pub use crate::types::_s3_report_output_configuration::S3ReportOutputConfigurati
 
 pub use crate::types::_policy_value_source::PolicyValueSource;
 
+pub use crate::types::_parameter_type::ParameterType;
+
 pub use crate::types::_score_signal_name::ScoreSignalName;
 
 pub use crate::types::_score_signal_status::ScoreSignalStatus;
 
 pub use crate::types::_score_signal_details::ScoreSignalDetails;
-
-pub use crate::types::_parameter_type::ParameterType;
 
 pub use crate::types::_actor_type::ActorType;
 
@@ -779,6 +793,10 @@ mod _test;
 
 mod _test_action;
 
+mod _test_boundary;
+
+mod _test_evaluation_criteria;
+
 mod _test_run;
 
 mod _test_run_dependency_source;
@@ -833,9 +851,19 @@ mod _test_summary;
 
 mod _test_template;
 
+mod _test_template_action_input;
+
+mod _test_template_evaluation_criteria;
+
 mod _test_template_parameter;
 
+mod _test_template_source;
+
 mod _test_template_summary;
+
+mod _test_template_test_boundary;
+
+mod _test_template_version_summary;
 
 mod _testing_recommendation;
 

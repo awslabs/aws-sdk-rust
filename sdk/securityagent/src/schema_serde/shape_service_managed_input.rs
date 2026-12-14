@@ -111,7 +111,8 @@ static SERVICEMANAGEDINPUT_MEMBER_CERTIFICATE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "certificate",
     7,
-);
+)
+.with_sensitive();
 static SERVICEMANAGEDINPUT_MEMBER_DNS_RESOLUTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent#ServiceManagedInput$dnsResolution",

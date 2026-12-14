@@ -18,7 +18,8 @@ static GENERATEMACINPUT_MEMBER_MESSAGE_DATA: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "MessageData",
     1,
-);
+)
+.with_sensitive();
 static GENERATEMACINPUT_MEMBER_GENERATION_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GenerateMacInput$GenerationAttributes",

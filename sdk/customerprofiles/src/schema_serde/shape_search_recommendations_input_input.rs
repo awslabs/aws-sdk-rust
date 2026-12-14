@@ -40,6 +40,7 @@ static SEARCHRECOMMENDATIONSINPUT_MEMBER_KEY_VALUES: ::aws_smithy_schema::Schema
     "KeyValues",
     2,
 )
+.with_sensitive()
 .with_list_member(&SEARCHRECOMMENDATIONSINPUT_MEMBER_KEY_VALUES_MEMBER);
 static SEARCHRECOMMENDATIONSINPUT_MEMBER_RECOMMENDER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -102,6 +103,7 @@ static SEARCHRECOMMENDATIONSINPUT_MEMBER_CONTEXT: ::aws_smithy_schema::Schema<'s
     "Context",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &SEARCHRECOMMENDATIONSINPUT_MEMBER_CONTEXT_KEY,
     &SEARCHRECOMMENDATIONSINPUT_MEMBER_CONTEXT_VALUE,

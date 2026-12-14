@@ -8,7 +8,8 @@ static COLLABORATORCONFIGURATION_MEMBER_COLLABORATOR_NAME: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "collaboratorName",
     0,
-);
+)
+.with_sensitive();
 static COLLABORATORCONFIGURATION_MEMBER_COLLABORATOR_INSTRUCTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#CollaboratorConfiguration$collaboratorInstruction",
@@ -18,7 +19,8 @@ static COLLABORATORCONFIGURATION_MEMBER_COLLABORATOR_INSTRUCTION: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "collaboratorInstruction",
     1,
-);
+)
+.with_sensitive();
 static COLLABORATORCONFIGURATION_MEMBER_AGENT_ALIAS_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#CollaboratorConfiguration$agentAliasArn",

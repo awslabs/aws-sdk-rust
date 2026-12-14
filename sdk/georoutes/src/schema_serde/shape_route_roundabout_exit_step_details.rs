@@ -29,7 +29,8 @@ static ROUTEROUNDABOUTEXITSTEPDETAILS_MEMBER_RELATIVE_EXIT: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Integer,
     "RelativeExit",
     1,
-);
+)
+.with_sensitive();
 static ROUTEROUNDABOUTEXITSTEPDETAILS_MEMBER_ROUNDABOUT_ANGLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRoundaboutExitStepDetails$RoundaboutAngle",
@@ -49,7 +50,8 @@ static ROUTEROUNDABOUTEXITSTEPDETAILS_MEMBER_STEERING_DIRECTION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "SteeringDirection",
     3,
-);
+)
+.with_sensitive();
 static ROUTEROUNDABOUTEXITSTEPDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRoundaboutExitStepDetails",

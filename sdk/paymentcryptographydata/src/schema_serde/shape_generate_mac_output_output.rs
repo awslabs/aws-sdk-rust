@@ -28,7 +28,19 @@ static GENERATEMACOUTPUT_MEMBER_MAC: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Mac",
     2,
-);
+)
+.with_sensitive();
+static GENERATEMACOUTPUT_MEMBER_RANDOM_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata.synthetic#GenerateMacOutput$RandomValue",
+        "com.amazonaws.paymentcryptographydata.synthetic",
+        "GenerateMacOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RandomValue",
+    3,
+)
+.with_sensitive();
 static GENERATEMACOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GenerateMacOutput",
@@ -40,6 +52,7 @@ static GENERATEMACOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &GENERATEMACOUTPUT_MEMBER_KEY_ARN,
         &GENERATEMACOUTPUT_MEMBER_KEY_CHECK_VALUE,
         &GENERATEMACOUTPUT_MEMBER_MAC,
+        &GENERATEMACOUTPUT_MEMBER_RANDOM_VALUE,
     ],
 )
 .with_original_name("GenerateMacOutput");
@@ -69,6 +82,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::genera
             let val = &self.mac;
             ser.write_string(&GENERATEMACOUTPUT_MEMBER_MAC, val)?;
         }
+        if let Some(ref val) = self.random_value {
+            ser.write_string(&GENERATEMACOUTPUT_MEMBER_RANDOM_VALUE, val)?;
+        }
         Ok(())
     }
 }
@@ -94,6 +110,13 @@ impl crate::operation::generate_mac::builders::GenerateMacOutputBuilder {
                 }
                 Some(2) => {
                     self.mac = Some(deser.read_string(member)?);
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.random_value = Some(deser.read_string(member)?);
+                    }
                 }
                 _ => {}
             }

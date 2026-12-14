@@ -18,7 +18,8 @@ static UPDATENAMESPACEINPUT_MEMBER_ADMIN_USER_PASSWORD: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "adminUserPassword",
     1,
-);
+)
+.with_sensitive();
 static UPDATENAMESPACEINPUT_MEMBER_ADMIN_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.redshiftserverless.synthetic#UpdateNamespaceInput$adminUsername",
@@ -28,7 +29,8 @@ static UPDATENAMESPACEINPUT_MEMBER_ADMIN_USERNAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "adminUsername",
     2,
-);
+)
+.with_sensitive();
 static UPDATENAMESPACEINPUT_MEMBER_KMS_KEY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.redshiftserverless.synthetic#UpdateNamespaceInput$kmsKeyId",

@@ -38,13 +38,15 @@ static OIDCCONFIGINFO_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     5,
-);
+)
+.with_sensitive();
 static OIDCCONFIGINFO_MEMBER_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wickr#OidcConfigInfo$secret", "com.amazonaws.wickr", "OidcConfigInfo"),
     ::aws_smithy_schema::ShapeType::String,
     "secret",
     6,
-);
+)
+.with_sensitive();
 static OIDCCONFIGINFO_MEMBER_REDIRECT_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wickr#OidcConfigInfo$redirectUrl", "com.amazonaws.wickr", "OidcConfigInfo"),
     ::aws_smithy_schema::ShapeType::String,

@@ -48,7 +48,8 @@ static CREATERESOURCEINPUT_MEMBER_DESIRED_STATE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "DesiredState",
     4,
-);
+)
+.with_sensitive();
 static CREATERESOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudcontrol.synthetic#CreateResourceInput",

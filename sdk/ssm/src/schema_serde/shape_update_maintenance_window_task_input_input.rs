@@ -75,7 +75,8 @@ static UPDATEMAINTENANCEWINDOWTASKINPUT_MEMBER_TASK_PARAMETERS_VALUE: ::aws_smit
     ::aws_smithy_schema::ShapeType::Structure,
     "value",
     1,
-);
+)
+.with_sensitive();
 static UPDATEMAINTENANCEWINDOWTASKINPUT_MEMBER_TASK_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#UpdateMaintenanceWindowTaskInput$TaskParameters",
@@ -86,6 +87,7 @@ static UPDATEMAINTENANCEWINDOWTASKINPUT_MEMBER_TASK_PARAMETERS: ::aws_smithy_sch
     "TaskParameters",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEMAINTENANCEWINDOWTASKINPUT_MEMBER_TASK_PARAMETERS_KEY,
     &UPDATEMAINTENANCEWINDOWTASKINPUT_MEMBER_TASK_PARAMETERS_VALUE,
@@ -160,7 +162,8 @@ static UPDATEMAINTENANCEWINDOWTASKINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     12,
-);
+)
+.with_sensitive();
 static UPDATEMAINTENANCEWINDOWTASKINPUT_MEMBER_REPLACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#UpdateMaintenanceWindowTaskInput$Replace",

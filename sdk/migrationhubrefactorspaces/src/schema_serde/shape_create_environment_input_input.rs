@@ -59,6 +59,7 @@ static CREATEENVIRONMENTINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> 
     "Tags",
     3,
 )
+.with_sensitive()
 .with_map_members(&CREATEENVIRONMENTINPUT_MEMBER_TAGS_KEY, &CREATEENVIRONMENTINPUT_MEMBER_TAGS_VALUE);
 static CREATEENVIRONMENTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

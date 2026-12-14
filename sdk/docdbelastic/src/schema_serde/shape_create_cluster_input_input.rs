@@ -38,7 +38,8 @@ static CREATECLUSTERINPUT_MEMBER_ADMIN_USER_PASSWORD: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "adminUserPassword",
     3,
-);
+)
+.with_sensitive();
 static CREATECLUSTERINPUT_MEMBER_SHARD_CAPACITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.docdbelastic.synthetic#CreateClusterInput$shardCapacity",

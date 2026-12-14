@@ -8,7 +8,8 @@ static ROUTEINTERMODALOPTIONS_MEMBER_ACCESSIBILITY_ATTRIBUTES_MEMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEINTERMODALOPTIONS_MEMBER_ACCESSIBILITY_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteIntermodalOptions$AccessibilityAttributes",

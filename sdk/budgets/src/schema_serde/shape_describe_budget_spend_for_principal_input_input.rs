@@ -38,7 +38,8 @@ static DESCRIBEBUDGETSPENDFORPRINCIPALINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "NextToken",
     3,
-);
+)
+.with_sensitive();
 static DESCRIBEBUDGETSPENDFORPRINCIPALINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.budgets.synthetic#DescribeBudgetSpendForPrincipalInput",

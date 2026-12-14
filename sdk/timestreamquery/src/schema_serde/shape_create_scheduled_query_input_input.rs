@@ -18,7 +18,8 @@ static CREATESCHEDULEDQUERYINPUT_MEMBER_QUERY_STRING: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "QueryString",
     1,
-);
+)
+.with_sensitive();
 static CREATESCHEDULEDQUERYINPUT_MEMBER_SCHEDULE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.timestreamquery.synthetic#CreateScheduledQueryInput$ScheduleConfiguration",
@@ -58,7 +59,8 @@ static CREATESCHEDULEDQUERYINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "ClientToken",
     5,
-);
+)
+.with_sensitive();
 static CREATESCHEDULEDQUERYINPUT_MEMBER_SCHEDULED_QUERY_EXECUTION_ROLE_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

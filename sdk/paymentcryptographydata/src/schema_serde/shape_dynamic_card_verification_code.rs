@@ -39,7 +39,8 @@ static DYNAMICCARDVERIFICATIONCODE_MEMBER_TRACK_DATA: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "TrackData",
     3,
-);
+)
+.with_sensitive();
 static DYNAMICCARDVERIFICATIONCODE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#DynamicCardVerificationCode",

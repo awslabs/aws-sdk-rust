@@ -14,7 +14,8 @@ static DELEGATION_MEMBER_ASSESSMENT_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "assessmentName",
     1,
-);
+)
+.with_sensitive();
 static DELEGATION_MEMBER_ASSESSMENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Delegation$assessmentId",
@@ -90,7 +91,8 @@ static DELEGATION_MEMBER_COMMENT: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "comment",
     9,
-);
+)
+.with_sensitive();
 static DELEGATION_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Delegation$createdBy",
@@ -100,7 +102,8 @@ static DELEGATION_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "createdBy",
     10,
-);
+)
+.with_sensitive();
 static DELEGATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#Delegation", "com.amazonaws.auditmanager", "Delegation"),
     ::aws_smithy_schema::ShapeType::Structure,

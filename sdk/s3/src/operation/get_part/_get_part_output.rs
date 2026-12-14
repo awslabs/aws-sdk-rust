@@ -50,7 +50,7 @@ pub struct GetPartOutput {
     pub bucket_key_enabled: ::std::option::Option<bool>,
     /// <p>Provides storage class information about where this part is stored.</p>
     /// <p>For in-progress multipart uploads, this header can return any of the valid values listed for this header.</p><note>
-    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage classes.</p>
+    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive Access tier of the <code>INTELLIGENT_TIERING</code> storage classes.</p>
     /// </note>
     pub storage_class: ::std::option::Option<crate::types::StorageClass>,
     /// <p>If present, indicates that the requester was successfully charged for the request. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple Storage Service user guide</i>.</p><note>
@@ -149,7 +149,7 @@ impl GetPartOutput {
     }
     /// <p>Provides storage class information about where this part is stored.</p>
     /// <p>For in-progress multipart uploads, this header can return any of the valid values listed for this header.</p><note>
-    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage classes.</p>
+    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive Access tier of the <code>INTELLIGENT_TIERING</code> storage classes.</p>
     /// </note>
     pub fn storage_class(&self) -> ::std::option::Option<&crate::types::StorageClass> {
         self.storage_class.as_ref()
@@ -538,7 +538,7 @@ impl GetPartOutputBuilder {
     }
     /// <p>Provides storage class information about where this part is stored.</p>
     /// <p>For in-progress multipart uploads, this header can return any of the valid values listed for this header.</p><note>
-    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage classes.</p>
+    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive Access tier of the <code>INTELLIGENT_TIERING</code> storage classes.</p>
     /// </note>
     pub fn storage_class(mut self, input: crate::types::StorageClass) -> Self {
         self.storage_class = ::std::option::Option::Some(input);
@@ -546,7 +546,7 @@ impl GetPartOutputBuilder {
     }
     /// <p>Provides storage class information about where this part is stored.</p>
     /// <p>For in-progress multipart uploads, this header can return any of the valid values listed for this header.</p><note>
-    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage classes.</p>
+    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive Access tier of the <code>INTELLIGENT_TIERING</code> storage classes.</p>
     /// </note>
     pub fn set_storage_class(mut self, input: ::std::option::Option<crate::types::StorageClass>) -> Self {
         self.storage_class = input;
@@ -554,7 +554,7 @@ impl GetPartOutputBuilder {
     }
     /// <p>Provides storage class information about where this part is stored.</p>
     /// <p>For in-progress multipart uploads, this header can return any of the valid values listed for this header.</p><note>
-    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage classes.</p>
+    /// <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive Access tier of the <code>INTELLIGENT_TIERING</code> storage classes.</p>
     /// </note>
     pub fn get_storage_class(&self) -> &::std::option::Option<crate::types::StorageClass> {
         &self.storage_class

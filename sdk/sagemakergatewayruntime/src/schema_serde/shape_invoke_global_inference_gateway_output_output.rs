@@ -10,7 +10,8 @@ static INVOKEGLOBALINFERENCEGATEWAYOUTPUT_MEMBER_BODY: ::aws_smithy_schema::Sche
     0,
 )
 .with_http_payload()
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static INVOKEGLOBALINFERENCEGATEWAYOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakergatewayruntime.synthetic#InvokeGlobalInferenceGatewayOutput",

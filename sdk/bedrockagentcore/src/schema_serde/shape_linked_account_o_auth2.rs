@@ -8,7 +8,8 @@ static LINKEDACCOUNTOAUTH2_MEMBER_GOOGLE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "google",
     0,
-);
+)
+.with_sensitive();
 static LINKEDACCOUNTOAUTH2_MEMBER_APPLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#LinkedAccountOAuth2$apple",
@@ -18,7 +19,8 @@ static LINKEDACCOUNTOAUTH2_MEMBER_APPLE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Structure,
     "apple",
     1,
-);
+)
+.with_sensitive();
 static LINKEDACCOUNTOAUTH2_MEMBER_X: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#LinkedAccountOAuth2$x",
@@ -28,7 +30,8 @@ static LINKEDACCOUNTOAUTH2_MEMBER_X: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Structure,
     "x",
     2,
-);
+)
+.with_sensitive();
 static LINKEDACCOUNTOAUTH2_MEMBER_TELEGRAM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#LinkedAccountOAuth2$telegram",
@@ -38,7 +41,8 @@ static LINKEDACCOUNTOAUTH2_MEMBER_TELEGRAM: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "telegram",
     3,
-);
+)
+.with_sensitive();
 static LINKEDACCOUNTOAUTH2_MEMBER_GITHUB: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#LinkedAccountOAuth2$github",
@@ -48,7 +52,8 @@ static LINKEDACCOUNTOAUTH2_MEMBER_GITHUB: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "github",
     4,
-);
+)
+.with_sensitive();
 static LINKEDACCOUNTOAUTH2_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#LinkedAccountOAuth2",

@@ -22,15 +22,15 @@ static LISTCOLLABORATIONCONFIGUREDMODELALGORITHMASSOCIATIONSOUTPUT_MEMBER_COLLAB
     0,
 );
 static LISTCOLLABORATIONCONFIGUREDMODELALGORITHMASSOCIATIONSOUTPUT_MEMBER_COLLABORATION_CONFIGURED_MODEL_ALGORITHM_ASSOCIATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-                            ::aws_smithy_schema::ShapeId::from_parts(
-                                "com.amazonaws.cleanroomsml.synthetic#ListCollaborationConfiguredModelAlgorithmAssociationsOutput$collaborationConfiguredModelAlgorithmAssociations",
-                                "com.amazonaws.cleanroomsml.synthetic",
-                                "ListCollaborationConfiguredModelAlgorithmAssociationsOutput",
-                            ),
-                            ::aws_smithy_schema::ShapeType::List,
-                            "collaborationConfiguredModelAlgorithmAssociations",
-                            1,
-                        )
+                ::aws_smithy_schema::ShapeId::from_parts(
+                    "com.amazonaws.cleanroomsml.synthetic#ListCollaborationConfiguredModelAlgorithmAssociationsOutput$collaborationConfiguredModelAlgorithmAssociations",
+                    "com.amazonaws.cleanroomsml.synthetic",
+                    "ListCollaborationConfiguredModelAlgorithmAssociationsOutput",
+                ),
+                ::aws_smithy_schema::ShapeType::List,
+                "collaborationConfiguredModelAlgorithmAssociations",
+                1,
+            )
     .with_list_member(&LISTCOLLABORATIONCONFIGUREDMODELALGORITHMASSOCIATIONSOUTPUT_MEMBER_COLLABORATION_CONFIGURED_MODEL_ALGORITHM_ASSOCIATIONS_MEMBER);
 static LISTCOLLABORATIONCONFIGUREDMODELALGORITHMASSOCIATIONSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_struct(

@@ -4,23 +4,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UpdateEnvironmentInput {
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub name: ::std::option::Option<::std::string::String>,
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub configuration: ::std::option::Option<crate::types::UpdateEnvironmentConfiguration>,
 }
 impl UpdateEnvironmentInput {
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> ::std::option::Option<&str> {
         self.name.as_deref()
     }
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub fn configuration(&self) -> ::std::option::Option<&crate::types::UpdateEnvironmentConfiguration> {
         self.configuration.as_ref()
     }
@@ -41,46 +41,46 @@ pub struct UpdateEnvironmentInputBuilder {
     pub(crate) configuration: ::std::option::Option<crate::types::UpdateEnvironmentConfiguration>,
 }
 impl UpdateEnvironmentInputBuilder {
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub fn configuration(mut self, input: crate::types::UpdateEnvironmentConfiguration) -> Self {
         self.configuration = ::std::option::Option::Some(input);
         self
     }
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub fn set_configuration(mut self, input: ::std::option::Option<crate::types::UpdateEnvironmentConfiguration>) -> Self {
         self.configuration = input;
         self
     }
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::UpdateEnvironmentConfiguration> {
         &self.configuration
     }

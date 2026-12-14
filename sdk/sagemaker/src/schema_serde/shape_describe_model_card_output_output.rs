@@ -38,7 +38,8 @@ static DESCRIBEMODELCARDOUTPUT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Content",
     3,
-);
+)
+.with_sensitive();
 static DESCRIBEMODELCARDOUTPUT_MEMBER_MODEL_CARD_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#DescribeModelCardOutput$ModelCardStatus",

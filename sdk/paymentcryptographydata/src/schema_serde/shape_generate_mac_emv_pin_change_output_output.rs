@@ -40,7 +40,8 @@ static GENERATEMACEMVPINCHANGEOUTPUT_MEMBER_MAC: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Mac",
     3,
-);
+)
+.with_sensitive();
 static GENERATEMACEMVPINCHANGEOUTPUT_MEMBER_ENCRYPTED_PIN_BLOCK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GenerateMacEmvPinChangeOutput$EncryptedPinBlock",
@@ -50,7 +51,8 @@ static GENERATEMACEMVPINCHANGEOUTPUT_MEMBER_ENCRYPTED_PIN_BLOCK: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "EncryptedPinBlock",
     4,
-);
+)
+.with_sensitive();
 static GENERATEMACEMVPINCHANGEOUTPUT_MEMBER_NEW_PIN_PEK_KEY_CHECK_VALUE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

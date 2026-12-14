@@ -30,7 +30,8 @@ static ACCEPTSUBSCRIPTIONREQUESTINPUT_MEMBER_DECISION_COMMENT: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "decisionComment",
     2,
-);
+)
+.with_sensitive();
 static ACCEPTSUBSCRIPTIONREQUESTINPUT_MEMBER_ASSET_SCOPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#AcceptedAssetScopes$member",

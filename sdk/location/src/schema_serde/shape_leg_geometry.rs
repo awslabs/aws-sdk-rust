@@ -11,6 +11,7 @@ static LEGGEOMETRY_MEMBER_LINE_STRING_MEMBER: ::aws_smithy_schema::Schema<'stati
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&LEGGEOMETRY_MEMBER_LINE_STRING_MEMBER_MEMBER);
 static LEGGEOMETRY_MEMBER_LINE_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#LegGeometry$LineString", "com.amazonaws.location", "LegGeometry"),

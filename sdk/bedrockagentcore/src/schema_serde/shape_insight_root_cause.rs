@@ -8,7 +8,8 @@ static INSIGHTROOTCAUSE_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static INSIGHTROOTCAUSE_MEMBER_EXPLANATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#InsightRootCause$explanation",
@@ -18,7 +19,8 @@ static INSIGHTROOTCAUSE_MEMBER_EXPLANATION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "explanation",
     1,
-);
+)
+.with_sensitive();
 static INSIGHTROOTCAUSE_MEMBER_AFFECTED_SESSION_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#InsightRootCause$affectedSessionCount",
@@ -38,7 +40,8 @@ static INSIGHTROOTCAUSE_MEMBER_SUGGESTED_FIX: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "suggestedFix",
     3,
-);
+)
+.with_sensitive();
 static INSIGHTROOTCAUSE_MEMBER_SAMPLE_SESSIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#InsightSampleSessionList$member",

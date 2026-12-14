@@ -8,7 +8,8 @@ static OPPORTUNITYSEARCHTEAMMEMBER_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     0,
-);
+)
+.with_sensitive();
 static OPPORTUNITYSEARCHTEAMMEMBER_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#OpportunitySearchTeamMember$LastName",
@@ -18,7 +19,8 @@ static OPPORTUNITYSEARCHTEAMMEMBER_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     1,
-);
+)
+.with_sensitive();
 static OPPORTUNITYSEARCHTEAMMEMBER_MEMBER_BUSINESS_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#OpportunitySearchTeamMember$BusinessTitle",
@@ -28,7 +30,8 @@ static OPPORTUNITYSEARCHTEAMMEMBER_MEMBER_BUSINESS_TITLE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "BusinessTitle",
     2,
-);
+)
+.with_sensitive();
 static OPPORTUNITYSEARCHTEAMMEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#OpportunitySearchTeamMember",

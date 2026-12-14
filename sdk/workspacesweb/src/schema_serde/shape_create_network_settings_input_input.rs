@@ -56,7 +56,8 @@ static CREATENETWORKSETTINGSINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATENETWORKSETTINGSINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#CreateNetworkSettingsInput$tags",

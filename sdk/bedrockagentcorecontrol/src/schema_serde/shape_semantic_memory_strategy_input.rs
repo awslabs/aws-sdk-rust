@@ -18,7 +18,8 @@ static SEMANTICMEMORYSTRATEGYINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static SEMANTICMEMORYSTRATEGYINPUT_MEMBER_NAMESPACES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#NamespacesList$member",

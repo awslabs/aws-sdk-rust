@@ -19,7 +19,8 @@ static CREATEATTENDEEINPUT_MEMBER_EXTERNAL_USER_ID: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "ExternalUserId",
     1,
-);
+)
+.with_sensitive();
 static CREATEATTENDEEINPUT_MEMBER_CAPABILITIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings.synthetic#CreateAttendeeInput$Capabilities",

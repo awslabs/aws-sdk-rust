@@ -31,7 +31,8 @@ static LISTACCOUNTSINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'stati
     "accessToken",
     2,
 )
-.with_http_header("x-amz-sso_bearer_token");
+.with_http_header("x-amz-sso_bearer_token")
+.with_sensitive();
 static LISTACCOUNTSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sso.synthetic#ListAccountsInput",

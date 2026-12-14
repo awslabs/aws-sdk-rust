@@ -14,7 +14,8 @@ static CALLBACKDETAILS_MEMBER_RESULT: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Result",
     1,
-);
+)
+.with_sensitive();
 static CALLBACKDETAILS_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#CallbackDetails$Error", "com.amazonaws.lambda", "CallbackDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

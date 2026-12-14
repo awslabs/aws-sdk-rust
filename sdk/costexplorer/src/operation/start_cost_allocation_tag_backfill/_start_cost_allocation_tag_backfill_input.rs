@@ -3,11 +3,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct StartCostAllocationTagBackfillInput {
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     pub backfill_from: ::std::option::Option<::std::string::String>,
 }
 impl StartCostAllocationTagBackfillInput {
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     pub fn backfill_from(&self) -> ::std::option::Option<&str> {
         self.backfill_from.as_deref()
     }
@@ -26,18 +26,18 @@ pub struct StartCostAllocationTagBackfillInputBuilder {
     pub(crate) backfill_from: ::std::option::Option<::std::string::String>,
 }
 impl StartCostAllocationTagBackfillInputBuilder {
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     /// This field is required.
     pub fn backfill_from(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.backfill_from = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     pub fn set_backfill_from(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.backfill_from = input;
         self
     }
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     pub fn get_backfill_from(&self) -> &::std::option::Option<::std::string::String> {
         &self.backfill_from
     }

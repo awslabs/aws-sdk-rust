@@ -51,6 +51,7 @@ static CREATEAPPINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_
     "tags",
     3,
 )
+.with_sensitive()
 .with_map_members(&CREATEAPPINPUT_MEMBER_TAGS_KEY, &CREATEAPPINPUT_MEMBER_TAGS_VALUE);
 static CREATEAPPINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

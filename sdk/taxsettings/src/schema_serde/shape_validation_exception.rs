@@ -8,7 +8,8 @@ static VALIDATIONEXCEPTION_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "message",
     0,
-);
+)
+.with_sensitive();
 static VALIDATIONEXCEPTION_MEMBER_ERROR_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.taxsettings#ValidationException$errorCode",

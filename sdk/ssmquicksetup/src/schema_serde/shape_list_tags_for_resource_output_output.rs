@@ -4,7 +4,8 @@ static LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssmquicksetup.synthetic#ListTagsForResourceOutput$Tags",
@@ -15,6 +16,7 @@ static LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'stati
     "Tags",
     0,
 )
+.with_sensitive()
 .with_list_member(&LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS_MEMBER);
 static LISTTAGSFORRESOURCEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

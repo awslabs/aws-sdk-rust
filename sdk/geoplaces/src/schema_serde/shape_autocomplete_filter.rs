@@ -15,6 +15,7 @@ static AUTOCOMPLETEFILTER_MEMBER_BOUNDING_BOX: ::aws_smithy_schema::Schema<'stat
     "BoundingBox",
     0,
 )
+.with_sensitive()
 .with_list_member(&AUTOCOMPLETEFILTER_MEMBER_BOUNDING_BOX_MEMBER);
 static AUTOCOMPLETEFILTER_MEMBER_CIRCLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -25,7 +26,8 @@ static AUTOCOMPLETEFILTER_MEMBER_CIRCLE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Structure,
     "Circle",
     1,
-);
+)
+.with_sensitive();
 static AUTOCOMPLETEFILTER_MEMBER_INCLUDE_COUNTRIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#CountryCodeList$member",
@@ -35,7 +37,8 @@ static AUTOCOMPLETEFILTER_MEMBER_INCLUDE_COUNTRIES_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static AUTOCOMPLETEFILTER_MEMBER_INCLUDE_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#AutocompleteFilter$IncludeCountries",

@@ -90,7 +90,8 @@ static GETENGAGEMENTINVITATIONOUTPUT_MEMBER_SENDER_AWS_ACCOUNT_ID: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "SenderAwsAccountId",
     8,
-);
+)
+.with_sensitive();
 static GETENGAGEMENTINVITATIONOUTPUT_MEMBER_SENDER_COMPANY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#GetEngagementInvitationOutput$SenderCompanyName",
@@ -150,7 +151,8 @@ static GETENGAGEMENTINVITATIONOUTPUT_MEMBER_INVITATION_MESSAGE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "InvitationMessage",
     14,
-);
+)
+.with_sensitive();
 static GETENGAGEMENTINVITATIONOUTPUT_MEMBER_ENGAGEMENT_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#GetEngagementInvitationOutput$EngagementDescription",

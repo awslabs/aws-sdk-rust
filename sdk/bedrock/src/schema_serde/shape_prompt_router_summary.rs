@@ -28,7 +28,8 @@ static PROMPTROUTERSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static PROMPTROUTERSUMMARY_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#PromptRouterSummary$createdAt",

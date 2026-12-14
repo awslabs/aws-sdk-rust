@@ -28,7 +28,8 @@ static TASKFAILEDEVENTDETAILS_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "error",
     2,
-);
+)
+.with_sensitive();
 static TASKFAILEDEVENTDETAILS_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#TaskFailedEventDetails$cause",
@@ -38,7 +39,8 @@ static TASKFAILEDEVENTDETAILS_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "cause",
     3,
-);
+)
+.with_sensitive();
 static TASKFAILEDEVENTDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#TaskFailedEventDetails", "com.amazonaws.sfn", "TaskFailedEventDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

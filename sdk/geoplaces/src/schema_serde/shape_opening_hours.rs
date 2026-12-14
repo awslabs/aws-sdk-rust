@@ -8,7 +8,8 @@ static OPENINGHOURS_MEMBER_DISPLAY_MEMBER: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static OPENINGHOURS_MEMBER_DISPLAY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#OpeningHours$Display", "com.amazonaws.geoplaces", "OpeningHours"),
     ::aws_smithy_schema::ShapeType::List,
@@ -21,7 +22,8 @@ static OPENINGHOURS_MEMBER_OPEN_NOW: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Boolean,
     "OpenNow",
     1,
-);
+)
+.with_sensitive();
 static OPENINGHOURS_MEMBER_COMPONENTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#OpeningHoursComponentsList$member",

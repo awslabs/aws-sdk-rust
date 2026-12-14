@@ -8,7 +8,8 @@ static ASSIGNEECONTACT_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     0,
-);
+)
+.with_sensitive();
 static ASSIGNEECONTACT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AssigneeContact$FirstName",
@@ -18,7 +19,8 @@ static ASSIGNEECONTACT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     1,
-);
+)
+.with_sensitive();
 static ASSIGNEECONTACT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AssigneeContact$LastName",
@@ -28,7 +30,8 @@ static ASSIGNEECONTACT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     2,
-);
+)
+.with_sensitive();
 static ASSIGNEECONTACT_MEMBER_PHONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AssigneeContact$Phone",
@@ -38,7 +41,8 @@ static ASSIGNEECONTACT_MEMBER_PHONE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Phone",
     3,
-);
+)
+.with_sensitive();
 static ASSIGNEECONTACT_MEMBER_BUSINESS_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AssigneeContact$BusinessTitle",
@@ -48,7 +52,8 @@ static ASSIGNEECONTACT_MEMBER_BUSINESS_TITLE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "BusinessTitle",
     4,
-);
+)
+.with_sensitive();
 static ASSIGNEECONTACT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AssigneeContact",

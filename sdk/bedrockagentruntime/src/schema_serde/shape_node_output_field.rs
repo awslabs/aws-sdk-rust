@@ -18,7 +18,8 @@ static NODEOUTPUTFIELD_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Union,
     "content",
     1,
-);
+)
+.with_sensitive();
 static NODEOUTPUTFIELD_MEMBER_NEXT_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#NodeOutputNextList$member",
@@ -28,7 +29,8 @@ static NODEOUTPUTFIELD_MEMBER_NEXT_MEMBER: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static NODEOUTPUTFIELD_MEMBER_NEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#NodeOutputField$next",

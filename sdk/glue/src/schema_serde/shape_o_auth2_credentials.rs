@@ -9,7 +9,8 @@ static OAUTH2CREDENTIALS_MEMBER_USER_MANAGED_CLIENT_APPLICATION_CLIENT_SECRET: :
         ::aws_smithy_schema::ShapeType::String,
         "UserManagedClientApplicationClientSecret",
         0,
-    );
+    )
+    .with_sensitive();
 static OAUTH2CREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue#OAuth2Credentials$AccessToken",
@@ -19,7 +20,8 @@ static OAUTH2CREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "AccessToken",
     1,
-);
+)
+.with_sensitive();
 static OAUTH2CREDENTIALS_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue#OAuth2Credentials$RefreshToken",
@@ -29,13 +31,15 @@ static OAUTH2CREDENTIALS_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "RefreshToken",
     2,
-);
+)
+.with_sensitive();
 static OAUTH2CREDENTIALS_MEMBER_JWT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#OAuth2Credentials$JwtToken", "com.amazonaws.glue", "OAuth2Credentials"),
     ::aws_smithy_schema::ShapeType::String,
     "JwtToken",
     3,
-);
+)
+.with_sensitive();
 static OAUTH2CREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#OAuth2Credentials", "com.amazonaws.glue", "OAuth2Credentials"),
     ::aws_smithy_schema::ShapeType::Structure,

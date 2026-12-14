@@ -18,7 +18,8 @@ static TESTSTATECONFIGURATION_MEMBER_ERROR_CAUSED_BY_STATE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "errorCausedByState",
     1,
-);
+)
+.with_sensitive();
 static TESTSTATECONFIGURATION_MEMBER_MAP_ITERATION_FAILURE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#TestStateConfiguration$mapIterationFailureCount",
@@ -38,7 +39,8 @@ static TESTSTATECONFIGURATION_MEMBER_MAP_ITEM_READER_DATA: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "mapItemReaderData",
     3,
-);
+)
+.with_sensitive();
 static TESTSTATECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#TestStateConfiguration", "com.amazonaws.sfn", "TestStateConfiguration"),
     ::aws_smithy_schema::ShapeType::Structure,

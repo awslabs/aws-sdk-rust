@@ -4,38 +4,38 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreateIntegrationOutput {
-    /// Unique identifier of the created integration.
+    /// <p>Unique identifier of a Continuum integration.</p>
     pub integration_id: ::std::string::String,
-    /// ARN of the created integration.
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub integration_arn: ::std::string::String,
-    /// Time at which the integration was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
-    /// Identifier of the customer managed KMS key, in key ARN form, resolved from the request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN. Present only when the request supplied kmsKeyId.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub kms_key_id: ::std::option::Option<::std::string::String>,
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl CreateIntegrationOutput {
-    /// Unique identifier of the created integration.
+    /// <p>Unique identifier of a Continuum integration.</p>
     pub fn integration_id(&self) -> &str {
         use std::ops::Deref;
         self.integration_id.deref()
     }
-    /// ARN of the created integration.
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub fn integration_arn(&self) -> &str {
         use std::ops::Deref;
         self.integration_arn.deref()
     }
-    /// Time at which the integration was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
-    /// Identifier of the customer managed KMS key, in key ARN form, resolved from the request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN. Present only when the request supplied kmsKeyId.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn kms_key_id(&self) -> ::std::option::Option<&str> {
         self.kms_key_id.as_deref()
     }
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
     }
@@ -64,62 +64,62 @@ pub struct CreateIntegrationOutputBuilder {
     _request_id: Option<String>,
 }
 impl CreateIntegrationOutputBuilder {
-    /// Unique identifier of the created integration.
+    /// <p>Unique identifier of a Continuum integration.</p>
     /// This field is required.
     pub fn integration_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.integration_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// Unique identifier of the created integration.
+    /// <p>Unique identifier of a Continuum integration.</p>
     pub fn set_integration_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.integration_id = input;
         self
     }
-    /// Unique identifier of the created integration.
+    /// <p>Unique identifier of a Continuum integration.</p>
     pub fn get_integration_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_id
     }
-    /// ARN of the created integration.
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     /// This field is required.
     pub fn integration_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.integration_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// ARN of the created integration.
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub fn set_integration_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.integration_arn = input;
         self
     }
-    /// ARN of the created integration.
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub fn get_integration_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_arn
     }
-    /// Time at which the integration was created.
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// Time at which the integration was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// Time at which the integration was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
-    /// Identifier of the customer managed KMS key, in key ARN form, resolved from the request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN. Present only when the request supplied kmsKeyId.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn kms_key_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.kms_key_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// Identifier of the customer managed KMS key, in key ARN form, resolved from the request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN. Present only when the request supplied kmsKeyId.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn set_kms_key_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.kms_key_id = input;
         self
     }
-    /// Identifier of the customer managed KMS key, in key ARN form, resolved from the request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN. Present only when the request supplied kmsKeyId.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn get_kms_key_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_id
     }
@@ -127,19 +127,19 @@ impl CreateIntegrationOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
     ///
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut hash_map = self.tags.unwrap_or_default();
         hash_map.insert(k.into(), v.into());
         self.tags = ::std::option::Option::Some(hash_map);
         self
     }
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
         self.tags = input;
         self
     }
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.tags
     }

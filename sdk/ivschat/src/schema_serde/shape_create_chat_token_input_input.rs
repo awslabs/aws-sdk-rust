@@ -18,7 +18,8 @@ static CREATECHATTOKENINPUT_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "userId",
     1,
-);
+)
+.with_sensitive();
 static CREATECHATTOKENINPUT_MEMBER_CAPABILITIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ivschat#ChatTokenCapabilities$member",
@@ -80,6 +81,7 @@ static CREATECHATTOKENINPUT_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<'stat
     "attributes",
     4,
 )
+.with_sensitive()
 .with_map_members(&CREATECHATTOKENINPUT_MEMBER_ATTRIBUTES_KEY, &CREATECHATTOKENINPUT_MEMBER_ATTRIBUTES_VALUE);
 static CREATECHATTOKENINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

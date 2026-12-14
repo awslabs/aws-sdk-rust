@@ -18,7 +18,8 @@ static ADMINENABLEUSERINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     1,
-);
+)
+.with_sensitive();
 static ADMINENABLEUSERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AdminEnableUserInput",

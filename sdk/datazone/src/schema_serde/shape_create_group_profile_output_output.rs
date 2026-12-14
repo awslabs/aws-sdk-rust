@@ -38,7 +38,8 @@ static CREATEGROUPPROFILEOUTPUT_MEMBER_GROUP_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "groupName",
     3,
-);
+)
+.with_sensitive();
 static CREATEGROUPPROFILEOUTPUT_MEMBER_ROLE_PRINCIPAL_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateGroupProfileOutput$rolePrincipalArn",

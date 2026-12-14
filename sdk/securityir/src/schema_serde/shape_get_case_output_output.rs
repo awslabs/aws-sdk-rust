@@ -8,7 +8,8 @@ static GETCASEOUTPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "title",
     0,
-);
+)
+.with_sensitive();
 static GETCASEOUTPUT_MEMBER_CASE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir.synthetic#GetCaseOutput$caseArn",
@@ -28,7 +29,8 @@ static GETCASEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static GETCASEOUTPUT_MEMBER_CASE_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir.synthetic#GetCaseOutput$caseStatus",

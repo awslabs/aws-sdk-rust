@@ -50,7 +50,8 @@ static INSTANCEPROPERTY_MEMBER_IP_ADDRESS: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "IPAddress",
     7,
-);
+)
+.with_sensitive();
 static INSTANCEPROPERTY_MEMBER_LAUNCH_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ssm#InstanceProperty$LaunchTime", "com.amazonaws.ssm", "InstanceProperty"),
     ::aws_smithy_schema::ShapeType::Timestamp,

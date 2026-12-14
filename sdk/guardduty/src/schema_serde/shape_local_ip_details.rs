@@ -9,7 +9,8 @@ static LOCALIPDETAILS_MEMBER_IP_ADDRESS_V4: ::aws_smithy_schema::Schema<'static>
     "IpAddressV4",
     0,
 )
-.with_json_name("ipAddressV4");
+.with_json_name("ipAddressV4")
+.with_sensitive();
 static LOCALIPDETAILS_MEMBER_IP_ADDRESS_V6: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.guardduty#LocalIpDetails$IpAddressV6",
@@ -20,7 +21,8 @@ static LOCALIPDETAILS_MEMBER_IP_ADDRESS_V6: ::aws_smithy_schema::Schema<'static>
     "IpAddressV6",
     1,
 )
-.with_json_name("ipAddressV6");
+.with_json_name("ipAddressV6")
+.with_sensitive();
 static LOCALIPDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.guardduty#LocalIpDetails", "com.amazonaws.guardduty", "LocalIpDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

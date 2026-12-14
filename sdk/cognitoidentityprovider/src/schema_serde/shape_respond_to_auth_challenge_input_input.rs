@@ -8,7 +8,8 @@ static RESPONDTOAUTHCHALLENGEINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static RESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#RespondToAuthChallengeInput$ChallengeName",
@@ -28,7 +29,8 @@ static RESPONDTOAUTHCHALLENGEINPUT_MEMBER_SESSION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Session",
     2,
-);
+)
+.with_sensitive();
 static RESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_RESPONSES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ChallengeResponsesType$key",
@@ -59,6 +61,7 @@ static RESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_RESPONSES: ::aws_smithy_sche
     "ChallengeResponses",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &RESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_RESPONSES_KEY,
     &RESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_RESPONSES_VALUE,
@@ -82,7 +85,8 @@ static RESPONDTOAUTHCHALLENGEINPUT_MEMBER_USER_CONTEXT_DATA: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Structure,
     "UserContextData",
     5,
-);
+)
+.with_sensitive();
 static RESPONDTOAUTHCHALLENGEINPUT_MEMBER_CLIENT_METADATA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ClientMetadataType$key",

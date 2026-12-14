@@ -160,7 +160,8 @@ static QUOTE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     15,
-);
+)
+.with_sensitive();
 static QUOTE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.outposts#Quote", "com.amazonaws.outposts", "Quote"),
     ::aws_smithy_schema::ShapeType::Structure,

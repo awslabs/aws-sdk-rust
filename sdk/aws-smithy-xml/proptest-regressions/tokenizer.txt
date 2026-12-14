@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc f005716884f51ec12bf2cb944ea664e480ed1a14feac0b8968fbdf6c20ea1e66 # shrinks to pro = "<!-- lead --><r>", body = ["]]>", "<a>"], epi = "</r>"
+cc 0be9db56e786729540ec30662fdf5a0a00bf45dbfa48c97ec18ad6eba62283f4 # shrinks to seed = 121, edit = '\u{fffe}', op = 0
+cc a14d89893bc305036c2e062bdc7e555ee281b890804023a827d64426f7960de3 # shrinks to pro = "<!-- lead --><r>", body = ["\u{fffe}", "<!-- c -->"], epi = "</r>"

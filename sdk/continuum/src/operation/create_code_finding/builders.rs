@@ -22,7 +22,7 @@ impl crate::operation::create_code_finding::builders::CreateCodeFindingInputBuil
 }
 /// Fluent builder constructing a request to `CreateCodeFinding`.
 ///
-/// Ingests a customer-supplied security finding into an environment. Continuum validates the document synchronously against the required overlay fields for the declared format; invalid documents are rejected with a ValidationException. The maximum accepted document size is 256 KB. The environment must have a source configured, and the finding must identify a code location so Continuum can tie it to a repository in the environment's build. Continuum assigns a findingId and stores the verbatim document. When no successful build yet contains the finding's repository, the finding stays SUBMITTED until the next successful build; if that build does not contain it either, the finding is DISCARDED with discardReason SOURCE_REPO_NOT_FOUND.
+/// <p>Ingests a customer-supplied security finding into an environment. Continuum validates the document synchronously against the required overlay fields for the declared format; invalid documents are rejected with a ValidationException. The maximum accepted document size is 256 KB. The environment must have a source configured, and the finding must identify a code location so Continuum can tie it to a repository in the environment's build. Continuum assigns a findingId and stores the verbatim document. When no successful build yet contains the finding's repository, the finding stays SUBMITTED until the next successful build; if that build does not contain it either, the finding is DISCARDED with discardReason SOURCE_REPO_NOT_FOUND.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateCodeFindingFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,31 +109,31 @@ impl CreateCodeFindingFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The environment to ingest the finding into.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The environment to ingest the finding into.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The environment to ingest the finding into.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// The OCSF finding document to ingest, verbatim. Must declare a class_uid Continuum supports (2002 Vulnerability Finding, or 2007 Application Security Posture Finding) and validate against the vendored OCSF JSON Schema for that class, including the Continuum overlay requirements that finding_info.uid be present and that vulnerabilities\[0\].affected_code\[0\].file identify the code location. With several repositories in the environment, the file path must begin with the repository name. Maximum size 256 KB. Stored verbatim and normalized into the typed Finding members returned by GetCodeFinding. GetCodeFinding does not return the document itself.
+    /// <p>The ocsf Document.</p>
     pub fn ocsf_document(mut self, input: ::aws_smithy_types::Document) -> Self {
         self.inner = self.inner.ocsf_document(input);
         self
     }
-    /// The OCSF finding document to ingest, verbatim. Must declare a class_uid Continuum supports (2002 Vulnerability Finding, or 2007 Application Security Posture Finding) and validate against the vendored OCSF JSON Schema for that class, including the Continuum overlay requirements that finding_info.uid be present and that vulnerabilities\[0\].affected_code\[0\].file identify the code location. With several repositories in the environment, the file path must begin with the repository name. Maximum size 256 KB. Stored verbatim and normalized into the typed Finding members returned by GetCodeFinding. GetCodeFinding does not return the document itself.
+    /// <p>The ocsf Document.</p>
     pub fn set_ocsf_document(mut self, input: ::std::option::Option<::aws_smithy_types::Document>) -> Self {
         self.inner = self.inner.set_ocsf_document(input);
         self
     }
-    /// The OCSF finding document to ingest, verbatim. Must declare a class_uid Continuum supports (2002 Vulnerability Finding, or 2007 Application Security Posture Finding) and validate against the vendored OCSF JSON Schema for that class, including the Continuum overlay requirements that finding_info.uid be present and that vulnerabilities\[0\].affected_code\[0\].file identify the code location. With several repositories in the environment, the file path must begin with the repository name. Maximum size 256 KB. Stored verbatim and normalized into the typed Finding members returned by GetCodeFinding. GetCodeFinding does not return the document itself.
+    /// <p>The ocsf Document.</p>
     pub fn get_ocsf_document(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_ocsf_document()
     }
@@ -160,17 +160,17 @@ impl CreateCodeFindingFluentBuilder {
     pub fn get_ocsf_document_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
         self.inner.get_ocsf_document_v2()
     }
-    /// Caller-provided idempotency token. A retry with the same token and an identical finding document replays the original result; the same token with different content is rejected.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Caller-provided idempotency token. A retry with the same token and an identical finding document replays the original result; the same token with different content is rejected.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Caller-provided idempotency token. A retry with the same token and an identical finding document replays the original result; the same token with different content is rejected.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

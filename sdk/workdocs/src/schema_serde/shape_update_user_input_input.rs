@@ -9,7 +9,8 @@ static UPDATEUSERINPUT_MEMBER_AUTHENTICATION_TOKEN: ::aws_smithy_schema::Schema<
     "AuthenticationToken",
     0,
 )
-.with_http_header("Authentication");
+.with_http_header("Authentication")
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#UpdateUserInput$UserId",
@@ -30,7 +31,8 @@ static UPDATEUSERINPUT_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "GivenName",
     2,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#UpdateUserInput$Surname",
@@ -40,7 +42,8 @@ static UPDATEUSERINPUT_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Surname",
     3,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#UpdateUserInput$Type",

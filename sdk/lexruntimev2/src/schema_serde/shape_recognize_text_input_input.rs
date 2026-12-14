@@ -52,7 +52,8 @@ static RECOGNIZETEXTINPUT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "text",
     4,
-);
+)
+.with_sensitive();
 static RECOGNIZETEXTINPUT_MEMBER_SESSION_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimev2.synthetic#RecognizeTextInput$sessionState",

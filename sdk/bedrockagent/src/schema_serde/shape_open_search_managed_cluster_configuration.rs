@@ -19,16 +19,18 @@ static OPENSEARCHMANAGEDCLUSTERCONFIGURATION_MEMBER_DOMAIN_ARN: ::aws_smithy_sch
     "domainArn",
     1,
 );
-static OPENSEARCHMANAGEDCLUSTERCONFIGURATION_MEMBER_VECTOR_INDEX_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.bedrockagent#OpenSearchManagedClusterConfiguration$vectorIndexName",
-        "com.amazonaws.bedrockagent",
-        "OpenSearchManagedClusterConfiguration",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "vectorIndexName",
-    2,
-);
+static OPENSEARCHMANAGEDCLUSTERCONFIGURATION_MEMBER_VECTOR_INDEX_NAME: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagent#OpenSearchManagedClusterConfiguration$vectorIndexName",
+            "com.amazonaws.bedrockagent",
+            "OpenSearchManagedClusterConfiguration",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "vectorIndexName",
+        2,
+    )
+    .with_sensitive();
 static OPENSEARCHMANAGEDCLUSTERCONFIGURATION_MEMBER_FIELD_MAPPING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#OpenSearchManagedClusterConfiguration$fieldMapping",

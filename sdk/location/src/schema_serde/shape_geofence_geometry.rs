@@ -11,6 +11,7 @@ static GEOFENCEGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER: ::aws_smithy_schema::Schem
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&GEOFENCEGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER_MEMBER);
 static GEOFENCEGEOMETRY_MEMBER_POLYGON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#LinearRings$member", "com.amazonaws.location", "LinearRings"),
@@ -39,7 +40,8 @@ static GEOFENCEGEOMETRY_MEMBER_CIRCLE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Structure,
     "Circle",
     1,
-);
+)
+.with_sensitive();
 static GEOFENCEGEOMETRY_MEMBER_GEOBUF: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#GeofenceGeometry$Geobuf",
@@ -49,7 +51,8 @@ static GEOFENCEGEOMETRY_MEMBER_GEOBUF: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Blob,
     "Geobuf",
     2,
-);
+)
+.with_sensitive();
 static GEOFENCEGEOMETRY_MEMBER_MULTI_POLYGON_MEMBER_MEMBER_MEMBER_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
@@ -63,6 +66,7 @@ static GEOFENCEGEOMETRY_MEMBER_MULTI_POLYGON_MEMBER_MEMBER_MEMBER: ::aws_smithy_
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&GEOFENCEGEOMETRY_MEMBER_MULTI_POLYGON_MEMBER_MEMBER_MEMBER_MEMBER);
 static GEOFENCEGEOMETRY_MEMBER_MULTI_POLYGON_MEMBER_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#LinearRings$member", "com.amazonaws.location", "LinearRings"),

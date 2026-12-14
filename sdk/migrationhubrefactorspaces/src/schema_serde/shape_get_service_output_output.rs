@@ -159,6 +159,7 @@ static GETSERVICEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     "Tags",
     13,
 )
+.with_sensitive()
 .with_map_members(&GETSERVICEOUTPUT_MEMBER_TAGS_KEY, &GETSERVICEOUTPUT_MEMBER_TAGS_VALUE);
 static GETSERVICEOUTPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

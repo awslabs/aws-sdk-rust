@@ -8,7 +8,8 @@ static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_FROM_PHONE_NUMBER: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "FromPhoneNumber",
     0,
-);
+)
+.with_sensitive();
 static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_TO_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#CreateSipMediaApplicationCallInput$ToPhoneNumber",
@@ -18,7 +19,8 @@ static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_TO_PHONE_NUMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "ToPhoneNumber",
     1,
-);
+)
+.with_sensitive();
 static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_SIP_MEDIA_APPLICATION_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -40,7 +42,8 @@ static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_SIP_HEADERS_KEY: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_SIP_HEADERS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#SipHeadersMap$value",
@@ -50,7 +53,8 @@ static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_SIP_HEADERS_VALUE: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_SIP_HEADERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#CreateSipMediaApplicationCallInput$SipHeaders",
@@ -74,7 +78,8 @@ static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS_MAP_KEY: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS_MAP_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#SMACreateCallArgumentsMap$value",
@@ -84,7 +89,8 @@ static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS_MAP_VALUE: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static CREATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS_MAP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#CreateSipMediaApplicationCallInput$ArgumentsMap",

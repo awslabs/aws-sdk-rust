@@ -41,7 +41,8 @@ static CREATEJOBINPUT_MEMBER_TEMPLATE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "template",
     3,
-);
+)
+.with_sensitive();
 static CREATEJOBINPUT_MEMBER_TEMPLATE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline.synthetic#CreateJobInput$templateType",
@@ -84,6 +85,7 @@ static CREATEJOBINPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = 
     "parameters",
     6,
 )
+.with_sensitive()
 .with_map_members(&CREATEJOBINPUT_MEMBER_PARAMETERS_KEY, &CREATEJOBINPUT_MEMBER_PARAMETERS_VALUE);
 static CREATEJOBINPUT_MEMBER_ATTACHMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -174,7 +176,8 @@ static CREATEJOBINPUT_MEMBER_DESCRIPTION_OVERRIDE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "descriptionOverride",
     15,
-);
+)
+.with_sensitive();
 static CREATEJOBINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.deadline#Tags$key", "com.amazonaws.deadline", "Tags"),
     ::aws_smithy_schema::ShapeType::String,

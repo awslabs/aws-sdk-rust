@@ -119,6 +119,7 @@ static GETDEVICEDISCOVERYOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static
     "Tags",
     9,
 )
+.with_sensitive()
 .with_map_members(&GETDEVICEDISCOVERYOUTPUT_MEMBER_TAGS_KEY, &GETDEVICEDISCOVERYOUTPUT_MEMBER_TAGS_VALUE);
 static GETDEVICEDISCOVERYOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

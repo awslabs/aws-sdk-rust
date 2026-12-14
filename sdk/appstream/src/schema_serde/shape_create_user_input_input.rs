@@ -8,7 +8,8 @@ static CREATEUSERINPUT_MEMBER_USER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "UserName",
     0,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_MESSAGE_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateUserInput$MessageAction",
@@ -28,7 +29,8 @@ static CREATEUSERINPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     2,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateUserInput$LastName",
@@ -38,7 +40,8 @@ static CREATEUSERINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     3,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_AUTHENTICATION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateUserInput$AuthenticationType",

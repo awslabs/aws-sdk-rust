@@ -22,7 +22,7 @@ impl crate::operation::get_collector_data_access_authorization::builders::GetCol
 }
 /// Fluent builder constructing a request to `GetCollectorDataAccessAuthorization`.
 ///
-/// Authorizes an Environment's access to a Collector's data. Continuum calls this operation with the Environment's Collector data-access role before it reads the Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector in another account, in the Collector's resource policy. The operation evaluates the action against the exact Collector ARN and the Collector's current resource policy using IAM and the caller's authenticated request context, with environmentArn as the continuum:EnvironmentArn condition key. A successful request returns HTTP 200 with no response members. If access is not granted, the operation returns AccessDeniedException without disclosing Collector existence, ownership, or the policy layer that denied access. The service does not reinterpret the policy using only an account ID.
+/// <p>Authorizes an Environment's access to a Collector's data. Continuum calls this operation with the Environment's Collector data-access role before it reads the Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector in another account, in the Collector's resource policy. The operation evaluates the action against the exact Collector ARN and the Collector's current resource policy using IAM and the caller's authenticated request context, with environmentArn as the continuum:EnvironmentArn condition key. A successful request returns HTTP 200 with no response members. If access is not granted, the operation returns AccessDeniedException without disclosing Collector existence, ownership, or the policy layer that denied access. The service does not reinterpret the policy using only an account ID.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetCollectorDataAccessAuthorizationFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -110,45 +110,45 @@ impl GetCollectorDataAccessAuthorizationFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     pub fn account_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.account_id(input.into());
         self
     }
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     pub fn set_account_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_account_id(input);
         self
     }
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_account_id()
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.collector_id(input.into());
         self
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_collector_id(input);
         self
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_collector_id()
     }
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn environment_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_arn(input.into());
         self
     }
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn set_environment_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_arn(input);
         self
     }
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn get_environment_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_arn()
     }

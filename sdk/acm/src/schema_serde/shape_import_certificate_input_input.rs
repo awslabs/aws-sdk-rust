@@ -28,7 +28,8 @@ static IMPORTCERTIFICATEINPUT_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Blob,
     "PrivateKey",
     2,
-);
+)
+.with_sensitive();
 static IMPORTCERTIFICATEINPUT_MEMBER_CERTIFICATE_CHAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.acm.synthetic#ImportCertificateInput$CertificateChain",

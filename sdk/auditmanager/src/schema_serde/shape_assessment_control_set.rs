@@ -45,6 +45,7 @@ static ASSESSMENTCONTROLSET_MEMBER_ROLES: ::aws_smithy_schema::Schema<'static> =
     "roles",
     3,
 )
+.with_sensitive()
 .with_list_member(&ASSESSMENTCONTROLSET_MEMBER_ROLES_MEMBER);
 static ASSESSMENTCONTROLSET_MEMBER_CONTROLS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -76,7 +77,8 @@ static ASSESSMENTCONTROLSET_MEMBER_DELEGATIONS_MEMBER: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ASSESSMENTCONTROLSET_MEMBER_DELEGATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentControlSet$delegations",

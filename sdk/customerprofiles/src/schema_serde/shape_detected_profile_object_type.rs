@@ -40,6 +40,7 @@ static DETECTEDPROFILEOBJECTTYPE_MEMBER_FIELDS: ::aws_smithy_schema::Schema<'sta
     "Fields",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &DETECTEDPROFILEOBJECTTYPE_MEMBER_FIELDS_KEY,
     &DETECTEDPROFILEOBJECTTYPE_MEMBER_FIELDS_VALUE,
@@ -77,6 +78,7 @@ static DETECTEDPROFILEOBJECTTYPE_MEMBER_KEYS: ::aws_smithy_schema::Schema<'stati
     "Keys",
     2,
 )
+.with_sensitive()
 .with_map_members(&DETECTEDPROFILEOBJECTTYPE_MEMBER_KEYS_KEY, &DETECTEDPROFILEOBJECTTYPE_MEMBER_KEYS_VALUE);
 static DETECTEDPROFILEOBJECTTYPE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

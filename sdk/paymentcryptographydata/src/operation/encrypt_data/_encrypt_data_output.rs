@@ -10,6 +10,8 @@ pub struct EncryptDataOutput {
     pub key_check_value: ::std::option::Option<::std::string::String>,
     /// <p>The encrypted ciphertext.</p>
     pub cipher_text: ::std::string::String,
+    /// <p>This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub random_value: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl EncryptDataOutput {
@@ -28,6 +30,10 @@ impl EncryptDataOutput {
         use std::ops::Deref;
         self.cipher_text.deref()
     }
+    /// <p>This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn random_value(&self) -> ::std::option::Option<&str> {
+        self.random_value.as_deref()
+    }
 }
 impl ::std::fmt::Debug for EncryptDataOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -35,6 +41,7 @@ impl ::std::fmt::Debug for EncryptDataOutput {
         formatter.field("key_arn", &self.key_arn);
         formatter.field("key_check_value", &self.key_check_value);
         formatter.field("cipher_text", &"*** Sensitive Data Redacted ***");
+        formatter.field("random_value", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -58,6 +65,7 @@ pub struct EncryptDataOutputBuilder {
     pub(crate) key_arn: ::std::option::Option<::std::string::String>,
     pub(crate) key_check_value: ::std::option::Option<::std::string::String>,
     pub(crate) cipher_text: ::std::option::Option<::std::string::String>,
+    pub(crate) random_value: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl EncryptDataOutputBuilder {
@@ -108,6 +116,20 @@ impl EncryptDataOutputBuilder {
     pub fn get_cipher_text(&self) -> &::std::option::Option<::std::string::String> {
         &self.cipher_text
     }
+    /// <p>This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn random_value(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.random_value = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn set_random_value(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.random_value = input;
+        self
+    }
+    /// <p>This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn get_random_value(&self) -> &::std::option::Option<::std::string::String> {
+        &self.random_value
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -136,6 +158,7 @@ impl EncryptDataOutputBuilder {
                     "cipher_text was not specified but it is required when building EncryptDataOutput",
                 )
             })?,
+            random_value: self.random_value,
             _request_id: self._request_id,
         })
     }
@@ -146,6 +169,7 @@ impl ::std::fmt::Debug for EncryptDataOutputBuilder {
         formatter.field("key_arn", &self.key_arn);
         formatter.field("key_check_value", &self.key_check_value);
         formatter.field("cipher_text", &"*** Sensitive Data Redacted ***");
+        formatter.field("random_value", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

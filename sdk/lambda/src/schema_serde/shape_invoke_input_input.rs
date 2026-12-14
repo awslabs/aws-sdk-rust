@@ -64,7 +64,8 @@ static INVOKEINPUT_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Payload",
     5,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEINPUT_MEMBER_QUALIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#InvokeInput$Qualifier",

@@ -123,17 +123,17 @@ impl DescribeApplicationSnapshotFluentBuilder {
     pub fn get_application_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_application_name()
     }
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     pub fn snapshot_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.snapshot_name(input.into());
         self
     }
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     pub fn set_snapshot_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_snapshot_name(input);
         self
     }
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     pub fn get_snapshot_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_snapshot_name()
     }

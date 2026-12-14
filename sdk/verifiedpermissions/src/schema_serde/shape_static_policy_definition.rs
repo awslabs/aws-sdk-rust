@@ -8,7 +8,8 @@ static STATICPOLICYDEFINITION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "description",
     0,
-);
+)
+.with_sensitive();
 static STATICPOLICYDEFINITION_MEMBER_STATEMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#StaticPolicyDefinition$statement",
@@ -18,7 +19,8 @@ static STATICPOLICYDEFINITION_MEMBER_STATEMENT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "statement",
     1,
-);
+)
+.with_sensitive();
 static STATICPOLICYDEFINITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#StaticPolicyDefinition",

@@ -11,6 +11,7 @@ static ISOLINECONNECTIONGEOMETRY_MEMBER_LINE_STRING_MEMBER: ::aws_smithy_schema:
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&ISOLINECONNECTIONGEOMETRY_MEMBER_LINE_STRING_MEMBER_MEMBER);
 static ISOLINECONNECTIONGEOMETRY_MEMBER_LINE_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -32,7 +33,8 @@ static ISOLINECONNECTIONGEOMETRY_MEMBER_POLYLINE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Polyline",
     1,
-);
+)
+.with_sensitive();
 static ISOLINECONNECTIONGEOMETRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineConnectionGeometry",

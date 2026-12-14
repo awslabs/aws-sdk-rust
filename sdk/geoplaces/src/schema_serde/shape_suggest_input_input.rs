@@ -8,7 +8,8 @@ static SUGGESTINPUT_MEMBER_QUERY_TEXT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "QueryText",
     0,
-);
+)
+.with_sensitive();
 static SUGGESTINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#SuggestInput$MaxResults",
@@ -45,6 +46,7 @@ static SUGGESTINPUT_MEMBER_BIAS_POSITION: ::aws_smithy_schema::Schema<'static> =
     "BiasPosition",
     3,
 )
+.with_sensitive()
 .with_list_member(&SUGGESTINPUT_MEMBER_BIAS_POSITION_MEMBER);
 static SUGGESTINPUT_MEMBER_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -96,7 +98,8 @@ static SUGGESTINPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     7,
-);
+)
+.with_sensitive();
 static SUGGESTINPUT_MEMBER_INTENDED_USE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#SuggestInput$IntendedUse",
@@ -127,7 +130,8 @@ static SUGGESTINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "Key",
     10,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static SUGGESTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#SuggestInput",

@@ -8,17 +8,20 @@ static OPENIDCONNECTGROUPCONFIGURATIONDETAIL_MEMBER_GROUP_CLAIM: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "groupClaim",
     0,
-);
-static OPENIDCONNECTGROUPCONFIGURATIONDETAIL_MEMBER_GROUP_ENTITY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.verifiedpermissions#OpenIdConnectGroupConfigurationDetail$groupEntityType",
-        "com.amazonaws.verifiedpermissions",
-        "OpenIdConnectGroupConfigurationDetail",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "groupEntityType",
-    1,
-);
+)
+.with_sensitive();
+static OPENIDCONNECTGROUPCONFIGURATIONDETAIL_MEMBER_GROUP_ENTITY_TYPE: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.verifiedpermissions#OpenIdConnectGroupConfigurationDetail$groupEntityType",
+            "com.amazonaws.verifiedpermissions",
+            "OpenIdConnectGroupConfigurationDetail",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "groupEntityType",
+        1,
+    )
+    .with_sensitive();
 static OPENIDCONNECTGROUPCONFIGURATIONDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#OpenIdConnectGroupConfigurationDetail",

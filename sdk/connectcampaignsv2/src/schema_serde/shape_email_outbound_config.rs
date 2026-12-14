@@ -8,7 +8,8 @@ static EMAILOUTBOUNDCONFIG_MEMBER_CONNECT_SOURCE_EMAIL_ADDRESS: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "connectSourceEmailAddress",
     0,
-);
+)
+.with_sensitive();
 static EMAILOUTBOUNDCONFIG_MEMBER_SOURCE_EMAIL_ADDRESS_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcampaignsv2#EmailOutboundConfig$sourceEmailAddressDisplayName",
@@ -18,7 +19,8 @@ static EMAILOUTBOUNDCONFIG_MEMBER_SOURCE_EMAIL_ADDRESS_DISPLAY_NAME: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "sourceEmailAddressDisplayName",
     1,
-);
+)
+.with_sensitive();
 static EMAILOUTBOUNDCONFIG_MEMBER_WISDOM_TEMPLATE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcampaignsv2#EmailOutboundConfig$wisdomTemplateArn",

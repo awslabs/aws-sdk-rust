@@ -8,7 +8,8 @@ static CEDARTAGVALUE_MEMBER_BOOLEAN: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Boolean,
     "boolean",
     0,
-);
+)
+.with_sensitive();
 static CEDARTAGVALUE_MEMBER_ENTITYIDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#CedarTagValue$entityIdentifier",
@@ -28,7 +29,8 @@ static CEDARTAGVALUE_MEMBER_LONG: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::Long,
     "long",
     2,
-);
+)
+.with_sensitive();
 static CEDARTAGVALUE_MEMBER_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#CedarTagValue$string",
@@ -38,7 +40,8 @@ static CEDARTAGVALUE_MEMBER_STRING: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "string",
     3,
-);
+)
+.with_sensitive();
 static CEDARTAGVALUE_MEMBER_SET_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#CedarTagSetAttribute$member",
@@ -100,7 +103,8 @@ static CEDARTAGVALUE_MEMBER_IPADDR: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "ipaddr",
     6,
-);
+)
+.with_sensitive();
 static CEDARTAGVALUE_MEMBER_DECIMAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#CedarTagValue$decimal",
@@ -110,7 +114,8 @@ static CEDARTAGVALUE_MEMBER_DECIMAL: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "decimal",
     7,
-);
+)
+.with_sensitive();
 static CEDARTAGVALUE_MEMBER_DATETIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#CedarTagValue$datetime",
@@ -120,7 +125,8 @@ static CEDARTAGVALUE_MEMBER_DATETIME: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "datetime",
     8,
-);
+)
+.with_sensitive();
 static CEDARTAGVALUE_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#CedarTagValue$duration",
@@ -130,7 +136,8 @@ static CEDARTAGVALUE_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "duration",
     9,
-);
+)
+.with_sensitive();
 static CEDARTAGVALUE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#CedarTagValue",

@@ -8,7 +8,8 @@ static PARTICIPANT_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "PhoneNumber",
     0,
-);
+)
+.with_sensitive();
 static PARTICIPANT_MEMBER_PROXY_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#Participant$ProxyPhoneNumber",
@@ -18,7 +19,8 @@ static PARTICIPANT_MEMBER_PROXY_PHONE_NUMBER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "ProxyPhoneNumber",
     1,
-);
+)
+.with_sensitive();
 static PARTICIPANT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chimesdkvoice#Participant", "com.amazonaws.chimesdkvoice", "Participant"),
     ::aws_smithy_schema::ShapeType::Structure,

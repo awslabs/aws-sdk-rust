@@ -122,6 +122,7 @@ static SENDCOMMANDINPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> 
     "Parameters",
     8,
 )
+.with_sensitive()
 .with_map_members(&SENDCOMMANDINPUT_MEMBER_PARAMETERS_KEY, &SENDCOMMANDINPUT_MEMBER_PARAMETERS_VALUE);
 static SENDCOMMANDINPUT_MEMBER_OUTPUT_S3_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

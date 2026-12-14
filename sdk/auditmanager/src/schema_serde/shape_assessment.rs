@@ -34,7 +34,8 @@ static ASSESSMENT_MEMBER_FRAMEWORK: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::Structure,
     "framework",
     3,
-);
+)
+.with_sensitive();
 static ASSESSMENT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#TagMap$key", "com.amazonaws.auditmanager", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

@@ -93,7 +93,8 @@ static ASSETS_MEMBER_TRUSTED_CA_CERTIFICATES_MEMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ASSETS_MEMBER_TRUSTED_CA_CERTIFICATES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent#Assets$trustedCaCertificates",

@@ -15,6 +15,7 @@ static SCOPE_MEMBER_AWS_ACCOUNTS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     "awsAccounts",
     0,
 )
+.with_sensitive()
 .with_list_member(&SCOPE_MEMBER_AWS_ACCOUNTS_MEMBER);
 static SCOPE_MEMBER_AWS_SERVICES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

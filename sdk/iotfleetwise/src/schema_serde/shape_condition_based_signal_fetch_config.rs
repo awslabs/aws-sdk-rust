@@ -8,7 +8,8 @@ static CONDITIONBASEDSIGNALFETCHCONFIG_MEMBER_CONDITION_EXPRESSION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "conditionExpression",
     0,
-);
+)
+.with_sensitive();
 static CONDITIONBASEDSIGNALFETCHCONFIG_MEMBER_TRIGGER_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotfleetwise#ConditionBasedSignalFetchConfig$triggerMode",

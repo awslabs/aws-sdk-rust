@@ -4,7 +4,8 @@ static GUARDRAILTOPIC_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILTOPIC_MEMBER_DEFINITION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailTopic$definition",
@@ -14,7 +15,8 @@ static GUARDRAILTOPIC_MEMBER_DEFINITION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "definition",
     1,
-);
+)
+.with_sensitive();
 static GUARDRAILTOPIC_MEMBER_EXAMPLES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailTopicExamples$member",
@@ -24,7 +26,8 @@ static GUARDRAILTOPIC_MEMBER_EXAMPLES_MEMBER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILTOPIC_MEMBER_EXAMPLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrock#GuardrailTopic$examples", "com.amazonaws.bedrock", "GuardrailTopic"),
     ::aws_smithy_schema::ShapeType::List,
@@ -47,7 +50,8 @@ static GUARDRAILTOPIC_MEMBER_INPUT_ACTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "inputAction",
     4,
-);
+)
+.with_sensitive();
 static GUARDRAILTOPIC_MEMBER_OUTPUT_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailTopic$outputAction",
@@ -57,7 +61,8 @@ static GUARDRAILTOPIC_MEMBER_OUTPUT_ACTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "outputAction",
     5,
-);
+)
+.with_sensitive();
 static GUARDRAILTOPIC_MEMBER_INPUT_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailTopic$inputEnabled",

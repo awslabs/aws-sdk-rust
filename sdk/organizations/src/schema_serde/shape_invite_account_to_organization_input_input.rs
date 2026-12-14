@@ -18,7 +18,8 @@ static INVITEACCOUNTTOORGANIZATIONINPUT_MEMBER_NOTES: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Notes",
     1,
-);
+)
+.with_sensitive();
 static INVITEACCOUNTTOORGANIZATIONINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.organizations#Tags$member", "com.amazonaws.organizations", "Tags"),
     ::aws_smithy_schema::ShapeType::Structure,

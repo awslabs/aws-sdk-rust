@@ -38,7 +38,8 @@ static ROUTEVEHICLETRAVELSTEP_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     3,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLETRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleTravelStep$Duration",
@@ -48,7 +49,8 @@ static ROUTEVEHICLETRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     4,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLETRAVELSTEP_MEMBER_ENTER_HIGHWAY_STEP_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleTravelStep$EnterHighwayStepDetails",
@@ -109,7 +111,8 @@ static ROUTEVEHICLETRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Instruction",
     9,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLETRAVELSTEP_MEMBER_KEEP_STEP_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleTravelStep$KeepStepDetails",
@@ -199,7 +202,8 @@ static ROUTEVEHICLETRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     18,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLETRAVELSTEP_MEMBER_U_TURN_STEP_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleTravelStep$UTurnStepDetails",

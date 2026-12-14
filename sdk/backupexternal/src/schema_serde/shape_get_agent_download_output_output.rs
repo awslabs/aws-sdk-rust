@@ -8,7 +8,8 @@ static GETAGENTDOWNLOADOUTPUT_MEMBER_AGENT_DOWNLOAD_URL: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "AgentDownloadUrl",
     0,
-);
+)
+.with_sensitive();
 static GETAGENTDOWNLOADOUTPUT_MEMBER_AGENT_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal.synthetic#GetAgentDownloadOutput$AgentVersion",
@@ -19,16 +20,18 @@ static GETAGENTDOWNLOADOUTPUT_MEMBER_AGENT_VERSION: ::aws_smithy_schema::Schema<
     "AgentVersion",
     1,
 );
-static GETAGENTDOWNLOADOUTPUT_MEMBER_SIGNING_CERTIFICATE_DOWNLOAD_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.backupexternal.synthetic#GetAgentDownloadOutput$SigningCertificateDownloadUrl",
-        "com.amazonaws.backupexternal.synthetic",
-        "GetAgentDownloadOutput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "SigningCertificateDownloadUrl",
-    2,
-);
+static GETAGENTDOWNLOADOUTPUT_MEMBER_SIGNING_CERTIFICATE_DOWNLOAD_URL: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.backupexternal.synthetic#GetAgentDownloadOutput$SigningCertificateDownloadUrl",
+            "com.amazonaws.backupexternal.synthetic",
+            "GetAgentDownloadOutput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "SigningCertificateDownloadUrl",
+        2,
+    )
+    .with_sensitive();
 static GETAGENTDOWNLOADOUTPUT_MEMBER_AGENT_CERTIFICATE_BUNDLE_DOWNLOAD_URL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +42,8 @@ static GETAGENTDOWNLOADOUTPUT_MEMBER_AGENT_CERTIFICATE_BUNDLE_DOWNLOAD_URL: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "AgentCertificateBundleDownloadUrl",
         3,
-    );
+    )
+    .with_sensitive();
 static GETAGENTDOWNLOADOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal.synthetic#GetAgentDownloadOutput",

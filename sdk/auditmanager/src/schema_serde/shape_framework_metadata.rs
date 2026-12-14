@@ -8,7 +8,8 @@ static FRAMEWORKMETADATA_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static FRAMEWORKMETADATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#FrameworkMetadata$description",
@@ -38,7 +39,8 @@ static FRAMEWORKMETADATA_MEMBER_COMPLIANCE_TYPE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "complianceType",
     3,
-);
+)
+.with_sensitive();
 static FRAMEWORKMETADATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#FrameworkMetadata",

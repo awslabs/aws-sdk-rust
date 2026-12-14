@@ -8,7 +8,8 @@ static GETACTIVATIONCREDENTIALSOUTPUT_MEMBER_IMAGE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Image",
     0,
-);
+)
+.with_sensitive();
 static GETACTIVATIONCREDENTIALSOUTPUT_MEMBER_AWS_OVA_IMAGE_ROOT_CERTIFICATE_DOWNLOAD_URL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -19,7 +20,8 @@ static GETACTIVATIONCREDENTIALSOUTPUT_MEMBER_AWS_OVA_IMAGE_ROOT_CERTIFICATE_DOWN
         ::aws_smithy_schema::ShapeType::String,
         "AwsOvaImageRootCertificateDownloadUrl",
         1,
-    );
+    )
+    .with_sensitive();
 static GETACTIVATIONCREDENTIALSOUTPUT_MEMBER_ACTIVATION_TOKEN_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -40,7 +42,8 @@ static GETACTIVATIONCREDENTIALSOUTPUT_MEMBER_ACTIVATION_TOKEN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "ActivationToken",
     3,
-);
+)
+.with_sensitive();
 static GETACTIVATIONCREDENTIALSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal.synthetic#GetActivationCredentialsOutput",

@@ -8,7 +8,8 @@ static CONDITIONALFORMATTINGCUSTOMICONCONDITION_MEMBER_EXPRESSION: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Expression",
     0,
-);
+)
+.with_sensitive();
 static CONDITIONALFORMATTINGCUSTOMICONCONDITION_MEMBER_ICON_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#ConditionalFormattingCustomIconCondition$IconOptions",

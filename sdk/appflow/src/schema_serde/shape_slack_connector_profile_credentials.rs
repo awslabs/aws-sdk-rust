@@ -18,7 +18,8 @@ static SLACKCONNECTORPROFILECREDENTIALS_MEMBER_CLIENT_SECRET: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     1,
-);
+)
+.with_sensitive();
 static SLACKCONNECTORPROFILECREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#SlackConnectorProfileCredentials$accessToken",
@@ -28,7 +29,8 @@ static SLACKCONNECTORPROFILECREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     2,
-);
+)
+.with_sensitive();
 static SLACKCONNECTORPROFILECREDENTIALS_MEMBER_O_AUTH_REQUEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#SlackConnectorProfileCredentials$oAuthRequest",

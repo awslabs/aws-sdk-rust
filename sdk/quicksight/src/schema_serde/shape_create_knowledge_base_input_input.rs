@@ -49,7 +49,8 @@ static CREATEKNOWLEDGEBASEINPUT_MEMBER_KNOWLEDGE_BASE_CONFIGURATION: ::aws_smith
     ::aws_smithy_schema::ShapeType::Structure,
     "KnowledgeBaseConfiguration",
     4,
-);
+)
+.with_sensitive();
 static CREATEKNOWLEDGEBASEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#CreateKnowledgeBaseInput$Description",

@@ -39,7 +39,8 @@ static UPDATECONFIGURATIONBUNDLEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static UPDATECONFIGURATIONBUNDLEINPUT_MEMBER_COMPONENTS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#ComponentConfigurationMap$key",
@@ -59,7 +60,8 @@ static UPDATECONFIGURATIONBUNDLEINPUT_MEMBER_COMPONENTS_VALUE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Structure,
     "value",
     1,
-);
+)
+.with_sensitive();
 static UPDATECONFIGURATIONBUNDLEINPUT_MEMBER_COMPONENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#UpdateConfigurationBundleInput$components",

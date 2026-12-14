@@ -18,7 +18,8 @@ static DATAPARTITIONSTORAGEOPTIONS_MEMBER_STORAGE_LOCATION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "storageLocation",
     1,
-);
+)
+.with_sensitive();
 static DATAPARTITIONSTORAGEOPTIONS_MEMBER_MINIMUM_TIME_TO_LIVE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotfleetwise#DataPartitionStorageOptions$minimumTimeToLive",

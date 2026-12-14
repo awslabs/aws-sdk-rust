@@ -9,7 +9,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONTYPEVALUEPAIR_MEMBER_TYPE_NAME: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "typeName",
         0,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONTYPEVALUEPAIR_MEMBER_VALUE_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

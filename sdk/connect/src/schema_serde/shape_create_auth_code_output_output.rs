@@ -8,7 +8,8 @@ static CREATEAUTHCODEOUTPUT_MEMBER_AUTH_CODE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "AuthCode",
     0,
-);
+)
+.with_sensitive();
 static CREATEAUTHCODEOUTPUT_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#CreateAuthCodeOutput$SessionId",

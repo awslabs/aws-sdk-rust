@@ -28,7 +28,8 @@ static DATAPRODUCTRESULTITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static DATAPRODUCTRESULTITEM_MEMBER_OWNING_PROJECT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#DataProductResultItem$owningProjectId",
@@ -48,7 +49,8 @@ static DATAPRODUCTRESULTITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static DATAPRODUCTRESULTITEM_MEMBER_GLOSSARY_TERMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GlossaryTerms$member", "com.amazonaws.datazone", "GlossaryTerms"),
     ::aws_smithy_schema::ShapeType::String,

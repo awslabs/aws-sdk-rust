@@ -38,7 +38,8 @@ static STEPDETAILSENTITY_MEMBER_TEMPLATE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Document,
     "template",
     3,
-);
+)
+.with_sensitive();
 static STEPDETAILSENTITY_MEMBER_DEPENDENCIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#DependenciesList$member",

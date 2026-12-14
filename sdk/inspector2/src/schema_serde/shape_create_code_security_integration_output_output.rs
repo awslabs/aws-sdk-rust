@@ -28,7 +28,8 @@ static CREATECODESECURITYINTEGRATIONOUTPUT_MEMBER_AUTHORIZATION_URL: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "authorizationUrl",
     2,
-);
+)
+.with_sensitive();
 static CREATECODESECURITYINTEGRATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2.synthetic#CreateCodeSecurityIntegrationOutput",

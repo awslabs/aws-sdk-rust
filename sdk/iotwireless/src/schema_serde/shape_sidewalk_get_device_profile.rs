@@ -8,7 +8,8 @@ static SIDEWALKGETDEVICEPROFILE_MEMBER_APPLICATION_SERVER_PUBLIC_KEY: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "ApplicationServerPublicKey",
     0,
-);
+)
+.with_sensitive();
 static SIDEWALKGETDEVICEPROFILE_MEMBER_QUALIFICATION_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotwireless#SidewalkGetDeviceProfile$QualificationStatus",

@@ -1501,6 +1501,17 @@ impl ServiceRuntimePlugin {
         runtime_components.push_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
             ::aws_runtime::recursion_detection::RecursionDetectionInterceptor::new(),
         ));
+        // Install the default only when the customer hasn't configured a cache, so
+        // an explicit `.identity_cache(..)` (e.g. the assume-role provider's
+        // `no_cache()`) is kept. Gated on the behavior version.
+        if _service_config.identity_cache().is_none()
+            && _service_config
+                .behavior_version
+                .expect("behavior version is set before the service runtime plugin runs")
+                .is_at_least(::aws_smithy_runtime_api::client::behavior_version::BehaviorVersion::v2026_12_14())
+        {
+            runtime_components.set_identity_cache(Some(::aws_runtime::static_stability::StaticStabilityCache::builder().build()));
+        }
         runtime_components.push_auth_scheme(::aws_smithy_runtime_api::client::auth::SharedAuthScheme::new(
             ::aws_runtime::auth::sigv4::SigV4AuthScheme::new(),
         ));

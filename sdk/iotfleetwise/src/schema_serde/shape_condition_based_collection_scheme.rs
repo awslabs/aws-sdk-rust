@@ -8,7 +8,8 @@ static CONDITIONBASEDCOLLECTIONSCHEME_MEMBER_EXPRESSION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "expression",
     0,
-);
+)
+.with_sensitive();
 static CONDITIONBASEDCOLLECTIONSCHEME_MEMBER_MINIMUM_TRIGGER_INTERVAL_MS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

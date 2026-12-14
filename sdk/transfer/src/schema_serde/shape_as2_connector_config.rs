@@ -28,7 +28,8 @@ static AS2CONNECTORCONFIG_MEMBER_MESSAGE_SUBJECT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "MessageSubject",
     2,
-);
+)
+.with_sensitive();
 static AS2CONNECTORCONFIG_MEMBER_COMPRESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer#As2ConnectorConfig$Compression",

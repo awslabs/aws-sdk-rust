@@ -22,7 +22,7 @@ impl crate::operation::list_collectors::builders::ListCollectorsInputBuilder {
 }
 /// Fluent builder constructing a request to `ListCollectors`.
 ///
-/// Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.
+/// <p>Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListCollectorsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

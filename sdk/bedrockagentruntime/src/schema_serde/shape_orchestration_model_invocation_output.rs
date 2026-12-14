@@ -18,7 +18,8 @@ static ORCHESTRATIONMODELINVOCATIONOUTPUT_MEMBER_RAW_RESPONSE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Structure,
     "rawResponse",
     1,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONMODELINVOCATIONOUTPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationModelInvocationOutput$metadata",
@@ -28,7 +29,8 @@ static ORCHESTRATIONMODELINVOCATIONOUTPUT_MEMBER_METADATA: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Structure,
     "metadata",
     2,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONMODELINVOCATIONOUTPUT_MEMBER_REASONING_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationModelInvocationOutput$reasoningContent",
@@ -38,7 +40,8 @@ static ORCHESTRATIONMODELINVOCATIONOUTPUT_MEMBER_REASONING_CONTENT: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Union,
     "reasoningContent",
     3,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONMODELINVOCATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationModelInvocationOutput",

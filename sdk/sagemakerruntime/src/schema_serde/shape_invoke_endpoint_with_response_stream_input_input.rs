@@ -20,7 +20,8 @@ static INVOKEENDPOINTWITHRESPONSESTREAMINPUT_MEMBER_BODY: ::aws_smithy_schema::S
     "Body",
     1,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEENDPOINTWITHRESPONSESTREAMINPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerruntime.synthetic#InvokeEndpointWithResponseStreamInput$ContentType",
@@ -54,7 +55,8 @@ static INVOKEENDPOINTWITHRESPONSESTREAMINPUT_MEMBER_CUSTOM_ATTRIBUTES: ::aws_smi
         "CustomAttributes",
         4,
     )
-    .with_http_header("X-Amzn-SageMaker-Custom-Attributes");
+    .with_http_header("X-Amzn-SageMaker-Custom-Attributes")
+    .with_sensitive();
 static INVOKEENDPOINTWITHRESPONSESTREAMINPUT_MEMBER_TARGET_VARIANT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerruntime.synthetic#InvokeEndpointWithResponseStreamInput$TargetVariant",

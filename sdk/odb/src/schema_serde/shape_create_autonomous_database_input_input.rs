@@ -38,7 +38,8 @@ static CREATEAUTONOMOUSDATABASEINPUT_MEMBER_ADMIN_PASSWORD: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "adminPassword",
     3,
-);
+)
+.with_sensitive();
 static CREATEAUTONOMOUSDATABASEINPUT_MEMBER_COMPUTE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.odb.synthetic#CreateAutonomousDatabaseInput$computeCount",

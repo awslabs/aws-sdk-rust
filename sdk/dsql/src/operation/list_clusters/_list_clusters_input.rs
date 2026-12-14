@@ -7,7 +7,7 @@ pub struct ListClustersInput {
     pub max_results: ::std::option::Option<i32>,
     /// <p>If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
-    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
     pub include_deleted: ::std::option::Option<bool>,
 }
 impl ListClustersInput {
@@ -19,7 +19,7 @@ impl ListClustersInput {
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
     }
-    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
     pub fn include_deleted(&self) -> ::std::option::Option<bool> {
         self.include_deleted
     }
@@ -68,17 +68,17 @@ impl ListClustersInputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
-    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
     pub fn include_deleted(mut self, input: bool) -> Self {
         self.include_deleted = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
     pub fn set_include_deleted(mut self, input: ::std::option::Option<bool>) -> Self {
         self.include_deleted = input;
         self
     }
-    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
     pub fn get_include_deleted(&self) -> &::std::option::Option<bool> {
         &self.include_deleted
     }

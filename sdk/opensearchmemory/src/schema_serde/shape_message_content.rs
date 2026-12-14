@@ -8,7 +8,8 @@ static MESSAGECONTENT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "text",
     0,
-);
+)
+.with_sensitive();
 static MESSAGECONTENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.opensearchmemory#MessageContent",

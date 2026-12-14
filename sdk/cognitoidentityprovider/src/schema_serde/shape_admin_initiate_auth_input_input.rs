@@ -18,7 +18,8 @@ static ADMININITIATEAUTHINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static ADMININITIATEAUTHINPUT_MEMBER_AUTH_FLOW: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AdminInitiateAuthInput$AuthFlow",
@@ -59,6 +60,7 @@ static ADMININITIATEAUTHINPUT_MEMBER_AUTH_PARAMETERS: ::aws_smithy_schema::Schem
     "AuthParameters",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &ADMININITIATEAUTHINPUT_MEMBER_AUTH_PARAMETERS_KEY,
     &ADMININITIATEAUTHINPUT_MEMBER_AUTH_PARAMETERS_VALUE,
@@ -126,7 +128,8 @@ static ADMININITIATEAUTHINPUT_MEMBER_SESSION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Session",
     7,
-);
+)
+.with_sensitive();
 static ADMININITIATEAUTHINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AdminInitiateAuthInput",

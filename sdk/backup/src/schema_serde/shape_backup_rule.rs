@@ -71,6 +71,7 @@ static BACKUPRULE_MEMBER_RECOVERY_POINT_TAGS: ::aws_smithy_schema::Schema<'stati
     "RecoveryPointTags",
     7,
 )
+.with_sensitive()
 .with_map_members(&BACKUPRULE_MEMBER_RECOVERY_POINT_TAGS_KEY, &BACKUPRULE_MEMBER_RECOVERY_POINT_TAGS_VALUE);
 static BACKUPRULE_MEMBER_RULE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.backup#BackupRule$RuleId", "com.amazonaws.backup", "BackupRule"),

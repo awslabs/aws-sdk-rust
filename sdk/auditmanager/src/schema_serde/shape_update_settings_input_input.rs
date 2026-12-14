@@ -19,7 +19,8 @@ static UPDATESETTINGSINPUT_MEMBER_DEFAULT_ASSESSMENT_REPORTS_DESTINATION: ::aws_
         ::aws_smithy_schema::ShapeType::Structure,
         "defaultAssessmentReportsDestination",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATESETTINGSINPUT_MEMBER_DEFAULT_PROCESS_OWNERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#Roles$member", "com.amazonaws.auditmanager", "Roles"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -36,6 +37,7 @@ static UPDATESETTINGSINPUT_MEMBER_DEFAULT_PROCESS_OWNERS: ::aws_smithy_schema::S
     "defaultProcessOwners",
     2,
 )
+.with_sensitive()
 .with_list_member(&UPDATESETTINGSINPUT_MEMBER_DEFAULT_PROCESS_OWNERS_MEMBER);
 static UPDATESETTINGSINPUT_MEMBER_KMS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -3,7 +3,7 @@ impl super::Client {
     /// Constructs a fluent builder for the [`DeleteCollector`](crate::operation::delete_collector::builders::DeleteCollectorFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`collector_id(impl Into<String>)`](crate::operation::delete_collector::builders::DeleteCollectorFluentBuilder::collector_id) / [`set_collector_id(Option<String>)`](crate::operation::delete_collector::builders::DeleteCollectorFluentBuilder::set_collector_id):<br>required: **true**<br>The unique identifier of the Collector to delete.<br>
+    ///   - [`collector_id(impl Into<String>)`](crate::operation::delete_collector::builders::DeleteCollectorFluentBuilder::collector_id) / [`set_collector_id(Option<String>)`](crate::operation::delete_collector::builders::DeleteCollectorFluentBuilder::set_collector_id):<br>required: **true**<br><p>The identifier of the collector.</p><br>
     /// - On success, responds with [`DeleteCollectorOutput`](crate::operation::delete_collector::DeleteCollectorOutput)
     /// - On failure, responds with [`SdkError<DeleteCollectorError>`](crate::operation::delete_collector::DeleteCollectorError)
     pub fn delete_collector(&self) -> crate::operation::delete_collector::builders::DeleteCollectorFluentBuilder {

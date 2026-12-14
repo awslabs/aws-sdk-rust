@@ -8,7 +8,8 @@ static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_ACCOUNT_URL: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "AccountUrl",
     0,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_USER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationDescription$User",
@@ -18,7 +19,8 @@ static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_USER: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "User",
     1,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_DATABASE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationDescription$Database",
@@ -28,7 +30,8 @@ static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_DATABASE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "Database",
     2,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationDescription$Schema",
@@ -38,7 +41,8 @@ static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_SCHEMA: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Schema",
     3,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_TABLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationDescription$Table",
@@ -48,7 +52,8 @@ static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_TABLE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Table",
     4,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_SNOWFLAKE_ROLE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -79,7 +84,8 @@ static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_META_DATA_COLUMN_NAME: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "MetaDataColumnName",
     7,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_CONTENT_COLUMN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationDescription$ContentColumnName",
@@ -89,7 +95,8 @@ static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_CONTENT_COLUMN_NAME: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "ContentColumnName",
     8,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONDESCRIPTION_MEMBER_SNOWFLAKE_VPC_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

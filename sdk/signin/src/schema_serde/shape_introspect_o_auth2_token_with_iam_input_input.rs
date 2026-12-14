@@ -9,7 +9,8 @@ static INTROSPECTOAUTH2TOKENWITHIAMINPUT_MEMBER_TOKEN: ::aws_smithy_schema::Sche
     "token",
     0,
 )
-.with_json_name("token");
+.with_json_name("token")
+.with_sensitive();
 static INTROSPECTOAUTH2TOKENWITHIAMINPUT_MEMBER_TOKEN_TYPE_HINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.signin.synthetic#IntrospectOAuth2TokenWithIAMInput$tokenTypeHint",

@@ -10,7 +10,8 @@ static CITATION_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "title",
     1,
-);
+)
+.with_sensitive();
 static CITATION_MEMBER_KNOWLEDGE_BASE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#Citation$knowledgeBaseId", "com.amazonaws.qconnect", "Citation"),
     ::aws_smithy_schema::ShapeType::String,
@@ -28,7 +29,8 @@ static CITATION_MEMBER_SOURCE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "sourceURL",
     4,
-);
+)
+.with_sensitive();
 static CITATION_MEMBER_REFERENCE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#Citation$referenceType", "com.amazonaws.qconnect", "Citation"),
     ::aws_smithy_schema::ShapeType::String,

@@ -90,7 +90,8 @@ static POSTCONTENTOUTPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = 
     "message",
     7,
 )
-.with_http_header("x-amz-lex-message");
+.with_http_header("x-amz-lex-message")
+.with_sensitive();
 static POSTCONTENTOUTPUT_MEMBER_ENCODED_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostContentOutput$encodedMessage",
@@ -101,7 +102,8 @@ static POSTCONTENTOUTPUT_MEMBER_ENCODED_MESSAGE: ::aws_smithy_schema::Schema<'st
     "encodedMessage",
     8,
 )
-.with_http_header("x-amz-lex-encoded-message");
+.with_http_header("x-amz-lex-encoded-message")
+.with_sensitive();
 static POSTCONTENTOUTPUT_MEMBER_MESSAGE_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostContentOutput$messageFormat",
@@ -156,7 +158,8 @@ static POSTCONTENTOUTPUT_MEMBER_ENCODED_INPUT_TRANSCRIPT: ::aws_smithy_schema::S
     "encodedInputTranscript",
     13,
 )
-.with_http_header("x-amz-lex-encoded-input-transcript");
+.with_http_header("x-amz-lex-encoded-input-transcript")
+.with_sensitive();
 static POSTCONTENTOUTPUT_MEMBER_AUDIO_STREAM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostContentOutput$audioStream",
@@ -202,7 +205,8 @@ static POSTCONTENTOUTPUT_MEMBER_ACTIVE_CONTEXTS: ::aws_smithy_schema::Schema<'st
     17,
 )
 .with_http_header("x-amz-lex-active-contexts")
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static POSTCONTENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostContentOutput",

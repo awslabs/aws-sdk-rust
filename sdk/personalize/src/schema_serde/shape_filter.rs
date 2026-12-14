@@ -44,7 +44,8 @@ static FILTER_MEMBER_FILTER_EXPRESSION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "filterExpression",
     6,
-);
+)
+.with_sensitive();
 static FILTER_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.personalize#Filter$status", "com.amazonaws.personalize", "Filter"),
     ::aws_smithy_schema::ShapeType::String,

@@ -28,7 +28,8 @@ static CREATEAGENTINPUT_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "instruction",
     2,
-);
+)
+.with_sensitive();
 static CREATEAGENTINPUT_MEMBER_FOUNDATION_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#CreateAgentInput$foundationModel",
@@ -131,7 +132,8 @@ static CREATEAGENTINPUT_MEMBER_PROMPT_OVERRIDE_CONFIGURATION: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Structure,
     "promptOverrideConfiguration",
     11,
-);
+)
+.with_sensitive();
 static CREATEAGENTINPUT_MEMBER_GUARDRAIL_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#CreateAgentInput$guardrailConfiguration",

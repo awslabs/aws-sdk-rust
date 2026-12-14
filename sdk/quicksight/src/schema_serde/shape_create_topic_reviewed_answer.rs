@@ -28,7 +28,8 @@ static CREATETOPICREVIEWEDANSWER_MEMBER_QUESTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Question",
     2,
-);
+)
+.with_sensitive();
 static CREATETOPICREVIEWEDANSWER_MEMBER_MIR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CreateTopicReviewedAnswer$Mir",

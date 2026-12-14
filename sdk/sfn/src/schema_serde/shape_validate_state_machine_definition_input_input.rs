@@ -8,7 +8,8 @@ static VALIDATESTATEMACHINEDEFINITIONINPUT_MEMBER_DEFINITION: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "definition",
     0,
-);
+)
+.with_sensitive();
 static VALIDATESTATEMACHINEDEFINITIONINPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#ValidateStateMachineDefinitionInput$type",

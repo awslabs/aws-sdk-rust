@@ -8,7 +8,8 @@ static LAMBDAFUNCTIONFAILEDEVENTDETAILS_MEMBER_ERROR: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "error",
     0,
-);
+)
+.with_sensitive();
 static LAMBDAFUNCTIONFAILEDEVENTDETAILS_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#LambdaFunctionFailedEventDetails$cause",
@@ -18,7 +19,8 @@ static LAMBDAFUNCTIONFAILEDEVENTDETAILS_MEMBER_CAUSE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "cause",
     1,
-);
+)
+.with_sensitive();
 static LAMBDAFUNCTIONFAILEDEVENTDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#LambdaFunctionFailedEventDetails",

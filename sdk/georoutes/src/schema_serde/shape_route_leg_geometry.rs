@@ -11,6 +11,7 @@ static ROUTELEGGEOMETRY_MEMBER_LINE_STRING_MEMBER: ::aws_smithy_schema::Schema<'
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&ROUTELEGGEOMETRY_MEMBER_LINE_STRING_MEMBER_MEMBER);
 static ROUTELEGGEOMETRY_MEMBER_LINE_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -32,7 +33,8 @@ static ROUTELEGGEOMETRY_MEMBER_POLYLINE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Polyline",
     1,
-);
+)
+.with_sensitive();
 static ROUTELEGGEOMETRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteLegGeometry", "com.amazonaws.georoutes", "RouteLegGeometry"),
     ::aws_smithy_schema::ShapeType::Structure,

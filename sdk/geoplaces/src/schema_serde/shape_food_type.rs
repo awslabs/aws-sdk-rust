@@ -4,19 +4,22 @@ static FOODTYPE_MEMBER_LOCALIZED_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "LocalizedName",
     0,
-);
+)
+.with_sensitive();
 static FOODTYPE_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#FoodType$Id", "com.amazonaws.geoplaces", "FoodType"),
     ::aws_smithy_schema::ShapeType::String,
     "Id",
     1,
-);
+)
+.with_sensitive();
 static FOODTYPE_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#FoodType$Primary", "com.amazonaws.geoplaces", "FoodType"),
     ::aws_smithy_schema::ShapeType::Boolean,
     "Primary",
     2,
-);
+)
+.with_sensitive();
 static FOODTYPE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#FoodType", "com.amazonaws.geoplaces", "FoodType"),
     ::aws_smithy_schema::ShapeType::Structure,

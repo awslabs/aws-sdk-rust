@@ -18,7 +18,8 @@ static GENERATEAUTHREQUESTCRYPTOGRAMINPUT_MEMBER_TRANSACTION_DATA: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "TransactionData",
     1,
-);
+)
+.with_sensitive();
 static GENERATEAUTHREQUESTCRYPTOGRAMINPUT_MEMBER_MAJOR_KEY_DERIVATION_MODE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

@@ -14,7 +14,8 @@ static S3DATASOURCECONFIGURATION_MEMBER_INCLUSION_PREFIXES_MEMBER: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static S3DATASOURCECONFIGURATION_MEMBER_INCLUSION_PREFIXES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#S3DataSourceConfiguration$inclusionPrefixes",

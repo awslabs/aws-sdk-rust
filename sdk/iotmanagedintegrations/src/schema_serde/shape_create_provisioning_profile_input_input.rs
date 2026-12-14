@@ -18,7 +18,8 @@ static CREATEPROVISIONINGPROFILEINPUT_MEMBER_CA_CERTIFICATE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "CaCertificate",
     1,
-);
+)
+.with_sensitive();
 static CREATEPROVISIONINGPROFILEINPUT_MEMBER_CLAIM_CERTIFICATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateProvisioningProfileInput$ClaimCertificate",
@@ -28,7 +29,8 @@ static CREATEPROVISIONINGPROFILEINPUT_MEMBER_CLAIM_CERTIFICATE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "ClaimCertificate",
     2,
-);
+)
+.with_sensitive();
 static CREATEPROVISIONINGPROFILEINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateProvisioningProfileInput$Name",
@@ -79,6 +81,7 @@ static CREATEPROVISIONINGPROFILEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'
     "Tags",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEPROVISIONINGPROFILEINPUT_MEMBER_TAGS_KEY,
     &CREATEPROVISIONINGPROFILEINPUT_MEMBER_TAGS_VALUE,

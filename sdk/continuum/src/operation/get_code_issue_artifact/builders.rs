@@ -22,7 +22,7 @@ impl crate::operation::get_code_issue_artifact::builders::GetCodeIssueArtifactIn
 }
 /// Fluent builder constructing a request to `GetCodeIssueArtifact`.
 ///
-/// Retrieves one immutable artifact attached to an issue, including its content.
+/// <p>Retrieves one immutable artifact attached to an issue, including its content.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetCodeIssueArtifactFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,45 +109,45 @@ impl GetCodeIssueArtifactFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     pub fn issue_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.issue_id(input.into());
         self
     }
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     pub fn set_issue_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_issue_id(input);
         self
     }
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     pub fn get_issue_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_issue_id()
     }
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     pub fn artifact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.artifact_id(input.into());
         self
     }
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     pub fn set_artifact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_artifact_id(input);
         self
     }
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     pub fn get_artifact_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_artifact_id()
     }

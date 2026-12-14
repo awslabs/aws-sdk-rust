@@ -29,7 +29,8 @@ static CREATECONNECTIONFUNCTIONINPUT_MEMBER_CONNECTION_FUNCTION_CODE: ::aws_smit
     ::aws_smithy_schema::ShapeType::Blob,
     "ConnectionFunctionCode",
     2,
-);
+)
+.with_sensitive();
 static CREATECONNECTIONFUNCTIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront.synthetic#CreateConnectionFunctionInput$Tags",

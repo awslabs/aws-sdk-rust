@@ -11,6 +11,7 @@ static ROLEVALUES_MEMBER_EDITOR: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "editor",
     0,
 )
+.with_sensitive()
 .with_list_member(&ROLEVALUES_MEMBER_EDITOR_MEMBER);
 static ROLEVALUES_MEMBER_ADMIN_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.grafana#RoleValueList$member", "com.amazonaws.grafana", "RoleValueList"),
@@ -24,6 +25,7 @@ static ROLEVALUES_MEMBER_ADMIN: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "admin",
     1,
 )
+.with_sensitive()
 .with_list_member(&ROLEVALUES_MEMBER_ADMIN_MEMBER);
 static ROLEVALUES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.grafana#RoleValues", "com.amazonaws.grafana", "RoleValues"),

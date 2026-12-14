@@ -22,7 +22,7 @@ impl crate::operation::list_cost_allocation_tag_backfill_history::builders::List
 }
 /// Fluent builder constructing a request to `ListCostAllocationTagBackfillHistory`.
 ///
-/// <p>Retrieves a list of your historical cost allocation tag backfill requests.</p>
+/// <p>Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListCostAllocationTagBackfillHistoryFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

@@ -52,6 +52,7 @@ static STARTRECOVERYINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::
     "tags",
     2,
 )
+.with_sensitive()
 .with_map_members(&STARTRECOVERYINPUT_MEMBER_TAGS_KEY, &STARTRECOVERYINPUT_MEMBER_TAGS_VALUE);
 static STARTRECOVERYINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

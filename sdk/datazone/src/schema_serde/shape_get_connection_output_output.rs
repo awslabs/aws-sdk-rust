@@ -8,7 +8,8 @@ static GETCONNECTIONOUTPUT_MEMBER_CONNECTION_CREDENTIALS: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Structure,
     "connectionCredentials",
     0,
-);
+)
+.with_sensitive();
 static GETCONNECTIONOUTPUT_MEMBER_CONFIGURATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#Configurations$member", "com.amazonaws.datazone", "Configurations"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -45,7 +46,8 @@ static GETCONNECTIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static GETCONNECTIONOUTPUT_MEMBER_DOMAIN_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetConnectionOutput$domainId",

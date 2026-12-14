@@ -14,7 +14,8 @@ static TAGRESOURCEINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static TAGRESOURCEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloud9.synthetic#TagResourceInput$Tags",
@@ -25,6 +26,7 @@ static TAGRESOURCEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     "Tags",
     1,
 )
+.with_sensitive()
 .with_list_member(&TAGRESOURCEINPUT_MEMBER_TAGS_MEMBER);
 static TAGRESOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

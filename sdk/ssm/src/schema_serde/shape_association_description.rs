@@ -118,6 +118,7 @@ static ASSOCIATIONDESCRIPTION_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'st
     "Parameters",
     9,
 )
+.with_sensitive()
 .with_map_members(
     &ASSOCIATIONDESCRIPTION_MEMBER_PARAMETERS_KEY,
     &ASSOCIATIONDESCRIPTION_MEMBER_PARAMETERS_VALUE,

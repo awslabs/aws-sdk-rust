@@ -16,7 +16,8 @@ static PROJECTSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static PROJECTSUMMARY_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrock#ProjectSummary$status", "com.amazonaws.bedrock", "ProjectSummary"),
     ::aws_smithy_schema::ShapeType::String,

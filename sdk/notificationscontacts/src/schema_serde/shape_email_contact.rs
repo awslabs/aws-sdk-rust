@@ -18,7 +18,8 @@ static EMAILCONTACT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static EMAILCONTACT_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.notificationscontacts#EmailContact$address",
@@ -28,7 +29,8 @@ static EMAILCONTACT_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "address",
     2,
-);
+)
+.with_sensitive();
 static EMAILCONTACT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.notificationscontacts#EmailContact$status",

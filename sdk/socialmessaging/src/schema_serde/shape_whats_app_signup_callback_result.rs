@@ -9,7 +9,8 @@ static WHATSAPPSIGNUPCALLBACKRESULT_MEMBER_ASSOCIATE_IN_PROGRESS_TOKEN: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "associateInProgressToken",
         0,
-    );
+    )
+    .with_sensitive();
 static WHATSAPPSIGNUPCALLBACKRESULT_MEMBER_LINKED_ACCOUNTS_WITH_INCOMPLETE_SETUP_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

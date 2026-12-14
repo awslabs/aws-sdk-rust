@@ -18,7 +18,8 @@ static LISTUSERSFILTERS_MEMBER_DISPLAY_NAME_PREFIX: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "DisplayNamePrefix",
     1,
-);
+)
+.with_sensitive();
 static LISTUSERSFILTERS_MEMBER_PRIMARY_EMAIL_PREFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail#ListUsersFilters$PrimaryEmailPrefix",

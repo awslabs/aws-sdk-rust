@@ -18,7 +18,8 @@ static ADMINRESPONDTOAUTHCHALLENGEOUTPUT_MEMBER_SESSION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "Session",
     1,
-);
+)
+.with_sensitive();
 static ADMINRESPONDTOAUTHCHALLENGEOUTPUT_MEMBER_CHALLENGE_PARAMETERS_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

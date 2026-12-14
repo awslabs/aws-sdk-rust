@@ -22,7 +22,7 @@ impl crate::operation::put_resource_policy::builders::PutResourcePolicyInputBuil
 }
 /// Fluent builder constructing a request to `PutResourcePolicy`.
 ///
-/// Creates or replaces the resource policy attached to a Continuum resource.
+/// <p>Creates or replaces the resource policy attached to a Continuum resource.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct PutResourcePolicyFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,45 +109,48 @@ impl PutResourcePolicyFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The ARN of a resource in the caller's account.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.arn(input.into());
         self
     }
-    /// The ARN of a resource in the caller's account.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn set_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_arn(input);
         self
     }
-    /// The ARN of a resource in the caller's account.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_arn()
     }
-    /// Omit or supply an empty Statement array to clear resource-policy grants and store the canonical empty-statement policy. Cross-account access is denied; same-account access remains subject to identity policies. Use an explicit Deny statement to deny same-account principals too.
+    /// <p>The resource policy document to attach.</p>
+    /// <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>
     pub fn policy(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.policy(input.into());
         self
     }
-    /// Omit or supply an empty Statement array to clear resource-policy grants and store the canonical empty-statement policy. Cross-account access is denied; same-account access remains subject to identity policies. Use an explicit Deny statement to deny same-account principals too.
+    /// <p>The resource policy document to attach.</p>
+    /// <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>
     pub fn set_policy(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_policy(input);
         self
     }
-    /// Omit or supply an empty Statement array to clear resource-policy grants and store the canonical empty-statement policy. Cross-account access is denied; same-account access remains subject to identity policies. Use an explicit Deny statement to deny same-account principals too.
+    /// <p>The resource policy document to attach.</p>
+    /// <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>
     pub fn get_policy(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_policy()
     }
-    /// Optional optimistic-concurrency token for the currently observed policy.
+    /// <p>The identifier of the expected Revision.</p>
     pub fn expected_revision_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.expected_revision_id(input.into());
         self
     }
-    /// Optional optimistic-concurrency token for the currently observed policy.
+    /// <p>The identifier of the expected Revision.</p>
     pub fn set_expected_revision_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_expected_revision_id(input);
         self
     }
-    /// Optional optimistic-concurrency token for the currently observed policy.
+    /// <p>The identifier of the expected Revision.</p>
     pub fn get_expected_revision_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_expected_revision_id()
     }

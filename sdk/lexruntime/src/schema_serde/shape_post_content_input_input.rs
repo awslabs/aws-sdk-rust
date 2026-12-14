@@ -43,7 +43,8 @@ static POSTCONTENTINPUT_MEMBER_SESSION_ATTRIBUTES: ::aws_smithy_schema::Schema<'
     3,
 )
 .with_http_header("x-amz-lex-session-attributes")
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static POSTCONTENTINPUT_MEMBER_REQUEST_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostContentInput$requestAttributes",
@@ -55,7 +56,8 @@ static POSTCONTENTINPUT_MEMBER_REQUEST_ATTRIBUTES: ::aws_smithy_schema::Schema<'
     4,
 )
 .with_http_header("x-amz-lex-request-attributes")
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static POSTCONTENTINPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostContentInput$contentType",
@@ -101,7 +103,8 @@ static POSTCONTENTINPUT_MEMBER_ACTIVE_CONTEXTS: ::aws_smithy_schema::Schema<'sta
     8,
 )
 .with_http_header("x-amz-lex-active-contexts")
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static POSTCONTENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostContentInput",

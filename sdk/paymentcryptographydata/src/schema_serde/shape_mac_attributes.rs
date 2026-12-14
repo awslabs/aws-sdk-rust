@@ -49,6 +49,26 @@ static MACATTRIBUTES_MEMBER_DUKPTCMAC: ::aws_smithy_schema::Schema<'static> = ::
     "DukptCmac",
     4,
 );
+static MACATTRIBUTES_MEMBER_ZKAGENERATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata#MacAttributes$ZkaGenerate",
+        "com.amazonaws.paymentcryptographydata",
+        "MacAttributes",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ZkaGenerate",
+    5,
+);
+static MACATTRIBUTES_MEMBER_ZKAVERIFY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata#MacAttributes$ZkaVerify",
+        "com.amazonaws.paymentcryptographydata",
+        "MacAttributes",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ZkaVerify",
+    6,
+);
 static MACATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#MacAttributes",
@@ -62,6 +82,8 @@ static MACATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
         &MACATTRIBUTES_MEMBER_DUKPTISO9797ALGORITHM1,
         &MACATTRIBUTES_MEMBER_DUKPTISO9797ALGORITHM3,
         &MACATTRIBUTES_MEMBER_DUKPTCMAC,
+        &MACATTRIBUTES_MEMBER_ZKAGENERATE,
+        &MACATTRIBUTES_MEMBER_ZKAVERIFY,
     ],
 );
 impl crate::types::MacAttributes {
@@ -94,6 +116,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MacAttribu
             Self::DukptCmac(val) => {
                 ser.write_struct(&MACATTRIBUTES_MEMBER_DUKPTCMAC, val)?;
             }
+            Self::ZkaGenerate(val) => {
+                ser.write_struct(&MACATTRIBUTES_MEMBER_ZKAGENERATE, val)?;
+            }
+            Self::ZkaVerify(val) => {
+                ser.write_struct(&MACATTRIBUTES_MEMBER_ZKAVERIFY, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -120,6 +148,8 @@ impl crate::types::MacAttributes {
                 Some(2) => Self::DukptIso9797Algorithm1(crate::types::MacAlgorithmDukpt::deserialize(deser)?),
                 Some(3) => Self::DukptIso9797Algorithm3(crate::types::MacAlgorithmDukpt::deserialize(deser)?),
                 Some(4) => Self::DukptCmac(crate::types::MacAlgorithmDukpt::deserialize(deser)?),
+                Some(5) => Self::ZkaGenerate(crate::types::MacAlgorithmZkaGenerate::deserialize(deser)?),
+                Some(6) => Self::ZkaVerify(crate::types::MacAlgorithmZkaVerify::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

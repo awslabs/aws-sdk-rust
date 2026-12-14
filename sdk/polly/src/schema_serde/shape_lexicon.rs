@@ -4,7 +4,8 @@ static LEXICON_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "Content",
     0,
-);
+)
+.with_sensitive();
 static LEXICON_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.polly#Lexicon$Name", "com.amazonaws.polly", "Lexicon"),
     ::aws_smithy_schema::ShapeType::String,

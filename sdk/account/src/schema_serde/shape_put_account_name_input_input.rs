@@ -8,7 +8,8 @@ static PUTACCOUNTNAMEINPUT_MEMBER_ACCOUNT_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "AccountName",
     0,
-);
+)
+.with_sensitive();
 static PUTACCOUNTNAMEINPUT_MEMBER_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#PutAccountNameInput$AccountId",

@@ -28,7 +28,8 @@ static ASSETLISTINGITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static ASSETLISTINGITEM_MEMBER_ENTITY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#AssetListingItem$entityId",
@@ -68,7 +69,8 @@ static ASSETLISTINGITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     6,
-);
+)
+.with_sensitive();
 static ASSETLISTINGITEM_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#AssetListingItem$createdAt",

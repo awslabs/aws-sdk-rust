@@ -8,7 +8,8 @@ static ASSETBUNDLEIMPORTSOURCEDESCRIPTION_MEMBER_BODY: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "Body",
     0,
-);
+)
+.with_sensitive();
 static ASSETBUNDLEIMPORTSOURCEDESCRIPTION_MEMBER_S3_URI: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#AssetBundleImportSourceDescription$S3Uri",

@@ -28,7 +28,8 @@ static GETENVIRONMENTBLUEPRINTOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static GETENVIRONMENTBLUEPRINTOUTPUT_MEMBER_PROVIDER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetEnvironmentBlueprintOutput$provider",

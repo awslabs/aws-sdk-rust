@@ -429,4 +429,6 @@ pub(crate) mod shape_validation_exception;
 
 pub(crate) mod shape_vpc_flow_log_parameters;
 
+pub(crate) mod shape_vpc_flow_log_tag_field_specification;
+
 pub(crate) mod shape_waf_logging_parameters;

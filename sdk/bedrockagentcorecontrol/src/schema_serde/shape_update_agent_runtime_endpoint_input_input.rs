@@ -20,7 +20,8 @@ static UPDATEAGENTRUNTIMEENDPOINTINPUT_MEMBER_ENDPOINT_NAME: ::aws_smithy_schema
     "endpointName",
     1,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static UPDATEAGENTRUNTIMEENDPOINTINPUT_MEMBER_AGENT_RUNTIME_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#UpdateAgentRuntimeEndpointInput$agentRuntimeVersion",

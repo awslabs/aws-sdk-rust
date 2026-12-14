@@ -29,7 +29,8 @@ static VERIFYDEVICEPOSITIONOUTPUT_MEMBER_SAMPLE_TIME: ::aws_smithy_schema::Schem
     "SampleTime",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static VERIFYDEVICEPOSITIONOUTPUT_MEMBER_RECEIVED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#VerifyDevicePositionOutput$ReceivedTime",
@@ -40,7 +41,8 @@ static VERIFYDEVICEPOSITIONOUTPUT_MEMBER_RECEIVED_TIME: ::aws_smithy_schema::Sch
     "ReceivedTime",
     3,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static VERIFYDEVICEPOSITIONOUTPUT_MEMBER_DISTANCE_UNIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#VerifyDevicePositionOutput$DistanceUnit",

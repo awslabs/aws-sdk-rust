@@ -20,6 +20,17 @@ static CREATETABLEINPUT_MEMBER_ATTRIBUTE_DEFINITIONS: ::aws_smithy_schema::Schem
     0,
 )
 .with_list_member(&CREATETABLEINPUT_MEMBER_ATTRIBUTE_DEFINITIONS_MEMBER);
+static CREATETABLEINPUT_MEMBER_TABLE_NAME_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("ResourceArn".to_string()),
+        )])),
+    )));
+    map
+});
 static CREATETABLEINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dynamodb.synthetic#CreateTableInput$TableName",
@@ -29,7 +40,8 @@ static CREATETABLEINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "TableName",
     1,
-);
+)
+.with_traits(&CREATETABLEINPUT_MEMBER_TABLE_NAME_TRAITS);
 static CREATETABLEINPUT_MEMBER_KEY_SCHEMA_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.dynamodb#KeySchema$member", "com.amazonaws.dynamodb", "KeySchema"),
     ::aws_smithy_schema::ShapeType::Structure,

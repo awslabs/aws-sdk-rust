@@ -8,7 +8,8 @@ static USERPOOLCLIENTDESCRIPTION_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static USERPOOLCLIENTDESCRIPTION_MEMBER_USER_POOL_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#UserPoolClientDescription$UserPoolId",

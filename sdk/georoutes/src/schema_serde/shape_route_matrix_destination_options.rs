@@ -9,7 +9,8 @@ static ROUTEMATRIXDESTINATIONOPTIONS_MEMBER_AVOID_ACTIONS_FOR_DISTANCE: ::aws_sm
         ::aws_smithy_schema::ShapeType::Long,
         "AvoidActionsForDistance",
         0,
-    );
+    )
+    .with_sensitive();
 static ROUTEMATRIXDESTINATIONOPTIONS_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixDestinationOptions$Heading",
@@ -19,7 +20,8 @@ static ROUTEMATRIXDESTINATIONOPTIONS_MEMBER_HEADING: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     1,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXDESTINATIONOPTIONS_MEMBER_MATCHING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixDestinationOptions$Matching",

@@ -39,7 +39,8 @@ static UPDATESERVICEINSTANCEINPUT_MEMBER_SPEC: ::aws_smithy_schema::Schema<'stat
     "spec",
     3,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static UPDATESERVICEINSTANCEINPUT_MEMBER_TEMPLATE_MAJOR_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#UpdateServiceInstanceInput$templateMajorVersion",

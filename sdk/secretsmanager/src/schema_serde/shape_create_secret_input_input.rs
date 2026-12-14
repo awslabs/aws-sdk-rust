@@ -48,7 +48,8 @@ static CREATESECRETINPUT_MEMBER_SECRET_BINARY: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Blob,
     "SecretBinary",
     4,
-);
+)
+.with_sensitive();
 static CREATESECRETINPUT_MEMBER_SECRET_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.secretsmanager.synthetic#CreateSecretInput$SecretString",
@@ -58,7 +59,8 @@ static CREATESECRETINPUT_MEMBER_SECRET_STRING: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "SecretString",
     5,
-);
+)
+.with_sensitive();
 static CREATESECRETINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.secretsmanager#TagListType$member",

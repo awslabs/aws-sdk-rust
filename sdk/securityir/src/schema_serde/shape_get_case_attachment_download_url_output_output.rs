@@ -9,7 +9,8 @@ static GETCASEATTACHMENTDOWNLOADURLOUTPUT_MEMBER_ATTACHMENT_PRESIGNED_URL: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "attachmentPresignedUrl",
         0,
-    );
+    )
+    .with_sensitive();
 static GETCASEATTACHMENTDOWNLOADURLOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir.synthetic#GetCaseAttachmentDownloadUrlOutput",

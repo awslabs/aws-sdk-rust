@@ -8,7 +8,8 @@ static INVITATION_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "Message",
     0,
-);
+)
+.with_sensitive();
 static INVITATION_MEMBER_RECEIVER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Invitation$Receiver",

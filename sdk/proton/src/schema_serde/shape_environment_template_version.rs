@@ -58,7 +58,8 @@ static ENVIRONMENTTEMPLATEVERSION_MEMBER_STATUS_MESSAGE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "statusMessage",
     5,
-);
+)
+.with_sensitive();
 static ENVIRONMENTTEMPLATEVERSION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#EnvironmentTemplateVersion$description",
@@ -68,7 +69,8 @@ static ENVIRONMENTTEMPLATEVERSION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     6,
-);
+)
+.with_sensitive();
 static ENVIRONMENTTEMPLATEVERSION_MEMBER_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#EnvironmentTemplateVersion$arn",
@@ -109,7 +111,8 @@ static ENVIRONMENTTEMPLATEVERSION_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'st
     "schema",
     10,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static ENVIRONMENTTEMPLATEVERSION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#EnvironmentTemplateVersion",

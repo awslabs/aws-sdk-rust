@@ -18,7 +18,8 @@ static INVOKEASSISTANTINPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "message",
     1,
-);
+)
+.with_sensitive();
 static INVOKEASSISTANTINPUT_MEMBER_ENABLE_TRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#InvokeAssistantInput$enableTrace",

@@ -49,7 +49,8 @@ static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_BASIC_AUTHENTICATION_CREDENTIALS:
         ::aws_smithy_schema::ShapeType::Structure,
         "basicAuthenticationCredentials",
         4,
-    );
+    )
+    .with_sensitive();
 static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#CredentialMap$key", "com.amazonaws.datazone", "CredentialMap"),
@@ -75,6 +76,7 @@ static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS
         "customAuthenticationCredentials",
         5,
     )
+    .with_sensitive()
     .with_map_members(
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS_KEY,
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS_VALUE,

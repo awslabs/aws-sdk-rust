@@ -20,7 +20,8 @@ static SAMPLETRAININGSESSIONOUTPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'sta
     "body",
     1,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static SAMPLETRAININGSESSIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakertrainingsessionruntime.synthetic#SampleTrainingSessionOutput",

@@ -8,7 +8,8 @@ static TRENDMICROCONNECTORPROFILECREDENTIALS_MEMBER_API_SECRET_KEY: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "apiSecretKey",
     0,
-);
+)
+.with_sensitive();
 static TRENDMICROCONNECTORPROFILECREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#TrendmicroConnectorProfileCredentials",

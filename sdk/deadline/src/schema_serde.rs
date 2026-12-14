@@ -601,6 +601,10 @@ pub(crate) mod shape_metered_product_summary;
 
 pub(crate) mod shape_monitor_summary;
 
+pub(crate) mod shape_multi_region_configuration;
+
+pub(crate) mod shape_multi_region_job_attachment_settings;
+
 pub(crate) mod shape_parameter_filter_expression;
 
 pub(crate) mod shape_parameter_sort_expression;
@@ -630,6 +634,12 @@ pub(crate) mod shape_queue_limit_association_summary;
 pub(crate) mod shape_queue_member;
 
 pub(crate) mod shape_queue_summary;
+
+pub(crate) mod shape_region_configuration;
+
+pub(crate) mod shape_region_selection_configuration;
+
+pub(crate) mod shape_regional_job_attachment_setting;
 
 pub(crate) mod shape_resource_not_found_exception;
 

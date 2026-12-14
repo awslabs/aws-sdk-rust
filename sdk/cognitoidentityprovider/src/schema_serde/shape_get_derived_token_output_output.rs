@@ -8,7 +8,8 @@ static GETDERIVEDTOKENOUTPUT_MEMBER_ISSUED_TOKEN: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "IssuedToken",
     0,
-);
+)
+.with_sensitive();
 static GETDERIVEDTOKENOUTPUT_MEMBER_ISSUED_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetDerivedTokenOutput$IssuedTokenType",

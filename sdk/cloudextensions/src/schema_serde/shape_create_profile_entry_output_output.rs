@@ -150,7 +150,8 @@ static CREATEPROFILEENTRYOUTPUT_MEMBER_EFFECTIVE_SETTINGS: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Document,
     "effectiveSettings",
     14,
-);
+)
+.with_sensitive();
 static CREATEPROFILEENTRYOUTPUT_MEMBER_APPROVED_CAPABILITIES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudextensions#ApprovedCapabilities$key",

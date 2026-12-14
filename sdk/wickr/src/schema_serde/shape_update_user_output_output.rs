@@ -49,7 +49,8 @@ static UPDATEUSEROUTPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "firstName",
     3,
-);
+)
+.with_sensitive();
 static UPDATEUSEROUTPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#UpdateUserOutput$lastName",
@@ -59,7 +60,8 @@ static UPDATEUSEROUTPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "lastName",
     4,
-);
+)
+.with_sensitive();
 static UPDATEUSEROUTPUT_MEMBER_MIDDLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#UpdateUserOutput$middleName",

@@ -51,7 +51,8 @@ static ASSOCIATEAGENTCOLLABORATORINPUT_MEMBER_COLLABORATION_INSTRUCTION: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "collaborationInstruction",
         4,
-    );
+    )
+    .with_sensitive();
 static ASSOCIATEAGENTCOLLABORATORINPUT_MEMBER_RELAY_CONVERSATION_HISTORY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

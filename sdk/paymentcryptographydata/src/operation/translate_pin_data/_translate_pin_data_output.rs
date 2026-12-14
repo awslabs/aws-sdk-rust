@@ -10,6 +10,8 @@ pub struct TranslatePinDataOutput {
     /// <p>The key check value (KCV) of the encryption key. The KCV is used to check if all parties holding a given key have the same key or to detect that a key has changed.</p>
     /// <p>Amazon Web Services Payment Cryptography computes the KCV according to the CMAC specification.</p>
     pub key_check_value: ::std::string::String,
+    /// <p>This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.</p>
+    pub random_value: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl TranslatePinDataOutput {
@@ -29,6 +31,10 @@ impl TranslatePinDataOutput {
         use std::ops::Deref;
         self.key_check_value.deref()
     }
+    /// <p>This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn random_value(&self) -> ::std::option::Option<&str> {
+        self.random_value.as_deref()
+    }
 }
 impl ::std::fmt::Debug for TranslatePinDataOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -36,6 +42,7 @@ impl ::std::fmt::Debug for TranslatePinDataOutput {
         formatter.field("pin_block", &"*** Sensitive Data Redacted ***");
         formatter.field("key_arn", &self.key_arn);
         formatter.field("key_check_value", &self.key_check_value);
+        formatter.field("random_value", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -59,6 +66,7 @@ pub struct TranslatePinDataOutputBuilder {
     pub(crate) pin_block: ::std::option::Option<::std::string::String>,
     pub(crate) key_arn: ::std::option::Option<::std::string::String>,
     pub(crate) key_check_value: ::std::option::Option<::std::string::String>,
+    pub(crate) random_value: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl TranslatePinDataOutputBuilder {
@@ -110,6 +118,20 @@ impl TranslatePinDataOutputBuilder {
     pub fn get_key_check_value(&self) -> &::std::option::Option<::std::string::String> {
         &self.key_check_value
     }
+    /// <p>This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn random_value(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.random_value = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn set_random_value(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.random_value = input;
+        self
+    }
+    /// <p>This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn get_random_value(&self) -> &::std::option::Option<::std::string::String> {
+        &self.random_value
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -146,6 +168,7 @@ impl TranslatePinDataOutputBuilder {
                     "key_check_value was not specified but it is required when building TranslatePinDataOutput",
                 )
             })?,
+            random_value: self.random_value,
             _request_id: self._request_id,
         })
     }
@@ -156,6 +179,7 @@ impl ::std::fmt::Debug for TranslatePinDataOutputBuilder {
         formatter.field("pin_block", &"*** Sensitive Data Redacted ***");
         formatter.field("key_arn", &self.key_arn);
         formatter.field("key_check_value", &self.key_check_value);
+        formatter.field("random_value", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

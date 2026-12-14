@@ -8,7 +8,8 @@ static ROUTEORIGINOPTIONS_MEMBER_AVOID_ACTIONS_FOR_DISTANCE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Long,
     "AvoidActionsForDistance",
     0,
-);
+)
+.with_sensitive();
 static ROUTEORIGINOPTIONS_MEMBER_AVOID_U_TURNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteOriginOptions$AvoidUTurns",
@@ -18,7 +19,8 @@ static ROUTEORIGINOPTIONS_MEMBER_AVOID_U_TURNS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Boolean,
     "AvoidUTurns",
     1,
-);
+)
+.with_sensitive();
 static ROUTEORIGINOPTIONS_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteOriginOptions$Heading",
@@ -28,7 +30,8 @@ static ROUTEORIGINOPTIONS_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     2,
-);
+)
+.with_sensitive();
 static ROUTEORIGINOPTIONS_MEMBER_MATCHING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteOriginOptions$Matching",

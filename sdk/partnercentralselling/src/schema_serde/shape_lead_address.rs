@@ -38,7 +38,8 @@ static LEADADDRESS_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "CountryCode",
     3,
-);
+)
+.with_sensitive();
 static LEADADDRESS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#LeadAddress",

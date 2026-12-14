@@ -8,7 +8,8 @@ static CREATETOKENOUTPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     0,
-);
+)
+.with_sensitive();
 static CREATETOKENOUTPUT_MEMBER_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenOutput$tokenType",
@@ -38,7 +39,8 @@ static CREATETOKENOUTPUT_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "refreshToken",
     3,
-);
+)
+.with_sensitive();
 static CREATETOKENOUTPUT_MEMBER_ID_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenOutput$idToken",
@@ -48,7 +50,8 @@ static CREATETOKENOUTPUT_MEMBER_ID_TOKEN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "idToken",
     4,
-);
+)
+.with_sensitive();
 static CREATETOKENOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenOutput",

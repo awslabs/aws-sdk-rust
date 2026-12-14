@@ -4,7 +4,8 @@ static FILTER_MEMBER_PATTERN: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Pattern",
     0,
-);
+)
+.with_sensitive();
 static FILTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.pipes#Filter", "com.amazonaws.pipes", "Filter"),
     ::aws_smithy_schema::ShapeType::Structure,

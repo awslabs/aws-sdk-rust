@@ -2,8 +2,6 @@
 
 Welcome to the _Amazon S3 API Reference_. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming interface (API).
 
-Welcome to the _Amazon S3 API Reference_. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming interface (API).
-
 You can use any toolkit that supports HTTP to use the REST API. You can even use a browser to fetch objects, as long as they are anonymously readable.
 
 The REST API uses the standard HTTP headers and status codes, so that standard browsers and toolkits work as expected. In some areas, we have added functionality to HTTP (for example, we added headers to support access control). In these cases, we have done our best to add the new functionality in a way that matched the style of standard HTTP usage.
@@ -24,7 +22,7 @@ your project, add the following to your **Cargo.toml** file:
 ```toml
 [dependencies]
 aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-aws-sdk-s3 = "1.165.0"
+aws-sdk-s3 = "1.166.0"
 tokio = { version = "1", features = ["full"] }
 ```
 

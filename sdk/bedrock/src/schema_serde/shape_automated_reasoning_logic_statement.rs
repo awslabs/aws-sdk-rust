@@ -8,7 +8,8 @@ static AUTOMATEDREASONINGLOGICSTATEMENT_MEMBER_LOGIC: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "logic",
     0,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGLOGICSTATEMENT_MEMBER_NATURAL_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningLogicStatement$naturalLanguage",
@@ -18,7 +19,8 @@ static AUTOMATEDREASONINGLOGICSTATEMENT_MEMBER_NATURAL_LANGUAGE: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "naturalLanguage",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGLOGICSTATEMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningLogicStatement",

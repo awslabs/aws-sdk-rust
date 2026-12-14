@@ -16,19 +16,22 @@ static USER_MEMBER_PRIMARY_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryEmail",
     2,
-);
+)
+.with_sensitive();
 static USER_MEMBER_PRIMARY_PROVISIONED_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#User$PrimaryProvisionedNumber", "com.amazonaws.chime", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryProvisionedNumber",
     3,
-);
+)
+.with_sensitive();
 static USER_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#User$DisplayName", "com.amazonaws.chime", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     4,
-);
+)
+.with_sensitive();
 static USER_MEMBER_LICENSE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#User$LicenseType", "com.amazonaws.chime", "User"),
     ::aws_smithy_schema::ShapeType::String,

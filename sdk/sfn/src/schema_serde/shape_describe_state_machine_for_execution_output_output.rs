@@ -29,7 +29,8 @@ static DESCRIBESTATEMACHINEFOREXECUTIONOUTPUT_MEMBER_DEFINITION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "definition",
     2,
-);
+)
+.with_sensitive();
 static DESCRIBESTATEMACHINEFOREXECUTIONOUTPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#DescribeStateMachineForExecutionOutput$roleArn",
@@ -119,7 +120,8 @@ static DESCRIBESTATEMACHINEFOREXECUTIONOUTPUT_MEMBER_VARIABLE_REFERENCES_VALUE_M
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static DESCRIBESTATEMACHINEFOREXECUTIONOUTPUT_MEMBER_VARIABLE_REFERENCES_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#VariableReferences$key", "com.amazonaws.sfn", "VariableReferences"),
@@ -146,6 +148,7 @@ static DESCRIBESTATEMACHINEFOREXECUTIONOUTPUT_MEMBER_VARIABLE_REFERENCES: ::aws_
         "variableReferences",
         11,
     )
+    .with_sensitive()
     .with_map_members(
         &DESCRIBESTATEMACHINEFOREXECUTIONOUTPUT_MEMBER_VARIABLE_REFERENCES_KEY,
         &DESCRIBESTATEMACHINEFOREXECUTIONOUTPUT_MEMBER_VARIABLE_REFERENCES_VALUE,

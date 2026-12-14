@@ -38,7 +38,8 @@ static AGENTRECOMMENDATIONSUMMARY_MEMBER_TITLE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "title",
     3,
-);
+)
+.with_sensitive();
 static AGENTRECOMMENDATIONSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#AgentRecommendationSummary$description",
@@ -48,7 +49,8 @@ static AGENTRECOMMENDATIONSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static AGENTRECOMMENDATIONSUMMARY_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#AgentRecommendationSummary$type",
@@ -118,7 +120,8 @@ static AGENTRECOMMENDATIONSUMMARY_MEMBER_UPDATE_REASON: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "updateReason",
     11,
-);
+)
+.with_sensitive();
 static AGENTRECOMMENDATIONSUMMARY_MEMBER_IMPACT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#AgentRecommendationSummary$impact",

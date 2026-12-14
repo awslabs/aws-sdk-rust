@@ -71,16 +71,18 @@ static CODESECURITYINTEGRATIONVPCCONFIGURATION_MEMBER_SECURITY_GROUPS: ::aws_smi
         4,
     )
     .with_list_member(&CODESECURITYINTEGRATIONVPCCONFIGURATION_MEMBER_SECURITY_GROUPS_MEMBER);
-static CODESECURITYINTEGRATIONVPCCONFIGURATION_MEMBER_TLS_CERTIFICATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.inspector2#CodeSecurityIntegrationVpcConfiguration$tlsCertificate",
-        "com.amazonaws.inspector2",
-        "CodeSecurityIntegrationVpcConfiguration",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "tlsCertificate",
-    5,
-);
+static CODESECURITYINTEGRATIONVPCCONFIGURATION_MEMBER_TLS_CERTIFICATE: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.inspector2#CodeSecurityIntegrationVpcConfiguration$tlsCertificate",
+            "com.amazonaws.inspector2",
+            "CodeSecurityIntegrationVpcConfiguration",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "tlsCertificate",
+        5,
+    )
+    .with_sensitive();
 static CODESECURITYINTEGRATIONVPCCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2#CodeSecurityIntegrationVpcConfiguration",

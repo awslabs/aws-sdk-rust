@@ -58,6 +58,7 @@ static CREATEASSOCIATIONINPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'st
     "Parameters",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEASSOCIATIONINPUT_MEMBER_PARAMETERS_KEY,
     &CREATEASSOCIATIONINPUT_MEMBER_PARAMETERS_VALUE,

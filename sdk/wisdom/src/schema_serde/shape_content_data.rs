@@ -102,7 +102,8 @@ static CONTENTDATA_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "url",
     12,
-);
+)
+.with_sensitive();
 static CONTENTDATA_MEMBER_URL_EXPIRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wisdom#ContentData$urlExpiry", "com.amazonaws.wisdom", "ContentData"),
     ::aws_smithy_schema::ShapeType::Timestamp,

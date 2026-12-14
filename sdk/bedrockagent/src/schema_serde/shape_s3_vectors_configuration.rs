@@ -8,7 +8,8 @@ static S3VECTORSCONFIGURATION_MEMBER_VECTOR_BUCKET_ARN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "vectorBucketArn",
     0,
-);
+)
+.with_sensitive();
 static S3VECTORSCONFIGURATION_MEMBER_INDEX_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#S3VectorsConfiguration$indexArn",
@@ -18,7 +19,8 @@ static S3VECTORSCONFIGURATION_MEMBER_INDEX_ARN: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "indexArn",
     1,
-);
+)
+.with_sensitive();
 static S3VECTORSCONFIGURATION_MEMBER_INDEX_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#S3VectorsConfiguration$indexName",
@@ -28,7 +30,8 @@ static S3VECTORSCONFIGURATION_MEMBER_INDEX_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "indexName",
     2,
-);
+)
+.with_sensitive();
 static S3VECTORSCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#S3VectorsConfiguration",

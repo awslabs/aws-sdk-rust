@@ -18,7 +18,8 @@ static ROUTETOLLPRICE_MEMBER_ESTIMATE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Boolean,
     "Estimate",
     1,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICE_MEMBER_PER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPrice$PerDuration",
@@ -28,7 +29,8 @@ static ROUTETOLLPRICE_MEMBER_PER_DURATION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "PerDuration",
     2,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICE_MEMBER_RANGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPrice$Range",
@@ -38,7 +40,8 @@ static ROUTETOLLPRICE_MEMBER_RANGE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::Boolean,
     "Range",
     3,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICE_MEMBER_RANGE_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPrice$RangeValue",
@@ -58,7 +61,8 @@ static ROUTETOLLPRICE_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::Double,
     "Value",
     5,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteTollPrice", "com.amazonaws.georoutes", "RouteTollPrice"),
     ::aws_smithy_schema::ShapeType::Structure,

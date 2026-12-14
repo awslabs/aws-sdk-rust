@@ -80,7 +80,8 @@ static DELETEPOLICYENGINEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "description",
     7,
-);
+)
+.with_sensitive();
 static DELETEPOLICYENGINEOUTPUT_MEMBER_STATUS_REASONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#PolicyStatusReasons$member",

@@ -15,7 +15,8 @@ static UNTAGRESOURCEINPUT_MEMBER_TAG_KEYS_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static UNTAGRESOURCEINPUT_MEMBER_TAG_KEYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mpa.synthetic#UntagResourceInput$TagKeys",
@@ -26,6 +27,7 @@ static UNTAGRESOURCEINPUT_MEMBER_TAG_KEYS: ::aws_smithy_schema::Schema<'static> 
     "TagKeys",
     1,
 )
+.with_sensitive()
 .with_list_member(&UNTAGRESOURCEINPUT_MEMBER_TAG_KEYS_MEMBER);
 static UNTAGRESOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

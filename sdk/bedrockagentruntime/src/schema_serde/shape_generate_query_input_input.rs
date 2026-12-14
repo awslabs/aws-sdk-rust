@@ -8,7 +8,8 @@ static GENERATEQUERYINPUT_MEMBER_QUERY_GENERATION_INPUT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "queryGenerationInput",
     0,
-);
+)
+.with_sensitive();
 static GENERATEQUERYINPUT_MEMBER_TRANSFORMATION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#GenerateQueryInput$transformationConfiguration",

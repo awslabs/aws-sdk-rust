@@ -19,7 +19,8 @@ static LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_SAMPLE_TIME: ::aws_smithy_schema:
     "SampleTime",
     1,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -36,6 +37,7 @@ static LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_POSITION: ::aws_smithy_schema::Sc
     "Position",
     2,
 )
+.with_sensitive()
 .with_list_member(&LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_POSITION_MEMBER);
 static LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_ACCURACY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -79,6 +81,7 @@ static LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_POSITION_PROPERTIES: ::aws_smithy
     "PositionProperties",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_POSITION_PROPERTIES_KEY,
     &LISTDEVICEPOSITIONSRESPONSEENTRY_MEMBER_POSITION_PROPERTIES_VALUE,

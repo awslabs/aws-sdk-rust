@@ -39,7 +39,8 @@ static UPDATEVIEWINPUT_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Structure,
     "Filters",
     2,
-);
+)
+.with_sensitive();
 static UPDATEVIEWINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resourceexplorer2.synthetic#UpdateViewInput",

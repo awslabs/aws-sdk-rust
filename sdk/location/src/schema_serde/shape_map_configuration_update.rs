@@ -8,7 +8,8 @@ static MAPCONFIGURATIONUPDATE_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     0,
-);
+)
+.with_sensitive();
 static MAPCONFIGURATIONUPDATE_MEMBER_CUSTOM_LAYERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#CustomLayerList$member",

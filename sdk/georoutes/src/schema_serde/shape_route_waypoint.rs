@@ -8,7 +8,8 @@ static ROUTEWAYPOINT_MEMBER_AVOID_ACTIONS_FOR_DISTANCE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Long,
     "AvoidActionsForDistance",
     0,
-);
+)
+.with_sensitive();
 static ROUTEWAYPOINT_MEMBER_AVOID_U_TURNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteWaypoint$AvoidUTurns",
@@ -18,7 +19,8 @@ static ROUTEWAYPOINT_MEMBER_AVOID_U_TURNS: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Boolean,
     "AvoidUTurns",
     1,
-);
+)
+.with_sensitive();
 static ROUTEWAYPOINT_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteWaypoint$Heading",
@@ -28,7 +30,8 @@ static ROUTEWAYPOINT_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     2,
-);
+)
+.with_sensitive();
 static ROUTEWAYPOINT_MEMBER_MATCHING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteWaypoint$Matching",
@@ -48,7 +51,8 @@ static ROUTEWAYPOINT_MEMBER_PASS_THROUGH: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Boolean,
     "PassThrough",
     4,
-);
+)
+.with_sensitive();
 static ROUTEWAYPOINT_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -65,6 +69,7 @@ static ROUTEWAYPOINT_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::a
     "Position",
     5,
 )
+.with_sensitive()
 .with_list_member(&ROUTEWAYPOINT_MEMBER_POSITION_MEMBER);
 static ROUTEWAYPOINT_MEMBER_SIDE_OF_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -85,7 +90,8 @@ static ROUTEWAYPOINT_MEMBER_STOP_DURATION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "StopDuration",
     7,
-);
+)
+.with_sensitive();
 static ROUTEWAYPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteWaypoint", "com.amazonaws.georoutes", "RouteWaypoint"),
     ::aws_smithy_schema::ShapeType::Structure,

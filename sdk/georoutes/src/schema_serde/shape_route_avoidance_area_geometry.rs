@@ -8,7 +8,8 @@ static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_CORRIDOR: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "Corridor",
     0,
-);
+)
+.with_sensitive();
 static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_BOUNDING_BOX_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#BoundingBox$member", "com.amazonaws.georoutes", "BoundingBox"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -25,6 +26,7 @@ static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_BOUNDING_BOX: ::aws_smithy_schema::Sche
     "BoundingBox",
     1,
 )
+.with_sensitive()
 .with_list_member(&ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_BOUNDING_BOX_MEMBER);
 static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
@@ -38,6 +40,7 @@ static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER: ::aws_smithy_sch
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER_MEMBER);
 static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYGON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#LinearRings$member", "com.amazonaws.georoutes", "LinearRings"),
@@ -66,7 +69,8 @@ static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYLINE_CORRIDOR: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Structure,
     "PolylineCorridor",
     3,
-);
+)
+.with_sensitive();
 static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYLINE_POLYGON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#PolylineRingList$member",
@@ -76,7 +80,8 @@ static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYLINE_POLYGON_MEMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEAVOIDANCEAREAGEOMETRY_MEMBER_POLYLINE_POLYGON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteAvoidanceAreaGeometry$PolylinePolygon",

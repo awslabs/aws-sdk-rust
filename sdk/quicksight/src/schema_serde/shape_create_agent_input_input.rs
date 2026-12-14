@@ -112,6 +112,7 @@ static CREATEAGENTINPUT_MEMBER_STARTER_PROMPTS: ::aws_smithy_schema::Schema<'sta
     "StarterPrompts",
     7,
 )
+.with_sensitive()
 .with_list_member(&CREATEAGENTINPUT_MEMBER_STARTER_PROMPTS_MEMBER);
 static CREATEAGENTINPUT_MEMBER_WELCOME_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -122,7 +123,8 @@ static CREATEAGENTINPUT_MEMBER_WELCOME_MESSAGE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "WelcomeMessage",
     8,
-);
+)
+.with_sensitive();
 static CREATEAGENTINPUT_MEMBER_AGENT_LIFECYCLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#CreateAgentInput$AgentLifecycle",
@@ -142,7 +144,8 @@ static CREATEAGENTINPUT_MEMBER_CUSTOM_PROMPT_INPUT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Union,
     "CustomPromptInput",
     10,
-);
+)
+.with_sensitive();
 static CREATEAGENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#CreateAgentInput",

@@ -9,7 +9,8 @@ static MEDIACAPTUREPIPELINESOURCECONFIGURATION_MEMBER_MEDIA_PIPELINE_ARN: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "MediaPipelineArn",
         0,
-    );
+    )
+    .with_sensitive();
 static MEDIACAPTUREPIPELINESOURCECONFIGURATION_MEMBER_CHIME_SDK_MEETING_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

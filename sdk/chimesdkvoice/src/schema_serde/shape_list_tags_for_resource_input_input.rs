@@ -9,7 +9,8 @@ static LISTTAGSFORRESOURCEINPUT_MEMBER_RESOURCE_ARN: ::aws_smithy_schema::Schema
     "ResourceARN",
     0,
 )
-.with_http_query("arn");
+.with_http_query("arn")
+.with_sensitive();
 static LISTTAGSFORRESOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#ListTagsForResourceInput",

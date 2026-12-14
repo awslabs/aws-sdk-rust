@@ -8,7 +8,8 @@ static PATIENTINSIGHTSENCOUNTERCONTEXT_MEMBER_ENCOUNTER_REASON: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "encounterReason",
     0,
-);
+)
+.with_sensitive();
 static PATIENTINSIGHTSENCOUNTERCONTEXT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#PatientInsightsEncounterContext",

@@ -8,7 +8,8 @@ static BRANDPROFILEATTRIBUTESUMMARY_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "attributeName",
     0,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTESUMMARY_MEMBER_ATTRIBUTE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeSummary$attributeType",
@@ -28,7 +29,8 @@ static BRANDPROFILEATTRIBUTESUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTESUMMARY_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeSummary$category",

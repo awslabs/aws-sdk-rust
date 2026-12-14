@@ -9,7 +9,8 @@ static SNAPTOROADSINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws
     "Key",
     0,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static SNAPTOROADSINPUT_MEMBER_SNAPPED_GEOMETRY_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#SnapToRoadsInput$SnappedGeometryFormat",
@@ -29,7 +30,8 @@ static SNAPTOROADSINPUT_MEMBER_SNAP_RADIUS: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Long,
     "SnapRadius",
     2,
-);
+)
+.with_sensitive();
 static SNAPTOROADSINPUT_MEMBER_TRACE_POINTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTracePointList$member",

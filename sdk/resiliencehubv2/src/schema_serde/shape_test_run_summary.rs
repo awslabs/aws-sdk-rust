@@ -49,6 +49,16 @@ static TESTRUNSUMMARY_MEMBER_TEST_TEMPLATE_ARN: ::aws_smithy_schema::Schema<'sta
     "testTemplateArn",
     4,
 );
+static TESTRUNSUMMARY_MEMBER_TEST_TEMPLATE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestRunSummary$testTemplateVersion",
+        "com.amazonaws.resiliencehubv2",
+        "TestRunSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testTemplateVersion",
+    5,
+);
 static TESTRUNSUMMARY_MEMBER_SERVICE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2#TestRunSummary$serviceArn",
@@ -57,7 +67,7 @@ static TESTRUNSUMMARY_MEMBER_SERVICE_ARN: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::String,
     "serviceArn",
-    5,
+    6,
 );
 static TESTRUNSUMMARY_MEMBER_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -67,7 +77,7 @@ static TESTRUNSUMMARY_MEMBER_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::String,
     "errorMessage",
-    6,
+    7,
 );
 static TESTRUNSUMMARY_MEMBER_REASON_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -77,7 +87,7 @@ static TESTRUNSUMMARY_MEMBER_REASON_CODE: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::String,
     "reasonCode",
-    7,
+    8,
 );
 static TESTRUNSUMMARY_MEMBER_ACCOUNT_TARGETING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +97,7 @@ static TESTRUNSUMMARY_MEMBER_ACCOUNT_TARGETING: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "accountTargeting",
-    8,
+    9,
 );
 static TESTRUNSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -102,6 +112,7 @@ static TESTRUNSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &TESTRUNSUMMARY_MEMBER_STARTED_AT,
         &TESTRUNSUMMARY_MEMBER_ENDED_AT,
         &TESTRUNSUMMARY_MEMBER_TEST_TEMPLATE_ARN,
+        &TESTRUNSUMMARY_MEMBER_TEST_TEMPLATE_VERSION,
         &TESTRUNSUMMARY_MEMBER_SERVICE_ARN,
         &TESTRUNSUMMARY_MEMBER_ERROR_MESSAGE,
         &TESTRUNSUMMARY_MEMBER_REASON_CODE,
@@ -140,6 +151,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TestRunSum
         {
             let val = &self.test_template_arn;
             ser.write_string(&TESTRUNSUMMARY_MEMBER_TEST_TEMPLATE_ARN, val)?;
+        }
+        if let Some(ref val) = self.test_template_version {
+            ser.write_string(&TESTRUNSUMMARY_MEMBER_TEST_TEMPLATE_VERSION, val)?;
         }
         if let Some(ref val) = self.service_arn {
             ser.write_string(&TESTRUNSUMMARY_MEMBER_SERVICE_ARN, val)?;
@@ -193,24 +207,31 @@ impl crate::types::builders::TestRunSummaryBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.service_arn = Some(deser.read_string(member)?);
+                        self.test_template_version = Some(deser.read_string(member)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.error_message = Some(deser.read_string(member)?);
+                        self.service_arn = Some(deser.read_string(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.reason_code = Some(crate::types::TestRunReasonCode::from(deser.read_string(member)?.as_str()));
+                        self.error_message = Some(deser.read_string(member)?);
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.reason_code = Some(crate::types::TestRunReasonCode::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

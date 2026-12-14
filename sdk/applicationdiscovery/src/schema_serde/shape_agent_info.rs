@@ -28,7 +28,8 @@ static AGENTINFO_MEMBER_AGENT_NETWORK_INFO_LIST_MEMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static AGENTINFO_MEMBER_AGENT_NETWORK_INFO_LIST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.applicationdiscoveryservice#AgentInfo$agentNetworkInfoList",

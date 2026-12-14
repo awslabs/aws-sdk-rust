@@ -9,7 +9,8 @@ static TELEPHONYCHANNELSUBTYPEPARAMETERS_MEMBER_DESTINATION_PHONE_NUMBER: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "destinationPhoneNumber",
         0,
-    );
+    )
+    .with_sensitive();
 static TELEPHONYCHANNELSUBTYPEPARAMETERS_MEMBER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcampaignsv2#Attributes$key",
@@ -40,6 +41,7 @@ static TELEPHONYCHANNELSUBTYPEPARAMETERS_MEMBER_ATTRIBUTES: ::aws_smithy_schema:
     "attributes",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &TELEPHONYCHANNELSUBTYPEPARAMETERS_MEMBER_ATTRIBUTES_KEY,
     &TELEPHONYCHANNELSUBTYPEPARAMETERS_MEMBER_ATTRIBUTES_VALUE,

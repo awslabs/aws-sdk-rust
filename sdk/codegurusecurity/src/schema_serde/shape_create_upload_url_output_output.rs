@@ -8,7 +8,8 @@ static CREATEUPLOADURLOUTPUT_MEMBER_S3_URL: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "s3Url",
     0,
-);
+)
+.with_sensitive();
 static CREATEUPLOADURLOUTPUT_MEMBER_REQUEST_HEADERS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.codegurusecurity#RequestHeaderMap$key",
@@ -39,6 +40,7 @@ static CREATEUPLOADURLOUTPUT_MEMBER_REQUEST_HEADERS: ::aws_smithy_schema::Schema
     "requestHeaders",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEUPLOADURLOUTPUT_MEMBER_REQUEST_HEADERS_KEY,
     &CREATEUPLOADURLOUTPUT_MEMBER_REQUEST_HEADERS_VALUE,

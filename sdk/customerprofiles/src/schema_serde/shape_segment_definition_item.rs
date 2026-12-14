@@ -31,7 +31,8 @@ static SEGMENTDEFINITIONITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     "Description",
     2,
 )
-.with_json_name("Description");
+.with_json_name("Description")
+.with_sensitive();
 static SEGMENTDEFINITIONITEM_MEMBER_SEGMENT_DEFINITION_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#SegmentDefinitionItem$SegmentDefinitionArn",

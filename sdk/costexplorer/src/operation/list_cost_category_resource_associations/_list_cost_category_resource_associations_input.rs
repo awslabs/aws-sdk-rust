@@ -7,7 +7,7 @@ pub struct ListCostCategoryResourceAssociationsInput {
     pub cost_category_arn: ::std::option::Option<::std::string::String>,
     /// <p>The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
-    /// <p>The number of entries a paginated response contains.</p>
+    /// <p>The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>.</p>
     pub max_results: ::std::option::Option<i32>,
 }
 impl ListCostCategoryResourceAssociationsInput {
@@ -19,7 +19,7 @@ impl ListCostCategoryResourceAssociationsInput {
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
     }
-    /// <p>The number of entries a paginated response contains.</p>
+    /// <p>The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>.</p>
     pub fn max_results(&self) -> ::std::option::Option<i32> {
         self.max_results
     }
@@ -68,17 +68,17 @@ impl ListCostCategoryResourceAssociationsInputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
-    /// <p>The number of entries a paginated response contains.</p>
+    /// <p>The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.max_results = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The number of entries a paginated response contains.</p>
+    /// <p>The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_results = input;
         self
     }
-    /// <p>The number of entries a paginated response contains.</p>
+    /// <p>The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         &self.max_results
     }

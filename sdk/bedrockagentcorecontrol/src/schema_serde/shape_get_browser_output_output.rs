@@ -38,7 +38,8 @@ static GETBROWSEROUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static GETBROWSEROUTPUT_MEMBER_EXECUTION_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#GetBrowserOutput$executionRoleArn",

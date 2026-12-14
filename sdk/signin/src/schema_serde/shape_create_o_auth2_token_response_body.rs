@@ -9,7 +9,8 @@ static CREATEOAUTH2TOKENRESPONSEBODY_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::S
     "accessToken",
     0,
 )
-.with_json_name("accessToken");
+.with_json_name("accessToken")
+.with_sensitive();
 static CREATEOAUTH2TOKENRESPONSEBODY_MEMBER_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.signin#CreateOAuth2TokenResponseBody$tokenType",
@@ -42,7 +43,8 @@ static CREATEOAUTH2TOKENRESPONSEBODY_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::
     "refreshToken",
     3,
 )
-.with_json_name("refreshToken");
+.with_json_name("refreshToken")
+.with_sensitive();
 static CREATEOAUTH2TOKENRESPONSEBODY_MEMBER_ID_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.signin#CreateOAuth2TokenResponseBody$idToken",

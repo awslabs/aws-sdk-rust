@@ -32,7 +32,8 @@ static GROUP_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     4,
-);
+)
+.with_sensitive();
 static GROUP_MEMBER_EXTERNAL_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore#ExternalIds$member",
@@ -55,7 +56,8 @@ static GROUP_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     6,
-);
+)
+.with_sensitive();
 static GROUP_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Group$CreatedAt", "com.amazonaws.identitystore", "Group"),
     ::aws_smithy_schema::ShapeType::Timestamp,

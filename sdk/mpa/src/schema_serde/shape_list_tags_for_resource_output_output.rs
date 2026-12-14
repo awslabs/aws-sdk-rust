@@ -4,13 +4,15 @@ static LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mpa#Tags$value", "com.amazonaws.mpa", "Tags"),
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mpa.synthetic#ListTagsForResourceOutput$Tags",
@@ -21,6 +23,7 @@ static LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'stati
     "Tags",
     0,
 )
+.with_sensitive()
 .with_map_members(&LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS_KEY, &LISTTAGSFORRESOURCEOUTPUT_MEMBER_TAGS_VALUE);
 static LISTTAGSFORRESOURCEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

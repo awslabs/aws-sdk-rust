@@ -29,6 +29,7 @@ static GEOMETRY_MEMBER_COORDINATES_MEMBER_MEMBER: ::aws_smithy_schema::Schema<'s
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&GEOMETRY_MEMBER_COORDINATES_MEMBER_MEMBER_MEMBER);
 static GEOMETRY_MEMBER_COORDINATES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

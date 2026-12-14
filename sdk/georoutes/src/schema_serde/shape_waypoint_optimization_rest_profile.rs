@@ -8,7 +8,8 @@ static WAYPOINTOPTIMIZATIONRESTPROFILE_MEMBER_PROFILE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "Profile",
     0,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONRESTPROFILE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationRestProfile",

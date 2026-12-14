@@ -17,6 +17,8 @@ pub struct UpdateServiceOutput {
     pub auth_type: ::std::option::Option<crate::types::AuthType>,
     /// <p>The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.</p>
     pub idle_timeout_seconds: ::std::option::Option<i32>,
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub max_request_duration_seconds: ::std::option::Option<i32>,
     _request_id: Option<String>,
 }
 impl UpdateServiceOutput {
@@ -48,6 +50,10 @@ impl UpdateServiceOutput {
     pub fn idle_timeout_seconds(&self) -> ::std::option::Option<i32> {
         self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn max_request_duration_seconds(&self) -> ::std::option::Option<i32> {
+        self.max_request_duration_seconds
+    }
 }
 impl ::aws_types::request_id::RequestId for UpdateServiceOutput {
     fn request_id(&self) -> Option<&str> {
@@ -72,6 +78,7 @@ pub struct UpdateServiceOutputBuilder {
     pub(crate) certificate_arn: ::std::option::Option<::std::string::String>,
     pub(crate) auth_type: ::std::option::Option<crate::types::AuthType>,
     pub(crate) idle_timeout_seconds: ::std::option::Option<i32>,
+    pub(crate) max_request_duration_seconds: ::std::option::Option<i32>,
     _request_id: Option<String>,
 }
 impl UpdateServiceOutputBuilder {
@@ -173,6 +180,20 @@ impl UpdateServiceOutputBuilder {
     pub fn get_idle_timeout_seconds(&self) -> &::std::option::Option<i32> {
         &self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn max_request_duration_seconds(mut self, input: i32) -> Self {
+        self.max_request_duration_seconds = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn set_max_request_duration_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_request_duration_seconds = input;
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn get_max_request_duration_seconds(&self) -> &::std::option::Option<i32> {
+        &self.max_request_duration_seconds
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -192,6 +213,7 @@ impl UpdateServiceOutputBuilder {
             certificate_arn: self.certificate_arn,
             auth_type: self.auth_type,
             idle_timeout_seconds: self.idle_timeout_seconds,
+            max_request_duration_seconds: self.max_request_duration_seconds,
             _request_id: self._request_id,
         }
     }

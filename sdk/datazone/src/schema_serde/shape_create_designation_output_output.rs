@@ -38,7 +38,8 @@ static CREATEDESIGNATIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static CREATEDESIGNATIONOUTPUT_MEMBER_DESIGNATION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateDesignationOutput$designationType",

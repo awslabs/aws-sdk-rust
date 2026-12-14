@@ -92,6 +92,29 @@ static GETENVIRONMENTOUTPUT_MEMBER_CONFIGURATION: ::aws_smithy_schema::Schema<'s
     "configuration",
     8,
 );
+static GETENVIRONMENTOUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$key", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static GETENVIRONMENTOUTPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$value", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static GETENVIRONMENTOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum.synthetic#GetEnvironmentOutput$tags",
+        "com.amazonaws.continuum.synthetic",
+        "GetEnvironmentOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "tags",
+    9,
+)
+.with_map_members(&GETENVIRONMENTOUTPUT_MEMBER_TAGS_KEY, &GETENVIRONMENTOUTPUT_MEMBER_TAGS_VALUE);
 static GETENVIRONMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum.synthetic#GetEnvironmentOutput",
@@ -109,6 +132,7 @@ static GETENVIRONMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &GETENVIRONMENTOUTPUT_MEMBER_CREATED_AT,
         &GETENVIRONMENTOUTPUT_MEMBER_UPDATED_AT,
         &GETENVIRONMENTOUTPUT_MEMBER_CONFIGURATION,
+        &GETENVIRONMENTOUTPUT_MEMBER_TAGS,
     ],
 )
 .with_original_name("GetEnvironmentOutput");
@@ -160,6 +184,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_en
         if let Some(ref val) = self.configuration {
             ser.write_struct(&GETENVIRONMENTOUTPUT_MEMBER_CONFIGURATION, val)?;
         }
+        if let Some(ref val) = self.tags {
+            ser.write_map(
+                &GETENVIRONMENTOUTPUT_MEMBER_TAGS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
         Ok(())
     }
 }
@@ -210,6 +246,13 @@ impl crate::operation::get_environment::builders::GetEnvironmentOutputBuilder {
                         deser.read_null()?;
                     } else {
                         self.configuration = Some(crate::types::EnvironmentConfigurationDetails::deserialize(deser)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
                 _ => {}

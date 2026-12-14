@@ -28,7 +28,8 @@ static EXECUTESCHEDULEDQUERYINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "ClientToken",
     2,
-);
+)
+.with_sensitive();
 static EXECUTESCHEDULEDQUERYINPUT_MEMBER_QUERY_INSIGHTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.timestreamquery.synthetic#ExecuteScheduledQueryInput$QueryInsights",

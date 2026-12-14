@@ -75,7 +75,8 @@ static LISTDATASOURCESINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     "name",
     6,
 )
-.with_http_query("name");
+.with_http_query("name")
+.with_sensitive();
 static LISTDATASOURCESINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#ListDataSourcesInput$nextToken",

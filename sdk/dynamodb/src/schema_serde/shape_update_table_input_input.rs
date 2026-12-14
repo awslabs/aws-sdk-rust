@@ -20,6 +20,17 @@ static UPDATETABLEINPUT_MEMBER_ATTRIBUTE_DEFINITIONS: ::aws_smithy_schema::Schem
     0,
 )
 .with_list_member(&UPDATETABLEINPUT_MEMBER_ATTRIBUTE_DEFINITIONS_MEMBER);
+static UPDATETABLEINPUT_MEMBER_TABLE_NAME_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("ResourceArn".to_string()),
+        )])),
+    )));
+    map
+});
 static UPDATETABLEINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dynamodb.synthetic#UpdateTableInput$TableName",
@@ -29,7 +40,8 @@ static UPDATETABLEINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "TableName",
     1,
-);
+)
+.with_traits(&UPDATETABLEINPUT_MEMBER_TABLE_NAME_TRAITS);
 static UPDATETABLEINPUT_MEMBER_BILLING_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dynamodb.synthetic#UpdateTableInput$BillingMode",

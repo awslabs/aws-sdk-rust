@@ -48,7 +48,8 @@ static BATCHRESETDEVICESFORUSERINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::S
     "clientToken",
     3,
 )
-.with_http_header("X-Client-Token");
+.with_http_header("X-Client-Token")
+.with_sensitive();
 static BATCHRESETDEVICESFORUSERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#BatchResetDevicesForUserInput",

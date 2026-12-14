@@ -28,7 +28,8 @@ static RETRIEVALINSTRUCTIONSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static RETRIEVALINSTRUCTIONSUMMARY_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#RetrievalInstructionSummary$status",
@@ -80,7 +81,8 @@ static RETRIEVALINSTRUCTIONSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "description",
     7,
-);
+)
+.with_sensitive();
 static RETRIEVALINSTRUCTIONSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#RetrievalInstructionSummary",

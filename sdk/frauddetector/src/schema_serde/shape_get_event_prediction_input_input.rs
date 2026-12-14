@@ -48,7 +48,8 @@ static GETEVENTPREDICTIONINPUT_MEMBER_ENTITIES_MEMBER: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GETEVENTPREDICTIONINPUT_MEMBER_ENTITIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.frauddetector.synthetic#GetEventPredictionInput$entities",
@@ -89,7 +90,8 @@ static GETEVENTPREDICTIONINPUT_MEMBER_EVENT_VARIABLES_VALUE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETEVENTPREDICTIONINPUT_MEMBER_EVENT_VARIABLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.frauddetector.synthetic#GetEventPredictionInput$eventVariables",
@@ -137,6 +139,7 @@ static GETEVENTPREDICTIONINPUT_MEMBER_EXTERNAL_MODEL_ENDPOINT_DATA_BLOBS: ::aws_
         "externalModelEndpointDataBlobs",
         7,
     )
+    .with_sensitive()
     .with_map_members(
         &GETEVENTPREDICTIONINPUT_MEMBER_EXTERNAL_MODEL_ENDPOINT_DATA_BLOBS_KEY,
         &GETEVENTPREDICTIONINPUT_MEMBER_EXTERNAL_MODEL_ENDPOINT_DATA_BLOBS_VALUE,

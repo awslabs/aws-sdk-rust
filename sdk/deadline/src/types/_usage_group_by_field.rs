@@ -17,6 +17,7 @@
 ///     UsageGroupByField::JobId => { /* ... */ },
 ///     UsageGroupByField::LicenseProduct => { /* ... */ },
 ///     UsageGroupByField::QueueId => { /* ... */ },
+///     UsageGroupByField::Region => { /* ... */ },
 ///     UsageGroupByField::UsageType => { /* ... */ },
 ///     UsageGroupByField::UserId => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -58,6 +59,8 @@ pub enum UsageGroupByField {
     #[allow(missing_docs)] // documentation missing in model
     QueueId,
     #[allow(missing_docs)] // documentation missing in model
+    Region,
+    #[allow(missing_docs)] // documentation missing in model
     UsageType,
     #[allow(missing_docs)] // documentation missing in model
     UserId,
@@ -73,6 +76,7 @@ impl ::std::convert::From<&str> for UsageGroupByField {
             "JOB_ID" => UsageGroupByField::JobId,
             "LICENSE_PRODUCT" => UsageGroupByField::LicenseProduct,
             "QUEUE_ID" => UsageGroupByField::QueueId,
+            "REGION" => UsageGroupByField::Region,
             "USAGE_TYPE" => UsageGroupByField::UsageType,
             "USER_ID" => UsageGroupByField::UserId,
             other => UsageGroupByField::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -95,6 +99,7 @@ impl UsageGroupByField {
             UsageGroupByField::JobId => "JOB_ID",
             UsageGroupByField::LicenseProduct => "LICENSE_PRODUCT",
             UsageGroupByField::QueueId => "QUEUE_ID",
+            UsageGroupByField::Region => "REGION",
             UsageGroupByField::UsageType => "USAGE_TYPE",
             UsageGroupByField::UserId => "USER_ID",
             UsageGroupByField::Unknown(value) => value.as_str(),
@@ -108,6 +113,7 @@ impl UsageGroupByField {
             "JOB_ID",
             "LICENSE_PRODUCT",
             "QUEUE_ID",
+            "REGION",
             "USAGE_TYPE",
             "USER_ID",
         ]
@@ -138,6 +144,7 @@ impl ::std::fmt::Display for UsageGroupByField {
             UsageGroupByField::JobId => write!(f, "JOB_ID"),
             UsageGroupByField::LicenseProduct => write!(f, "LICENSE_PRODUCT"),
             UsageGroupByField::QueueId => write!(f, "QUEUE_ID"),
+            UsageGroupByField::Region => write!(f, "REGION"),
             UsageGroupByField::UsageType => write!(f, "USAGE_TYPE"),
             UsageGroupByField::UserId => write!(f, "USER_ID"),
             UsageGroupByField::Unknown(value) => write!(f, "{value}"),

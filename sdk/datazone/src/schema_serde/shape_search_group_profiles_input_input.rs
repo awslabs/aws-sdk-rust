@@ -29,7 +29,8 @@ static SEARCHGROUPPROFILESINPUT_MEMBER_SEARCH_TEXT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "searchText",
     2,
-);
+)
+.with_sensitive();
 static SEARCHGROUPPROFILESINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#SearchGroupProfilesInput$maxResults",

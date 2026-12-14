@@ -51,6 +51,7 @@ static SEGMENTCREATEOPERATION_MEMBER_SCOPE_TAGS: ::aws_smithy_schema::Schema<'st
     "scopeTags",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &SEGMENTCREATEOPERATION_MEMBER_SCOPE_TAGS_KEY,
     &SEGMENTCREATEOPERATION_MEMBER_SCOPE_TAGS_VALUE,

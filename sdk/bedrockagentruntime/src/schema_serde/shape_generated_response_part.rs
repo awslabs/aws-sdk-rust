@@ -8,7 +8,8 @@ static GENERATEDRESPONSEPART_MEMBER_TEXT_RESPONSE_PART: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "textResponsePart",
     0,
-);
+)
+.with_sensitive();
 static GENERATEDRESPONSEPART_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GeneratedResponsePart",

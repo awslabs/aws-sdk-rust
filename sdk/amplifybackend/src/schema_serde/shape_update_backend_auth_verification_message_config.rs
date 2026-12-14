@@ -22,7 +22,8 @@ static UPDATEBACKENDAUTHVERIFICATIONMESSAGECONFIG_MEMBER_EMAIL_SETTINGS: ::aws_s
         "EmailSettings",
         1,
     )
-    .with_json_name("emailSettings");
+    .with_json_name("emailSettings")
+    .with_sensitive();
 static UPDATEBACKENDAUTHVERIFICATIONMESSAGECONFIG_MEMBER_SMS_SETTINGS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -34,7 +35,8 @@ static UPDATEBACKENDAUTHVERIFICATIONMESSAGECONFIG_MEMBER_SMS_SETTINGS: ::aws_smi
         "SmsSettings",
         2,
     )
-    .with_json_name("smsSettings");
+    .with_json_name("smsSettings")
+    .with_sensitive();
 static UPDATEBACKENDAUTHVERIFICATIONMESSAGECONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifybackend#UpdateBackendAuthVerificationMessageConfig",

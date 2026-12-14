@@ -8,7 +8,8 @@ static CONTAINERTASKCONFIGURATION_MEMBER_ECR_URI: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "ecrUri",
     0,
-);
+)
+.with_sensitive();
 static CONTAINERTASKCONFIGURATION_MEMBER_TASK_EXECUTION_ROLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise#ContainerTaskConfiguration$taskExecutionRole",
@@ -18,7 +19,8 @@ static CONTAINERTASKCONFIGURATION_MEMBER_TASK_EXECUTION_ROLE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "taskExecutionRole",
     1,
-);
+)
+.with_sensitive();
 static CONTAINERTASKCONFIGURATION_MEMBER_PROCESSING_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise#ContainerTaskConfiguration$processingType",
@@ -66,6 +68,7 @@ static CONTAINERTASKCONFIGURATION_MEMBER_COMMAND: ::aws_smithy_schema::Schema<'s
     "command",
     5,
 )
+.with_sensitive()
 .with_list_member(&CONTAINERTASKCONFIGURATION_MEMBER_COMMAND_MEMBER);
 static CONTAINERTASKCONFIGURATION_MEMBER_TIMEOUT_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -107,6 +110,7 @@ static CONTAINERTASKCONFIGURATION_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_sch
     "environmentVariables",
     7,
 )
+.with_sensitive()
 .with_map_members(
     &CONTAINERTASKCONFIGURATION_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &CONTAINERTASKCONFIGURATION_MEMBER_ENVIRONMENT_VARIABLES_VALUE,

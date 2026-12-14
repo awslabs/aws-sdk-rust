@@ -8,7 +8,8 @@ static IMAGEBLOCKDELTA_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Union,
     "source",
     0,
-);
+)
+.with_sensitive();
 static IMAGEBLOCKDELTA_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#ImageBlockDelta$error",
@@ -18,7 +19,8 @@ static IMAGEBLOCKDELTA_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Structure,
     "error",
     1,
-);
+)
+.with_sensitive();
 static IMAGEBLOCKDELTA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#ImageBlockDelta",

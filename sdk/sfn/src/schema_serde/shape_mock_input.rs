@@ -4,7 +4,8 @@ static MOCKINPUT_MEMBER_RESULT: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "result",
     0,
-);
+)
+.with_sensitive();
 static MOCKINPUT_MEMBER_ERROR_OUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#MockInput$errorOutput", "com.amazonaws.sfn", "MockInput"),
     ::aws_smithy_schema::ShapeType::Structure,

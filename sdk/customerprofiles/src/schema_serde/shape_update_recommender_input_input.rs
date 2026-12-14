@@ -30,7 +30,8 @@ static UPDATERECOMMENDERINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static UPDATERECOMMENDERINPUT_MEMBER_RECOMMENDER_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateRecommenderInput$RecommenderConfig",

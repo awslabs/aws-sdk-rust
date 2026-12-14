@@ -8,7 +8,8 @@ static ROUTEDESTINATIONOPTIONS_MEMBER_AVOID_ACTIONS_FOR_DISTANCE: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::Long,
     "AvoidActionsForDistance",
     0,
-);
+)
+.with_sensitive();
 static ROUTEDESTINATIONOPTIONS_MEMBER_AVOID_U_TURNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteDestinationOptions$AvoidUTurns",
@@ -18,7 +19,8 @@ static ROUTEDESTINATIONOPTIONS_MEMBER_AVOID_U_TURNS: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Boolean,
     "AvoidUTurns",
     1,
-);
+)
+.with_sensitive();
 static ROUTEDESTINATIONOPTIONS_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteDestinationOptions$Heading",
@@ -28,7 +30,8 @@ static ROUTEDESTINATIONOPTIONS_MEMBER_HEADING: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     2,
-);
+)
+.with_sensitive();
 static ROUTEDESTINATIONOPTIONS_MEMBER_MATCHING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteDestinationOptions$Matching",
@@ -58,7 +61,8 @@ static ROUTEDESTINATIONOPTIONS_MEMBER_STOP_DURATION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Long,
     "StopDuration",
     5,
-);
+)
+.with_sensitive();
 static ROUTEDESTINATIONOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteDestinationOptions",

@@ -8,7 +8,8 @@ static PIPEENRICHMENTPARAMETERS_MEMBER_INPUT_TEMPLATE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "InputTemplate",
     0,
-);
+)
+.with_sensitive();
 static PIPEENRICHMENTPARAMETERS_MEMBER_HTTP_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeEnrichmentParameters$HttpParameters",

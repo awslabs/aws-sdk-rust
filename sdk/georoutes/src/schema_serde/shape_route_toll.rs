@@ -4,7 +4,8 @@ static ROUTETOLL_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     0,
-);
+)
+.with_sensitive();
 static ROUTETOLL_MEMBER_PAYMENT_SITES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPaymentSiteList$member",

@@ -4,7 +4,8 @@ static SPANTEXTVALUE_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "value",
     0,
-);
+)
+.with_sensitive();
 static SPANTEXTVALUE_MEMBER_CITATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#SpanCitationList$member",

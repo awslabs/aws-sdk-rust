@@ -2,18 +2,40 @@
 
 /// <p>A pre-configured, AWS recommended test that defines which resilience capability to validate, the fault actions it runs, and the parameters it accepts.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct TestTemplate {
     /// <p>The ARN of the test template.</p>
     pub test_template_arn: ::std::string::String,
     /// <p>The name of the test template.</p>
     pub name: ::std::string::String,
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub test_boundary: ::std::option::Option<crate::types::TestTemplateTestBoundary>,
+    /// <p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>
+    pub evaluation_criteria: ::std::option::Option<crate::types::TestTemplateEvaluationCriteria>,
     /// <p>A description of the test template.</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The description of the changes in this version. Absent when the version has no description.</p>
+    pub version_description: ::std::option::Option<::std::string::String>,
     /// <p>The parameters the test template accepts.</p>
     pub parameters: ::std::option::Option<::std::vec::Vec<crate::types::TestTemplateParameter>>,
     /// <p>The fault actions the test template runs.</p>
     pub actions: ::std::option::Option<::std::vec::Vec<crate::types::TestAction>>,
+    /// <p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>
+    pub max_duration_in_minutes: ::std::option::Option<i32>,
+    /// <p>The version of the test template. Recommended test templates have a single version, 1.</p>
+    pub version: ::std::option::Option<::std::string::String>,
+    /// <p>The date and time that the test template was created.</p>
+    pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The date and time that the description or organization sharing of the test template was last updated.</p>
+    pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>
+    pub version_created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The tags on the test template. Recommended test templates don't have tags.</p>
+    pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub sharing_enabled: ::std::option::Option<bool>,
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub organization_id: ::std::option::Option<::std::string::String>,
 }
 impl TestTemplate {
     /// <p>The ARN of the test template.</p>
@@ -26,9 +48,21 @@ impl TestTemplate {
         use std::ops::Deref;
         self.name.deref()
     }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn test_boundary(&self) -> ::std::option::Option<&crate::types::TestTemplateTestBoundary> {
+        self.test_boundary.as_ref()
+    }
+    /// <p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>
+    pub fn evaluation_criteria(&self) -> ::std::option::Option<&crate::types::TestTemplateEvaluationCriteria> {
+        self.evaluation_criteria.as_ref()
+    }
     /// <p>A description of the test template.</p>
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
+    }
+    /// <p>The description of the changes in this version. Absent when the version has no description.</p>
+    pub fn version_description(&self) -> ::std::option::Option<&str> {
+        self.version_description.as_deref()
     }
     /// <p>The parameters the test template accepts.</p>
     ///
@@ -42,6 +76,60 @@ impl TestTemplate {
     pub fn actions(&self) -> &[crate::types::TestAction] {
         self.actions.as_deref().unwrap_or_default()
     }
+    /// <p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>
+    pub fn max_duration_in_minutes(&self) -> ::std::option::Option<i32> {
+        self.max_duration_in_minutes
+    }
+    /// <p>The version of the test template. Recommended test templates have a single version, 1.</p>
+    pub fn version(&self) -> ::std::option::Option<&str> {
+        self.version.as_deref()
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.created_at.as_ref()
+    }
+    /// <p>The date and time that the description or organization sharing of the test template was last updated.</p>
+    pub fn updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.updated_at.as_ref()
+    }
+    /// <p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>
+    pub fn version_created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.version_created_at.as_ref()
+    }
+    /// <p>The tags on the test template. Recommended test templates don't have tags.</p>
+    pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.tags.as_ref()
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn sharing_enabled(&self) -> ::std::option::Option<bool> {
+        self.sharing_enabled
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn organization_id(&self) -> ::std::option::Option<&str> {
+        self.organization_id.as_deref()
+    }
+}
+impl ::std::fmt::Debug for TestTemplate {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TestTemplate");
+        formatter.field("test_template_arn", &self.test_template_arn);
+        formatter.field("name", &self.name);
+        formatter.field("test_boundary", &self.test_boundary);
+        formatter.field("evaluation_criteria", &self.evaluation_criteria);
+        formatter.field("description", &self.description);
+        formatter.field("version_description", &self.version_description);
+        formatter.field("parameters", &self.parameters);
+        formatter.field("actions", &self.actions);
+        formatter.field("max_duration_in_minutes", &self.max_duration_in_minutes);
+        formatter.field("version", &self.version);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.field("version_created_at", &self.version_created_at);
+        formatter.field("tags", &"*** Sensitive Data Redacted ***");
+        formatter.field("sharing_enabled", &self.sharing_enabled);
+        formatter.field("organization_id", &self.organization_id);
+        formatter.finish()
+    }
 }
 impl TestTemplate {
     /// Creates a new builder-style object to manufacture [`TestTemplate`](crate::types::TestTemplate).
@@ -51,14 +139,25 @@ impl TestTemplate {
 }
 
 /// A builder for [`TestTemplate`](crate::types::TestTemplate).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct TestTemplateBuilder {
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
+    pub(crate) test_boundary: ::std::option::Option<crate::types::TestTemplateTestBoundary>,
+    pub(crate) evaluation_criteria: ::std::option::Option<crate::types::TestTemplateEvaluationCriteria>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) version_description: ::std::option::Option<::std::string::String>,
     pub(crate) parameters: ::std::option::Option<::std::vec::Vec<crate::types::TestTemplateParameter>>,
     pub(crate) actions: ::std::option::Option<::std::vec::Vec<crate::types::TestAction>>,
+    pub(crate) max_duration_in_minutes: ::std::option::Option<i32>,
+    pub(crate) version: ::std::option::Option<::std::string::String>,
+    pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) version_created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    pub(crate) sharing_enabled: ::std::option::Option<bool>,
+    pub(crate) organization_id: ::std::option::Option<::std::string::String>,
 }
 impl TestTemplateBuilder {
     /// <p>The ARN of the test template.</p>
@@ -91,6 +190,34 @@ impl TestTemplateBuilder {
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn test_boundary(mut self, input: crate::types::TestTemplateTestBoundary) -> Self {
+        self.test_boundary = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn set_test_boundary(mut self, input: ::std::option::Option<crate::types::TestTemplateTestBoundary>) -> Self {
+        self.test_boundary = input;
+        self
+    }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn get_test_boundary(&self) -> &::std::option::Option<crate::types::TestTemplateTestBoundary> {
+        &self.test_boundary
+    }
+    /// <p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>
+    pub fn evaluation_criteria(mut self, input: crate::types::TestTemplateEvaluationCriteria) -> Self {
+        self.evaluation_criteria = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>
+    pub fn set_evaluation_criteria(mut self, input: ::std::option::Option<crate::types::TestTemplateEvaluationCriteria>) -> Self {
+        self.evaluation_criteria = input;
+        self
+    }
+    /// <p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>
+    pub fn get_evaluation_criteria(&self) -> &::std::option::Option<crate::types::TestTemplateEvaluationCriteria> {
+        &self.evaluation_criteria
+    }
     /// <p>A description of the test template.</p>
     pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.description = ::std::option::Option::Some(input.into());
@@ -104,6 +231,20 @@ impl TestTemplateBuilder {
     /// <p>A description of the test template.</p>
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
+    }
+    /// <p>The description of the changes in this version. Absent when the version has no description.</p>
+    pub fn version_description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.version_description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The description of the changes in this version. Absent when the version has no description.</p>
+    pub fn set_version_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.version_description = input;
+        self
+    }
+    /// <p>The description of the changes in this version. Absent when the version has no description.</p>
+    pub fn get_version_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.version_description
     }
     /// Appends an item to `parameters`.
     ///
@@ -145,6 +286,124 @@ impl TestTemplateBuilder {
     pub fn get_actions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TestAction>> {
         &self.actions
     }
+    /// <p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>
+    pub fn max_duration_in_minutes(mut self, input: i32) -> Self {
+        self.max_duration_in_minutes = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>
+    pub fn set_max_duration_in_minutes(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_duration_in_minutes = input;
+        self
+    }
+    /// <p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>
+    pub fn get_max_duration_in_minutes(&self) -> &::std::option::Option<i32> {
+        &self.max_duration_in_minutes
+    }
+    /// <p>The version of the test template. Recommended test templates have a single version, 1.</p>
+    pub fn version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of the test template. Recommended test templates have a single version, 1.</p>
+    pub fn set_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.version = input;
+        self
+    }
+    /// <p>The version of the test template. Recommended test templates have a single version, 1.</p>
+    pub fn get_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.version
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.created_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.created_at = input;
+        self
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.created_at
+    }
+    /// <p>The date and time that the description or organization sharing of the test template was last updated.</p>
+    pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.updated_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The date and time that the description or organization sharing of the test template was last updated.</p>
+    pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.updated_at = input;
+        self
+    }
+    /// <p>The date and time that the description or organization sharing of the test template was last updated.</p>
+    pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.updated_at
+    }
+    /// <p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>
+    pub fn version_created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.version_created_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>
+    pub fn set_version_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.version_created_at = input;
+        self
+    }
+    /// <p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>
+    pub fn get_version_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.version_created_at
+    }
+    /// Adds a key-value pair to `tags`.
+    ///
+    /// To override the contents of this collection use [`set_tags`](Self::set_tags).
+    ///
+    /// <p>The tags on the test template. Recommended test templates don't have tags.</p>
+    pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut hash_map = self.tags.unwrap_or_default();
+        hash_map.insert(k.into(), v.into());
+        self.tags = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The tags on the test template. Recommended test templates don't have tags.</p>
+    pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.tags = input;
+        self
+    }
+    /// <p>The tags on the test template. Recommended test templates don't have tags.</p>
+    pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        &self.tags
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn sharing_enabled(mut self, input: bool) -> Self {
+        self.sharing_enabled = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn set_sharing_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.sharing_enabled = input;
+        self
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn get_sharing_enabled(&self) -> &::std::option::Option<bool> {
+        &self.sharing_enabled
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn organization_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.organization_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn set_organization_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.organization_id = input;
+        self
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn get_organization_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.organization_id
+    }
     /// Consumes the builder and constructs a [`TestTemplate`](crate::types::TestTemplate).
     /// This method will fail if any of the following fields are not set:
     /// - [`test_template_arn`](crate::types::builders::TestTemplateBuilder::test_template_arn)
@@ -163,9 +422,42 @@ impl TestTemplateBuilder {
                     "name was not specified but it is required when building TestTemplate",
                 )
             })?,
+            test_boundary: self.test_boundary,
+            evaluation_criteria: self.evaluation_criteria,
             description: self.description,
+            version_description: self.version_description,
             parameters: self.parameters,
             actions: self.actions,
+            max_duration_in_minutes: self.max_duration_in_minutes,
+            version: self.version,
+            created_at: self.created_at,
+            updated_at: self.updated_at,
+            version_created_at: self.version_created_at,
+            tags: self.tags,
+            sharing_enabled: self.sharing_enabled,
+            organization_id: self.organization_id,
         })
+    }
+}
+impl ::std::fmt::Debug for TestTemplateBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TestTemplateBuilder");
+        formatter.field("test_template_arn", &self.test_template_arn);
+        formatter.field("name", &self.name);
+        formatter.field("test_boundary", &self.test_boundary);
+        formatter.field("evaluation_criteria", &self.evaluation_criteria);
+        formatter.field("description", &self.description);
+        formatter.field("version_description", &self.version_description);
+        formatter.field("parameters", &self.parameters);
+        formatter.field("actions", &self.actions);
+        formatter.field("max_duration_in_minutes", &self.max_duration_in_minutes);
+        formatter.field("version", &self.version);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.field("version_created_at", &self.version_created_at);
+        formatter.field("tags", &"*** Sensitive Data Redacted ***");
+        formatter.field("sharing_enabled", &self.sharing_enabled);
+        formatter.field("organization_id", &self.organization_id);
+        formatter.finish()
     }
 }

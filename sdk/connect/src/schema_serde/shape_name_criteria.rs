@@ -4,7 +4,8 @@ static NAMECRITERIA_MEMBER_SEARCH_TEXT_MEMBER: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static NAMECRITERIA_MEMBER_SEARCH_TEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#NameCriteria$SearchText", "com.amazonaws.connect", "NameCriteria"),
     ::aws_smithy_schema::ShapeType::List,

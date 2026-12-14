@@ -8,7 +8,8 @@ static AGENTINPUTMESSAGE_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Body",
     0,
-);
+)
+.with_sensitive();
 static AGENTINPUTMESSAGE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.healthlake#AgentInputMessage$Type",

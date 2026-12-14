@@ -32,7 +32,8 @@ static AUTOMATEDREASONINGPOLICYUPDATEFROMRULEFEEDBACKANNOTATION_MEMBER_FEEDBACK:
         ::aws_smithy_schema::ShapeType::String,
         "feedback",
         1,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYUPDATEFROMRULEFEEDBACKANNOTATION_SCHEMA: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_struct(
         ::aws_smithy_schema::ShapeId::from_parts(

@@ -18,7 +18,8 @@ static CIMDPOLICYSUMMARYTYPE_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static CIMDPOLICYSUMMARYTYPE_MEMBER_POLICY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#CIMDPolicySummaryType$PolicyName",

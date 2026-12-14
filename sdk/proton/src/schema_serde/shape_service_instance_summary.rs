@@ -118,7 +118,8 @@ static SERVICEINSTANCESUMMARY_MEMBER_DEPLOYMENT_STATUS_MESSAGE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "deploymentStatusMessage",
     11,
-);
+)
+.with_sensitive();
 static SERVICEINSTANCESUMMARY_MEMBER_LAST_ATTEMPTED_DEPLOYMENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServiceInstanceSummary$lastAttemptedDeploymentId",

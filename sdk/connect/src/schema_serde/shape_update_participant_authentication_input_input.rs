@@ -28,7 +28,8 @@ static UPDATEPARTICIPANTAUTHENTICATIONINPUT_MEMBER_CODE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "Code",
     2,
-);
+)
+.with_sensitive();
 static UPDATEPARTICIPANTAUTHENTICATIONINPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateParticipantAuthenticationInput$Error",
@@ -38,7 +39,8 @@ static UPDATEPARTICIPANTAUTHENTICATIONINPUT_MEMBER_ERROR: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "Error",
     3,
-);
+)
+.with_sensitive();
 static UPDATEPARTICIPANTAUTHENTICATIONINPUT_MEMBER_ERROR_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateParticipantAuthenticationInput$ErrorDescription",
@@ -48,7 +50,8 @@ static UPDATEPARTICIPANTAUTHENTICATIONINPUT_MEMBER_ERROR_DESCRIPTION: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "ErrorDescription",
     4,
-);
+)
+.with_sensitive();
 static UPDATEPARTICIPANTAUTHENTICATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateParticipantAuthenticationInput",

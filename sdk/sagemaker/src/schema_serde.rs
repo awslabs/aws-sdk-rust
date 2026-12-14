@@ -869,6 +869,8 @@ pub(crate) mod shape_dataset_definition;
 
 pub(crate) mod shape_dataset_source;
 
+pub(crate) mod shape_dcgm_metrics;
+
 pub(crate) mod shape_debug_hook_config;
 
 pub(crate) mod shape_debug_rule_configuration;
@@ -1519,6 +1521,8 @@ pub(crate) mod shape_detach_cluster_node_volume_input_input;
 
 pub(crate) mod shape_detach_cluster_node_volume_output_output;
 
+pub(crate) mod shape_detailed_observability_config;
+
 pub(crate) mod shape_device;
 
 pub(crate) mod shape_device_deployment_summary;
@@ -1782,6 +1786,8 @@ pub(crate) mod shape_global_inference_gateway_summary;
 pub(crate) mod shape_hidden_sage_maker_image;
 
 pub(crate) mod shape_holiday_config_attributes;
+
+pub(crate) mod shape_host_metrics;
 
 pub(crate) mod shape_hub_access_config;
 
@@ -2671,11 +2677,15 @@ pub(crate) mod shape_move_cluster_nodes_output_output;
 
 pub(crate) mod shape_multi_model_config;
 
+pub(crate) mod shape_nccl_metrics;
+
 pub(crate) mod shape_neo_vpc_config;
 
 pub(crate) mod shape_nested_filters;
 
 pub(crate) mod shape_network_config;
+
+pub(crate) mod shape_network_metrics;
 
 pub(crate) mod shape_node_addition_result;
 

@@ -30,7 +30,8 @@ static CREATEPACKAGEVERSIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static CREATEPACKAGEVERSIONINPUT_MEMBER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.iot#ResourceAttributes$key", "com.amazonaws.iot", "ResourceAttributes"),
     ::aws_smithy_schema::ShapeType::String,
@@ -53,6 +54,7 @@ static CREATEPACKAGEVERSIONINPUT_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<
     "attributes",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEPACKAGEVERSIONINPUT_MEMBER_ATTRIBUTES_KEY,
     &CREATEPACKAGEVERSIONINPUT_MEMBER_ATTRIBUTES_VALUE,
@@ -76,7 +78,8 @@ static CREATEPACKAGEVERSIONINPUT_MEMBER_RECIPE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "recipe",
     5,
-);
+)
+.with_sensitive();
 static CREATEPACKAGEVERSIONINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.iot#TagMap$key", "com.amazonaws.iot", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

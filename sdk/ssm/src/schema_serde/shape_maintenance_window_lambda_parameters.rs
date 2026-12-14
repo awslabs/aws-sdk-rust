@@ -28,7 +28,8 @@ static MAINTENANCEWINDOWLAMBDAPARAMETERS_MEMBER_PAYLOAD: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Blob,
     "Payload",
     2,
-);
+)
+.with_sensitive();
 static MAINTENANCEWINDOWLAMBDAPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm#MaintenanceWindowLambdaParameters",

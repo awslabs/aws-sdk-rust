@@ -8,7 +8,8 @@ static CREATECHATTOKENOUTPUT_MEMBER_TOKEN: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "token",
     0,
-);
+)
+.with_sensitive();
 static CREATECHATTOKENOUTPUT_MEMBER_TOKEN_EXPIRATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ivschat.synthetic#CreateChatTokenOutput$tokenExpirationTime",

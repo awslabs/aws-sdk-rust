@@ -29,7 +29,8 @@ static GENERATEAUTHREQUESTCRYPTOGRAMOUTPUT_MEMBER_AUTH_REQUEST_CRYPTOGRAM: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "AuthRequestCryptogram",
         2,
-    );
+    )
+    .with_sensitive();
 static GENERATEAUTHREQUESTCRYPTOGRAMOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GenerateAuthRequestCryptogramOutput",

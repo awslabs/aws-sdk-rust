@@ -40,6 +40,16 @@ static UPDATESERVICEINPUT_MEMBER_IDLE_TIMEOUT_SECONDS: ::aws_smithy_schema::Sche
     "idleTimeoutSeconds",
     3,
 );
+static UPDATESERVICEINPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.vpclattice.synthetic#UpdateServiceInput$maxRequestDurationSeconds",
+        "com.amazonaws.vpclattice.synthetic",
+        "UpdateServiceInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "maxRequestDurationSeconds",
+    4,
+);
 static UPDATESERVICEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.vpclattice.synthetic#UpdateServiceInput",
@@ -52,6 +62,7 @@ static UPDATESERVICEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &UPDATESERVICEINPUT_MEMBER_CERTIFICATE_ARN,
         &UPDATESERVICEINPUT_MEMBER_AUTH_TYPE,
         &UPDATESERVICEINPUT_MEMBER_IDLE_TIMEOUT_SECONDS,
+        &UPDATESERVICEINPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("PATCH", "/services/{serviceIdentifier}", None))
@@ -82,6 +93,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.idle_timeout_seconds {
             ser.write_integer(&UPDATESERVICEINPUT_MEMBER_IDLE_TIMEOUT_SECONDS, *val)?;
+        }
+        if let Some(ref val) = self.max_request_duration_seconds {
+            ser.write_integer(&UPDATESERVICEINPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS, *val)?;
         }
         Ok(())
     }
@@ -126,6 +140,13 @@ impl crate::operation::update_service::builders::UpdateServiceInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.idle_timeout_seconds = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.max_request_duration_seconds = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

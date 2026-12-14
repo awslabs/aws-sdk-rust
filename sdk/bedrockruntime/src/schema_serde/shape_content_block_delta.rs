@@ -49,7 +49,8 @@ static CONTENTBLOCKDELTA_MEMBER_REASONINGCONTENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Union,
     "reasoningContent",
     3,
-);
+)
+.with_sensitive();
 static CONTENTBLOCKDELTA_MEMBER_CITATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#ContentBlockDelta$citation",

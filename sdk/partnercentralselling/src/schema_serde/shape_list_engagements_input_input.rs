@@ -18,7 +18,8 @@ static LISTENGAGEMENTSINPUT_MEMBER_CREATED_BY_MEMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static LISTENGAGEMENTSINPUT_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#ListEngagementsInput$CreatedBy",
@@ -39,7 +40,8 @@ static LISTENGAGEMENTSINPUT_MEMBER_EXCLUDE_CREATED_BY_MEMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static LISTENGAGEMENTSINPUT_MEMBER_EXCLUDE_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#ListEngagementsInput$ExcludeCreatedBy",

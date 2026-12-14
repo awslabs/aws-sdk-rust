@@ -8,7 +8,8 @@ static GETACTIVITYTASKOUTPUT_MEMBER_TASK_TOKEN: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "taskToken",
     0,
-);
+)
+.with_sensitive();
 static GETACTIVITYTASKOUTPUT_MEMBER_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#GetActivityTaskOutput$input",
@@ -18,7 +19,8 @@ static GETACTIVITYTASKOUTPUT_MEMBER_INPUT: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "input",
     1,
-);
+)
+.with_sensitive();
 static GETACTIVITYTASKOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#GetActivityTaskOutput",

@@ -8,7 +8,8 @@ static PROMPTTEMPLATECONFIGURATION_MEMBER_TEXT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "text",
     0,
-);
+)
+.with_sensitive();
 static PROMPTTEMPLATECONFIGURATION_MEMBER_CHAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#PromptTemplateConfiguration$chat",
@@ -18,7 +19,8 @@ static PROMPTTEMPLATECONFIGURATION_MEMBER_CHAT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "chat",
     1,
-);
+)
+.with_sensitive();
 static PROMPTTEMPLATECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#PromptTemplateConfiguration",

@@ -82,6 +82,29 @@ static GETCOLLECTOROUTPUT_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static
     7,
 )
 .with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+static GETCOLLECTOROUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$key", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static GETCOLLECTOROUTPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$value", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static GETCOLLECTOROUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum.synthetic#GetCollectorOutput$tags",
+        "com.amazonaws.continuum.synthetic",
+        "GetCollectorOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "tags",
+    8,
+)
+.with_map_members(&GETCOLLECTOROUTPUT_MEMBER_TAGS_KEY, &GETCOLLECTOROUTPUT_MEMBER_TAGS_VALUE);
 static GETCOLLECTOROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum.synthetic#GetCollectorOutput",
@@ -98,6 +121,7 @@ static GETCOLLECTOROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &GETCOLLECTOROUTPUT_MEMBER_KUBERNETES_CLUSTER_ROLE_ARN,
         &GETCOLLECTOROUTPUT_MEMBER_CREATED_AT,
         &GETCOLLECTOROUTPUT_MEMBER_UPDATED_AT,
+        &GETCOLLECTOROUTPUT_MEMBER_TAGS,
     ],
 )
 .with_original_name("GetCollectorOutput");
@@ -144,6 +168,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_co
         {
             let val = &self.updated_at;
             ser.write_timestamp(&GETCOLLECTOROUTPUT_MEMBER_UPDATED_AT, val)?;
+        }
+        if let Some(ref val) = self.tags {
+            ser.write_map(
+                &GETCOLLECTOROUTPUT_MEMBER_TAGS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -193,6 +229,13 @@ impl crate::operation::get_collector::builders::GetCollectorOutputBuilder {
                 }
                 Some(7) => {
                     self.updated_at = Some(deser.read_timestamp(member)?);
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
+                    }
                 }
                 _ => {}
             }

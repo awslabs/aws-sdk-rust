@@ -8,7 +8,8 @@ static SUGGESTPLACERESULT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     0,
-);
+)
+.with_sensitive();
 static SUGGESTPLACERESULT_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SuggestPlaceResult$PlaceType",
@@ -18,7 +19,8 @@ static SUGGESTPLACERESULT_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "PlaceType",
     1,
-);
+)
+.with_sensitive();
 static SUGGESTPLACERESULT_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SuggestPlaceResult$Address",
@@ -45,6 +47,7 @@ static SUGGESTPLACERESULT_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> 
     "Position",
     3,
 )
+.with_sensitive()
 .with_list_member(&SUGGESTPLACERESULT_MEMBER_POSITION_MEMBER);
 static SUGGESTPLACERESULT_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -55,7 +58,8 @@ static SUGGESTPLACERESULT_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     4,
-);
+)
+.with_sensitive();
 static SUGGESTPLACERESULT_MEMBER_MAP_VIEW_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BoundingBox$member", "com.amazonaws.geoplaces", "BoundingBox"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -72,6 +76,7 @@ static SUGGESTPLACERESULT_MEMBER_MAP_VIEW: ::aws_smithy_schema::Schema<'static> 
     "MapView",
     5,
 )
+.with_sensitive()
 .with_list_member(&SUGGESTPLACERESULT_MEMBER_MAP_VIEW_MEMBER);
 static SUGGESTPLACERESULT_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#CategoryList$member", "com.amazonaws.geoplaces", "CategoryList"),
@@ -189,7 +194,8 @@ static SUGGESTPLACERESULT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     12,
-);
+)
+.with_sensitive();
 static SUGGESTPLACERESULT_MEMBER_PHONEMES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SuggestPlaceResult$Phonemes",
@@ -209,7 +215,8 @@ static SUGGESTPLACERESULT_MEMBER_PLACE_ATTRIBUTES_MEMBER: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SUGGESTPLACERESULT_MEMBER_PLACE_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SuggestPlaceResult$PlaceAttributes",

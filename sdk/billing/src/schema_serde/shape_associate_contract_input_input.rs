@@ -18,7 +18,8 @@ static ASSOCIATECONTRACTINPUT_MEMBER_CONTRACT_DOCUMENT_ID: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "contractDocumentId",
     1,
-);
+)
+.with_sensitive();
 static ASSOCIATECONTRACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billing.synthetic#AssociateContractInput",

@@ -8,7 +8,8 @@ static BATCHDELETEEVALUATIONJOBINPUT_MEMBER_JOB_IDENTIFIERS_MEMBER: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static BATCHDELETEEVALUATIONJOBINPUT_MEMBER_JOB_IDENTIFIERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#BatchDeleteEvaluationJobInput$jobIdentifiers",

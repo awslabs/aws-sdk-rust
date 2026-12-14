@@ -19,6 +19,16 @@ static JOBATTACHMENTSETTINGS_MEMBER_ROOT_PREFIX: ::aws_smithy_schema::Schema<'st
     "rootPrefix",
     1,
 );
+static JOBATTACHMENTSETTINGS_MEMBER_MULTI_REGION_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.deadline#JobAttachmentSettings$multiRegionSettings",
+        "com.amazonaws.deadline",
+        "JobAttachmentSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "multiRegionSettings",
+    2,
+);
 static JOBATTACHMENTSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#JobAttachmentSettings",
@@ -26,7 +36,11 @@ static JOBATTACHMENTSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         "JobAttachmentSettings",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&JOBATTACHMENTSETTINGS_MEMBER_S3_BUCKET_NAME, &JOBATTACHMENTSETTINGS_MEMBER_ROOT_PREFIX],
+    &[
+        &JOBATTACHMENTSETTINGS_MEMBER_S3_BUCKET_NAME,
+        &JOBATTACHMENTSETTINGS_MEMBER_ROOT_PREFIX,
+        &JOBATTACHMENTSETTINGS_MEMBER_MULTI_REGION_SETTINGS,
+    ],
 );
 impl crate::types::JobAttachmentSettings {
     /// The schema for this shape.
@@ -50,6 +64,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::JobAttachm
             let val = &self.root_prefix;
             ser.write_string(&JOBATTACHMENTSETTINGS_MEMBER_ROOT_PREFIX, val)?;
         }
+        if let Some(ref val) = self.multi_region_settings {
+            ser.write_struct(&JOBATTACHMENTSETTINGS_MEMBER_MULTI_REGION_SETTINGS, val)?;
+        }
         Ok(())
     }
 }
@@ -72,6 +89,13 @@ impl crate::types::builders::JobAttachmentSettingsBuilder {
                 }
                 Some(1) => {
                     self.root_prefix = Some(deser.read_string(member)?);
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.multi_region_settings = Some(crate::types::MultiRegionJobAttachmentSettings::deserialize(deser)?);
+                    }
                 }
                 _ => {}
             }

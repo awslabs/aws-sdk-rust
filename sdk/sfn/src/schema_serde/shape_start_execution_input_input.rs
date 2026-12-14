@@ -28,7 +28,8 @@ static STARTEXECUTIONINPUT_MEMBER_INPUT: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "input",
     2,
-);
+)
+.with_sensitive();
 static STARTEXECUTIONINPUT_MEMBER_TRACE_HEADER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#StartExecutionInput$traceHeader",

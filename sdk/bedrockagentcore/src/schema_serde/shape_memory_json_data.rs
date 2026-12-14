@@ -8,7 +8,8 @@ static MEMORYJSONDATA_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Document,
     "content",
     0,
-);
+)
+.with_sensitive();
 static MEMORYJSONDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#MemoryJsonData",

@@ -8,7 +8,8 @@ static GETCLIENTTOKENINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static GETCLIENTTOKENINPUT_MEMBER_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetClientTokenInput$Secret",
@@ -18,7 +19,8 @@ static GETCLIENTTOKENINPUT_MEMBER_SECRET: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Secret",
     1,
-);
+)
+.with_sensitive();
 static GETCLIENTTOKENINPUT_MEMBER_SCOPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ScopeListType$member",

@@ -18,7 +18,8 @@ static APIKEYCONNECTIONMETADATA_MEMBER_API_KEY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "ApiKey",
     1,
-);
+)
+.with_sensitive();
 static APIKEYCONNECTIONMETADATA_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#APIKeyConnectionMetadata$Email",
@@ -28,7 +29,8 @@ static APIKEYCONNECTIONMETADATA_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     2,
-);
+)
+.with_sensitive();
 static APIKEYCONNECTIONMETADATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#APIKeyConnectionMetadata",

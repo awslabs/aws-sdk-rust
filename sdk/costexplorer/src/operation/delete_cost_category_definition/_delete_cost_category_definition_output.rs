@@ -5,7 +5,7 @@
 pub struct DeleteCostCategoryDefinitionOutput {
     /// <p>The unique identifier for your cost category.</p>
     pub cost_category_arn: ::std::option::Option<::std::string::String>,
-    /// <p>The effective end date of the cost category as a result of deleting it. No costs after this date is categorized by the deleted cost category.</p>
+    /// <p>The effective end date of the cost category after you delete it. The deleted cost category doesn't categorize costs after this date.</p>
     pub effective_end: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
@@ -14,7 +14,7 @@ impl DeleteCostCategoryDefinitionOutput {
     pub fn cost_category_arn(&self) -> ::std::option::Option<&str> {
         self.cost_category_arn.as_deref()
     }
-    /// <p>The effective end date of the cost category as a result of deleting it. No costs after this date is categorized by the deleted cost category.</p>
+    /// <p>The effective end date of the cost category after you delete it. The deleted cost category doesn't categorize costs after this date.</p>
     pub fn effective_end(&self) -> ::std::option::Option<&str> {
         self.effective_end.as_deref()
     }
@@ -54,17 +54,17 @@ impl DeleteCostCategoryDefinitionOutputBuilder {
     pub fn get_cost_category_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.cost_category_arn
     }
-    /// <p>The effective end date of the cost category as a result of deleting it. No costs after this date is categorized by the deleted cost category.</p>
+    /// <p>The effective end date of the cost category after you delete it. The deleted cost category doesn't categorize costs after this date.</p>
     pub fn effective_end(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.effective_end = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The effective end date of the cost category as a result of deleting it. No costs after this date is categorized by the deleted cost category.</p>
+    /// <p>The effective end date of the cost category after you delete it. The deleted cost category doesn't categorize costs after this date.</p>
     pub fn set_effective_end(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.effective_end = input;
         self
     }
-    /// <p>The effective end date of the cost category as a result of deleting it. No costs after this date is categorized by the deleted cost category.</p>
+    /// <p>The effective end date of the cost category after you delete it. The deleted cost category doesn't categorize costs after this date.</p>
     pub fn get_effective_end(&self) -> &::std::option::Option<::std::string::String> {
         &self.effective_end
     }

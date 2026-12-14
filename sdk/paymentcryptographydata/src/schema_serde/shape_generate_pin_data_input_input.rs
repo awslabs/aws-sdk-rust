@@ -48,7 +48,8 @@ static GENERATEPINDATAINPUT_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryAccountNumber",
     4,
-);
+)
+.with_sensitive();
 static GENERATEPINDATAINPUT_MEMBER_PIN_BLOCK_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GeneratePinDataInput$PinBlockFormat",

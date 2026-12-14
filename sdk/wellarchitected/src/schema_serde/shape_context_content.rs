@@ -134,7 +134,8 @@ static CONTEXTCONTENT_MEMBER_APPLICATION_OVERVIEW: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "applicationOverview",
     6,
-);
+)
+.with_sensitive();
 static CONTEXTCONTENT_MEMBER_INDUSTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#ContextContent$industry",
@@ -144,7 +145,8 @@ static CONTEXTCONTENT_MEMBER_INDUSTRY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "industry",
     7,
-);
+)
+.with_sensitive();
 static CONTEXTCONTENT_MEMBER_APPLICATION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#ContextContent$applicationType",
@@ -174,7 +176,8 @@ static CONTEXTCONTENT_MEMBER_ARCHITECTURE_OVERVIEW: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "architectureOverview",
     10,
-);
+)
+.with_sensitive();
 static CONTEXTCONTENT_MEMBER_ADDITIONAL_CONTEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#ContextContent$additionalContext",
@@ -184,7 +187,8 @@ static CONTEXTCONTENT_MEMBER_ADDITIONAL_CONTEXT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "additionalContext",
     11,
-);
+)
+.with_sensitive();
 static CONTEXTCONTENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#ContextContent",

@@ -18,7 +18,8 @@ static VALIDATESTATEMACHINEDEFINITIONDIAGNOSTIC_MEMBER_CODE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "code",
     1,
-);
+)
+.with_sensitive();
 static VALIDATESTATEMACHINEDEFINITIONDIAGNOSTIC_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#ValidateStateMachineDefinitionDiagnostic$message",
@@ -28,7 +29,8 @@ static VALIDATESTATEMACHINEDEFINITIONDIAGNOSTIC_MEMBER_MESSAGE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "message",
     2,
-);
+)
+.with_sensitive();
 static VALIDATESTATEMACHINEDEFINITIONDIAGNOSTIC_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#ValidateStateMachineDefinitionDiagnostic$location",
@@ -38,7 +40,8 @@ static VALIDATESTATEMACHINEDEFINITIONDIAGNOSTIC_MEMBER_LOCATION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "location",
     3,
-);
+)
+.with_sensitive();
 static VALIDATESTATEMACHINEDEFINITIONDIAGNOSTIC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#ValidateStateMachineDefinitionDiagnostic",

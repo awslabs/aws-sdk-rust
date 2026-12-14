@@ -8,7 +8,8 @@ static ROUTETRANSITTRAVELSTEP_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTravelStep$Duration",
@@ -18,7 +19,8 @@ static ROUTETRANSITTRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     1,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRAVELSTEP_MEMBER_GEOMETRY_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTravelStep$GeometryOffset",
@@ -38,7 +40,8 @@ static ROUTETRANSITTRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Instruction",
     3,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTravelStep$Type",
@@ -48,7 +51,8 @@ static ROUTETRANSITTRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     4,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRAVELSTEP_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTravelStep",

@@ -12,6 +12,10 @@ pub enum EncryptionDecryptionAttributes {
     Emv(crate::types::EmvEncryptionAttributes),
     /// <p>Parameters that are required to perform encryption and decryption using symmetric keys.</p>
     Symmetric(crate::types::SymmetricEncryptionAttributes),
+    /// <p>Parameters for ciphertext decryption using DK (ZKA) keys. You can use these parameters only with <code>DecryptData</code>.</p>
+    ZkaDecrypt(crate::types::ZkaDecryptAttributes),
+    /// <p>Parameters for plaintext encryption using DK (ZKA) keys. You can use these parameters only with <code>EncryptData</code>.</p>
+    ZkaEncrypt(crate::types::ZkaEncryptAttributes),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -74,6 +78,32 @@ impl EncryptionDecryptionAttributes {
     /// Returns true if this is a [`Symmetric`](crate::types::EncryptionDecryptionAttributes::Symmetric).
     pub fn is_symmetric(&self) -> bool {
         self.as_symmetric().is_ok()
+    }
+    /// Tries to convert the enum instance into [`ZkaDecrypt`](crate::types::EncryptionDecryptionAttributes::ZkaDecrypt), extracting the inner [`ZkaDecryptAttributes`](crate::types::ZkaDecryptAttributes).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_zka_decrypt(&self) -> ::std::result::Result<&crate::types::ZkaDecryptAttributes, &Self> {
+        if let EncryptionDecryptionAttributes::ZkaDecrypt(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`ZkaDecrypt`](crate::types::EncryptionDecryptionAttributes::ZkaDecrypt).
+    pub fn is_zka_decrypt(&self) -> bool {
+        self.as_zka_decrypt().is_ok()
+    }
+    /// Tries to convert the enum instance into [`ZkaEncrypt`](crate::types::EncryptionDecryptionAttributes::ZkaEncrypt), extracting the inner [`ZkaEncryptAttributes`](crate::types::ZkaEncryptAttributes).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_zka_encrypt(&self) -> ::std::result::Result<&crate::types::ZkaEncryptAttributes, &Self> {
+        if let EncryptionDecryptionAttributes::ZkaEncrypt(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`ZkaEncrypt`](crate::types::EncryptionDecryptionAttributes::ZkaEncrypt).
+    pub fn is_zka_encrypt(&self) -> bool {
+        self.as_zka_encrypt().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

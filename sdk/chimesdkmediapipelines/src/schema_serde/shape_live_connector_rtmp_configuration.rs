@@ -8,7 +8,8 @@ static LIVECONNECTORRTMPCONFIGURATION_MEMBER_URL: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Url",
     0,
-);
+)
+.with_sensitive();
 static LIVECONNECTORRTMPCONFIGURATION_MEMBER_AUDIO_CHANNELS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#LiveConnectorRTMPConfiguration$AudioChannels",

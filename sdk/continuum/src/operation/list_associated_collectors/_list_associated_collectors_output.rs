@@ -4,14 +4,14 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListAssociatedCollectorsOutput {
-    /// The Collectors associated with this Environment, ordered by collectorId ascending. Empty when the Environment has no associations, and also when every association on the page predates Continuum persisting the ARN — the page is still advanced by `nextToken` in that case.
+    /// <p>The associated Collectors.</p>
     pub associated_collectors: ::std::vec::Vec<crate::types::AssociatedCollector>,
     /// Pagination token for the next page, if present.
     pub next_token: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl ListAssociatedCollectorsOutput {
-    /// The Collectors associated with this Environment, ordered by collectorId ascending. Empty when the Environment has no associations, and also when every association on the page predates Continuum persisting the ARN — the page is still advanced by `nextToken` in that case.
+    /// <p>The associated Collectors.</p>
     pub fn associated_collectors(&self) -> &[crate::types::AssociatedCollector] {
         use std::ops::Deref;
         self.associated_collectors.deref()
@@ -46,19 +46,19 @@ impl ListAssociatedCollectorsOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_associated_collectors`](Self::set_associated_collectors).
     ///
-    /// The Collectors associated with this Environment, ordered by collectorId ascending. Empty when the Environment has no associations, and also when every association on the page predates Continuum persisting the ARN — the page is still advanced by `nextToken` in that case.
+    /// <p>The associated Collectors.</p>
     pub fn associated_collectors(mut self, input: crate::types::AssociatedCollector) -> Self {
         let mut v = self.associated_collectors.unwrap_or_default();
         v.push(input);
         self.associated_collectors = ::std::option::Option::Some(v);
         self
     }
-    /// The Collectors associated with this Environment, ordered by collectorId ascending. Empty when the Environment has no associations, and also when every association on the page predates Continuum persisting the ARN — the page is still advanced by `nextToken` in that case.
+    /// <p>The associated Collectors.</p>
     pub fn set_associated_collectors(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AssociatedCollector>>) -> Self {
         self.associated_collectors = input;
         self
     }
-    /// The Collectors associated with this Environment, ordered by collectorId ascending. Empty when the Environment has no associations, and also when every association on the page predates Continuum persisting the ARN — the page is still advanced by `nextToken` in that case.
+    /// <p>The associated Collectors.</p>
     pub fn get_associated_collectors(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AssociatedCollector>> {
         &self.associated_collectors
     }

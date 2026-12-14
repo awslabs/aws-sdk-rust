@@ -139,6 +139,7 @@ static CONTACTSEARCHSUMMARY_MEMBER_SEGMENT_ATTRIBUTES: ::aws_smithy_schema::Sche
     "SegmentAttributes",
     11,
 )
+.with_sensitive()
 .with_map_members(
     &CONTACTSEARCHSUMMARY_MEMBER_SEGMENT_ATTRIBUTES_KEY,
     &CONTACTSEARCHSUMMARY_MEMBER_SEGMENT_ATTRIBUTES_VALUE,
@@ -152,7 +153,8 @@ static CONTACTSEARCHSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     12,
-);
+)
+.with_sensitive();
 static CONTACTSEARCHSUMMARY_MEMBER_ROUTING_CRITERIA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#ContactSearchSummary$RoutingCriteria",

@@ -18,7 +18,8 @@ static COINBASECDPCONFIGURATIONINPUT_MEMBER_API_KEY_SECRET: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "apiKeySecret",
     1,
-);
+)
+.with_sensitive();
 static COINBASECDPCONFIGURATIONINPUT_MEMBER_API_KEY_SECRET_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#CoinbaseCdpConfigurationInput$apiKeySecretSource",
@@ -48,7 +49,8 @@ static COINBASECDPCONFIGURATIONINPUT_MEMBER_WALLET_SECRET: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "walletSecret",
     4,
-);
+)
+.with_sensitive();
 static COINBASECDPCONFIGURATIONINPUT_MEMBER_WALLET_SECRET_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#CoinbaseCdpConfigurationInput$walletSecretSource",

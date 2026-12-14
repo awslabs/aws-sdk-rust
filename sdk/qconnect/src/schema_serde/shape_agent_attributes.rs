@@ -8,7 +8,8 @@ static AGENTATTRIBUTES_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "firstName",
     0,
-);
+)
+.with_sensitive();
 static AGENTATTRIBUTES_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AgentAttributes$lastName",
@@ -18,7 +19,8 @@ static AGENTATTRIBUTES_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "lastName",
     1,
-);
+)
+.with_sensitive();
 static AGENTATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#AgentAttributes", "com.amazonaws.qconnect", "AgentAttributes"),
     ::aws_smithy_schema::ShapeType::Structure,

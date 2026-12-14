@@ -9,7 +9,8 @@ static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_PII_ENTITIES_MEMBER:
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_PII_ENTITIES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -21,6 +22,7 @@ static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_PII_ENTITIES: ::aws_
         "piiEntities",
         0,
     )
+    .with_sensitive()
     .with_list_member(&GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_PII_ENTITIES_MEMBER);
 static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_REGEXES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -32,7 +34,8 @@ static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_REGEXES_MEMBER: ::aw
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_REGEXES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailSensitiveInformationPolicyAssessment$regexes",
@@ -43,6 +46,7 @@ static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_REGEXES: ::aws_smith
     "regexes",
     1,
 )
+.with_sensitive()
 .with_list_member(&GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_MEMBER_REGEXES_MEMBER);
 static GUARDRAILSENSITIVEINFORMATIONPOLICYASSESSMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

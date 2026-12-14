@@ -28,7 +28,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_OWNER: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Owner",
     2,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_CREDENTIAL_LOCKER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$CredentialLockerId",
@@ -88,7 +89,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Model",
     8,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_BRAND: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$Brand",
@@ -98,7 +100,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_BRAND: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Brand",
     9,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_SERIAL_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$SerialNumber",
@@ -108,7 +111,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_SERIAL_NUMBER: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "SerialNumber",
     10,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_UNIVERSAL_PRODUCT_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$UniversalProductCode",
@@ -118,7 +122,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_UNIVERSAL_PRODUCT_CODE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "UniversalProductCode",
     11,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_INTERNATIONAL_ARTICLE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$InternationalArticleNumber",
@@ -128,7 +133,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_INTERNATIONAL_ARTICLE_NUMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "InternationalArticleNumber",
     12,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_CONNECTOR_POLICY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$ConnectorPolicyId",
@@ -158,7 +164,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_CONNECTOR_DEVICE_ID: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "ConnectorDeviceId",
     15,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_DEVICE_SPECIFIC_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$DeviceSpecificKey",
@@ -168,7 +175,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_DEVICE_SPECIFIC_KEY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "DeviceSpecificKey",
     16,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_MAC_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$MacAddress",
@@ -178,7 +186,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_MAC_ADDRESS: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "MacAddress",
     17,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_PARENT_CONTROLLER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$ParentControllerId",
@@ -198,7 +207,8 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_CLASSIFICATION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Classification",
     19,
-);
+)
+.with_sensitive();
 static GETMANAGEDTHINGOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetManagedThingOutput$CreatedAt",
@@ -300,6 +310,7 @@ static GETMANAGEDTHINGOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> =
     "Tags",
     25,
 )
+.with_sensitive()
 .with_map_members(&GETMANAGEDTHINGOUTPUT_MEMBER_TAGS_KEY, &GETMANAGEDTHINGOUTPUT_MEMBER_TAGS_VALUE);
 static GETMANAGEDTHINGOUTPUT_MEMBER_WI_FI_SIMPLE_SETUP_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

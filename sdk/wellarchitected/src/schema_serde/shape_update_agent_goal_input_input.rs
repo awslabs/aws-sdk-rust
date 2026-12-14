@@ -57,7 +57,8 @@ static UPDATEAGENTGOALINPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "title",
     4,
-);
+)
+.with_sensitive();
 static UPDATEAGENTGOALINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#UpdateAgentGoalInput$description",
@@ -67,7 +68,8 @@ static UPDATEAGENTGOALINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static UPDATEAGENTGOALINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#UpdateAgentGoalInput",

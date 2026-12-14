@@ -115,6 +115,20 @@ impl ListTestTemplatesFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_test_templates::paginator::ListTestTemplatesPaginator {
         crate::operation::list_test_templates::paginator::ListTestTemplatesPaginator::new(self.handle, self.inner)
     }
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub fn source(mut self, input: crate::types::TestTemplateSource) -> Self {
+        self.inner = self.inner.source(input);
+        self
+    }
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub fn set_source(mut self, input: ::std::option::Option<crate::types::TestTemplateSource>) -> Self {
+        self.inner = self.inner.set_source(input);
+        self
+    }
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub fn get_source(&self) -> &::std::option::Option<crate::types::TestTemplateSource> {
+        self.inner.get_source()
+    }
     /// <p>Pagination page size.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.inner = self.inner.max_results(input);

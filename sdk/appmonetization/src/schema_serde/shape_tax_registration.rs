@@ -18,7 +18,8 @@ static TAXREGISTRATION_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "state",
     1,
-);
+)
+.with_sensitive();
 static TAXREGISTRATION_MEMBER_COLLECTION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#TaxRegistration$collectionType",
@@ -48,7 +49,8 @@ static TAXREGISTRATION_MEMBER_REGISTRATION_ID: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "registrationId",
     4,
-);
+)
+.with_sensitive();
 static TAXREGISTRATION_MEMBER_LOCALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#TaxRegistration$locality",

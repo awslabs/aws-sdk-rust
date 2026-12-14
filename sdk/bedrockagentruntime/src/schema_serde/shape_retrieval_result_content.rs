@@ -58,7 +58,8 @@ static RETRIEVALRESULTCONTENT_MEMBER_ROW_MEMBER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static RETRIEVALRESULTCONTENT_MEMBER_ROW: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RetrievalResultContent$row",
@@ -69,6 +70,7 @@ static RETRIEVALRESULTCONTENT_MEMBER_ROW: ::aws_smithy_schema::Schema<'static> =
     "row",
     5,
 )
+.with_sensitive()
 .with_list_member(&RETRIEVALRESULTCONTENT_MEMBER_ROW_MEMBER);
 static RETRIEVALRESULTCONTENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

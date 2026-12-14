@@ -8,7 +8,8 @@ static OPPORTUNITYSEARCHINSIGHTS_MEMBER_ENGAGEMENT_SCORE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "EngagementScore",
     0,
-);
+)
+.with_sensitive();
 static OPPORTUNITYSEARCHINSIGHTS_MEMBER_OPPORTUNITY_QUALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#OpportunitySearchInsights$OpportunityQuality",

@@ -69,6 +69,7 @@ static SERVICECONFIG_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Schema<'
     "environmentVariables",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &SERVICECONFIG_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &SERVICECONFIG_MEMBER_ENVIRONMENT_VARIABLES_VALUE,

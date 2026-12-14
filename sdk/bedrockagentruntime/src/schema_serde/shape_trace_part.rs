@@ -18,7 +18,8 @@ static TRACEPART_MEMBER_TRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::Union,
     "trace",
     1,
-);
+)
+.with_sensitive();
 static TRACEPART_MEMBER_CALLER_CHAIN_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#CallerChain$member",
@@ -60,7 +61,8 @@ static TRACEPART_MEMBER_COLLABORATOR_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "collaboratorName",
     4,
-);
+)
+.with_sensitive();
 static TRACEPART_MEMBER_AGENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#TracePart$agentId",

@@ -48,7 +48,8 @@ static CREATESERVERINPUT_MEMBER_HOST_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "HostKey",
     4,
-);
+)
+.with_sensitive();
 static CREATESERVERINPUT_MEMBER_IDENTITY_PROVIDER_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#CreateServerInput$IdentityProviderDetails",

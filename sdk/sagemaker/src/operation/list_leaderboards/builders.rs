@@ -22,7 +22,7 @@ impl crate::operation::list_leaderboards::builders::ListLeaderboardsInputBuilder
 }
 /// Fluent builder constructing a request to `ListLeaderboards`.
 ///
-/// Lists the leaderboards in the caller's account and Region.
+/// <p>Lists the leaderboards in your account in the current Region.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListLeaderboardsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

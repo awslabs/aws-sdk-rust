@@ -8,7 +8,8 @@ static CHECKNOPUBLICACCESSINPUT_MEMBER_POLICY_DOCUMENT: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "policyDocument",
     0,
-);
+)
+.with_sensitive();
 static CHECKNOPUBLICACCESSINPUT_MEMBER_RESOURCE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.accessanalyzer.synthetic#CheckNoPublicAccessInput$resourceType",

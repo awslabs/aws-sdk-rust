@@ -18,7 +18,8 @@ static UPDATEREGISTRYOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static UPDATEREGISTRYOUTPUT_MEMBER_REGISTRY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#UpdateRegistryOutput$registryId",
@@ -79,7 +80,8 @@ static UPDATEREGISTRYOUTPUT_MEMBER_CUSTOM_METADATA_SCHEMA_CONFIGURATION: ::aws_s
         ::aws_smithy_schema::ShapeType::Structure,
         "customMetadataSchemaConfiguration",
         7,
-    );
+    )
+    .with_sensitive();
 static UPDATEREGISTRYOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#UpdateRegistryOutput$status",

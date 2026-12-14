@@ -8,7 +8,8 @@ static CONTACT_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     0,
-);
+)
+.with_sensitive();
 static CONTACT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralbenefits#Contact$FirstName",
@@ -18,7 +19,8 @@ static CONTACT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     1,
-);
+)
+.with_sensitive();
 static CONTACT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralbenefits#Contact$LastName",
@@ -28,7 +30,8 @@ static CONTACT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     2,
-);
+)
+.with_sensitive();
 static CONTACT_MEMBER_BUSINESS_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralbenefits#Contact$BusinessTitle",
@@ -48,7 +51,8 @@ static CONTACT_MEMBER_PHONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Phone",
     4,
-);
+)
+.with_sensitive();
 static CONTACT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralbenefits#Contact",

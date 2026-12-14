@@ -8,7 +8,8 @@ static TEXTMESSAGEEVENT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Message",
     0,
-);
+)
+.with_sensitive();
 static TEXTMESSAGEEVENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.healthlake#TextMessageEvent",

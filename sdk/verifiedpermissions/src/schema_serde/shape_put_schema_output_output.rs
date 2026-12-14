@@ -18,7 +18,8 @@ static PUTSCHEMAOUTPUT_MEMBER_NAMESPACES_MEMBER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PUTSCHEMAOUTPUT_MEMBER_NAMESPACES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#PutSchemaOutput$namespaces",

@@ -58,7 +58,8 @@ static REDISSETTINGS_MEMBER_AUTH_PASSWORD: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "AuthPassword",
     5,
-);
+)
+.with_sensitive();
 static REDISSETTINGS_MEMBER_SSL_CA_CERTIFICATE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#RedisSettings$SslCaCertificateArn",

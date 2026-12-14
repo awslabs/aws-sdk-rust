@@ -38,7 +38,8 @@ static VIEWVERSIONSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     3,
-);
+)
+.with_sensitive();
 static VIEWVERSIONSUMMARY_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#ViewVersionSummary$Type",

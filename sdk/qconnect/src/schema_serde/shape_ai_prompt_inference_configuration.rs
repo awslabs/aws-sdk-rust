@@ -8,7 +8,8 @@ static AIPROMPTINFERENCECONFIGURATION_MEMBER_TEMPERATURE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Float,
     "temperature",
     0,
-);
+)
+.with_sensitive();
 static AIPROMPTINFERENCECONFIGURATION_MEMBER_TOP_P: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AIPromptInferenceConfiguration$topP",
@@ -18,7 +19,8 @@ static AIPROMPTINFERENCECONFIGURATION_MEMBER_TOP_P: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Float,
     "topP",
     1,
-);
+)
+.with_sensitive();
 static AIPROMPTINFERENCECONFIGURATION_MEMBER_TOP_K: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AIPromptInferenceConfiguration$topK",
@@ -28,7 +30,8 @@ static AIPROMPTINFERENCECONFIGURATION_MEMBER_TOP_K: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Integer,
     "topK",
     2,
-);
+)
+.with_sensitive();
 static AIPROMPTINFERENCECONFIGURATION_MEMBER_MAX_TOKENS_TO_SAMPLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AIPromptInferenceConfiguration$maxTokensToSample",
@@ -38,7 +41,8 @@ static AIPROMPTINFERENCECONFIGURATION_MEMBER_MAX_TOKENS_TO_SAMPLE: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::Integer,
     "maxTokensToSample",
     3,
-);
+)
+.with_sensitive();
 static AIPROMPTINFERENCECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AIPromptInferenceConfiguration",

@@ -22,9 +22,11 @@ impl crate::operation::scan_sbom::builders::ScanSbomInputBuilder {
 }
 /// Fluent builder constructing a request to `ScanSbom`.
 ///
-/// <p>Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>.</p><note>
-/// <p>The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on the vendor of your choosing.</p>
+/// <p>Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>.</p>
+/// <p>The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor.</p><note>
+/// <p>This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed).</p>
 /// </note>
+/// <p>For information about the operating systems this API supports, see <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os">Supported operating systems: Amazon Inspector Scans</a> in the <i>Amazon Inspector User Guide</i>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ScanSbomFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -102,17 +104,17 @@ impl ScanSbomFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a <code>ValidException</code> error.</p>
+    /// <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a <code>ValidException</code> error.</p>
     pub fn sbom(mut self, input: ::aws_smithy_types::Document) -> Self {
         self.inner = self.inner.sbom(input);
         self
     }
-    /// <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a <code>ValidException</code> error.</p>
+    /// <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a <code>ValidException</code> error.</p>
     pub fn set_sbom(mut self, input: ::std::option::Option<::aws_smithy_types::Document>) -> Self {
         self.inner = self.inner.set_sbom(input);
         self
     }
-    /// <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a <code>ValidException</code> error.</p>
+    /// <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a <code>ValidException</code> error.</p>
     pub fn get_sbom(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_sbom()
     }
@@ -152,5 +154,47 @@ impl ScanSbomFluentBuilder {
     /// <p>The output format for the vulnerability report.</p>
     pub fn get_output_format(&self) -> &::std::option::Option<crate::types::OutputFormat> {
         self.inner.get_output_format()
+    }
+    /// <p>Specifies whether to return only the ID and affected components for each vulnerability. The default is <code>false</code>.</p>
+    pub fn truncated(mut self, input: bool) -> Self {
+        self.inner = self.inner.truncated(input);
+        self
+    }
+    /// <p>Specifies whether to return only the ID and affected components for each vulnerability. The default is <code>false</code>.</p>
+    pub fn set_truncated(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_truncated(input);
+        self
+    }
+    /// <p>Specifies whether to return only the ID and affected components for each vulnerability. The default is <code>false</code>.</p>
+    pub fn get_truncated(&self) -> &::std::option::Option<bool> {
+        self.inner.get_truncated()
+    }
+    /// <p>Specifies whether to scan components that the SBOM identifies as duplicates. If <code>true</code>, the scan includes them. If <code>false</code> or not set, the scan skips them.</p>
+    pub fn scan_duplicates(mut self, input: bool) -> Self {
+        self.inner = self.inner.scan_duplicates(input);
+        self
+    }
+    /// <p>Specifies whether to scan components that the SBOM identifies as duplicates. If <code>true</code>, the scan includes them. If <code>false</code> or not set, the scan skips them.</p>
+    pub fn set_scan_duplicates(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_scan_duplicates(input);
+        self
+    }
+    /// <p>Specifies whether to scan components that the SBOM identifies as duplicates. If <code>true</code>, the scan includes them. If <code>false</code> or not set, the scan skips them.</p>
+    pub fn get_scan_duplicates(&self) -> &::std::option::Option<bool> {
+        self.inner.get_scan_duplicates()
+    }
+    /// <p>Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is <code>false</code>.</p>
+    pub fn use_vendor_advisories(mut self, input: bool) -> Self {
+        self.inner = self.inner.use_vendor_advisories(input);
+        self
+    }
+    /// <p>Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is <code>false</code>.</p>
+    pub fn set_use_vendor_advisories(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_use_vendor_advisories(input);
+        self
+    }
+    /// <p>Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is <code>false</code>.</p>
+    pub fn get_use_vendor_advisories(&self) -> &::std::option::Option<bool> {
+        self.inner.get_use_vendor_advisories()
     }
 }

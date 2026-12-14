@@ -48,7 +48,8 @@ static STARTNOTEBOOKIMPORTOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "name",
     4,
-);
+)
+.with_sensitive();
 static STARTNOTEBOOKIMPORTOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#StartNotebookImportOutput$description",
@@ -58,7 +59,8 @@ static STARTNOTEBOOKIMPORTOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static STARTNOTEBOOKIMPORTOUTPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#StartNotebookImportOutput$type",

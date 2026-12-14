@@ -11,7 +11,8 @@ static DEVICESTATE_MEMBER_SAMPLE_TIME: ::aws_smithy_schema::Schema<'static> = ::
     "SampleTime",
     1,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DEVICESTATE_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -24,6 +25,7 @@ static DEVICESTATE_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::aws
     "Position",
     2,
 )
+.with_sensitive()
 .with_list_member(&DEVICESTATE_MEMBER_POSITION_MEMBER);
 static DEVICESTATE_MEMBER_ACCURACY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#DeviceState$Accuracy", "com.amazonaws.location", "DeviceState"),

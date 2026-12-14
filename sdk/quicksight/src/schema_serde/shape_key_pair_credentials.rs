@@ -18,7 +18,8 @@ static KEYPAIRCREDENTIALS_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "PrivateKey",
     1,
-);
+)
+.with_sensitive();
 static KEYPAIRCREDENTIALS_MEMBER_PRIVATE_KEY_PASSPHRASE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#KeyPairCredentials$PrivateKeyPassphrase",
@@ -28,7 +29,8 @@ static KEYPAIRCREDENTIALS_MEMBER_PRIVATE_KEY_PASSPHRASE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "PrivateKeyPassphrase",
     2,
-);
+)
+.with_sensitive();
 static KEYPAIRCREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#KeyPairCredentials",

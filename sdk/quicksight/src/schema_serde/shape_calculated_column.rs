@@ -28,7 +28,8 @@ static CALCULATEDCOLUMN_MEMBER_EXPRESSION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Expression",
     2,
-);
+)
+.with_sensitive();
 static CALCULATEDCOLUMN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CalculatedColumn",

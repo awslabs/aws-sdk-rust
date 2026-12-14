@@ -18,7 +18,8 @@ static MCPSERVERCUSTOMHEADERSCONFIG_MEMBER_HEADERS_VALUE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static MCPSERVERCUSTOMHEADERSCONFIG_MEMBER_HEADERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent#MCPServerCustomHeadersConfig$headers",

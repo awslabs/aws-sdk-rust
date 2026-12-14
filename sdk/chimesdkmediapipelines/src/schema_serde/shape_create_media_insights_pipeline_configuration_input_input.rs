@@ -20,7 +20,8 @@ static CREATEMEDIAINSIGHTSPIPELINECONFIGURATIONINPUT_MEMBER_RESOURCE_ACCESS_ROLE
         ::aws_smithy_schema::ShapeType::String,
         "ResourceAccessRoleArn",
         1,
-    );
+    )
+    .with_sensitive();
 static CREATEMEDIAINSIGHTSPIPELINECONFIGURATIONINPUT_MEMBER_REAL_TIME_ALERT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -86,7 +87,8 @@ static CREATEMEDIAINSIGHTSPIPELINECONFIGURATIONINPUT_MEMBER_CLIENT_REQUEST_TOKEN
         ::aws_smithy_schema::ShapeType::String,
         "ClientRequestToken",
         5,
-    );
+    )
+    .with_sensitive();
 static CREATEMEDIAINSIGHTSPIPELINECONFIGURATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines.synthetic#CreateMediaInsightsPipelineConfigurationInput",

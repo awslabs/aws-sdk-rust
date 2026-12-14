@@ -129,6 +129,8 @@ pub use crate::types::_source::SourceBuilder;
 
 pub use crate::types::_data_source::DataSourceBuilder;
 
+pub use crate::types::_vpc_flow_log_tag_field_specification::VpcFlowLogTagFieldSpecificationBuilder;
+
 pub use crate::types::_advanced_event_selector::AdvancedEventSelectorBuilder;
 
 pub use crate::types::_field_to_match::FieldToMatchBuilder;

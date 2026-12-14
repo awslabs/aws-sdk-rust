@@ -8,6 +8,8 @@ pub struct Test {
     pub test_id: ::std::string::String,
     /// <p>The ARN of the test template the test was created from.</p>
     pub test_template_arn: ::std::string::String,
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub test_template_version: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the service the test belongs to.</p>
     pub service_arn: ::std::string::String,
     /// <p>The name of the test.</p>
@@ -22,6 +24,12 @@ pub struct Test {
     pub role_name: ::std::option::Option<::std::string::String>,
     /// <p>The parameter values configured for the test.</p>
     pub parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    /// <p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub evaluation_criteria: ::std::option::Option<crate::types::TestEvaluationCriteria>,
+    /// <p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>
+    pub test_boundary: ::std::option::Option<crate::types::TestBoundary>,
+    /// <p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub max_duration_in_minutes: ::std::option::Option<i32>,
     /// <p>The total number of runs of the test.</p>
     pub total_test_runs: i32,
     /// <p>The number of successful runs of the test.</p>
@@ -39,6 +47,10 @@ impl Test {
     pub fn test_template_arn(&self) -> &str {
         use std::ops::Deref;
         self.test_template_arn.deref()
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(&self) -> ::std::option::Option<&str> {
+        self.test_template_version.as_deref()
     }
     /// <p>The ARN of the service the test belongs to.</p>
     pub fn service_arn(&self) -> &str {
@@ -74,6 +86,18 @@ impl Test {
     pub fn parameters(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         self.parameters.as_ref()
     }
+    /// <p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn evaluation_criteria(&self) -> ::std::option::Option<&crate::types::TestEvaluationCriteria> {
+        self.evaluation_criteria.as_ref()
+    }
+    /// <p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>
+    pub fn test_boundary(&self) -> ::std::option::Option<&crate::types::TestBoundary> {
+        self.test_boundary.as_ref()
+    }
+    /// <p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn max_duration_in_minutes(&self) -> ::std::option::Option<i32> {
+        self.max_duration_in_minutes
+    }
     /// <p>The total number of runs of the test.</p>
     pub fn total_test_runs(&self) -> i32 {
         self.total_test_runs
@@ -100,6 +124,7 @@ impl Test {
 pub struct TestBuilder {
     pub(crate) test_id: ::std::option::Option<::std::string::String>,
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) test_template_version: ::std::option::Option<::std::string::String>,
     pub(crate) service_arn: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) actions: ::std::option::Option<::std::vec::Vec<crate::types::TestAction>>,
@@ -107,6 +132,9 @@ pub struct TestBuilder {
     pub(crate) stop_conditions: ::std::option::Option<::std::vec::Vec<crate::types::StopCondition>>,
     pub(crate) role_name: ::std::option::Option<::std::string::String>,
     pub(crate) parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    pub(crate) evaluation_criteria: ::std::option::Option<crate::types::TestEvaluationCriteria>,
+    pub(crate) test_boundary: ::std::option::Option<crate::types::TestBoundary>,
+    pub(crate) max_duration_in_minutes: ::std::option::Option<i32>,
     pub(crate) total_test_runs: ::std::option::Option<i32>,
     pub(crate) successful_test_runs: ::std::option::Option<i32>,
     pub(crate) creation_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -141,6 +169,20 @@ impl TestBuilder {
     /// <p>The ARN of the test template the test was created from.</p>
     pub fn get_test_template_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.test_template_arn
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_template_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_template_version = input;
+        self
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_template_version
     }
     /// <p>The ARN of the service the test belongs to.</p>
     /// This field is required.
@@ -265,6 +307,48 @@ impl TestBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         &self.parameters
     }
+    /// <p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn evaluation_criteria(mut self, input: crate::types::TestEvaluationCriteria) -> Self {
+        self.evaluation_criteria = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn set_evaluation_criteria(mut self, input: ::std::option::Option<crate::types::TestEvaluationCriteria>) -> Self {
+        self.evaluation_criteria = input;
+        self
+    }
+    /// <p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn get_evaluation_criteria(&self) -> &::std::option::Option<crate::types::TestEvaluationCriteria> {
+        &self.evaluation_criteria
+    }
+    /// <p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>
+    pub fn test_boundary(mut self, input: crate::types::TestBoundary) -> Self {
+        self.test_boundary = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>
+    pub fn set_test_boundary(mut self, input: ::std::option::Option<crate::types::TestBoundary>) -> Self {
+        self.test_boundary = input;
+        self
+    }
+    /// <p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>
+    pub fn get_test_boundary(&self) -> &::std::option::Option<crate::types::TestBoundary> {
+        &self.test_boundary
+    }
+    /// <p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn max_duration_in_minutes(mut self, input: i32) -> Self {
+        self.max_duration_in_minutes = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn set_max_duration_in_minutes(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_duration_in_minutes = input;
+        self
+    }
+    /// <p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+    pub fn get_max_duration_in_minutes(&self) -> &::std::option::Option<i32> {
+        &self.max_duration_in_minutes
+    }
     /// <p>The total number of runs of the test.</p>
     /// This field is required.
     pub fn total_test_runs(mut self, input: i32) -> Self {
@@ -333,6 +417,7 @@ impl TestBuilder {
                     "test_template_arn was not specified but it is required when building Test",
                 )
             })?,
+            test_template_version: self.test_template_version,
             service_arn: self.service_arn.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "service_arn",
@@ -350,6 +435,9 @@ impl TestBuilder {
             stop_conditions: self.stop_conditions,
             role_name: self.role_name,
             parameters: self.parameters,
+            evaluation_criteria: self.evaluation_criteria,
+            test_boundary: self.test_boundary,
+            max_duration_in_minutes: self.max_duration_in_minutes,
             total_test_runs: self.total_test_runs.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "total_test_runs",

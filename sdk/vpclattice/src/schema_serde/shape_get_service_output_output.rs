@@ -111,6 +111,16 @@ static GETSERVICEOUTPUT_MEMBER_IDLE_TIMEOUT_SECONDS: ::aws_smithy_schema::Schema
     "idleTimeoutSeconds",
     10,
 );
+static GETSERVICEOUTPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.vpclattice.synthetic#GetServiceOutput$maxRequestDurationSeconds",
+        "com.amazonaws.vpclattice.synthetic",
+        "GetServiceOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "maxRequestDurationSeconds",
+    11,
+);
 static GETSERVICEOUTPUT_MEMBER_FAILURE_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.vpclattice.synthetic#GetServiceOutput$failureCode",
@@ -119,7 +129,7 @@ static GETSERVICEOUTPUT_MEMBER_FAILURE_CODE: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::String,
     "failureCode",
-    11,
+    12,
 );
 static GETSERVICEOUTPUT_MEMBER_FAILURE_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -129,7 +139,7 @@ static GETSERVICEOUTPUT_MEMBER_FAILURE_MESSAGE: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "failureMessage",
-    12,
+    13,
 );
 static GETSERVICEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -150,6 +160,7 @@ static GETSERVICEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &GETSERVICEOUTPUT_MEMBER_STATUS,
         &GETSERVICEOUTPUT_MEMBER_AUTH_TYPE,
         &GETSERVICEOUTPUT_MEMBER_IDLE_TIMEOUT_SECONDS,
+        &GETSERVICEOUTPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS,
         &GETSERVICEOUTPUT_MEMBER_FAILURE_CODE,
         &GETSERVICEOUTPUT_MEMBER_FAILURE_MESSAGE,
     ],
@@ -201,6 +212,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_se
         }
         if let Some(ref val) = self.idle_timeout_seconds {
             ser.write_integer(&GETSERVICEOUTPUT_MEMBER_IDLE_TIMEOUT_SECONDS, *val)?;
+        }
+        if let Some(ref val) = self.max_request_duration_seconds {
+            ser.write_integer(&GETSERVICEOUTPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS, *val)?;
         }
         if let Some(ref val) = self.failure_code {
             ser.write_string(&GETSERVICEOUTPUT_MEMBER_FAILURE_CODE, val)?;
@@ -306,10 +320,17 @@ impl crate::operation::get_service::builders::GetServiceOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.failure_code = Some(deser.read_string(member)?);
+                        self.max_request_duration_seconds = Some(deser.read_integer(member)?);
                     }
                 }
                 Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.failure_code = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

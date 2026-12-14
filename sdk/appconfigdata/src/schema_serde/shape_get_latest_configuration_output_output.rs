@@ -44,7 +44,8 @@ static GETLATESTCONFIGURATIONOUTPUT_MEMBER_CONFIGURATION: ::aws_smithy_schema::S
     "Configuration",
     3,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static GETLATESTCONFIGURATIONOUTPUT_MEMBER_VERSION_LABEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appconfigdata.synthetic#GetLatestConfigurationOutput$VersionLabel",

@@ -20,7 +20,8 @@ static POSTLINEAGEEVENTINPUT_MEMBER_EVENT: ::aws_smithy_schema::Schema<'static> 
     "event",
     1,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static POSTLINEAGEEVENTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#PostLineageEventInput$clientToken",

@@ -40,6 +40,7 @@ static GETMATCHIDINPUT_MEMBER_RECORD: ::aws_smithy_schema::Schema<'static> = ::a
     "record",
     1,
 )
+.with_sensitive()
 .with_map_members(&GETMATCHIDINPUT_MEMBER_RECORD_KEY, &GETMATCHIDINPUT_MEMBER_RECORD_VALUE);
 static GETMATCHIDINPUT_MEMBER_APPLY_NORMALIZATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

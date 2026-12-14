@@ -54,7 +54,8 @@ static KNOWLEDGEBASE_MEMBER_KNOWLEDGE_BASE_CONFIGURATION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Structure,
     "KnowledgeBaseConfiguration",
     5,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASE_MEMBER_MEDIA_EXTRACTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#KnowledgeBase$MediaExtractionConfiguration",
@@ -191,7 +192,8 @@ static KNOWLEDGEBASE_MEMBER_PRIMARY_OWNER_USERNAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryOwnerUsername",
     19,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#KnowledgeBase", "com.amazonaws.quicksight", "KnowledgeBase"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -63,6 +63,17 @@ static SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_AUTO_SCALING_CONFIGURATION: ::
         "autoScalingConfiguration",
         5,
     );
+static SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_MULTI_REGION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.deadline#ServiceManagedEc2FleetConfiguration$multiRegionConfiguration",
+            "com.amazonaws.deadline",
+            "ServiceManagedEc2FleetConfiguration",
+        ),
+        ::aws_smithy_schema::ShapeType::Union,
+        "multiRegionConfiguration",
+        6,
+    );
 static SERVICEMANAGEDEC2FLEETCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#ServiceManagedEc2FleetConfiguration",
@@ -77,6 +88,7 @@ static SERVICEMANAGEDEC2FLEETCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'
         &SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_STORAGE_PROFILE_ID,
         &SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_PERSISTENT_VOLUME_CONFIGURATION,
         &SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_AUTO_SCALING_CONFIGURATION,
+        &SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_MULTI_REGION_CONFIGURATION,
     ],
 );
 impl crate::types::ServiceManagedEc2FleetConfiguration {
@@ -110,6 +122,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ServiceMan
         }
         if let Some(ref val) = self.auto_scaling_configuration {
             ser.write_struct(&SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_AUTO_SCALING_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.multi_region_configuration {
+            ser.write_struct(&SERVICEMANAGEDEC2FLEETCONFIGURATION_MEMBER_MULTI_REGION_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -168,6 +183,13 @@ impl crate::types::builders::ServiceManagedEc2FleetConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.auto_scaling_configuration = Some(crate::types::ServiceManagedEc2AutoScalingConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.multi_region_configuration = Some(crate::types::MultiRegionConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

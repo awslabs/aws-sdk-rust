@@ -7,7 +7,7 @@ pub struct CostCategoryInheritedValueDimension {
     /// <p>The name of the dimension that's used to group costs.</p>
     /// <p>If you specify <code>LINKED_ACCOUNT_NAME</code>, the cost category value is based on account name. If you specify <code>TAG</code>, the cost category value is based on the value of the specified tag key.</p>
     pub dimension_name: ::std::option::Option<crate::types::CostCategoryInheritedValueDimensionName>,
-    /// <p>The key to extract cost category values.</p>
+    /// <p>The key to extract cost category values. When <code>DimensionName</code> is <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The tag key can be up to 128 characters. Don't specify <code>DimensionKey</code> when <code>DimensionName</code> is <code>LINKED_ACCOUNT_NAME</code>.</p>
     pub dimension_key: ::std::option::Option<::std::string::String>,
 }
 impl CostCategoryInheritedValueDimension {
@@ -16,7 +16,7 @@ impl CostCategoryInheritedValueDimension {
     pub fn dimension_name(&self) -> ::std::option::Option<&crate::types::CostCategoryInheritedValueDimensionName> {
         self.dimension_name.as_ref()
     }
-    /// <p>The key to extract cost category values.</p>
+    /// <p>The key to extract cost category values. When <code>DimensionName</code> is <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The tag key can be up to 128 characters. Don't specify <code>DimensionKey</code> when <code>DimensionName</code> is <code>LINKED_ACCOUNT_NAME</code>.</p>
     pub fn dimension_key(&self) -> ::std::option::Option<&str> {
         self.dimension_key.as_deref()
     }
@@ -53,17 +53,17 @@ impl CostCategoryInheritedValueDimensionBuilder {
     pub fn get_dimension_name(&self) -> &::std::option::Option<crate::types::CostCategoryInheritedValueDimensionName> {
         &self.dimension_name
     }
-    /// <p>The key to extract cost category values.</p>
+    /// <p>The key to extract cost category values. When <code>DimensionName</code> is <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The tag key can be up to 128 characters. Don't specify <code>DimensionKey</code> when <code>DimensionName</code> is <code>LINKED_ACCOUNT_NAME</code>.</p>
     pub fn dimension_key(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.dimension_key = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The key to extract cost category values.</p>
+    /// <p>The key to extract cost category values. When <code>DimensionName</code> is <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The tag key can be up to 128 characters. Don't specify <code>DimensionKey</code> when <code>DimensionName</code> is <code>LINKED_ACCOUNT_NAME</code>.</p>
     pub fn set_dimension_key(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.dimension_key = input;
         self
     }
-    /// <p>The key to extract cost category values.</p>
+    /// <p>The key to extract cost category values. When <code>DimensionName</code> is <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The tag key can be up to 128 characters. Don't specify <code>DimensionKey</code> when <code>DimensionName</code> is <code>LINKED_ACCOUNT_NAME</code>.</p>
     pub fn get_dimension_key(&self) -> &::std::option::Option<::std::string::String> {
         &self.dimension_key
     }

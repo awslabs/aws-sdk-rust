@@ -18,7 +18,8 @@ static AUDIOBLOCK_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::Union,
     "source",
     1,
-);
+)
+.with_sensitive();
 static AUDIOBLOCK_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#AudioBlock$error",
@@ -28,7 +29,8 @@ static AUDIOBLOCK_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Structure,
     "error",
     2,
-);
+)
+.with_sensitive();
 static AUDIOBLOCK_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockruntime#AudioBlock", "com.amazonaws.bedrockruntime", "AudioBlock"),
     ::aws_smithy_schema::ShapeType::Structure,

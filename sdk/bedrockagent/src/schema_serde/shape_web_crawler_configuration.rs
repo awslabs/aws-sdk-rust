@@ -14,7 +14,8 @@ static WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS_MEMBER: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#WebCrawlerConfiguration$inclusionFilters",
@@ -25,13 +26,15 @@ static WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS: ::aws_smithy_schema::Sc
     "inclusionFilters",
     1,
 )
+.with_sensitive()
 .with_list_member(&WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS_MEMBER);
 static WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagent#FilterList$member", "com.amazonaws.bedrockagent", "FilterList"),
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#WebCrawlerConfiguration$exclusionFilters",
@@ -42,6 +45,7 @@ static WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS: ::aws_smithy_schema::Sc
     "exclusionFilters",
     2,
 )
+.with_sensitive()
 .with_list_member(&WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS_MEMBER);
 static WEBCRAWLERCONFIGURATION_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -62,7 +66,8 @@ static WEBCRAWLERCONFIGURATION_MEMBER_USER_AGENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "userAgent",
     4,
-);
+)
+.with_sensitive();
 static WEBCRAWLERCONFIGURATION_MEMBER_USER_AGENT_HEADER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#WebCrawlerConfiguration$userAgentHeader",
@@ -72,7 +77,8 @@ static WEBCRAWLERCONFIGURATION_MEMBER_USER_AGENT_HEADER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "userAgentHeader",
     5,
-);
+)
+.with_sensitive();
 static WEBCRAWLERCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#WebCrawlerConfiguration",

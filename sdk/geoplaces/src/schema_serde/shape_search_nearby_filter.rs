@@ -15,6 +15,7 @@ static SEARCHNEARBYFILTER_MEMBER_BOUNDING_BOX: ::aws_smithy_schema::Schema<'stat
     "BoundingBox",
     0,
 )
+.with_sensitive()
 .with_list_member(&SEARCHNEARBYFILTER_MEMBER_BOUNDING_BOX_MEMBER);
 static SEARCHNEARBYFILTER_MEMBER_INCLUDE_COUNTRIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -25,7 +26,8 @@ static SEARCHNEARBYFILTER_MEMBER_INCLUDE_COUNTRIES_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHNEARBYFILTER_MEMBER_INCLUDE_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchNearbyFilter$IncludeCountries",
@@ -46,7 +48,8 @@ static SEARCHNEARBYFILTER_MEMBER_INCLUDE_CATEGORIES_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHNEARBYFILTER_MEMBER_INCLUDE_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchNearbyFilter$IncludeCategories",
@@ -67,7 +70,8 @@ static SEARCHNEARBYFILTER_MEMBER_EXCLUDE_CATEGORIES_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHNEARBYFILTER_MEMBER_EXCLUDE_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchNearbyFilter$ExcludeCategories",
@@ -88,7 +92,8 @@ static SEARCHNEARBYFILTER_MEMBER_INCLUDE_BUSINESS_CHAINS_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHNEARBYFILTER_MEMBER_INCLUDE_BUSINESS_CHAINS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchNearbyFilter$IncludeBusinessChains",
@@ -109,7 +114,8 @@ static SEARCHNEARBYFILTER_MEMBER_EXCLUDE_BUSINESS_CHAINS_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHNEARBYFILTER_MEMBER_EXCLUDE_BUSINESS_CHAINS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchNearbyFilter$ExcludeBusinessChains",
@@ -130,7 +136,8 @@ static SEARCHNEARBYFILTER_MEMBER_INCLUDE_FOOD_TYPES_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHNEARBYFILTER_MEMBER_INCLUDE_FOOD_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchNearbyFilter$IncludeFoodTypes",
@@ -151,7 +158,8 @@ static SEARCHNEARBYFILTER_MEMBER_EXCLUDE_FOOD_TYPES_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHNEARBYFILTER_MEMBER_EXCLUDE_FOOD_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchNearbyFilter$ExcludeFoodTypes",

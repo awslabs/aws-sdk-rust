@@ -8,7 +8,8 @@ static GEOCODEFILTER_MEMBER_INCLUDE_COUNTRIES_MEMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GEOCODEFILTER_MEMBER_INCLUDE_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeFilter$IncludeCountries",
@@ -29,7 +30,8 @@ static GEOCODEFILTER_MEMBER_INCLUDE_PLACE_TYPES_MEMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GEOCODEFILTER_MEMBER_INCLUDE_PLACE_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeFilter$IncludePlaceTypes",

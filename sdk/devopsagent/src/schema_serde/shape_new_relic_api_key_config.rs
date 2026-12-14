@@ -8,7 +8,8 @@ static NEWRELICAPIKEYCONFIG_MEMBER_API_KEY: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "apiKey",
     0,
-);
+)
+.with_sensitive();
 static NEWRELICAPIKEYCONFIG_MEMBER_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent#NewRelicApiKeyConfig$accountId",

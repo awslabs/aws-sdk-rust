@@ -18,7 +18,8 @@ static TRUSTEDACCESSPROGRAMPROVIDERHANDOFF_MEMBER_APPLICATION_TOKEN: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "applicationToken",
     1,
-);
+)
+.with_sensitive();
 static TRUSTEDACCESSPROGRAMPROVIDERHANDOFF_MEMBER_APPLICATION_TOKEN_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

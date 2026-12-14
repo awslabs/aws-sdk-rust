@@ -15,13 +15,15 @@ static SUGGESTFILTER_MEMBER_BOUNDING_BOX: ::aws_smithy_schema::Schema<'static> =
     "BoundingBox",
     0,
 )
+.with_sensitive()
 .with_list_member(&SUGGESTFILTER_MEMBER_BOUNDING_BOX_MEMBER);
 static SUGGESTFILTER_MEMBER_CIRCLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#SuggestFilter$Circle", "com.amazonaws.geoplaces", "SuggestFilter"),
     ::aws_smithy_schema::ShapeType::Structure,
     "Circle",
     1,
-);
+)
+.with_sensitive();
 static SUGGESTFILTER_MEMBER_INCLUDE_COUNTRIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#CountryCodeList$member",
@@ -31,7 +33,8 @@ static SUGGESTFILTER_MEMBER_INCLUDE_COUNTRIES_MEMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SUGGESTFILTER_MEMBER_INCLUDE_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SuggestFilter$IncludeCountries",

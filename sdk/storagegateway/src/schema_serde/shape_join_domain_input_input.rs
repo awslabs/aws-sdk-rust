@@ -75,7 +75,8 @@ static JOINDOMAININPUT_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     6,
-);
+)
+.with_sensitive();
 static JOINDOMAININPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.storagegateway.synthetic#JoinDomainInput",

@@ -245,6 +245,7 @@ static BATCHGETJOBITEM_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> =
     "parameters",
     20,
 )
+.with_sensitive()
 .with_map_members(&BATCHGETJOBITEM_MEMBER_PARAMETERS_KEY, &BATCHGETJOBITEM_MEMBER_PARAMETERS_VALUE);
 static BATCHGETJOBITEM_MEMBER_ATTACHMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -265,7 +266,8 @@ static BATCHGETJOBITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     22,
-);
+)
+.with_sensitive();
 static BATCHGETJOBITEM_MEMBER_MAX_WORKER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#BatchGetJobItem$maxWorkerCount",

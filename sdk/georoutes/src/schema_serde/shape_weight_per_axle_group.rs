@@ -8,7 +8,8 @@ static WEIGHTPERAXLEGROUP_MEMBER_SINGLE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Long,
     "Single",
     0,
-);
+)
+.with_sensitive();
 static WEIGHTPERAXLEGROUP_MEMBER_TANDEM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WeightPerAxleGroup$Tandem",
@@ -18,7 +19,8 @@ static WEIGHTPERAXLEGROUP_MEMBER_TANDEM: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Long,
     "Tandem",
     1,
-);
+)
+.with_sensitive();
 static WEIGHTPERAXLEGROUP_MEMBER_TRIPLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WeightPerAxleGroup$Triple",
@@ -28,7 +30,8 @@ static WEIGHTPERAXLEGROUP_MEMBER_TRIPLE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Long,
     "Triple",
     2,
-);
+)
+.with_sensitive();
 static WEIGHTPERAXLEGROUP_MEMBER_QUAD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WeightPerAxleGroup$Quad",
@@ -38,7 +41,8 @@ static WEIGHTPERAXLEGROUP_MEMBER_QUAD: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Long,
     "Quad",
     3,
-);
+)
+.with_sensitive();
 static WEIGHTPERAXLEGROUP_MEMBER_QUINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WeightPerAxleGroup$Quint",
@@ -48,7 +52,8 @@ static WEIGHTPERAXLEGROUP_MEMBER_QUINT: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Long,
     "Quint",
     4,
-);
+)
+.with_sensitive();
 static WEIGHTPERAXLEGROUP_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WeightPerAxleGroup",

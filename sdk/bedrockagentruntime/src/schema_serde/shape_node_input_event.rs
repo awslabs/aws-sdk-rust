@@ -29,7 +29,8 @@ static NODEINPUTEVENT_MEMBER_FIELDS_MEMBER: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static NODEINPUTEVENT_MEMBER_FIELDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#NodeInputEvent$fields",

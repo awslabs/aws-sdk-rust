@@ -69,7 +69,8 @@ static TESTENVPREFERENCEINPUT_MEMBER_EINVOICE_DELIVERY_EMAIL: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "EinvoiceDeliveryEmail",
     6,
-);
+)
+.with_sensitive();
 static TESTENVPREFERENCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing#TestEnvPreferenceInput",

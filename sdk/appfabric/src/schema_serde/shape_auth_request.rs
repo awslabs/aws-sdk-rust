@@ -14,7 +14,8 @@ static AUTHREQUEST_MEMBER_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "code",
     1,
-);
+)
+.with_sensitive();
 static AUTHREQUEST_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appfabric#AuthRequest", "com.amazonaws.appfabric", "AuthRequest"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -8,7 +8,8 @@ static UPDATETEXTPARAMETERS_MEMBER_INLINE_TEMPLATE_BODY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "inlineTemplateBody",
     0,
-);
+)
+.with_sensitive();
 static UPDATETEXTPARAMETERS_MEMBER_DESTINATION_COUNTRY_PARAMETERS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#UpdateDestinationCountryParameters$key",
@@ -29,7 +30,8 @@ static UPDATETEXTPARAMETERS_MEMBER_DESTINATION_COUNTRY_PARAMETERS_VALUE: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATETEXTPARAMETERS_MEMBER_DESTINATION_COUNTRY_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#UpdateTextParameters$destinationCountryParameters",

@@ -11,13 +11,15 @@ static FILTERCIRCLE_MEMBER_CENTER: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Center",
     0,
 )
+.with_sensitive()
 .with_list_member(&FILTERCIRCLE_MEMBER_CENTER_MEMBER);
 static FILTERCIRCLE_MEMBER_RADIUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#FilterCircle$Radius", "com.amazonaws.geoplaces", "FilterCircle"),
     ::aws_smithy_schema::ShapeType::Long,
     "Radius",
     1,
-);
+)
+.with_sensitive();
 static FILTERCIRCLE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#FilterCircle", "com.amazonaws.geoplaces", "FilterCircle"),
     ::aws_smithy_schema::ShapeType::Structure,

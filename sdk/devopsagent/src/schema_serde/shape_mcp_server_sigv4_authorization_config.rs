@@ -58,7 +58,8 @@ static MCPSERVERSIGV4AUTHORIZATIONCONFIG_MEMBER_CUSTOM_HEADERS_VALUE: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static MCPSERVERSIGV4AUTHORIZATIONCONFIG_MEMBER_CUSTOM_HEADERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent#MCPServerSigV4AuthorizationConfig$customHeaders",

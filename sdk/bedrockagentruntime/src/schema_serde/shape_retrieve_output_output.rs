@@ -19,6 +19,7 @@ static RETRIEVEOUTPUT_MEMBER_RETRIEVAL_RESULTS: ::aws_smithy_schema::Schema<'sta
     "retrievalResults",
     0,
 )
+.with_sensitive()
 .with_list_member(&RETRIEVEOUTPUT_MEMBER_RETRIEVAL_RESULTS_MEMBER);
 static RETRIEVEOUTPUT_MEMBER_GUARDRAIL_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

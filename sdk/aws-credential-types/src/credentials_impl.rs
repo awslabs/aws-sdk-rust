@@ -19,6 +19,55 @@ use aws_smithy_runtime_api::client::identity::Identity;
 use crate::attributes::AccountId;
 use crate::credential_feature::AwsCredentialFeature;
 
+/// Marks credentials (or a token) as produced by a **built-in AWS provider that is eligible for
+/// static-stability caching** — i.e. the AWS `StaticStabilityCache` may keep serving them past
+/// expiration on a failed refresh (subject to backoff).
+///
+/// Built-in providers (IMDS, ECS/EKS container, STS AssumeRole[WithWebIdentity], SSO, Login,
+/// Cognito) stamp this on the `Credentials` they produce; the `From<Credentials> for Identity`
+/// conversion lifts it to an `Identity`-level property, and the cache reads it back generically via
+/// `Identity::property::<StaticStabilityEligible>()`. Custom/process providers stamp nothing and
+/// therefore get caching-only behavior.
+///
+/// A provider whose credentials come straight from a cached token, such as Login, builds the
+/// marker with [`StaticStabilityEligible::with_invalidation_hook`]. When a service rejects those
+/// credentials, the cache calls the hook with the rejected identity. The provider then knows
+/// that its next call follows an invalidation and must obtain new credentials from its source.
+#[doc(hidden)]
+#[derive(Clone, Debug, Default)]
+pub struct StaticStabilityEligible {
+    on_invalidate: Option<InvalidationHook>,
+}
+
+impl StaticStabilityEligible {
+    /// Creates a marker that calls `on_invalidate` with the rejected identity when the cache
+    /// invalidates the identity that carries it.
+    pub fn with_invalidation_hook(
+        on_invalidate: impl Fn(&Identity) + Send + Sync + 'static,
+    ) -> Self {
+        Self {
+            on_invalidate: Some(InvalidationHook(Arc::new(on_invalidate))),
+        }
+    }
+
+    /// Calls the invalidation hook, if any, with the rejected identity.
+    pub fn notify_invalidated(&self, rejected: &Identity) {
+        if let Some(hook) = &self.on_invalidate {
+            (hook.0)(rejected)
+        }
+    }
+}
+
+// A closure has no `Debug`, and `Credentials` properties must implement it.
+#[derive(Clone)]
+struct InvalidationHook(Arc<dyn Fn(&Identity) + Send + Sync>);
+
+impl Debug for InvalidationHook {
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+        f.write_str("InvalidationHook")
+    }
+}
+
 /// AWS SDK Credentials
 ///
 /// An opaque struct representing credentials that may be used in an AWS SDK, modeled on
@@ -410,6 +459,12 @@ impl From<Credentials> for Identity {
                 layer.store_append(AwsCredentialFeature::ResolvedAccountId);
             }
             builder.set_property(layer.freeze());
+        }
+
+        // Lift the static-stability eligibility marker (stamped by built-in providers) from the
+        // Credentials onto the generic Identity, so the cache reads it without a downcast.
+        if let Some(eligible) = val.get_property::<StaticStabilityEligible>() {
+            builder.set_property(eligible.clone());
         }
 
         builder.data(val).build().expect("set required fields")

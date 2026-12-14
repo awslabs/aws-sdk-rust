@@ -69,7 +69,8 @@ static CREATECONNECTORINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "ClientToken",
     4,
-);
+)
+.with_sensitive();
 static CREATECONNECTORINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.observabilityadmin.synthetic#CreateConnectorInput",

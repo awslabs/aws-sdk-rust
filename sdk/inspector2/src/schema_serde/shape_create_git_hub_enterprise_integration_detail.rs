@@ -8,7 +8,8 @@ static CREATEGITHUBENTERPRISEINTEGRATIONDETAIL_MEMBER_INSTANCE_URL: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "instanceUrl",
     0,
-);
+)
+.with_sensitive();
 static CREATEGITHUBENTERPRISEINTEGRATIONDETAIL_MEMBER_VPC_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

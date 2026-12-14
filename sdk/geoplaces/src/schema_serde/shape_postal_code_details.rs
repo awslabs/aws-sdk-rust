@@ -8,7 +8,8 @@ static POSTALCODEDETAILS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     0,
-);
+)
+.with_sensitive();
 static POSTALCODEDETAILS_MEMBER_POSTAL_AUTHORITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PostalCodeDetails$PostalAuthority",
@@ -18,7 +19,8 @@ static POSTALCODEDETAILS_MEMBER_POSTAL_AUTHORITY: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "PostalAuthority",
     1,
-);
+)
+.with_sensitive();
 static POSTALCODEDETAILS_MEMBER_POSTAL_CODE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PostalCodeDetails$PostalCodeType",
@@ -28,7 +30,8 @@ static POSTALCODEDETAILS_MEMBER_POSTAL_CODE_TYPE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "PostalCodeType",
     2,
-);
+)
+.with_sensitive();
 static POSTALCODEDETAILS_MEMBER_USPS_ZIP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PostalCodeDetails$UspsZip",

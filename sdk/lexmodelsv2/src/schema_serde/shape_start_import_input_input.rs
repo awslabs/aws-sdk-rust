@@ -38,7 +38,8 @@ static STARTIMPORTINPUT_MEMBER_FILE_PASSWORD: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "filePassword",
     3,
-);
+)
+.with_sensitive();
 static STARTIMPORTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexmodelsv2.synthetic#StartImportInput",

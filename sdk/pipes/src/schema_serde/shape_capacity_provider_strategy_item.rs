@@ -8,7 +8,8 @@ static CAPACITYPROVIDERSTRATEGYITEM_MEMBER_CAPACITY_PROVIDER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "capacityProvider",
     0,
-);
+)
+.with_sensitive();
 static CAPACITYPROVIDERSTRATEGYITEM_MEMBER_WEIGHT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#CapacityProviderStrategyItem$weight",

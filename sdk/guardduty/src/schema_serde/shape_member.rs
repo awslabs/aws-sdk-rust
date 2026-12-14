@@ -26,7 +26,8 @@ static MEMBER_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     "Email",
     3,
 )
-.with_json_name("email");
+.with_json_name("email")
+.with_sensitive();
 static MEMBER_MEMBER_RELATIONSHIP_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.guardduty#Member$RelationshipStatus", "com.amazonaws.guardduty", "Member"),
     ::aws_smithy_schema::ShapeType::String,

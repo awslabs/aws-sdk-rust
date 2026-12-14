@@ -78,7 +78,8 @@ static GETAGENTINSIGHTSTOREOUTPUT_MEMBER_FAILURE_REASON: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "failureReason",
     7,
-);
+)
+.with_sensitive();
 static GETAGENTINSIGHTSTOREOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#GetAgentInsightStoreOutput",

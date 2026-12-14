@@ -8,7 +8,8 @@ static GUARDRAILPIIENTITYCONFIG_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "type",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILPIIENTITYCONFIG_MEMBER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailPiiEntityConfig$action",
@@ -18,7 +19,8 @@ static GUARDRAILPIIENTITYCONFIG_MEMBER_ACTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "action",
     1,
-);
+)
+.with_sensitive();
 static GUARDRAILPIIENTITYCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailPiiEntityConfig",

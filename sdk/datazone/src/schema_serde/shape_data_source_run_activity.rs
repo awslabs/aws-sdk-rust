@@ -8,7 +8,8 @@ static DATASOURCERUNACTIVITY_MEMBER_DATABASE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "database",
     0,
-);
+)
+.with_sensitive();
 static DATASOURCERUNACTIVITY_MEMBER_DATA_SOURCE_RUN_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#DataSourceRunActivity$dataSourceRunId",
@@ -28,7 +29,8 @@ static DATASOURCERUNACTIVITY_MEMBER_TECHNICAL_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "technicalName",
     2,
-);
+)
+.with_sensitive();
 static DATASOURCERUNACTIVITY_MEMBER_DATA_ASSET_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#DataSourceRunActivity$dataAssetStatus",
@@ -68,7 +70,8 @@ static DATASOURCERUNACTIVITY_MEMBER_TECHNICAL_DESCRIPTION: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "technicalDescription",
     6,
-);
+)
+.with_sensitive();
 static DATASOURCERUNACTIVITY_MEMBER_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#DataSourceRunActivity$errorMessage",

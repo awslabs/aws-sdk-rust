@@ -29,7 +29,8 @@ static CREATENOTEBOOKINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static CREATENOTEBOOKINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateNotebookInput$description",
@@ -39,7 +40,8 @@ static CREATENOTEBOOKINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static CREATENOTEBOOKINPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateNotebookInput$type",
@@ -61,7 +63,8 @@ static CREATENOTEBOOKINPUT_MEMBER_METADATA_VALUE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static CREATENOTEBOOKINPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateNotebookInput$metadata",
@@ -95,6 +98,7 @@ static CREATENOTEBOOKINPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'stati
     "parameters",
     6,
 )
+.with_sensitive()
 .with_map_members(&CREATENOTEBOOKINPUT_MEMBER_PARAMETERS_KEY, &CREATENOTEBOOKINPUT_MEMBER_PARAMETERS_VALUE);
 static CREATENOTEBOOKINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

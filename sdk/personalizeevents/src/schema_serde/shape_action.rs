@@ -19,7 +19,8 @@ static ACTION_MEMBER_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "properties",
     1,
 )
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static ACTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.personalizeevents#Action", "com.amazonaws.personalizeevents", "Action"),
     ::aws_smithy_schema::ShapeType::Structure,

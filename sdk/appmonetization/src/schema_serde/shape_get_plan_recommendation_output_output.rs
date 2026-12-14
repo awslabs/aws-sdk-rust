@@ -121,7 +121,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_CONFIDENCE_REASON: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "confidenceReason",
     8,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_MEMBER_BASIS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput$basis",
@@ -131,7 +132,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_BASIS: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "basis",
     9,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_MEMBER_COSTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput$costs",
@@ -141,7 +143,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_COSTS: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Structure,
     "costs",
     10,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_MEMBER_ALTERNATIVES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput$alternatives",
@@ -151,7 +154,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_ALTERNATIVES: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "alternatives",
     11,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_MEMBER_PLAN_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput$planOptions",
@@ -161,7 +165,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_PLAN_OPTIONS: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "planOptions",
     12,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_MEMBER_ANALYSIS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput$analysis",
@@ -171,7 +176,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_ANALYSIS: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "analysis",
     13,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_MEMBER_RECOMMENDATION_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput$recommendationVersion",
@@ -191,7 +197,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_SUMMARY: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "summary",
     15,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_MEMBER_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput$details",
@@ -201,7 +208,8 @@ static GETPLANRECOMMENDATIONOUTPUT_MEMBER_DETAILS: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "details",
     16,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationOutput",

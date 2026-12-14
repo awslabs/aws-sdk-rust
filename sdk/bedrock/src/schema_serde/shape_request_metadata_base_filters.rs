@@ -29,6 +29,7 @@ static REQUESTMETADATABASEFILTERS_MEMBER_EQUALS: ::aws_smithy_schema::Schema<'st
     "equals",
     0,
 )
+.with_sensitive()
 .with_map_members(
     &REQUESTMETADATABASEFILTERS_MEMBER_EQUALS_KEY,
     &REQUESTMETADATABASEFILTERS_MEMBER_EQUALS_VALUE,
@@ -63,6 +64,7 @@ static REQUESTMETADATABASEFILTERS_MEMBER_NOT_EQUALS: ::aws_smithy_schema::Schema
     "notEquals",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &REQUESTMETADATABASEFILTERS_MEMBER_NOT_EQUALS_KEY,
     &REQUESTMETADATABASEFILTERS_MEMBER_NOT_EQUALS_VALUE,

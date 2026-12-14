@@ -9,7 +9,8 @@ static MANAGEDSERVICESATTESTATIONSUMMARYDETAILS_MEMBER_LEGAL_ENTITY_NAME: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "legalEntityName",
         0,
-    );
+    )
+    .with_sensitive();
 static MANAGEDSERVICESATTESTATIONSUMMARYDETAILS_MEMBER_RELATIONSHIP_IDENTIFIER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

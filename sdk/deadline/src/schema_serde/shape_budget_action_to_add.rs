@@ -28,7 +28,8 @@ static BUDGETACTIONTOADD_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static BUDGETACTIONTOADD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.deadline#BudgetActionToAdd", "com.amazonaws.deadline", "BudgetActionToAdd"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -30,7 +30,8 @@ static UPDATEACTIONCONNECTORINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static UPDATEACTIONCONNECTORINPUT_MEMBER_AUTHENTICATION_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#UpdateActionConnectorInput$AuthenticationConfig",
@@ -50,7 +51,8 @@ static UPDATEACTIONCONNECTORINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     4,
-);
+)
+.with_sensitive();
 static UPDATEACTIONCONNECTORINPUT_MEMBER_VPC_CONNECTION_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#UpdateActionConnectorInput$VpcConnectionArn",

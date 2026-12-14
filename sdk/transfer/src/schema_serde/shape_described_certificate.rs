@@ -48,7 +48,8 @@ static DESCRIBEDCERTIFICATE_MEMBER_CERTIFICATE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Certificate",
     4,
-);
+)
+.with_sensitive();
 static DESCRIBEDCERTIFICATE_MEMBER_CERTIFICATE_CHAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer#DescribedCertificate$CertificateChain",
@@ -58,7 +59,8 @@ static DESCRIBEDCERTIFICATE_MEMBER_CERTIFICATE_CHAIN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "CertificateChain",
     5,
-);
+)
+.with_sensitive();
 static DESCRIBEDCERTIFICATE_MEMBER_ACTIVE_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer#DescribedCertificate$ActiveDate",

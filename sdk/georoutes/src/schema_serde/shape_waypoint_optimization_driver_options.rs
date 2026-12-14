@@ -19,16 +19,18 @@ static WAYPOINTOPTIMIZATIONDRIVEROPTIONS_MEMBER_REST_PROFILE: ::aws_smithy_schem
     "RestProfile",
     1,
 );
-static WAYPOINTOPTIMIZATIONDRIVEROPTIONS_MEMBER_TREAT_SERVICE_TIME_AS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.georoutes#WaypointOptimizationDriverOptions$TreatServiceTimeAs",
-        "com.amazonaws.georoutes",
-        "WaypointOptimizationDriverOptions",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "TreatServiceTimeAs",
-    2,
-);
+static WAYPOINTOPTIMIZATIONDRIVEROPTIONS_MEMBER_TREAT_SERVICE_TIME_AS: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.georoutes#WaypointOptimizationDriverOptions$TreatServiceTimeAs",
+            "com.amazonaws.georoutes",
+            "WaypointOptimizationDriverOptions",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "TreatServiceTimeAs",
+        2,
+    )
+    .with_sensitive();
 static WAYPOINTOPTIMIZATIONDRIVEROPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationDriverOptions",

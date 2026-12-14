@@ -3,16 +3,16 @@ impl super::Client {
     /// Constructs a fluent builder for the [`UpdateIntegration`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`integration_id(impl Into<String>)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::integration_id) / [`set_integration_id(Option<String>)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::set_integration_id):<br>required: **true**<br><p>The unique identifier of the S3 integration to update.</p><br>
-    ///   - [`provider_configuration(UpdateProviderConfiguration)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::provider_configuration) / [`set_provider_configuration(Option<UpdateProviderConfiguration>)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::set_provider_configuration):<br>required: **true**<br>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.<br>
+    ///   - [`integration_id(impl Into<String>)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::integration_id) / [`set_integration_id(Option<String>)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::set_integration_id):<br>required: **true**<br><p>The identifier of the integration.</p><br>
+    ///   - [`provider_configuration(UpdateProviderConfiguration)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::provider_configuration) / [`set_provider_configuration(Option<UpdateProviderConfiguration>)`](crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::set_provider_configuration):<br>required: **true**<br><p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p><br>
     /// - On success, responds with [`UpdateIntegrationOutput`](crate::operation::update_integration::UpdateIntegrationOutput) with field(s):
     ///   - [`integration_id(String)`](crate::operation::update_integration::UpdateIntegrationOutput::integration_id): <p>Unique identifier of a Continuum integration.</p>
-    ///   - [`integration_arn(String)`](crate::operation::update_integration::UpdateIntegrationOutput::integration_arn): <p>ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.</p>
-    ///   - [`name(String)`](crate::operation::update_integration::UpdateIntegrationOutput::name): Caller-provided name of a Continuum integration.
-    ///   - [`integration_type(IntegrationType)`](crate::operation::update_integration::UpdateIntegrationOutput::integration_type): Provider type for a Continuum integration.
-    ///   - [`provider_details(Option<ProviderDetails>)`](crate::operation::update_integration::UpdateIntegrationOutput::provider_details): Provider-specific details for an integration. Exactly one member is present.
-    ///   - [`created_at(DateTime)`](crate::operation::update_integration::UpdateIntegrationOutput::created_at): <p>When the integration was created.</p>
-    ///   - [`updated_at(DateTime)`](crate::operation::update_integration::UpdateIntegrationOutput::updated_at): <p>When the integration was last updated.</p>
+    ///   - [`integration_arn(String)`](crate::operation::update_integration::UpdateIntegrationOutput::integration_arn): <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
+    ///   - [`name(String)`](crate::operation::update_integration::UpdateIntegrationOutput::name): <p>The name of the resource.</p>
+    ///   - [`integration_type(IntegrationType)`](crate::operation::update_integration::UpdateIntegrationOutput::integration_type): <p>The immutable provider type for the integration.</p>
+    ///   - [`provider_details(Option<ProviderDetails>)`](crate::operation::update_integration::UpdateIntegrationOutput::provider_details): <p>Provider-specific details for an integration. Only one member will be present.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::update_integration::UpdateIntegrationOutput::created_at): <p>The timestamp when the resource was created.</p>
+    ///   - [`updated_at(DateTime)`](crate::operation::update_integration::UpdateIntegrationOutput::updated_at): <p>The timestamp when the resource was last updated.</p>
     /// - On failure, responds with [`SdkError<UpdateIntegrationError>`](crate::operation::update_integration::UpdateIntegrationError)
     pub fn update_integration(&self) -> crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder {
         crate::operation::update_integration::builders::UpdateIntegrationFluentBuilder::new(self.handle.clone())

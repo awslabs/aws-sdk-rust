@@ -101,7 +101,8 @@ static UPDATEUSERSETTINGSINPUT_MEMBER_COOKIE_SYNCHRONIZATION_CONFIGURATION: ::aw
         ::aws_smithy_schema::ShapeType::Structure,
         "cookieSynchronizationConfiguration",
         9,
-    );
+    )
+    .with_sensitive();
 static UPDATEUSERSETTINGSINPUT_MEMBER_DEEP_LINK_ALLOWED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#UpdateUserSettingsInput$deepLinkAllowed",

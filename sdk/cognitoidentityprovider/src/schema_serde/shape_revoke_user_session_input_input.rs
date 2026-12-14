@@ -8,7 +8,8 @@ static REVOKEUSERSESSIONINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "AccessToken",
     0,
-);
+)
+.with_sensitive();
 static REVOKEUSERSESSIONINPUT_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#RevokeUserSessionInput$SessionId",

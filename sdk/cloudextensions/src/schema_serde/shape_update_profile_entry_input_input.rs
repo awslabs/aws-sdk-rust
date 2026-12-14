@@ -104,7 +104,8 @@ static UPDATEPROFILEENTRYINPUT_MEMBER_SETTINGS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Document,
     "settings",
     7,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEENTRYINPUT_MEMBER_APPROVE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudextensions#CapabilityPathList$member",

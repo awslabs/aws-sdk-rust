@@ -4,17 +4,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct StartIntegrationAuthorizationInput {
-    /// Provider to authorize.
+    /// <p>Provider to authorize.</p>
     pub provider_type: ::std::option::Option<crate::types::IntegrationAuthorizationProviderType>,
-    /// Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account.
+    /// <p>The name of the resource.</p>
     pub name: ::std::option::Option<::std::string::String>,
 }
 impl StartIntegrationAuthorizationInput {
-    /// Provider to authorize.
+    /// <p>Provider to authorize.</p>
     pub fn provider_type(&self) -> ::std::option::Option<&crate::types::IntegrationAuthorizationProviderType> {
         self.provider_type.as_ref()
     }
-    /// Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account.
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> ::std::option::Option<&str> {
         self.name.as_deref()
     }
@@ -34,32 +34,32 @@ pub struct StartIntegrationAuthorizationInputBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
 }
 impl StartIntegrationAuthorizationInputBuilder {
-    /// Provider to authorize.
+    /// <p>Provider to authorize.</p>
     /// This field is required.
     pub fn provider_type(mut self, input: crate::types::IntegrationAuthorizationProviderType) -> Self {
         self.provider_type = ::std::option::Option::Some(input);
         self
     }
-    /// Provider to authorize.
+    /// <p>Provider to authorize.</p>
     pub fn set_provider_type(mut self, input: ::std::option::Option<crate::types::IntegrationAuthorizationProviderType>) -> Self {
         self.provider_type = input;
         self
     }
-    /// Provider to authorize.
+    /// <p>Provider to authorize.</p>
     pub fn get_provider_type(&self) -> &::std::option::Option<crate::types::IntegrationAuthorizationProviderType> {
         &self.provider_type
     }
-    /// Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account.
+    /// <p>The name of the resource.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }

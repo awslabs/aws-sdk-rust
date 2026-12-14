@@ -8,7 +8,8 @@ static ISOLINESCOOTEROPTIONS_MEMBER_ENGINE_TYPE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "EngineType",
     0,
-);
+)
+.with_sensitive();
 static ISOLINESCOOTEROPTIONS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineScooterOptions$LicensePlate",
@@ -18,7 +19,8 @@ static ISOLINESCOOTEROPTIONS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "LicensePlate",
     1,
-);
+)
+.with_sensitive();
 static ISOLINESCOOTEROPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineScooterOptions$MaxSpeed",
@@ -28,7 +30,8 @@ static ISOLINESCOOTEROPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Double,
     "MaxSpeed",
     2,
-);
+)
+.with_sensitive();
 static ISOLINESCOOTEROPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineScooterOptions$Occupancy",
@@ -38,7 +41,8 @@ static ISOLINESCOOTEROPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Integer,
     "Occupancy",
     3,
-);
+)
+.with_sensitive();
 static ISOLINESCOOTEROPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineScooterOptions",

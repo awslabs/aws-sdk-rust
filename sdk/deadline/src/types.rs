@@ -257,6 +257,8 @@ pub use crate::types::_service_managed_ec2_fleet_configuration::ServiceManagedEc
 
 pub use crate::types::_queue_summary::QueueSummary;
 
+pub use crate::types::_multi_region_job_attachment_settings::MultiRegionJobAttachmentSettings;
+
 pub use crate::types::_posix_user::PosixUser;
 
 pub use crate::types::_windows_user::WindowsUser;
@@ -355,6 +357,8 @@ pub use crate::types::_persistent_volume_configuration::PersistentVolumeConfigur
 
 pub use crate::types::_service_managed_ec2_auto_scaling_configuration::ServiceManagedEc2AutoScalingConfiguration;
 
+pub use crate::types::_multi_region_configuration::MultiRegionConfiguration;
+
 pub use crate::types::_fleet_amount_capability::FleetAmountCapability;
 
 pub use crate::types::_fleet_attribute_capability::FleetAttributeCapability;
@@ -429,6 +433,10 @@ pub use crate::types::_accelerator_capabilities::AcceleratorCapabilities;
 
 pub use crate::types::_ec2_market_type::Ec2MarketType;
 
+pub use crate::types::_region_selection_configuration::RegionSelectionConfiguration;
+
+pub use crate::types::_regional_job_attachment_setting::RegionalJobAttachmentSetting;
+
 pub use crate::types::_scheduling_max_priority_override_always_schedule_first::SchedulingMaxPriorityOverrideAlwaysScheduleFirst;
 
 pub use crate::types::_scheduling_min_priority_override_always_schedule_last::SchedulingMinPriorityOverrideAlwaysScheduleLast;
@@ -468,6 +476,8 @@ pub use crate::types::_range_constraint::RangeConstraint;
 pub use crate::types::_accelerator_selection::AcceleratorSelection;
 
 pub use crate::types::_fleet_software_add_on_name::FleetSoftwareAddOnName;
+
+pub use crate::types::_region_configuration::RegionConfiguration;
 
 pub use crate::types::_assigned_environment_enter_session_action_definition::AssignedEnvironmentEnterSessionActionDefinition;
 
@@ -745,6 +755,10 @@ mod _metered_product_summary;
 
 mod _monitor_summary;
 
+mod _multi_region_configuration;
+
+mod _multi_region_job_attachment_settings;
+
 mod _parameter_filter_expression;
 
 mod _parameter_sort_expression;
@@ -784,6 +798,12 @@ mod _queue_status;
 mod _queue_summary;
 
 mod _range_constraint;
+
+mod _region_configuration;
+
+mod _region_selection_configuration;
+
+mod _regional_job_attachment_setting;
 
 mod _response_budget_action;
 

@@ -11,15 +11,15 @@ static AWSEC2LAUNCHTEMPLATEDATACAPACITYRESERVATIONSPECIFICATIONCAPACITYRESERVATI
     0,
 );
 static AWSEC2LAUNCHTEMPLATEDATACAPACITYRESERVATIONSPECIFICATIONCAPACITYRESERVATIONTARGETDETAILS_MEMBER_CAPACITY_RESERVATION_RESOURCE_GROUP_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-                            ::aws_smithy_schema::ShapeId::from_parts(
-                                "com.amazonaws.securityhub#AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails$CapacityReservationResourceGroupArn",
-                                "com.amazonaws.securityhub",
-                                "AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails",
-                            ),
-                            ::aws_smithy_schema::ShapeType::String,
-                            "CapacityReservationResourceGroupArn",
-                            1,
-                        );
+                ::aws_smithy_schema::ShapeId::from_parts(
+                    "com.amazonaws.securityhub#AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails$CapacityReservationResourceGroupArn",
+                    "com.amazonaws.securityhub",
+                    "AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails",
+                ),
+                ::aws_smithy_schema::ShapeType::String,
+                "CapacityReservationResourceGroupArn",
+                1,
+            );
 static AWSEC2LAUNCHTEMPLATEDATACAPACITYRESERVATIONSPECIFICATIONCAPACITYRESERVATIONTARGETDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_struct(
         ::aws_smithy_schema::ShapeId::from_parts(

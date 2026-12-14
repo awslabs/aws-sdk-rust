@@ -4,7 +4,8 @@ static GETENTITYRECORDSOUTPUT_MEMBER_RECORDS_MEMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Document,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GETENTITYRECORDSOUTPUT_MEMBER_RECORDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue.synthetic#GetEntityRecordsOutput$Records",
@@ -15,6 +16,7 @@ static GETENTITYRECORDSOUTPUT_MEMBER_RECORDS: ::aws_smithy_schema::Schema<'stati
     "Records",
     0,
 )
+.with_sensitive()
 .with_list_member(&GETENTITYRECORDSOUTPUT_MEMBER_RECORDS_MEMBER);
 static GETENTITYRECORDSOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

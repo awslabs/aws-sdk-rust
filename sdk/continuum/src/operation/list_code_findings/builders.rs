@@ -22,7 +22,7 @@ impl crate::operation::list_code_findings::builders::ListCodeFindingsInputBuilde
 }
 /// Fluent builder constructing a request to `ListCodeFindings`.
 ///
-/// Lists the findings in an environment in descending findingId order.
+/// <p>Lists the findings in an environment in descending findingId order.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListCodeFindingsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -115,17 +115,17 @@ impl ListCodeFindingsFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_code_findings::paginator::ListCodeFindingsPaginator {
         crate::operation::list_code_findings::paginator::ListCodeFindingsPaginator::new(self.handle, self.inner)
     }
-    /// The environment whose findings to list.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The environment whose findings to list.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The environment whose findings to list.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }

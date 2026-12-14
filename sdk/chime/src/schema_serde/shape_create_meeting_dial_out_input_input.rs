@@ -19,7 +19,8 @@ static CREATEMEETINGDIALOUTINPUT_MEMBER_FROM_PHONE_NUMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "FromPhoneNumber",
     1,
-);
+)
+.with_sensitive();
 static CREATEMEETINGDIALOUTINPUT_MEMBER_TO_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#CreateMeetingDialOutInput$ToPhoneNumber",
@@ -29,7 +30,8 @@ static CREATEMEETINGDIALOUTINPUT_MEMBER_TO_PHONE_NUMBER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "ToPhoneNumber",
     2,
-);
+)
+.with_sensitive();
 static CREATEMEETINGDIALOUTINPUT_MEMBER_JOIN_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#CreateMeetingDialOutInput$JoinToken",
@@ -39,7 +41,8 @@ static CREATEMEETINGDIALOUTINPUT_MEMBER_JOIN_TOKEN: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "JoinToken",
     3,
-);
+)
+.with_sensitive();
 static CREATEMEETINGDIALOUTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#CreateMeetingDialOutInput",

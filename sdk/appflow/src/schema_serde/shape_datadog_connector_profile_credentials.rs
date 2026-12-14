@@ -8,7 +8,8 @@ static DATADOGCONNECTORPROFILECREDENTIALS_MEMBER_API_KEY: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "apiKey",
     0,
-);
+)
+.with_sensitive();
 static DATADOGCONNECTORPROFILECREDENTIALS_MEMBER_APPLICATION_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#DatadogConnectorProfileCredentials$applicationKey",

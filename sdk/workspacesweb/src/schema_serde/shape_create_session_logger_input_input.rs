@@ -28,7 +28,8 @@ static CREATESESSIONLOGGERINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     2,
-);
+)
+.with_sensitive();
 static CREATESESSIONLOGGERINPUT_MEMBER_CUSTOMER_MANAGED_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#CreateSessionLoggerInput$customerManagedKey",
@@ -80,7 +81,8 @@ static CREATESESSIONLOGGERINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATESESSIONLOGGERINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#CreateSessionLoggerInput$tags",

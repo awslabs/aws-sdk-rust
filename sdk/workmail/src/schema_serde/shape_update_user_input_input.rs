@@ -38,7 +38,8 @@ static UPDATEUSERINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     3,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$FirstName",
@@ -48,7 +49,8 @@ static UPDATEUSERINPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     4,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$LastName",
@@ -58,7 +60,8 @@ static UPDATEUSERINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     5,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_HIDDEN_FROM_GLOBAL_ADDRESS_LIST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$HiddenFromGlobalAddressList",
@@ -78,7 +81,8 @@ static UPDATEUSERINPUT_MEMBER_INITIALS: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Initials",
     7,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_TELEPHONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$Telephone",
@@ -88,7 +92,8 @@ static UPDATEUSERINPUT_MEMBER_TELEPHONE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Telephone",
     8,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$Street",
@@ -98,7 +103,8 @@ static UPDATEUSERINPUT_MEMBER_STREET: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Street",
     9,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_JOB_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$JobTitle",
@@ -108,7 +114,8 @@ static UPDATEUSERINPUT_MEMBER_JOB_TITLE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "JobTitle",
     10,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$City",
@@ -118,7 +125,8 @@ static UPDATEUSERINPUT_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "City",
     11,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_COMPANY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$Company",
@@ -128,7 +136,8 @@ static UPDATEUSERINPUT_MEMBER_COMPANY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Company",
     12,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_ZIP_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$ZipCode",
@@ -138,7 +147,8 @@ static UPDATEUSERINPUT_MEMBER_ZIP_CODE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "ZipCode",
     13,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_DEPARTMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$Department",
@@ -148,7 +158,8 @@ static UPDATEUSERINPUT_MEMBER_DEPARTMENT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Department",
     14,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$Country",
@@ -158,7 +169,8 @@ static UPDATEUSERINPUT_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     15,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_OFFICE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$Office",
@@ -168,7 +180,8 @@ static UPDATEUSERINPUT_MEMBER_OFFICE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Office",
     16,
-);
+)
+.with_sensitive();
 static UPDATEUSERINPUT_MEMBER_IDENTITY_PROVIDER_USER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#UpdateUserInput$IdentityProviderUserId",

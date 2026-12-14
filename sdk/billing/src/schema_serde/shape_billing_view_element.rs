@@ -18,7 +18,8 @@ static BILLINGVIEWELEMENT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static BILLINGVIEWELEMENT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billing#BillingViewElement$description",
@@ -28,7 +29,8 @@ static BILLINGVIEWELEMENT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static BILLINGVIEWELEMENT_MEMBER_BILLING_VIEW_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billing#BillingViewElement$billingViewType",

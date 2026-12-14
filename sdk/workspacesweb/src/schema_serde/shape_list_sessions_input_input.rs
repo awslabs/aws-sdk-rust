@@ -20,7 +20,8 @@ static LISTSESSIONSINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> =
     "username",
     1,
 )
-.with_http_query("username");
+.with_http_query("username")
+.with_sensitive();
 static LISTSESSIONSINPUT_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#ListSessionsInput$sessionId",

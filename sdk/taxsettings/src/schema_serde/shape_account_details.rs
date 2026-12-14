@@ -18,7 +18,8 @@ static ACCOUNTDETAILS_MEMBER_TAX_REGISTRATION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Structure,
     "taxRegistration",
     1,
-);
+)
+.with_sensitive();
 static ACCOUNTDETAILS_MEMBER_TAX_INHERITANCE_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.taxsettings#AccountDetails$taxInheritanceDetails",
@@ -38,7 +39,8 @@ static ACCOUNTDETAILS_MEMBER_ACCOUNT_META_DATA: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "accountMetaData",
     3,
-);
+)
+.with_sensitive();
 static ACCOUNTDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.taxsettings#AccountDetails", "com.amazonaws.taxsettings", "AccountDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

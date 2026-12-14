@@ -149,6 +149,7 @@ static GETCAMPAIGNOUTPUT_MEMBER_SIGNALS_TO_COLLECT: ::aws_smithy_schema::Schema<
     "signalsToCollect",
     13,
 )
+.with_sensitive()
 .with_list_member(&GETCAMPAIGNOUTPUT_MEMBER_SIGNALS_TO_COLLECT_MEMBER);
 static GETCAMPAIGNOUTPUT_MEMBER_COLLECTION_SCHEME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -180,6 +181,7 @@ static GETCAMPAIGNOUTPUT_MEMBER_DATA_EXTRA_DIMENSIONS: ::aws_smithy_schema::Sche
     "dataExtraDimensions",
     15,
 )
+.with_sensitive()
 .with_list_member(&GETCAMPAIGNOUTPUT_MEMBER_DATA_EXTRA_DIMENSIONS_MEMBER);
 static GETCAMPAIGNOUTPUT_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -263,6 +265,7 @@ static GETCAMPAIGNOUTPUT_MEMBER_SIGNALS_TO_FETCH: ::aws_smithy_schema::Schema<'s
     "signalsToFetch",
     20,
 )
+.with_sensitive()
 .with_list_member(&GETCAMPAIGNOUTPUT_MEMBER_SIGNALS_TO_FETCH_MEMBER);
 static GETCAMPAIGNOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

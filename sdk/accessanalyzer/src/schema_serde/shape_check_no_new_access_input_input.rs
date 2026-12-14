@@ -8,7 +8,8 @@ static CHECKNONEWACCESSINPUT_MEMBER_NEW_POLICY_DOCUMENT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "newPolicyDocument",
     0,
-);
+)
+.with_sensitive();
 static CHECKNONEWACCESSINPUT_MEMBER_EXISTING_POLICY_DOCUMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.accessanalyzer.synthetic#CheckNoNewAccessInput$existingPolicyDocument",
@@ -18,7 +19,8 @@ static CHECKNONEWACCESSINPUT_MEMBER_EXISTING_POLICY_DOCUMENT: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "existingPolicyDocument",
     1,
-);
+)
+.with_sensitive();
 static CHECKNONEWACCESSINPUT_MEMBER_POLICY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.accessanalyzer.synthetic#CheckNoNewAccessInput$policyType",

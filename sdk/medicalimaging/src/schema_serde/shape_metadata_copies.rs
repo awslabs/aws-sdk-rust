@@ -8,7 +8,8 @@ static METADATACOPIES_MEMBER_COPIABLE_ATTRIBUTES: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "copiableAttributes",
     0,
-);
+)
+.with_sensitive();
 static METADATACOPIES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#MetadataCopies",

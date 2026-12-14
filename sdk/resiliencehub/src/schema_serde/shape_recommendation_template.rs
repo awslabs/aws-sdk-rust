@@ -163,6 +163,7 @@ static RECOMMENDATIONTEMPLATE_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> 
     "tags",
     12,
 )
+.with_sensitive()
 .with_map_members(&RECOMMENDATIONTEMPLATE_MEMBER_TAGS_KEY, &RECOMMENDATIONTEMPLATE_MEMBER_TAGS_VALUE);
 static RECOMMENDATIONTEMPLATE_MEMBER_NEEDS_REPLACEMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

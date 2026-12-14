@@ -18,7 +18,8 @@ static IMPORTCERTIFICATEINPUT_MEMBER_CERTIFICATE_PEM: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "CertificatePem",
     1,
-);
+)
+.with_sensitive();
 static IMPORTCERTIFICATEINPUT_MEMBER_CERTIFICATE_WALLET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice.synthetic#ImportCertificateInput$CertificateWallet",

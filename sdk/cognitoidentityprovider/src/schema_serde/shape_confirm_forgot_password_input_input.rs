@@ -8,7 +8,8 @@ static CONFIRMFORGOTPASSWORDINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static CONFIRMFORGOTPASSWORDINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmForgotPasswordInput$SecretHash",
@@ -18,7 +19,8 @@ static CONFIRMFORGOTPASSWORDINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "SecretHash",
     1,
-);
+)
+.with_sensitive();
 static CONFIRMFORGOTPASSWORDINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmForgotPasswordInput$Username",
@@ -28,7 +30,8 @@ static CONFIRMFORGOTPASSWORDINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     2,
-);
+)
+.with_sensitive();
 static CONFIRMFORGOTPASSWORDINPUT_MEMBER_CONFIRMATION_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmForgotPasswordInput$ConfirmationCode",
@@ -48,7 +51,8 @@ static CONFIRMFORGOTPASSWORDINPUT_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     4,
-);
+)
+.with_sensitive();
 static CONFIRMFORGOTPASSWORDINPUT_MEMBER_ANALYTICS_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmForgotPasswordInput$AnalyticsMetadata",
@@ -68,7 +72,8 @@ static CONFIRMFORGOTPASSWORDINPUT_MEMBER_USER_CONTEXT_DATA: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Structure,
     "UserContextData",
     6,
-);
+)
+.with_sensitive();
 static CONFIRMFORGOTPASSWORDINPUT_MEMBER_CLIENT_METADATA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ClientMetadataType$key",

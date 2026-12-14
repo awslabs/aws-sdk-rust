@@ -9,7 +9,8 @@ static LISTMANAGEDTHINGSINPUT_MEMBER_OWNER_FILTER: ::aws_smithy_schema::Schema<'
     "OwnerFilter",
     0,
 )
-.with_http_query("OwnerFilter");
+.with_http_query("OwnerFilter")
+.with_sensitive();
 static LISTMANAGEDTHINGSINPUT_MEMBER_CREDENTIAL_LOCKER_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#ListManagedThingsInput$CredentialLockerFilter",
@@ -76,7 +77,8 @@ static LISTMANAGEDTHINGSINPUT_MEMBER_CONNECTOR_DEVICE_ID_FILTER: ::aws_smithy_sc
     "ConnectorDeviceIdFilter",
     6,
 )
-.with_http_query("ConnectorDeviceIdFilter");
+.with_http_query("ConnectorDeviceIdFilter")
+.with_sensitive();
 static LISTMANAGEDTHINGSINPUT_MEMBER_SERIAL_NUMBER_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#ListManagedThingsInput$SerialNumberFilter",
@@ -87,7 +89,8 @@ static LISTMANAGEDTHINGSINPUT_MEMBER_SERIAL_NUMBER_FILTER: ::aws_smithy_schema::
     "SerialNumberFilter",
     7,
 )
-.with_http_query("SerialNumberFilter");
+.with_http_query("SerialNumberFilter")
+.with_sensitive();
 static LISTMANAGEDTHINGSINPUT_MEMBER_PROVISIONING_STATUS_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#ListManagedThingsInput$ProvisioningStatusFilter",

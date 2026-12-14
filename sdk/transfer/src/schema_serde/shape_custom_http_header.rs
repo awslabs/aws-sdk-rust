@@ -8,7 +8,8 @@ static CUSTOMHTTPHEADER_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Key",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMHTTPHEADER_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer#CustomHttpHeader$Value",
@@ -18,7 +19,8 @@ static CUSTOMHTTPHEADER_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     1,
-);
+)
+.with_sensitive();
 static CUSTOMHTTPHEADER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.transfer#CustomHttpHeader", "com.amazonaws.transfer", "CustomHttpHeader"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -18,7 +18,8 @@ static ADMINCONFIRMSIGNUPINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     1,
-);
+)
+.with_sensitive();
 static ADMINCONFIRMSIGNUPINPUT_MEMBER_CLIENT_METADATA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ClientMetadataType$key",

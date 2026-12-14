@@ -8,7 +8,8 @@ static ASSESSMENTMETADATA_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static ASSESSMENTMETADATA_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentMetadata$id",
@@ -28,7 +29,8 @@ static ASSESSMENTMETADATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static ASSESSMENTMETADATA_MEMBER_COMPLIANCE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentMetadata$complianceType",
@@ -38,7 +40,8 @@ static ASSESSMENTMETADATA_MEMBER_COMPLIANCE_TYPE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "complianceType",
     3,
-);
+)
+.with_sensitive();
 static ASSESSMENTMETADATA_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentMetadata$status",
@@ -58,7 +61,8 @@ static ASSESSMENTMETADATA_MEMBER_ASSESSMENT_REPORTS_DESTINATION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Structure,
     "assessmentReportsDestination",
     5,
-);
+)
+.with_sensitive();
 static ASSESSMENTMETADATA_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentMetadata$scope",
@@ -68,7 +72,8 @@ static ASSESSMENTMETADATA_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Structure,
     "scope",
     6,
-);
+)
+.with_sensitive();
 static ASSESSMENTMETADATA_MEMBER_ROLES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#Roles$member", "com.amazonaws.auditmanager", "Roles"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -85,6 +90,7 @@ static ASSESSMENTMETADATA_MEMBER_ROLES: ::aws_smithy_schema::Schema<'static> = :
     "roles",
     7,
 )
+.with_sensitive()
 .with_list_member(&ASSESSMENTMETADATA_MEMBER_ROLES_MEMBER);
 static ASSESSMENTMETADATA_MEMBER_DELEGATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -95,7 +101,8 @@ static ASSESSMENTMETADATA_MEMBER_DELEGATIONS_MEMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ASSESSMENTMETADATA_MEMBER_DELEGATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentMetadata$delegations",

@@ -58,7 +58,8 @@ static UPDATEBUSINESSPLANITEMINPUT_MEMBER_OWNER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Owner",
     5,
-);
+)
+.with_sensitive();
 static UPDATEBUSINESSPLANITEMINPUT_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount.synthetic#UpdateBusinessPlanItemInput$Location",
@@ -152,7 +153,8 @@ static UPDATEBUSINESSPLANITEMINPUT_MEMBER_DETAIL: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Document,
     "Detail",
     12,
-);
+)
+.with_sensitive();
 static UPDATEBUSINESSPLANITEMINPUT_MEMBER_PLAN_ITEM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount.synthetic#UpdateBusinessPlanItemInput$PlanItemId",

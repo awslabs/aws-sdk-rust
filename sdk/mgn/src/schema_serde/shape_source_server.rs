@@ -35,6 +35,7 @@ static SOURCESERVER_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "tags",
     3,
 )
+.with_sensitive()
 .with_map_members(&SOURCESERVER_MEMBER_TAGS_KEY, &SOURCESERVER_MEMBER_TAGS_VALUE);
 static SOURCESERVER_MEMBER_LAUNCHED_INSTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mgn#SourceServer$launchedInstance", "com.amazonaws.mgn", "SourceServer"),

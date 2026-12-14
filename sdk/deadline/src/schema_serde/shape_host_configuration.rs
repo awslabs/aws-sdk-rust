@@ -8,7 +8,8 @@ static HOSTCONFIGURATION_MEMBER_SCRIPT_BODY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "scriptBody",
     0,
-);
+)
+.with_sensitive();
 static HOSTCONFIGURATION_MEMBER_SCRIPT_TIMEOUT_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#HostConfiguration$scriptTimeoutSeconds",

@@ -14,7 +14,8 @@ static SPACEDETAILS_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static SPACEDETAILS_MEMBER_RESOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SpaceQuickSightResources$member",

@@ -18,7 +18,8 @@ static BASICAUTHCONNECTIONMETADATA_MEMBER_USERNAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     1,
-);
+)
+.with_sensitive();
 static BASICAUTHCONNECTIONMETADATA_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#BasicAuthConnectionMetadata$Password",
@@ -28,7 +29,8 @@ static BASICAUTHCONNECTIONMETADATA_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     2,
-);
+)
+.with_sensitive();
 static BASICAUTHCONNECTIONMETADATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#BasicAuthConnectionMetadata",

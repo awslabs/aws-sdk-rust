@@ -58,7 +58,8 @@ static REGISTEROIDCCONFIGOUTPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     5,
-);
+)
+.with_sensitive();
 static REGISTEROIDCCONFIGOUTPUT_MEMBER_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#RegisterOidcConfigOutput$secret",
@@ -68,7 +69,8 @@ static REGISTEROIDCCONFIGOUTPUT_MEMBER_SECRET: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "secret",
     6,
-);
+)
+.with_sensitive();
 static REGISTEROIDCCONFIGOUTPUT_MEMBER_REDIRECT_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#RegisterOidcConfigOutput$redirectUrl",

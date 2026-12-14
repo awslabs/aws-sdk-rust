@@ -18,7 +18,8 @@ static BUSINESSPLANHISTORYATTRIBUTECHANGE_MEMBER_OLD_VALUE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Document,
     "OldValue",
     1,
-);
+)
+.with_sensitive();
 static BUSINESSPLANHISTORYATTRIBUTECHANGE_MEMBER_NEW_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount#BusinessPlanHistoryAttributeChange$NewValue",
@@ -28,7 +29,8 @@ static BUSINESSPLANHISTORYATTRIBUTECHANGE_MEMBER_NEW_VALUE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Document,
     "NewValue",
     2,
-);
+)
+.with_sensitive();
 static BUSINESSPLANHISTORYATTRIBUTECHANGE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount#BusinessPlanHistoryAttributeChange",

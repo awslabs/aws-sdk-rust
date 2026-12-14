@@ -20,7 +20,8 @@ static INGESTENDPOINT_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::
     "Password",
     1,
 )
-.with_json_name("password");
+.with_json_name("password")
+.with_sensitive();
 static INGESTENDPOINT_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediapackage#IngestEndpoint$Url",
@@ -42,7 +43,8 @@ static INGESTENDPOINT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::
     "Username",
     3,
 )
-.with_json_name("username");
+.with_json_name("username")
+.with_sensitive();
 static INGESTENDPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediapackage#IngestEndpoint",

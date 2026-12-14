@@ -69,7 +69,8 @@ static LEADINTERACTION_MEMBER_BUSINESS_PROBLEM: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "BusinessProblem",
     6,
-);
+)
+.with_sensitive();
 static LEADINTERACTION_MEMBER_CONTACT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#LeadInteraction$Contact",

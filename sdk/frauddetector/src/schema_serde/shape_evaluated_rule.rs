@@ -28,7 +28,8 @@ static EVALUATEDRULE_MEMBER_EXPRESSION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "expression",
     2,
-);
+)
+.with_sensitive();
 static EVALUATEDRULE_MEMBER_EXPRESSION_WITH_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.frauddetector#EvaluatedRule$expressionWithValues",
@@ -38,7 +39,8 @@ static EVALUATEDRULE_MEMBER_EXPRESSION_WITH_VALUES: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "expressionWithValues",
     3,
-);
+)
+.with_sensitive();
 static EVALUATEDRULE_MEMBER_OUTCOMES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.frauddetector#ListOfStrings$member",

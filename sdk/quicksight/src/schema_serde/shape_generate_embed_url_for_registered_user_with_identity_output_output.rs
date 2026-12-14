@@ -9,7 +9,8 @@ static GENERATEEMBEDURLFORREGISTEREDUSERWITHIDENTITYOUTPUT_MEMBER_EMBED_URL: ::a
         ::aws_smithy_schema::ShapeType::String,
         "EmbedUrl",
         0,
-    );
+    )
+    .with_sensitive();
 static GENERATEEMBEDURLFORREGISTEREDUSERWITHIDENTITYOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

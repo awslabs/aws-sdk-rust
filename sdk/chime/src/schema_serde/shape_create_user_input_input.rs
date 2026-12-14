@@ -29,7 +29,8 @@ static CREATEUSERINPUT_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     2,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_USER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#CreateUserInput$UserType",

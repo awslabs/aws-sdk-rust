@@ -4,14 +4,14 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListAssociatedEnvironmentsOutput {
-    /// Summaries of the Environments associated with this Collector, ordered by environmentArn lexicographically ascending. Each summary has the same fields as a ListEnvironments item but uses an independent model shape. Empty when the Collector has no associations.
+    /// <p>The associated Environments.</p>
     pub associated_environments: ::std::vec::Vec<crate::types::AssociatedEnvironment>,
     /// Pagination token for the next page, if present.
     pub next_token: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl ListAssociatedEnvironmentsOutput {
-    /// Summaries of the Environments associated with this Collector, ordered by environmentArn lexicographically ascending. Each summary has the same fields as a ListEnvironments item but uses an independent model shape. Empty when the Collector has no associations.
+    /// <p>The associated Environments.</p>
     pub fn associated_environments(&self) -> &[crate::types::AssociatedEnvironment] {
         use std::ops::Deref;
         self.associated_environments.deref()
@@ -46,19 +46,19 @@ impl ListAssociatedEnvironmentsOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_associated_environments`](Self::set_associated_environments).
     ///
-    /// Summaries of the Environments associated with this Collector, ordered by environmentArn lexicographically ascending. Each summary has the same fields as a ListEnvironments item but uses an independent model shape. Empty when the Collector has no associations.
+    /// <p>The associated Environments.</p>
     pub fn associated_environments(mut self, input: crate::types::AssociatedEnvironment) -> Self {
         let mut v = self.associated_environments.unwrap_or_default();
         v.push(input);
         self.associated_environments = ::std::option::Option::Some(v);
         self
     }
-    /// Summaries of the Environments associated with this Collector, ordered by environmentArn lexicographically ascending. Each summary has the same fields as a ListEnvironments item but uses an independent model shape. Empty when the Collector has no associations.
+    /// <p>The associated Environments.</p>
     pub fn set_associated_environments(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AssociatedEnvironment>>) -> Self {
         self.associated_environments = input;
         self
     }
-    /// Summaries of the Environments associated with this Collector, ordered by environmentArn lexicographically ascending. Each summary has the same fields as a ListEnvironments item but uses an independent model shape. Empty when the Collector has no associations.
+    /// <p>The associated Environments.</p>
     pub fn get_associated_environments(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AssociatedEnvironment>> {
         &self.associated_environments
     }

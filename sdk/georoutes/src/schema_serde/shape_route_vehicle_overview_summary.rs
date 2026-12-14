@@ -8,7 +8,8 @@ static ROUTEVEHICLEOVERVIEWSUMMARY_MEMBER_BEST_CASE_DURATION: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Long,
     "BestCaseDuration",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEOVERVIEWSUMMARY_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleOverviewSummary$Distance",
@@ -18,7 +19,8 @@ static ROUTEVEHICLEOVERVIEWSUMMARY_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     1,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEOVERVIEWSUMMARY_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleOverviewSummary$Duration",
@@ -28,7 +30,8 @@ static ROUTEVEHICLEOVERVIEWSUMMARY_MEMBER_DURATION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     2,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEOVERVIEWSUMMARY_MEMBER_TYPICAL_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleOverviewSummary$TypicalDuration",
@@ -38,7 +41,8 @@ static ROUTEVEHICLEOVERVIEWSUMMARY_MEMBER_TYPICAL_DURATION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Long,
     "TypicalDuration",
     3,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEOVERVIEWSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleOverviewSummary",

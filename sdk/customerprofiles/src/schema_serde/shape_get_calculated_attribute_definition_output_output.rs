@@ -29,7 +29,8 @@ static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#GetCalculatedAttributeDefinitionOutput$CreatedAt",
@@ -59,7 +60,8 @@ static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_STATISTIC: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "Statistic",
     5,
-);
+)
+.with_sensitive();
 static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#GetCalculatedAttributeDefinitionOutput$Filter",
@@ -79,7 +81,8 @@ static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_CONDITIONS: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Structure,
     "Conditions",
     7,
-);
+)
+.with_sensitive();
 static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_ATTRIBUTE_DETAILS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -90,7 +93,8 @@ static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_ATTRIBUTE_DETAILS: ::aws_sm
         ::aws_smithy_schema::ShapeType::Structure,
         "AttributeDetails",
         8,
-    );
+    )
+    .with_sensitive();
 static GETCALCULATEDATTRIBUTEDEFINITIONOUTPUT_MEMBER_USE_HISTORICAL_DATA: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

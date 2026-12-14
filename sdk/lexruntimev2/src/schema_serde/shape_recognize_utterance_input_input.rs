@@ -53,7 +53,8 @@ static RECOGNIZEUTTERANCEINPUT_MEMBER_SESSION_STATE: ::aws_smithy_schema::Schema
     "sessionState",
     4,
 )
-.with_http_header("x-amz-lex-session-state");
+.with_http_header("x-amz-lex-session-state")
+.with_sensitive();
 static RECOGNIZEUTTERANCEINPUT_MEMBER_REQUEST_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimev2.synthetic#RecognizeUtteranceInput$requestAttributes",
@@ -64,7 +65,8 @@ static RECOGNIZEUTTERANCEINPUT_MEMBER_REQUEST_ATTRIBUTES: ::aws_smithy_schema::S
     "requestAttributes",
     5,
 )
-.with_http_header("x-amz-lex-request-attributes");
+.with_http_header("x-amz-lex-request-attributes")
+.with_sensitive();
 static RECOGNIZEUTTERANCEINPUT_MEMBER_REQUEST_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimev2.synthetic#RecognizeUtteranceInput$requestContentType",

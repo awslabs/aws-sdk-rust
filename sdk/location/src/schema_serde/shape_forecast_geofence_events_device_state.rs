@@ -15,6 +15,7 @@ static FORECASTGEOFENCEEVENTSDEVICESTATE_MEMBER_POSITION: ::aws_smithy_schema::S
     "Position",
     0,
 )
+.with_sensitive()
 .with_list_member(&FORECASTGEOFENCEEVENTSDEVICESTATE_MEMBER_POSITION_MEMBER);
 static FORECASTGEOFENCEEVENTSDEVICESTATE_MEMBER_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

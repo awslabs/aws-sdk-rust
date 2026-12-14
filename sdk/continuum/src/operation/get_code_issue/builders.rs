@@ -22,7 +22,7 @@ impl crate::operation::get_code_issue::builders::GetCodeIssueInputBuilder {
 }
 /// Fluent builder constructing a request to `GetCodeIssue`.
 ///
-/// Retrieves the current state and details of an issue.
+/// <p>Retrieves the current state and details of an issue.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetCodeIssueFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,31 +109,31 @@ impl GetCodeIssueFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// The unique identifier of the issue to retrieve.
+    /// <p>The identifier of the issue.</p>
     pub fn issue_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.issue_id(input.into());
         self
     }
-    /// The unique identifier of the issue to retrieve.
+    /// <p>The identifier of the issue.</p>
     pub fn set_issue_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_issue_id(input);
         self
     }
-    /// The unique identifier of the issue to retrieve.
+    /// <p>The identifier of the issue.</p>
     pub fn get_issue_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_issue_id()
     }

@@ -8,7 +8,8 @@ static CUSTOMLINEITEMVERSIONLISTELEMENT_MEMBER_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMLINEITEMVERSIONLISTELEMENT_MEMBER_CHARGE_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billingconductor#CustomLineItemVersionListElement$ChargeDetails",
@@ -38,7 +39,8 @@ static CUSTOMLINEITEMVERSIONLISTELEMENT_MEMBER_DESCRIPTION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     3,
-);
+)
+.with_sensitive();
 static CUSTOMLINEITEMVERSIONLISTELEMENT_MEMBER_PRODUCT_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billingconductor#CustomLineItemVersionListElement$ProductCode",

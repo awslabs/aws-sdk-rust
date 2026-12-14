@@ -60,7 +60,8 @@ static PROJECT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     3,
-);
+)
+.with_sensitive();
 static PROJECT_MEMBER_APN_PROGRAMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#ApnPrograms$member",
@@ -91,7 +92,8 @@ static PROJECT_MEMBER_CUSTOMER_BUSINESS_PROBLEM: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "CustomerBusinessProblem",
     5,
-);
+)
+.with_sensitive();
 static PROJECT_MEMBER_CUSTOMER_USE_CASE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Project$CustomerUseCase",
@@ -162,7 +164,8 @@ static PROJECT_MEMBER_OTHER_SOLUTION_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "OtherSolutionDescription",
     11,
-);
+)
+.with_sensitive();
 static PROJECT_MEMBER_ADDITIONAL_COMMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Project$AdditionalComments",

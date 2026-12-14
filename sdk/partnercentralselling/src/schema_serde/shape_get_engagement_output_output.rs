@@ -59,7 +59,8 @@ static GETENGAGEMENTOUTPUT_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "CreatedBy",
     5,
-);
+)
+.with_sensitive();
 static GETENGAGEMENTOUTPUT_MEMBER_MEMBER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#GetEngagementOutput$MemberCount",
@@ -90,7 +91,8 @@ static GETENGAGEMENTOUTPUT_MEMBER_MODIFIED_BY: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "ModifiedBy",
     8,
-);
+)
+.with_sensitive();
 static GETENGAGEMENTOUTPUT_MEMBER_CONTEXTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#EngagementContexts$member",

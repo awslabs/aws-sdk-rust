@@ -93,6 +93,7 @@ static NETWORKMIGRATIONEXECUTION_MEMBER_TAGS: ::aws_smithy_schema::Schema<'stati
     "tags",
     7,
 )
+.with_sensitive()
 .with_map_members(&NETWORKMIGRATIONEXECUTION_MEMBER_TAGS_KEY, &NETWORKMIGRATIONEXECUTION_MEMBER_TAGS_VALUE);
 static NETWORKMIGRATIONEXECUTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

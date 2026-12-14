@@ -20,7 +20,8 @@ static UPDATEBRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_sche
     "attributeName",
     1,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static UPDATEBRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTRIBUTE_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#UpdateBrandProfileAttributeInput$attributeValue",
@@ -30,7 +31,8 @@ static UPDATEBRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTRIBUTE_VALUE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "attributeValue",
     2,
-);
+)
+.with_sensitive();
 static UPDATEBRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTACHMENT_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#UpdateBrandProfileAttributeInput$attachmentBody",
@@ -50,7 +52,8 @@ static UPDATEBRANDPROFILEATTRIBUTEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static UPDATEBRANDPROFILEATTRIBUTEINPUT_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#UpdateBrandProfileAttributeInput$category",

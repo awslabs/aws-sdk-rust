@@ -38,7 +38,8 @@ static CREATEPACKAGEVERSIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static CREATEPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.iot#ResourceAttributes$key", "com.amazonaws.iot", "ResourceAttributes"),
     ::aws_smithy_schema::ShapeType::String,
@@ -61,6 +62,7 @@ static CREATEPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema
     "attributes",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES_KEY,
     &CREATEPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES_VALUE,

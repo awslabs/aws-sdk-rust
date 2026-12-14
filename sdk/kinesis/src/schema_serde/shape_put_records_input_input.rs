@@ -30,6 +30,17 @@ static PUTRECORDSINPUT_MEMBER_STREAM_NAME: ::aws_smithy_schema::Schema<'static> 
     "StreamName",
     1,
 );
+static PUTRECORDSINPUT_MEMBER_STREAM_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamARN".to_string()),
+        )])),
+    )));
+    map
+});
 static PUTRECORDSINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#PutRecordsInput$StreamARN",
@@ -39,7 +50,19 @@ static PUTRECORDSINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "StreamARN",
     2,
-);
+)
+.with_traits(&PUTRECORDSINPUT_MEMBER_STREAM_ARN_TRAITS);
+static PUTRECORDSINPUT_MEMBER_STREAM_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamId".to_string()),
+        )])),
+    )));
+    map
+});
 static PUTRECORDSINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#PutRecordsInput$StreamId",
@@ -49,7 +72,8 @@ static PUTRECORDSINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "StreamId",
     3,
-);
+)
+.with_traits(&PUTRECORDSINPUT_MEMBER_STREAM_ID_TRAITS);
 static PUTRECORDSINPUT_MEMBER_DRY_RUN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#PutRecordsInput$DryRun",

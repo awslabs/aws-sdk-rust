@@ -48,7 +48,8 @@ static GETDATAPRODUCTOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     4,
-);
+)
+.with_sensitive();
 static GETDATAPRODUCTOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetDataProductOutput$status",
@@ -68,7 +69,8 @@ static GETDATAPRODUCTOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     6,
-);
+)
+.with_sensitive();
 static GETDATAPRODUCTOUTPUT_MEMBER_GLOSSARY_TERMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GlossaryTerms$member", "com.amazonaws.datazone", "GlossaryTerms"),
     ::aws_smithy_schema::ShapeType::String,

@@ -8,7 +8,8 @@ static PROJECTDETAILS_MEMBER_BUSINESS_PROBLEM: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "BusinessProblem",
     0,
-);
+)
+.with_sensitive();
 static PROJECTDETAILS_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#ProjectDetails$Title",

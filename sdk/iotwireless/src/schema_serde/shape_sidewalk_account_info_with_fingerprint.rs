@@ -18,7 +18,8 @@ static SIDEWALKACCOUNTINFOWITHFINGERPRINT_MEMBER_FINGERPRINT: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "Fingerprint",
     1,
-);
+)
+.with_sensitive();
 static SIDEWALKACCOUNTINFOWITHFINGERPRINT_MEMBER_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotwireless#SidewalkAccountInfoWithFingerprint$Arn",

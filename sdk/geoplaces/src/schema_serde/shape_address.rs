@@ -4,7 +4,8 @@ static ADDRESS_MEMBER_LABEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Label",
     0,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Address$Country", "com.amazonaws.geoplaces", "Address"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -28,37 +29,43 @@ static ADDRESS_MEMBER_LOCALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Locality",
     4,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_DISTRICT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Address$District", "com.amazonaws.geoplaces", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "District",
     5,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_SUB_DISTRICT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Address$SubDistrict", "com.amazonaws.geoplaces", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "SubDistrict",
     6,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Address$PostalCode", "com.amazonaws.geoplaces", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     7,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_BLOCK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Address$Block", "com.amazonaws.geoplaces", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "Block",
     8,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_SUB_BLOCK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Address$SubBlock", "com.amazonaws.geoplaces", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "SubBlock",
     9,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_INTERSECTION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#IntersectionStreetList$member",
@@ -81,7 +88,8 @@ static ADDRESS_MEMBER_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Street",
     11,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_STREET_COMPONENTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#StreetComponentsList$member",
@@ -104,13 +112,15 @@ static ADDRESS_MEMBER_ADDRESS_NUMBER: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "AddressNumber",
     13,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_BUILDING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Address$Building", "com.amazonaws.geoplaces", "Address"),
     ::aws_smithy_schema::ShapeType::String,
     "Building",
     14,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_SECONDARY_ADDRESS_COMPONENTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SecondaryAddressComponentList$member",

@@ -4,7 +4,8 @@ static DOCUMENT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Blob,
     "Content",
     0,
-);
+)
+.with_sensitive();
 static DOCUMENT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.translate#Document$ContentType", "com.amazonaws.translate", "Document"),
     ::aws_smithy_schema::ShapeType::String,

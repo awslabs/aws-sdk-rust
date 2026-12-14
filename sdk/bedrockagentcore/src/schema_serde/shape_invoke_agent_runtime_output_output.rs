@@ -109,7 +109,8 @@ static INVOKEAGENTRUNTIMEOUTPUT_MEMBER_RESPONSE: ::aws_smithy_schema::Schema<'st
     9,
 )
 .with_http_payload()
-.with_streaming();
+.with_streaming()
+.with_sensitive();
 static INVOKEAGENTRUNTIMEOUTPUT_MEMBER_STATUS_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore.synthetic#InvokeAgentRuntimeOutput$statusCode",

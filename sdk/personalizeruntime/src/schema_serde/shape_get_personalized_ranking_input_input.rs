@@ -59,7 +59,8 @@ static GETPERSONALIZEDRANKINGINPUT_MEMBER_CONTEXT_VALUE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETPERSONALIZEDRANKINGINPUT_MEMBER_CONTEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeruntime.synthetic#GetPersonalizedRankingInput$context",
@@ -103,7 +104,8 @@ static GETPERSONALIZEDRANKINGINPUT_MEMBER_FILTER_VALUES_VALUE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETPERSONALIZEDRANKINGINPUT_MEMBER_FILTER_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeruntime.synthetic#GetPersonalizedRankingInput$filterValues",

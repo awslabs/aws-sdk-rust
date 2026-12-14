@@ -18,7 +18,8 @@ static DOCDBSETTINGS_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     1,
-);
+)
+.with_sensitive();
 static DOCDBSETTINGS_MEMBER_SERVER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#DocDbSettings$ServerName",

@@ -1,6 +1,7 @@
 {
   "name": "sso_credentials",
   "docs": "sso_credentials loads SSO credentials using a local SSO session",
+  "secrets": ["secret-access-token"],
   "result": {
     "Ok": {
       "access_key_id": "ASIARTESTID",

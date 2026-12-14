@@ -49,7 +49,8 @@ static ENGAGEMENTSUMMARY_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "CreatedBy",
     4,
-);
+)
+.with_sensitive();
 static ENGAGEMENTSUMMARY_MEMBER_MEMBER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#EngagementSummary$MemberCount",
@@ -80,7 +81,8 @@ static ENGAGEMENTSUMMARY_MEMBER_MODIFIED_BY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "ModifiedBy",
     7,
-);
+)
+.with_sensitive();
 static ENGAGEMENTSUMMARY_MEMBER_CONTEXT_TYPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#EngagementContextTypeList$member",

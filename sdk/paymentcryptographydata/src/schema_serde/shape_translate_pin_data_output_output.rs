@@ -8,7 +8,8 @@ static TRANSLATEPINDATAOUTPUT_MEMBER_PIN_BLOCK: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "PinBlock",
     0,
-);
+)
+.with_sensitive();
 static TRANSLATEPINDATAOUTPUT_MEMBER_KEY_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#TranslatePinDataOutput$KeyArn",
@@ -29,6 +30,17 @@ static TRANSLATEPINDATAOUTPUT_MEMBER_KEY_CHECK_VALUE: ::aws_smithy_schema::Schem
     "KeyCheckValue",
     2,
 );
+static TRANSLATEPINDATAOUTPUT_MEMBER_RANDOM_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata.synthetic#TranslatePinDataOutput$RandomValue",
+        "com.amazonaws.paymentcryptographydata.synthetic",
+        "TranslatePinDataOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RandomValue",
+    3,
+)
+.with_sensitive();
 static TRANSLATEPINDATAOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#TranslatePinDataOutput",
@@ -40,6 +52,7 @@ static TRANSLATEPINDATAOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &TRANSLATEPINDATAOUTPUT_MEMBER_PIN_BLOCK,
         &TRANSLATEPINDATAOUTPUT_MEMBER_KEY_ARN,
         &TRANSLATEPINDATAOUTPUT_MEMBER_KEY_CHECK_VALUE,
+        &TRANSLATEPINDATAOUTPUT_MEMBER_RANDOM_VALUE,
     ],
 )
 .with_original_name("TranslatePinDataOutput");
@@ -69,6 +82,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::transl
             let val = &self.key_check_value;
             ser.write_string(&TRANSLATEPINDATAOUTPUT_MEMBER_KEY_CHECK_VALUE, val)?;
         }
+        if let Some(ref val) = self.random_value {
+            ser.write_string(&TRANSLATEPINDATAOUTPUT_MEMBER_RANDOM_VALUE, val)?;
+        }
         Ok(())
     }
 }
@@ -94,6 +110,13 @@ impl crate::operation::translate_pin_data::builders::TranslatePinDataOutputBuild
                 }
                 Some(2) => {
                     self.key_check_value = Some(deser.read_string(member)?);
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.random_value = Some(deser.read_string(member)?);
+                    }
                 }
                 _ => {}
             }

@@ -16,13 +16,15 @@ static DOMAIN_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static DOMAIN_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.voiceid#Domain$Description", "com.amazonaws.voiceid", "Domain"),
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     3,
-);
+)
+.with_sensitive();
 static DOMAIN_MEMBER_DOMAIN_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.voiceid#Domain$DomainStatus", "com.amazonaws.voiceid", "Domain"),
     ::aws_smithy_schema::ShapeType::String,

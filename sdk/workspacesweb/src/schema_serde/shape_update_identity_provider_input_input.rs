@@ -19,7 +19,8 @@ static UPDATEIDENTITYPROVIDERINPUT_MEMBER_IDENTITY_PROVIDER_NAME: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "identityProviderName",
     1,
-);
+)
+.with_sensitive();
 static UPDATEIDENTITYPROVIDERINPUT_MEMBER_IDENTITY_PROVIDER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#UpdateIdentityProviderInput$identityProviderType",
@@ -62,6 +63,7 @@ static UPDATEIDENTITYPROVIDERINPUT_MEMBER_IDENTITY_PROVIDER_DETAILS: ::aws_smith
     "identityProviderDetails",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEIDENTITYPROVIDERINPUT_MEMBER_IDENTITY_PROVIDER_DETAILS_KEY,
     &UPDATEIDENTITYPROVIDERINPUT_MEMBER_IDENTITY_PROVIDER_DETAILS_VALUE,

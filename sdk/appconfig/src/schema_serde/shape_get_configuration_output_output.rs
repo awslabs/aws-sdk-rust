@@ -9,7 +9,8 @@ static GETCONFIGURATIONOUTPUT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'stati
     "Content",
     0,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static GETCONFIGURATIONOUTPUT_MEMBER_CONFIGURATION_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appconfig.synthetic#GetConfigurationOutput$ConfigurationVersion",

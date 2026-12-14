@@ -8,7 +8,8 @@ static ROUTETRANSITDEPARTURE_MEMBER_DELAY: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "Delay",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITDEPARTURE_MEMBER_PLACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitDeparture$Place",
@@ -28,7 +29,8 @@ static ROUTETRANSITDEPARTURE_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Status",
     2,
-);
+)
+.with_sensitive();
 static ROUTETRANSITDEPARTURE_MEMBER_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitDeparture$Time",
@@ -38,7 +40,8 @@ static ROUTETRANSITDEPARTURE_MEMBER_TIME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Time",
     3,
-);
+)
+.with_sensitive();
 static ROUTETRANSITDEPARTURE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitDeparture",

@@ -4,17 +4,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UpdateIntegrationInput {
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     pub integration_id: ::std::option::Option<::std::string::String>,
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     pub provider_configuration: ::std::option::Option<crate::types::UpdateProviderConfiguration>,
 }
 impl UpdateIntegrationInput {
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn integration_id(&self) -> ::std::option::Option<&str> {
         self.integration_id.as_deref()
     }
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     pub fn provider_configuration(&self) -> ::std::option::Option<&crate::types::UpdateProviderConfiguration> {
         self.provider_configuration.as_ref()
     }
@@ -34,33 +34,33 @@ pub struct UpdateIntegrationInputBuilder {
     pub(crate) provider_configuration: ::std::option::Option<crate::types::UpdateProviderConfiguration>,
 }
 impl UpdateIntegrationInputBuilder {
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     /// This field is required.
     pub fn integration_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.integration_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn set_integration_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.integration_id = input;
         self
     }
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn get_integration_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_id
     }
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     /// This field is required.
     pub fn provider_configuration(mut self, input: crate::types::UpdateProviderConfiguration) -> Self {
         self.provider_configuration = ::std::option::Option::Some(input);
         self
     }
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     pub fn set_provider_configuration(mut self, input: ::std::option::Option<crate::types::UpdateProviderConfiguration>) -> Self {
         self.provider_configuration = input;
         self
     }
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     pub fn get_provider_configuration(&self) -> &::std::option::Option<crate::types::UpdateProviderConfiguration> {
         &self.provider_configuration
     }

@@ -20,7 +20,8 @@ static UPDATECONNECTIONAPIKEYAUTHREQUESTPARAMETERS_MEMBER_API_KEY_VALUE: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "ApiKeyValue",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATECONNECTIONAPIKEYAUTHREQUESTPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudwatchevents#UpdateConnectionApiKeyAuthRequestParameters",

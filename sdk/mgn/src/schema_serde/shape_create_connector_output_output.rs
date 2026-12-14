@@ -61,6 +61,7 @@ static CREATECONNECTOROUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> =
     "tags",
     4,
 )
+.with_sensitive()
 .with_map_members(&CREATECONNECTOROUTPUT_MEMBER_TAGS_KEY, &CREATECONNECTOROUTPUT_MEMBER_TAGS_VALUE);
 static CREATECONNECTOROUTPUT_MEMBER_SSM_COMMAND_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

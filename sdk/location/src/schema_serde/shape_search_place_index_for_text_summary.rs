@@ -8,7 +8,8 @@ static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_TEXT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Text",
     0,
-);
+)
+.with_sensitive();
 static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_BIAS_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -25,6 +26,7 @@ static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_BIAS_POSITION: ::aws_smithy_schema:
     "BiasPosition",
     1,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_BIAS_POSITION_MEMBER);
 static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_B_BOX_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#BoundingBox$member", "com.amazonaws.location", "BoundingBox"),
@@ -42,6 +44,7 @@ static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_B_BOX: ::aws_smithy_schema::
     "FilterBBox",
     2,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_B_BOX_MEMBER);
 static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_COUNTRIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -52,7 +55,8 @@ static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_COUNTRIES_MEMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchPlaceIndexForTextSummary$FilterCountries",
@@ -90,6 +94,7 @@ static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_RESULT_B_BOX: ::aws_smithy_schema::
     "ResultBBox",
     5,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_RESULT_B_BOX_MEMBER);
 static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -111,16 +116,18 @@ static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_LANGUAGE: ::aws_smithy_schema::Sche
     "Language",
     7,
 );
-static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.location#FilterPlaceCategoryList$member",
-        "com.amazonaws.location",
-        "FilterPlaceCategoryList",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "member",
-    0,
-);
+static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.location#FilterPlaceCategoryList$member",
+            "com.amazonaws.location",
+            "FilterPlaceCategoryList",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "member",
+        0,
+    )
+    .with_sensitive();
 static SEARCHPLACEINDEXFORTEXTSUMMARY_MEMBER_FILTER_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchPlaceIndexForTextSummary$FilterCategories",

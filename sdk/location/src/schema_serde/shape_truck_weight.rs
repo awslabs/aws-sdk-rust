@@ -4,7 +4,8 @@ static TRUCKWEIGHT_MEMBER_TOTAL: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::Double,
     "Total",
     0,
-);
+)
+.with_sensitive();
 static TRUCKWEIGHT_MEMBER_UNIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#TruckWeight$Unit", "com.amazonaws.location", "TruckWeight"),
     ::aws_smithy_schema::ShapeType::String,

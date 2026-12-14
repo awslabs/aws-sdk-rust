@@ -11,6 +11,7 @@ static TRACKINGFILTERGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER: ::aws_smithy_schema:
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&TRACKINGFILTERGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER_MEMBER);
 static TRACKINGFILTERGEOMETRY_MEMBER_POLYGON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#LinearRings$member", "com.amazonaws.location", "LinearRings"),

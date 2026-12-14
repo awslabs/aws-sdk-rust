@@ -18,7 +18,8 @@ static UPDATEENVIRONMENTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static UPDATEENVIRONMENTINPUT_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#UpdateEnvironmentInput$spec",
@@ -29,7 +30,8 @@ static UPDATEENVIRONMENTINPUT_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> 
     "spec",
     2,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static UPDATEENVIRONMENTINPUT_MEMBER_TEMPLATE_MAJOR_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#UpdateEnvironmentInput$templateMajorVersion",

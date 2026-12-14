@@ -8,7 +8,8 @@ static ROUTEMATRIXAUTOCIRCLE_MEMBER_MARGIN: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Long,
     "Margin",
     0,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAUTOCIRCLE_MEMBER_MAX_RADIUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAutoCircle$MaxRadius",
@@ -18,7 +19,8 @@ static ROUTEMATRIXAUTOCIRCLE_MEMBER_MAX_RADIUS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Long,
     "MaxRadius",
     1,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAUTOCIRCLE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAutoCircle",

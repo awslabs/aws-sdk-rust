@@ -28,7 +28,8 @@ static IMPORTKEYCRYPTOGRAM_MEMBER_WRAPPED_KEY_CRYPTOGRAM: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "WrappedKeyCryptogram",
     2,
-);
+)
+.with_sensitive();
 static IMPORTKEYCRYPTOGRAM_MEMBER_IMPORT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptography#ImportKeyCryptogram$ImportToken",

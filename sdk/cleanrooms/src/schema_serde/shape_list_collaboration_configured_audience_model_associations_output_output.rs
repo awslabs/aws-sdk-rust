@@ -11,15 +11,15 @@ static LISTCOLLABORATIONCONFIGUREDAUDIENCEMODELASSOCIATIONSOUTPUT_MEMBER_COLLABO
     0,
 );
 static LISTCOLLABORATIONCONFIGUREDAUDIENCEMODELASSOCIATIONSOUTPUT_MEMBER_COLLABORATION_CONFIGURED_AUDIENCE_MODEL_ASSOCIATION_SUMMARIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-                            ::aws_smithy_schema::ShapeId::from_parts(
-                                "com.amazonaws.cleanrooms.synthetic#ListCollaborationConfiguredAudienceModelAssociationsOutput$collaborationConfiguredAudienceModelAssociationSummaries",
-                                "com.amazonaws.cleanrooms.synthetic",
-                                "ListCollaborationConfiguredAudienceModelAssociationsOutput",
-                            ),
-                            ::aws_smithy_schema::ShapeType::List,
-                            "collaborationConfiguredAudienceModelAssociationSummaries",
-                            0,
-                        )
+                ::aws_smithy_schema::ShapeId::from_parts(
+                    "com.amazonaws.cleanrooms.synthetic#ListCollaborationConfiguredAudienceModelAssociationsOutput$collaborationConfiguredAudienceModelAssociationSummaries",
+                    "com.amazonaws.cleanrooms.synthetic",
+                    "ListCollaborationConfiguredAudienceModelAssociationsOutput",
+                ),
+                ::aws_smithy_schema::ShapeType::List,
+                "collaborationConfiguredAudienceModelAssociationSummaries",
+                0,
+            )
     .with_list_member(&LISTCOLLABORATIONCONFIGUREDAUDIENCEMODELASSOCIATIONSOUTPUT_MEMBER_COLLABORATION_CONFIGURED_AUDIENCE_MODEL_ASSOCIATION_SUMMARIES_MEMBER);
 static LISTCOLLABORATIONCONFIGUREDAUDIENCEMODELASSOCIATIONSOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(

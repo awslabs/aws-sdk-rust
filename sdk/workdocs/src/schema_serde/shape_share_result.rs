@@ -42,7 +42,8 @@ static SHARERESULT_MEMBER_STATUS_MESSAGE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "StatusMessage",
     5,
-);
+)
+.with_sensitive();
 static SHARERESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workdocs#ShareResult", "com.amazonaws.workdocs", "ShareResult"),
     ::aws_smithy_schema::ShapeType::Structure,

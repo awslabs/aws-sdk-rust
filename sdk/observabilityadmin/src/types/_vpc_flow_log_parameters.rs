@@ -10,6 +10,9 @@ pub struct VpcFlowLogParameters {
     pub traffic_type: ::std::option::Option<::std::string::String>,
     /// <p>The maximum interval in seconds between the capture of flow log records.</p>
     pub max_aggregation_interval: ::std::option::Option<i32>,
+    /// <p>The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>${interface-tag}</code>, <code>${interface-tag-2}</code>, <code>${instance-tag}</code>, <code>${instance-tag-2}</code>, <code>${asg-tag}</code>, or <code>${asg-tag-2}</code>.</p>
+    /// <p>Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used.</p>
+    pub tag_field_specifications: ::std::option::Option<::std::vec::Vec<crate::types::VpcFlowLogTagFieldSpecification>>,
 }
 impl VpcFlowLogParameters {
     /// <p>The format in which VPC Flow Log entries should be logged.</p>
@@ -23,6 +26,13 @@ impl VpcFlowLogParameters {
     /// <p>The maximum interval in seconds between the capture of flow log records.</p>
     pub fn max_aggregation_interval(&self) -> ::std::option::Option<i32> {
         self.max_aggregation_interval
+    }
+    /// <p>The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>${interface-tag}</code>, <code>${interface-tag-2}</code>, <code>${instance-tag}</code>, <code>${instance-tag-2}</code>, <code>${asg-tag}</code>, or <code>${asg-tag-2}</code>.</p>
+    /// <p>Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.tag_field_specifications.is_none()`.
+    pub fn tag_field_specifications(&self) -> &[crate::types::VpcFlowLogTagFieldSpecification] {
+        self.tag_field_specifications.as_deref().unwrap_or_default()
     }
 }
 impl VpcFlowLogParameters {
@@ -39,6 +49,7 @@ pub struct VpcFlowLogParametersBuilder {
     pub(crate) log_format: ::std::option::Option<::std::string::String>,
     pub(crate) traffic_type: ::std::option::Option<::std::string::String>,
     pub(crate) max_aggregation_interval: ::std::option::Option<i32>,
+    pub(crate) tag_field_specifications: ::std::option::Option<::std::vec::Vec<crate::types::VpcFlowLogTagFieldSpecification>>,
 }
 impl VpcFlowLogParametersBuilder {
     /// <p>The format in which VPC Flow Log entries should be logged.</p>
@@ -83,12 +94,39 @@ impl VpcFlowLogParametersBuilder {
     pub fn get_max_aggregation_interval(&self) -> &::std::option::Option<i32> {
         &self.max_aggregation_interval
     }
+    /// Appends an item to `tag_field_specifications`.
+    ///
+    /// To override the contents of this collection use [`set_tag_field_specifications`](Self::set_tag_field_specifications).
+    ///
+    /// <p>The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>${interface-tag}</code>, <code>${interface-tag-2}</code>, <code>${instance-tag}</code>, <code>${instance-tag-2}</code>, <code>${asg-tag}</code>, or <code>${asg-tag-2}</code>.</p>
+    /// <p>Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used.</p>
+    pub fn tag_field_specifications(mut self, input: crate::types::VpcFlowLogTagFieldSpecification) -> Self {
+        let mut v = self.tag_field_specifications.unwrap_or_default();
+        v.push(input);
+        self.tag_field_specifications = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>${interface-tag}</code>, <code>${interface-tag-2}</code>, <code>${instance-tag}</code>, <code>${instance-tag-2}</code>, <code>${asg-tag}</code>, or <code>${asg-tag-2}</code>.</p>
+    /// <p>Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used.</p>
+    pub fn set_tag_field_specifications(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::VpcFlowLogTagFieldSpecification>>,
+    ) -> Self {
+        self.tag_field_specifications = input;
+        self
+    }
+    /// <p>The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>${interface-tag}</code>, <code>${interface-tag-2}</code>, <code>${instance-tag}</code>, <code>${instance-tag-2}</code>, <code>${asg-tag}</code>, or <code>${asg-tag-2}</code>.</p>
+    /// <p>Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used.</p>
+    pub fn get_tag_field_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::VpcFlowLogTagFieldSpecification>> {
+        &self.tag_field_specifications
+    }
     /// Consumes the builder and constructs a [`VpcFlowLogParameters`](crate::types::VpcFlowLogParameters).
     pub fn build(self) -> crate::types::VpcFlowLogParameters {
         crate::types::VpcFlowLogParameters {
             log_format: self.log_format,
             traffic_type: self.traffic_type,
             max_aggregation_interval: self.max_aggregation_interval,
+            tag_field_specifications: self.tag_field_specifications,
         }
     }
 }

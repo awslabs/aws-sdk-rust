@@ -38,7 +38,8 @@ static MEDIACAPTUREPIPELINE_MEMBER_SOURCE_ARN: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "SourceArn",
     3,
-);
+)
+.with_sensitive();
 static MEDIACAPTUREPIPELINE_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#MediaCapturePipeline$Status",
@@ -68,7 +69,8 @@ static MEDIACAPTUREPIPELINE_MEMBER_SINK_ARN: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "SinkArn",
     6,
-);
+)
+.with_sensitive();
 static MEDIACAPTUREPIPELINE_MEMBER_CREATED_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#MediaCapturePipeline$CreatedTimestamp",
@@ -120,7 +122,8 @@ static MEDIACAPTUREPIPELINE_MEMBER_SINK_IAM_ROLE_ARN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "SinkIamRoleArn",
     11,
-);
+)
+.with_sensitive();
 static MEDIACAPTUREPIPELINE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#MediaCapturePipeline",

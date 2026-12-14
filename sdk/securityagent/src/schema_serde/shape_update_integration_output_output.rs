@@ -28,7 +28,8 @@ static UPDATEINTEGRATIONOUTPUT_MEMBER_SECRET: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "secret",
     2,
-);
+)
+.with_sensitive();
 static UPDATEINTEGRATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent.synthetic#UpdateIntegrationOutput",

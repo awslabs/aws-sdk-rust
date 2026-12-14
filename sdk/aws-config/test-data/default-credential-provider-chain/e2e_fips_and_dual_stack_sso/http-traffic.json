@@ -8,7 +8,7 @@
             "uri": "https://portal.sso-fips.us-east-2.api.aws/federation/credentials?account_id=123456789&role_name=MySsoRole",
             "headers": {
               "x-amz-sso_bearer_token": [
-                "a-token"
+                "secret-access-token"
               ],
               "Host": [
                 "portal.sso-fips.us-east-2.api.aws"

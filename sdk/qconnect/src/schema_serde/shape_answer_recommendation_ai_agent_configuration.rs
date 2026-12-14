@@ -86,7 +86,8 @@ static ANSWERRECOMMENDATIONAIAGENTCONFIGURATION_MEMBER_SUGGESTED_MESSAGES_MEMBER
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static ANSWERRECOMMENDATIONAIAGENTCONFIGURATION_MEMBER_SUGGESTED_MESSAGES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

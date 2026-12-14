@@ -46,6 +46,7 @@ static IPACCESSSETTINGS_MEMBER_IP_RULES: ::aws_smithy_schema::Schema<'static> = 
     "ipRules",
     2,
 )
+.with_sensitive()
 .with_list_member(&IPACCESSSETTINGS_MEMBER_IP_RULES_MEMBER);
 static IPACCESSSETTINGS_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -56,7 +57,8 @@ static IPACCESSSETTINGS_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     3,
-);
+)
+.with_sensitive();
 static IPACCESSSETTINGS_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#IpAccessSettings$description",
@@ -66,7 +68,8 @@ static IPACCESSSETTINGS_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static IPACCESSSETTINGS_MEMBER_CREATION_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#IpAccessSettings$creationDate",

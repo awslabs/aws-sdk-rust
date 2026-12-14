@@ -8,7 +8,8 @@ static ROUTEFERRYAFTERTRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     0,
-);
+)
+.with_sensitive();
 static ROUTEFERRYAFTERTRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteFerryAfterTravelStep$Instruction",
@@ -18,7 +19,8 @@ static ROUTEFERRYAFTERTRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Instruction",
     1,
-);
+)
+.with_sensitive();
 static ROUTEFERRYAFTERTRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteFerryAfterTravelStep$Type",
@@ -28,7 +30,8 @@ static ROUTEFERRYAFTERTRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     2,
-);
+)
+.with_sensitive();
 static ROUTEFERRYAFTERTRAVELSTEP_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteFerryAfterTravelStep",

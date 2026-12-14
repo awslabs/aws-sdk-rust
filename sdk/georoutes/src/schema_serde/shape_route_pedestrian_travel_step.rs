@@ -28,7 +28,8 @@ static ROUTEPEDESTRIANTRAVELSTEP_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     2,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANTRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianTravelStep$Duration",
@@ -38,7 +39,8 @@ static ROUTEPEDESTRIANTRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     3,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANTRAVELSTEP_MEMBER_EXIT_NUMBER_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#LocalizedStringList$member",
@@ -79,7 +81,8 @@ static ROUTEPEDESTRIANTRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Instruction",
     6,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANTRAVELSTEP_MEMBER_KEEP_STEP_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianTravelStep$KeepStepDetails",
@@ -159,7 +162,8 @@ static ROUTEPEDESTRIANTRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     14,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANTRAVELSTEP_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianTravelStep",

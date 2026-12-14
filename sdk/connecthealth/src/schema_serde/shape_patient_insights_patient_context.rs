@@ -8,7 +8,8 @@ static PATIENTINSIGHTSPATIENTCONTEXT_MEMBER_PATIENT_ID: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "patientId",
     0,
-);
+)
+.with_sensitive();
 static PATIENTINSIGHTSPATIENTCONTEXT_MEMBER_DATE_OF_BIRTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#PatientInsightsPatientContext$dateOfBirth",
@@ -18,7 +19,8 @@ static PATIENTINSIGHTSPATIENTCONTEXT_MEMBER_DATE_OF_BIRTH: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "dateOfBirth",
     1,
-);
+)
+.with_sensitive();
 static PATIENTINSIGHTSPATIENTCONTEXT_MEMBER_PRONOUNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#PatientInsightsPatientContext$pronouns",
@@ -28,7 +30,8 @@ static PATIENTINSIGHTSPATIENTCONTEXT_MEMBER_PRONOUNS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "pronouns",
     2,
-);
+)
+.with_sensitive();
 static PATIENTINSIGHTSPATIENTCONTEXT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#PatientInsightsPatientContext",

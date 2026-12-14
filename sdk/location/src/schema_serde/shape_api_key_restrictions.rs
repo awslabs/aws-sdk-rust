@@ -46,7 +46,8 @@ static APIKEYRESTRICTIONS_MEMBER_ALLOW_REFERERS_MEMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static APIKEYRESTRICTIONS_MEMBER_ALLOW_REFERERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ApiKeyRestrictions$AllowReferers",

@@ -8,7 +8,8 @@ static SEARCHINPUT_MEMBER_QUERY_STRING: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "QueryString",
     0,
-);
+)
+.with_sensitive();
 static SEARCHINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resourceexplorer2.synthetic#SearchInput$MaxResults",

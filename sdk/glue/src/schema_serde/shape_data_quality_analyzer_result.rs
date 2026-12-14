@@ -18,7 +18,8 @@ static DATAQUALITYANALYZERRESULT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     1,
-);
+)
+.with_sensitive();
 static DATAQUALITYANALYZERRESULT_MEMBER_EVALUATION_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue#DataQualityAnalyzerResult$EvaluationMessage",
@@ -28,7 +29,8 @@ static DATAQUALITYANALYZERRESULT_MEMBER_EVALUATION_MESSAGE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "EvaluationMessage",
     2,
-);
+)
+.with_sensitive();
 static DATAQUALITYANALYZERRESULT_MEMBER_EVALUATED_METRICS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#EvaluatedMetricsMap$key", "com.amazonaws.glue", "EvaluatedMetricsMap"),
     ::aws_smithy_schema::ShapeType::String,
@@ -55,6 +57,7 @@ static DATAQUALITYANALYZERRESULT_MEMBER_EVALUATED_METRICS: ::aws_smithy_schema::
     "EvaluatedMetrics",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &DATAQUALITYANALYZERRESULT_MEMBER_EVALUATED_METRICS_KEY,
     &DATAQUALITYANALYZERRESULT_MEMBER_EVALUATED_METRICS_VALUE,
@@ -89,6 +92,7 @@ static DATAQUALITYANALYZERRESULT_MEMBER_EVALUATED_DISTRIBUTIONS: ::aws_smithy_sc
     "EvaluatedDistributions",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &DATAQUALITYANALYZERRESULT_MEMBER_EVALUATED_DISTRIBUTIONS_KEY,
     &DATAQUALITYANALYZERRESULT_MEMBER_EVALUATED_DISTRIBUTIONS_VALUE,

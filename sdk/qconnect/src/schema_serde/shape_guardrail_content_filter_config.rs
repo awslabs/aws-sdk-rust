@@ -8,7 +8,8 @@ static GUARDRAILCONTENTFILTERCONFIG_MEMBER_TYPE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "type",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTFILTERCONFIG_MEMBER_INPUT_STRENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailContentFilterConfig$inputStrength",
@@ -18,7 +19,8 @@ static GUARDRAILCONTENTFILTERCONFIG_MEMBER_INPUT_STRENGTH: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "inputStrength",
     1,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTFILTERCONFIG_MEMBER_OUTPUT_STRENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailContentFilterConfig$outputStrength",
@@ -28,7 +30,8 @@ static GUARDRAILCONTENTFILTERCONFIG_MEMBER_OUTPUT_STRENGTH: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "outputStrength",
     2,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTFILTERCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailContentFilterConfig",

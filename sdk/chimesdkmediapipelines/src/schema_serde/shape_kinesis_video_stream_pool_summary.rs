@@ -28,7 +28,8 @@ static KINESISVIDEOSTREAMPOOLSUMMARY_MEMBER_POOL_ARN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "PoolArn",
     2,
-);
+)
+.with_sensitive();
 static KINESISVIDEOSTREAMPOOLSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#KinesisVideoStreamPoolSummary",

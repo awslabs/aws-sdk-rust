@@ -52,7 +52,8 @@ static GETAUTOMATEDREASONINGPOLICYBUILDWORKFLOWOUTPUT_MEMBER_DOCUMENT_NAME: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "documentName",
         4,
-    );
+    )
+    .with_sensitive();
 static GETAUTOMATEDREASONINGPOLICYBUILDWORKFLOWOUTPUT_MEMBER_DOCUMENT_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -74,7 +75,8 @@ static GETAUTOMATEDREASONINGPOLICYBUILDWORKFLOWOUTPUT_MEMBER_DOCUMENT_DESCRIPTIO
         ::aws_smithy_schema::ShapeType::String,
         "documentDescription",
         6,
-    );
+    )
+    .with_sensitive();
 static GETAUTOMATEDREASONINGPOLICYBUILDWORKFLOWOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

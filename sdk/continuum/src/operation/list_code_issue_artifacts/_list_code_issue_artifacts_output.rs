@@ -4,14 +4,14 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListCodeIssueArtifactsOutput {
-    /// The artifacts attached to the issue, ordered by artifactId descending.
+    /// <p>The items.</p>
     pub items: ::std::vec::Vec<crate::types::IssueArtifactItem>,
     /// A pagination token to retrieve the next page of results. Absent when there are no more results.
     pub next_token: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl ListCodeIssueArtifactsOutput {
-    /// The artifacts attached to the issue, ordered by artifactId descending.
+    /// <p>The items.</p>
     pub fn items(&self) -> &[crate::types::IssueArtifactItem] {
         use std::ops::Deref;
         self.items.deref()
@@ -46,19 +46,19 @@ impl ListCodeIssueArtifactsOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_items`](Self::set_items).
     ///
-    /// The artifacts attached to the issue, ordered by artifactId descending.
+    /// <p>The items.</p>
     pub fn items(mut self, input: crate::types::IssueArtifactItem) -> Self {
         let mut v = self.items.unwrap_or_default();
         v.push(input);
         self.items = ::std::option::Option::Some(v);
         self
     }
-    /// The artifacts attached to the issue, ordered by artifactId descending.
+    /// <p>The items.</p>
     pub fn set_items(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::IssueArtifactItem>>) -> Self {
         self.items = input;
         self
     }
-    /// The artifacts attached to the issue, ordered by artifactId descending.
+    /// <p>The items.</p>
     pub fn get_items(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::IssueArtifactItem>> {
         &self.items
     }

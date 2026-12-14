@@ -10,16 +10,18 @@ static SELFMANAGEDACTIVEDIRECTORYCONFIGURATIONUPDATES_MEMBER_USER_NAME: ::aws_sm
         "UserName",
         0,
     );
-static SELFMANAGEDACTIVEDIRECTORYCONFIGURATIONUPDATES_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.fsx#SelfManagedActiveDirectoryConfigurationUpdates$Password",
-        "com.amazonaws.fsx",
-        "SelfManagedActiveDirectoryConfigurationUpdates",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "Password",
-    1,
-);
+static SELFMANAGEDACTIVEDIRECTORYCONFIGURATIONUPDATES_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.fsx#SelfManagedActiveDirectoryConfigurationUpdates$Password",
+            "com.amazonaws.fsx",
+            "SelfManagedActiveDirectoryConfigurationUpdates",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "Password",
+        1,
+    )
+    .with_sensitive();
 static SELFMANAGEDACTIVEDIRECTORYCONFIGURATIONUPDATES_MEMBER_DNS_IPS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.fsx#DnsIps$member", "com.amazonaws.fsx", "DnsIps"),

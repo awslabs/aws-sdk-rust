@@ -124,7 +124,8 @@ static UPDATEBRANCHINPUT_MEMBER_BASIC_AUTH_CREDENTIALS: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "basicAuthCredentials",
     9,
-);
+)
+.with_sensitive();
 static UPDATEBRANCHINPUT_MEMBER_ENABLE_BASIC_AUTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplify.synthetic#UpdateBranchInput$enableBasicAuth",
@@ -154,7 +155,8 @@ static UPDATEBRANCHINPUT_MEMBER_BUILD_SPEC: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "buildSpec",
     12,
-);
+)
+.with_sensitive();
 static UPDATEBRANCHINPUT_MEMBER_TTL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplify.synthetic#UpdateBranchInput$ttl",

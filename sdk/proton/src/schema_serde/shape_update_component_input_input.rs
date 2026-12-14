@@ -28,7 +28,8 @@ static UPDATECOMPONENTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static UPDATECOMPONENTINPUT_MEMBER_SERVICE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#UpdateComponentInput$serviceName",
@@ -59,7 +60,8 @@ static UPDATECOMPONENTINPUT_MEMBER_SERVICE_SPEC: ::aws_smithy_schema::Schema<'st
     "serviceSpec",
     5,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static UPDATECOMPONENTINPUT_MEMBER_TEMPLATE_FILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#UpdateComponentInput$templateFile",
@@ -70,7 +72,8 @@ static UPDATECOMPONENTINPUT_MEMBER_TEMPLATE_FILE: ::aws_smithy_schema::Schema<'s
     "templateFile",
     6,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static UPDATECOMPONENTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#UpdateComponentInput$clientToken",

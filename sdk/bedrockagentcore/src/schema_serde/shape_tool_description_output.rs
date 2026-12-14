@@ -18,7 +18,8 @@ static TOOLDESCRIPTIONOUTPUT_MEMBER_RECOMMENDED_TOOL_DESCRIPTION: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "recommendedToolDescription",
     1,
-);
+)
+.with_sensitive();
 static TOOLDESCRIPTIONOUTPUT_MEMBER_EXPLANATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#ToolDescriptionOutput$explanation",

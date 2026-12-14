@@ -18,7 +18,8 @@ static RERANKQUERY_MEMBER_TEXT_QUERY: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Structure,
     "textQuery",
     1,
-);
+)
+.with_sensitive();
 static RERANKQUERY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RerankQuery",

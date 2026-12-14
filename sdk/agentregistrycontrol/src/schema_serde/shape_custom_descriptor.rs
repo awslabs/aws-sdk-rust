@@ -8,7 +8,8 @@ static CUSTOMDESCRIPTOR_MEMBER_DATA: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "data",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMDESCRIPTOR_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#CustomDescriptor",

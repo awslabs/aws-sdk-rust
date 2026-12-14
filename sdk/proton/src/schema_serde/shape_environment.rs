@@ -10,7 +10,8 @@ static ENVIRONMENT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static ENVIRONMENT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#Environment$createdAt", "com.amazonaws.proton", "Environment"),
     ::aws_smithy_schema::ShapeType::Timestamp,
@@ -84,7 +85,8 @@ static ENVIRONMENT_MEMBER_DEPLOYMENT_STATUS_MESSAGE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "deploymentStatusMessage",
     10,
-);
+)
+.with_sensitive();
 static ENVIRONMENT_MEMBER_PROTON_SERVICE_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#Environment$protonServiceRoleArn",
@@ -121,7 +123,8 @@ static ENVIRONMENT_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "spec",
     14,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static ENVIRONMENT_MEMBER_PROVISIONING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#Environment$provisioning", "com.amazonaws.proton", "Environment"),
     ::aws_smithy_schema::ShapeType::String,

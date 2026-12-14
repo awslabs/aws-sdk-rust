@@ -9,7 +9,8 @@ static GETPLACEINPUT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::a
     "PlaceId",
     0,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETPLACEINPUT_MEMBER_ADDITIONAL_FEATURES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GetPlaceAdditionalFeatureList$member",
@@ -53,7 +54,8 @@ static GETPLACEINPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'static>
     "PoliticalView",
     3,
 )
-.with_http_query("political-view");
+.with_http_query("political-view")
+.with_sensitive();
 static GETPLACEINPUT_MEMBER_INTENDED_USE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#GetPlaceInput$IntendedUse",
@@ -75,7 +77,8 @@ static GETPLACEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "Key",
     5,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static GETPLACEINPUT_MEMBER_ADDRESS_NAMES_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#GetPlaceInput$AddressNamesMode",

@@ -23,7 +23,8 @@ static SAMPLETRAININGSESSIONWITHRESPONSESTREAMOUTPUT_MEMBER_BODY: ::aws_smithy_s
 )
 .with_http_payload()
 .with_media_type("text/event-stream")
-.with_streaming();
+.with_streaming()
+.with_sensitive();
 static SAMPLETRAININGSESSIONWITHRESPONSESTREAMOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakertrainingsessionruntime.synthetic#SampleTrainingSessionWithResponseStreamOutput",

@@ -58,7 +58,8 @@ static PLANOPTIONS_MEMBER_PLAN_PRICES_MEMBER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PLANOPTIONS_MEMBER_PLAN_PRICES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#PlanOptions$planPrices",
@@ -79,7 +80,8 @@ static PLANOPTIONS_MEMBER_PUBLISHED_PRICE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Structure,
     "publishedPrice",
     6,
-);
+)
+.with_sensitive();
 static PLANOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#PlanOptions",

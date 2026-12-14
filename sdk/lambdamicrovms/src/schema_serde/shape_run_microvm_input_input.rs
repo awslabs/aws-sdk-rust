@@ -110,7 +110,8 @@ static RUNMICROVMINPUT_MEMBER_RUN_HOOK_PAYLOAD: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "runHookPayload",
     8,
-);
+)
+.with_sensitive();
 static RUNMICROVMINPUT_MEMBER_MAXIMUM_DURATION_IN_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambdamicrovms.synthetic#RunMicrovmInput$maximumDurationInSeconds",

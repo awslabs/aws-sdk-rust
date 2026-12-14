@@ -38,7 +38,8 @@ static CREATETOKENWITHIAMINPUT_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "refreshToken",
     3,
-);
+)
+.with_sensitive();
 static CREATETOKENWITHIAMINPUT_MEMBER_ASSERTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenWithIAMInput$assertion",
@@ -48,7 +49,8 @@ static CREATETOKENWITHIAMINPUT_MEMBER_ASSERTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "assertion",
     4,
-);
+)
+.with_sensitive();
 static CREATETOKENWITHIAMINPUT_MEMBER_SCOPE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ssooidc#Scopes$member", "com.amazonaws.ssooidc", "Scopes"),
     ::aws_smithy_schema::ShapeType::String,
@@ -85,7 +87,8 @@ static CREATETOKENWITHIAMINPUT_MEMBER_SUBJECT_TOKEN: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "subjectToken",
     7,
-);
+)
+.with_sensitive();
 static CREATETOKENWITHIAMINPUT_MEMBER_SUBJECT_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenWithIAMInput$subjectTokenType",
@@ -115,7 +118,8 @@ static CREATETOKENWITHIAMINPUT_MEMBER_CODE_VERIFIER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "codeVerifier",
     10,
-);
+)
+.with_sensitive();
 static CREATETOKENWITHIAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenWithIAMInput",

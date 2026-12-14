@@ -18,7 +18,8 @@ static CREATEMANAGEDTHINGINPUT_MEMBER_OWNER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Owner",
     1,
-);
+)
+.with_sensitive();
 static CREATEMANAGEDTHINGINPUT_MEMBER_CREDENTIAL_LOCKER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateManagedThingInput$CredentialLockerId",
@@ -38,7 +39,8 @@ static CREATEMANAGEDTHINGINPUT_MEMBER_AUTHENTICATION_MATERIAL: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "AuthenticationMaterial",
     3,
-);
+)
+.with_sensitive();
 static CREATEMANAGEDTHINGINPUT_MEMBER_AUTHENTICATION_MATERIAL_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateManagedThingInput$AuthenticationMaterialType",
@@ -69,7 +71,8 @@ static CREATEMANAGEDTHINGINPUT_MEMBER_SERIAL_NUMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "SerialNumber",
     6,
-);
+)
+.with_sensitive();
 static CREATEMANAGEDTHINGINPUT_MEMBER_BRAND: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateManagedThingInput$Brand",
@@ -79,7 +82,8 @@ static CREATEMANAGEDTHINGINPUT_MEMBER_BRAND: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Brand",
     7,
-);
+)
+.with_sensitive();
 static CREATEMANAGEDTHINGINPUT_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateManagedThingInput$Model",
@@ -89,7 +93,8 @@ static CREATEMANAGEDTHINGINPUT_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Model",
     8,
-);
+)
+.with_sensitive();
 static CREATEMANAGEDTHINGINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateManagedThingInput$Name",
@@ -160,7 +165,8 @@ static CREATEMANAGEDTHINGINPUT_MEMBER_CLASSIFICATION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Classification",
     14,
-);
+)
+.with_sensitive();
 static CREATEMANAGEDTHINGINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#TagsMap$key",
@@ -191,6 +197,7 @@ static CREATEMANAGEDTHINGINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static>
     "Tags",
     15,
 )
+.with_sensitive()
 .with_map_members(&CREATEMANAGEDTHINGINPUT_MEMBER_TAGS_KEY, &CREATEMANAGEDTHINGINPUT_MEMBER_TAGS_VALUE);
 static CREATEMANAGEDTHINGINPUT_MEMBER_META_DATA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

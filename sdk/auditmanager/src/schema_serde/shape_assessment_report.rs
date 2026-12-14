@@ -28,7 +28,8 @@ static ASSESSMENTREPORT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static ASSESSMENTREPORT_MEMBER_AWS_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentReport$awsAccountId",
@@ -58,7 +59,8 @@ static ASSESSMENTREPORT_MEMBER_ASSESSMENT_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "assessmentName",
     5,
-);
+)
+.with_sensitive();
 static ASSESSMENTREPORT_MEMBER_AUTHOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentReport$author",
@@ -68,7 +70,8 @@ static ASSESSMENTREPORT_MEMBER_AUTHOR: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "author",
     6,
-);
+)
+.with_sensitive();
 static ASSESSMENTREPORT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#AssessmentReport$status",

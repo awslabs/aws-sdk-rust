@@ -118,7 +118,8 @@ static KNOWLEDGEBASESUMMARY_MEMBER_PRIMARY_OWNER_USERNAME: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryOwnerUsername",
     11,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASESUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#KnowledgeBaseSummary",

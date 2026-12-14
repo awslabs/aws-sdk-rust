@@ -70,6 +70,7 @@ static POSTTEXTOUTPUT_MEMBER_SLOTS: ::aws_smithy_schema::Schema<'static> = ::aws
     "slots",
     3,
 )
+.with_sensitive()
 .with_map_members(&POSTTEXTOUTPUT_MEMBER_SLOTS_KEY, &POSTTEXTOUTPUT_MEMBER_SLOTS_VALUE);
 static POSTTEXTOUTPUT_MEMBER_SESSION_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -101,6 +102,7 @@ static POSTTEXTOUTPUT_MEMBER_SESSION_ATTRIBUTES: ::aws_smithy_schema::Schema<'st
     "sessionAttributes",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &POSTTEXTOUTPUT_MEMBER_SESSION_ATTRIBUTES_KEY,
     &POSTTEXTOUTPUT_MEMBER_SESSION_ATTRIBUTES_VALUE,
@@ -114,7 +116,8 @@ static POSTTEXTOUTPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "message",
     5,
-);
+)
+.with_sensitive();
 static POSTTEXTOUTPUT_MEMBER_SENTIMENT_RESPONSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice.synthetic#PostTextOutput$sentimentResponse",
@@ -205,6 +208,7 @@ static POSTTEXTOUTPUT_MEMBER_ACTIVE_CONTEXTS: ::aws_smithy_schema::Schema<'stati
     "activeContexts",
     13,
 )
+.with_sensitive()
 .with_list_member(&POSTTEXTOUTPUT_MEMBER_ACTIVE_CONTEXTS_MEMBER);
 static POSTTEXTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

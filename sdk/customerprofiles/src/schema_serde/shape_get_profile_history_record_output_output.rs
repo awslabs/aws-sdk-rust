@@ -68,7 +68,8 @@ static GETPROFILEHISTORYRECORDOUTPUT_MEMBER_CONTENT: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Content",
     6,
-);
+)
+.with_sensitive();
 static GETPROFILEHISTORYRECORDOUTPUT_MEMBER_PERFORMED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#GetProfileHistoryRecordOutput$PerformedBy",

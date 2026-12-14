@@ -80,7 +80,8 @@ static GETFARMOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     7,
-);
+)
+.with_sensitive();
 static GETFARMOUTPUT_MEMBER_COST_SCALE_FACTOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline.synthetic#GetFarmOutput$costScaleFactor",

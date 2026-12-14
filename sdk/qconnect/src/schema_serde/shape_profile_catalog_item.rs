@@ -8,7 +8,8 @@ static PROFILECATALOGITEM_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "id",
     0,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$name",
@@ -18,7 +19,8 @@ static PROFILECATALOGITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$code",
@@ -28,7 +30,8 @@ static PROFILECATALOGITEM_MEMBER_CODE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "code",
     2,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$type",
@@ -38,7 +41,8 @@ static PROFILECATALOGITEM_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "type",
     3,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$category",
@@ -48,7 +52,8 @@ static PROFILECATALOGITEM_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "category",
     4,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$description",
@@ -58,7 +63,8 @@ static PROFILECATALOGITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_ADDITIONAL_INFORMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$additionalInformation",
@@ -68,7 +74,8 @@ static PROFILECATALOGITEM_MEMBER_ADDITIONAL_INFORMATION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "additionalInformation",
     6,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_IMAGE_LINK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$imageLink",
@@ -78,7 +85,8 @@ static PROFILECATALOGITEM_MEMBER_IMAGE_LINK: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "imageLink",
     7,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_LINK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$link",
@@ -88,7 +96,8 @@ static PROFILECATALOGITEM_MEMBER_LINK: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "link",
     8,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$createdAt",
@@ -98,7 +107,8 @@ static PROFILECATALOGITEM_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "createdAt",
     9,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$updatedAt",
@@ -108,7 +118,8 @@ static PROFILECATALOGITEM_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "updatedAt",
     10,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_PRICE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$price",
@@ -118,7 +129,8 @@ static PROFILECATALOGITEM_MEMBER_PRICE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "price",
     11,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItemAttributes$key",
@@ -138,7 +150,8 @@ static PROFILECATALOGITEM_MEMBER_ATTRIBUTES_VALUE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static PROFILECATALOGITEM_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ProfileCatalogItem$attributes",

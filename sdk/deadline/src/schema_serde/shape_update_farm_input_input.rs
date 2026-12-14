@@ -29,7 +29,8 @@ static UPDATEFARMINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static UPDATEFARMINPUT_MEMBER_COST_SCALE_FACTOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline.synthetic#UpdateFarmInput$costScaleFactor",

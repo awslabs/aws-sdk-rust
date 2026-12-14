@@ -28,7 +28,8 @@ static CREATEAPPLIANCEOUTPUT_MEMBER_IMAGE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Image",
     2,
-);
+)
+.with_sensitive();
 static CREATEAPPLIANCEOUTPUT_MEMBER_AWS_OVA_IMAGE_ROOT_CERTIFICATE_DOWNLOAD_URL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +40,8 @@ static CREATEAPPLIANCEOUTPUT_MEMBER_AWS_OVA_IMAGE_ROOT_CERTIFICATE_DOWNLOAD_URL:
         ::aws_smithy_schema::ShapeType::String,
         "AwsOvaImageRootCertificateDownloadUrl",
         3,
-    );
+    )
+    .with_sensitive();
 static CREATEAPPLIANCEOUTPUT_MEMBER_ACTIVATION_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal.synthetic#CreateApplianceOutput$ActivationToken",
@@ -49,7 +51,8 @@ static CREATEAPPLIANCEOUTPUT_MEMBER_ACTIVATION_TOKEN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "ActivationToken",
     4,
-);
+)
+.with_sensitive();
 static CREATEAPPLIANCEOUTPUT_MEMBER_ACTIVATION_TOKEN_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal.synthetic#CreateApplianceOutput$ActivationTokenExpiresAt",

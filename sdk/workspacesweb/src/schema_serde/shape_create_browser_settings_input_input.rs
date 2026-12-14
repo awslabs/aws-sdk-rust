@@ -4,7 +4,8 @@ static CREATEBROWSERSETTINGSINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEBROWSERSETTINGSINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#CreateBrowserSettingsInput$tags",
@@ -72,7 +73,8 @@ static CREATEBROWSERSETTINGSINPUT_MEMBER_BROWSER_POLICY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "browserPolicy",
     3,
-);
+)
+.with_sensitive();
 static CREATEBROWSERSETTINGSINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#CreateBrowserSettingsInput$clientToken",

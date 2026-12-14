@@ -8,7 +8,8 @@ static ROUTEMATRIXSCOOTEROPTIONS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "LicensePlate",
     0,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXSCOOTEROPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixScooterOptions$MaxSpeed",
@@ -18,7 +19,8 @@ static ROUTEMATRIXSCOOTEROPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Double,
     "MaxSpeed",
     1,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXSCOOTEROPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixScooterOptions$Occupancy",
@@ -28,7 +30,8 @@ static ROUTEMATRIXSCOOTEROPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Integer,
     "Occupancy",
     2,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXSCOOTEROPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixScooterOptions",

@@ -8,7 +8,8 @@ static ACTIONIDENTIFIER_MEMBER_ACTION_TYPE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "actionType",
     0,
-);
+)
+.with_sensitive();
 static ACTIONIDENTIFIER_MEMBER_ACTION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#ActionIdentifier$actionId",
@@ -18,7 +19,8 @@ static ACTIONIDENTIFIER_MEMBER_ACTION_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "actionId",
     1,
-);
+)
+.with_sensitive();
 static ACTIONIDENTIFIER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#ActionIdentifier",

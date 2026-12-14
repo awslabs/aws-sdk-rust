@@ -31,7 +31,8 @@ static UPDATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS_KEY: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static UPDATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#SMAUpdateCallArgumentsMap$value",
@@ -41,7 +42,8 @@ static UPDATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS_VALUE: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static UPDATESIPMEDIAAPPLICATIONCALLINPUT_MEMBER_ARGUMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#UpdateSipMediaApplicationCallInput$Arguments",

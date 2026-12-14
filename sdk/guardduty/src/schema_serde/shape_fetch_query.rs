@@ -40,7 +40,8 @@ static FETCHQUERY_MEMBER_INDICATOR: ::aws_smithy_schema::Schema<'static> = ::aws
     "Indicator",
     4,
 )
-.with_json_name("indicator");
+.with_json_name("indicator")
+.with_sensitive();
 static FETCHQUERY_MEMBER_INDICATOR_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.guardduty#FetchQuery$IndicatorType",

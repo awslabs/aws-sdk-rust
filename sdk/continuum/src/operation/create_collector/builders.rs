@@ -22,7 +22,7 @@ impl crate::operation::create_collector::builders::CreateCollectorInputBuilder {
 }
 /// Fluent builder constructing a request to `CreateCollector`.
 ///
-/// Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.
+/// <p>Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateCollectorFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,46 +109,65 @@ impl CreateCollectorFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// Source to collect. Defaults to AWS_COLLECTOR when omitted.
+    /// <p>The type.</p>
     pub fn r#type(mut self, input: crate::types::CollectorType) -> Self {
         self.inner = self.inner.r#type(input);
         self
     }
-    /// Source to collect. Defaults to AWS_COLLECTOR when omitted.
+    /// <p>The type.</p>
     pub fn set_type(mut self, input: ::std::option::Option<crate::types::CollectorType>) -> Self {
         self.inner = self.inner.set_type(input);
         self
     }
-    /// Source to collect. Defaults to AWS_COLLECTOR when omitted.
+    /// <p>The type.</p>
     pub fn get_type(&self) -> &::std::option::Option<crate::types::CollectorType> {
         self.inner.get_type()
     }
-    /// IAM role configuration used to collect Kubernetes cluster metadata. The authenticated caller must be allowed to pass its exact roleArn to Continuum.
+    /// <p>The kubernetes Cluster Role.</p>
     pub fn kubernetes_cluster_role(mut self, input: crate::types::KubernetesClusterRoleConfiguration) -> Self {
         self.inner = self.inner.kubernetes_cluster_role(input);
         self
     }
-    /// IAM role configuration used to collect Kubernetes cluster metadata. The authenticated caller must be allowed to pass its exact roleArn to Continuum.
+    /// <p>The kubernetes Cluster Role.</p>
     pub fn set_kubernetes_cluster_role(mut self, input: ::std::option::Option<crate::types::KubernetesClusterRoleConfiguration>) -> Self {
         self.inner = self.inner.set_kubernetes_cluster_role(input);
         self
     }
-    /// IAM role configuration used to collect Kubernetes cluster metadata. The authenticated caller must be allowed to pass its exact roleArn to Continuum.
+    /// <p>The kubernetes Cluster Role.</p>
     pub fn get_kubernetes_cluster_role(&self) -> &::std::option::Option<crate::types::KubernetesClusterRoleConfiguration> {
         self.inner.get_kubernetes_cluster_role()
     }
-    /// Caller-provided token that makes retried create requests return the original Collector rather than creating a duplicate.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Caller-provided token that makes retried create requests return the original Collector rather than creating a duplicate.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Caller-provided token that makes retried create requests return the original Collector rather than creating a duplicate.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
+    }
+    ///
+    /// Adds a key-value pair to `tags`.
+    ///
+    /// To override the contents of this collection use [`set_tags`](Self::set_tags).
+    ///
+    /// Tags to add to the Collector when it is created.
+    pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.tags(k.into(), v.into());
+        self
+    }
+    /// Tags to add to the Collector when it is created.
+    pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.inner = self.inner.set_tags(input);
+        self
+    }
+    /// Tags to add to the Collector when it is created.
+    pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.inner.get_tags()
     }
 }

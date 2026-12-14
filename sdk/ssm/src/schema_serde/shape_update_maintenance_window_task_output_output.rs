@@ -66,16 +66,18 @@ static UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_KEY: ::aws_smith
     "key",
     0,
 );
-static UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.ssm#MaintenanceWindowTaskParameters$value",
-        "com.amazonaws.ssm",
-        "MaintenanceWindowTaskParameters",
-    ),
-    ::aws_smithy_schema::ShapeType::Structure,
-    "value",
-    1,
-);
+static UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_VALUE: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.ssm#MaintenanceWindowTaskParameters$value",
+            "com.amazonaws.ssm",
+            "MaintenanceWindowTaskParameters",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "value",
+        1,
+    )
+    .with_sensitive();
 static UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#UpdateMaintenanceWindowTaskOutput$TaskParameters",
@@ -86,6 +88,7 @@ static UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS: ::aws_smithy_sc
     "TaskParameters",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_KEY,
     &UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_VALUE,
@@ -160,7 +163,8 @@ static UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     12,
-);
+)
+.with_sensitive();
 static UPDATEMAINTENANCEWINDOWTASKOUTPUT_MEMBER_CUTOFF_BEHAVIOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#UpdateMaintenanceWindowTaskOutput$CutoffBehavior",

@@ -80,7 +80,8 @@ static GETPOLICYENGINEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "description",
     7,
-);
+)
+.with_sensitive();
 static GETPOLICYENGINEOUTPUT_MEMBER_STATUS_REASONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#PolicyStatusReasons$member",

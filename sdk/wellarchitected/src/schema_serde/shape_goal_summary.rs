@@ -45,7 +45,8 @@ static GOALSUMMARY_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "title",
     3,
-);
+)
+.with_sensitive();
 static GOALSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#GoalSummary$description",
@@ -55,7 +56,8 @@ static GOALSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static GOALSUMMARY_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected#GoalSummary$createdBy",

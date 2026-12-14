@@ -8,7 +8,8 @@ static CREATEGUARDRAILINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CREATEGUARDRAILINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#CreateGuardrailInput$description",
@@ -18,7 +19,8 @@ static CREATEGUARDRAILINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEGUARDRAILINPUT_MEMBER_TOPIC_POLICY_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#CreateGuardrailInput$topicPolicyConfig",
@@ -99,7 +101,8 @@ static CREATEGUARDRAILINPUT_MEMBER_BLOCKED_INPUT_MESSAGING: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "blockedInputMessaging",
     9,
-);
+)
+.with_sensitive();
 static CREATEGUARDRAILINPUT_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#CreateGuardrailInput$blockedOutputsMessaging",
@@ -109,7 +112,8 @@ static CREATEGUARDRAILINPUT_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "blockedOutputsMessaging",
     10,
-);
+)
+.with_sensitive();
 static CREATEGUARDRAILINPUT_MEMBER_KMS_KEY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#CreateGuardrailInput$kmsKeyId",

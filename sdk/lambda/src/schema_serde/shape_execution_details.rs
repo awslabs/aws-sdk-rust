@@ -8,7 +8,8 @@ static EXECUTIONDETAILS_MEMBER_INPUT_PAYLOAD: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "InputPayload",
     0,
-);
+)
+.with_sensitive();
 static EXECUTIONDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#ExecutionDetails", "com.amazonaws.lambda", "ExecutionDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

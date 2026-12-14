@@ -15,6 +15,7 @@ static LISTSNAPSHOTBLOCKSOUTPUT_MEMBER_BLOCKS: ::aws_smithy_schema::Schema<'stat
     "Blocks",
     0,
 )
+.with_sensitive()
 .with_list_member(&LISTSNAPSHOTBLOCKSOUTPUT_MEMBER_BLOCKS_MEMBER);
 static LISTSNAPSHOTBLOCKSOUTPUT_MEMBER_EXPIRY_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

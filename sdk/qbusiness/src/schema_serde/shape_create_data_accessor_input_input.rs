@@ -60,7 +60,8 @@ static CREATEDATAACCESSORINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     4,
-);
+)
+.with_sensitive();
 static CREATEDATAACCESSORINPUT_MEMBER_AUTHENTICATION_DETAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qbusiness.synthetic#CreateDataAccessorInput$authenticationDetail",

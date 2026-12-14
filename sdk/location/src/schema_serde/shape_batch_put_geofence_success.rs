@@ -19,7 +19,8 @@ static BATCHPUTGEOFENCESUCCESS_MEMBER_CREATE_TIME: ::aws_smithy_schema::Schema<'
     "CreateTime",
     1,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static BATCHPUTGEOFENCESUCCESS_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#BatchPutGeofenceSuccess$UpdateTime",
@@ -30,7 +31,8 @@ static BATCHPUTGEOFENCESUCCESS_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'
     "UpdateTime",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static BATCHPUTGEOFENCESUCCESS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#BatchPutGeofenceSuccess",

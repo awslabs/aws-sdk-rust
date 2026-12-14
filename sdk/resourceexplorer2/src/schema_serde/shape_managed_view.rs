@@ -90,7 +90,8 @@ static MANAGEDVIEW_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Structure,
     "Filters",
     7,
-);
+)
+.with_sensitive();
 static MANAGEDVIEW_MEMBER_RESOURCE_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resourceexplorer2#ManagedView$ResourcePolicy",

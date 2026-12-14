@@ -1,6 +1,7 @@
 {
   "name": "sso_override_global_env_url",
   "docs": "sso_credentials loads SSO credentials with global endpoint URL override from environment",
+  "secrets": ["secret-access-token"],
   "result": {
     "Ok": {
       "access_key_id": "ASIARTESTID",

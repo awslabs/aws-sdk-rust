@@ -29,7 +29,8 @@ static CREATEUSERINPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     2,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#CreateUserInput$GivenName",
@@ -39,7 +40,8 @@ static CREATEUSERINPUT_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "GivenName",
     3,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#CreateUserInput$Surname",
@@ -49,7 +51,8 @@ static CREATEUSERINPUT_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Surname",
     4,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_OTHER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#Attributes$key",

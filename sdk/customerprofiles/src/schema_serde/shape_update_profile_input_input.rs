@@ -29,7 +29,8 @@ static UPDATEPROFILEINPUT_MEMBER_ADDITIONAL_INFORMATION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "AdditionalInformation",
     2,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_ACCOUNT_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$AccountNumber",
@@ -39,7 +40,8 @@ static UPDATEPROFILEINPUT_MEMBER_ACCOUNT_NUMBER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "AccountNumber",
     3,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_PARTY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$PartyType",
@@ -49,7 +51,8 @@ static UPDATEPROFILEINPUT_MEMBER_PARTY_TYPE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "PartyType",
     4,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_BUSINESS_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$BusinessName",
@@ -59,7 +62,8 @@ static UPDATEPROFILEINPUT_MEMBER_BUSINESS_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "BusinessName",
     5,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$FirstName",
@@ -69,7 +73,8 @@ static UPDATEPROFILEINPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     6,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_MIDDLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$MiddleName",
@@ -79,7 +84,8 @@ static UPDATEPROFILEINPUT_MEMBER_MIDDLE_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "MiddleName",
     7,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$LastName",
@@ -89,7 +95,8 @@ static UPDATEPROFILEINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     8,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_BIRTH_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$BirthDate",
@@ -99,7 +106,8 @@ static UPDATEPROFILEINPUT_MEMBER_BIRTH_DATE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "BirthDate",
     9,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_GENDER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$Gender",
@@ -109,7 +117,8 @@ static UPDATEPROFILEINPUT_MEMBER_GENDER: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Gender",
     10,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$PhoneNumber",
@@ -119,7 +128,8 @@ static UPDATEPROFILEINPUT_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "PhoneNumber",
     11,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_MOBILE_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$MobilePhoneNumber",
@@ -129,7 +139,8 @@ static UPDATEPROFILEINPUT_MEMBER_MOBILE_PHONE_NUMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "MobilePhoneNumber",
     12,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_HOME_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$HomePhoneNumber",
@@ -139,7 +150,8 @@ static UPDATEPROFILEINPUT_MEMBER_HOME_PHONE_NUMBER: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "HomePhoneNumber",
     13,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_BUSINESS_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$BusinessPhoneNumber",
@@ -149,7 +161,8 @@ static UPDATEPROFILEINPUT_MEMBER_BUSINESS_PHONE_NUMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "BusinessPhoneNumber",
     14,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$EmailAddress",
@@ -159,7 +172,8 @@ static UPDATEPROFILEINPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     15,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_PERSONAL_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$PersonalEmailAddress",
@@ -169,7 +183,8 @@ static UPDATEPROFILEINPUT_MEMBER_PERSONAL_EMAIL_ADDRESS: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "PersonalEmailAddress",
     16,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_BUSINESS_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$BusinessEmailAddress",
@@ -179,7 +194,8 @@ static UPDATEPROFILEINPUT_MEMBER_BUSINESS_EMAIL_ADDRESS: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "BusinessEmailAddress",
     17,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$Address",
@@ -189,7 +205,8 @@ static UPDATEPROFILEINPUT_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "Address",
     18,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_SHIPPING_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$ShippingAddress",
@@ -199,7 +216,8 @@ static UPDATEPROFILEINPUT_MEMBER_SHIPPING_ADDRESS: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "ShippingAddress",
     19,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_MAILING_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$MailingAddress",
@@ -209,7 +227,8 @@ static UPDATEPROFILEINPUT_MEMBER_MAILING_ADDRESS: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "MailingAddress",
     20,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_BILLING_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$BillingAddress",
@@ -219,7 +238,8 @@ static UPDATEPROFILEINPUT_MEMBER_BILLING_ADDRESS: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "BillingAddress",
     21,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#UpdateAttributes$key",
@@ -250,6 +270,7 @@ static UPDATEPROFILEINPUT_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<'static
     "Attributes",
     22,
 )
+.with_sensitive()
 .with_map_members(&UPDATEPROFILEINPUT_MEMBER_ATTRIBUTES_KEY, &UPDATEPROFILEINPUT_MEMBER_ATTRIBUTES_VALUE);
 static UPDATEPROFILEINPUT_MEMBER_PARTY_TYPE_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -260,7 +281,8 @@ static UPDATEPROFILEINPUT_MEMBER_PARTY_TYPE_STRING: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "PartyTypeString",
     23,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_GENDER_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$GenderString",
@@ -270,7 +292,8 @@ static UPDATEPROFILEINPUT_MEMBER_GENDER_STRING: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "GenderString",
     24,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_PROFILE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$ProfileType",
@@ -280,7 +303,8 @@ static UPDATEPROFILEINPUT_MEMBER_PROFILE_TYPE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "ProfileType",
     25,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_MEMBER_ENGAGEMENT_PREFERENCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput$EngagementPreferences",
@@ -290,7 +314,8 @@ static UPDATEPROFILEINPUT_MEMBER_ENGAGEMENT_PREFERENCES: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "EngagementPreferences",
     26,
-);
+)
+.with_sensitive();
 static UPDATEPROFILEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#UpdateProfileInput",

@@ -18,7 +18,8 @@ static LEADINVITATIONCUSTOMER_MEMBER_COMPANY_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "CompanyName",
     1,
-);
+)
+.with_sensitive();
 static LEADINVITATIONCUSTOMER_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#LeadInvitationCustomer$WebsiteUrl",
@@ -28,7 +29,8 @@ static LEADINVITATIONCUSTOMER_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "WebsiteUrl",
     2,
-);
+)
+.with_sensitive();
 static LEADINVITATIONCUSTOMER_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#LeadInvitationCustomer$CountryCode",
@@ -38,7 +40,8 @@ static LEADINVITATIONCUSTOMER_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "CountryCode",
     3,
-);
+)
+.with_sensitive();
 static LEADINVITATIONCUSTOMER_MEMBER_AWS_MATURITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#LeadInvitationCustomer$AwsMaturity",

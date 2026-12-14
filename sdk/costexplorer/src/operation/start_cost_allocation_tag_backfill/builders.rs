@@ -22,8 +22,7 @@ impl crate::operation::start_cost_allocation_tag_backfill::builders::StartCostAl
 }
 /// Fluent builder constructing a request to `StartCostAllocationTagBackfill`.
 ///
-/// <p>Request a cost allocation tag backfill. This will backfill the activation status (either <code>active</code> or <code>inactive</code>) for all tag keys from <code>para:BackfillFrom</code> up to the time this request is made.</p>
-/// <p>You can request a backfill once every 24 hours.</p>
+/// <p>Backfills the activation status (either <code>active</code> or <code>inactive</code>) of all tag keys from <code>BackfillFrom</code> up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a <code>BackfillLimitExceededException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct StartCostAllocationTagBackfillFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -110,17 +109,17 @@ impl StartCostAllocationTagBackfillFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     pub fn backfill_from(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.backfill_from(input.into());
         self
     }
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     pub fn set_backfill_from(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_backfill_from(input);
         self
     }
-    /// <p>The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+    /// <p>The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
     pub fn get_backfill_from(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_backfill_from()
     }

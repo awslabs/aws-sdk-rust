@@ -8,7 +8,8 @@ static NOTESDATADETAILS_MEMBER_COMPLETION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "completion",
     0,
-);
+)
+.with_sensitive();
 static NOTESDATADETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#NotesDataDetails", "com.amazonaws.qconnect", "NotesDataDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -23,7 +23,7 @@ impl crate::operation::verify_pin_data::builders::VerifyPinDataInputBuilder {
 /// Fluent builder constructing a request to `VerifyPinData`.
 ///
 /// <p>Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify PIN data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p>
-/// <p>This operation verifies PIN data for user payment card. A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then encrypts it using PIN Encryption Key (PEK) to create an <code>EncryptedPinBlock</code> for transmission from Amazon Web Services Payment Cryptography.</p>
+/// <p>A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming <code>EncryptedPinBlock</code>.</p>
 /// <p>For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p>
 /// <p><b>Cross-account use</b>: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p>
 /// <p><b>Related operations:</b></p>
@@ -209,17 +209,23 @@ impl VerifyPinDataFluentBuilder {
     pub fn get_pin_block_format(&self) -> &::std::option::Option<crate::types::PinBlockFormatForPinData> {
         self.inner.get_pin_block_format()
     }
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub fn pin_data_length(mut self, input: i32) -> Self {
         self.inner = self.inner.pin_data_length(input);
         self
     }
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub fn set_pin_data_length(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_pin_data_length(input);
         self
     }
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub fn get_pin_data_length(&self) -> &::std::option::Option<i32> {
         self.inner.get_pin_data_length()
     }

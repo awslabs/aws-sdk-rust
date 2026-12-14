@@ -8,7 +8,8 @@ static ENGAGEMENTSEARCHFILTERVALUE_MEMBER_STRINGVALUE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "StringValue",
     0,
-);
+)
+.with_sensitive();
 static ENGAGEMENTSEARCHFILTERVALUE_MEMBER_STRINGLISTVALUE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#EngagementSearchFilterValues$member",
@@ -18,7 +19,8 @@ static ENGAGEMENTSEARCHFILTERVALUE_MEMBER_STRINGLISTVALUE_MEMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ENGAGEMENTSEARCHFILTERVALUE_MEMBER_STRINGLISTVALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#EngagementSearchFilterValue$StringListValue",

@@ -28,7 +28,8 @@ static ACCOUNTASSOCIATIONSLISTELEMENT_MEMBER_ACCOUNT_NAME: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "AccountName",
     2,
-);
+)
+.with_sensitive();
 static ACCOUNTASSOCIATIONSLISTELEMENT_MEMBER_ACCOUNT_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billingconductor#AccountAssociationsListElement$AccountEmail",
@@ -38,7 +39,8 @@ static ACCOUNTASSOCIATIONSLISTELEMENT_MEMBER_ACCOUNT_EMAIL: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "AccountEmail",
     3,
-);
+)
+.with_sensitive();
 static ACCOUNTASSOCIATIONSLISTELEMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billingconductor#AccountAssociationsListElement",

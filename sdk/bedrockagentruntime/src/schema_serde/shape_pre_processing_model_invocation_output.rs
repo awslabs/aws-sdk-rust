@@ -18,7 +18,8 @@ static PREPROCESSINGMODELINVOCATIONOUTPUT_MEMBER_PARSED_RESPONSE: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::Structure,
     "parsedResponse",
     1,
-);
+)
+.with_sensitive();
 static PREPROCESSINGMODELINVOCATIONOUTPUT_MEMBER_RAW_RESPONSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#PreProcessingModelInvocationOutput$rawResponse",
@@ -28,7 +29,8 @@ static PREPROCESSINGMODELINVOCATIONOUTPUT_MEMBER_RAW_RESPONSE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Structure,
     "rawResponse",
     2,
-);
+)
+.with_sensitive();
 static PREPROCESSINGMODELINVOCATIONOUTPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#PreProcessingModelInvocationOutput$metadata",
@@ -38,7 +40,8 @@ static PREPROCESSINGMODELINVOCATIONOUTPUT_MEMBER_METADATA: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Structure,
     "metadata",
     3,
-);
+)
+.with_sensitive();
 static PREPROCESSINGMODELINVOCATIONOUTPUT_MEMBER_REASONING_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#PreProcessingModelInvocationOutput$reasoningContent",
@@ -48,7 +51,8 @@ static PREPROCESSINGMODELINVOCATIONOUTPUT_MEMBER_REASONING_CONTENT: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Union,
     "reasoningContent",
     4,
-);
+)
+.with_sensitive();
 static PREPROCESSINGMODELINVOCATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#PreProcessingModelInvocationOutput",

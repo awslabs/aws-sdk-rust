@@ -9,7 +9,8 @@ static GETEVALUATIONJOBINPUT_MEMBER_JOB_IDENTIFIER: ::aws_smithy_schema::Schema<
     "jobIdentifier",
     0,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETEVALUATIONJOBINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetEvaluationJobInput",

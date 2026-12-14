@@ -9,7 +9,8 @@ static AUTOMATEDREASONINGPOLICYADDRULEFROMNATURALLANGUAGEANNOTATION_MEMBER_NATUR
         ::aws_smithy_schema::ShapeType::String,
         "naturalLanguage",
         0,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYADDRULEFROMNATURALLANGUAGEANNOTATION_SCHEMA: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_struct(
         ::aws_smithy_schema::ShapeId::from_parts(

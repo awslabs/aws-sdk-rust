@@ -89,6 +89,7 @@ static CREATEDESTINATIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> 
     "Tags",
     6,
 )
+.with_sensitive()
 .with_map_members(&CREATEDESTINATIONINPUT_MEMBER_TAGS_KEY, &CREATEDESTINATIONINPUT_MEMBER_TAGS_VALUE);
 static CREATEDESTINATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

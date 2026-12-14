@@ -8,7 +8,8 @@ static GETTAXREGISTRATIONOUTPUT_MEMBER_TAX_REGISTRATION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "taxRegistration",
     0,
-);
+)
+.with_sensitive();
 static GETTAXREGISTRATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.taxsettings.synthetic#GetTaxRegistrationOutput",

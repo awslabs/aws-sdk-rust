@@ -89,6 +89,7 @@ static UPDATEWORKFLOWOUTPUT_MEMBER_WORKFLOW_INPUTS: ::aws_smithy_schema::Schema<
     "workflowInputs",
     6,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEWORKFLOWOUTPUT_MEMBER_WORKFLOW_INPUTS_KEY,
     &UPDATEWORKFLOWOUTPUT_MEMBER_WORKFLOW_INPUTS_VALUE,

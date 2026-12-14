@@ -18,7 +18,8 @@ static STRIPEPRIVYCONFIGURATIONINPUT_MEMBER_APP_SECRET: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "appSecret",
     1,
-);
+)
+.with_sensitive();
 static STRIPEPRIVYCONFIGURATIONINPUT_MEMBER_APP_SECRET_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#StripePrivyConfigurationInput$appSecretSource",
@@ -39,16 +40,18 @@ static STRIPEPRIVYCONFIGURATIONINPUT_MEMBER_APP_SECRET_CONFIG: ::aws_smithy_sche
     "appSecretConfig",
     3,
 );
-static STRIPEPRIVYCONFIGURATIONINPUT_MEMBER_AUTHORIZATION_PRIVATE_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.bedrockagentcorecontrol#StripePrivyConfigurationInput$authorizationPrivateKey",
-        "com.amazonaws.bedrockagentcorecontrol",
-        "StripePrivyConfigurationInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "authorizationPrivateKey",
-    4,
-);
+static STRIPEPRIVYCONFIGURATIONINPUT_MEMBER_AUTHORIZATION_PRIVATE_KEY: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagentcorecontrol#StripePrivyConfigurationInput$authorizationPrivateKey",
+            "com.amazonaws.bedrockagentcorecontrol",
+            "StripePrivyConfigurationInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "authorizationPrivateKey",
+        4,
+    )
+    .with_sensitive();
 static STRIPEPRIVYCONFIGURATIONINPUT_MEMBER_AUTHORIZATION_PRIVATE_KEY_SOURCE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

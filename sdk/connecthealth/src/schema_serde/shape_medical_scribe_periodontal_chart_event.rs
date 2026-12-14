@@ -18,7 +18,8 @@ static MEDICALSCRIBEPERIODONTALCHARTEVENT_MEMBER_TEETH_MEMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static MEDICALSCRIBEPERIODONTALCHARTEVENT_MEMBER_TEETH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalScribePeriodontalChartEvent$teeth",
@@ -39,7 +40,8 @@ static MEDICALSCRIBEPERIODONTALCHARTEVENT_MEMBER_REVIEW_ITEMS_MEMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static MEDICALSCRIBEPERIODONTALCHARTEVENT_MEMBER_REVIEW_ITEMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalScribePeriodontalChartEvent$reviewItems",

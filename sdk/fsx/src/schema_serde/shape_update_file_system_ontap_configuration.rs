@@ -30,7 +30,8 @@ static UPDATEFILESYSTEMONTAPCONFIGURATION_MEMBER_FSX_ADMIN_PASSWORD: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "FsxAdminPassword",
     2,
-);
+)
+.with_sensitive();
 static UPDATEFILESYSTEMONTAPCONFIGURATION_MEMBER_WEEKLY_MAINTENANCE_START_TIME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

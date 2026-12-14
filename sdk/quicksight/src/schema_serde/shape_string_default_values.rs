@@ -18,7 +18,8 @@ static STRINGDEFAULTVALUES_MEMBER_STATIC_VALUES_MEMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static STRINGDEFAULTVALUES_MEMBER_STATIC_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#StringDefaultValues$StaticValues",

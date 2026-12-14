@@ -28,7 +28,8 @@ static GETRESOURCESNAPSHOTOUTPUT_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "CreatedBy",
     2,
-);
+)
+.with_sensitive();
 static GETRESOURCESNAPSHOTOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#GetResourceSnapshotOutput$CreatedAt",
@@ -101,16 +102,18 @@ static GETRESOURCESNAPSHOTOUTPUT_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'st
     "Payload",
     9,
 );
-static GETRESOURCESNAPSHOTOUTPUT_MEMBER_TARGET_MEMBER_ACCOUNTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.partnercentralselling#AwsAccountIdOrAliasList$member",
-        "com.amazonaws.partnercentralselling",
-        "AwsAccountIdOrAliasList",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "member",
-    0,
-);
+static GETRESOURCESNAPSHOTOUTPUT_MEMBER_TARGET_MEMBER_ACCOUNTS_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.partnercentralselling#AwsAccountIdOrAliasList$member",
+            "com.amazonaws.partnercentralselling",
+            "AwsAccountIdOrAliasList",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "member",
+        0,
+    )
+    .with_sensitive();
 static GETRESOURCESNAPSHOTOUTPUT_MEMBER_TARGET_MEMBER_ACCOUNTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#GetResourceSnapshotOutput$TargetMemberAccounts",

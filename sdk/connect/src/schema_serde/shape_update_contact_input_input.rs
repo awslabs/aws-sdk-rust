@@ -30,7 +30,8 @@ static UPDATECONTACTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static UPDATECONTACTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateContactInput$Description",
@@ -40,7 +41,8 @@ static UPDATECONTACTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     3,
-);
+)
+.with_sensitive();
 static UPDATECONTACTINPUT_MEMBER_REFERENCES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#ContactReferences$key",

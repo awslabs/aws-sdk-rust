@@ -79,6 +79,16 @@ pub(crate) fn reflens_list_hosted_zones_output_output_next_marker(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_hosted_zones_by_vpc_output_output_next_token(
+    input: &crate::operation::list_hosted_zones_by_vpc::ListHostedZonesByVpcOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_query_logging_configs_output_output_next_token(
     input: &crate::operation::list_query_logging_configs::ListQueryLoggingConfigsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -162,6 +172,13 @@ pub(crate) fn lens_list_hosted_zones_output_output_hosted_zones(
     input: crate::operation::list_hosted_zones::ListHostedZonesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::HostedZone>> {
     let input = input.hosted_zones;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_hosted_zones_by_vpc_output_output_hosted_zone_summaries(
+    input: crate::operation::list_hosted_zones_by_vpc::ListHostedZonesByVpcOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::HostedZoneSummary>> {
+    let input = input.hosted_zone_summaries;
     ::std::option::Option::Some(input)
 }
 

@@ -59,7 +59,8 @@ static DESCRIBEGATEWAYINFORMATIONOUTPUT_MEMBER_GATEWAY_NETWORK_INTERFACES_MEMBER
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static DESCRIBEGATEWAYINFORMATIONOUTPUT_MEMBER_GATEWAY_NETWORK_INTERFACES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

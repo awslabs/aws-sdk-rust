@@ -38,7 +38,8 @@ static GUARDRAILCONTENTFILTER_MEMBER_INPUT_MODALITIES_MEMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTFILTER_MEMBER_INPUT_MODALITIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailContentFilter$inputModalities",
@@ -59,7 +60,8 @@ static GUARDRAILCONTENTFILTER_MEMBER_OUTPUT_MODALITIES_MEMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTFILTER_MEMBER_OUTPUT_MODALITIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailContentFilter$outputModalities",
@@ -80,7 +82,8 @@ static GUARDRAILCONTENTFILTER_MEMBER_INPUT_ACTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "inputAction",
     5,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTFILTER_MEMBER_OUTPUT_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailContentFilter$outputAction",
@@ -90,7 +93,8 @@ static GUARDRAILCONTENTFILTER_MEMBER_OUTPUT_ACTION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "outputAction",
     6,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTFILTER_MEMBER_INPUT_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailContentFilter$inputEnabled",

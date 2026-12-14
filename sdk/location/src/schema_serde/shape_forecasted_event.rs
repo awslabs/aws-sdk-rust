@@ -59,7 +59,8 @@ static FORECASTEDEVENT_MEMBER_FORECASTED_BREACH_TIME: ::aws_smithy_schema::Schem
     "ForecastedBreachTime",
     5,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static FORECASTEDEVENT_MEMBER_GEOFENCE_PROPERTIES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#PropertyMap$key", "com.amazonaws.location", "PropertyMap"),
     ::aws_smithy_schema::ShapeType::String,
@@ -82,6 +83,7 @@ static FORECASTEDEVENT_MEMBER_GEOFENCE_PROPERTIES: ::aws_smithy_schema::Schema<'
     "GeofenceProperties",
     6,
 )
+.with_sensitive()
 .with_map_members(
     &FORECASTEDEVENT_MEMBER_GEOFENCE_PROPERTIES_KEY,
     &FORECASTEDEVENT_MEMBER_GEOFENCE_PROPERTIES_VALUE,

@@ -82,6 +82,7 @@ static LAUNCHCONFIGURATIONTEMPLATE_MEMBER_TAGS: ::aws_smithy_schema::Schema<'sta
     "tags",
     6,
 )
+.with_sensitive()
 .with_map_members(
     &LAUNCHCONFIGURATIONTEMPLATE_MEMBER_TAGS_KEY,
     &LAUNCHCONFIGURATIONTEMPLATE_MEMBER_TAGS_VALUE,

@@ -21,16 +21,18 @@ static LISTCHANNELSMODERATEDBYAPPINSTANCEUSEROUTPUT_MEMBER_CHANNELS: ::aws_smith
     0,
 )
 .with_list_member(&LISTCHANNELSMODERATEDBYAPPINSTANCEUSEROUTPUT_MEMBER_CHANNELS_MEMBER);
-static LISTCHANNELSMODERATEDBYAPPINSTANCEUSEROUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.chimesdkmessaging.synthetic#ListChannelsModeratedByAppInstanceUserOutput$NextToken",
-        "com.amazonaws.chimesdkmessaging.synthetic",
-        "ListChannelsModeratedByAppInstanceUserOutput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "NextToken",
-    1,
-);
+static LISTCHANNELSMODERATEDBYAPPINSTANCEUSEROUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.chimesdkmessaging.synthetic#ListChannelsModeratedByAppInstanceUserOutput$NextToken",
+            "com.amazonaws.chimesdkmessaging.synthetic",
+            "ListChannelsModeratedByAppInstanceUserOutput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "NextToken",
+        1,
+    )
+    .with_sensitive();
 static LISTCHANNELSMODERATEDBYAPPINSTANCEUSEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#ListChannelsModeratedByAppInstanceUserOutput",

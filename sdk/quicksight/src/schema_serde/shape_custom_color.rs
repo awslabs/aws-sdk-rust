@@ -8,7 +8,8 @@ static CUSTOMCOLOR_MEMBER_FIELD_VALUE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "FieldValue",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMCOLOR_MEMBER_COLOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#CustomColor$Color", "com.amazonaws.quicksight", "CustomColor"),
     ::aws_smithy_schema::ShapeType::String,

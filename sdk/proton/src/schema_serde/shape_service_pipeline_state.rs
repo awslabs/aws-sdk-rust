@@ -9,7 +9,8 @@ static SERVICEPIPELINESTATE_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> = 
     "spec",
     0,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static SERVICEPIPELINESTATE_MEMBER_TEMPLATE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServicePipelineState$templateName",

@@ -4,19 +4,25 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreateEnvironmentInput {
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub name: ::std::option::Option<::std::string::String>,
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub configuration: ::std::option::Option<crate::types::CreateEnvironmentConfiguration>,
+    /// Tags to add to the environment when it is created.
+    pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
 impl CreateEnvironmentInput {
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> ::std::option::Option<&str> {
         self.name.as_deref()
     }
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub fn configuration(&self) -> ::std::option::Option<&crate::types::CreateEnvironmentConfiguration> {
         self.configuration.as_ref()
+    }
+    /// Tags to add to the environment when it is created.
+    pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.tags.as_ref()
     }
 }
 impl CreateEnvironmentInput {
@@ -32,36 +38,57 @@ impl CreateEnvironmentInput {
 pub struct CreateEnvironmentInputBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) configuration: ::std::option::Option<crate::types::CreateEnvironmentConfiguration>,
+    pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
 impl CreateEnvironmentInputBuilder {
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     /// This field is required.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub fn configuration(mut self, input: crate::types::CreateEnvironmentConfiguration) -> Self {
         self.configuration = ::std::option::Option::Some(input);
         self
     }
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub fn set_configuration(mut self, input: ::std::option::Option<crate::types::CreateEnvironmentConfiguration>) -> Self {
         self.configuration = input;
         self
     }
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::CreateEnvironmentConfiguration> {
         &self.configuration
+    }
+    /// Adds a key-value pair to `tags`.
+    ///
+    /// To override the contents of this collection use [`set_tags`](Self::set_tags).
+    ///
+    /// Tags to add to the environment when it is created.
+    pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut hash_map = self.tags.unwrap_or_default();
+        hash_map.insert(k.into(), v.into());
+        self.tags = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Tags to add to the environment when it is created.
+    pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.tags = input;
+        self
+    }
+    /// Tags to add to the environment when it is created.
+    pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        &self.tags
     }
     /// Consumes the builder and constructs a [`CreateEnvironmentInput`](crate::operation::create_environment::CreateEnvironmentInput).
     pub fn build(
@@ -70,6 +97,7 @@ impl CreateEnvironmentInputBuilder {
         ::std::result::Result::Ok(crate::operation::create_environment::CreateEnvironmentInput {
             name: self.name,
             configuration: self.configuration,
+            tags: self.tags,
         })
     }
 }

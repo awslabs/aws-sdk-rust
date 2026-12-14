@@ -9,7 +9,8 @@ static PUTSUPPLEMENTALTAXREGISTRATIONINPUT_MEMBER_TAX_REGISTRATION_ENTRY: ::aws_
         ::aws_smithy_schema::ShapeType::Structure,
         "taxRegistrationEntry",
         0,
-    );
+    )
+    .with_sensitive();
 static PUTSUPPLEMENTALTAXREGISTRATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.taxsettings.synthetic#PutSupplementalTaxRegistrationInput",

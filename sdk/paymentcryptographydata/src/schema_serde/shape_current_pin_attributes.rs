@@ -18,7 +18,8 @@ static CURRENTPINATTRIBUTES_MEMBER_CURRENT_ENCRYPTED_PIN_BLOCK: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "CurrentEncryptedPinBlock",
     1,
-);
+)
+.with_sensitive();
 static CURRENTPINATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#CurrentPinAttributes",

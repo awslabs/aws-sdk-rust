@@ -4,6 +4,7 @@ impl super::Client {
     /// This operation supports pagination; See [`into_paginator()`](crate::operation::list_test_templates::builders::ListTestTemplatesFluentBuilder::into_paginator).
     ///
     /// - The fluent builder is configurable:
+    ///   - [`source(TestTemplateSource)`](crate::operation::list_test_templates::builders::ListTestTemplatesFluentBuilder::source) / [`set_source(Option<TestTemplateSource>)`](crate::operation::list_test_templates::builders::ListTestTemplatesFluentBuilder::set_source):<br>required: **false**<br><p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p><br>
     ///   - [`max_results(i32)`](crate::operation::list_test_templates::builders::ListTestTemplatesFluentBuilder::max_results) / [`set_max_results(Option<i32>)`](crate::operation::list_test_templates::builders::ListTestTemplatesFluentBuilder::set_max_results):<br>required: **false**<br><p>Pagination page size.</p><br>
     ///   - [`next_token(impl Into<String>)`](crate::operation::list_test_templates::builders::ListTestTemplatesFluentBuilder::next_token) / [`set_next_token(Option<String>)`](crate::operation::list_test_templates::builders::ListTestTemplatesFluentBuilder::set_next_token):<br>required: **false**<br><p>Pagination token.</p><br>
     /// - On success, responds with [`ListTestTemplatesOutput`](crate::operation::list_test_templates::ListTestTemplatesOutput) with field(s):

@@ -91,6 +91,7 @@ static RECOVERYPLANEXECUTION_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> =
     "tags",
     7,
 )
+.with_sensitive()
 .with_map_members(&RECOVERYPLANEXECUTION_MEMBER_TAGS_KEY, &RECOVERYPLANEXECUTION_MEMBER_TAGS_VALUE);
 static RECOVERYPLANEXECUTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.drs#RecoveryPlanExecution", "com.amazonaws.drs", "RecoveryPlanExecution"),

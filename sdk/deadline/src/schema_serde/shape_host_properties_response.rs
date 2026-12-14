@@ -39,6 +39,16 @@ static HOSTPROPERTIESRESPONSE_MEMBER_EC2_INSTANCE_TYPE: ::aws_smithy_schema::Sch
     "ec2InstanceType",
     3,
 );
+static HOSTPROPERTIESRESPONSE_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.deadline#HostPropertiesResponse$region",
+        "com.amazonaws.deadline",
+        "HostPropertiesResponse",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "region",
+    4,
+);
 static HOSTPROPERTIESRESPONSE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#HostPropertiesResponse",
@@ -51,6 +61,7 @@ static HOSTPROPERTIESRESPONSE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &HOSTPROPERTIESRESPONSE_MEMBER_HOST_NAME,
         &HOSTPROPERTIESRESPONSE_MEMBER_EC2_INSTANCE_ARN,
         &HOSTPROPERTIESRESPONSE_MEMBER_EC2_INSTANCE_TYPE,
+        &HOSTPROPERTIESRESPONSE_MEMBER_REGION,
     ],
 );
 impl crate::types::HostPropertiesResponse {
@@ -78,6 +89,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::HostProper
         }
         if let Some(ref val) = self.ec2_instance_type {
             ser.write_string(&HOSTPROPERTIESRESPONSE_MEMBER_EC2_INSTANCE_TYPE, val)?;
+        }
+        if let Some(ref val) = self.region {
+            ser.write_string(&HOSTPROPERTIESRESPONSE_MEMBER_REGION, val)?;
         }
         Ok(())
     }
@@ -122,6 +136,13 @@ impl crate::types::builders::HostPropertiesResponseBuilder {
                         deser.read_null()?;
                     } else {
                         self.ec2_instance_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.region = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

@@ -39,6 +39,26 @@ static ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_EMV: ::aws_smithy_schema::Schema<'s
     "Emv",
     3,
 );
+static ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_ZKAENCRYPT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata#EncryptionDecryptionAttributes$ZkaEncrypt",
+        "com.amazonaws.paymentcryptographydata",
+        "EncryptionDecryptionAttributes",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ZkaEncrypt",
+    4,
+);
+static ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_ZKADECRYPT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata#EncryptionDecryptionAttributes$ZkaDecrypt",
+        "com.amazonaws.paymentcryptographydata",
+        "EncryptionDecryptionAttributes",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ZkaDecrypt",
+    5,
+);
 static ENCRYPTIONDECRYPTIONATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#EncryptionDecryptionAttributes",
@@ -51,6 +71,8 @@ static ENCRYPTIONDECRYPTIONATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'stati
         &ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_ASYMMETRIC,
         &ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_DUKPT,
         &ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_EMV,
+        &ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_ZKAENCRYPT,
+        &ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_ZKADECRYPT,
     ],
 );
 impl crate::types::EncryptionDecryptionAttributes {
@@ -80,6 +102,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Encryption
             Self::Emv(val) => {
                 ser.write_struct(&ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_EMV, val)?;
             }
+            Self::ZkaEncrypt(val) => {
+                ser.write_struct(&ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_ZKAENCRYPT, val)?;
+            }
+            Self::ZkaDecrypt(val) => {
+                ser.write_struct(&ENCRYPTIONDECRYPTIONATTRIBUTES_MEMBER_ZKADECRYPT, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -105,6 +133,8 @@ impl crate::types::EncryptionDecryptionAttributes {
                 Some(1) => Self::Asymmetric(crate::types::AsymmetricEncryptionAttributes::deserialize(deser)?),
                 Some(2) => Self::Dukpt(crate::types::DukptEncryptionAttributes::deserialize(deser)?),
                 Some(3) => Self::Emv(crate::types::EmvEncryptionAttributes::deserialize(deser)?),
+                Some(4) => Self::ZkaEncrypt(crate::types::ZkaEncryptAttributes::deserialize(deser)?),
+                Some(5) => Self::ZkaDecrypt(crate::types::ZkaDecryptAttributes::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

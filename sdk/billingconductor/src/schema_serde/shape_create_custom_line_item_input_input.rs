@@ -19,7 +19,8 @@ static CREATECUSTOMLINEITEMINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static CREATECUSTOMLINEITEMINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billingconductor.synthetic#CreateCustomLineItemInput$Description",
@@ -29,7 +30,8 @@ static CREATECUSTOMLINEITEMINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static CREATECUSTOMLINEITEMINPUT_MEMBER_BILLING_GROUP_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billingconductor.synthetic#CreateCustomLineItemInput$BillingGroupArn",

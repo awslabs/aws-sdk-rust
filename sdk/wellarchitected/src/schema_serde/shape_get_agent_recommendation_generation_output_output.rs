@@ -169,7 +169,8 @@ static GETAGENTRECOMMENDATIONGENERATIONOUTPUT_MEMBER_ADDITIONAL_CONTEXT: ::aws_s
         ::aws_smithy_schema::ShapeType::Document,
         "additionalContext",
         14,
-    );
+    )
+    .with_sensitive();
 static GETAGENTRECOMMENDATIONGENERATIONOUTPUT_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#GetAgentRecommendationGenerationOutput$scope",

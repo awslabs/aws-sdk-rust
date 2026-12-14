@@ -10,6 +10,17 @@ static GETTESTTEMPLATEINPUT_MEMBER_TEST_TEMPLATE_ARN: ::aws_smithy_schema::Schem
     0,
 )
 .with_http_query("testTemplateArn");
+static GETTESTTEMPLATEINPUT_MEMBER_TEST_TEMPLATE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2.synthetic#GetTestTemplateInput$testTemplateVersion",
+        "com.amazonaws.resiliencehubv2.synthetic",
+        "GetTestTemplateInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testTemplateVersion",
+    1,
+)
+.with_http_query("testTemplateVersion");
 static GETTESTTEMPLATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2.synthetic#GetTestTemplateInput",
@@ -17,7 +28,10 @@ static GETTESTTEMPLATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         "GetTestTemplateInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&GETTESTTEMPLATEINPUT_MEMBER_TEST_TEMPLATE_ARN],
+    &[
+        &GETTESTTEMPLATEINPUT_MEMBER_TEST_TEMPLATE_ARN,
+        &GETTESTTEMPLATEINPUT_MEMBER_TEST_TEMPLATE_VERSION,
+    ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("GET", "/v2/get-test-template", None))
 .with_no_body_members()
@@ -39,6 +53,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_te
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.test_template_arn {
             ser.write_string(&GETTESTTEMPLATEINPUT_MEMBER_TEST_TEMPLATE_ARN, val)?;
+        }
+        if let Some(ref val) = self.test_template_version {
+            ser.write_string(&GETTESTTEMPLATEINPUT_MEMBER_TEST_TEMPLATE_VERSION, val)?;
         }
         Ok(())
     }
@@ -62,6 +79,13 @@ impl crate::operation::get_test_template::builders::GetTestTemplateInputBuilder 
                         deser.read_null()?;
                     } else {
                         self.test_template_arn = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.test_template_version = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

@@ -8,7 +8,8 @@ static ROUTEINTERMODALRENTALOPTIONS_MEMBER_ALLOWED_MODES_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEINTERMODALRENTALOPTIONS_MEMBER_ALLOWED_MODES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteIntermodalRentalOptions$AllowedModes",
@@ -29,7 +30,8 @@ static ROUTEINTERMODALRENTALOPTIONS_MEMBER_ENABLED_FOR_MEMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEINTERMODALRENTALOPTIONS_MEMBER_ENABLED_FOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteIntermodalRentalOptions$EnabledFor",
@@ -50,7 +52,8 @@ static ROUTEINTERMODALRENTALOPTIONS_MEMBER_EXCLUDED_MODES_MEMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEINTERMODALRENTALOPTIONS_MEMBER_EXCLUDED_MODES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteIntermodalRentalOptions$ExcludedModes",

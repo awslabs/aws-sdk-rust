@@ -10,7 +10,8 @@ static SPENDPRINCIPAL_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Id",
     1,
-);
+)
+.with_sensitive();
 static SPENDPRINCIPAL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#SpendPrincipal", "com.amazonaws.budgets", "SpendPrincipal"),
     ::aws_smithy_schema::ShapeType::Structure,

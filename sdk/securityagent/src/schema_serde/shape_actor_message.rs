@@ -8,7 +8,8 @@ static ACTORMESSAGE_MEMBER_SENDER: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "sender",
     0,
-);
+)
+.with_sensitive();
 static ACTORMESSAGE_MEMBER_SUBJECT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent#ActorMessage$subject",
@@ -18,7 +19,8 @@ static ACTORMESSAGE_MEMBER_SUBJECT: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "subject",
     1,
-);
+)
+.with_sensitive();
 static ACTORMESSAGE_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent#ActorMessage$body",
@@ -28,7 +30,8 @@ static ACTORMESSAGE_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "body",
     2,
-);
+)
+.with_sensitive();
 static ACTORMESSAGE_MEMBER_RECEIVED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent#ActorMessage$receivedAt",

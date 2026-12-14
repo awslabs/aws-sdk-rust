@@ -8,7 +8,8 @@ static CREATEASSETREVISIONINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CREATEASSETREVISIONINPUT_MEMBER_DOMAIN_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateAssetRevisionInput$domainIdentifier",
@@ -50,7 +51,8 @@ static CREATEASSETREVISIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static CREATEASSETREVISIONINPUT_MEMBER_GLOSSARY_TERMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GlossaryTerms$member", "com.amazonaws.datazone", "GlossaryTerms"),
     ::aws_smithy_schema::ShapeType::String,
@@ -73,7 +75,8 @@ static CREATEASSETREVISIONINPUT_MEMBER_FORMS_INPUT_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEASSETREVISIONINPUT_MEMBER_FORMS_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateAssetRevisionInput$formsInput",
@@ -84,6 +87,7 @@ static CREATEASSETREVISIONINPUT_MEMBER_FORMS_INPUT: ::aws_smithy_schema::Schema<
     "formsInput",
     6,
 )
+.with_sensitive()
 .with_list_member(&CREATEASSETREVISIONINPUT_MEMBER_FORMS_INPUT_MEMBER);
 static CREATEASSETREVISIONINPUT_MEMBER_PREDICTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

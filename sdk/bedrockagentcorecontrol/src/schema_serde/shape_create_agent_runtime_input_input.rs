@@ -58,7 +58,8 @@ static CREATEAGENTRUNTIMEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static CREATEAGENTRUNTIMEINPUT_MEMBER_AUTHORIZER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#CreateAgentRuntimeInput$authorizerConfiguration",
@@ -139,6 +140,7 @@ static CREATEAGENTRUNTIMEINPUT_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema
     "environmentVariables",
     11,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEAGENTRUNTIMEINPUT_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &CREATEAGENTRUNTIMEINPUT_MEMBER_ENVIRONMENT_VARIABLES_VALUE,

@@ -8,7 +8,8 @@ static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_KEY: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#RuntimeEnvironmentVariables$value",
@@ -18,7 +19,8 @@ static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_VALUE: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#ImageConfiguration$RuntimeEnvironmentVariables",
@@ -42,7 +44,8 @@ static IMAGECONFIGURATION_MEMBER_START_COMMAND: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "StartCommand",
     1,
-);
+)
+.with_sensitive();
 static IMAGECONFIGURATION_MEMBER_PORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#ImageConfiguration$Port",
@@ -62,7 +65,8 @@ static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_SECRETS_KEY: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_SECRETS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#RuntimeEnvironmentSecrets$value",
@@ -72,7 +76,8 @@ static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_SECRETS_VALUE: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static IMAGECONFIGURATION_MEMBER_RUNTIME_ENVIRONMENT_SECRETS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#ImageConfiguration$RuntimeEnvironmentSecrets",

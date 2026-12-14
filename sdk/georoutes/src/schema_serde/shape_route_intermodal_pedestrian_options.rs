@@ -8,7 +8,8 @@ static ROUTEINTERMODALPEDESTRIANOPTIONS_MEMBER_MAX_DISTANCE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Long,
     "MaxDistance",
     0,
-);
+)
+.with_sensitive();
 static ROUTEINTERMODALPEDESTRIANOPTIONS_MEMBER_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteIntermodalPedestrianOptions$Speed",
@@ -18,7 +19,8 @@ static ROUTEINTERMODALPEDESTRIANOPTIONS_MEMBER_SPEED: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Double,
     "Speed",
     1,
-);
+)
+.with_sensitive();
 static ROUTEINTERMODALPEDESTRIANOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteIntermodalPedestrianOptions",

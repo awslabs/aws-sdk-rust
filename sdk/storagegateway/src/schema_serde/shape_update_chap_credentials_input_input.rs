@@ -19,7 +19,8 @@ static UPDATECHAPCREDENTIALSINPUT_MEMBER_SECRET_TO_AUTHENTICATE_INITIATOR: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "SecretToAuthenticateInitiator",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATECHAPCREDENTIALSINPUT_MEMBER_INITIATOR_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.storagegateway.synthetic#UpdateChapCredentialsInput$InitiatorName",
@@ -40,7 +41,8 @@ static UPDATECHAPCREDENTIALSINPUT_MEMBER_SECRET_TO_AUTHENTICATE_TARGET: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "SecretToAuthenticateTarget",
         3,
-    );
+    )
+    .with_sensitive();
 static UPDATECHAPCREDENTIALSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.storagegateway.synthetic#UpdateChapCredentialsInput",

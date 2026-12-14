@@ -4,7 +4,8 @@ static APISCHEMA_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "payload",
     0,
-);
+)
+.with_sensitive();
 static APISCHEMA_MEMBER_S3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qbusiness#APISchema$s3", "com.amazonaws.qbusiness", "APISchema"),
     ::aws_smithy_schema::ShapeType::Structure,

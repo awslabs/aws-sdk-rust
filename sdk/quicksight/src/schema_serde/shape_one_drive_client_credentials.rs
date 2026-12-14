@@ -8,7 +8,8 @@ static ONEDRIVECLIENTCREDENTIALS_MEMBER_KMS_KEY_ARN: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "KmsKeyArn",
     0,
-);
+)
+.with_sensitive();
 static ONEDRIVECLIENTCREDENTIALS_MEMBER_CERT_THUMBPRINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#OneDriveClientCredentials$CertThumbprint",
@@ -18,7 +19,8 @@ static ONEDRIVECLIENTCREDENTIALS_MEMBER_CERT_THUMBPRINT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "CertThumbprint",
     1,
-);
+)
+.with_sensitive();
 static ONEDRIVECLIENTCREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#OneDriveClientCredentials",

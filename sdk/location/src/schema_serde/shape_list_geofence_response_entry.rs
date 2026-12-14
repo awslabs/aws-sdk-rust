@@ -39,7 +39,8 @@ static LISTGEOFENCERESPONSEENTRY_MEMBER_CREATE_TIME: ::aws_smithy_schema::Schema
     "CreateTime",
     3,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTGEOFENCERESPONSEENTRY_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListGeofenceResponseEntry$UpdateTime",
@@ -50,7 +51,8 @@ static LISTGEOFENCERESPONSEENTRY_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema
     "UpdateTime",
     4,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTGEOFENCERESPONSEENTRY_MEMBER_GEOFENCE_PROPERTIES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#PropertyMap$key", "com.amazonaws.location", "PropertyMap"),
     ::aws_smithy_schema::ShapeType::String,
@@ -73,6 +75,7 @@ static LISTGEOFENCERESPONSEENTRY_MEMBER_GEOFENCE_PROPERTIES: ::aws_smithy_schema
     "GeofenceProperties",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &LISTGEOFENCERESPONSEENTRY_MEMBER_GEOFENCE_PROPERTIES_KEY,
     &LISTGEOFENCERESPONSEENTRY_MEMBER_GEOFENCE_PROPERTIES_VALUE,

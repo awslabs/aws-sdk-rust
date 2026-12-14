@@ -39,6 +39,7 @@ static INITIATEAUTHINPUT_MEMBER_AUTH_PARAMETERS: ::aws_smithy_schema::Schema<'st
     "AuthParameters",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &INITIATEAUTHINPUT_MEMBER_AUTH_PARAMETERS_KEY,
     &INITIATEAUTHINPUT_MEMBER_AUTH_PARAMETERS_VALUE,
@@ -86,7 +87,8 @@ static INITIATEAUTHINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     3,
-);
+)
+.with_sensitive();
 static INITIATEAUTHINPUT_MEMBER_ANALYTICS_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#InitiateAuthInput$AnalyticsMetadata",
@@ -106,7 +108,8 @@ static INITIATEAUTHINPUT_MEMBER_USER_CONTEXT_DATA: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "UserContextData",
     5,
-);
+)
+.with_sensitive();
 static INITIATEAUTHINPUT_MEMBER_SESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#InitiateAuthInput$Session",
@@ -116,7 +119,8 @@ static INITIATEAUTHINPUT_MEMBER_SESSION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Session",
     6,
-);
+)
+.with_sensitive();
 static INITIATEAUTHINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#InitiateAuthInput",

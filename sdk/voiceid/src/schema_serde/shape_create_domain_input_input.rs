@@ -8,7 +8,8 @@ static CREATEDOMAININPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     0,
-);
+)
+.with_sensitive();
 static CREATEDOMAININPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.voiceid.synthetic#CreateDomainInput$Description",
@@ -18,7 +19,8 @@ static CREATEDOMAININPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     1,
-);
+)
+.with_sensitive();
 static CREATEDOMAININPUT_MEMBER_SERVER_SIDE_ENCRYPTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.voiceid.synthetic#CreateDomainInput$ServerSideEncryptionConfiguration",

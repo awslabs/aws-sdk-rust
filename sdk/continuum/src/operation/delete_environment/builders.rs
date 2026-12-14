@@ -22,7 +22,7 @@ impl crate::operation::delete_environment::builders::DeleteEnvironmentInputBuild
 }
 /// Fluent builder constructing a request to `DeleteEnvironment`.
 ///
-/// Deletes an environment and its associated resources.
+/// <p>Deletes an environment and its associated resources.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteEnvironmentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,17 +109,17 @@ impl DeleteEnvironmentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The unique identifier of the environment to delete.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The unique identifier of the environment to delete.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The unique identifier of the environment to delete.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }

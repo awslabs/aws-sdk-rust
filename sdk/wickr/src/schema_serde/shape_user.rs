@@ -10,13 +10,15 @@ static USER_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "firstName",
     1,
-);
+)
+.with_sensitive();
 static USER_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wickr#User$lastName", "com.amazonaws.wickr", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "lastName",
     2,
-);
+)
+.with_sensitive();
 static USER_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wickr#User$username", "com.amazonaws.wickr", "User"),
     ::aws_smithy_schema::ShapeType::String,

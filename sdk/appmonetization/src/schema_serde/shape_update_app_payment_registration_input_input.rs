@@ -30,7 +30,8 @@ static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_LEGAL_NAME: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "legalName",
     2,
-);
+)
+.with_sensitive();
 static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_DEVELOPER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#UpdateAppPaymentRegistrationInput$developerAddress",
@@ -51,7 +52,8 @@ static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_TAX_REGISTRATION_NUMBER: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "taxRegistrationNumber",
         4,
-    );
+    )
+    .with_sensitive();
 static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#UpdateAppPaymentRegistrationInput$email",
@@ -61,7 +63,8 @@ static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_EMAIL: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "email",
     5,
-);
+)
+.with_sensitive();
 static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_SUPPORT_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#UpdateAppPaymentRegistrationInput$supportEmail",
@@ -71,7 +74,8 @@ static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_SUPPORT_EMAIL: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "supportEmail",
     6,
-);
+)
+.with_sensitive();
 static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#UpdateAppPaymentRegistrationInput$displayName",
@@ -81,7 +85,8 @@ static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     7,
-);
+)
+.with_sensitive();
 static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_SUPPORT_PHONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#UpdateAppPaymentRegistrationInput$supportPhone",
@@ -91,7 +96,8 @@ static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_SUPPORT_PHONE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "supportPhone",
     8,
-);
+)
+.with_sensitive();
 static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_INVOICE_LOGO: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#UpdateAppPaymentRegistrationInput$invoiceLogo",
@@ -101,7 +107,8 @@ static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_INVOICE_LOGO: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Blob,
     "invoiceLogo",
     9,
-);
+)
+.with_sensitive();
 static UPDATEAPPPAYMENTREGISTRATIONINPUT_MEMBER_TAX_REGISTRATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

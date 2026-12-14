@@ -3,10 +3,10 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct TranslatePinDataInput {
-    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub incoming_key_identifier: ::std::option::Option<::std::string::String>,
-    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub outgoing_key_identifier: ::std::option::Option<::std::string::String>,
     /// <p>The format of the incoming PIN block data for translation within Amazon Web Services Payment Cryptography.</p>
@@ -25,14 +25,18 @@ pub struct TranslatePinDataInput {
     pub outgoing_wrapped_key: ::std::option::Option<crate::types::WrappedKey>,
     /// <p>The attributes and values to use for incoming AS2805 encryption key for PIN block translation.</p>
     pub incoming_as2805_attributes: ::std::option::Option<crate::types::As2805PekDerivationAttributes>,
+    /// <p>The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.</p>
+    pub incoming_zka_attributes: ::std::option::Option<crate::types::IncomingZkaPekDerivationAttributes>,
+    /// <p>The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.</p>
+    pub outgoing_zka_attributes: ::std::option::Option<crate::types::OutgoingZkaPekDerivationAttributes>,
 }
 impl TranslatePinDataInput {
-    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub fn incoming_key_identifier(&self) -> ::std::option::Option<&str> {
         self.incoming_key_identifier.as_deref()
     }
-    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub fn outgoing_key_identifier(&self) -> ::std::option::Option<&str> {
         self.outgoing_key_identifier.as_deref()
@@ -69,6 +73,14 @@ impl TranslatePinDataInput {
     pub fn incoming_as2805_attributes(&self) -> ::std::option::Option<&crate::types::As2805PekDerivationAttributes> {
         self.incoming_as2805_attributes.as_ref()
     }
+    /// <p>The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.</p>
+    pub fn incoming_zka_attributes(&self) -> ::std::option::Option<&crate::types::IncomingZkaPekDerivationAttributes> {
+        self.incoming_zka_attributes.as_ref()
+    }
+    /// <p>The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn outgoing_zka_attributes(&self) -> ::std::option::Option<&crate::types::OutgoingZkaPekDerivationAttributes> {
+        self.outgoing_zka_attributes.as_ref()
+    }
 }
 impl ::std::fmt::Debug for TranslatePinDataInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -83,6 +95,8 @@ impl ::std::fmt::Debug for TranslatePinDataInput {
         formatter.field("incoming_wrapped_key", &self.incoming_wrapped_key);
         formatter.field("outgoing_wrapped_key", &self.outgoing_wrapped_key);
         formatter.field("incoming_as2805_attributes", &self.incoming_as2805_attributes);
+        formatter.field("incoming_zka_attributes", &self.incoming_zka_attributes);
+        formatter.field("outgoing_zka_attributes", &self.outgoing_zka_attributes);
         formatter.finish()
     }
 }
@@ -107,40 +121,42 @@ pub struct TranslatePinDataInputBuilder {
     pub(crate) incoming_wrapped_key: ::std::option::Option<crate::types::WrappedKey>,
     pub(crate) outgoing_wrapped_key: ::std::option::Option<crate::types::WrappedKey>,
     pub(crate) incoming_as2805_attributes: ::std::option::Option<crate::types::As2805PekDerivationAttributes>,
+    pub(crate) incoming_zka_attributes: ::std::option::Option<crate::types::IncomingZkaPekDerivationAttributes>,
+    pub(crate) outgoing_zka_attributes: ::std::option::Option<crate::types::OutgoingZkaPekDerivationAttributes>,
 }
 impl TranslatePinDataInputBuilder {
-    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     /// This field is required.
     pub fn incoming_key_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.incoming_key_identifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub fn set_incoming_key_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.incoming_key_identifier = input;
         self
     }
-    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub fn get_incoming_key_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.incoming_key_identifier
     }
-    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     /// This field is required.
     pub fn outgoing_key_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.outgoing_key_identifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub fn set_outgoing_key_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.outgoing_key_identifier = input;
         self
     }
-    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key.</p>
     /// <p>For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
     pub fn get_outgoing_key_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.outgoing_key_identifier
@@ -260,6 +276,34 @@ impl TranslatePinDataInputBuilder {
     pub fn get_incoming_as2805_attributes(&self) -> &::std::option::Option<crate::types::As2805PekDerivationAttributes> {
         &self.incoming_as2805_attributes
     }
+    /// <p>The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.</p>
+    pub fn incoming_zka_attributes(mut self, input: crate::types::IncomingZkaPekDerivationAttributes) -> Self {
+        self.incoming_zka_attributes = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.</p>
+    pub fn set_incoming_zka_attributes(mut self, input: ::std::option::Option<crate::types::IncomingZkaPekDerivationAttributes>) -> Self {
+        self.incoming_zka_attributes = input;
+        self
+    }
+    /// <p>The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.</p>
+    pub fn get_incoming_zka_attributes(&self) -> &::std::option::Option<crate::types::IncomingZkaPekDerivationAttributes> {
+        &self.incoming_zka_attributes
+    }
+    /// <p>The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn outgoing_zka_attributes(mut self, input: crate::types::OutgoingZkaPekDerivationAttributes) -> Self {
+        self.outgoing_zka_attributes = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn set_outgoing_zka_attributes(mut self, input: ::std::option::Option<crate::types::OutgoingZkaPekDerivationAttributes>) -> Self {
+        self.outgoing_zka_attributes = input;
+        self
+    }
+    /// <p>The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.</p>
+    pub fn get_outgoing_zka_attributes(&self) -> &::std::option::Option<crate::types::OutgoingZkaPekDerivationAttributes> {
+        &self.outgoing_zka_attributes
+    }
     /// Consumes the builder and constructs a [`TranslatePinDataInput`](crate::operation::translate_pin_data::TranslatePinDataInput).
     pub fn build(
         self,
@@ -275,6 +319,8 @@ impl TranslatePinDataInputBuilder {
             incoming_wrapped_key: self.incoming_wrapped_key,
             outgoing_wrapped_key: self.outgoing_wrapped_key,
             incoming_as2805_attributes: self.incoming_as2805_attributes,
+            incoming_zka_attributes: self.incoming_zka_attributes,
+            outgoing_zka_attributes: self.outgoing_zka_attributes,
         })
     }
 }
@@ -291,6 +337,8 @@ impl ::std::fmt::Debug for TranslatePinDataInputBuilder {
         formatter.field("incoming_wrapped_key", &self.incoming_wrapped_key);
         formatter.field("outgoing_wrapped_key", &self.outgoing_wrapped_key);
         formatter.field("incoming_as2805_attributes", &self.incoming_as2805_attributes);
+        formatter.field("incoming_zka_attributes", &self.incoming_zka_attributes);
+        formatter.field("outgoing_zka_attributes", &self.outgoing_zka_attributes);
         formatter.finish()
     }
 }

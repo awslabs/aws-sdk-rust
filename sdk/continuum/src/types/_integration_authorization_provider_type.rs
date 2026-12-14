@@ -35,14 +35,13 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Provider accepted by StartIntegrationAuthorization. The authorization code the provider
-/// returns is redeemed by CreateIntegration's matching arm.
+/// <p>Provider accepted by StartIntegrationAuthorization. The authorization code the provider returns is redeemed by CreateIntegration's matching arm.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum IntegrationAuthorizationProviderType {
-    /// GitHub.com. The authorization code is exchanged by a GitHub CreateIntegration.
+    /// <p>GitHub.com. The authorization code is exchanged by a GitHub CreateIntegration.</p>
     Github,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

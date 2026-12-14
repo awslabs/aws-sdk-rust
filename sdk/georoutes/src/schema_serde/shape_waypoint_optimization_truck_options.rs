@@ -8,7 +8,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_GROSS_WEIGHT: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Long,
     "GrossWeight",
     0,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -19,7 +20,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTruckOptions$HazardousCargos",
@@ -40,7 +42,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_HEIGHT: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Long,
     "Height",
     2,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTruckOptions$Length",
@@ -50,7 +53,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Long,
     "Length",
     3,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_TRAILER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTruckOptions$Trailer",
@@ -70,7 +74,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_TRUCK_TYPE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "TruckType",
     5,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -81,7 +86,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "TunnelRestrictionCode",
         6,
-    );
+    )
+    .with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTruckOptions$WeightPerAxle",
@@ -91,7 +97,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::Long,
     "WeightPerAxle",
     7,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTruckOptions$Width",
@@ -101,7 +108,8 @@ static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Long,
     "Width",
     8,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTRUCKOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTruckOptions",

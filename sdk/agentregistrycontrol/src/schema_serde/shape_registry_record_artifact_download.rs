@@ -18,7 +18,8 @@ static REGISTRYRECORDARTIFACTDOWNLOAD_MEMBER_DOWNLOAD_URL: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "downloadUrl",
     1,
-);
+)
+.with_sensitive();
 static REGISTRYRECORDARTIFACTDOWNLOAD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#RegistryRecordArtifactDownload",

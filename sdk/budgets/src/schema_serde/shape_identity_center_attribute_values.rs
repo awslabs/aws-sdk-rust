@@ -18,7 +18,8 @@ static IDENTITYCENTERATTRIBUTEVALUES_MEMBER_VALUES_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static IDENTITYCENTERATTRIBUTEVALUES_MEMBER_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.budgets#IdentityCenterAttributeValues$Values",
@@ -29,6 +30,7 @@ static IDENTITYCENTERATTRIBUTEVALUES_MEMBER_VALUES: ::aws_smithy_schema::Schema<
     "Values",
     1,
 )
+.with_sensitive()
 .with_list_member(&IDENTITYCENTERATTRIBUTEVALUES_MEMBER_VALUES_MEMBER);
 static IDENTITYCENTERATTRIBUTEVALUES_MEMBER_MATCH_OPTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#MatchOptions$member", "com.amazonaws.budgets", "MatchOptions"),

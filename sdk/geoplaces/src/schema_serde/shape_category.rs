@@ -4,25 +4,29 @@ static CATEGORY_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "Id",
     0,
-);
+)
+.with_sensitive();
 static CATEGORY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Category$Name", "com.amazonaws.geoplaces", "Category"),
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static CATEGORY_MEMBER_LOCALIZED_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Category$LocalizedName", "com.amazonaws.geoplaces", "Category"),
     ::aws_smithy_schema::ShapeType::String,
     "LocalizedName",
     2,
-);
+)
+.with_sensitive();
 static CATEGORY_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Category$Primary", "com.amazonaws.geoplaces", "Category"),
     ::aws_smithy_schema::ShapeType::Boolean,
     "Primary",
     3,
-);
+)
+.with_sensitive();
 static CATEGORY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Category", "com.amazonaws.geoplaces", "Category"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -8,7 +8,8 @@ static HARNESSTOOLRESULTMETADATABLOCKDELTA_MEMBER_METADATA: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "metadata",
     0,
-);
+)
+.with_sensitive();
 static HARNESSTOOLRESULTMETADATABLOCKDELTA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HarnessToolResultMetadataBlockDelta",

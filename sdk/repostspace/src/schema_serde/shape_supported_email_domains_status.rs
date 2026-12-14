@@ -18,7 +18,8 @@ static SUPPORTEDEMAILDOMAINSSTATUS_MEMBER_ALLOWED_DOMAINS_MEMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SUPPORTEDEMAILDOMAINSSTATUS_MEMBER_ALLOWED_DOMAINS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace#SupportedEmailDomainsStatus$allowedDomains",

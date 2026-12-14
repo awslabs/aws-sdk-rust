@@ -39,7 +39,8 @@ static GETSTORAGEPROFILEFORQUEUEOUTPUT_MEMBER_FILE_SYSTEM_LOCATIONS_MEMBER: ::aw
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static GETSTORAGEPROFILEFORQUEUEOUTPUT_MEMBER_FILE_SYSTEM_LOCATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline.synthetic#GetStorageProfileForQueueOutput$fileSystemLocations",

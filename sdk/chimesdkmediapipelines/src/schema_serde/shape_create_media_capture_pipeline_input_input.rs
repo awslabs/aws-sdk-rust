@@ -18,7 +18,8 @@ static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_SOURCE_ARN: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "SourceArn",
     1,
-);
+)
+.with_sensitive();
 static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_SINK_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines.synthetic#CreateMediaCapturePipelineInput$SinkType",
@@ -38,7 +39,8 @@ static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_SINK_ARN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "SinkArn",
     3,
-);
+)
+.with_sensitive();
 static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines.synthetic#CreateMediaCapturePipelineInput$ClientRequestToken",
@@ -48,7 +50,8 @@ static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "ClientRequestToken",
     4,
-);
+)
+.with_sensitive();
 static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_CHIME_SDK_MEETING_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -80,7 +83,8 @@ static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_SINK_IAM_ROLE_ARN: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "SinkIamRoleArn",
     7,
-);
+)
+.with_sensitive();
 static CREATEMEDIACAPTUREPIPELINEINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#TagList$member",

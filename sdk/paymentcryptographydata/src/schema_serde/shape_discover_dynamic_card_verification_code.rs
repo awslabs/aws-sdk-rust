@@ -8,7 +8,8 @@ static DISCOVERDYNAMICCARDVERIFICATIONCODE_MEMBER_CARD_EXPIRY_DATE: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "CardExpiryDate",
     0,
-);
+)
+.with_sensitive();
 static DISCOVERDYNAMICCARDVERIFICATIONCODE_MEMBER_UNPREDICTABLE_NUMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

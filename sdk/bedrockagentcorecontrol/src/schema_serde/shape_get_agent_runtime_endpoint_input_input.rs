@@ -20,7 +20,8 @@ static GETAGENTRUNTIMEENDPOINTINPUT_MEMBER_ENDPOINT_NAME: ::aws_smithy_schema::S
     "endpointName",
     1,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETAGENTRUNTIMEENDPOINTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#GetAgentRuntimeEndpointInput",

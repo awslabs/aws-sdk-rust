@@ -10,6 +10,12 @@ pub struct TestAction {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>The resource type that the action targets.</p>
     pub resource_type: ::std::string::String,
+    /// <p>The name of the action within the test template. Present for custom test templates only.</p>
+    pub action_name: ::std::option::Option<::std::string::String>,
+    /// <p>The parameters of the FIS action. Present for custom test templates only.</p>
+    pub parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    /// <p>The names of the actions in the same test template that must finish before this action starts.</p>
+    pub start_after: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl TestAction {
     /// <p>The identifier of the fault action.</p>
@@ -26,6 +32,20 @@ impl TestAction {
         use std::ops::Deref;
         self.resource_type.deref()
     }
+    /// <p>The name of the action within the test template. Present for custom test templates only.</p>
+    pub fn action_name(&self) -> ::std::option::Option<&str> {
+        self.action_name.as_deref()
+    }
+    /// <p>The parameters of the FIS action. Present for custom test templates only.</p>
+    pub fn parameters(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.parameters.as_ref()
+    }
+    /// <p>The names of the actions in the same test template that must finish before this action starts.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.start_after.is_none()`.
+    pub fn start_after(&self) -> &[::std::string::String] {
+        self.start_after.as_deref().unwrap_or_default()
+    }
 }
 impl TestAction {
     /// Creates a new builder-style object to manufacture [`TestAction`](crate::types::TestAction).
@@ -41,6 +61,9 @@ pub struct TestActionBuilder {
     pub(crate) action_id: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) resource_type: ::std::option::Option<::std::string::String>,
+    pub(crate) action_name: ::std::option::Option<::std::string::String>,
+    pub(crate) parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    pub(crate) start_after: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl TestActionBuilder {
     /// <p>The identifier of the fault action.</p>
@@ -87,6 +110,60 @@ impl TestActionBuilder {
     pub fn get_resource_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.resource_type
     }
+    /// <p>The name of the action within the test template. Present for custom test templates only.</p>
+    pub fn action_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.action_name = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The name of the action within the test template. Present for custom test templates only.</p>
+    pub fn set_action_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.action_name = input;
+        self
+    }
+    /// <p>The name of the action within the test template. Present for custom test templates only.</p>
+    pub fn get_action_name(&self) -> &::std::option::Option<::std::string::String> {
+        &self.action_name
+    }
+    /// Adds a key-value pair to `parameters`.
+    ///
+    /// To override the contents of this collection use [`set_parameters`](Self::set_parameters).
+    ///
+    /// <p>The parameters of the FIS action. Present for custom test templates only.</p>
+    pub fn parameters(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut hash_map = self.parameters.unwrap_or_default();
+        hash_map.insert(k.into(), v.into());
+        self.parameters = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The parameters of the FIS action. Present for custom test templates only.</p>
+    pub fn set_parameters(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.parameters = input;
+        self
+    }
+    /// <p>The parameters of the FIS action. Present for custom test templates only.</p>
+    pub fn get_parameters(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        &self.parameters
+    }
+    /// Appends an item to `start_after`.
+    ///
+    /// To override the contents of this collection use [`set_start_after`](Self::set_start_after).
+    ///
+    /// <p>The names of the actions in the same test template that must finish before this action starts.</p>
+    pub fn start_after(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.start_after.unwrap_or_default();
+        v.push(input.into());
+        self.start_after = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The names of the actions in the same test template that must finish before this action starts.</p>
+    pub fn set_start_after(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.start_after = input;
+        self
+    }
+    /// <p>The names of the actions in the same test template that must finish before this action starts.</p>
+    pub fn get_start_after(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.start_after
+    }
     /// Consumes the builder and constructs a [`TestAction`](crate::types::TestAction).
     /// This method will fail if any of the following fields are not set:
     /// - [`action_id`](crate::types::builders::TestActionBuilder::action_id)
@@ -106,6 +183,9 @@ impl TestActionBuilder {
                     "resource_type was not specified but it is required when building TestAction",
                 )
             })?,
+            action_name: self.action_name,
+            parameters: self.parameters,
+            start_after: self.start_after,
         })
     }
 }

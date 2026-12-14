@@ -38,7 +38,8 @@ static UPDATEASSETFILTEROUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "name",
     3,
-);
+)
+.with_sensitive();
 static UPDATEASSETFILTEROUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateAssetFilterOutput$description",
@@ -48,7 +49,8 @@ static UPDATEASSETFILTEROUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static UPDATEASSETFILTEROUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateAssetFilterOutput$status",

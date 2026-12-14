@@ -9,7 +9,8 @@ static GETRELATIONALDATABASEMASTERUSERPASSWORDOUTPUT_MEMBER_MASTER_USER_PASSWORD
         ::aws_smithy_schema::ShapeType::String,
         "masterUserPassword",
         0,
-    );
+    )
+    .with_sensitive();
 static GETRELATIONALDATABASEMASTERUSERPASSWORDOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

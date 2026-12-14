@@ -102,6 +102,16 @@ static UPDATETESTINPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> =
     5,
 )
 .with_map_members(&UPDATETESTINPUT_MEMBER_PARAMETERS_KEY, &UPDATETESTINPUT_MEMBER_PARAMETERS_VALUE);
+static UPDATETESTINPUT_MEMBER_TEST_TEMPLATE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2.synthetic#UpdateTestInput$testTemplateVersion",
+        "com.amazonaws.resiliencehubv2.synthetic",
+        "UpdateTestInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testTemplateVersion",
+    6,
+);
 static UPDATETESTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2.synthetic#UpdateTestInput",
@@ -116,6 +126,7 @@ static UPDATETESTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smit
         &UPDATETESTINPUT_MEMBER_STOP_CONDITIONS,
         &UPDATETESTINPUT_MEMBER_ROLE_NAME,
         &UPDATETESTINPUT_MEMBER_PARAMETERS,
+        &UPDATETESTINPUT_MEMBER_TEST_TEMPLATE_VERSION,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/v2/update-test", None))
@@ -178,6 +189,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.test_template_version {
+            ser.write_string(&UPDATETESTINPUT_MEMBER_TEST_TEMPLATE_VERSION, val)?;
         }
         Ok(())
     }
@@ -257,6 +271,13 @@ impl crate::operation::update_test::builders::UpdateTestInputBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.test_template_version = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

@@ -38,7 +38,8 @@ static CUSTOMPROMPTINTERFACE_MEMBER_RESPONSE_LENGTH: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "ResponseLength",
     3,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINTERFACE_MEMBER_OUTPUT_STYLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInterface$OutputStyle",
@@ -48,7 +49,8 @@ static CUSTOMPROMPTINTERFACE_MEMBER_OUTPUT_STYLE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "OutputStyle",
     4,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINTERFACE_MEMBER_IDENTITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInterface$Identity",
@@ -58,7 +60,8 @@ static CUSTOMPROMPTINTERFACE_MEMBER_IDENTITY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Identity",
     5,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINTERFACE_MEMBER_TONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInterface$Tone",
@@ -68,7 +71,8 @@ static CUSTOMPROMPTINTERFACE_MEMBER_TONE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Tone",
     6,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINTERFACE_MEMBER_CUSTOM_INSTRUCTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInterface$CustomInstructions",
@@ -78,7 +82,8 @@ static CUSTOMPROMPTINTERFACE_MEMBER_CUSTOM_INSTRUCTIONS: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "CustomInstructions",
     7,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINTERFACE_MEMBER_PROMPT_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInterface$promptSummary",
@@ -88,7 +93,8 @@ static CUSTOMPROMPTINTERFACE_MEMBER_PROMPT_SUMMARY: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "promptSummary",
     8,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINTERFACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInterface",

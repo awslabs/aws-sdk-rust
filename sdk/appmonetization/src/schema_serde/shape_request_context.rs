@@ -8,7 +8,8 @@ static REQUESTCONTEXT_MEMBER_NON_AWS_COSTS_NOTE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "nonAwsCostsNote",
     0,
-);
+)
+.with_sensitive();
 static REQUESTCONTEXT_MEMBER_VALUE_BASIS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#RequestContext$valueBasis",
@@ -18,7 +19,8 @@ static REQUESTCONTEXT_MEMBER_VALUE_BASIS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "valueBasis",
     1,
-);
+)
+.with_sensitive();
 static REQUESTCONTEXT_MEMBER_EXPECTED_USERS_BASIS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#RequestContext$expectedUsersBasis",
@@ -28,7 +30,8 @@ static REQUESTCONTEXT_MEMBER_EXPECTED_USERS_BASIS: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "expectedUsersBasis",
     2,
-);
+)
+.with_sensitive();
 static REQUESTCONTEXT_MEMBER_USAGE_SOURCES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#UsageSourceMap$key",
@@ -79,7 +82,8 @@ static REQUESTCONTEXT_MEMBER_CUSTOMER_TYPE_DESCRIPTIONS_VALUE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static REQUESTCONTEXT_MEMBER_CUSTOMER_TYPE_DESCRIPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#RequestContext$customerTypeDescriptions",

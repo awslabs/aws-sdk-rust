@@ -18,7 +18,8 @@ static GETAUTOMATEDREASONINGPOLICYOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static GETAUTOMATEDREASONINGPOLICYOUTPUT_MEMBER_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetAutomatedReasoningPolicyOutput$version",
@@ -48,7 +49,8 @@ static GETAUTOMATEDREASONINGPOLICYOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static GETAUTOMATEDREASONINGPOLICYOUTPUT_MEMBER_DEFINITION_HASH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetAutomatedReasoningPolicyOutput$definitionHash",

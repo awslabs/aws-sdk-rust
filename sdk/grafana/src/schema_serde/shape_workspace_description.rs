@@ -49,7 +49,8 @@ static WORKSPACEDESCRIPTION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static WORKSPACEDESCRIPTION_MEMBER_ENDPOINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana#WorkspaceDescription$endpoint",
@@ -99,7 +100,8 @@ static WORKSPACEDESCRIPTION_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     8,
-);
+)
+.with_sensitive();
 static WORKSPACEDESCRIPTION_MEMBER_ORGANIZATION_ROLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana#WorkspaceDescription$organizationRoleName",
@@ -109,7 +111,8 @@ static WORKSPACEDESCRIPTION_MEMBER_ORGANIZATION_ROLE_NAME: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "organizationRoleName",
     9,
-);
+)
+.with_sensitive();
 static WORKSPACEDESCRIPTION_MEMBER_NOTIFICATION_DESTINATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana#NotificationDestinationsList$member",
@@ -151,6 +154,7 @@ static WORKSPACEDESCRIPTION_MEMBER_ORGANIZATIONAL_UNITS: ::aws_smithy_schema::Sc
     "organizationalUnits",
     11,
 )
+.with_sensitive()
 .with_list_member(&WORKSPACEDESCRIPTION_MEMBER_ORGANIZATIONAL_UNITS_MEMBER);
 static WORKSPACEDESCRIPTION_MEMBER_PERMISSION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -191,7 +195,8 @@ static WORKSPACEDESCRIPTION_MEMBER_WORKSPACE_ROLE_ARN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "workspaceRoleArn",
     15,
-);
+)
+.with_sensitive();
 static WORKSPACEDESCRIPTION_MEMBER_LICENSE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana#WorkspaceDescription$licenseType",

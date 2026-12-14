@@ -139,7 +139,8 @@ static COLLABORATIONANALYSISTEMPLATE_MEMBER_ANALYSIS_PARAMETERS_MEMBER: ::aws_sm
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static COLLABORATIONANALYSISTEMPLATE_MEMBER_ANALYSIS_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cleanrooms#CollaborationAnalysisTemplate$analysisParameters",

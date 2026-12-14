@@ -147,7 +147,8 @@ static CREATEENVIRONMENTINPUT_MEMBER_ENVIRONMENT_CONFIGURATION_NAME: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "environmentConfigurationName",
     12,
-);
+)
+.with_sensitive();
 static CREATEENVIRONMENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateEnvironmentInput",

@@ -32,13 +32,15 @@ static ROUTELEG_MEMBER_TRAVEL_MODE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "TravelMode",
     4,
-);
+)
+.with_sensitive();
 static ROUTELEG_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteLeg$Type", "com.amazonaws.georoutes", "RouteLeg"),
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     5,
-);
+)
+.with_sensitive();
 static ROUTELEG_MEMBER_VEHICLE_LEG_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteLeg$VehicleLegDetails",

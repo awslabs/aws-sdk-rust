@@ -4,19 +4,22 @@ static WATCHER_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "email",
     0,
-);
+)
+.with_sensitive();
 static WATCHER_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.securityir#Watcher$name", "com.amazonaws.securityir", "Watcher"),
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static WATCHER_MEMBER_JOB_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.securityir#Watcher$jobTitle", "com.amazonaws.securityir", "Watcher"),
     ::aws_smithy_schema::ShapeType::String,
     "jobTitle",
     2,
-);
+)
+.with_sensitive();
 static WATCHER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.securityir#Watcher", "com.amazonaws.securityir", "Watcher"),
     ::aws_smithy_schema::ShapeType::Structure,

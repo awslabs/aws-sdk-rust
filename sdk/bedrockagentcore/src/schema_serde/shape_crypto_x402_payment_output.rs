@@ -18,7 +18,8 @@ static CRYPTOX402PAYMENTOUTPUT_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Document,
     "payload",
     1,
-);
+)
+.with_sensitive();
 static CRYPTOX402PAYMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#CryptoX402PaymentOutput",

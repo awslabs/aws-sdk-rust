@@ -38,7 +38,8 @@ static CREATECUSTOMKEYSTOREINPUT_MEMBER_KEY_STORE_PASSWORD: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "KeyStorePassword",
     3,
-);
+)
+.with_sensitive();
 static CREATECUSTOMKEYSTOREINPUT_MEMBER_CUSTOM_KEY_STORE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms.synthetic#CreateCustomKeyStoreInput$CustomKeyStoreType",

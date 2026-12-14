@@ -48,7 +48,8 @@ static TESTIDENTITYPROVIDERINPUT_MEMBER_USER_PASSWORD: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "UserPassword",
     4,
-);
+)
+.with_sensitive();
 static TESTIDENTITYPROVIDERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#TestIdentityProviderInput",

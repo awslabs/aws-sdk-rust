@@ -21,7 +21,15 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 #![cfg_attr(docsrs, feature(doc_cfg))]
-//! AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments.
+//! AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments. Continuum ingests security findings, confirms which ones are genuinely exploitable, ranks them by risk, and produces patches you can review and apply.
+//!
+//! An _environment_ is the unit of analysis in AWS Continuum. It brings together the code sources you select from your integrations, an operating policy that governs scanning and patch creation, and the state of the work Continuum performs. An _integration_ connects an environment to an external source provider, such as GitHub or Amazon S3. A _collector_ registers AWS Config in your account and forwards infrastructure state to the environments it is associated with.
+//!
+//! As Continuum processes an environment, it records _scans_, _findings_, and _issues_. A scan builds the selected source and analyzes it. A finding is a single reported vulnerability, which Continuum validates for exploitability. A confirmed finding is promoted into an issue, a remediation work item that carries severity, validation evidence, and the patches Continuum produces to resolve it.
+//!
+//! This API reference describes the operations and data types for AWS Continuum.
+//!
+//! For more information, see the [AWS Continuum User Guide](https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html). For information about service quotas, see [Quotas](https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html).
 //!
 //! ## Getting Started
 //!
@@ -35,7 +43,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-continuum = "1.9.0"
+//! aws-sdk-continuum = "1.10.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!

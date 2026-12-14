@@ -64,7 +64,8 @@ static LISTCHANNELMESSAGESINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'
     "NextToken",
     5,
 )
-.with_http_query("next-token");
+.with_http_query("next-token")
+.with_sensitive();
 static LISTCHANNELMESSAGESINPUT_MEMBER_CHIME_BEARER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#ListChannelMessagesInput$ChimeBearer",

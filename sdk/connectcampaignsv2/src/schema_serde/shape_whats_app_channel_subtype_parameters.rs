@@ -9,7 +9,8 @@ static WHATSAPPCHANNELSUBTYPEPARAMETERS_MEMBER_DESTINATION_PHONE_NUMBER: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "destinationPhoneNumber",
         0,
-    );
+    )
+    .with_sensitive();
 static WHATSAPPCHANNELSUBTYPEPARAMETERS_MEMBER_CONNECT_SOURCE_PHONE_NUMBER_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -63,6 +64,7 @@ static WHATSAPPCHANNELSUBTYPEPARAMETERS_MEMBER_TEMPLATE_PARAMETERS: ::aws_smithy
     "templateParameters",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &WHATSAPPCHANNELSUBTYPEPARAMETERS_MEMBER_TEMPLATE_PARAMETERS_KEY,
     &WHATSAPPCHANNELSUBTYPEPARAMETERS_MEMBER_TEMPLATE_PARAMETERS_VALUE,

@@ -4,7 +4,8 @@ static ACTERROR_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "message",
     0,
-);
+)
+.with_sensitive();
 static ACTERROR_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.novaact#ActError$type", "com.amazonaws.novaact", "ActError"),
     ::aws_smithy_schema::ShapeType::String,

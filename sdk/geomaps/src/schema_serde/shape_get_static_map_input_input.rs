@@ -9,7 +9,8 @@ static GETSTATICMAPINPUT_MEMBER_BOUNDING_BOX: ::aws_smithy_schema::Schema<'stati
     "BoundingBox",
     0,
 )
-.with_http_query("bounding-box");
+.with_http_query("bounding-box")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_BOUNDED_POSITIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$BoundedPositions",
@@ -20,7 +21,8 @@ static GETSTATICMAPINPUT_MEMBER_BOUNDED_POSITIONS: ::aws_smithy_schema::Schema<'
     "BoundedPositions",
     1,
 )
-.with_http_query("bounded-positions");
+.with_http_query("bounded-positions")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_CENTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$Center",
@@ -31,7 +33,8 @@ static GETSTATICMAPINPUT_MEMBER_CENTER: ::aws_smithy_schema::Schema<'static> = :
     "Center",
     2,
 )
-.with_http_query("center");
+.with_http_query("center")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_COLOR_SCHEME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$ColorScheme",
@@ -53,7 +56,8 @@ static GETSTATICMAPINPUT_MEMBER_COMPACT_OVERLAY: ::aws_smithy_schema::Schema<'st
     "CompactOverlay",
     4,
 )
-.with_http_query("compact-overlay");
+.with_http_query("compact-overlay")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_CROP_LABELS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$CropLabels",
@@ -75,7 +79,8 @@ static GETSTATICMAPINPUT_MEMBER_GEO_JSON_OVERLAY: ::aws_smithy_schema::Schema<'s
     "GeoJsonOverlay",
     6,
 )
-.with_http_query("geojson-overlay");
+.with_http_query("geojson-overlay")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_HEIGHT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$Height",
@@ -86,7 +91,8 @@ static GETSTATICMAPINPUT_MEMBER_HEIGHT: ::aws_smithy_schema::Schema<'static> = :
     "Height",
     7,
 )
-.with_http_query("height");
+.with_http_query("height")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$Key",
@@ -97,7 +103,8 @@ static GETSTATICMAPINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aw
     "Key",
     8,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_LABEL_SIZE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$LabelSize",
@@ -130,7 +137,8 @@ static GETSTATICMAPINPUT_MEMBER_PADDING: ::aws_smithy_schema::Schema<'static> = 
     "Padding",
     11,
 )
-.with_http_query("padding");
+.with_http_query("padding")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$PoliticalView",
@@ -141,7 +149,8 @@ static GETSTATICMAPINPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'sta
     "PoliticalView",
     12,
 )
-.with_http_query("political-view");
+.with_http_query("political-view")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_POINTS_OF_INTERESTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$PointsOfInterests",
@@ -163,7 +172,8 @@ static GETSTATICMAPINPUT_MEMBER_RADIUS: ::aws_smithy_schema::Schema<'static> = :
     "Radius",
     14,
 )
-.with_http_query("radius");
+.with_http_query("radius")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_FILE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$FileName",
@@ -207,7 +217,8 @@ static GETSTATICMAPINPUT_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static> = ::
     "Width",
     18,
 )
-.with_http_query("width");
+.with_http_query("width")
+.with_sensitive();
 static GETSTATICMAPINPUT_MEMBER_ZOOM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput$Zoom",
@@ -218,7 +229,8 @@ static GETSTATICMAPINPUT_MEMBER_ZOOM: ::aws_smithy_schema::Schema<'static> = ::a
     "Zoom",
     19,
 )
-.with_http_query("zoom");
+.with_http_query("zoom")
+.with_sensitive();
 static GETSTATICMAPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStaticMapInput",

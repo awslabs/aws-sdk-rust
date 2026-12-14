@@ -8,7 +8,8 @@ static INLINECUSTOMINSTRUCTION_MEMBER_INSTRUCTION_TEXT: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "InstructionText",
     0,
-);
+)
+.with_sensitive();
 static INLINECUSTOMINSTRUCTION_MEMBER_UPLOADED_DOCUMENT_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#InlineCustomInstruction$UploadedDocumentMetadata",

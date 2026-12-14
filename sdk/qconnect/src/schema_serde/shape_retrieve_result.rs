@@ -18,7 +18,8 @@ static RETRIEVERESULT_MEMBER_SOURCE_ID: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "sourceId",
     1,
-);
+)
+.with_sensitive();
 static RETRIEVERESULT_MEMBER_REFERENCE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#RetrieveResult$referenceType",
@@ -38,7 +39,8 @@ static RETRIEVERESULT_MEMBER_CONTENT_TEXT: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "contentText",
     3,
-);
+)
+.with_sensitive();
 static RETRIEVERESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#RetrieveResult", "com.amazonaws.qconnect", "RetrieveResult"),
     ::aws_smithy_schema::ShapeType::Structure,

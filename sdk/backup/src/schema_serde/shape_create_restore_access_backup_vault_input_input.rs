@@ -44,6 +44,7 @@ static CREATERESTOREACCESSBACKUPVAULTINPUT_MEMBER_BACKUP_VAULT_TAGS: ::aws_smith
     "BackupVaultTags",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &CREATERESTOREACCESSBACKUPVAULTINPUT_MEMBER_BACKUP_VAULT_TAGS_KEY,
     &CREATERESTOREACCESSBACKUPVAULTINPUT_MEMBER_BACKUP_VAULT_TAGS_VALUE,
@@ -67,7 +68,8 @@ static CREATERESTOREACCESSBACKUPVAULTINPUT_MEMBER_REQUESTER_COMMENT: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "RequesterComment",
     4,
-);
+)
+.with_sensitive();
 static CREATERESTOREACCESSBACKUPVAULTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backup.synthetic#CreateRestoreAccessBackupVaultInput",

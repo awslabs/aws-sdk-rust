@@ -8,7 +8,8 @@ static CELLVALUESYNONYM_MEMBER_CELL_VALUE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "CellValue",
     0,
-);
+)
+.with_sensitive();
 static CELLVALUESYNONYM_MEMBER_SYNONYMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SensitiveStringList$member",
@@ -18,7 +19,8 @@ static CELLVALUESYNONYM_MEMBER_SYNONYMS_MEMBER: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CELLVALUESYNONYM_MEMBER_SYNONYMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CellValueSynonym$Synonyms",

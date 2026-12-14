@@ -28,7 +28,8 @@ static SAMLOPTIONSINPUT_MEMBER_MASTER_USER_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "MasterUserName",
     2,
-);
+)
+.with_sensitive();
 static SAMLOPTIONSINPUT_MEMBER_MASTER_BACKEND_ROLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.elasticsearchservice#SAMLOptionsInput$MasterBackendRole",

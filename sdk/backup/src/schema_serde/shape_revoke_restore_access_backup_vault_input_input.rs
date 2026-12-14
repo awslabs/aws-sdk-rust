@@ -32,7 +32,8 @@ static REVOKERESTOREACCESSBACKUPVAULTINPUT_MEMBER_REQUESTER_COMMENT: ::aws_smith
     "RequesterComment",
     2,
 )
-.with_http_query("requesterComment");
+.with_http_query("requesterComment")
+.with_sensitive();
 static REVOKERESTOREACCESSBACKUPVAULTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backup.synthetic#RevokeRestoreAccessBackupVaultInput",

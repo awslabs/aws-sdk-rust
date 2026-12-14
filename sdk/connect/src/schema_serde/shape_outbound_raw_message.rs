@@ -8,7 +8,8 @@ static OUTBOUNDRAWMESSAGE_MEMBER_SUBJECT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Subject",
     0,
-);
+)
+.with_sensitive();
 static OUTBOUNDRAWMESSAGE_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#OutboundRawMessage$Body",
@@ -18,7 +19,8 @@ static OUTBOUNDRAWMESSAGE_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Body",
     1,
-);
+)
+.with_sensitive();
 static OUTBOUNDRAWMESSAGE_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#OutboundRawMessage$ContentType",

@@ -14,7 +14,8 @@ static CONTEXTDETAILS_MEMBER_RESULT: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Result",
     1,
-);
+)
+.with_sensitive();
 static CONTEXTDETAILS_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#ContextDetails$Error", "com.amazonaws.lambda", "ContextDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

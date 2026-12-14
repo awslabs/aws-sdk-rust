@@ -39,6 +39,7 @@ static CONFIGURATION_MEMBER_PROPERTIES: ::aws_smithy_schema::Schema<'static> = :
     "properties",
     1,
 )
+.with_sensitive()
 .with_map_members(&CONFIGURATION_MEMBER_PROPERTIES_KEY, &CONFIGURATION_MEMBER_PROPERTIES_VALUE);
 static CONFIGURATION_MEMBER_CONFIGURATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

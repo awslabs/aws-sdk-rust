@@ -8,7 +8,8 @@ static ROUTETRANSITOPTIONS_MEMBER_ACCESSIBILITY_ATTRIBUTES_MEMBER: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITOPTIONS_MEMBER_ACCESSIBILITY_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitOptions$AccessibilityAttributes",
@@ -29,7 +30,8 @@ static ROUTETRANSITOPTIONS_MEMBER_ALLOWED_MODES_MEMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITOPTIONS_MEMBER_ALLOWED_MODES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitOptions$AllowedModes",
@@ -50,7 +52,8 @@ static ROUTETRANSITOPTIONS_MEMBER_EXCLUDED_MODES_MEMBER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITOPTIONS_MEMBER_EXCLUDED_MODES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitOptions$ExcludedModes",

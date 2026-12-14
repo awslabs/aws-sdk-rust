@@ -18,7 +18,8 @@ static GUARDRAILMANAGEDWORDSCONFIG_MEMBER_INPUT_ACTION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "inputAction",
     1,
-);
+)
+.with_sensitive();
 static GUARDRAILMANAGEDWORDSCONFIG_MEMBER_OUTPUT_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailManagedWordsConfig$outputAction",
@@ -28,7 +29,8 @@ static GUARDRAILMANAGEDWORDSCONFIG_MEMBER_OUTPUT_ACTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "outputAction",
     2,
-);
+)
+.with_sensitive();
 static GUARDRAILMANAGEDWORDSCONFIG_MEMBER_INPUT_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailManagedWordsConfig$inputEnabled",

@@ -37,17 +37,17 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Provider type for a Continuum integration.
+/// <p>Provider type for a Continuum integration.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum IntegrationType {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>A GitHub.com integration.</p>
     Github,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>A GitLab integration.</p>
     Gitlab,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>A customer-managed Amazon S3 integration.</p>
     S3,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

@@ -16,6 +16,15 @@ pub fn ser_container_monitoring_configuration(
             }
         }
     }
+    if let Some(var_3) = &input.attribute_filter_groups {
+        encoder.str("AttributeFilterGroups");
+        encoder.array((*var_3).len());
+        for item_4 in var_3 {
+            {
+                crate::protocol_serde::shape_container_attribute_filter_group::ser_container_attribute_filter_group(encoder, item_4)?;
+            }
+        }
+    }
     encoder.end();
     Ok(())
 }
@@ -45,6 +54,11 @@ pub(crate) fn de_container_monitoring_configuration(
                         depth + 1,
                     )?)),
                 )
+            })?,
+            "AttributeFilterGroups" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_attribute_filter_groups(Some(
+                    crate::protocol_serde::shape_container_attribute_filter_groups::de_container_attribute_filter_groups(decoder, depth + 1)?,
+                )))
             })?,
             _ => {
                 decoder.skip()?;

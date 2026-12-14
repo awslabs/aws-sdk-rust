@@ -31,7 +31,8 @@ static PUTEVENTSCONFIGURATIONINPUT_MEMBER_OUTBOUND_EVENTS_HTTPS_ENDPOINT: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "OutboundEventsHTTPSEndpoint",
         2,
-    );
+    )
+    .with_sensitive();
 static PUTEVENTSCONFIGURATIONINPUT_MEMBER_LAMBDA_FUNCTION_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#PutEventsConfigurationInput$LambdaFunctionArn",
@@ -41,7 +42,8 @@ static PUTEVENTSCONFIGURATIONINPUT_MEMBER_LAMBDA_FUNCTION_ARN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "LambdaFunctionArn",
     3,
-);
+)
+.with_sensitive();
 static PUTEVENTSCONFIGURATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#PutEventsConfigurationInput",

@@ -16,6 +16,8 @@ pub struct ServiceManagedEc2FleetConfiguration {
     pub persistent_volume_configuration: ::std::option::Option<crate::types::PersistentVolumeConfiguration>,
     /// The auto scaling configuration settings for the service managed EC2 fleet.
     pub auto_scaling_configuration: ::std::option::Option<crate::types::ServiceManagedEc2AutoScalingConfiguration>,
+    /// The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers.
+    pub multi_region_configuration: ::std::option::Option<crate::types::MultiRegionConfiguration>,
 }
 impl ServiceManagedEc2FleetConfiguration {
     /// The instance capabilities for the service managed EC2 fleet.
@@ -42,6 +44,10 @@ impl ServiceManagedEc2FleetConfiguration {
     pub fn auto_scaling_configuration(&self) -> ::std::option::Option<&crate::types::ServiceManagedEc2AutoScalingConfiguration> {
         self.auto_scaling_configuration.as_ref()
     }
+    /// The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers.
+    pub fn multi_region_configuration(&self) -> ::std::option::Option<&crate::types::MultiRegionConfiguration> {
+        self.multi_region_configuration.as_ref()
+    }
 }
 impl ServiceManagedEc2FleetConfiguration {
     /// Creates a new builder-style object to manufacture [`ServiceManagedEc2FleetConfiguration`](crate::types::ServiceManagedEc2FleetConfiguration).
@@ -60,6 +66,7 @@ pub struct ServiceManagedEc2FleetConfigurationBuilder {
     pub(crate) storage_profile_id: ::std::option::Option<::std::string::String>,
     pub(crate) persistent_volume_configuration: ::std::option::Option<crate::types::PersistentVolumeConfiguration>,
     pub(crate) auto_scaling_configuration: ::std::option::Option<crate::types::ServiceManagedEc2AutoScalingConfiguration>,
+    pub(crate) multi_region_configuration: ::std::option::Option<crate::types::MultiRegionConfiguration>,
 }
 impl ServiceManagedEc2FleetConfigurationBuilder {
     /// The instance capabilities for the service managed EC2 fleet.
@@ -148,6 +155,20 @@ impl ServiceManagedEc2FleetConfigurationBuilder {
     pub fn get_auto_scaling_configuration(&self) -> &::std::option::Option<crate::types::ServiceManagedEc2AutoScalingConfiguration> {
         &self.auto_scaling_configuration
     }
+    /// The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers.
+    pub fn multi_region_configuration(mut self, input: crate::types::MultiRegionConfiguration) -> Self {
+        self.multi_region_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers.
+    pub fn set_multi_region_configuration(mut self, input: ::std::option::Option<crate::types::MultiRegionConfiguration>) -> Self {
+        self.multi_region_configuration = input;
+        self
+    }
+    /// The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers.
+    pub fn get_multi_region_configuration(&self) -> &::std::option::Option<crate::types::MultiRegionConfiguration> {
+        &self.multi_region_configuration
+    }
     /// Consumes the builder and constructs a [`ServiceManagedEc2FleetConfiguration`](crate::types::ServiceManagedEc2FleetConfiguration).
     pub fn build(self) -> crate::types::ServiceManagedEc2FleetConfiguration {
         crate::types::ServiceManagedEc2FleetConfiguration {
@@ -157,6 +178,7 @@ impl ServiceManagedEc2FleetConfigurationBuilder {
             storage_profile_id: self.storage_profile_id,
             persistent_volume_configuration: self.persistent_volume_configuration,
             auto_scaling_configuration: self.auto_scaling_configuration,
+            multi_region_configuration: self.multi_region_configuration,
         }
     }
 }

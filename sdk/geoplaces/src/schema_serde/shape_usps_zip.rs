@@ -8,7 +8,8 @@ static USPSZIP_MEMBER_ZIP_CLASSIFICATION_CODE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "ZipClassificationCode",
     0,
-);
+)
+.with_sensitive();
 static USPSZIP_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#UspsZip", "com.amazonaws.geoplaces", "UspsZip"),
     ::aws_smithy_schema::ShapeType::Structure,

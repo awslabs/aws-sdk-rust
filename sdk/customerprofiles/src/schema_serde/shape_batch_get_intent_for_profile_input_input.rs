@@ -72,6 +72,7 @@ static BATCHGETINTENTFORPROFILEINPUT_MEMBER_KEY_VALUES: ::aws_smithy_schema::Sch
     "KeyValues",
     4,
 )
+.with_sensitive()
 .with_list_member(&BATCHGETINTENTFORPROFILEINPUT_MEMBER_KEY_VALUES_MEMBER);
 static BATCHGETINTENTFORPROFILEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

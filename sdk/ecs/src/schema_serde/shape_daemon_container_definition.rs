@@ -48,7 +48,8 @@ static DAEMONCONTAINERDEFINITION_MEMBER_REPOSITORY_CREDENTIALS: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::Structure,
     "repositoryCredentials",
     4,
-);
+)
+.with_sensitive();
 static DAEMONCONTAINERDEFINITION_MEMBER_HEALTH_CHECK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecs#DaemonContainerDefinition$healthCheck",
@@ -160,6 +161,7 @@ static DAEMONCONTAINERDEFINITION_MEMBER_ENVIRONMENT: ::aws_smithy_schema::Schema
     "environment",
     12,
 )
+.with_sensitive()
 .with_list_member(&DAEMONCONTAINERDEFINITION_MEMBER_ENVIRONMENT_MEMBER);
 static DAEMONCONTAINERDEFINITION_MEMBER_SECRETS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecs#SecretList$member", "com.amazonaws.ecs", "SecretList"),

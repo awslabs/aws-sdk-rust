@@ -4,58 +4,64 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCollectorOutput {
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub collector_id: ::std::string::String,
-    /// The ARN of the Collector.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub collector_arn: ::std::string::String,
-    /// The source collected by this Collector.
+    /// <p>The type.</p>
     pub r#type: crate::types::CollectorType,
-    /// The current lifecycle status.
+    /// <p>The current status of the resource.</p>
     pub status: crate::types::CollectorStatus,
-    /// The ARN of the provisioned AWS Config Recorder.
+    /// <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
     pub config_recorder_arn: ::std::option::Option<::std::string::String>,
-    /// IAM role used to collect Kubernetes cluster metadata.
+    /// <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
     pub kubernetes_cluster_role_arn: ::std::option::Option<::std::string::String>,
-    /// The timestamp when the Collector was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
-    /// The time of the last successful UpdateCollector call, returned at whole-second precision in the same date-time format as createdAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub updated_at: ::aws_smithy_types::DateTime,
+    /// The tags on the Collector.
+    pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl GetCollectorOutput {
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(&self) -> &str {
         use std::ops::Deref;
         self.collector_id.deref()
     }
-    /// The ARN of the Collector.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn collector_arn(&self) -> &str {
         use std::ops::Deref;
         self.collector_arn.deref()
     }
-    /// The source collected by this Collector.
+    /// <p>The type.</p>
     pub fn r#type(&self) -> &crate::types::CollectorType {
         &self.r#type
     }
-    /// The current lifecycle status.
+    /// <p>The current status of the resource.</p>
     pub fn status(&self) -> &crate::types::CollectorStatus {
         &self.status
     }
-    /// The ARN of the provisioned AWS Config Recorder.
+    /// <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
     pub fn config_recorder_arn(&self) -> ::std::option::Option<&str> {
         self.config_recorder_arn.as_deref()
     }
-    /// IAM role used to collect Kubernetes cluster metadata.
+    /// <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
     pub fn kubernetes_cluster_role_arn(&self) -> ::std::option::Option<&str> {
         self.kubernetes_cluster_role_arn.as_deref()
     }
-    /// The timestamp when the Collector was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
-    /// The time of the last successful UpdateCollector call, returned at whole-second precision in the same date-time format as createdAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn updated_at(&self) -> &::aws_smithy_types::DateTime {
         &self.updated_at
+    }
+    /// The tags on the Collector.
+    pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.tags.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for GetCollectorOutput {
@@ -82,126 +88,147 @@ pub struct GetCollectorOutputBuilder {
     pub(crate) kubernetes_cluster_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl GetCollectorOutputBuilder {
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     /// This field is required.
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_id = input;
         self
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_id
     }
-    /// The ARN of the Collector.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     /// This field is required.
     pub fn collector_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the Collector.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn set_collector_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_arn = input;
         self
     }
-    /// The ARN of the Collector.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn get_collector_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_arn
     }
-    /// The source collected by this Collector.
+    /// <p>The type.</p>
     /// This field is required.
     pub fn r#type(mut self, input: crate::types::CollectorType) -> Self {
         self.r#type = ::std::option::Option::Some(input);
         self
     }
-    /// The source collected by this Collector.
+    /// <p>The type.</p>
     pub fn set_type(mut self, input: ::std::option::Option<crate::types::CollectorType>) -> Self {
         self.r#type = input;
         self
     }
-    /// The source collected by this Collector.
+    /// <p>The type.</p>
     pub fn get_type(&self) -> &::std::option::Option<crate::types::CollectorType> {
         &self.r#type
     }
-    /// The current lifecycle status.
+    /// <p>The current status of the resource.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::CollectorStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// The current lifecycle status.
+    /// <p>The current status of the resource.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::CollectorStatus>) -> Self {
         self.status = input;
         self
     }
-    /// The current lifecycle status.
+    /// <p>The current status of the resource.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::CollectorStatus> {
         &self.status
     }
-    /// The ARN of the provisioned AWS Config Recorder.
+    /// <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
     pub fn config_recorder_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.config_recorder_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the provisioned AWS Config Recorder.
+    /// <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
     pub fn set_config_recorder_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.config_recorder_arn = input;
         self
     }
-    /// The ARN of the provisioned AWS Config Recorder.
+    /// <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
     pub fn get_config_recorder_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.config_recorder_arn
     }
-    /// IAM role used to collect Kubernetes cluster metadata.
+    /// <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
     pub fn kubernetes_cluster_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.kubernetes_cluster_role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// IAM role used to collect Kubernetes cluster metadata.
+    /// <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
     pub fn set_kubernetes_cluster_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.kubernetes_cluster_role_arn = input;
         self
     }
-    /// IAM role used to collect Kubernetes cluster metadata.
+    /// <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
     pub fn get_kubernetes_cluster_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.kubernetes_cluster_role_arn
     }
-    /// The timestamp when the Collector was created.
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the Collector was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// The timestamp when the Collector was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
-    /// The time of the last successful UpdateCollector call, returned at whole-second precision in the same date-time format as createdAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     /// This field is required.
     pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.updated_at = ::std::option::Option::Some(input);
         self
     }
-    /// The time of the last successful UpdateCollector call, returned at whole-second precision in the same date-time format as createdAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.updated_at = input;
         self
     }
-    /// The time of the last successful UpdateCollector call, returned at whole-second precision in the same date-time format as createdAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
+    }
+    /// Adds a key-value pair to `tags`.
+    ///
+    /// To override the contents of this collection use [`set_tags`](Self::set_tags).
+    ///
+    /// The tags on the Collector.
+    pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut hash_map = self.tags.unwrap_or_default();
+        hash_map.insert(k.into(), v.into());
+        self.tags = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// The tags on the Collector.
+    pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.tags = input;
+        self
+    }
+    /// The tags on the Collector.
+    pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        &self.tags
     }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
@@ -262,6 +289,7 @@ impl GetCollectorOutputBuilder {
                     "updated_at was not specified but it is required when building GetCollectorOutput",
                 )
             })?,
+            tags: self.tags,
             _request_id: self._request_id,
         })
     }

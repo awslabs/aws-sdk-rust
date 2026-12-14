@@ -208,6 +208,22 @@ impl Client {
 
 mod associate_collector;
 
+mod batch_delete_pentests;
+
+mod batch_get_pentest_findings;
+
+mod batch_get_pentest_job_tasks;
+
+mod batch_get_pentest_jobs;
+
+mod batch_get_pentest_threat_model_runs;
+
+mod batch_get_pentest_threats;
+
+mod batch_get_pentests;
+
+mod batch_get_target_domains;
+
 mod create_code_finding;
 
 mod create_code_scan;
@@ -220,9 +236,13 @@ mod create_integration;
 
 mod create_package_decision;
 
+mod create_pentest;
+
 mod create_supply_chain_policy;
 
 mod create_supply_chain_policy_exception;
+
+mod create_target_domain;
 
 /// Operation customization and supporting types.
 ///
@@ -260,6 +280,8 @@ mod delete_integration;
 mod delete_supply_chain_policy;
 
 mod delete_supply_chain_policy_exception;
+
+mod delete_target_domain;
 
 mod disassociate_collector;
 
@@ -313,15 +335,45 @@ mod list_integrations;
 
 mod list_package_decisions;
 
+mod list_pentest_actor_messages;
+
+mod list_pentest_discovered_endpoints;
+
+mod list_pentest_findings;
+
+mod list_pentest_integrated_resources;
+
+mod list_pentest_job_tasks;
+
+mod list_pentest_jobs;
+
+mod list_pentest_threat_model_runs;
+
+mod list_pentest_threats;
+
+mod list_pentests;
+
 mod list_supply_chain_policies;
 
 mod list_supply_chain_policy_exceptions;
 
 mod list_tags_for_resource;
 
+mod list_target_domains;
+
 mod put_resource_policy;
 
 mod start_integration_authorization;
+
+mod start_pentest_code_remediation;
+
+mod start_pentest_job;
+
+mod start_pentest_threat_model_run;
+
+mod stop_pentest_job;
+
+mod stop_pentest_threat_model_run;
 
 mod tag_resource;
 
@@ -333,6 +385,16 @@ mod update_environment;
 
 mod update_integration;
 
+mod update_pentest;
+
+mod update_pentest_finding;
+
+mod update_pentest_integrated_resources;
+
 mod update_supply_chain_policy;
 
 mod update_supply_chain_policy_exception;
+
+mod update_target_domain;
+
+mod verify_target_domain;

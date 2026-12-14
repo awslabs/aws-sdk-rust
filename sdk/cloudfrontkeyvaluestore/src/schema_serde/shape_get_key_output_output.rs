@@ -18,7 +18,8 @@ static GETKEYOUTPUT_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     1,
-);
+)
+.with_sensitive();
 static GETKEYOUTPUT_MEMBER_ITEM_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfrontkeyvaluestore.synthetic#GetKeyOutput$ItemCount",

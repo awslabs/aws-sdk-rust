@@ -18,7 +18,8 @@ static FILTER_MEMBER_ATTRIBUTE_VALUE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "AttributeValue",
     1,
-);
+)
+.with_sensitive();
 static FILTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Filter", "com.amazonaws.identitystore", "Filter"),
     ::aws_smithy_schema::ShapeType::Structure,

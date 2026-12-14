@@ -59,7 +59,8 @@ static LISTGROUPSFORMEMBEROUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "NextToken",
     4,
-);
+)
+.with_sensitive();
 static LISTGROUPSFORMEMBEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#ListGroupsForMemberOutput",

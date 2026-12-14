@@ -28,7 +28,8 @@ static TOOLCONFIGURATION_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "title",
     2,
-);
+)
+.with_sensitive();
 static TOOLCONFIGURATION_MEMBER_TOOL_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ToolConfiguration$toolId",
@@ -48,7 +49,8 @@ static TOOLCONFIGURATION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static TOOLCONFIGURATION_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ToolConfiguration$instruction",
@@ -58,7 +60,8 @@ static TOOLCONFIGURATION_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "instruction",
     5,
-);
+)
+.with_sensitive();
 static TOOLCONFIGURATION_MEMBER_OVERRIDE_INPUT_VALUES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ToolOverrideInputValueList$member",
@@ -79,6 +82,7 @@ static TOOLCONFIGURATION_MEMBER_OVERRIDE_INPUT_VALUES: ::aws_smithy_schema::Sche
     "overrideInputValues",
     6,
 )
+.with_sensitive()
 .with_list_member(&TOOLCONFIGURATION_MEMBER_OVERRIDE_INPUT_VALUES_MEMBER);
 static TOOLCONFIGURATION_MEMBER_OUTPUT_FILTERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -100,6 +104,7 @@ static TOOLCONFIGURATION_MEMBER_OUTPUT_FILTERS: ::aws_smithy_schema::Schema<'sta
     "outputFilters",
     7,
 )
+.with_sensitive()
 .with_list_member(&TOOLCONFIGURATION_MEMBER_OUTPUT_FILTERS_MEMBER);
 static TOOLCONFIGURATION_MEMBER_INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -110,7 +115,8 @@ static TOOLCONFIGURATION_MEMBER_INPUT_SCHEMA: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Document,
     "inputSchema",
     8,
-);
+)
+.with_sensitive();
 static TOOLCONFIGURATION_MEMBER_OUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ToolConfiguration$outputSchema",
@@ -120,7 +126,8 @@ static TOOLCONFIGURATION_MEMBER_OUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Document,
     "outputSchema",
     9,
-);
+)
+.with_sensitive();
 static TOOLCONFIGURATION_MEMBER_ANNOTATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ToolConfiguration$annotations",
@@ -130,7 +137,8 @@ static TOOLCONFIGURATION_MEMBER_ANNOTATIONS: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "annotations",
     10,
-);
+)
+.with_sensitive();
 static TOOLCONFIGURATION_MEMBER_USER_INTERACTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ToolConfiguration$userInteractionConfiguration",

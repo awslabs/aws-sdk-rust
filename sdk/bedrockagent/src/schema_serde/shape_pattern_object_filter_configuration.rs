@@ -19,6 +19,7 @@ static PATTERNOBJECTFILTERCONFIGURATION_MEMBER_FILTERS: ::aws_smithy_schema::Sch
     "filters",
     0,
 )
+.with_sensitive()
 .with_list_member(&PATTERNOBJECTFILTERCONFIGURATION_MEMBER_FILTERS_MEMBER);
 static PATTERNOBJECTFILTERCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

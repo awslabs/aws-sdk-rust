@@ -8,7 +8,8 @@ static SHEETELEMENTRENDERINGRULE_MEMBER_EXPRESSION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Expression",
     0,
-);
+)
+.with_sensitive();
 static SHEETELEMENTRENDERINGRULE_MEMBER_CONFIGURATION_OVERRIDES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SheetElementRenderingRule$ConfigurationOverrides",

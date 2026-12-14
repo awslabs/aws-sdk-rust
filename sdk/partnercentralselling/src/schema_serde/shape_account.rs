@@ -28,7 +28,8 @@ static ACCOUNT_MEMBER_COMPANY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "CompanyName",
     2,
-);
+)
+.with_sensitive();
 static ACCOUNT_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Account$WebsiteUrl",
@@ -38,7 +39,8 @@ static ACCOUNT_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "WebsiteUrl",
     3,
-);
+)
+.with_sensitive();
 static ACCOUNT_MEMBER_AWS_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Account$AwsAccountId",
@@ -48,7 +50,8 @@ static ACCOUNT_MEMBER_AWS_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "AwsAccountId",
     4,
-);
+)
+.with_sensitive();
 static ACCOUNT_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Account$Address",
@@ -68,7 +71,8 @@ static ACCOUNT_MEMBER_DUNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Duns",
     6,
-);
+)
+.with_sensitive();
 static ACCOUNT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Account",

@@ -74,7 +74,24 @@ impl GetVaultLock {
         config_override: ::std::option::Option<crate::config::Builder>,
     ) -> ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins {
         let mut runtime_plugins = client_runtime_plugins.with_operation_plugin(Self::new());
-
+        runtime_plugins = runtime_plugins.with_operation_plugin(
+            ::aws_smithy_runtime_api::client::runtime_plugin::StaticRuntimePlugin::new().with_runtime_components(
+                ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("AwsErrorCodeClassifier").with_retry_classifier(
+                    ::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<crate::operation::get_vault_lock::GetVaultLockError>::builder()
+                        .invalid_credential_errors(
+                            if client_config
+                                .behavior_version
+                                .is_some_and(|bv| bv.is_at_least(::aws_smithy_runtime_api::client::behavior_version::BehaviorVersion::v2026_12_14()))
+                            {
+                                &["ExpiredToken", "ExpiredTokenException"] as &[&'static str]
+                            } else {
+                                &[]
+                            },
+                        )
+                        .build(),
+                ),
+            ),
+        );
         if let ::std::option::Option::Some(config_override) = config_override {
             for plugin in config_override.runtime_plugins.iter().cloned() {
                 runtime_plugins = runtime_plugins.with_operation_plugin(plugin);
@@ -164,6 +181,24 @@ pub(crate) mod error_registry {
 }
 impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for GetVaultLock {
     fn config(&self) -> ::std::option::Option<::aws_smithy_types::config_bag::FrozenLayer> {
+        // The layer is the same for every request, so build it once per process.
+        static CONFIG: ::std::sync::OnceLock<::aws_smithy_types::config_bag::FrozenLayer> = ::std::sync::OnceLock::new();
+        ::std::option::Option::Some(CONFIG.get_or_init(Self::build_config).clone())
+    }
+
+    fn runtime_components(
+        &self,
+        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
+    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
+        // As for `config`: the components do not depend on the request.
+        static COMPONENTS: ::std::sync::OnceLock<::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> =
+            ::std::sync::OnceLock::new();
+        ::std::borrow::Cow::Borrowed(COMPONENTS.get_or_init(Self::build_runtime_components))
+    }
+}
+
+impl GetVaultLock {
+    fn build_config() -> ::aws_smithy_types::config_bag::FrozenLayer {
         let mut cfg = ::aws_smithy_types::config_bag::Layer::new("GetVaultLock");
 
         cfg.store_put(::aws_smithy_runtime_api::client::ser_de::SharedRequestSerializer::new(
@@ -192,15 +227,11 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for GetVaul
             ..::std::default::Default::default()
         });
 
-        ::std::option::Option::Some(cfg.freeze())
+        cfg.freeze()
     }
 
-    fn runtime_components(
-        &self,
-        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
-    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
-        #[allow(unused_mut)]
-        let mut rcb = ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("GetVaultLock")
+    fn build_runtime_components() -> ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder {
+        ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("GetVaultLock")
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 GetVaultLockTelemetryInputCaptureInterceptor,
             ))
@@ -213,20 +244,18 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for GetVaul
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 crate::glacier_interceptors::GlacierAccountIdAutofillInterceptor::<crate::operation::get_vault_lock::GetVaultLockInput>::new(),
             ))
+            .with_interceptor(::aws_runtime::static_stability::invalidation::CredentialAuthFailureInterceptor::<
+                crate::operation::get_vault_lock::GetVaultLockError,
+            >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::TransientErrorClassifier::<
                 crate::operation::get_vault_lock::GetVaultLockError,
             >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::ModeledAsRetryableClassifier::<
                 crate::operation::get_vault_lock::GetVaultLockError,
             >::new())
-            .with_retry_classifier(::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<
-                crate::operation::get_vault_lock::GetVaultLockError,
-            >::new())
             .with_retry_classifier(::aws_runtime::service_clock_skew::ServiceClockSkewClassifier::<
                 crate::operation::get_vault_lock::GetVaultLockError,
-            >::new());
-
-        ::std::borrow::Cow::Owned(rcb)
+            >::new())
     }
 }
 

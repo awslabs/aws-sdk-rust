@@ -41,7 +41,8 @@ static GETDEVICEPOSITIONHISTORYINPUT_MEMBER_START_TIME_INCLUSIVE: ::aws_smithy_s
     "StartTimeInclusive",
     3,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static GETDEVICEPOSITIONHISTORYINPUT_MEMBER_END_TIME_EXCLUSIVE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetDevicePositionHistoryInput$EndTimeExclusive",
@@ -52,7 +53,8 @@ static GETDEVICEPOSITIONHISTORYINPUT_MEMBER_END_TIME_EXCLUSIVE: ::aws_smithy_sch
     "EndTimeExclusive",
     4,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static GETDEVICEPOSITIONHISTORYINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetDevicePositionHistoryInput$MaxResults",

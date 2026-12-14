@@ -28,7 +28,8 @@ static SENDWHATSAPPCONVERSIONEVENTINPUT_MEMBER_EVENT_DATA: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Blob,
     "eventData",
     2,
-);
+)
+.with_sensitive();
 static SENDWHATSAPPCONVERSIONEVENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#SendWhatsAppConversionEventInput",

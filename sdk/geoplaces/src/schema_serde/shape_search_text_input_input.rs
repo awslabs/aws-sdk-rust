@@ -8,7 +8,8 @@ static SEARCHTEXTINPUT_MEMBER_QUERY_TEXT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "QueryText",
     0,
-);
+)
+.with_sensitive();
 static SEARCHTEXTINPUT_MEMBER_QUERY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#SearchTextInput$QueryId",
@@ -18,7 +19,8 @@ static SEARCHTEXTINPUT_MEMBER_QUERY_ID: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "QueryId",
     1,
-);
+)
+.with_sensitive();
 static SEARCHTEXTINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#SearchTextInput$MaxResults",
@@ -45,6 +47,7 @@ static SEARCHTEXTINPUT_MEMBER_BIAS_POSITION: ::aws_smithy_schema::Schema<'static
     "BiasPosition",
     3,
 )
+.with_sensitive()
 .with_list_member(&SEARCHTEXTINPUT_MEMBER_BIAS_POSITION_MEMBER);
 static SEARCHTEXTINPUT_MEMBER_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -96,7 +99,8 @@ static SEARCHTEXTINPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     7,
-);
+)
+.with_sensitive();
 static SEARCHTEXTINPUT_MEMBER_INTENDED_USE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#SearchTextInput$IntendedUse",
@@ -137,7 +141,8 @@ static SEARCHTEXTINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Key",
     11,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static SEARCHTEXTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#SearchTextInput",

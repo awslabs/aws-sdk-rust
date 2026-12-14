@@ -22,7 +22,7 @@ impl crate::operation::create_environment::builders::CreateEnvironmentInputBuild
 }
 /// Fluent builder constructing a request to `CreateEnvironment`.
 ///
-/// Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.
+/// <p>Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateEnvironmentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,32 +109,51 @@ impl CreateEnvironmentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.name(input.into());
         self
     }
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_name(input);
         self
     }
-    /// The customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_name()
     }
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub fn configuration(mut self, input: crate::types::CreateEnvironmentConfiguration) -> Self {
         self.inner = self.inner.configuration(input);
         self
     }
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub fn set_configuration(mut self, input: ::std::option::Option<crate::types::CreateEnvironmentConfiguration>) -> Self {
         self.inner = self.inner.set_configuration(input);
         self
     }
-    /// Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+    /// <p>The configuration.</p>
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::CreateEnvironmentConfiguration> {
         self.inner.get_configuration()
+    }
+    ///
+    /// Adds a key-value pair to `tags`.
+    ///
+    /// To override the contents of this collection use [`set_tags`](Self::set_tags).
+    ///
+    /// Tags to add to the environment when it is created.
+    pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.tags(k.into(), v.into());
+        self
+    }
+    /// Tags to add to the environment when it is created.
+    pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.inner = self.inner.set_tags(input);
+        self
+    }
+    /// Tags to add to the environment when it is created.
+    pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.inner.get_tags()
     }
 }

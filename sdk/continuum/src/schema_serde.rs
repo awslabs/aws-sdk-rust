@@ -11,6 +11,38 @@ pub(crate) mod shape_associated_collector;
 
 pub(crate) mod shape_associated_environment;
 
+pub(crate) mod shape_batch_delete_pentests_input_input;
+
+pub(crate) mod shape_batch_delete_pentests_output_output;
+
+pub(crate) mod shape_batch_get_pentest_findings_input_input;
+
+pub(crate) mod shape_batch_get_pentest_findings_output_output;
+
+pub(crate) mod shape_batch_get_pentest_job_tasks_input_input;
+
+pub(crate) mod shape_batch_get_pentest_job_tasks_output_output;
+
+pub(crate) mod shape_batch_get_pentest_jobs_input_input;
+
+pub(crate) mod shape_batch_get_pentest_jobs_output_output;
+
+pub(crate) mod shape_batch_get_pentest_threat_model_runs_input_input;
+
+pub(crate) mod shape_batch_get_pentest_threat_model_runs_output_output;
+
+pub(crate) mod shape_batch_get_pentest_threats_input_input;
+
+pub(crate) mod shape_batch_get_pentest_threats_output_output;
+
+pub(crate) mod shape_batch_get_pentests_input_input;
+
+pub(crate) mod shape_batch_get_pentests_output_output;
+
+pub(crate) mod shape_batch_get_target_domains_input_input;
+
+pub(crate) mod shape_batch_get_target_domains_output_output;
+
 pub(crate) mod shape_code_configuration_details;
 
 pub(crate) mod shape_code_scan_data;
@@ -55,6 +87,10 @@ pub(crate) mod shape_create_package_decision_input_input;
 
 pub(crate) mod shape_create_package_decision_output_output;
 
+pub(crate) mod shape_create_pentest_input_input;
+
+pub(crate) mod shape_create_pentest_output_output;
+
 pub(crate) mod shape_create_supply_chain_policy_exception_input_input;
 
 pub(crate) mod shape_create_supply_chain_policy_exception_output_output;
@@ -62,6 +98,10 @@ pub(crate) mod shape_create_supply_chain_policy_exception_output_output;
 pub(crate) mod shape_create_supply_chain_policy_input_input;
 
 pub(crate) mod shape_create_supply_chain_policy_output_output;
+
+pub(crate) mod shape_create_target_domain_input_input;
+
+pub(crate) mod shape_create_target_domain_output_output;
 
 pub(crate) mod shape_decision_evidence;
 
@@ -77,6 +117,8 @@ pub(crate) mod shape_delete_integration_input_input;
 
 pub(crate) mod shape_delete_integration_output_output;
 
+pub(crate) mod shape_delete_pentest_failure;
+
 pub(crate) mod shape_delete_supply_chain_policy_exception_input_input;
 
 pub(crate) mod shape_delete_supply_chain_policy_exception_output_output;
@@ -84,6 +126,10 @@ pub(crate) mod shape_delete_supply_chain_policy_exception_output_output;
 pub(crate) mod shape_delete_supply_chain_policy_input_input;
 
 pub(crate) mod shape_delete_supply_chain_policy_output_output;
+
+pub(crate) mod shape_delete_target_domain_input_input;
+
+pub(crate) mod shape_delete_target_domain_output_output;
 
 pub(crate) mod shape_delivered_change_request;
 
@@ -261,6 +307,42 @@ pub(crate) mod shape_list_package_decisions_input_input;
 
 pub(crate) mod shape_list_package_decisions_output_output;
 
+pub(crate) mod shape_list_pentest_actor_messages_input_input;
+
+pub(crate) mod shape_list_pentest_actor_messages_output_output;
+
+pub(crate) mod shape_list_pentest_discovered_endpoints_input_input;
+
+pub(crate) mod shape_list_pentest_discovered_endpoints_output_output;
+
+pub(crate) mod shape_list_pentest_findings_input_input;
+
+pub(crate) mod shape_list_pentest_findings_output_output;
+
+pub(crate) mod shape_list_pentest_integrated_resources_input_input;
+
+pub(crate) mod shape_list_pentest_integrated_resources_output_output;
+
+pub(crate) mod shape_list_pentest_job_tasks_input_input;
+
+pub(crate) mod shape_list_pentest_job_tasks_output_output;
+
+pub(crate) mod shape_list_pentest_jobs_input_input;
+
+pub(crate) mod shape_list_pentest_jobs_output_output;
+
+pub(crate) mod shape_list_pentest_threat_model_runs_input_input;
+
+pub(crate) mod shape_list_pentest_threat_model_runs_output_output;
+
+pub(crate) mod shape_list_pentest_threats_input_input;
+
+pub(crate) mod shape_list_pentest_threats_output_output;
+
+pub(crate) mod shape_list_pentests_input_input;
+
+pub(crate) mod shape_list_pentests_output_output;
+
 pub(crate) mod shape_list_supply_chain_policies_input_input;
 
 pub(crate) mod shape_list_supply_chain_policies_output_output;
@@ -273,6 +355,10 @@ pub(crate) mod shape_list_tags_for_resource_input_input;
 
 pub(crate) mod shape_list_tags_for_resource_output_output;
 
+pub(crate) mod shape_list_target_domains_input_input;
+
+pub(crate) mod shape_list_target_domains_output_output;
+
 pub(crate) mod shape_managed_policy_summary;
 
 pub(crate) mod shape_mandatory_baseline_evidence;
@@ -284,6 +370,116 @@ pub(crate) mod shape_package_identity;
 pub(crate) mod shape_patch_body;
 
 pub(crate) mod shape_patch_delivery;
+
+pub(crate) mod shape_pentest;
+
+pub(crate) mod shape_pentest_actor;
+
+pub(crate) mod shape_pentest_actor_message;
+
+pub(crate) mod shape_pentest_assets;
+
+pub(crate) mod shape_pentest_authentication;
+
+pub(crate) mod shape_pentest_aws_resources;
+
+pub(crate) mod shape_pentest_ca_certificate_source;
+
+pub(crate) mod shape_pentest_category;
+
+pub(crate) mod shape_pentest_client_certificate;
+
+pub(crate) mod shape_pentest_cloud_watch_log;
+
+pub(crate) mod shape_pentest_code_remediation_task;
+
+pub(crate) mod shape_pentest_code_remediation_task_details;
+
+pub(crate) mod shape_pentest_configuration_details;
+
+pub(crate) mod shape_pentest_configuration_input;
+
+pub(crate) mod shape_pentest_custom_header;
+
+pub(crate) mod shape_pentest_discovered_endpoint;
+
+pub(crate) mod shape_pentest_document_info;
+
+pub(crate) mod shape_pentest_endpoint;
+
+pub(crate) mod shape_pentest_error_information;
+
+pub(crate) mod shape_pentest_execution_context;
+
+pub(crate) mod shape_pentest_finding;
+
+pub(crate) mod shape_pentest_finding_summary;
+
+pub(crate) mod shape_pentest_git_hub_repository_metadata;
+
+pub(crate) mod shape_pentest_git_hub_repository_resource;
+
+pub(crate) mod shape_pentest_git_hub_resource_capabilities;
+
+pub(crate) mod shape_pentest_git_lab_repository_metadata;
+
+pub(crate) mod shape_pentest_git_lab_repository_resource;
+
+pub(crate) mod shape_pentest_git_lab_resource_capabilities;
+
+pub(crate) mod shape_pentest_integrated_repository;
+
+pub(crate) mod shape_pentest_integrated_resource;
+
+pub(crate) mod shape_pentest_integrated_resource_input_item;
+
+pub(crate) mod shape_pentest_integrated_resource_metadata;
+
+pub(crate) mod shape_pentest_integrated_resource_summary;
+
+pub(crate) mod shape_pentest_job;
+
+pub(crate) mod shape_pentest_job_summary;
+
+pub(crate) mod shape_pentest_log_location;
+
+pub(crate) mod shape_pentest_network_traffic_config;
+
+pub(crate) mod shape_pentest_network_traffic_rule;
+
+pub(crate) mod shape_pentest_provider_resource_capabilities;
+
+pub(crate) mod shape_pentest_source_code_repository;
+
+pub(crate) mod shape_pentest_step;
+
+pub(crate) mod shape_pentest_summary;
+
+pub(crate) mod shape_pentest_task;
+
+pub(crate) mod shape_pentest_task_summary;
+
+pub(crate) mod shape_pentest_threat;
+
+pub(crate) mod shape_pentest_threat_anchor_shape;
+
+pub(crate) mod shape_pentest_threat_evidence_shape;
+
+pub(crate) mod shape_pentest_threat_model_run;
+
+pub(crate) mod shape_pentest_threat_model_run_summary;
+
+pub(crate) mod shape_pentest_threat_summary;
+
+pub(crate) mod shape_pentest_trusted_ca_certificate;
+
+pub(crate) mod shape_pentest_verification_script;
+
+pub(crate) mod shape_pentest_verification_script_env_var;
+
+pub(crate) mod shape_pentest_vpc;
+
+pub(crate) mod shape_pentest_vpc_config;
 
 pub(crate) mod shape_per_finding_result;
 
@@ -351,6 +547,26 @@ pub(crate) mod shape_start_integration_authorization_input_input;
 
 pub(crate) mod shape_start_integration_authorization_output_output;
 
+pub(crate) mod shape_start_pentest_code_remediation_input_input;
+
+pub(crate) mod shape_start_pentest_code_remediation_output_output;
+
+pub(crate) mod shape_start_pentest_job_input_input;
+
+pub(crate) mod shape_start_pentest_job_output_output;
+
+pub(crate) mod shape_start_pentest_threat_model_run_input_input;
+
+pub(crate) mod shape_start_pentest_threat_model_run_output_output;
+
+pub(crate) mod shape_stop_pentest_job_input_input;
+
+pub(crate) mod shape_stop_pentest_job_output_output;
+
+pub(crate) mod shape_stop_pentest_threat_model_run_input_input;
+
+pub(crate) mod shape_stop_pentest_threat_model_run_output_output;
+
 pub(crate) mod shape_supply_chain_policy;
 
 pub(crate) mod shape_supply_chain_policy_exception;
@@ -358,6 +574,16 @@ pub(crate) mod shape_supply_chain_policy_exception;
 pub(crate) mod shape_tag_resource_input_input;
 
 pub(crate) mod shape_tag_resource_output_output;
+
+pub(crate) mod shape_target_domain;
+
+pub(crate) mod shape_target_domain_dns_verification;
+
+pub(crate) mod shape_target_domain_http_verification;
+
+pub(crate) mod shape_target_domain_summary;
+
+pub(crate) mod shape_target_domain_verification_details;
 
 pub(crate) mod shape_throttling_exception;
 
@@ -381,6 +607,18 @@ pub(crate) mod shape_update_integration_input_input;
 
 pub(crate) mod shape_update_integration_output_output;
 
+pub(crate) mod shape_update_pentest_finding_input_input;
+
+pub(crate) mod shape_update_pentest_finding_output_output;
+
+pub(crate) mod shape_update_pentest_input_input;
+
+pub(crate) mod shape_update_pentest_integrated_resources_input_input;
+
+pub(crate) mod shape_update_pentest_integrated_resources_output_output;
+
+pub(crate) mod shape_update_pentest_output_output;
+
 pub(crate) mod shape_update_provider_configuration;
 
 pub(crate) mod shape_update_s3_configuration;
@@ -392,6 +630,10 @@ pub(crate) mod shape_update_supply_chain_policy_exception_output_output;
 pub(crate) mod shape_update_supply_chain_policy_input_input;
 
 pub(crate) mod shape_update_supply_chain_policy_output_output;
+
+pub(crate) mod shape_update_target_domain_input_input;
+
+pub(crate) mod shape_update_target_domain_output_output;
 
 pub(crate) mod shape_validation_evidence_body;
 
@@ -416,3 +658,7 @@ pub(crate) mod shape_validation_proof_setting;
 pub(crate) mod shape_validation_source_analysis;
 
 pub(crate) mod shape_validation_source_reference;
+
+pub(crate) mod shape_verify_target_domain_input_input;
+
+pub(crate) mod shape_verify_target_domain_output_output;

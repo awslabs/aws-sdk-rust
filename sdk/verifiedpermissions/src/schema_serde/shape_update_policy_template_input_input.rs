@@ -28,7 +28,8 @@ static UPDATEPOLICYTEMPLATEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static UPDATEPOLICYTEMPLATEINPUT_MEMBER_STATEMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#UpdatePolicyTemplateInput$statement",
@@ -38,7 +39,8 @@ static UPDATEPOLICYTEMPLATEINPUT_MEMBER_STATEMENT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "statement",
     3,
-);
+)
+.with_sensitive();
 static UPDATEPOLICYTEMPLATEINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#UpdatePolicyTemplateInput$name",

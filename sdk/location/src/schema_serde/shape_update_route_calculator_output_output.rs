@@ -29,7 +29,8 @@ static UPDATEROUTECALCULATOROUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Sche
     "UpdateTime",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static UPDATEROUTECALCULATOROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#UpdateRouteCalculatorOutput",

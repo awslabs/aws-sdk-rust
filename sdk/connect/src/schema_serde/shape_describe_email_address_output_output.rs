@@ -28,7 +28,8 @@ static DESCRIBEEMAILADDRESSOUTPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     2,
-);
+)
+.with_sensitive();
 static DESCRIBEEMAILADDRESSOUTPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#DescribeEmailAddressOutput$DisplayName",
@@ -38,7 +39,8 @@ static DESCRIBEEMAILADDRESSOUTPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     3,
-);
+)
+.with_sensitive();
 static DESCRIBEEMAILADDRESSOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#DescribeEmailAddressOutput$Description",
@@ -48,7 +50,8 @@ static DESCRIBEEMAILADDRESSOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     4,
-);
+)
+.with_sensitive();
 static DESCRIBEEMAILADDRESSOUTPUT_MEMBER_CREATE_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#DescribeEmailAddressOutput$CreateTimestamp",

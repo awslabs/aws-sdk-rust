@@ -28,7 +28,8 @@ static STRIPEPRIVYTOKENREQUESTINPUT_MEMBER_REQUEST_BODY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "requestBody",
     2,
-);
+)
+.with_sensitive();
 static STRIPEPRIVYTOKENREQUESTINPUT_MEMBER_INCLUDE_AUTHORIZATION_SIGNATURE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

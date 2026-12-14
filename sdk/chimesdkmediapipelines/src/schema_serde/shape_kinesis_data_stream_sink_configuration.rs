@@ -8,7 +8,8 @@ static KINESISDATASTREAMSINKCONFIGURATION_MEMBER_INSIGHTS_TARGET: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "InsightsTarget",
     0,
-);
+)
+.with_sensitive();
 static KINESISDATASTREAMSINKCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#KinesisDataStreamSinkConfiguration",

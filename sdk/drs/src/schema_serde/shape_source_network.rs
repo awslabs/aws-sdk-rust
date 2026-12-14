@@ -35,6 +35,7 @@ static SOURCENETWORK_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     "tags",
     3,
 )
+.with_sensitive()
 .with_map_members(&SOURCENETWORK_MEMBER_TAGS_KEY, &SOURCENETWORK_MEMBER_TAGS_VALUE);
 static SOURCENETWORK_MEMBER_REPLICATION_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.drs#SourceNetwork$replicationStatus", "com.amazonaws.drs", "SourceNetwork"),
@@ -51,13 +52,15 @@ static SOURCENETWORK_MEMBER_REPLICATION_STATUS_DETAILS: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "replicationStatusDetails",
     5,
-);
+)
+.with_sensitive();
 static SOURCENETWORK_MEMBER_CFN_STACK_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.drs#SourceNetwork$cfnStackName", "com.amazonaws.drs", "SourceNetwork"),
     ::aws_smithy_schema::ShapeType::String,
     "cfnStackName",
     6,
-);
+)
+.with_sensitive();
 static SOURCENETWORK_MEMBER_SOURCE_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.drs#SourceNetwork$sourceRegion", "com.amazonaws.drs", "SourceNetwork"),
     ::aws_smithy_schema::ShapeType::String,

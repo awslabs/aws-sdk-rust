@@ -18,7 +18,8 @@ static CREATESTATEMACHINEINPUT_MEMBER_DEFINITION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "definition",
     1,
-);
+)
+.with_sensitive();
 static CREATESTATEMACHINEINPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#CreateStateMachineInput$roleArn",
@@ -95,7 +96,8 @@ static CREATESTATEMACHINEINPUT_MEMBER_VERSION_DESCRIPTION: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "versionDescription",
     8,
-);
+)
+.with_sensitive();
 static CREATESTATEMACHINEINPUT_MEMBER_ENCRYPTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#CreateStateMachineInput$encryptionConfiguration",

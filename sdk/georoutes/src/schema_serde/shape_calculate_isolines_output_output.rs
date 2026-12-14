@@ -8,7 +8,8 @@ static CALCULATEISOLINESOUTPUT_MEMBER_ARRIVAL_TIME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "ArrivalTime",
     0,
-);
+)
+.with_sensitive();
 static CALCULATEISOLINESOUTPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateIsolinesOutput$DepartureTime",
@@ -18,7 +19,8 @@ static CALCULATEISOLINESOUTPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "DepartureTime",
     1,
-);
+)
+.with_sensitive();
 static CALCULATEISOLINESOUTPUT_MEMBER_ISOLINE_GEOMETRY_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateIsolinesOutput$IsolineGeometryFormat",
@@ -73,6 +75,7 @@ static CALCULATEISOLINESOUTPUT_MEMBER_SNAPPED_DESTINATION: ::aws_smithy_schema::
     "SnappedDestination",
     5,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEISOLINESOUTPUT_MEMBER_SNAPPED_DESTINATION_MEMBER);
 static CALCULATEISOLINESOUTPUT_MEMBER_SNAPPED_ORIGIN_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
@@ -90,6 +93,7 @@ static CALCULATEISOLINESOUTPUT_MEMBER_SNAPPED_ORIGIN: ::aws_smithy_schema::Schem
     "SnappedOrigin",
     6,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEISOLINESOUTPUT_MEMBER_SNAPPED_ORIGIN_MEMBER);
 static CALCULATEISOLINESOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -8,7 +8,8 @@ static SECONDARYADDRESSCOMPONENT_MEMBER_NUMBER: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Number",
     0,
-);
+)
+.with_sensitive();
 static SECONDARYADDRESSCOMPONENT_MEMBER_DESIGNATOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SecondaryAddressComponent$Designator",
@@ -18,7 +19,8 @@ static SECONDARYADDRESSCOMPONENT_MEMBER_DESIGNATOR: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Designator",
     1,
-);
+)
+.with_sensitive();
 static SECONDARYADDRESSCOMPONENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SecondaryAddressComponent",

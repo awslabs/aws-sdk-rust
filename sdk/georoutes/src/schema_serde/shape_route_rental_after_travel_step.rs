@@ -8,7 +8,8 @@ static ROUTERENTALAFTERTRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     0,
-);
+)
+.with_sensitive();
 static ROUTERENTALAFTERTRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalAfterTravelStep$Instruction",
@@ -18,7 +19,8 @@ static ROUTERENTALAFTERTRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Instruction",
     1,
-);
+)
+.with_sensitive();
 static ROUTERENTALAFTERTRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalAfterTravelStep$Type",
@@ -28,7 +30,8 @@ static ROUTERENTALAFTERTRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     2,
-);
+)
+.with_sensitive();
 static ROUTERENTALAFTERTRAVELSTEP_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalAfterTravelStep",

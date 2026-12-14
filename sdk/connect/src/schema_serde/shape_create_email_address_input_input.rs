@@ -8,7 +8,8 @@ static CREATEEMAILADDRESSINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     0,
-);
+)
+.with_sensitive();
 static CREATEEMAILADDRESSINPUT_MEMBER_INSTANCE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#CreateEmailAddressInput$InstanceId",
@@ -29,7 +30,8 @@ static CREATEEMAILADDRESSINPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     2,
-);
+)
+.with_sensitive();
 static CREATEEMAILADDRESSINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#CreateEmailAddressInput$DisplayName",
@@ -39,7 +41,8 @@ static CREATEEMAILADDRESSINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     3,
-);
+)
+.with_sensitive();
 static CREATEEMAILADDRESSINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

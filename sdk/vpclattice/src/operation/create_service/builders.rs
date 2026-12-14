@@ -231,4 +231,18 @@ impl CreateServiceFluentBuilder {
     pub fn get_idle_timeout_seconds(&self) -> &::std::option::Option<i32> {
         self.inner.get_idle_timeout_seconds()
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub fn max_request_duration_seconds(mut self, input: i32) -> Self {
+        self.inner = self.inner.max_request_duration_seconds(input);
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub fn set_max_request_duration_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.inner = self.inner.set_max_request_duration_seconds(input);
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub fn get_max_request_duration_seconds(&self) -> &::std::option::Option<i32> {
+        self.inner.get_max_request_duration_seconds()
+    }
 }

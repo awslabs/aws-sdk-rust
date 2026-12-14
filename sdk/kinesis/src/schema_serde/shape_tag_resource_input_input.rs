@@ -22,6 +22,17 @@ static TAGRESOURCEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     0,
 )
 .with_map_members(&TAGRESOURCEINPUT_MEMBER_TAGS_KEY, &TAGRESOURCEINPUT_MEMBER_TAGS_VALUE);
+static TAGRESOURCEINPUT_MEMBER_RESOURCE_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("ResourceARN".to_string()),
+        )])),
+    )));
+    map
+});
 static TAGRESOURCEINPUT_MEMBER_RESOURCE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#TagResourceInput$ResourceARN",
@@ -31,7 +42,19 @@ static TAGRESOURCEINPUT_MEMBER_RESOURCE_ARN: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "ResourceARN",
     1,
-);
+)
+.with_traits(&TAGRESOURCEINPUT_MEMBER_RESOURCE_ARN_TRAITS);
+static TAGRESOURCEINPUT_MEMBER_STREAM_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamId".to_string()),
+        )])),
+    )));
+    map
+});
 static TAGRESOURCEINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#TagResourceInput$StreamId",
@@ -41,7 +64,8 @@ static TAGRESOURCEINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "StreamId",
     2,
-);
+)
+.with_traits(&TAGRESOURCEINPUT_MEMBER_STREAM_ID_TRAITS);
 static TAGRESOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#TagResourceInput",

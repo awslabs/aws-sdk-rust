@@ -60,6 +60,7 @@ static UPDATEWORKFLOWINPUT_MEMBER_INPUT_PARAMETERS: ::aws_smithy_schema::Schema<
     "inputParameters",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEWORKFLOWINPUT_MEMBER_INPUT_PARAMETERS_KEY,
     &UPDATEWORKFLOWINPUT_MEMBER_INPUT_PARAMETERS_VALUE,

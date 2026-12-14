@@ -58,7 +58,8 @@ static SERVICETEMPLATEVERSION_MEMBER_STATUS_MESSAGE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "statusMessage",
     5,
-);
+)
+.with_sensitive();
 static SERVICETEMPLATEVERSION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServiceTemplateVersion$description",
@@ -68,7 +69,8 @@ static SERVICETEMPLATEVERSION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "description",
     6,
-);
+)
+.with_sensitive();
 static SERVICETEMPLATEVERSION_MEMBER_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServiceTemplateVersion$arn",
@@ -132,7 +134,8 @@ static SERVICETEMPLATEVERSION_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static
     "schema",
     11,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static SERVICETEMPLATEVERSION_MEMBER_SUPPORTED_COMPONENT_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

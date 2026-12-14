@@ -32,7 +32,7 @@ pub struct AcceleratorSelection {
     /// <p><code>grid:r580</code> - <a href="https://docs.nvidia.com/vgpu/19.0/index.html">NVIDIA vGPU software 19</a></p></li>
     /// </ul>
     /// <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p><important>
-    /// <p>All accelerator types support <code>grid:r595</code> and <code>grid:r580</code>.</p>
+    /// <p>Most accelerator types support <code>grid:r595</code> and <code>grid:r580</code>. The <code>rtx-pro-4500</code> accelerator requires the <code>latest</code> runtime and does not support setting <code>grid:r595</code> or <code>grid:r580</code> directly.</p>
     /// <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p>
     /// </important> <note>
     /// <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p>
@@ -70,7 +70,7 @@ impl AcceleratorSelection {
     /// <p><code>grid:r580</code> - <a href="https://docs.nvidia.com/vgpu/19.0/index.html">NVIDIA vGPU software 19</a></p></li>
     /// </ul>
     /// <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p><important>
-    /// <p>All accelerator types support <code>grid:r595</code> and <code>grid:r580</code>.</p>
+    /// <p>Most accelerator types support <code>grid:r595</code> and <code>grid:r580</code>. The <code>rtx-pro-4500</code> accelerator requires the <code>latest</code> runtime and does not support setting <code>grid:r595</code> or <code>grid:r580</code> directly.</p>
     /// <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p>
     /// </important> <note>
     /// <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p>
@@ -166,7 +166,7 @@ impl AcceleratorSelectionBuilder {
     /// <p><code>grid:r580</code> - <a href="https://docs.nvidia.com/vgpu/19.0/index.html">NVIDIA vGPU software 19</a></p></li>
     /// </ul>
     /// <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p><important>
-    /// <p>All accelerator types support <code>grid:r595</code> and <code>grid:r580</code>.</p>
+    /// <p>Most accelerator types support <code>grid:r595</code> and <code>grid:r580</code>. The <code>rtx-pro-4500</code> accelerator requires the <code>latest</code> runtime and does not support setting <code>grid:r595</code> or <code>grid:r580</code> directly.</p>
     /// <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p>
     /// </important> <note>
     /// <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p>
@@ -186,7 +186,7 @@ impl AcceleratorSelectionBuilder {
     /// <p><code>grid:r580</code> - <a href="https://docs.nvidia.com/vgpu/19.0/index.html">NVIDIA vGPU software 19</a></p></li>
     /// </ul>
     /// <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p><important>
-    /// <p>All accelerator types support <code>grid:r595</code> and <code>grid:r580</code>.</p>
+    /// <p>Most accelerator types support <code>grid:r595</code> and <code>grid:r580</code>. The <code>rtx-pro-4500</code> accelerator requires the <code>latest</code> runtime and does not support setting <code>grid:r595</code> or <code>grid:r580</code> directly.</p>
     /// <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p>
     /// </important> <note>
     /// <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p>
@@ -206,7 +206,7 @@ impl AcceleratorSelectionBuilder {
     /// <p><code>grid:r580</code> - <a href="https://docs.nvidia.com/vgpu/19.0/index.html">NVIDIA vGPU software 19</a></p></li>
     /// </ul>
     /// <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p><important>
-    /// <p>All accelerator types support <code>grid:r595</code> and <code>grid:r580</code>.</p>
+    /// <p>Most accelerator types support <code>grid:r595</code> and <code>grid:r580</code>. The <code>rtx-pro-4500</code> accelerator requires the <code>latest</code> runtime and does not support setting <code>grid:r595</code> or <code>grid:r580</code> directly.</p>
     /// <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p>
     /// </important> <note>
     /// <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p>

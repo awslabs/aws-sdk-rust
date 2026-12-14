@@ -8,7 +8,8 @@ static XKSPROXYAUTHENTICATIONCREDENTIALTYPE_MEMBER_ACCESS_KEY_ID: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "AccessKeyId",
     0,
-);
+)
+.with_sensitive();
 static XKSPROXYAUTHENTICATIONCREDENTIALTYPE_MEMBER_RAW_SECRET_ACCESS_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -19,7 +20,8 @@ static XKSPROXYAUTHENTICATIONCREDENTIALTYPE_MEMBER_RAW_SECRET_ACCESS_KEY: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "RawSecretAccessKey",
         1,
-    );
+    )
+    .with_sensitive();
 static XKSPROXYAUTHENTICATIONCREDENTIALTYPE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms#XksProxyAuthenticationCredentialType",

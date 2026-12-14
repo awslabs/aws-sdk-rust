@@ -18,7 +18,8 @@ static OUTPUTFORMAT_MEMBER_STRUCTURE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Union,
     "structure",
     1,
-);
+)
+.with_sensitive();
 static OUTPUTFORMAT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#OutputFormat",

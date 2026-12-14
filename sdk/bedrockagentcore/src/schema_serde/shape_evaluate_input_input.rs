@@ -50,6 +50,7 @@ static EVALUATEINPUT_MEMBER_EVALUATION_REFERENCE_INPUTS: ::aws_smithy_schema::Sc
     "evaluationReferenceInputs",
     3,
 )
+.with_sensitive()
 .with_list_member(&EVALUATEINPUT_MEMBER_EVALUATION_REFERENCE_INPUTS_MEMBER);
 static EVALUATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

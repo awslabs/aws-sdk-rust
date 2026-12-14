@@ -11,6 +11,7 @@ impl super::Client {
     ///   - [`key_arn(String)`](crate::operation::encrypt_data::EncryptDataOutput::key_arn): <p>The <code>keyARN</code> of the encryption key that Amazon Web Services Payment Cryptography uses for plaintext encryption.</p>
     ///   - [`key_check_value(Option<String>)`](crate::operation::encrypt_data::EncryptDataOutput::key_check_value): <p>The key check value (KCV) of the encryption key. The KCV is used to check if all parties holding a given key have the same key or to detect that a key has changed.</p> <p>Amazon Web Services Payment Cryptography computes the KCV according to the CMAC specification.</p>
     ///   - [`cipher_text(String)`](crate::operation::encrypt_data::EncryptDataOutput::cipher_text): <p>The encrypted ciphertext.</p>
+    ///   - [`random_value(Option<String>)`](crate::operation::encrypt_data::EncryptDataOutput::random_value): <p>This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
     /// - On failure, responds with [`SdkError<EncryptDataError>`](crate::operation::encrypt_data::EncryptDataError)
     pub fn encrypt_data(&self) -> crate::operation::encrypt_data::builders::EncryptDataFluentBuilder {
         crate::operation::encrypt_data::builders::EncryptDataFluentBuilder::new(self.handle.clone())

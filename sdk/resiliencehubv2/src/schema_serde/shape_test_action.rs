@@ -29,6 +29,68 @@ static TESTACTION_MEMBER_RESOURCE_TYPE: ::aws_smithy_schema::Schema<'static> = :
     "resourceType",
     2,
 );
+static TESTACTION_MEMBER_ACTION_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestAction$actionName",
+        "com.amazonaws.resiliencehubv2",
+        "TestAction",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "actionName",
+    3,
+);
+static TESTACTION_MEMBER_PARAMETERS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateActionParameters$key",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateActionParameters",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static TESTACTION_MEMBER_PARAMETERS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateActionParameters$value",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateActionParameters",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static TESTACTION_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestAction$parameters",
+        "com.amazonaws.resiliencehubv2",
+        "TestAction",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "parameters",
+    4,
+)
+.with_map_members(&TESTACTION_MEMBER_PARAMETERS_KEY, &TESTACTION_MEMBER_PARAMETERS_VALUE);
+static TESTACTION_MEMBER_START_AFTER_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateActionStartAfterList$member",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateActionStartAfterList",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static TESTACTION_MEMBER_START_AFTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestAction$startAfter",
+        "com.amazonaws.resiliencehubv2",
+        "TestAction",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "startAfter",
+    5,
+)
+.with_list_member(&TESTACTION_MEMBER_START_AFTER_MEMBER);
 static TESTACTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#TestAction", "com.amazonaws.resiliencehubv2", "TestAction"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -36,6 +98,9 @@ static TESTACTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
         &TESTACTION_MEMBER_ACTION_ID,
         &TESTACTION_MEMBER_DESCRIPTION,
         &TESTACTION_MEMBER_RESOURCE_TYPE,
+        &TESTACTION_MEMBER_ACTION_NAME,
+        &TESTACTION_MEMBER_PARAMETERS,
+        &TESTACTION_MEMBER_START_AFTER,
     ],
 );
 impl crate::types::TestAction {
@@ -62,6 +127,32 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TestAction
         {
             let val = &self.resource_type;
             ser.write_string(&TESTACTION_MEMBER_RESOURCE_TYPE, val)?;
+        }
+        if let Some(ref val) = self.action_name {
+            ser.write_string(&TESTACTION_MEMBER_ACTION_NAME, val)?;
+        }
+        if let Some(ref val) = self.parameters {
+            ser.write_map(
+                &TESTACTION_MEMBER_PARAMETERS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.start_after {
+            ser.write_list(
+                &TESTACTION_MEMBER_START_AFTER,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -92,6 +183,27 @@ impl crate::types::builders::TestActionBuilder {
                 }
                 Some(2) => {
                     self.resource_type = Some(deser.read_string(member)?);
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.action_name = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.parameters = Some(deser.read_string_string_map(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.start_after = Some(deser.read_string_list(member)?);
+                    }
                 }
                 _ => {}
             }

@@ -59,7 +59,8 @@ static SEMANTICTYPE_MEMBER_TRUTHY_CELL_VALUE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "TruthyCellValue",
     3,
-);
+)
+.with_sensitive();
 static SEMANTICTYPE_MEMBER_TRUTHY_CELL_VALUE_SYNONYMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SensitiveStringList$member",
@@ -69,7 +70,8 @@ static SEMANTICTYPE_MEMBER_TRUTHY_CELL_VALUE_SYNONYMS_MEMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEMANTICTYPE_MEMBER_TRUTHY_CELL_VALUE_SYNONYMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SemanticType$TruthyCellValueSynonyms",
@@ -90,7 +92,8 @@ static SEMANTICTYPE_MEMBER_FALSEY_CELL_VALUE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "FalseyCellValue",
     5,
-);
+)
+.with_sensitive();
 static SEMANTICTYPE_MEMBER_FALSEY_CELL_VALUE_SYNONYMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SensitiveStringList$member",
@@ -100,7 +103,8 @@ static SEMANTICTYPE_MEMBER_FALSEY_CELL_VALUE_SYNONYMS_MEMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEMANTICTYPE_MEMBER_FALSEY_CELL_VALUE_SYNONYMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SemanticType$FalseyCellValueSynonyms",

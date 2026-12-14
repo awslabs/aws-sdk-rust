@@ -9,6 +9,16 @@ static ENVIRONMENTCONFIGURATIONDETAILS_MEMBER_CODE_CONFIGURATION: ::aws_smithy_s
     "codeConfiguration",
     0,
 );
+static ENVIRONMENTCONFIGURATIONDETAILS_MEMBER_PENTEST_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum#EnvironmentConfigurationDetails$pentestConfiguration",
+        "com.amazonaws.continuum",
+        "EnvironmentConfigurationDetails",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "pentestConfiguration",
+    1,
+);
 static ENVIRONMENTCONFIGURATIONDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum#EnvironmentConfigurationDetails",
@@ -16,7 +26,10 @@ static ENVIRONMENTCONFIGURATIONDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'stat
         "EnvironmentConfigurationDetails",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&ENVIRONMENTCONFIGURATIONDETAILS_MEMBER_CODE_CONFIGURATION],
+    &[
+        &ENVIRONMENTCONFIGURATIONDETAILS_MEMBER_CODE_CONFIGURATION,
+        &ENVIRONMENTCONFIGURATIONDETAILS_MEMBER_PENTEST_CONFIGURATION,
+    ],
 );
 impl crate::types::EnvironmentConfigurationDetails {
     /// The schema for this shape.
@@ -34,6 +47,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Environmen
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.code_configuration {
             ser.write_struct(&ENVIRONMENTCONFIGURATIONDETAILS_MEMBER_CODE_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.pentest_configuration {
+            ser.write_struct(&ENVIRONMENTCONFIGURATIONDETAILS_MEMBER_PENTEST_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -57,6 +73,13 @@ impl crate::types::builders::EnvironmentConfigurationDetailsBuilder {
                         deser.read_null()?;
                     } else {
                         self.code_configuration = Some(crate::types::CodeConfigurationDetails::deserialize(deser)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.pentest_configuration = Some(crate::types::PentestConfigurationDetails::deserialize(deser)?);
                     }
                 }
                 _ => {}

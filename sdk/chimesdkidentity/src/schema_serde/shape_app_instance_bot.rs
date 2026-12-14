@@ -18,7 +18,8 @@ static APPINSTANCEBOT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static APPINSTANCEBOT_MEMBER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity#AppInstanceBot$Configuration",
@@ -58,7 +59,8 @@ static APPINSTANCEBOT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Metadata",
     5,
-);
+)
+.with_sensitive();
 static APPINSTANCEBOT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity#AppInstanceBot",

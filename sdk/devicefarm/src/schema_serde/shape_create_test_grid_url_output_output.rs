@@ -8,7 +8,8 @@ static CREATETESTGRIDURLOUTPUT_MEMBER_URL: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "url",
     0,
-);
+)
+.with_sensitive();
 static CREATETESTGRIDURLOUTPUT_MEMBER_EXPIRES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devicefarm.synthetic#CreateTestGridUrlOutput$expires",

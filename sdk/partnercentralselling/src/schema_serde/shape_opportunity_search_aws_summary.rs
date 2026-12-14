@@ -18,7 +18,8 @@ static OPPORTUNITYSEARCHAWSSUMMARY_MEMBER_COSELL_MOTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "CosellMotion",
     1,
-);
+)
+.with_sensitive();
 static OPPORTUNITYSEARCHAWSSUMMARY_MEMBER_INSIGHTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#OpportunitySearchAwsSummary$Insights",

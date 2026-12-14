@@ -8,7 +8,8 @@ static ROUTETRAFFICOPTIONS_MEMBER_FLOW_EVENT_THRESHOLD_OVERRIDE: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Long,
     "FlowEventThresholdOverride",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRAFFICOPTIONS_MEMBER_USAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTrafficOptions$Usage",

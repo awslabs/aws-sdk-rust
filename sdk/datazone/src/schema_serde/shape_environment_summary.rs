@@ -70,7 +70,8 @@ static ENVIRONMENTSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "name",
     6,
-);
+)
+.with_sensitive();
 static ENVIRONMENTSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#EnvironmentSummary$description",
@@ -80,7 +81,8 @@ static ENVIRONMENTSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     7,
-);
+)
+.with_sensitive();
 static ENVIRONMENTSUMMARY_MEMBER_ENVIRONMENT_PROFILE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#EnvironmentSummary$environmentProfileId",
@@ -140,7 +142,8 @@ static ENVIRONMENTSUMMARY_MEMBER_ENVIRONMENT_CONFIGURATION_ID: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "environmentConfigurationId",
     13,
-);
+)
+.with_sensitive();
 static ENVIRONMENTSUMMARY_MEMBER_ENVIRONMENT_CONFIGURATION_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#EnvironmentSummary$environmentConfigurationName",
@@ -150,7 +153,8 @@ static ENVIRONMENTSUMMARY_MEMBER_ENVIRONMENT_CONFIGURATION_NAME: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "environmentConfigurationName",
     14,
-);
+)
+.with_sensitive();
 static ENVIRONMENTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#EnvironmentSummary",

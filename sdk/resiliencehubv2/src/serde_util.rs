@@ -158,6 +158,30 @@ pub(crate) fn create_test_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn create_test_template_output_output_correct_errors(
+    mut builder: crate::operation::create_test_template::builders::CreateTestTemplateOutputBuilder,
+) -> crate::operation::create_test_template::builders::CreateTestTemplateOutputBuilder {
+    if builder.test_template.is_none() {
+        builder.test_template = {
+            let builder = crate::types::builders::TestTemplateBuilder::default();
+            crate::serde_util::test_template_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn create_test_template_version_output_output_correct_errors(
+    mut builder: crate::operation::create_test_template_version::builders::CreateTestTemplateVersionOutputBuilder,
+) -> crate::operation::create_test_template_version::builders::CreateTestTemplateVersionOutputBuilder {
+    if builder.test_template.is_none() {
+        builder.test_template = {
+            let builder = crate::types::builders::TestTemplateBuilder::default();
+            crate::serde_util::test_template_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn create_user_journey_output_output_correct_errors(
     mut builder: crate::operation::create_user_journey::builders::CreateUserJourneyOutputBuilder,
 ) -> crate::operation::create_user_journey::builders::CreateUserJourneyOutputBuilder {
@@ -214,6 +238,15 @@ pub(crate) fn delete_test_output_output_correct_errors(
 ) -> crate::operation::delete_test::builders::DeleteTestOutputBuilder {
     if builder.test_id.is_none() {
         builder.test_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn delete_test_template_output_output_correct_errors(
+    mut builder: crate::operation::delete_test_template::builders::DeleteTestTemplateOutputBuilder,
+) -> crate::operation::delete_test_template::builders::DeleteTestTemplateOutputBuilder {
+    if builder.test_template_arn.is_none() {
+        builder.test_template_arn = Some(Default::default())
     }
     builder
 }
@@ -554,6 +587,15 @@ pub(crate) fn list_test_sources_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_test_template_versions_output_output_correct_errors(
+    mut builder: crate::operation::list_test_template_versions::builders::ListTestTemplateVersionsOutputBuilder,
+) -> crate::operation::list_test_template_versions::builders::ListTestTemplateVersionsOutputBuilder {
+    if builder.test_template_versions.is_none() {
+        builder.test_template_versions = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_test_templates_output_output_correct_errors(
     mut builder: crate::operation::list_test_templates::builders::ListTestTemplatesOutputBuilder,
 ) -> crate::operation::list_test_templates::builders::ListTestTemplatesOutputBuilder {
@@ -722,6 +764,18 @@ pub(crate) fn update_test_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn update_test_template_output_output_correct_errors(
+    mut builder: crate::operation::update_test_template::builders::UpdateTestTemplateOutputBuilder,
+) -> crate::operation::update_test_template::builders::UpdateTestTemplateOutputBuilder {
+    if builder.test_template.is_none() {
+        builder.test_template = {
+            let builder = crate::types::builders::TestTemplateBuilder::default();
+            crate::serde_util::test_template_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn update_user_journey_output_output_correct_errors(
     mut builder: crate::operation::update_user_journey::builders::UpdateUserJourneyOutputBuilder,
 ) -> crate::operation::update_user_journey::builders::UpdateUserJourneyOutputBuilder {
@@ -838,6 +892,16 @@ pub(crate) fn test_correct_errors(mut builder: crate::types::builders::TestBuild
     builder
 }
 
+pub(crate) fn test_template_correct_errors(mut builder: crate::types::builders::TestTemplateBuilder) -> crate::types::builders::TestTemplateBuilder {
+    if builder.test_template_arn.is_none() {
+        builder.test_template_arn = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn user_journey_correct_errors(mut builder: crate::types::builders::UserJourneyBuilder) -> crate::types::builders::UserJourneyBuilder {
     if builder.user_journey_id.is_none() {
         builder.user_journey_id = Some(Default::default())
@@ -872,16 +936,6 @@ pub(crate) fn test_run_correct_errors(mut builder: crate::types::builders::TestR
     }
     if builder.test_template_arn.is_none() {
         builder.test_template_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_template_correct_errors(mut builder: crate::types::builders::TestTemplateBuilder) -> crate::types::builders::TestTemplateBuilder {
-    if builder.test_template_arn.is_none() {
-        builder.test_template_arn = Some(Default::default())
-    }
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
     }
     builder
 }

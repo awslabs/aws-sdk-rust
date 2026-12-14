@@ -28,7 +28,8 @@ static SENDWHATSAPPCALLEVENTINPUT_MEMBER_CALL_EVENT: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Blob,
     "callEvent",
     2,
-);
+)
+.with_sensitive();
 static SENDWHATSAPPCALLEVENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#SendWhatsAppCallEventInput",

@@ -22,7 +22,7 @@ impl crate::operation::get_collector::builders::GetCollectorInputBuilder {
 }
 /// Fluent builder constructing a request to `GetCollector`.
 ///
-/// Retrieves the current state of the Collector for the caller's account.
+/// <p>Retrieves the current state of the Collector for the caller's account.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetCollectorFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,17 +109,17 @@ impl GetCollectorFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.collector_id(input.into());
         self
     }
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_collector_id(input);
         self
     }
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_collector_id()
     }

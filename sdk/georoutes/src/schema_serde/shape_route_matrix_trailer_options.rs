@@ -8,7 +8,8 @@ static ROUTEMATRIXTRAILEROPTIONS_MEMBER_TRAILER_COUNT: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Integer,
     "TrailerCount",
     0,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRAILEROPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTrailerOptions",

@@ -29,7 +29,8 @@ static STARTPROTECTEDQUERYINPUT_MEMBER_SQL_PARAMETERS: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "sqlParameters",
     2,
-);
+)
+.with_sensitive();
 static STARTPROTECTEDQUERYINPUT_MEMBER_RESULT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cleanrooms.synthetic#StartProtectedQueryInput$resultConfiguration",

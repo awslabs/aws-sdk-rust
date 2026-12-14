@@ -8,7 +8,8 @@ static BATCHCREATEUSERREQUESTITEM_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "firstName",
     0,
-);
+)
+.with_sensitive();
 static BATCHCREATEUSERREQUESTITEM_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr#BatchCreateUserRequestItem$lastName",
@@ -18,7 +19,8 @@ static BATCHCREATEUSERREQUESTITEM_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "lastName",
     1,
-);
+)
+.with_sensitive();
 static BATCHCREATEUSERREQUESTITEM_MEMBER_SECURITY_GROUP_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr#SecurityGroupIdList$member",

@@ -8,7 +8,8 @@ static INLINECODEFLOWNODECONFIGURATION_MEMBER_CODE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "code",
     0,
-);
+)
+.with_sensitive();
 static INLINECODEFLOWNODECONFIGURATION_MEMBER_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#InlineCodeFlowNodeConfiguration$language",

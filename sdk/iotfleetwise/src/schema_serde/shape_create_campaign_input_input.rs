@@ -130,6 +130,7 @@ static CREATECAMPAIGNINPUT_MEMBER_SIGNALS_TO_COLLECT: ::aws_smithy_schema::Schem
     "signalsToCollect",
     11,
 )
+.with_sensitive()
 .with_list_member(&CREATECAMPAIGNINPUT_MEMBER_SIGNALS_TO_COLLECT_MEMBER);
 static CREATECAMPAIGNINPUT_MEMBER_COLLECTION_SCHEME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -161,6 +162,7 @@ static CREATECAMPAIGNINPUT_MEMBER_DATA_EXTRA_DIMENSIONS: ::aws_smithy_schema::Sc
     "dataExtraDimensions",
     13,
 )
+.with_sensitive()
 .with_list_member(&CREATECAMPAIGNINPUT_MEMBER_DATA_EXTRA_DIMENSIONS_MEMBER);
 static CREATECAMPAIGNINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.iotfleetwise#TagList$member", "com.amazonaws.iotfleetwise", "TagList"),
@@ -241,6 +243,7 @@ static CREATECAMPAIGNINPUT_MEMBER_SIGNALS_TO_FETCH: ::aws_smithy_schema::Schema<
     "signalsToFetch",
     17,
 )
+.with_sensitive()
 .with_list_member(&CREATECAMPAIGNINPUT_MEMBER_SIGNALS_TO_FETCH_MEMBER);
 static CREATECAMPAIGNINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

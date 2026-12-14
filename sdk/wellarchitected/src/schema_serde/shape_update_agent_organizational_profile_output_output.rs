@@ -18,7 +18,8 @@ static UPDATEAGENTORGANIZATIONALPROFILEOUTPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     1,
-);
+)
+.with_sensitive();
 static UPDATEAGENTORGANIZATIONALPROFILEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#UpdateAgentOrganizationalProfileOutput$description",
@@ -28,7 +29,8 @@ static UPDATEAGENTORGANIZATIONALPROFILEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static UPDATEAGENTORGANIZATIONALPROFILEOUTPUT_MEMBER_BUSINESS_OVERVIEW: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +41,8 @@ static UPDATEAGENTORGANIZATIONALPROFILEOUTPUT_MEMBER_BUSINESS_OVERVIEW: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "businessOverview",
         3,
-    );
+    )
+    .with_sensitive();
 static UPDATEAGENTORGANIZATIONALPROFILEOUTPUT_MEMBER_PILLARS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wellarchitected#Pillars$member", "com.amazonaws.wellarchitected", "Pillars"),
     ::aws_smithy_schema::ShapeType::String,

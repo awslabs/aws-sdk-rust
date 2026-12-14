@@ -8,6 +8,10 @@ impl PutBucketPolicy {
     pub fn new() -> Self {
         Self
     }
+    /// The schema for this operation's input shape.
+    pub const INPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::put_bucket_policy::PutBucketPolicyInput::SCHEMA;
+    /// The schema for this operation's output shape.
+    pub const OUTPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::put_bucket_policy::PutBucketPolicyOutput::SCHEMA;
     pub(crate) async fn orchestrate(
         runtime_plugins: &::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins,
         input: crate::operation::put_bucket_policy::PutBucketPolicyInput,
@@ -70,7 +74,24 @@ impl PutBucketPolicy {
         config_override: ::std::option::Option<crate::config::Builder>,
     ) -> ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins {
         let mut runtime_plugins = client_runtime_plugins.with_operation_plugin(Self::new());
-        runtime_plugins = runtime_plugins.with_operation_plugin(crate::client_http_checksum_required::HttpChecksumRequiredRuntimePlugin::new());
+        runtime_plugins = runtime_plugins
+                                        .with_operation_plugin(crate::client_http_checksum_required::HttpChecksumRequiredRuntimePlugin::new())
+    .with_operation_plugin(::aws_smithy_runtime_api::client::runtime_plugin::StaticRuntimePlugin::new().with_runtime_components(
+                    ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("AwsErrorCodeClassifier").with_retry_classifier(
+                        ::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<crate::operation::put_bucket_policy::PutBucketPolicyError>::builder()
+                            .invalid_credential_errors(
+                                if client_config
+                                    .behavior_version
+                                    .is_some_and(|bv| bv.is_at_least(::aws_smithy_runtime_api::client::behavior_version::BehaviorVersion::v2026_12_14()))
+                                {
+                                    &["ExpiredToken", "ExpiredTokenException"] as &[&'static str]
+                                } else {
+                                    &[]
+                                },
+                            )
+                            .build(),
+                    ),
+                ));
         if let ::std::option::Option::Some(config_override) = config_override {
             for plugin in config_override.runtime_plugins.iter().cloned() {
                 runtime_plugins = runtime_plugins.with_operation_plugin(plugin);
@@ -86,6 +107,24 @@ impl PutBucketPolicy {
 }
 impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for PutBucketPolicy {
     fn config(&self) -> ::std::option::Option<::aws_smithy_types::config_bag::FrozenLayer> {
+        // The layer is the same for every request, so build it once per process.
+        static CONFIG: ::std::sync::OnceLock<::aws_smithy_types::config_bag::FrozenLayer> = ::std::sync::OnceLock::new();
+        ::std::option::Option::Some(CONFIG.get_or_init(Self::build_config).clone())
+    }
+
+    fn runtime_components(
+        &self,
+        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
+    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
+        // As for `config`: the components do not depend on the request.
+        static COMPONENTS: ::std::sync::OnceLock<::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> =
+            ::std::sync::OnceLock::new();
+        ::std::borrow::Cow::Borrowed(COMPONENTS.get_or_init(Self::build_runtime_components))
+    }
+}
+
+impl PutBucketPolicy {
+    fn build_config() -> ::aws_smithy_types::config_bag::FrozenLayer {
         let mut cfg = ::aws_smithy_types::config_bag::Layer::new("PutBucketPolicy");
 
         cfg.store_put(::aws_smithy_runtime_api::client::ser_de::SharedRequestSerializer::new(
@@ -117,15 +156,11 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for PutBuck
             ..::std::default::Default::default()
         });
 
-        ::std::option::Option::Some(cfg.freeze())
+        cfg.freeze()
     }
 
-    fn runtime_components(
-        &self,
-        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
-    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
-        #[allow(unused_mut)]
-        let mut rcb = ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("PutBucketPolicy")
+    fn build_runtime_components() -> ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder {
+        ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("PutBucketPolicy")
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 PutBucketPolicyTelemetryInputCaptureInterceptor,
             ))
@@ -135,20 +170,18 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for PutBuck
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 PutBucketPolicyEndpointParamsInterceptor,
             ))
+            .with_interceptor(::aws_runtime::static_stability::invalidation::CredentialAuthFailureInterceptor::<
+                crate::operation::put_bucket_policy::PutBucketPolicyError,
+            >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::TransientErrorClassifier::<
                 crate::operation::put_bucket_policy::PutBucketPolicyError,
             >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::ModeledAsRetryableClassifier::<
                 crate::operation::put_bucket_policy::PutBucketPolicyError,
             >::new())
-            .with_retry_classifier(::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<
-                crate::operation::put_bucket_policy::PutBucketPolicyError,
-            >::new())
             .with_retry_classifier(::aws_runtime::service_clock_skew::ServiceClockSkewClassifier::<
                 crate::operation::put_bucket_policy::PutBucketPolicyError,
-            >::new());
-
-        ::std::borrow::Cow::Owned(rcb)
+            >::new())
     }
 }
 
@@ -214,17 +247,71 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for PutBucket
         _cfg: &::aws_smithy_types::config_bag::ConfigBag,
     ) -> ::aws_smithy_runtime_api::client::interceptors::context::OutputOrError {
         let (success, status) = (response.status().is_success(), response.status().as_u16());
-        let headers = response.headers();
+        // Load body and headers BEFORE BeforeParseResponse so customizations
+        // (e.g., S3's `body_is_error` check that detects errors returned with
+        // HTTP 200) can inspect them. The legacy non-streaming path also
+        // loads `body` before firing this hook.
+        #[allow(unused_variables)]
         let body = response.body().bytes().expect("body loaded");
+        let headers = response.headers();
         #[allow(unused_mut)]
         let mut force_error = false;
         ::tracing::debug!(request_id = ?::aws_types::request_id::RequestId::request_id(response));
-        let parse_result = if !success && status != 200 || force_error {
-            crate::protocol_serde::shape_put_bucket_policy::de_put_bucket_policy_http_error(status, headers, body, _cfg)
+        if !success && status != 200 || force_error {
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            #[allow(unused_mut)]
+            let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                        crate::operation::put_bucket_policy::PutBucketPolicyError::unhandled(e),
+                    ),
+                )
+            })?;
+            generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
+            let generic = generic_builder.build();
+            let source = generic.code().and_then(|error_code| {
+                protocol.deserialize_error_response(response, _cfg).ok().and_then(|mut deser| {
+                    ::aws_smithy_schema::registry::reify_error(
+                        crate::error_type_registry::REGISTRY.or(&::aws_smithy_schema::registry::TypeRegistry::new()),
+                        error_code,
+                        &mut *deser,
+                    )
+                })
+            });
+            let err = match source {
+                    ::std::option::Option::Some(source) => <crate::operation::put_bucket_policy::PutBucketPolicyError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
+                    ::std::option::Option::None => crate::operation::put_bucket_policy::PutBucketPolicyError::generic(generic),
+                };
+            ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(err),
+            ))
         } else {
-            crate::protocol_serde::shape_put_bucket_policy::de_put_bucket_policy_http_response(status, headers, body, _cfg)
-        };
-        crate::protocol_serde::type_erase_result(parse_result)
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            let mut deser = protocol
+                .deserialize_response(response, PutBucketPolicy::OUTPUT_SCHEMA, _cfg)
+                .map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+            // `headers` is already in scope from the top of the function; alias it as
+            // `_response_headers` so MutateOutput customizations have a stable name to
+            // read from.
+            let _response_headers = headers;
+            // `mut` is required because `deserialize_members` and the `MutateOutput`
+            // builder setters take `&mut self`. Marked `allow(unused_mut)` because an
+            // empty output has no members and no customizations to run.
+            #[allow(unused_mut)]
+            let mut output = <crate::operation::put_bucket_policy::builders::PutBucketPolicyOutputBuilder>::default();
+            output.deserialize_members(&mut *deser).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+            })?;
+            output._set_request_id(::aws_types::request_id::RequestId::request_id(_response_headers).map(str::to_string));
+            let output = output.build();
+            ::std::result::Result::Ok(::aws_smithy_runtime_api::client::interceptors::context::Output::erase(output))
+        }
     }
 }
 #[derive(Debug)]
@@ -239,51 +326,23 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for PutBucketPol
         let input = input
             .downcast::<crate::operation::put_bucket_policy::PutBucketPolicyInput>()
             .expect("correct type");
-        let _header_serialization_settings = _cfg
-            .load::<crate::serialization_settings::HeaderSerializationSettings>()
-            .cloned()
-            .unwrap_or_default();
-        let mut request_builder = {
-            #[allow(clippy::uninlined_format_args)]
-            fn uri_base(
-                _input: &crate::operation::put_bucket_policy::PutBucketPolicyInput,
-                output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                use ::std::fmt::Write as _;
-                let input_1 = &_input.bucket;
-                let input_1 = input_1
-                    .as_ref()
-                    .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("bucket", "cannot be empty or unset"))?;
-                let bucket = ::aws_smithy_http::label::fmt_string(input_1, ::aws_smithy_http::label::EncodingStrategy::Default);
-                if bucket.is_empty() {
-                    return ::std::result::Result::Err(::aws_smithy_types::error::operation::BuildError::missing_field(
-                        "bucket",
-                        "cannot be empty or unset",
-                    ));
-                }
-                ::std::write!(output, "/v20180820/bucket/{Bucket}/policy", Bucket = bucket).expect("formatting should succeed");
-                ::std::result::Result::Ok(())
-            }
-            #[allow(clippy::unnecessary_wraps)]
-            fn update_http_builder(
-                input: &crate::operation::put_bucket_policy::PutBucketPolicyInput,
-                builder: ::http_1x::request::Builder,
-            ) -> ::std::result::Result<::http_1x::request::Builder, ::aws_smithy_types::error::operation::BuildError> {
-                let mut uri = ::std::string::String::new();
-                uri_base(input, &mut uri)?;
-                let builder = crate::protocol_serde::shape_put_bucket_policy::ser_put_bucket_policy_headers(input, builder)?;
-                ::std::result::Result::Ok(builder.method("PUT").uri(uri))
-            }
-            let mut builder = update_http_builder(&input, ::http_1x::request::Builder::new())?;
-            builder = _header_serialization_settings.set_default_header(builder, ::http_1x::header::CONTENT_TYPE, "application/xml");
-            builder
-        };
-        let body = ::aws_smithy_types::body::SdkBody::from(crate::protocol_serde::shape_put_bucket_policy::ser_put_bucket_policy_op_input(&input)?);
-        if let Some(content_length) = body.content_length() {
-            let content_length = content_length.to_string();
-            request_builder = _header_serialization_settings.set_default_header(request_builder, ::http_1x::header::CONTENT_LENGTH, &content_length);
+        let _required_check = input
+            .bucket
+            .as_ref()
+            .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("bucket", "cannot be empty or unset"))?;
+        if _required_check.is_empty() {
+            return ::std::result::Result::Err(
+                ::aws_smithy_types::error::operation::BuildError::missing_field("bucket", "cannot be empty or unset").into(),
+            );
         }
-        ::std::result::Result::Ok(request_builder.body(body).expect("valid request").try_into().unwrap())
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        let mut request = protocol
+            .serialize_request(&input, PutBucketPolicy::INPUT_SCHEMA, "", _cfg)
+            .map_err(::aws_smithy_runtime_api::box_error::BoxError::from)?;
+
+        return ::std::result::Result::Ok(request);
     }
 }
 #[derive(Debug)]

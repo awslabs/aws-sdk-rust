@@ -70,7 +70,8 @@ static REPLICATIONTASKASSESSMENTRESULT_MEMBER_S3_OBJECT_URL: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "S3ObjectUrl",
     6,
-);
+)
+.with_sensitive();
 static REPLICATIONTASKASSESSMENTRESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#ReplicationTaskAssessmentResult",

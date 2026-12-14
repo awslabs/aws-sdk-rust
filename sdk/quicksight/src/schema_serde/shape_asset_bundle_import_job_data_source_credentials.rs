@@ -9,7 +9,8 @@ static ASSETBUNDLEIMPORTJOBDATASOURCECREDENTIALS_MEMBER_CREDENTIAL_PAIR: ::aws_s
         ::aws_smithy_schema::ShapeType::Structure,
         "CredentialPair",
         0,
-    );
+    )
+    .with_sensitive();
 static ASSETBUNDLEIMPORTJOBDATASOURCECREDENTIALS_MEMBER_SECRET_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#AssetBundleImportJobDataSourceCredentials$SecretArn",

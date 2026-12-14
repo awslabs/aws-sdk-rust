@@ -23,6 +23,7 @@ impl crate::operation::list_organization_admin_accounts::builders::ListOrganizat
 /// Fluent builder constructing a request to `ListOrganizationAdminAccounts`.
 ///
 /// <p>Returns information about the Detective administrator account for an organization. Can only be called by the organization management account.</p>
+/// <p>ListOrganizationAdminAccounts is authorized on the <code>detective:ListOrganizationAdminAccount</code> identity-based action.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListOrganizationAdminAccountsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

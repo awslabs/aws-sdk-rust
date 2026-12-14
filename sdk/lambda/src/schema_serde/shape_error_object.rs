@@ -4,19 +4,22 @@ static ERROROBJECT_MEMBER_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "ErrorMessage",
     0,
-);
+)
+.with_sensitive();
 static ERROROBJECT_MEMBER_ERROR_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#ErrorObject$ErrorType", "com.amazonaws.lambda", "ErrorObject"),
     ::aws_smithy_schema::ShapeType::String,
     "ErrorType",
     1,
-);
+)
+.with_sensitive();
 static ERROROBJECT_MEMBER_ERROR_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#ErrorObject$ErrorData", "com.amazonaws.lambda", "ErrorObject"),
     ::aws_smithy_schema::ShapeType::String,
     "ErrorData",
     2,
-);
+)
+.with_sensitive();
 static ERROROBJECT_MEMBER_STACK_TRACE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#StackTraceEntries$member",
@@ -26,7 +29,8 @@ static ERROROBJECT_MEMBER_STACK_TRACE_MEMBER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ERROROBJECT_MEMBER_STACK_TRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#ErrorObject$StackTrace", "com.amazonaws.lambda", "ErrorObject"),
     ::aws_smithy_schema::ShapeType::List,

@@ -28,7 +28,8 @@ static ACCOUNTPOOLSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static ACCOUNTPOOLSUMMARY_MEMBER_RESOLUTION_STRATEGY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#AccountPoolSummary$resolutionStrategy",

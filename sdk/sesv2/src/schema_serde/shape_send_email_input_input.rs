@@ -104,6 +104,17 @@ static SENDEMAILINPUT_MEMBER_CONFIGURATION_SET_NAME: ::aws_smithy_schema::Schema
     "ConfigurationSetName",
     8,
 );
+static SENDEMAILINPUT_MEMBER_ENDPOINT_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("EndpointId".to_string()),
+        )])),
+    )));
+    map
+});
 static SENDEMAILINPUT_MEMBER_ENDPOINT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#SendEmailInput$EndpointId",
@@ -113,7 +124,8 @@ static SENDEMAILINPUT_MEMBER_ENDPOINT_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "EndpointId",
     9,
-);
+)
+.with_traits(&SENDEMAILINPUT_MEMBER_ENDPOINT_ID_TRAITS);
 static SENDEMAILINPUT_MEMBER_TENANT_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#SendEmailInput$TenantName",

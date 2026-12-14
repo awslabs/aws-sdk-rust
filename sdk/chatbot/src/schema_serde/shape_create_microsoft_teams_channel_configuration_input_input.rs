@@ -20,7 +20,8 @@ static CREATEMICROSOFTTEAMSCHANNELCONFIGURATIONINPUT_MEMBER_CHANNEL_NAME: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "ChannelName",
         1,
-    );
+    )
+    .with_sensitive();
 static CREATEMICROSOFTTEAMSCHANNELCONFIGURATIONINPUT_MEMBER_TEAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chatbot.synthetic#CreateMicrosoftTeamsChannelConfigurationInput$TeamId",
@@ -31,16 +32,18 @@ static CREATEMICROSOFTTEAMSCHANNELCONFIGURATIONINPUT_MEMBER_TEAM_ID: ::aws_smith
     "TeamId",
     2,
 );
-static CREATEMICROSOFTTEAMSCHANNELCONFIGURATIONINPUT_MEMBER_TEAM_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.chatbot.synthetic#CreateMicrosoftTeamsChannelConfigurationInput$TeamName",
-        "com.amazonaws.chatbot.synthetic",
-        "CreateMicrosoftTeamsChannelConfigurationInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "TeamName",
-    3,
-);
+static CREATEMICROSOFTTEAMSCHANNELCONFIGURATIONINPUT_MEMBER_TEAM_NAME: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.chatbot.synthetic#CreateMicrosoftTeamsChannelConfigurationInput$TeamName",
+            "com.amazonaws.chatbot.synthetic",
+            "CreateMicrosoftTeamsChannelConfigurationInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "TeamName",
+        3,
+    )
+    .with_sensitive();
 static CREATEMICROSOFTTEAMSCHANNELCONFIGURATIONINPUT_MEMBER_TENANT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chatbot.synthetic#CreateMicrosoftTeamsChannelConfigurationInput$TenantId",

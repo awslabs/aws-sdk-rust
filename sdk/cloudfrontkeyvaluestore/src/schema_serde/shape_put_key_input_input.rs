@@ -19,7 +19,19 @@ static PUTKEYINPUT_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     1,
-);
+)
+.with_sensitive();
+static PUTKEYINPUT_MEMBER_KVS_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("KvsARN".to_string()),
+        )])),
+    )));
+    map
+});
 static PUTKEYINPUT_MEMBER_KVS_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfrontkeyvaluestore.synthetic#PutKeyInput$KvsARN",
@@ -30,7 +42,8 @@ static PUTKEYINPUT_MEMBER_KVS_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_
     "KvsARN",
     2,
 )
-.with_http_label();
+.with_http_label()
+.with_traits(&PUTKEYINPUT_MEMBER_KVS_ARN_TRAITS);
 static PUTKEYINPUT_MEMBER_IF_MATCH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfrontkeyvaluestore.synthetic#PutKeyInput$IfMatch",

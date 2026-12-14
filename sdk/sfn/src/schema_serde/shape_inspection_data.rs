@@ -4,31 +4,36 @@ static INSPECTIONDATA_MEMBER_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "input",
     0,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_ARGUMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$afterArguments", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::String,
     "afterArguments",
     1,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_INPUT_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$afterInputPath", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::String,
     "afterInputPath",
     2,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$afterParameters", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::String,
     "afterParameters",
     3,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_RESULT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$result", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::String,
     "result",
     4,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_RESULT_SELECTOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#InspectionData$afterResultSelector",
@@ -38,13 +43,15 @@ static INSPECTIONDATA_MEMBER_AFTER_RESULT_SELECTOR: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "afterResultSelector",
     5,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_RESULT_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$afterResultPath", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::String,
     "afterResultPath",
     6,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_REQUEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$request", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -62,7 +69,8 @@ static INSPECTIONDATA_MEMBER_VARIABLES: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "variables",
     9,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_ERROR_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$errorDetails", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -74,7 +82,8 @@ static INSPECTIONDATA_MEMBER_AFTER_ITEMS_PATH: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "afterItemsPath",
     11,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_ITEM_SELECTOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#InspectionData$afterItemSelector",
@@ -84,13 +93,15 @@ static INSPECTIONDATA_MEMBER_AFTER_ITEM_SELECTOR: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "afterItemSelector",
     12,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_ITEM_BATCHER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$afterItemBatcher", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::String,
     "afterItemBatcher",
     13,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_AFTER_ITEMS_POINTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#InspectionData$afterItemsPointer",
@@ -100,7 +111,8 @@ static INSPECTIONDATA_MEMBER_AFTER_ITEMS_POINTER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "afterItemsPointer",
     14,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_TOLERATED_FAILURE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#InspectionData$toleratedFailureCount",
@@ -110,7 +122,8 @@ static INSPECTIONDATA_MEMBER_TOLERATED_FAILURE_COUNT: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Integer,
     "toleratedFailureCount",
     15,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_TOLERATED_FAILURE_PERCENTAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#InspectionData$toleratedFailurePercentage",
@@ -120,13 +133,15 @@ static INSPECTIONDATA_MEMBER_TOLERATED_FAILURE_PERCENTAGE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Float,
     "toleratedFailurePercentage",
     16,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_MEMBER_MAX_CONCURRENCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData$maxConcurrency", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::Integer,
     "maxConcurrency",
     17,
-);
+)
+.with_sensitive();
 static INSPECTIONDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionData", "com.amazonaws.sfn", "InspectionData"),
     ::aws_smithy_schema::ShapeType::Structure,

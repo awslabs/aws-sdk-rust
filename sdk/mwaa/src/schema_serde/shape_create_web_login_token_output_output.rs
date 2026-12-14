@@ -8,7 +8,8 @@ static CREATEWEBLOGINTOKENOUTPUT_MEMBER_WEB_TOKEN: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "WebToken",
     0,
-);
+)
+.with_sensitive();
 static CREATEWEBLOGINTOKENOUTPUT_MEMBER_WEB_SERVER_HOSTNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaa.synthetic#CreateWebLoginTokenOutput$WebServerHostname",

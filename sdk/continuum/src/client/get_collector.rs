@@ -3,16 +3,17 @@ impl super::Client {
     /// Constructs a fluent builder for the [`GetCollector`](crate::operation::get_collector::builders::GetCollectorFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`collector_id(impl Into<String>)`](crate::operation::get_collector::builders::GetCollectorFluentBuilder::collector_id) / [`set_collector_id(Option<String>)`](crate::operation::get_collector::builders::GetCollectorFluentBuilder::set_collector_id):<br>required: **true**<br>The unique identifier of the Collector to retrieve.<br>
+    ///   - [`collector_id(impl Into<String>)`](crate::operation::get_collector::builders::GetCollectorFluentBuilder::collector_id) / [`set_collector_id(Option<String>)`](crate::operation::get_collector::builders::GetCollectorFluentBuilder::set_collector_id):<br>required: **true**<br><p>The identifier of the collector.</p><br>
     /// - On success, responds with [`GetCollectorOutput`](crate::operation::get_collector::GetCollectorOutput) with field(s):
-    ///   - [`collector_id(String)`](crate::operation::get_collector::GetCollectorOutput::collector_id): The unique identifier of the Collector.
-    ///   - [`collector_arn(String)`](crate::operation::get_collector::GetCollectorOutput::collector_arn): The ARN of the Collector.
-    ///   - [`r#type(CollectorType)`](crate::operation::get_collector::GetCollectorOutput::type): The source collected by this Collector.
-    ///   - [`status(CollectorStatus)`](crate::operation::get_collector::GetCollectorOutput::status): The current lifecycle status.
-    ///   - [`config_recorder_arn(Option<String>)`](crate::operation::get_collector::GetCollectorOutput::config_recorder_arn): The ARN of the provisioned AWS Config Recorder.
-    ///   - [`kubernetes_cluster_role_arn(Option<String>)`](crate::operation::get_collector::GetCollectorOutput::kubernetes_cluster_role_arn): IAM role used to collect Kubernetes cluster metadata.
-    ///   - [`created_at(DateTime)`](crate::operation::get_collector::GetCollectorOutput::created_at): The timestamp when the Collector was created.
-    ///   - [`updated_at(DateTime)`](crate::operation::get_collector::GetCollectorOutput::updated_at): The time of the last successful UpdateCollector call, returned at whole-second precision in the same date-time format as createdAt.
+    ///   - [`collector_id(String)`](crate::operation::get_collector::GetCollectorOutput::collector_id): <p>The identifier of the collector.</p>
+    ///   - [`collector_arn(String)`](crate::operation::get_collector::GetCollectorOutput::collector_arn): <p>The Amazon Resource Name (ARN) of the collector.</p>
+    ///   - [`r#type(CollectorType)`](crate::operation::get_collector::GetCollectorOutput::type): <p>The type.</p>
+    ///   - [`status(CollectorStatus)`](crate::operation::get_collector::GetCollectorOutput::status): <p>The current status of the resource.</p>
+    ///   - [`config_recorder_arn(Option<String>)`](crate::operation::get_collector::GetCollectorOutput::config_recorder_arn): <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
+    ///   - [`kubernetes_cluster_role_arn(Option<String>)`](crate::operation::get_collector::GetCollectorOutput::kubernetes_cluster_role_arn): <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::get_collector::GetCollectorOutput::created_at): <p>The timestamp when the resource was created.</p>
+    ///   - [`updated_at(DateTime)`](crate::operation::get_collector::GetCollectorOutput::updated_at): <p>The timestamp when the resource was last updated.</p>
+    ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_collector::GetCollectorOutput::tags): The tags on the Collector.
     /// - On failure, responds with [`SdkError<GetCollectorError>`](crate::operation::get_collector::GetCollectorError)
     pub fn get_collector(&self) -> crate::operation::get_collector::builders::GetCollectorFluentBuilder {
         crate::operation::get_collector::builders::GetCollectorFluentBuilder::new(self.handle.clone())

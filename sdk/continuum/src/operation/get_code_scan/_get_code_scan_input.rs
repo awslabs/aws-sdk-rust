@@ -3,17 +3,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCodeScanInput {
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     pub scan_run_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCodeScanInput {
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     pub fn scan_run_id(&self) -> ::std::option::Option<&str> {
         self.scan_run_id.as_deref()
     }
@@ -33,33 +33,33 @@ pub struct GetCodeScanInputBuilder {
     pub(crate) scan_run_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCodeScanInputBuilder {
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     /// This field is required.
     pub fn scan_run_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.scan_run_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     pub fn set_scan_run_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.scan_run_id = input;
         self
     }
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     pub fn get_scan_run_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.scan_run_id
     }

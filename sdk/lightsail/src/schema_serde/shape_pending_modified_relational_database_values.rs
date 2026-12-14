@@ -9,7 +9,8 @@ static PENDINGMODIFIEDRELATIONALDATABASEVALUES_MEMBER_MASTER_USER_PASSWORD: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "masterUserPassword",
         0,
-    );
+    )
+    .with_sensitive();
 static PENDINGMODIFIEDRELATIONALDATABASEVALUES_MEMBER_ENGINE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail#PendingModifiedRelationalDatabaseValues$engineVersion",

@@ -4,23 +4,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UpdateCollectorInput {
-    /// The unique identifier of the Collector to update.
+    /// <p>The identifier of the collector.</p>
     pub collector_id: ::std::option::Option<::std::string::String>,
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub name: ::std::option::Option<::std::string::String>,
-    /// Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID.
+    /// <p>The kubernetes Cluster Role.</p>
     pub kubernetes_cluster_role: ::std::option::Option<crate::types::KubernetesClusterRoleUpdate>,
 }
 impl UpdateCollectorInput {
-    /// The unique identifier of the Collector to update.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(&self) -> ::std::option::Option<&str> {
         self.collector_id.as_deref()
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> ::std::option::Option<&str> {
         self.name.as_deref()
     }
-    /// Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID.
+    /// <p>The kubernetes Cluster Role.</p>
     pub fn kubernetes_cluster_role(&self) -> ::std::option::Option<&crate::types::KubernetesClusterRoleUpdate> {
         self.kubernetes_cluster_role.as_ref()
     }
@@ -41,46 +41,46 @@ pub struct UpdateCollectorInputBuilder {
     pub(crate) kubernetes_cluster_role: ::std::option::Option<crate::types::KubernetesClusterRoleUpdate>,
 }
 impl UpdateCollectorInputBuilder {
-    /// The unique identifier of the Collector to update.
+    /// <p>The identifier of the collector.</p>
     /// This field is required.
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Collector to update.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_id = input;
         self
     }
-    /// The unique identifier of the Collector to update.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_id
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID.
+    /// <p>The kubernetes Cluster Role.</p>
     pub fn kubernetes_cluster_role(mut self, input: crate::types::KubernetesClusterRoleUpdate) -> Self {
         self.kubernetes_cluster_role = ::std::option::Option::Some(input);
         self
     }
-    /// Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID.
+    /// <p>The kubernetes Cluster Role.</p>
     pub fn set_kubernetes_cluster_role(mut self, input: ::std::option::Option<crate::types::KubernetesClusterRoleUpdate>) -> Self {
         self.kubernetes_cluster_role = input;
         self
     }
-    /// Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID.
+    /// <p>The kubernetes Cluster Role.</p>
     pub fn get_kubernetes_cluster_role(&self) -> &::std::option::Option<crate::types::KubernetesClusterRoleUpdate> {
         &self.kubernetes_cluster_role
     }

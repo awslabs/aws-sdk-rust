@@ -8,7 +8,8 @@ static LISTOBJECTTYPEATTRIBUTEVALUESITEM_MEMBER_VALUE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     0,
-);
+)
+.with_sensitive();
 static LISTOBJECTTYPEATTRIBUTEVALUESITEM_MEMBER_LAST_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#ListObjectTypeAttributeValuesItem$LastUpdatedAt",

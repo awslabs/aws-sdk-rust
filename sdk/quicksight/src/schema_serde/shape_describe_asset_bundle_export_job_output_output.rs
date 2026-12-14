@@ -18,7 +18,8 @@ static DESCRIBEASSETBUNDLEEXPORTJOBOUTPUT_MEMBER_DOWNLOAD_URL: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "DownloadUrl",
     1,
-);
+)
+.with_sensitive();
 static DESCRIBEASSETBUNDLEEXPORTJOBOUTPUT_MEMBER_ERRORS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#AssetBundleExportJobErrorList$member",

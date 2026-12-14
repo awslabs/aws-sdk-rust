@@ -8,7 +8,8 @@ static ANALYSISSOURCE_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "text",
     0,
-);
+)
+.with_sensitive();
 static ANALYSISSOURCE_MEMBER_ARTIFACTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cleanrooms#AnalysisSource$artifacts",

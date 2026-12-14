@@ -8,7 +8,8 @@ static THREATACTORIP_MEMBER_IP_ADDRESS: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "ipAddress",
     0,
-);
+)
+.with_sensitive();
 static THREATACTORIP_MEMBER_USER_AGENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir#ThreatActorIp$userAgent",

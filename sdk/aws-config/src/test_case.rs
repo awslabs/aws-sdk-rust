@@ -172,6 +172,10 @@ pub(crate) struct Metadata<T> {
     result: GenericTestResult<T>,
     docs: String,
     name: String,
+    /// Values, besides the secrets in `result`, that must not appear in log output (e.g. an SSO
+    /// access token read from the token cache)
+    #[serde(default)]
+    secrets: Vec<String>,
 }
 
 pub(crate) trait RunTestProvider {
@@ -423,6 +427,14 @@ where
 
     fn contains_any_secrets(&self, log_line: &str) -> bool {
         assert!(log_line.lines().count() <= 1);
+        if self
+            .metadata
+            .secrets
+            .iter()
+            .any(|secret| log_line.contains(secret))
+        {
+            return true;
+        }
         match &self.metadata.result {
             // NOTE: we aren't currently erroring if the session token is leaked, that is in the canonical request among other things
             GenericTestResult::Ok(output) => output

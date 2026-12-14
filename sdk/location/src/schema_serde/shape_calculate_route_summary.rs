@@ -15,6 +15,7 @@ static CALCULATEROUTESUMMARY_MEMBER_ROUTE_B_BOX: ::aws_smithy_schema::Schema<'st
     "RouteBBox",
     0,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEROUTESUMMARY_MEMBER_ROUTE_B_BOX_MEMBER);
 static CALCULATEROUTESUMMARY_MEMBER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -35,7 +36,8 @@ static CALCULATEROUTESUMMARY_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Double,
     "Distance",
     2,
-);
+)
+.with_sensitive();
 static CALCULATEROUTESUMMARY_MEMBER_DURATION_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#CalculateRouteSummary$DurationSeconds",
@@ -45,7 +47,8 @@ static CALCULATEROUTESUMMARY_MEMBER_DURATION_SECONDS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Double,
     "DurationSeconds",
     3,
-);
+)
+.with_sensitive();
 static CALCULATEROUTESUMMARY_MEMBER_DISTANCE_UNIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#CalculateRouteSummary$DistanceUnit",

@@ -28,7 +28,8 @@ static SESSIONDESCRIPTIONTYPE_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     2,
-);
+)
+.with_sensitive();
 static SESSIONDESCRIPTIONTYPE_MEMBER_CREATE_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#SessionDescriptionType$CreateDate",
@@ -68,7 +69,8 @@ static SESSIONDESCRIPTIONTYPE_MEMBER_LAST_IP_ADDRESS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "LastIPAddress",
     6,
-);
+)
+.with_sensitive();
 static SESSIONDESCRIPTIONTYPE_MEMBER_LAST_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#SessionDescriptionType$LastLocation",

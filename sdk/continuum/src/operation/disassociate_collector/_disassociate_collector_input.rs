@@ -4,17 +4,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct DisassociateCollectorInput {
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub collector_arn: ::std::option::Option<::std::string::String>,
 }
 impl DisassociateCollectorInput {
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn collector_arn(&self) -> ::std::option::Option<&str> {
         self.collector_arn.as_deref()
     }
@@ -34,33 +34,33 @@ pub struct DisassociateCollectorInputBuilder {
     pub(crate) collector_arn: ::std::option::Option<::std::string::String>,
 }
 impl DisassociateCollectorInputBuilder {
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     /// This field is required.
     pub fn collector_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn set_collector_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_arn = input;
         self
     }
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn get_collector_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_arn
     }

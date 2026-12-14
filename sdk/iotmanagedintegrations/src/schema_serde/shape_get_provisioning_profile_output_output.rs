@@ -58,7 +58,8 @@ static GETPROVISIONINGPROFILEOUTPUT_MEMBER_CLAIM_CERTIFICATE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "ClaimCertificate",
     5,
-);
+)
+.with_sensitive();
 static GETPROVISIONINGPROFILEOUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#TagsMap$key",
@@ -89,6 +90,7 @@ static GETPROVISIONINGPROFILEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'st
     "Tags",
     6,
 )
+.with_sensitive()
 .with_map_members(
     &GETPROVISIONINGPROFILEOUTPUT_MEMBER_TAGS_KEY,
     &GETPROVISIONINGPROFILEOUTPUT_MEMBER_TAGS_VALUE,

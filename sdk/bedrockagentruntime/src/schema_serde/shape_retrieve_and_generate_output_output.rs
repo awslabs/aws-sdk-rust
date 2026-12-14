@@ -18,7 +18,8 @@ static RETRIEVEANDGENERATEOUTPUT_MEMBER_OUTPUT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "output",
     1,
-);
+)
+.with_sensitive();
 static RETRIEVEANDGENERATEOUTPUT_MEMBER_CITATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Citations$member",

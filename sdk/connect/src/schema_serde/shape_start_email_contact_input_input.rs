@@ -28,7 +28,8 @@ static STARTEMAILCONTACTINPUT_MEMBER_DESTINATION_EMAIL_ADDRESS: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "DestinationEmailAddress",
     2,
-);
+)
+.with_sensitive();
 static STARTEMAILCONTACTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#StartEmailContactInput$Description",
@@ -38,7 +39,8 @@ static STARTEMAILCONTACTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     3,
-);
+)
+.with_sensitive();
 static STARTEMAILCONTACTINPUT_MEMBER_REFERENCES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#ContactReferences$key",
@@ -82,7 +84,8 @@ static STARTEMAILCONTACTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     5,
-);
+)
+.with_sensitive();
 static STARTEMAILCONTACTINPUT_MEMBER_EMAIL_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#StartEmailContactInput$EmailMessage",
@@ -123,6 +126,7 @@ static STARTEMAILCONTACTINPUT_MEMBER_ATTACHMENTS: ::aws_smithy_schema::Schema<'s
     "Attachments",
     8,
 )
+.with_sensitive()
 .with_list_member(&STARTEMAILCONTACTINPUT_MEMBER_ATTACHMENTS_MEMBER);
 static STARTEMAILCONTACTINPUT_MEMBER_CONTACT_FLOW_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

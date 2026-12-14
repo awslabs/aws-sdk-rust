@@ -72,7 +72,8 @@ static AUTOBRANCHCREATIONCONFIG_MEMBER_BASIC_AUTH_CREDENTIALS: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "basicAuthCredentials",
     4,
-);
+)
+.with_sensitive();
 static AUTOBRANCHCREATIONCONFIG_MEMBER_ENABLE_BASIC_AUTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplify#AutoBranchCreationConfig$enableBasicAuth",
@@ -102,7 +103,8 @@ static AUTOBRANCHCREATIONCONFIG_MEMBER_BUILD_SPEC: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "buildSpec",
     7,
-);
+)
+.with_sensitive();
 static AUTOBRANCHCREATIONCONFIG_MEMBER_ENABLE_PULL_REQUEST_PREVIEW: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplify#AutoBranchCreationConfig$enablePullRequestPreview",

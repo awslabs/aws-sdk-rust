@@ -29,7 +29,8 @@ static ROUTEEXITSTEPDETAILS_MEMBER_RELATIVE_EXIT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Integer,
     "RelativeExit",
     1,
-);
+)
+.with_sensitive();
 static ROUTEEXITSTEPDETAILS_MEMBER_STEERING_DIRECTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteExitStepDetails$SteeringDirection",
@@ -39,7 +40,8 @@ static ROUTEEXITSTEPDETAILS_MEMBER_STEERING_DIRECTION: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "SteeringDirection",
     2,
-);
+)
+.with_sensitive();
 static ROUTEEXITSTEPDETAILS_MEMBER_TURN_ANGLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteExitStepDetails$TurnAngle",
@@ -59,7 +61,8 @@ static ROUTEEXITSTEPDETAILS_MEMBER_TURN_INTENSITY: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "TurnIntensity",
     4,
-);
+)
+.with_sensitive();
 static ROUTEEXITSTEPDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteExitStepDetails",

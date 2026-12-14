@@ -8,7 +8,8 @@ static EXCHANGECODEFORTOKENOUTPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     0,
-);
+)
+.with_sensitive();
 static EXCHANGECODEFORTOKENOUTPUT_MEMBER_EXPIRES_IN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifyuibuilder.synthetic#ExchangeCodeForTokenOutput$expiresIn",
@@ -28,7 +29,8 @@ static EXCHANGECODEFORTOKENOUTPUT_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "refreshToken",
     2,
-);
+)
+.with_sensitive();
 static EXCHANGECODEFORTOKENOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifyuibuilder.synthetic#ExchangeCodeForTokenOutput",

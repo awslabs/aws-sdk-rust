@@ -18,7 +18,8 @@ static SIDEWALKACCOUNTINFO_MEMBER_APP_SERVER_PRIVATE_KEY: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "AppServerPrivateKey",
     1,
-);
+)
+.with_sensitive();
 static SIDEWALKACCOUNTINFO_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotwireless#SidewalkAccountInfo",

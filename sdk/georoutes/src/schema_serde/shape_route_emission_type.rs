@@ -8,7 +8,8 @@ static ROUTEEMISSIONTYPE_MEMBER_CO2_EMISSION_CLASS: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Co2EmissionClass",
     0,
-);
+)
+.with_sensitive();
 static ROUTEEMISSIONTYPE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteEmissionType$Type",
@@ -18,7 +19,8 @@ static ROUTEEMISSIONTYPE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     1,
-);
+)
+.with_sensitive();
 static ROUTEEMISSIONTYPE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteEmissionType",

@@ -18,7 +18,8 @@ static AUTOMATEDREASONINGPOLICYANNOTATEDLINE_MEMBER_LINE_TEXT: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "lineText",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYANNOTATEDLINE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyAnnotatedLine",

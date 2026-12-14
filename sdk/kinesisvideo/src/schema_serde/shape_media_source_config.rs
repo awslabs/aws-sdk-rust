@@ -8,7 +8,8 @@ static MEDIASOURCECONFIG_MEMBER_MEDIA_URI_SECRET_ARN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "MediaUriSecretArn",
     0,
-);
+)
+.with_sensitive();
 static MEDIASOURCECONFIG_MEMBER_MEDIA_URI_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesisvideo#MediaSourceConfig$MediaUriType",

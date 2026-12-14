@@ -16,7 +16,7 @@
 /// <p><code>feature</code> - The feature that was used, such as <code>On-demand Inference</code> or <code>Reranker</code>.</p></li>
 /// </ul></li>
 /// </ul>
-/// <p>The following operations support product attributes: <code>GetCostAndUsage</code>, <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and <code>GetCostCategories</code>.</p>
+/// <p>The following operations support product attributes: <code>GetCostAndUsage</code>, <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and <code>GetCostCategories</code>. Cost category rules also support product attributes. For more information, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html">CostCategoryRule</a>.</p>
 /// <p>Product attribute data is available for time periods that start on or after September 1, 2026. Requests for earlier time periods that use product attributes fail with a <code>DataUnavailableException</code>.</p>
 /// <p>The <code>SERVICE</code> filter rules for product attributes depend on the operation:</p>
 /// <ul>

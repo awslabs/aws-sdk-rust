@@ -18,7 +18,8 @@ static OAUTHCREDENTIALS_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     1,
-);
+)
+.with_sensitive();
 static OAUTHCREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#OAuthCredentials$accessToken",
@@ -28,7 +29,8 @@ static OAUTHCREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     2,
-);
+)
+.with_sensitive();
 static OAUTHCREDENTIALS_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#OAuthCredentials$refreshToken",

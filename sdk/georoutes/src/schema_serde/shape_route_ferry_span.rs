@@ -8,7 +8,8 @@ static ROUTEFERRYSPAN_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     0,
-);
+)
+.with_sensitive();
 static ROUTEFERRYSPAN_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteFerrySpan$Distance",
@@ -18,7 +19,8 @@ static ROUTEFERRYSPAN_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     1,
-);
+)
+.with_sensitive();
 static ROUTEFERRYSPAN_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteFerrySpan$Duration",
@@ -28,7 +30,8 @@ static ROUTEFERRYSPAN_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     2,
-);
+)
+.with_sensitive();
 static ROUTEFERRYSPAN_MEMBER_GEOMETRY_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteFerrySpan$GeometryOffset",
@@ -69,7 +72,8 @@ static ROUTEFERRYSPAN_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Region",
     5,
-);
+)
+.with_sensitive();
 static ROUTEFERRYSPAN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteFerrySpan", "com.amazonaws.georoutes", "RouteFerrySpan"),
     ::aws_smithy_schema::ShapeType::Structure,

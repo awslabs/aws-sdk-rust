@@ -8,7 +8,8 @@ static ROUTETAXIOVERVIEWSUMMARY_MEMBER_DURATION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     0,
-);
+)
+.with_sensitive();
 static ROUTETAXIOVERVIEWSUMMARY_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTaxiOverviewSummary$Distance",
@@ -18,7 +19,8 @@ static ROUTETAXIOVERVIEWSUMMARY_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     1,
-);
+)
+.with_sensitive();
 static ROUTETAXIOVERVIEWSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTaxiOverviewSummary",

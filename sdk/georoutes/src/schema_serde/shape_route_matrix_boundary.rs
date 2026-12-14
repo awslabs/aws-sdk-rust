@@ -18,7 +18,8 @@ static ROUTEMATRIXBOUNDARY_MEMBER_UNBOUNDED: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Boolean,
     "Unbounded",
     1,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXBOUNDARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixBoundary",

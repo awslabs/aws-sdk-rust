@@ -19,7 +19,8 @@ static ASSUMEROLEFORPODIDENTITYINPUT_MEMBER_TOKEN: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "token",
     1,
-);
+)
+.with_sensitive();
 static ASSUMEROLEFORPODIDENTITYINPUT_MEMBER_EKS_NODE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.eksauth.synthetic#AssumeRoleForPodIdentityInput$eksNodeName",

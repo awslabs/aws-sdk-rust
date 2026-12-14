@@ -19,6 +19,18 @@ static RESTORETABLETOPOINTINTIMEINPUT_MEMBER_SOURCE_TABLE_NAME: ::aws_smithy_sch
     "SourceTableName",
     1,
 );
+static RESTORETABLETOPOINTINTIMEINPUT_MEMBER_TARGET_TABLE_NAME_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> =
+    std::sync::LazyLock::new(|| {
+        let mut map = ::aws_smithy_schema::TraitMap::new();
+        map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+            ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+            ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+                "name".to_string(),
+                ::aws_smithy_types::Document::String("ResourceArn".to_string()),
+            )])),
+        )));
+        map
+    });
 static RESTORETABLETOPOINTINTIMEINPUT_MEMBER_TARGET_TABLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dynamodb.synthetic#RestoreTableToPointInTimeInput$TargetTableName",
@@ -28,7 +40,8 @@ static RESTORETABLETOPOINTINTIMEINPUT_MEMBER_TARGET_TABLE_NAME: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "TargetTableName",
     2,
-);
+)
+.with_traits(&RESTORETABLETOPOINTINTIMEINPUT_MEMBER_TARGET_TABLE_NAME_TRAITS);
 static RESTORETABLETOPOINTINTIMEINPUT_MEMBER_USE_LATEST_RESTORABLE_TIME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

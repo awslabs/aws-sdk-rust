@@ -79,6 +79,7 @@ static CREATEHARNESSINPUT_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Sch
     "environmentVariables",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEHARNESSINPUT_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &CREATEHARNESSINPUT_MEMBER_ENVIRONMENT_VARIABLES_VALUE,

@@ -8,7 +8,8 @@ static S3LOGCONFIGURATION_MEMBER_BUCKET: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "bucket",
     0,
-);
+)
+.with_sensitive();
 static S3LOGCONFIGURATION_MEMBER_KEY_PREFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#S3LogConfiguration$keyPrefix",
@@ -18,7 +19,8 @@ static S3LOGCONFIGURATION_MEMBER_KEY_PREFIX: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "keyPrefix",
     1,
-);
+)
+.with_sensitive();
 static S3LOGCONFIGURATION_MEMBER_BUCKET_OWNER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#S3LogConfiguration$bucketOwner",

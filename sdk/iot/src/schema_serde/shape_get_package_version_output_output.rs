@@ -38,7 +38,8 @@ static GETPACKAGEVERSIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static GETPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.iot#ResourceAttributes$key", "com.amazonaws.iot", "ResourceAttributes"),
     ::aws_smithy_schema::ShapeType::String,
@@ -61,6 +62,7 @@ static GETPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<'s
     "attributes",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &GETPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES_KEY,
     &GETPACKAGEVERSIONOUTPUT_MEMBER_ATTRIBUTES_VALUE,
@@ -144,7 +146,8 @@ static GETPACKAGEVERSIONOUTPUT_MEMBER_RECIPE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "recipe",
     12,
-);
+)
+.with_sensitive();
 static GETPACKAGEVERSIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#GetPackageVersionOutput",

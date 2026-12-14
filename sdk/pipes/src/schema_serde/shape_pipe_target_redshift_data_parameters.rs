@@ -18,7 +18,8 @@ static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_DATABASE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "Database",
     1,
-);
+)
+.with_sensitive();
 static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_DB_USER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetRedshiftDataParameters$DbUser",
@@ -28,7 +29,8 @@ static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_DB_USER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "DbUser",
     2,
-);
+)
+.with_sensitive();
 static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_STATEMENT_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetRedshiftDataParameters$StatementName",
@@ -38,7 +40,8 @@ static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_STATEMENT_NAME: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "StatementName",
     3,
-);
+)
+.with_sensitive();
 static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_WITH_EVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetRedshiftDataParameters$WithEvent",
@@ -54,7 +57,8 @@ static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_SQLS_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PIPETARGETREDSHIFTDATAPARAMETERS_MEMBER_SQLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetRedshiftDataParameters$Sqls",

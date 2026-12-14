@@ -247,6 +247,10 @@ mod create_system;
 
 mod create_test;
 
+mod create_test_template;
+
+mod create_test_template_version;
+
 mod create_user_journey;
 
 /// Operation customization and supporting types.
@@ -293,6 +297,8 @@ mod delete_system;
 mod delete_test;
 
 mod delete_test_sources;
+
+mod delete_test_template;
 
 mod delete_user_journey;
 
@@ -370,6 +376,8 @@ mod list_test_runs;
 
 mod list_test_sources;
 
+mod list_test_template_versions;
+
 mod list_test_templates;
 
 mod list_tests;
@@ -407,5 +415,7 @@ mod update_service_function;
 mod update_system;
 
 mod update_test;
+
+mod update_test_template;
 
 mod update_user_journey;

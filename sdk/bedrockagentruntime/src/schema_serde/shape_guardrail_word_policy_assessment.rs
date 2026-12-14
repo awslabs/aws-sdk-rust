@@ -8,7 +8,8 @@ static GUARDRAILWORDPOLICYASSESSMENT_MEMBER_CUSTOM_WORDS_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILWORDPOLICYASSESSMENT_MEMBER_CUSTOM_WORDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailWordPolicyAssessment$customWords",
@@ -19,17 +20,20 @@ static GUARDRAILWORDPOLICYASSESSMENT_MEMBER_CUSTOM_WORDS: ::aws_smithy_schema::S
     "customWords",
     0,
 )
+.with_sensitive()
 .with_list_member(&GUARDRAILWORDPOLICYASSESSMENT_MEMBER_CUSTOM_WORDS_MEMBER);
-static GUARDRAILWORDPOLICYASSESSMENT_MEMBER_MANAGED_WORD_LISTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.bedrockagentruntime#GuardrailManagedWordList$member",
-        "com.amazonaws.bedrockagentruntime",
-        "GuardrailManagedWordList",
-    ),
-    ::aws_smithy_schema::ShapeType::Structure,
-    "member",
-    0,
-);
+static GUARDRAILWORDPOLICYASSESSMENT_MEMBER_MANAGED_WORD_LISTS_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagentruntime#GuardrailManagedWordList$member",
+            "com.amazonaws.bedrockagentruntime",
+            "GuardrailManagedWordList",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "member",
+        0,
+    )
+    .with_sensitive();
 static GUARDRAILWORDPOLICYASSESSMENT_MEMBER_MANAGED_WORD_LISTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailWordPolicyAssessment$managedWordLists",
@@ -40,6 +44,7 @@ static GUARDRAILWORDPOLICYASSESSMENT_MEMBER_MANAGED_WORD_LISTS: ::aws_smithy_sch
     "managedWordLists",
     1,
 )
+.with_sensitive()
 .with_list_member(&GUARDRAILWORDPOLICYASSESSMENT_MEMBER_MANAGED_WORD_LISTS_MEMBER);
 static GUARDRAILWORDPOLICYASSESSMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

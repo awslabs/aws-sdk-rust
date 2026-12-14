@@ -8,7 +8,8 @@ static USERIDENTIFIER_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "UserName",
     0,
-);
+)
+.with_sensitive();
 static USERIDENTIFIER_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#UserIdentifier$Email",
@@ -18,7 +19,8 @@ static USERIDENTIFIER_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     1,
-);
+)
+.with_sensitive();
 static USERIDENTIFIER_MEMBER_USERARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#UserIdentifier$UserArn",

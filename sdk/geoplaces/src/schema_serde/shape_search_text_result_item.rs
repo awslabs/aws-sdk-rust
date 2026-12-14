@@ -8,7 +8,8 @@ static SEARCHTEXTRESULTITEM_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     0,
-);
+)
+.with_sensitive();
 static SEARCHTEXTRESULTITEM_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchTextResultItem$PlaceType",
@@ -18,7 +19,8 @@ static SEARCHTEXTRESULTITEM_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "PlaceType",
     1,
-);
+)
+.with_sensitive();
 static SEARCHTEXTRESULTITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchTextResultItem$Title",
@@ -28,7 +30,8 @@ static SEARCHTEXTRESULTITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     2,
-);
+)
+.with_sensitive();
 static SEARCHTEXTRESULTITEM_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchTextResultItem$Address",
@@ -48,7 +51,8 @@ static SEARCHTEXTRESULTITEM_MEMBER_ADDRESS_NUMBER_CORRECTED: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Boolean,
     "AddressNumberCorrected",
     4,
-);
+)
+.with_sensitive();
 static SEARCHTEXTRESULTITEM_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Position$member", "com.amazonaws.geoplaces", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -65,6 +69,7 @@ static SEARCHTEXTRESULTITEM_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static
     "Position",
     5,
 )
+.with_sensitive()
 .with_list_member(&SEARCHTEXTRESULTITEM_MEMBER_POSITION_MEMBER);
 static SEARCHTEXTRESULTITEM_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -75,7 +80,8 @@ static SEARCHTEXTRESULTITEM_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     6,
-);
+)
+.with_sensitive();
 static SEARCHTEXTRESULTITEM_MEMBER_MAP_VIEW_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BoundingBox$member", "com.amazonaws.geoplaces", "BoundingBox"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -92,6 +98,7 @@ static SEARCHTEXTRESULTITEM_MEMBER_MAP_VIEW: ::aws_smithy_schema::Schema<'static
     "MapView",
     7,
 )
+.with_sensitive()
 .with_list_member(&SEARCHTEXTRESULTITEM_MEMBER_MAP_VIEW_MEMBER);
 static SEARCHTEXTRESULTITEM_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#CategoryList$member", "com.amazonaws.geoplaces", "CategoryList"),
@@ -240,7 +247,8 @@ static SEARCHTEXTRESULTITEM_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     16,
-);
+)
+.with_sensitive();
 static SEARCHTEXTRESULTITEM_MEMBER_PHONEMES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchTextResultItem$Phonemes",
@@ -260,7 +268,8 @@ static SEARCHTEXTRESULTITEM_MEMBER_PLACE_ATTRIBUTES_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHTEXTRESULTITEM_MEMBER_PLACE_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SearchTextResultItem$PlaceAttributes",

@@ -96,7 +96,8 @@ static DESCRIBEGEOFENCECOLLECTIONOUTPUT_MEMBER_CREATE_TIME: ::aws_smithy_schema:
     "CreateTime",
     7,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DESCRIBEGEOFENCECOLLECTIONOUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeGeofenceCollectionOutput$UpdateTime",
@@ -107,7 +108,8 @@ static DESCRIBEGEOFENCECOLLECTIONOUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema:
     "UpdateTime",
     8,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DESCRIBEGEOFENCECOLLECTIONOUTPUT_MEMBER_GEOFENCE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeGeofenceCollectionOutput$GeofenceCount",

@@ -18,7 +18,8 @@ static VOICEPROFILEDOMAINSUMMARY_MEMBER_VOICE_PROFILE_DOMAIN_ARN: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "VoiceProfileDomainArn",
     1,
-);
+)
+.with_sensitive();
 static VOICEPROFILEDOMAINSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#VoiceProfileDomainSummary$Name",

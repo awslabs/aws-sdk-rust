@@ -30,7 +30,8 @@ static INSTANCESUMMARY_MEMBER_INSTANCE_ALIAS: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "InstanceAlias",
     3,
-);
+)
+.with_sensitive();
 static INSTANCESUMMARY_MEMBER_CREATED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#InstanceSummary$CreatedTime",

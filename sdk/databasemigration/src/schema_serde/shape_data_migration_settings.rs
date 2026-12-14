@@ -28,7 +28,8 @@ static DATAMIGRATIONSETTINGS_MEMBER_SELECTION_RULES: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "SelectionRules",
     2,
-);
+)
+.with_sensitive();
 static DATAMIGRATIONSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#DataMigrationSettings",

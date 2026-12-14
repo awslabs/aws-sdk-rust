@@ -8,7 +8,8 @@ static EMAILMESSAGETEMPLATECONTENT_MEMBER_SUBJECT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "subject",
     0,
-);
+)
+.with_sensitive();
 static EMAILMESSAGETEMPLATECONTENT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#EmailMessageTemplateContent$body",

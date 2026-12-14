@@ -15,6 +15,8 @@ pub struct CreateTestInput {
     pub role_name: ::std::option::Option<::std::string::String>,
     /// <p>The parameter values for the test.</p>
     pub parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    /// <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
+    pub test_template_version: ::std::option::Option<::std::string::String>,
 }
 impl CreateTestInput {
     /// <p>The ARN of the service to create the test for.</p>
@@ -43,6 +45,10 @@ impl CreateTestInput {
     pub fn parameters(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         self.parameters.as_ref()
     }
+    /// <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
+    pub fn test_template_version(&self) -> ::std::option::Option<&str> {
+        self.test_template_version.as_deref()
+    }
 }
 impl CreateTestInput {
     /// Creates a new builder-style object to manufacture [`CreateTestInput`](crate::operation::create_test::CreateTestInput).
@@ -61,6 +67,7 @@ pub struct CreateTestInputBuilder {
     pub(crate) stop_conditions: ::std::option::Option<::std::vec::Vec<crate::types::StopCondition>>,
     pub(crate) role_name: ::std::option::Option<::std::string::String>,
     pub(crate) parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    pub(crate) test_template_version: ::std::option::Option<::std::string::String>,
 }
 impl CreateTestInputBuilder {
     /// <p>The ARN of the service to create the test for.</p>
@@ -166,6 +173,20 @@ impl CreateTestInputBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         &self.parameters
     }
+    /// <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_template_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_template_version = input;
+        self
+    }
+    /// <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_template_version
+    }
     /// Consumes the builder and constructs a [`CreateTestInput`](crate::operation::create_test::CreateTestInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::create_test::CreateTestInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::create_test::CreateTestInput {
@@ -175,6 +196,7 @@ impl CreateTestInputBuilder {
             stop_conditions: self.stop_conditions,
             role_name: self.role_name,
             parameters: self.parameters,
+            test_template_version: self.test_template_version,
         })
     }
 }

@@ -9,7 +9,8 @@ static EPISODICOVERRIDEREFLECTIONCONFIGURATIONINPUT_MEMBER_APPEND_TO_PROMPT: ::a
         ::aws_smithy_schema::ShapeType::String,
         "appendToPrompt",
         0,
-    );
+    )
+    .with_sensitive();
 static EPISODICOVERRIDEREFLECTIONCONFIGURATIONINPUT_MEMBER_MODEL_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#EpisodicOverrideReflectionConfigurationInput$modelId",

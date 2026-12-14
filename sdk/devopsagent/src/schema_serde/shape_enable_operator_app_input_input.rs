@@ -69,7 +69,8 @@ static ENABLEOPERATORAPPINPUT_MEMBER_IDP_CLIENT_SECRET: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "idpClientSecret",
     6,
-);
+)
+.with_sensitive();
 static ENABLEOPERATORAPPINPUT_MEMBER_PROVIDER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent.synthetic#EnableOperatorAppInput$provider",

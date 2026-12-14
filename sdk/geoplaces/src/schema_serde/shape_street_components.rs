@@ -8,7 +8,8 @@ static STREETCOMPONENTS_MEMBER_BASE_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "BaseName",
     0,
-);
+)
+.with_sensitive();
 static STREETCOMPONENTS_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#StreetComponents$Type",
@@ -18,7 +19,8 @@ static STREETCOMPONENTS_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     1,
-);
+)
+.with_sensitive();
 static STREETCOMPONENTS_MEMBER_TYPE_PLACEMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#StreetComponents$TypePlacement",
@@ -48,7 +50,8 @@ static STREETCOMPONENTS_MEMBER_PREFIX: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Prefix",
     4,
-);
+)
+.with_sensitive();
 static STREETCOMPONENTS_MEMBER_SUFFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#StreetComponents$Suffix",
@@ -58,7 +61,8 @@ static STREETCOMPONENTS_MEMBER_SUFFIX: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Suffix",
     5,
-);
+)
+.with_sensitive();
 static STREETCOMPONENTS_MEMBER_DIRECTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#StreetComponents$Direction",
@@ -68,7 +72,8 @@ static STREETCOMPONENTS_MEMBER_DIRECTION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Direction",
     6,
-);
+)
+.with_sensitive();
 static STREETCOMPONENTS_MEMBER_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#StreetComponents$Language",

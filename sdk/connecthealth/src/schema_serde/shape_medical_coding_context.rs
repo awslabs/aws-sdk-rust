@@ -8,7 +8,8 @@ static MEDICALCODINGCONTEXT_MEMBER_SEX: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "sex",
     0,
-);
+)
+.with_sensitive();
 static MEDICALCODINGCONTEXT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodingContext$status",
@@ -18,7 +19,8 @@ static MEDICALCODINGCONTEXT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "status",
     1,
-);
+)
+.with_sensitive();
 static MEDICALCODINGCONTEXT_MEMBER_DATE_OF_BIRTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodingContext$dateOfBirth",
@@ -28,7 +30,8 @@ static MEDICALCODINGCONTEXT_MEMBER_DATE_OF_BIRTH: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "dateOfBirth",
     2,
-);
+)
+.with_sensitive();
 static MEDICALCODINGCONTEXT_MEMBER_ENCOUNTER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodingContext$encounterType",
@@ -48,7 +51,8 @@ static MEDICALCODINGCONTEXT_MEMBER_ENCOUNTER_REASON: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "encounterReason",
     4,
-);
+)
+.with_sensitive();
 static MEDICALCODINGCONTEXT_MEMBER_AFTER_HOURS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodingContext$afterHours",
@@ -68,7 +72,8 @@ static MEDICALCODINGCONTEXT_MEMBER_ENCOUNTER_DATE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "encounterDate",
     6,
-);
+)
+.with_sensitive();
 static MEDICALCODINGCONTEXT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodingContext",

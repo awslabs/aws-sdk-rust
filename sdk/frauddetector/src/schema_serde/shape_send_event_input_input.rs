@@ -48,7 +48,8 @@ static SENDEVENTINPUT_MEMBER_EVENT_VARIABLES_VALUE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static SENDEVENTINPUT_MEMBER_EVENT_VARIABLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.frauddetector.synthetic#SendEventInput$eventVariables",
@@ -89,7 +90,8 @@ static SENDEVENTINPUT_MEMBER_ENTITIES_MEMBER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SENDEVENTINPUT_MEMBER_ENTITIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.frauddetector.synthetic#SendEventInput$entities",

@@ -48,7 +48,8 @@ static QUARANTINEREGISTEREDWORKLOADOUTPUT_MEMBER_REASON: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "reason",
     4,
-);
+)
+.with_sensitive();
 static QUARANTINEREGISTEREDWORKLOADOUTPUT_MEMBER_QUARANTINE_REQUESTED_AT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

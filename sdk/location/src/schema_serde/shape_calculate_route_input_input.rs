@@ -26,6 +26,7 @@ static CALCULATEROUTEINPUT_MEMBER_DEPARTURE_POSITION: ::aws_smithy_schema::Schem
     "DeparturePosition",
     1,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEROUTEINPUT_MEMBER_DEPARTURE_POSITION_MEMBER);
 static CALCULATEROUTEINPUT_MEMBER_DESTINATION_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
@@ -43,6 +44,7 @@ static CALCULATEROUTEINPUT_MEMBER_DESTINATION_POSITION: ::aws_smithy_schema::Sch
     "DestinationPosition",
     2,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEROUTEINPUT_MEMBER_DESTINATION_POSITION_MEMBER);
 static CALCULATEROUTEINPUT_MEMBER_WAYPOINT_POSITIONS_MEMBER_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
@@ -60,6 +62,7 @@ static CALCULATEROUTEINPUT_MEMBER_WAYPOINT_POSITIONS_MEMBER: ::aws_smithy_schema
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEROUTEINPUT_MEMBER_WAYPOINT_POSITIONS_MEMBER_MEMBER);
 static CALCULATEROUTEINPUT_MEMBER_WAYPOINT_POSITIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -92,7 +95,8 @@ static CALCULATEROUTEINPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Schema<'s
     "DepartureTime",
     5,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static CALCULATEROUTEINPUT_MEMBER_DEPART_NOW: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CalculateRouteInput$DepartNow",
@@ -102,7 +106,8 @@ static CALCULATEROUTEINPUT_MEMBER_DEPART_NOW: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Boolean,
     "DepartNow",
     6,
-);
+)
+.with_sensitive();
 static CALCULATEROUTEINPUT_MEMBER_DISTANCE_UNIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CalculateRouteInput$DistanceUnit",
@@ -122,7 +127,8 @@ static CALCULATEROUTEINPUT_MEMBER_INCLUDE_LEG_GEOMETRY: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Boolean,
     "IncludeLegGeometry",
     8,
-);
+)
+.with_sensitive();
 static CALCULATEROUTEINPUT_MEMBER_CAR_MODE_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CalculateRouteInput$CarModeOptions",
@@ -153,7 +159,8 @@ static CALCULATEROUTEINPUT_MEMBER_ARRIVAL_TIME: ::aws_smithy_schema::Schema<'sta
     "ArrivalTime",
     11,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static CALCULATEROUTEINPUT_MEMBER_OPTIMIZE_FOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CalculateRouteInput$OptimizeFor",
@@ -174,7 +181,8 @@ static CALCULATEROUTEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::
     "Key",
     13,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static CALCULATEROUTEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CalculateRouteInput",

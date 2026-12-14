@@ -19,7 +19,8 @@ static SEARCHGROUPSINPUT_MEMBER_SEARCH_STRING: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "SearchString",
     1,
-);
+)
+.with_sensitive();
 static SEARCHGROUPSINPUT_MEMBER_SEARCH_ATTRIBUTES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#LdapDisplayNameList$member",
@@ -60,7 +61,8 @@ static SEARCHGROUPSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "NextToken",
     4,
-);
+)
+.with_sensitive();
 static SEARCHGROUPSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#SearchGroupsInput$MaxResults",

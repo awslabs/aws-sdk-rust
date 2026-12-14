@@ -8,7 +8,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_AXLE_COUNT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Integer,
     "AxleCount",
     0,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_GROSS_WEIGHT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$GrossWeight",
@@ -18,7 +19,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_GROSS_WEIGHT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Long,
     "GrossWeight",
     1,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixHazardousCargoTypeList$member",
@@ -28,7 +30,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$HazardousCargos",
@@ -49,7 +52,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_HEIGHT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Long,
     "Height",
     3,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_KPRA_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$KpraLength",
@@ -59,7 +63,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_KPRA_LENGTH: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Long,
     "KpraLength",
     4,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$Length",
@@ -69,7 +74,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Long,
     "Length",
     5,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$LicensePlate",
@@ -79,7 +85,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "LicensePlate",
     6,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$MaxSpeed",
@@ -89,7 +96,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Double,
     "MaxSpeed",
     7,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$Occupancy",
@@ -99,7 +107,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Integer,
     "Occupancy",
     8,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_PAYLOAD_CAPACITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$PayloadCapacity",
@@ -109,7 +118,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_PAYLOAD_CAPACITY: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Long,
     "PayloadCapacity",
     9,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_TRAILER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$Trailer",
@@ -129,7 +139,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_TRUCK_TYPE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "TruckType",
     11,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$TunnelRestrictionCode",
@@ -139,7 +150,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "TunnelRestrictionCode",
     12,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$WeightPerAxle",
@@ -149,7 +161,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Long,
     "WeightPerAxle",
     13,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_MEMBER_WEIGHT_PER_AXLE_GROUP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions$WeightPerAxleGroup",
@@ -169,7 +182,8 @@ static ROUTEMATRIXTRUCKOPTIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Long,
     "Width",
     15,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXTRUCKOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixTruckOptions",

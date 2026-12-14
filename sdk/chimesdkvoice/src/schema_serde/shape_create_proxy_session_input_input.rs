@@ -20,7 +20,8 @@ static CREATEPROXYSESSIONINPUT_MEMBER_PARTICIPANT_PHONE_NUMBERS_MEMBER: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static CREATEPROXYSESSIONINPUT_MEMBER_PARTICIPANT_PHONE_NUMBERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#CreateProxySessionInput$ParticipantPhoneNumbers",
@@ -41,7 +42,8 @@ static CREATEPROXYSESSIONINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static CREATEPROXYSESSIONINPUT_MEMBER_EXPIRY_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#CreateProxySessionInput$ExpiryMinutes",

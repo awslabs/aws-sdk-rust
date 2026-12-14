@@ -18,7 +18,8 @@ static IMPORTHOSTKEYINPUT_MEMBER_HOST_KEY_BODY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "HostKeyBody",
     1,
-);
+)
+.with_sensitive();
 static IMPORTHOSTKEYINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#ImportHostKeyInput$Description",

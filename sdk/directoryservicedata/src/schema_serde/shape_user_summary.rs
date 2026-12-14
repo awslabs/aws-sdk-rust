@@ -28,7 +28,8 @@ static USERSUMMARY_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "GivenName",
     2,
-);
+)
+.with_sensitive();
 static USERSUMMARY_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#UserSummary$Surname",
@@ -38,7 +39,8 @@ static USERSUMMARY_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "Surname",
     3,
-);
+)
+.with_sensitive();
 static USERSUMMARY_MEMBER_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#UserSummary$Enabled",

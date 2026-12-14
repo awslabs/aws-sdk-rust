@@ -9,7 +9,8 @@ static CREATECOMMENTINPUT_MEMBER_AUTHENTICATION_TOKEN: ::aws_smithy_schema::Sche
     "AuthenticationToken",
     0,
 )
-.with_http_header("Authentication");
+.with_http_header("Authentication")
+.with_sensitive();
 static CREATECOMMENTINPUT_MEMBER_DOCUMENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#CreateCommentInput$DocumentId",
@@ -61,7 +62,8 @@ static CREATECOMMENTINPUT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Text",
     5,
-);
+)
+.with_sensitive();
 static CREATECOMMENTINPUT_MEMBER_VISIBILITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#CreateCommentInput$Visibility",

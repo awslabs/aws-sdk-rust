@@ -8,7 +8,8 @@ static LLMASAJUDGEEVALUATORCONFIG_MEMBER_INSTRUCTIONS: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "instructions",
     0,
-);
+)
+.with_sensitive();
 static LLMASAJUDGEEVALUATORCONFIG_MEMBER_RATING_SCALE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#LlmAsAJudgeEvaluatorConfig$ratingScale",
@@ -18,7 +19,8 @@ static LLMASAJUDGEEVALUATORCONFIG_MEMBER_RATING_SCALE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Union,
     "ratingScale",
     1,
-);
+)
+.with_sensitive();
 static LLMASAJUDGEEVALUATORCONFIG_MEMBER_MODEL_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#LlmAsAJudgeEvaluatorConfig$modelConfig",

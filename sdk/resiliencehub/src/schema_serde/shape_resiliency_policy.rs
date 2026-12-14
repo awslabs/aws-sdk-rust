@@ -122,6 +122,7 @@ static RESILIENCYPOLICY_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     "tags",
     8,
 )
+.with_sensitive()
 .with_map_members(&RESILIENCYPOLICY_MEMBER_TAGS_KEY, &RESILIENCYPOLICY_MEMBER_TAGS_VALUE);
 static RESILIENCYPOLICY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -18,7 +18,8 @@ static MEDIAINSIGHTSPIPELINE_MEMBER_MEDIA_PIPELINE_ARN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "MediaPipelineArn",
     1,
-);
+)
+.with_sensitive();
 static MEDIAINSIGHTSPIPELINE_MEMBER_MEDIA_INSIGHTS_PIPELINE_CONFIGURATION_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +30,8 @@ static MEDIAINSIGHTSPIPELINE_MEMBER_MEDIA_INSIGHTS_PIPELINE_CONFIGURATION_ARN: :
         ::aws_smithy_schema::ShapeType::String,
         "MediaInsightsPipelineConfigurationArn",
         2,
-    );
+    )
+    .with_sensitive();
 static MEDIAINSIGHTSPIPELINE_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#MediaInsightsPipeline$Status",
@@ -83,6 +85,7 @@ static MEDIAINSIGHTSPIPELINE_MEMBER_MEDIA_INSIGHTS_RUNTIME_METADATA: ::aws_smith
     "MediaInsightsRuntimeMetadata",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &MEDIAINSIGHTSPIPELINE_MEMBER_MEDIA_INSIGHTS_RUNTIME_METADATA_KEY,
     &MEDIAINSIGHTSPIPELINE_MEMBER_MEDIA_INSIGHTS_RUNTIME_METADATA_VALUE,

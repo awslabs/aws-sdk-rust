@@ -30,7 +30,8 @@ static WORKERCONFIGURATIONREVISIONDESCRIPTION_MEMBER_PROPERTIES_FILE_CONTENT: ::
         ::aws_smithy_schema::ShapeType::String,
         "propertiesFileContent",
         2,
-    );
+    )
+    .with_sensitive();
 static WORKERCONFIGURATIONREVISIONDESCRIPTION_MEMBER_REVISION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kafkaconnect#WorkerConfigurationRevisionDescription$revision",

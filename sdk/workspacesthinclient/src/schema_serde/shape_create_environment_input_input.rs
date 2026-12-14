@@ -8,7 +8,8 @@ static CREATEENVIRONMENTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CREATEENVIRONMENTINPUT_MEMBER_DESKTOP_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesthinclient.synthetic#CreateEnvironmentInput$desktopArn",
@@ -28,7 +29,8 @@ static CREATEENVIRONMENTINPUT_MEMBER_DESKTOP_ENDPOINT: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "desktopEndpoint",
     2,
-);
+)
+.with_sensitive();
 static CREATEENVIRONMENTINPUT_MEMBER_SOFTWARE_SET_UPDATE_SCHEDULE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesthinclient.synthetic#CreateEnvironmentInput$softwareSetUpdateSchedule",
@@ -119,6 +121,7 @@ static CREATEENVIRONMENTINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> 
     "tags",
     9,
 )
+.with_sensitive()
 .with_map_members(&CREATEENVIRONMENTINPUT_MEMBER_TAGS_KEY, &CREATEENVIRONMENTINPUT_MEMBER_TAGS_VALUE);
 static CREATEENVIRONMENTINPUT_MEMBER_DEVICE_CREATION_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -150,6 +153,7 @@ static CREATEENVIRONMENTINPUT_MEMBER_DEVICE_CREATION_TAGS: ::aws_smithy_schema::
     "deviceCreationTags",
     10,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEENVIRONMENTINPUT_MEMBER_DEVICE_CREATION_TAGS_KEY,
     &CREATEENVIRONMENTINPUT_MEMBER_DEVICE_CREATION_TAGS_VALUE,

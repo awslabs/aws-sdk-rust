@@ -18,7 +18,8 @@ static RERANKDOCUMENT_MEMBER_TEXT_DOCUMENT: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "textDocument",
     1,
-);
+)
+.with_sensitive();
 static RERANKDOCUMENT_MEMBER_JSON_DOCUMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RerankDocument$jsonDocument",

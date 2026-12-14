@@ -3,12 +3,12 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCodeScanOutput {
-    /// Complete customer-visible scan data.
+    /// <p>The scan.</p>
     pub scan: ::std::option::Option<crate::types::CodeScanData>,
     _request_id: Option<String>,
 }
 impl GetCodeScanOutput {
-    /// Complete customer-visible scan data.
+    /// <p>The scan.</p>
     pub fn scan(&self) -> ::std::option::Option<&crate::types::CodeScanData> {
         self.scan.as_ref()
     }
@@ -33,18 +33,18 @@ pub struct GetCodeScanOutputBuilder {
     _request_id: Option<String>,
 }
 impl GetCodeScanOutputBuilder {
-    /// Complete customer-visible scan data.
+    /// <p>The scan.</p>
     /// This field is required.
     pub fn scan(mut self, input: crate::types::CodeScanData) -> Self {
         self.scan = ::std::option::Option::Some(input);
         self
     }
-    /// Complete customer-visible scan data.
+    /// <p>The scan.</p>
     pub fn set_scan(mut self, input: ::std::option::Option<crate::types::CodeScanData>) -> Self {
         self.scan = input;
         self
     }
-    /// Complete customer-visible scan data.
+    /// <p>The scan.</p>
     pub fn get_scan(&self) -> &::std::option::Option<crate::types::CodeScanData> {
         &self.scan
     }

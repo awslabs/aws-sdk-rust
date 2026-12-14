@@ -18,7 +18,8 @@ static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_APPOINTMENT_TIME: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "AppointmentTime",
     1,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_BEFORE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#BeforeWaypointsList$member",
@@ -49,7 +50,8 @@ static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_HEADING: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     3,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationWaypoint$Id",
@@ -76,6 +78,7 @@ static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_POSITION: ::aws_smithy_schema::Schema
     "Position",
     5,
 )
+.with_sensitive()
 .with_list_member(&WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_POSITION_MEMBER);
 static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_SERVICE_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -86,7 +89,8 @@ static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_SERVICE_DURATION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Long,
     "ServiceDuration",
     6,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONWAYPOINT_MEMBER_SIDE_OF_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationWaypoint$SideOfStreet",

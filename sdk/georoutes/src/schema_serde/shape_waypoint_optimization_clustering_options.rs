@@ -8,7 +8,8 @@ static WAYPOINTOPTIMIZATIONCLUSTERINGOPTIONS_MEMBER_ALGORITHM: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "Algorithm",
     0,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONCLUSTERINGOPTIONS_MEMBER_DRIVING_DISTANCE_OPTIONS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

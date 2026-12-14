@@ -18,7 +18,8 @@ static CALCULATEROUTESINPUT_MEMBER_ARRIVAL_TIME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "ArrivalTime",
     1,
-);
+)
+.with_sensitive();
 static CALCULATEROUTESINPUT_MEMBER_AVOID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateRoutesInput$Avoid",
@@ -38,7 +39,8 @@ static CALCULATEROUTESINPUT_MEMBER_DEPART_NOW: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Boolean,
     "DepartNow",
     3,
-);
+)
+.with_sensitive();
 static CALCULATEROUTESINPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateRoutesInput$DepartureTime",
@@ -48,7 +50,8 @@ static CALCULATEROUTESINPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "DepartureTime",
     4,
-);
+)
+.with_sensitive();
 static CALCULATEROUTESINPUT_MEMBER_DESTINATION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -65,6 +68,7 @@ static CALCULATEROUTESINPUT_MEMBER_DESTINATION: ::aws_smithy_schema::Schema<'sta
     "Destination",
     5,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEROUTESINPUT_MEMBER_DESTINATION_MEMBER);
 static CALCULATEROUTESINPUT_MEMBER_DESTINATION_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -116,7 +120,8 @@ static CALCULATEROUTESINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = :
     "Key",
     10,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static CALCULATEROUTESINPUT_MEMBER_LANGUAGES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#LanguageTagList$member",
@@ -147,7 +152,8 @@ static CALCULATEROUTESINPUT_MEMBER_LEG_ADDITIONAL_FEATURES_MEMBER: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CALCULATEROUTESINPUT_MEMBER_LEG_ADDITIONAL_FEATURES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateRoutesInput$LegAdditionalFeatures",
@@ -205,6 +211,7 @@ static CALCULATEROUTESINPUT_MEMBER_ORIGIN: ::aws_smithy_schema::Schema<'static> 
     "Origin",
     16,
 )
+.with_sensitive()
 .with_list_member(&CALCULATEROUTESINPUT_MEMBER_ORIGIN_MEMBER);
 static CALCULATEROUTESINPUT_MEMBER_ORIGIN_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

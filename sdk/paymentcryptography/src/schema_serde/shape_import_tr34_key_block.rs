@@ -59,7 +59,8 @@ static IMPORTTR34KEYBLOCK_MEMBER_WRAPPED_KEY_BLOCK: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "WrappedKeyBlock",
     5,
-);
+)
+.with_sensitive();
 static IMPORTTR34KEYBLOCK_MEMBER_KEY_BLOCK_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptography#ImportTr34KeyBlock$KeyBlockFormat",

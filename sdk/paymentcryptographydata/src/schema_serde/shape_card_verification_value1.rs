@@ -8,7 +8,8 @@ static CARDVERIFICATIONVALUE1_MEMBER_CARD_EXPIRY_DATE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "CardExpiryDate",
     0,
-);
+)
+.with_sensitive();
 static CARDVERIFICATIONVALUE1_MEMBER_SERVICE_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#CardVerificationValue1$ServiceCode",
@@ -18,7 +19,8 @@ static CARDVERIFICATIONVALUE1_MEMBER_SERVICE_CODE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "ServiceCode",
     1,
-);
+)
+.with_sensitive();
 static CARDVERIFICATIONVALUE1_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#CardVerificationValue1",

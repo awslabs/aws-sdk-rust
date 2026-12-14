@@ -8,7 +8,8 @@ static TESTSTATEINPUT_MEMBER_DEFINITION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "definition",
     0,
-);
+)
+.with_sensitive();
 static TESTSTATEINPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateInput$roleArn",
@@ -28,7 +29,8 @@ static TESTSTATEINPUT_MEMBER_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "input",
     2,
-);
+)
+.with_sensitive();
 static TESTSTATEINPUT_MEMBER_INSPECTION_LEVEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateInput$inspectionLevel",
@@ -58,7 +60,8 @@ static TESTSTATEINPUT_MEMBER_VARIABLES: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "variables",
     5,
-);
+)
+.with_sensitive();
 static TESTSTATEINPUT_MEMBER_STATE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateInput$stateName",
@@ -68,7 +71,8 @@ static TESTSTATEINPUT_MEMBER_STATE_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "stateName",
     6,
-);
+)
+.with_sensitive();
 static TESTSTATEINPUT_MEMBER_MOCK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateInput$mock",
@@ -88,7 +92,8 @@ static TESTSTATEINPUT_MEMBER_CONTEXT: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "context",
     8,
-);
+)
+.with_sensitive();
 static TESTSTATEINPUT_MEMBER_STATE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateInput$stateConfiguration",

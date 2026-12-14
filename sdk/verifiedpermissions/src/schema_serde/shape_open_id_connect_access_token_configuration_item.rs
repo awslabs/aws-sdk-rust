@@ -9,7 +9,8 @@ static OPENIDCONNECTACCESSTOKENCONFIGURATIONITEM_MEMBER_PRINCIPAL_ID_CLAIM: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "principalIdClaim",
         0,
-    );
+    )
+    .with_sensitive();
 static OPENIDCONNECTACCESSTOKENCONFIGURATIONITEM_MEMBER_AUDIENCES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

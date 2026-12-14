@@ -59,6 +59,7 @@ static PREDICTEDITEM_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::a
     "metadata",
     3,
 )
+.with_sensitive()
 .with_map_members(&PREDICTEDITEM_MEMBER_METADATA_KEY, &PREDICTEDITEM_MEMBER_METADATA_VALUE);
 static PREDICTEDITEM_MEMBER_REASON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

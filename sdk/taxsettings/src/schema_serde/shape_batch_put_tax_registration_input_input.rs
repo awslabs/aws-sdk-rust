@@ -25,7 +25,8 @@ static BATCHPUTTAXREGISTRATIONINPUT_MEMBER_TAX_REGISTRATION_ENTRY: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::Structure,
     "taxRegistrationEntry",
     1,
-);
+)
+.with_sensitive();
 static BATCHPUTTAXREGISTRATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.taxsettings.synthetic#BatchPutTaxRegistrationInput",

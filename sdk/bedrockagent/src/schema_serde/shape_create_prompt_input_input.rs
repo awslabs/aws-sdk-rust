@@ -48,7 +48,8 @@ static CREATEPROMPTINPUT_MEMBER_VARIANTS_MEMBER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEPROMPTINPUT_MEMBER_VARIANTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#CreatePromptInput$variants",
@@ -59,6 +60,7 @@ static CREATEPROMPTINPUT_MEMBER_VARIANTS: ::aws_smithy_schema::Schema<'static> =
     "variants",
     4,
 )
+.with_sensitive()
 .with_list_member(&CREATEPROMPTINPUT_MEMBER_VARIANTS_MEMBER);
 static CREATEPROMPTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

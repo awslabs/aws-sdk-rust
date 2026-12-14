@@ -14,7 +14,7 @@ pub struct GetClusterOutput {
     pub creation_time: ::aws_smithy_types::DateTime,
     /// <p>Whether deletion protection is enabled in this cluster.</p>
     pub deletion_protection_enabled: bool,
-    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    /// <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
     pub deletion_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
@@ -59,7 +59,7 @@ impl GetClusterOutput {
     pub fn deletion_protection_enabled(&self) -> bool {
         self.deletion_protection_enabled
     }
-    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    /// <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
     pub fn deletion_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.deletion_time.as_ref()
     }
@@ -211,17 +211,17 @@ impl GetClusterOutputBuilder {
     pub fn get_deletion_protection_enabled(&self) -> &::std::option::Option<bool> {
         &self.deletion_protection_enabled
     }
-    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    /// <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
     pub fn deletion_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.deletion_time = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    /// <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
     pub fn set_deletion_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.deletion_time = input;
         self
     }
-    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    /// <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
     pub fn get_deletion_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.deletion_time
     }

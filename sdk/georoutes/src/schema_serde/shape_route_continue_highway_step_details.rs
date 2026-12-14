@@ -29,7 +29,8 @@ static ROUTECONTINUEHIGHWAYSTEPDETAILS_MEMBER_STEERING_DIRECTION: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "SteeringDirection",
     1,
-);
+)
+.with_sensitive();
 static ROUTECONTINUEHIGHWAYSTEPDETAILS_MEMBER_TURN_ANGLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteContinueHighwayStepDetails$TurnAngle",
@@ -49,7 +50,8 @@ static ROUTECONTINUEHIGHWAYSTEPDETAILS_MEMBER_TURN_INTENSITY: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "TurnIntensity",
     3,
-);
+)
+.with_sensitive();
 static ROUTECONTINUEHIGHWAYSTEPDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteContinueHighwayStepDetails",

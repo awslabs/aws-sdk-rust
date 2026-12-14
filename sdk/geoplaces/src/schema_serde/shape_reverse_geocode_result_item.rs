@@ -8,7 +8,8 @@ static REVERSEGEOCODERESULTITEM_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     0,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODERESULTITEM_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ReverseGeocodeResultItem$PlaceType",
@@ -18,7 +19,8 @@ static REVERSEGEOCODERESULTITEM_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "PlaceType",
     1,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODERESULTITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ReverseGeocodeResultItem$Title",
@@ -28,7 +30,8 @@ static REVERSEGEOCODERESULTITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     2,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODERESULTITEM_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ReverseGeocodeResultItem$Address",
@@ -48,7 +51,8 @@ static REVERSEGEOCODERESULTITEM_MEMBER_ADDRESS_NUMBER_CORRECTED: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Boolean,
     "AddressNumberCorrected",
     4,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODERESULTITEM_MEMBER_POSTAL_CODE_DETAILS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PostalCodeDetailsList$member",
@@ -86,6 +90,7 @@ static REVERSEGEOCODERESULTITEM_MEMBER_POSITION: ::aws_smithy_schema::Schema<'st
     "Position",
     6,
 )
+.with_sensitive()
 .with_list_member(&REVERSEGEOCODERESULTITEM_MEMBER_POSITION_MEMBER);
 static REVERSEGEOCODERESULTITEM_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -96,7 +101,8 @@ static REVERSEGEOCODERESULTITEM_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     7,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODERESULTITEM_MEMBER_MAP_VIEW_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BoundingBox$member", "com.amazonaws.geoplaces", "BoundingBox"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -113,6 +119,7 @@ static REVERSEGEOCODERESULTITEM_MEMBER_MAP_VIEW: ::aws_smithy_schema::Schema<'st
     "MapView",
     8,
 )
+.with_sensitive()
 .with_list_member(&REVERSEGEOCODERESULTITEM_MEMBER_MAP_VIEW_MEMBER);
 static REVERSEGEOCODERESULTITEM_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#CategoryList$member", "com.amazonaws.geoplaces", "CategoryList"),
@@ -188,7 +195,8 @@ static REVERSEGEOCODERESULTITEM_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     13,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODERESULTITEM_MEMBER_INTERSECTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#IntersectionList$member",
@@ -229,7 +237,8 @@ static REVERSEGEOCODERESULTITEM_MEMBER_ESTIMATED_POINT_ADDRESS: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::Boolean,
     "EstimatedPointAddress",
     16,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODERESULTITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ReverseGeocodeResultItem",

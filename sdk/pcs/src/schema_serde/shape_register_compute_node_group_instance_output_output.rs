@@ -18,7 +18,8 @@ static REGISTERCOMPUTENODEGROUPINSTANCEOUTPUT_MEMBER_SHARED_SECRET: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "sharedSecret",
     1,
-);
+)
+.with_sensitive();
 static REGISTERCOMPUTENODEGROUPINSTANCEOUTPUT_MEMBER_ENDPOINTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.pcs#Endpoints$member", "com.amazonaws.pcs", "Endpoints"),
     ::aws_smithy_schema::ShapeType::Structure,

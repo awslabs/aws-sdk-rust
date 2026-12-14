@@ -14,6 +14,8 @@ pub struct TestRunSummary {
     pub ended_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The ARN of the test template the test run was based on.</p>
     pub test_template_arn: ::std::string::String,
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub test_template_version: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the service the test run belongs to.</p>
     pub service_arn: ::std::option::Option<::std::string::String>,
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
@@ -45,6 +47,10 @@ impl TestRunSummary {
     pub fn test_template_arn(&self) -> &str {
         use std::ops::Deref;
         self.test_template_arn.deref()
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(&self) -> ::std::option::Option<&str> {
+        self.test_template_version.as_deref()
     }
     /// <p>The ARN of the service the test run belongs to.</p>
     pub fn service_arn(&self) -> ::std::option::Option<&str> {
@@ -79,6 +85,7 @@ pub struct TestRunSummaryBuilder {
     pub(crate) started_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) ended_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) test_template_version: ::std::option::Option<::std::string::String>,
     pub(crate) service_arn: ::std::option::Option<::std::string::String>,
     pub(crate) error_message: ::std::option::Option<::std::string::String>,
     pub(crate) reason_code: ::std::option::Option<crate::types::TestRunReasonCode>,
@@ -158,6 +165,20 @@ impl TestRunSummaryBuilder {
     /// <p>The ARN of the test template the test run was based on.</p>
     pub fn get_test_template_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.test_template_arn
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_template_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_template_version = input;
+        self
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_template_version
     }
     /// <p>The ARN of the service the test run belongs to.</p>
     pub fn service_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -248,6 +269,7 @@ impl TestRunSummaryBuilder {
                     "test_template_arn was not specified but it is required when building TestRunSummary",
                 )
             })?,
+            test_template_version: self.test_template_version,
             service_arn: self.service_arn,
             error_message: self.error_message,
             reason_code: self.reason_code,

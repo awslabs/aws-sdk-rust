@@ -39,7 +39,8 @@ static CREATECHANNELFLOWINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static CREATECHANNELFLOWINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#TagList$member",
@@ -70,7 +71,8 @@ static CREATECHANNELFLOWINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "ClientRequestToken",
     4,
-);
+)
+.with_sensitive();
 static CREATECHANNELFLOWINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#CreateChannelFlowInput",

@@ -8,7 +8,8 @@ static SMSCHANNELSUBTYPEPARAMETERS_MEMBER_DESTINATION_PHONE_NUMBER: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "destinationPhoneNumber",
     0,
-);
+)
+.with_sensitive();
 static SMSCHANNELSUBTYPEPARAMETERS_MEMBER_CONNECT_SOURCE_PHONE_NUMBER_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -60,6 +61,7 @@ static SMSCHANNELSUBTYPEPARAMETERS_MEMBER_TEMPLATE_PARAMETERS: ::aws_smithy_sche
     "templateParameters",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &SMSCHANNELSUBTYPEPARAMETERS_MEMBER_TEMPLATE_PARAMETERS_KEY,
     &SMSCHANNELSUBTYPEPARAMETERS_MEMBER_TEMPLATE_PARAMETERS_VALUE,

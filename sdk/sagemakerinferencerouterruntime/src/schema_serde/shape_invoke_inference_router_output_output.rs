@@ -9,7 +9,8 @@ static INVOKEINFERENCEROUTEROUTPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'sta
     "Body",
     0,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEINFERENCEROUTEROUTPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerinferencerouterruntime.synthetic#InvokeInferenceRouterOutput$ContentType",
@@ -65,7 +66,8 @@ static INVOKEINFERENCEROUTEROUTPUT_MEMBER_CUSTOM_ATTRIBUTES: ::aws_smithy_schema
     "CustomAttributes",
     5,
 )
-.with_http_header("X-Amzn-SageMaker-Custom-Attributes");
+.with_http_header("X-Amzn-SageMaker-Custom-Attributes")
+.with_sensitive();
 static INVOKEINFERENCEROUTEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerinferencerouterruntime.synthetic#InvokeInferenceRouterOutput",

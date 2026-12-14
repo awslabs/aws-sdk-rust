@@ -19,6 +19,7 @@ static BATCHDELETEDELEGATIONBYASSESSMENTOUTPUT_MEMBER_ERRORS: ::aws_smithy_schem
     "errors",
     0,
 )
+.with_sensitive()
 .with_list_member(&BATCHDELETEDELEGATIONBYASSESSMENTOUTPUT_MEMBER_ERRORS_MEMBER);
 static BATCHDELETEDELEGATIONBYASSESSMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

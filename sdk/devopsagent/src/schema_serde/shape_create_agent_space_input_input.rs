@@ -18,7 +18,8 @@ static CREATEAGENTSPACEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEAGENTSPACEINPUT_MEMBER_LOCALE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent.synthetic#CreateAgentSpaceInput$locale",

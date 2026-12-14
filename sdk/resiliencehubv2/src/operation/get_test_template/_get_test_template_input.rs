@@ -5,11 +5,17 @@
 pub struct GetTestTemplateInput {
     /// <p>The ARN of the test template to retrieve.</p>
     pub test_template_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub test_template_version: ::std::option::Option<::std::string::String>,
 }
 impl GetTestTemplateInput {
     /// <p>The ARN of the test template to retrieve.</p>
     pub fn test_template_arn(&self) -> ::std::option::Option<&str> {
         self.test_template_arn.as_deref()
+    }
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub fn test_template_version(&self) -> ::std::option::Option<&str> {
+        self.test_template_version.as_deref()
     }
 }
 impl GetTestTemplateInput {
@@ -24,6 +30,7 @@ impl GetTestTemplateInput {
 #[non_exhaustive]
 pub struct GetTestTemplateInputBuilder {
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) test_template_version: ::std::option::Option<::std::string::String>,
 }
 impl GetTestTemplateInputBuilder {
     /// <p>The ARN of the test template to retrieve.</p>
@@ -41,12 +48,27 @@ impl GetTestTemplateInputBuilder {
     pub fn get_test_template_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.test_template_arn
     }
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_template_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_template_version = input;
+        self
+    }
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_template_version
+    }
     /// Consumes the builder and constructs a [`GetTestTemplateInput`](crate::operation::get_test_template::GetTestTemplateInput).
     pub fn build(
         self,
     ) -> ::std::result::Result<crate::operation::get_test_template::GetTestTemplateInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::get_test_template::GetTestTemplateInput {
             test_template_arn: self.test_template_arn,
+            test_template_version: self.test_template_version,
         })
     }
 }

@@ -21,7 +21,8 @@ static UPDATEMEDIAINSIGHTSPIPELINECONFIGURATIONINPUT_MEMBER_RESOURCE_ACCESS_ROLE
         ::aws_smithy_schema::ShapeType::String,
         "ResourceAccessRoleArn",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATEMEDIAINSIGHTSPIPELINECONFIGURATIONINPUT_MEMBER_REAL_TIME_ALERT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

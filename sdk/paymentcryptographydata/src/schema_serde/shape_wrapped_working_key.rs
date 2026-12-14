@@ -8,7 +8,8 @@ static WRAPPEDWORKINGKEY_MEMBER_WRAPPED_KEY_MATERIAL: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "WrappedKeyMaterial",
     0,
-);
+)
+.with_sensitive();
 static WRAPPEDWORKINGKEY_MEMBER_KEY_CHECK_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#WrappedWorkingKey$KeyCheckValue",

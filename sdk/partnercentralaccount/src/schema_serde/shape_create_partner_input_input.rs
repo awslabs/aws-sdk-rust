@@ -28,7 +28,8 @@ static CREATEPARTNERINPUT_MEMBER_LEGAL_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "LegalName",
     2,
-);
+)
+.with_sensitive();
 static CREATEPARTNERINPUT_MEMBER_PRIMARY_SOLUTION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount.synthetic#CreatePartnerInput$PrimarySolutionType",
@@ -58,7 +59,8 @@ static CREATEPARTNERINPUT_MEMBER_EMAIL_VERIFICATION_CODE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "EmailVerificationCode",
     5,
-);
+)
+.with_sensitive();
 static CREATEPARTNERINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount#TagList$member",

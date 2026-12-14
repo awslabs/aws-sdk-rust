@@ -28,7 +28,8 @@ static TOOLUSERESULTDATA_MEMBER_TOOL_RESULT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Document,
     "toolResult",
     2,
-);
+)
+.with_sensitive();
 static TOOLUSERESULTDATA_MEMBER_INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ToolUseResultData$inputSchema",
@@ -38,7 +39,8 @@ static TOOLUSERESULTDATA_MEMBER_INPUT_SCHEMA: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Document,
     "inputSchema",
     3,
-);
+)
+.with_sensitive();
 static TOOLUSERESULTDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#ToolUseResultData", "com.amazonaws.qconnect", "ToolUseResultData"),
     ::aws_smithy_schema::ShapeType::Structure,

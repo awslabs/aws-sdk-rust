@@ -8,7 +8,8 @@ static CREATEABUSEREPORTINPUT_MEMBER_REPORT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Union,
     "report",
     0,
-);
+)
+.with_sensitive();
 static CREATEABUSEREPORTINPUT_MEMBER_CORRELATION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.abusesignal.synthetic#CreateAbuseReportInput$correlationId",

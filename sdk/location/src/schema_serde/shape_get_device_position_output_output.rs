@@ -19,7 +19,8 @@ static GETDEVICEPOSITIONOUTPUT_MEMBER_SAMPLE_TIME: ::aws_smithy_schema::Schema<'
     "SampleTime",
     1,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static GETDEVICEPOSITIONOUTPUT_MEMBER_RECEIVED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetDevicePositionOutput$ReceivedTime",
@@ -30,7 +31,8 @@ static GETDEVICEPOSITIONOUTPUT_MEMBER_RECEIVED_TIME: ::aws_smithy_schema::Schema
     "ReceivedTime",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static GETDEVICEPOSITIONOUTPUT_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -47,6 +49,7 @@ static GETDEVICEPOSITIONOUTPUT_MEMBER_POSITION: ::aws_smithy_schema::Schema<'sta
     "Position",
     3,
 )
+.with_sensitive()
 .with_list_member(&GETDEVICEPOSITIONOUTPUT_MEMBER_POSITION_MEMBER);
 static GETDEVICEPOSITIONOUTPUT_MEMBER_ACCURACY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -88,6 +91,7 @@ static GETDEVICEPOSITIONOUTPUT_MEMBER_POSITION_PROPERTIES: ::aws_smithy_schema::
     "PositionProperties",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &GETDEVICEPOSITIONOUTPUT_MEMBER_POSITION_PROPERTIES_KEY,
     &GETDEVICEPOSITIONOUTPUT_MEMBER_POSITION_PROPERTIES_VALUE,

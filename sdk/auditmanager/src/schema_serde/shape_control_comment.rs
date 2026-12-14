@@ -8,7 +8,8 @@ static CONTROLCOMMENT_MEMBER_AUTHOR_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "authorName",
     0,
-);
+)
+.with_sensitive();
 static CONTROLCOMMENT_MEMBER_COMMENT_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#ControlComment$commentBody",
@@ -18,7 +19,8 @@ static CONTROLCOMMENT_MEMBER_COMMENT_BODY: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "commentBody",
     1,
-);
+)
+.with_sensitive();
 static CONTROLCOMMENT_MEMBER_POSTED_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#ControlComment$postedDate",

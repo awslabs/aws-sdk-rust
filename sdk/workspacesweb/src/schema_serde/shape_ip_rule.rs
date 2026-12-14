@@ -4,13 +4,15 @@ static IPRULE_MEMBER_IP_RANGE: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "ipRange",
     0,
-);
+)
+.with_sensitive();
 static IPRULE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workspacesweb#IpRule$description", "com.amazonaws.workspacesweb", "IpRule"),
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static IPRULE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workspacesweb#IpRule", "com.amazonaws.workspacesweb", "IpRule"),
     ::aws_smithy_schema::ShapeType::Structure,

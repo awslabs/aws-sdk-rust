@@ -8,7 +8,8 @@ static EVENTRESUMEREASON_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Payload",
     0,
-);
+)
+.with_sensitive();
 static EVENTRESUMEREASON_MEMBER_TRUNCATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#EventResumeReason$Truncated",

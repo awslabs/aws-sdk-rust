@@ -38,7 +38,8 @@ static SECRETVALUEENTRY_MEMBER_SECRET_BINARY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Blob,
     "SecretBinary",
     3,
-);
+)
+.with_sensitive();
 static SECRETVALUEENTRY_MEMBER_SECRET_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.secretsmanager#SecretValueEntry$SecretString",
@@ -48,7 +49,8 @@ static SECRETVALUEENTRY_MEMBER_SECRET_STRING: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "SecretString",
     4,
-);
+)
+.with_sensitive();
 static SECRETVALUEENTRY_MEMBER_VERSION_STAGES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.secretsmanager#SecretVersionStagesType$member",

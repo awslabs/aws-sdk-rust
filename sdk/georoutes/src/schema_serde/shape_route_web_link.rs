@@ -8,7 +8,8 @@ static ROUTEWEBLINK_MEMBER_ANCHOR_TEXT: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "AnchorText",
     0,
-);
+)
+.with_sensitive();
 static ROUTEWEBLINK_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteWebLink$Description",
@@ -18,7 +19,8 @@ static ROUTEWEBLINK_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     1,
-);
+)
+.with_sensitive();
 static ROUTEWEBLINK_MEMBER_DEVICE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteWebLink$DeviceType",
@@ -28,13 +30,15 @@ static ROUTEWEBLINK_MEMBER_DEVICE_TYPE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "DeviceType",
     2,
-);
+)
+.with_sensitive();
 static ROUTEWEBLINK_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteWebLink$Url", "com.amazonaws.georoutes", "RouteWebLink"),
     ::aws_smithy_schema::ShapeType::String,
     "Url",
     3,
-);
+)
+.with_sensitive();
 static ROUTEWEBLINK_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteWebLink", "com.amazonaws.georoutes", "RouteWebLink"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -69,7 +69,8 @@ static PUTCOMPLIANCEINQUIRYFEEDBACKINPUT_MEMBER_COMMENT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "comment",
     5,
-);
+)
+.with_sensitive();
 static PUTCOMPLIANCEINQUIRYFEEDBACKINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.artifact.synthetic#PutComplianceInquiryFeedbackInput$clientToken",

@@ -28,7 +28,8 @@ static CHANNELDATA_MEMBER_CHANNEL_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "channelName",
     2,
-);
+)
+.with_sensitive();
 static CHANNELDATA_MEMBER_CHANNEL_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace#ChannelData$channelDescription",
@@ -38,7 +39,8 @@ static CHANNELDATA_MEMBER_CHANNEL_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "channelDescription",
     3,
-);
+)
+.with_sensitive();
 static CHANNELDATA_MEMBER_CREATE_DATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace#ChannelData$createDateTime",

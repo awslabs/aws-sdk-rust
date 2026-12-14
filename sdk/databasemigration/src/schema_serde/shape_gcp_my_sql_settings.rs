@@ -78,7 +78,8 @@ static GCPMYSQLSETTINGS_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     7,
-);
+)
+.with_sensitive();
 static GCPMYSQLSETTINGS_MEMBER_PORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#GcpMySQLSettings$Port",

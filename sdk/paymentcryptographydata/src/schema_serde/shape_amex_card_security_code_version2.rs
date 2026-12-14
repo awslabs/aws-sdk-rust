@@ -8,7 +8,8 @@ static AMEXCARDSECURITYCODEVERSION2_MEMBER_CARD_EXPIRY_DATE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "CardExpiryDate",
     0,
-);
+)
+.with_sensitive();
 static AMEXCARDSECURITYCODEVERSION2_MEMBER_SERVICE_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#AmexCardSecurityCodeVersion2$ServiceCode",
@@ -18,7 +19,8 @@ static AMEXCARDSECURITYCODEVERSION2_MEMBER_SERVICE_CODE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "ServiceCode",
     1,
-);
+)
+.with_sensitive();
 static AMEXCARDSECURITYCODEVERSION2_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#AmexCardSecurityCodeVersion2",

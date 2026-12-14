@@ -14,7 +14,8 @@ static MESSAGE_MEMBER_CONTENT_MEMBER: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Union,
     "member",
     0,
-);
+)
+.with_sensitive();
 static MESSAGE_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagent#Message$content", "com.amazonaws.bedrockagent", "Message"),
     ::aws_smithy_schema::ShapeType::List,

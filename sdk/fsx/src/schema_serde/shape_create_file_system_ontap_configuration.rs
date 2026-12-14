@@ -51,7 +51,8 @@ static CREATEFILESYSTEMONTAPCONFIGURATION_MEMBER_FSX_ADMIN_PASSWORD: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "FsxAdminPassword",
     4,
-);
+)
+.with_sensitive();
 static CREATEFILESYSTEMONTAPCONFIGURATION_MEMBER_DISK_IOPS_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

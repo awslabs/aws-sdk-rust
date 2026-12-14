@@ -8,7 +8,8 @@ static STRUCTUREDDATAPAYLOAD_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Union,
     "source",
     0,
-);
+)
+.with_sensitive();
 static STRUCTUREDDATAPAYLOAD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.opensearchmemory#StructuredDataPayload",

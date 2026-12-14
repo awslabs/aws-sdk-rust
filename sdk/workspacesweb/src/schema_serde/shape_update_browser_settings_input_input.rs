@@ -19,7 +19,8 @@ static UPDATEBROWSERSETTINGSINPUT_MEMBER_BROWSER_POLICY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "browserPolicy",
     1,
-);
+)
+.with_sensitive();
 static UPDATEBROWSERSETTINGSINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#UpdateBrowserSettingsInput$clientToken",

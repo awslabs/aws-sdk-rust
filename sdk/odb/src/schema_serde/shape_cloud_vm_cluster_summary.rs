@@ -411,7 +411,8 @@ static CLOUDVMCLUSTERSUMMARY_MEMBER_SSH_PUBLIC_KEYS_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CLOUDVMCLUSTERSUMMARY_MEMBER_SSH_PUBLIC_KEYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.odb#CloudVmClusterSummary$sshPublicKeys",

@@ -42,7 +42,8 @@ static GETTILEINPUT_MEMBER_Z: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     "Z",
     2,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETTILEINPUT_MEMBER_X: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetTileInput$X",
@@ -53,7 +54,8 @@ static GETTILEINPUT_MEMBER_X: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     "X",
     3,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETTILEINPUT_MEMBER_Y: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetTileInput$Y",
@@ -64,7 +66,8 @@ static GETTILEINPUT_MEMBER_Y: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     "Y",
     4,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETTILEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetTileInput$Key",
@@ -75,7 +78,8 @@ static GETTILEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "Key",
     5,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static GETTILEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetTileInput",

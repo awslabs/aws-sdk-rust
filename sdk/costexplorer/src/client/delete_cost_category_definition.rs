@@ -6,7 +6,7 @@ impl super::Client {
     ///   - [`cost_category_arn(impl Into<String>)`](crate::operation::delete_cost_category_definition::builders::DeleteCostCategoryDefinitionFluentBuilder::cost_category_arn) / [`set_cost_category_arn(Option<String>)`](crate::operation::delete_cost_category_definition::builders::DeleteCostCategoryDefinitionFluentBuilder::set_cost_category_arn):<br>required: **true**<br><p>The unique identifier for your cost category.</p><br>
     /// - On success, responds with [`DeleteCostCategoryDefinitionOutput`](crate::operation::delete_cost_category_definition::DeleteCostCategoryDefinitionOutput) with field(s):
     ///   - [`cost_category_arn(Option<String>)`](crate::operation::delete_cost_category_definition::DeleteCostCategoryDefinitionOutput::cost_category_arn): <p>The unique identifier for your cost category.</p>
-    ///   - [`effective_end(Option<String>)`](crate::operation::delete_cost_category_definition::DeleteCostCategoryDefinitionOutput::effective_end): <p>The effective end date of the cost category as a result of deleting it. No costs after this date is categorized by the deleted cost category.</p>
+    ///   - [`effective_end(Option<String>)`](crate::operation::delete_cost_category_definition::DeleteCostCategoryDefinitionOutput::effective_end): <p>The effective end date of the cost category after you delete it. The deleted cost category doesn't categorize costs after this date.</p>
     /// - On failure, responds with [`SdkError<DeleteCostCategoryDefinitionError>`](crate::operation::delete_cost_category_definition::DeleteCostCategoryDefinitionError)
     pub fn delete_cost_category_definition(
         &self,

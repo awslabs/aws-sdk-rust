@@ -8,7 +8,8 @@ static ROUTINGCLASSIFIERTRACE_MEMBER_INVOCATIONINPUT: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Structure,
     "invocationInput",
     0,
-);
+)
+.with_sensitive();
 static ROUTINGCLASSIFIERTRACE_MEMBER_OBSERVATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RoutingClassifierTrace$observation",
@@ -18,7 +19,8 @@ static ROUTINGCLASSIFIERTRACE_MEMBER_OBSERVATION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "observation",
     1,
-);
+)
+.with_sensitive();
 static ROUTINGCLASSIFIERTRACE_MEMBER_MODELINVOCATIONINPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RoutingClassifierTrace$modelInvocationInput",
@@ -28,7 +30,8 @@ static ROUTINGCLASSIFIERTRACE_MEMBER_MODELINVOCATIONINPUT: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Structure,
     "modelInvocationInput",
     2,
-);
+)
+.with_sensitive();
 static ROUTINGCLASSIFIERTRACE_MEMBER_MODELINVOCATIONOUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RoutingClassifierTrace$modelInvocationOutput",
@@ -38,7 +41,8 @@ static ROUTINGCLASSIFIERTRACE_MEMBER_MODELINVOCATIONOUTPUT: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Structure,
     "modelInvocationOutput",
     3,
-);
+)
+.with_sensitive();
 static ROUTINGCLASSIFIERTRACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RoutingClassifierTrace",

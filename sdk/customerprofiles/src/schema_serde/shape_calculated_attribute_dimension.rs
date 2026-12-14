@@ -38,7 +38,8 @@ static CALCULATEDATTRIBUTEDIMENSION_MEMBER_CONDITION_OVERRIDES: ::aws_smithy_sch
     "ConditionOverrides",
     2,
 )
-.with_json_name("ConditionOverrides");
+.with_json_name("ConditionOverrides")
+.with_sensitive();
 static CALCULATEDATTRIBUTEDIMENSION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CalculatedAttributeDimension",

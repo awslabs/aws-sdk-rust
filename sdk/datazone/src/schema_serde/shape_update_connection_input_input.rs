@@ -47,7 +47,8 @@ static UPDATECONNECTIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static UPDATECONNECTIONINPUT_MEMBER_AWS_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateConnectionInput$awsLocation",

@@ -51,7 +51,8 @@ static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     4,
-);
+)
+.with_sensitive();
 static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#CreateOAuthClientApplicationInput$ClientSecret",
@@ -61,7 +62,8 @@ static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     5,
-);
+)
+.with_sensitive();
 static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_O_AUTH_TOKEN_ENDPOINT_URL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -72,7 +74,8 @@ static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_O_AUTH_TOKEN_ENDPOINT_URL: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "OAuthTokenEndpointUrl",
         6,
-    );
+    )
+    .with_sensitive();
 static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_O_AUTH_AUTHORIZATION_ENDPOINT_URL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -83,7 +86,8 @@ static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_O_AUTH_AUTHORIZATION_ENDPOINT_UR
         ::aws_smithy_schema::ShapeType::String,
         "OAuthAuthorizationEndpointUrl",
         7,
-    );
+    )
+    .with_sensitive();
 static CREATEOAUTHCLIENTAPPLICATIONINPUT_MEMBER_O_AUTH_SCOPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#CreateOAuthClientApplicationInput$OAuthScopes",

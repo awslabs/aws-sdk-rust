@@ -8,7 +8,8 @@ static ROUTEDRIVERSCHEDULEINTERVAL_MEMBER_DRIVE_DURATION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Long,
     "DriveDuration",
     0,
-);
+)
+.with_sensitive();
 static ROUTEDRIVERSCHEDULEINTERVAL_MEMBER_REST_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteDriverScheduleInterval$RestDuration",
@@ -18,7 +19,8 @@ static ROUTEDRIVERSCHEDULEINTERVAL_MEMBER_REST_DURATION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Long,
     "RestDuration",
     1,
-);
+)
+.with_sensitive();
 static ROUTEDRIVERSCHEDULEINTERVAL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteDriverScheduleInterval",

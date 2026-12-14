@@ -64,7 +64,8 @@ static LISTPIPESINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = 
     "NextToken",
     5,
 )
-.with_http_query("NextToken");
+.with_http_query("NextToken")
+.with_sensitive();
 static LISTPIPESINPUT_MEMBER_LIMIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes.synthetic#ListPipesInput$Limit",

@@ -80,6 +80,7 @@ static UPDATEHARNESSINPUT_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Sch
     "environmentVariables",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEHARNESSINPUT_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &UPDATEHARNESSINPUT_MEMBER_ENVIRONMENT_VARIABLES_VALUE,

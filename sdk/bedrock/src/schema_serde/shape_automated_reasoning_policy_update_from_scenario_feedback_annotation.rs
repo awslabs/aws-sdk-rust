@@ -32,7 +32,8 @@ static AUTOMATEDREASONINGPOLICYUPDATEFROMSCENARIOFEEDBACKANNOTATION_MEMBER_SCENA
         ::aws_smithy_schema::ShapeType::String,
         "scenarioExpression",
         1,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYUPDATEFROMSCENARIOFEEDBACKANNOTATION_MEMBER_FEEDBACK: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -43,7 +44,8 @@ static AUTOMATEDREASONINGPOLICYUPDATEFROMSCENARIOFEEDBACKANNOTATION_MEMBER_FEEDB
         ::aws_smithy_schema::ShapeType::String,
         "feedback",
         2,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYUPDATEFROMSCENARIOFEEDBACKANNOTATION_SCHEMA: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_struct(
         ::aws_smithy_schema::ShapeId::from_parts(

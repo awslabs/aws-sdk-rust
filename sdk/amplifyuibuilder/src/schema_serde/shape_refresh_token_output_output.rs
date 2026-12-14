@@ -8,7 +8,8 @@ static REFRESHTOKENOUTPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     0,
-);
+)
+.with_sensitive();
 static REFRESHTOKENOUTPUT_MEMBER_EXPIRES_IN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifyuibuilder.synthetic#RefreshTokenOutput$expiresIn",

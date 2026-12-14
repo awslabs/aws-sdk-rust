@@ -32,7 +32,8 @@ static SITE_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::Structure,
     "Location",
     4,
-);
+)
+.with_sensitive();
 static SITE_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.networkmanager#Site$CreatedAt", "com.amazonaws.networkmanager", "Site"),
     ::aws_smithy_schema::ShapeType::Timestamp,

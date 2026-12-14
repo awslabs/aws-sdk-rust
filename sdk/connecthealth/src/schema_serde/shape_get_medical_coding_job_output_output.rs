@@ -60,7 +60,8 @@ static GETMEDICALCODINGJOBOUTPUT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "text",
     5,
-);
+)
+.with_sensitive();
 static GETMEDICALCODINGJOBOUTPUT_MEMBER_PATIENT_CONTEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth.synthetic#GetMedicalCodingJobOutput$patientContext",

@@ -8,7 +8,8 @@ static THROTTLINGEXCEPTION_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "message",
     0,
-);
+)
+.with_sensitive();
 static THROTTLINGEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#ThrottlingException", "com.amazonaws.proton", "ThrottlingException"),
     ::aws_smithy_schema::ShapeType::Structure,

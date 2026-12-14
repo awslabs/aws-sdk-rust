@@ -8,7 +8,8 @@ static ATTRIBUTEVALUE_MEMBER_BOOLEAN: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Boolean,
     "boolean",
     0,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_ENTITYIDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#AttributeValue$entityIdentifier",
@@ -28,7 +29,8 @@ static ATTRIBUTEVALUE_MEMBER_LONG: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Long,
     "long",
     2,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#AttributeValue$string",
@@ -38,7 +40,8 @@ static ATTRIBUTEVALUE_MEMBER_STRING: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "string",
     3,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_SET_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#SetAttribute$member",
@@ -100,7 +103,8 @@ static ATTRIBUTEVALUE_MEMBER_IPADDR: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "ipaddr",
     6,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_DECIMAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#AttributeValue$decimal",
@@ -110,7 +114,8 @@ static ATTRIBUTEVALUE_MEMBER_DECIMAL: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "decimal",
     7,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_DATETIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#AttributeValue$datetime",
@@ -120,7 +125,8 @@ static ATTRIBUTEVALUE_MEMBER_DATETIME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "datetime",
     8,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#AttributeValue$duration",
@@ -130,7 +136,8 @@ static ATTRIBUTEVALUE_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "duration",
     9,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#AttributeValue",

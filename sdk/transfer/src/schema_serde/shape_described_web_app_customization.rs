@@ -38,7 +38,8 @@ static DESCRIBEDWEBAPPCUSTOMIZATION_MEMBER_LOGO_FILE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Blob,
     "LogoFile",
     3,
-);
+)
+.with_sensitive();
 static DESCRIBEDWEBAPPCUSTOMIZATION_MEMBER_FAVICON_FILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer#DescribedWebAppCustomization$FaviconFile",
@@ -48,7 +49,8 @@ static DESCRIBEDWEBAPPCUSTOMIZATION_MEMBER_FAVICON_FILE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Blob,
     "FaviconFile",
     4,
-);
+)
+.with_sensitive();
 static DESCRIBEDWEBAPPCUSTOMIZATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer#DescribedWebAppCustomization",

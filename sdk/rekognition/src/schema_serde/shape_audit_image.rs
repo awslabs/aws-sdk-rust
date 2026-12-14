@@ -4,7 +4,8 @@ static AUDITIMAGE_MEMBER_BYTES: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Blob,
     "Bytes",
     0,
-);
+)
+.with_sensitive();
 static AUDITIMAGE_MEMBER_S3_OBJECT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.rekognition#AuditImage$S3Object", "com.amazonaws.rekognition", "AuditImage"),
     ::aws_smithy_schema::ShapeType::Structure,

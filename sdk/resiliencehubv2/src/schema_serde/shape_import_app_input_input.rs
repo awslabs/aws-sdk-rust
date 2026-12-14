@@ -82,6 +82,7 @@ static IMPORTAPPINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_
     "tags",
     5,
 )
+.with_sensitive()
 .with_map_members(&IMPORTAPPINPUT_MEMBER_TAGS_KEY, &IMPORTAPPINPUT_MEMBER_TAGS_VALUE);
 static IMPORTAPPINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

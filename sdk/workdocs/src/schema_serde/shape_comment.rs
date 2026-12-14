@@ -22,7 +22,8 @@ static COMMENT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Text",
     3,
-);
+)
+.with_sensitive();
 static COMMENT_MEMBER_CONTRIBUTOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workdocs#Comment$Contributor", "com.amazonaws.workdocs", "Comment"),
     ::aws_smithy_schema::ShapeType::Structure,

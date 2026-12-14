@@ -48,7 +48,8 @@ static CREATEPARTNERSHIPOUTPUT_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "email",
     4,
-);
+)
+.with_sensitive();
 static CREATEPARTNERSHIPOUTPUT_MEMBER_PHONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.b2bi.synthetic#CreatePartnershipOutput$phone",
@@ -58,7 +59,8 @@ static CREATEPARTNERSHIPOUTPUT_MEMBER_PHONE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "phone",
     5,
-);
+)
+.with_sensitive();
 static CREATEPARTNERSHIPOUTPUT_MEMBER_CAPABILITIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.b2bi#PartnershipCapabilities$member",

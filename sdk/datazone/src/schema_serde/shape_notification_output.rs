@@ -48,7 +48,8 @@ static NOTIFICATIONOUTPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "title",
     4,
-);
+)
+.with_sensitive();
 static NOTIFICATIONOUTPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#NotificationOutput$message",
@@ -58,7 +59,8 @@ static NOTIFICATIONOUTPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "message",
     5,
-);
+)
+.with_sensitive();
 static NOTIFICATIONOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#NotificationOutput$status",
@@ -78,7 +80,8 @@ static NOTIFICATIONOUTPUT_MEMBER_ACTION_LINK: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "actionLink",
     7,
-);
+)
+.with_sensitive();
 static NOTIFICATIONOUTPUT_MEMBER_CREATION_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#NotificationOutput$creationTimestamp",

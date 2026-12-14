@@ -8,7 +8,8 @@ static REFRESHTOKENREQUESTBODY_MEMBER_TOKEN: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "token",
     0,
-);
+)
+.with_sensitive();
 static REFRESHTOKENREQUESTBODY_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifyuibuilder#RefreshTokenRequestBody$clientId",
@@ -18,7 +19,8 @@ static REFRESHTOKENREQUESTBODY_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "clientId",
     1,
-);
+)
+.with_sensitive();
 static REFRESHTOKENREQUESTBODY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifyuibuilder#RefreshTokenRequestBody",

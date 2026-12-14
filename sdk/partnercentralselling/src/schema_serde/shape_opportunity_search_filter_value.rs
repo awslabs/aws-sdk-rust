@@ -8,7 +8,8 @@ static OPPORTUNITYSEARCHFILTERVALUE_MEMBER_STRINGVALUE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "StringValue",
     0,
-);
+)
+.with_sensitive();
 static OPPORTUNITYSEARCHFILTERVALUE_MEMBER_STRINGLISTVALUE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#OpportunitySearchFilterValues$member",
@@ -18,7 +19,8 @@ static OPPORTUNITYSEARCHFILTERVALUE_MEMBER_STRINGLISTVALUE_MEMBER: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static OPPORTUNITYSEARCHFILTERVALUE_MEMBER_STRINGLISTVALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#OpportunitySearchFilterValue$StringListValue",

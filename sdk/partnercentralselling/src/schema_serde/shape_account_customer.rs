@@ -18,7 +18,8 @@ static ACCOUNTCUSTOMER_MEMBER_COMPANY_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "CompanyName",
     1,
-);
+)
+.with_sensitive();
 static ACCOUNTCUSTOMER_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AccountCustomer$WebsiteUrl",
@@ -28,7 +29,8 @@ static ACCOUNTCUSTOMER_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "WebsiteUrl",
     2,
-);
+)
+.with_sensitive();
 static ACCOUNTCUSTOMER_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AccountCustomer$CountryCode",
@@ -38,7 +40,8 @@ static ACCOUNTCUSTOMER_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "CountryCode",
     3,
-);
+)
+.with_sensitive();
 static ACCOUNTCUSTOMER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AccountCustomer",

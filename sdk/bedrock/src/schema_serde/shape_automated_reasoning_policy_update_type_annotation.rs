@@ -8,7 +8,8 @@ static AUTOMATEDREASONINGPOLICYUPDATETYPEANNOTATION_MEMBER_NAME: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYUPDATETYPEANNOTATION_MEMBER_NEW_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyUpdateTypeAnnotation$newName",
@@ -18,7 +19,8 @@ static AUTOMATEDREASONINGPOLICYUPDATETYPEANNOTATION_MEMBER_NEW_NAME: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "newName",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYUPDATETYPEANNOTATION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +31,8 @@ static AUTOMATEDREASONINGPOLICYUPDATETYPEANNOTATION_MEMBER_DESCRIPTION: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "description",
         2,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYUPDATETYPEANNOTATION_MEMBER_VALUES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

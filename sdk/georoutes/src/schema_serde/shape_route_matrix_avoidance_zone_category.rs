@@ -8,7 +8,8 @@ static ROUTEMATRIXAVOIDANCEZONECATEGORY_MEMBER_CATEGORY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "Category",
     0,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEZONECATEGORY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceZoneCategory",

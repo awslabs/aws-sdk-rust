@@ -8,13 +8,15 @@ static EXTERNALID_MEMBER_ISSUER: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Issuer",
     0,
-);
+)
+.with_sensitive();
 static EXTERNALID_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#ExternalId$Id", "com.amazonaws.identitystore", "ExternalId"),
     ::aws_smithy_schema::ShapeType::String,
     "Id",
     1,
-);
+)
+.with_sensitive();
 static EXTERNALID_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#ExternalId", "com.amazonaws.identitystore", "ExternalId"),
     ::aws_smithy_schema::ShapeType::Structure,

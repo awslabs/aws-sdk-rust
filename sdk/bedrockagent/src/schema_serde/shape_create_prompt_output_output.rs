@@ -48,7 +48,8 @@ static CREATEPROMPTOUTPUT_MEMBER_VARIANTS_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEPROMPTOUTPUT_MEMBER_VARIANTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#CreatePromptOutput$variants",
@@ -59,6 +60,7 @@ static CREATEPROMPTOUTPUT_MEMBER_VARIANTS: ::aws_smithy_schema::Schema<'static> 
     "variants",
     4,
 )
+.with_sensitive()
 .with_list_member(&CREATEPROMPTOUTPUT_MEMBER_VARIANTS_MEMBER);
 static CREATEPROMPTOUTPUT_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

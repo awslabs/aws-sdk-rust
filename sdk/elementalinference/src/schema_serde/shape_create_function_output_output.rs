@@ -28,7 +28,8 @@ static CREATEFUNCTIONOUTPUT_MEMBER_REQUEST_EXPRESSION: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "requestExpression",
     2,
-);
+)
+.with_sensitive();
 static CREATEFUNCTIONOUTPUT_MEMBER_RESPONSE_EXPRESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.elementalinference.synthetic#CreateFunctionOutput$responseExpression",
@@ -38,7 +39,8 @@ static CREATEFUNCTIONOUTPUT_MEMBER_RESPONSE_EXPRESSION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "responseExpression",
     3,
-);
+)
+.with_sensitive();
 static CREATEFUNCTIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.elementalinference.synthetic#CreateFunctionOutput$description",
@@ -48,7 +50,8 @@ static CREATEFUNCTIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static CREATEFUNCTIONOUTPUT_MEMBER_EVENT_BRIDGE_DELIVERY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.elementalinference.synthetic#CreateFunctionOutput$eventBridgeDelivery",

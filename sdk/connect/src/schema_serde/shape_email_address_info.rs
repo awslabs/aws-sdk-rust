@@ -8,7 +8,8 @@ static EMAILADDRESSINFO_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     0,
-);
+)
+.with_sensitive();
 static EMAILADDRESSINFO_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#EmailAddressInfo$DisplayName",
@@ -18,7 +19,8 @@ static EMAILADDRESSINFO_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     1,
-);
+)
+.with_sensitive();
 static EMAILADDRESSINFO_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#EmailAddressInfo", "com.amazonaws.connect", "EmailAddressInfo"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -18,7 +18,8 @@ static EMBEDDEDCRYPTOWALLET_MEMBER_LINKED_ACCOUNTS_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Union,
     "member",
     0,
-);
+)
+.with_sensitive();
 static EMBEDDEDCRYPTOWALLET_MEMBER_LINKED_ACCOUNTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#EmbeddedCryptoWallet$linkedAccounts",

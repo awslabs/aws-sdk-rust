@@ -8,7 +8,8 @@ static A2AAGENTCARDDESCRIPTOR_MEMBER_DATA: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "data",
     0,
-);
+)
+.with_sensitive();
 static A2AAGENTCARDDESCRIPTOR_MEMBER_DATA_SCHEMA_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#A2aAgentCardDescriptor$dataSchemaVersion",

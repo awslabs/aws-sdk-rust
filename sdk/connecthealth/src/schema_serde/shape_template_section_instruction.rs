@@ -8,7 +8,8 @@ static TEMPLATESECTIONINSTRUCTION_MEMBER_SECTION_HEADER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "sectionHeader",
     0,
-);
+)
+.with_sensitive();
 static TEMPLATESECTIONINSTRUCTION_MEMBER_SECTION_INSTRUCTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#TemplateSectionInstruction$sectionInstruction",
@@ -18,7 +19,8 @@ static TEMPLATESECTIONINSTRUCTION_MEMBER_SECTION_INSTRUCTION: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "sectionInstruction",
     1,
-);
+)
+.with_sensitive();
 static TEMPLATESECTIONINSTRUCTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#TemplateSectionInstruction",

@@ -3,27 +3,27 @@ impl super::Client {
     /// Constructs a fluent builder for the [`GetCodeIssue`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`environment_id(impl Into<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::set_environment_id):<br>required: **true**<br>The environment that owns the issue.<br>
-    ///   - [`issue_id(impl Into<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::issue_id) / [`set_issue_id(Option<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::set_issue_id):<br>required: **true**<br>The unique identifier of the issue to retrieve.<br>
+    ///   - [`environment_id(impl Into<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::set_environment_id):<br>required: **true**<br><p>The identifier of the environment.</p><br>
+    ///   - [`issue_id(impl Into<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::issue_id) / [`set_issue_id(Option<String>)`](crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::set_issue_id):<br>required: **true**<br><p>The identifier of the issue.</p><br>
     /// - On success, responds with [`GetCodeIssueOutput`](crate::operation::get_code_issue::GetCodeIssueOutput) with field(s):
-    ///   - [`issue_id(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::issue_id): The unique identifier of the issue.
-    ///   - [`issue_arn(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::issue_arn): The ARN of the issue.
-    ///   - [`name(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::name): The name of the issue.
-    ///   - [`synopsis(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::synopsis): A free-form synopsis of the issue.
-    ///   - [`severity(Option<IssueSeverity>)`](crate::operation::get_code_issue::GetCodeIssueOutput::severity): Current severity: the FindingSeverity seed at create, overwritten by the authoritative severity that prioritization assigns after validation.
-    ///   - [`confidence(Option<i32>)`](crate::operation::get_code_issue::GetCodeIssueOutput::confidence): The likelihood that this issue is a true positive, expressed as a percentage (0-100).
-    ///   - [`severity_reasoning(Option<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::severity_reasoning): The justification for the current severity. Always leads with a customer-facing basis clause synthesized from how the severity was determined (e.g. "Severity from finding.", "Severity from Continuum system."); when prioritization has run, its own reasoning follows. Issues created before the basis clause was introduced return their original reasoning without it.
-    ///   - [`summary(Option<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::summary): The remediation completion summary, when the green stage has run.
-    ///   - [`finding_ids(Vec::<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::finding_ids): The findings that motivated this issue. Bare identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized to read finding detail; call GetCodeFinding for that. Every referenced finding is included regardless of origin (both CustomerUploaded and ContinuumScanner).
-    ///   - [`status(IssueStatus)`](crate::operation::get_code_issue::GetCodeIssueOutput::status): The current lifecycle status of the issue.
-    ///   - [`phase(Option<IssuePhase>)`](crate::operation::get_code_issue::GetCodeIssueOutput::phase): The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known.
-    ///   - [`status_reason(Option<IssueStatusReason>)`](crate::operation::get_code_issue::GetCodeIssueOutput::status_reason): Why the issue failed. Present only when status is FAILED.
-    ///   - [`status_message(Option<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::status_message): Customer-facing explanation of statusReason. Present only when status is FAILED.
-    ///   - [`status_updated_at(DateTime)`](crate::operation::get_code_issue::GetCodeIssueOutput::status_updated_at): The timestamp when the status or phase last changed.
-    ///   - [`created_at(DateTime)`](crate::operation::get_code_issue::GetCodeIssueOutput::created_at): The timestamp when the issue was created.
-    ///   - [`updated_at(Option<DateTime>)`](crate::operation::get_code_issue::GetCodeIssueOutput::updated_at): The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt.
-    ///   - [`evidence_availability(Option<IssueEvidenceAvailability>)`](crate::operation::get_code_issue::GetCodeIssueOutput::evidence_availability): Whether the issue has any attached evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time.
-    ///   - [`patch_delivery(Option<IssuePatchDelivery>)`](crate::operation::get_code_issue::GetCodeIssueOutput::patch_delivery): Customer delivery of the issue's patches, summarized from its PATCH artifacts at read time. Absent when no patch has a destination delivery.
+    ///   - [`issue_id(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::issue_id): <p>The identifier of the issue.</p>
+    ///   - [`issue_arn(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::issue_arn): <p>The Amazon Resource Name (ARN) of the issue.</p>
+    ///   - [`name(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::name): <p>The name of the resource.</p>
+    ///   - [`synopsis(String)`](crate::operation::get_code_issue::GetCodeIssueOutput::synopsis): <p>The synopsis.</p>
+    ///   - [`severity(Option<IssueSeverity>)`](crate::operation::get_code_issue::GetCodeIssueOutput::severity): <p>The severity.</p>
+    ///   - [`confidence(Option<i32>)`](crate::operation::get_code_issue::GetCodeIssueOutput::confidence): <p>The confidence.</p>
+    ///   - [`severity_reasoning(Option<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::severity_reasoning): <p>The severity Reasoning.</p>
+    ///   - [`summary(Option<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::summary): <p>The summary.</p>
+    ///   - [`finding_ids(Vec::<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::finding_ids): <p>The finding Ids.</p>
+    ///   - [`status(IssueStatus)`](crate::operation::get_code_issue::GetCodeIssueOutput::status): <p>The current status of the resource.</p>
+    ///   - [`phase(Option<IssuePhase>)`](crate::operation::get_code_issue::GetCodeIssueOutput::phase): <p>The phase.</p>
+    ///   - [`status_reason(Option<IssueStatusReason>)`](crate::operation::get_code_issue::GetCodeIssueOutput::status_reason): <p>The status Reason.</p>
+    ///   - [`status_message(Option<String>)`](crate::operation::get_code_issue::GetCodeIssueOutput::status_message): <p>The status Message.</p>
+    ///   - [`status_updated_at(DateTime)`](crate::operation::get_code_issue::GetCodeIssueOutput::status_updated_at): <p>The status Updated At.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::get_code_issue::GetCodeIssueOutput::created_at): <p>The timestamp when the resource was created.</p>
+    ///   - [`updated_at(Option<DateTime>)`](crate::operation::get_code_issue::GetCodeIssueOutput::updated_at): <p>The timestamp when the resource was last updated.</p>
+    ///   - [`evidence_availability(Option<IssueEvidenceAvailability>)`](crate::operation::get_code_issue::GetCodeIssueOutput::evidence_availability): <p>The evidence Availability.</p>
+    ///   - [`patch_delivery(Option<IssuePatchDelivery>)`](crate::operation::get_code_issue::GetCodeIssueOutput::patch_delivery): <p>The patch Delivery.</p>
     /// - On failure, responds with [`SdkError<GetCodeIssueError>`](crate::operation::get_code_issue::GetCodeIssueError)
     pub fn get_code_issue(&self) -> crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder {
         crate::operation::get_code_issue::builders::GetCodeIssueFluentBuilder::new(self.handle.clone())

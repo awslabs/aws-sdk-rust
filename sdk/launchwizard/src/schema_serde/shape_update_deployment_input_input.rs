@@ -39,6 +39,7 @@ static UPDATEDEPLOYMENTINPUT_MEMBER_SPECIFICATIONS: ::aws_smithy_schema::Schema<
     "specifications",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEDEPLOYMENTINPUT_MEMBER_SPECIFICATIONS_KEY,
     &UPDATEDEPLOYMENTINPUT_MEMBER_SPECIFICATIONS_VALUE,

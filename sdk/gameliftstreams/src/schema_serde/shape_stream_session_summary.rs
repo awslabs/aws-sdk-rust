@@ -108,7 +108,8 @@ static STREAMSESSIONSUMMARY_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "RoleArn",
     10,
-);
+)
+.with_sensitive();
 static STREAMSESSIONSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.gameliftstreams#StreamSessionSummary",

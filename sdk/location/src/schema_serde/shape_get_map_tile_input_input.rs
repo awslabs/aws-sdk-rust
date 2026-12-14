@@ -20,7 +20,8 @@ static GETMAPTILEINPUT_MEMBER_Z: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "Z",
     1,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETMAPTILEINPUT_MEMBER_X: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetMapTileInput$X",
@@ -31,7 +32,8 @@ static GETMAPTILEINPUT_MEMBER_X: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "X",
     2,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETMAPTILEINPUT_MEMBER_Y: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetMapTileInput$Y",
@@ -42,7 +44,8 @@ static GETMAPTILEINPUT_MEMBER_Y: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "Y",
     3,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETMAPTILEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetMapTileInput$Key",
@@ -53,7 +56,8 @@ static GETMAPTILEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Key",
     4,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static GETMAPTILEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetMapTileInput",

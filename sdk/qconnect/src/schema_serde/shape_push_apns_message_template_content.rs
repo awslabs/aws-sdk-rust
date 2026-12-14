@@ -8,7 +8,8 @@ static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_TITLE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "title",
     0,
-);
+)
+.with_sensitive();
 static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushAPNSMessageTemplateContent$body",
@@ -38,7 +39,8 @@ static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_SOUND: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "sound",
     3,
-);
+)
+.with_sensitive();
 static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushAPNSMessageTemplateContent$url",
@@ -48,7 +50,8 @@ static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_URL: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "url",
     4,
-);
+)
+.with_sensitive();
 static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_MEDIA_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushAPNSMessageTemplateContent$mediaUrl",
@@ -58,7 +61,8 @@ static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_MEDIA_URL: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "mediaUrl",
     5,
-);
+)
+.with_sensitive();
 static PUSHAPNSMESSAGETEMPLATECONTENT_MEMBER_RAW_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushAPNSMessageTemplateContent$rawContent",

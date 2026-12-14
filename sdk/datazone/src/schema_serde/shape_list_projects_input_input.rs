@@ -42,7 +42,8 @@ static LISTPROJECTSINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::a
     "name",
     3,
 )
-.with_http_query("name");
+.with_http_query("name")
+.with_sensitive();
 static LISTPROJECTSINPUT_MEMBER_PROJECT_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#ListProjectsInput$projectCategory",

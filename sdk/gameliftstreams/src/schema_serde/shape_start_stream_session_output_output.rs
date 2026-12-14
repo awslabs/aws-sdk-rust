@@ -88,7 +88,8 @@ static STARTSTREAMSESSIONOUTPUT_MEMBER_SIGNAL_REQUEST: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "SignalRequest",
     8,
-);
+)
+.with_sensitive();
 static STARTSTREAMSESSIONOUTPUT_MEMBER_SIGNAL_RESPONSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.gameliftstreams.synthetic#StartStreamSessionOutput$SignalResponse",
@@ -98,7 +99,8 @@ static STARTSTREAMSESSIONOUTPUT_MEMBER_SIGNAL_RESPONSE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "SignalResponse",
     9,
-);
+)
+.with_sensitive();
 static STARTSTREAMSESSIONOUTPUT_MEMBER_CONNECTION_TIMEOUT_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.gameliftstreams.synthetic#StartStreamSessionOutput$ConnectionTimeoutSeconds",
@@ -257,7 +259,8 @@ static STARTSTREAMSESSIONOUTPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "RoleArn",
     21,
-);
+)
+.with_sensitive();
 static STARTSTREAMSESSIONOUTPUT_MEMBER_DISPLAY_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.gameliftstreams.synthetic#StartStreamSessionOutput$DisplayConfiguration",

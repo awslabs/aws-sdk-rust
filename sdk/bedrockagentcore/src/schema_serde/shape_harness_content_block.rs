@@ -8,7 +8,8 @@ static HARNESSCONTENTBLOCK_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "text",
     0,
-);
+)
+.with_sensitive();
 static HARNESSCONTENTBLOCK_MEMBER_TOOLUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HarnessContentBlock$toolUse",
@@ -38,7 +39,8 @@ static HARNESSCONTENTBLOCK_MEMBER_REASONINGCONTENT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Union,
     "reasoningContent",
     3,
-);
+)
+.with_sensitive();
 static HARNESSCONTENTBLOCK_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HarnessContentBlock",

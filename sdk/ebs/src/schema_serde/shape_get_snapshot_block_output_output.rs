@@ -21,7 +21,8 @@ static GETSNAPSHOTBLOCKOUTPUT_MEMBER_BLOCK_DATA: ::aws_smithy_schema::Schema<'st
     1,
 )
 .with_http_payload()
-.with_streaming();
+.with_streaming()
+.with_sensitive();
 static GETSNAPSHOTBLOCKOUTPUT_MEMBER_CHECKSUM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ebs.synthetic#GetSnapshotBlockOutput$Checksum",

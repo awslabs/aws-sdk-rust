@@ -20,7 +20,8 @@ static CREATEOAUTH2TOKENWITHTOKENEXCHANGEINPUT_MEMBER_SUBJECT_TOKEN: ::aws_smith
     "subjectToken",
     1,
 )
-.with_json_name("subject_token");
+.with_json_name("subject_token")
+.with_sensitive();
 static CREATEOAUTH2TOKENWITHTOKENEXCHANGEINPUT_MEMBER_SUBJECT_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -42,7 +43,8 @@ static CREATEOAUTH2TOKENWITHTOKENEXCHANGEINPUT_MEMBER_ASSERTION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "assertion",
     3,
-);
+)
+.with_sensitive();
 static CREATEOAUTH2TOKENWITHTOKENEXCHANGEINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.signin.synthetic#CreateOAuth2TokenWithTokenExchangeInput$clientId",

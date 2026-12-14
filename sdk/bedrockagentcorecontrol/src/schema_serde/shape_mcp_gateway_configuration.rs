@@ -29,7 +29,8 @@ static MCPGATEWAYCONFIGURATION_MEMBER_INSTRUCTIONS: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "instructions",
     1,
-);
+)
+.with_sensitive();
 static MCPGATEWAYCONFIGURATION_MEMBER_SEARCH_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#MCPGatewayConfiguration$searchType",

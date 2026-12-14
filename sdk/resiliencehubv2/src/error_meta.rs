@@ -346,6 +346,77 @@ impl From<crate::operation::create_test::CreateTestError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_test_template::CreateTestTemplateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_test_template::CreateTestTemplateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_test_template::CreateTestTemplateError> for Error {
+    fn from(err: crate::operation::create_test_template::CreateTestTemplateError) -> Self {
+        match err {
+            crate::operation::create_test_template::CreateTestTemplateError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_test_template::CreateTestTemplateError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_test_template::CreateTestTemplateError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_test_template::CreateTestTemplateError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_test_template::CreateTestTemplateError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_test_template::CreateTestTemplateError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_test_template::CreateTestTemplateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_test_template_version::CreateTestTemplateVersionError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_test_template_version::CreateTestTemplateVersionError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_test_template_version::CreateTestTemplateVersionError> for Error {
+    fn from(err: crate::operation::create_test_template_version::CreateTestTemplateVersionError) -> Self {
+        match err {
+            crate::operation::create_test_template_version::CreateTestTemplateVersionError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_test_template_version::CreateTestTemplateVersionError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_test_template_version::CreateTestTemplateVersionError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_test_template_version::CreateTestTemplateVersionError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_test_template_version::CreateTestTemplateVersionError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::create_test_template_version::CreateTestTemplateVersionError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_test_template_version::CreateTestTemplateVersionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_user_journey::CreateUserJourneyError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -639,6 +710,35 @@ impl From<crate::operation::delete_test_sources::DeleteTestSourcesError> for Err
             }
             crate::operation::delete_test_sources::DeleteTestSourcesError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::delete_test_sources::DeleteTestSourcesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_test_template::DeleteTestTemplateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_test_template::DeleteTestTemplateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_test_template::DeleteTestTemplateError> for Error {
+    fn from(err: crate::operation::delete_test_template::DeleteTestTemplateError) -> Self {
+        match err {
+            crate::operation::delete_test_template::DeleteTestTemplateError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_test_template::DeleteTestTemplateError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_test_template::DeleteTestTemplateError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_test_template::DeleteTestTemplateError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_test_template::DeleteTestTemplateError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_test_template::DeleteTestTemplateError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_test_template::DeleteTestTemplateError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1773,6 +1873,45 @@ impl From<crate::operation::list_test_templates::ListTestTemplatesError> for Err
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_test_template_versions::ListTestTemplateVersionsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_test_template_versions::ListTestTemplateVersionsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_test_template_versions::ListTestTemplateVersionsError> for Error {
+    fn from(err: crate::operation::list_test_template_versions::ListTestTemplateVersionsError) -> Self {
+        match err {
+            crate::operation::list_test_template_versions::ListTestTemplateVersionsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_test_template_versions::ListTestTemplateVersionsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_test_template_versions::ListTestTemplateVersionsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_test_template_versions::ListTestTemplateVersionsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_test_template_versions::ListTestTemplateVersionsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_test_template_versions::ListTestTemplateVersionsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_user_journeys::ListUserJourneysError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -2271,6 +2410,35 @@ impl From<crate::operation::update_test::UpdateTestError> for Error {
             crate::operation::update_test::UpdateTestError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::update_test::UpdateTestError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::update_test::UpdateTestError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_test_template::UpdateTestTemplateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_test_template::UpdateTestTemplateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_test_template::UpdateTestTemplateError> for Error {
+    fn from(err: crate::operation::update_test_template::UpdateTestTemplateError) -> Self {
+        match err {
+            crate::operation::update_test_template::UpdateTestTemplateError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_test_template::UpdateTestTemplateError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_test_template::UpdateTestTemplateError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_test_template::UpdateTestTemplateError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_test_template::UpdateTestTemplateError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_test_template::UpdateTestTemplateError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_test_template::UpdateTestTemplateError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

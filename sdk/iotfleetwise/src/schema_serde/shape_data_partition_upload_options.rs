@@ -8,7 +8,8 @@ static DATAPARTITIONUPLOADOPTIONS_MEMBER_EXPRESSION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "expression",
     0,
-);
+)
+.with_sensitive();
 static DATAPARTITIONUPLOADOPTIONS_MEMBER_CONDITION_LANGUAGE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotfleetwise#DataPartitionUploadOptions$conditionLanguageVersion",

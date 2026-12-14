@@ -31,7 +31,8 @@ static GETSTYLEDESCRIPTORINPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schem
     "PoliticalView",
     2,
 )
-.with_http_query("political-view");
+.with_http_query("political-view")
+.with_sensitive();
 static GETSTYLEDESCRIPTORINPUT_MEMBER_TERRAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStyleDescriptorInput$Terrain",
@@ -133,7 +134,8 @@ static GETSTYLEDESCRIPTORINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> 
     "Key",
     10,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static GETSTYLEDESCRIPTORINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geomaps.synthetic#GetStyleDescriptorInput",

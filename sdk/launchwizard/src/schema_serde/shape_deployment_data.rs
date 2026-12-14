@@ -99,6 +99,7 @@ static DEPLOYMENTDATA_MEMBER_SPECIFICATIONS: ::aws_smithy_schema::Schema<'static
     "specifications",
     7,
 )
+.with_sensitive()
 .with_map_members(&DEPLOYMENTDATA_MEMBER_SPECIFICATIONS_KEY, &DEPLOYMENTDATA_MEMBER_SPECIFICATIONS_VALUE);
 static DEPLOYMENTDATA_MEMBER_RESOURCE_GROUP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -8,7 +8,8 @@ static SYSTEMENDPOINTATTRIBUTES_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "address",
     0,
-);
+)
+.with_sensitive();
 static SYSTEMENDPOINTATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#SystemEndpointAttributes",

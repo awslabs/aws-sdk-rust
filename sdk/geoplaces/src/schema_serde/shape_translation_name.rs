@@ -8,7 +8,8 @@ static TRANSLATIONNAME_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     0,
-);
+)
+.with_sensitive();
 static TRANSLATIONNAME_MEMBER_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#TranslationName$Language",
@@ -38,7 +39,8 @@ static TRANSLATIONNAME_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Boolean,
     "Primary",
     3,
-);
+)
+.with_sensitive();
 static TRANSLATIONNAME_MEMBER_TRANSLITERATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#TranslationName$Transliterated",
@@ -48,7 +50,8 @@ static TRANSLATIONNAME_MEMBER_TRANSLITERATED: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Boolean,
     "Transliterated",
     4,
-);
+)
+.with_sensitive();
 static TRANSLATIONNAME_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#TranslationName", "com.amazonaws.geoplaces", "TranslationName"),
     ::aws_smithy_schema::ShapeType::Structure,

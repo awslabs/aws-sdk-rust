@@ -8,7 +8,8 @@ static TOPICCALCULATEDFIELD_MEMBER_CALCULATED_FIELD_NAME: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "CalculatedFieldName",
     0,
-);
+)
+.with_sensitive();
 static TOPICCALCULATEDFIELD_MEMBER_CALCULATED_FIELD_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicCalculatedField$CalculatedFieldDescription",
@@ -18,7 +19,8 @@ static TOPICCALCULATEDFIELD_MEMBER_CALCULATED_FIELD_DESCRIPTION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "CalculatedFieldDescription",
     1,
-);
+)
+.with_sensitive();
 static TOPICCALCULATEDFIELD_MEMBER_EXPRESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicCalculatedField$Expression",
@@ -28,13 +30,15 @@ static TOPICCALCULATEDFIELD_MEMBER_EXPRESSION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Expression",
     2,
-);
+)
+.with_sensitive();
 static TOPICCALCULATEDFIELD_MEMBER_CALCULATED_FIELD_SYNONYMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Synonyms$member", "com.amazonaws.quicksight", "Synonyms"),
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static TOPICCALCULATEDFIELD_MEMBER_CALCULATED_FIELD_SYNONYMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicCalculatedField$CalculatedFieldSynonyms",

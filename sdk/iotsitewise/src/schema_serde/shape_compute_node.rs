@@ -49,6 +49,7 @@ static COMPUTENODE_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Schema<'st
     "environmentVariables",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &COMPUTENODE_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &COMPUTENODE_MEMBER_ENVIRONMENT_VARIABLES_VALUE,

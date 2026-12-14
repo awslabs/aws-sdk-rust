@@ -14,7 +14,8 @@ static TRANSCRIPTCRITERIA_MEMBER_SEARCH_TEXT_MEMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static TRANSCRIPTCRITERIA_MEMBER_SEARCH_TEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#TranscriptCriteria$SearchText",

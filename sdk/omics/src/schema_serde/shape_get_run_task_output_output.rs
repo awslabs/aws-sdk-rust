@@ -172,6 +172,26 @@ static GETRUNTASKOUTPUT_MEMBER_UUID: ::aws_smithy_schema::Schema<'static> = ::aw
     "uuid",
     16,
 );
+static GETRUNTASKOUTPUT_MEMBER_NETWORKING_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.omics.synthetic#GetRunTaskOutput$networkingMode",
+        "com.amazonaws.omics.synthetic",
+        "GetRunTaskOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "networkingMode",
+    17,
+);
+static GETRUNTASKOUTPUT_MEMBER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.omics.synthetic#GetRunTaskOutput$configuration",
+        "com.amazonaws.omics.synthetic",
+        "GetRunTaskOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "configuration",
+    18,
+);
 static GETRUNTASKOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.omics.synthetic#GetRunTaskOutput",
@@ -197,6 +217,8 @@ static GETRUNTASKOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &GETRUNTASKOUTPUT_MEMBER_FAILURE_REASON,
         &GETRUNTASKOUTPUT_MEMBER_IMAGE_DETAILS,
         &GETRUNTASKOUTPUT_MEMBER_UUID,
+        &GETRUNTASKOUTPUT_MEMBER_NETWORKING_MODE,
+        &GETRUNTASKOUTPUT_MEMBER_CONFIGURATION,
     ],
 )
 .with_original_name("GetRunTaskResponse");
@@ -264,6 +286,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_ru
         }
         if let Some(ref val) = self.uuid {
             ser.write_string(&GETRUNTASKOUTPUT_MEMBER_UUID, val)?;
+        }
+        if let Some(ref val) = self.networking_mode {
+            ser.write_string(&GETRUNTASKOUTPUT_MEMBER_NETWORKING_MODE, val.as_str())?;
+        }
+        if let Some(ref val) = self.configuration {
+            ser.write_struct(&GETRUNTASKOUTPUT_MEMBER_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -399,6 +427,20 @@ impl crate::operation::get_run_task::builders::GetRunTaskOutputBuilder {
                         deser.read_null()?;
                     } else {
                         self.uuid = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.networking_mode = Some(crate::types::NetworkingMode::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(18) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.configuration = Some(crate::types::ConfigurationDetails::deserialize(deser)?);
                     }
                 }
                 _ => {}

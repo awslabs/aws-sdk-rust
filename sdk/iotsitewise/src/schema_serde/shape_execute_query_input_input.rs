@@ -8,7 +8,8 @@ static EXECUTEQUERYINPUT_MEMBER_QUERY_STATEMENT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "queryStatement",
     0,
-);
+)
+.with_sensitive();
 static EXECUTEQUERYINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#ExecuteQueryInput$nextToken",

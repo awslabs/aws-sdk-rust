@@ -58,7 +58,8 @@ static APPPAYMENTREGISTRATION_MEMBER_LEGAL_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "legalName",
     5,
-);
+)
+.with_sensitive();
 static APPPAYMENTREGISTRATION_MEMBER_DEVELOPER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#AppPaymentRegistration$developerAddress",
@@ -78,7 +79,8 @@ static APPPAYMENTREGISTRATION_MEMBER_TAX_REGISTRATION_NUMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "taxRegistrationNumber",
     7,
-);
+)
+.with_sensitive();
 static APPPAYMENTREGISTRATION_MEMBER_BUSINESS_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#AppPaymentRegistration$businessType",
@@ -98,7 +100,8 @@ static APPPAYMENTREGISTRATION_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "email",
     9,
-);
+)
+.with_sensitive();
 static APPPAYMENTREGISTRATION_MEMBER_SUPPORT_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#AppPaymentRegistration$supportEmail",
@@ -108,7 +111,8 @@ static APPPAYMENTREGISTRATION_MEMBER_SUPPORT_EMAIL: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "supportEmail",
     10,
-);
+)
+.with_sensitive();
 static APPPAYMENTREGISTRATION_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#AppPaymentRegistration$displayName",
@@ -118,7 +122,8 @@ static APPPAYMENTREGISTRATION_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     11,
-);
+)
+.with_sensitive();
 static APPPAYMENTREGISTRATION_MEMBER_SUPPORT_PHONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#AppPaymentRegistration$supportPhone",
@@ -128,7 +133,8 @@ static APPPAYMENTREGISTRATION_MEMBER_SUPPORT_PHONE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "supportPhone",
     12,
-);
+)
+.with_sensitive();
 static APPPAYMENTREGISTRATION_MEMBER_TAX_REGISTRATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#TaxRegistrationList$member",

@@ -69,6 +69,7 @@ static CREATEACCOUNTASSOCIATIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'s
     "Tags",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEACCOUNTASSOCIATIONINPUT_MEMBER_TAGS_KEY,
     &CREATEACCOUNTASSOCIATIONINPUT_MEMBER_TAGS_VALUE,

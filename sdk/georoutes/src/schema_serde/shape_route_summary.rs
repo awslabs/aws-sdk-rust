@@ -4,13 +4,15 @@ static ROUTESUMMARY_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     0,
-);
+)
+.with_sensitive();
 static ROUTESUMMARY_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteSummary$Duration", "com.amazonaws.georoutes", "RouteSummary"),
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     1,
-);
+)
+.with_sensitive();
 static ROUTESUMMARY_MEMBER_TOLLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteSummary$Tolls", "com.amazonaws.georoutes", "RouteSummary"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -41,7 +41,8 @@ static CREATEACTINPUT_MEMBER_TASK: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "task",
     3,
-);
+)
+.with_sensitive();
 static CREATEACTINPUT_MEMBER_TOOL_SPECS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.novaact#ToolSpecs$member", "com.amazonaws.novaact", "ToolSpecs"),
     ::aws_smithy_schema::ShapeType::Structure,

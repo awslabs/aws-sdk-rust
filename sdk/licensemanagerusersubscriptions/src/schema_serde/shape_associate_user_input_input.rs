@@ -69,6 +69,7 @@ static ASSOCIATEUSERINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::
     "Tags",
     4,
 )
+.with_sensitive()
 .with_map_members(&ASSOCIATEUSERINPUT_MEMBER_TAGS_KEY, &ASSOCIATEUSERINPUT_MEMBER_TAGS_VALUE);
 static ASSOCIATEUSERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

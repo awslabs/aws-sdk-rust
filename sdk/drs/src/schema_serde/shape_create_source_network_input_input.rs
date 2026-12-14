@@ -51,6 +51,7 @@ static CREATESOURCENETWORKINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static
     "tags",
     3,
 )
+.with_sensitive()
 .with_map_members(&CREATESOURCENETWORKINPUT_MEMBER_TAGS_KEY, &CREATESOURCENETWORKINPUT_MEMBER_TAGS_VALUE);
 static CREATESOURCENETWORKINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

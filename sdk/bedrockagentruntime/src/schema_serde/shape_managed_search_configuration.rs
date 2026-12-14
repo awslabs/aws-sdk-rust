@@ -18,7 +18,8 @@ static MANAGEDSEARCHCONFIGURATION_MEMBER_FILTER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Union,
     "filter",
     1,
-);
+)
+.with_sensitive();
 static MANAGEDSEARCHCONFIGURATION_MEMBER_RERANKING_MODEL_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ManagedSearchConfiguration$rerankingModelType",

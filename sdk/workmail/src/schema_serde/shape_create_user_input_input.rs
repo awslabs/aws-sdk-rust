@@ -28,7 +28,8 @@ static CREATEUSERINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     2,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#CreateUserInput$Password",
@@ -38,7 +39,8 @@ static CREATEUSERINPUT_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     3,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_ROLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#CreateUserInput$Role",
@@ -58,7 +60,8 @@ static CREATEUSERINPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     5,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#CreateUserInput$LastName",
@@ -68,7 +71,8 @@ static CREATEUSERINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     6,
-);
+)
+.with_sensitive();
 static CREATEUSERINPUT_MEMBER_HIDDEN_FROM_GLOBAL_ADDRESS_LIST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workmail.synthetic#CreateUserInput$HiddenFromGlobalAddressList",

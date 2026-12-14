@@ -89,6 +89,7 @@ static BOTCHANNELASSOCIATION_MEMBER_BOT_CONFIGURATION: ::aws_smithy_schema::Sche
     "botConfiguration",
     6,
 )
+.with_sensitive()
 .with_map_members(
     &BOTCHANNELASSOCIATION_MEMBER_BOT_CONFIGURATION_KEY,
     &BOTCHANNELASSOCIATION_MEMBER_BOT_CONFIGURATION_VALUE,

@@ -25,12 +25,14 @@ static ASSIGNEDTASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_KEY: ::aws_smith
     "key",
     0,
 );
-static ASSIGNEDTASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.deadline#TaskParameters$value", "com.amazonaws.deadline", "TaskParameters"),
-    ::aws_smithy_schema::ShapeType::Union,
-    "value",
-    1,
-);
+static ASSIGNEDTASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_VALUE: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.deadline#TaskParameters$value", "com.amazonaws.deadline", "TaskParameters"),
+        ::aws_smithy_schema::ShapeType::Union,
+        "value",
+        1,
+    )
+    .with_sensitive();
 static ASSIGNEDTASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#AssignedTaskRunSessionActionDefinition$parameters",
@@ -41,6 +43,7 @@ static ASSIGNEDTASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS: ::aws_smithy_sc
     "parameters",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &ASSIGNEDTASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_KEY,
     &ASSIGNEDTASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_VALUE,

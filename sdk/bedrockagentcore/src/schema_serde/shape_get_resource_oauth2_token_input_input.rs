@@ -8,7 +8,8 @@ static GETRESOURCEOAUTH2TOKENINPUT_MEMBER_WORKLOAD_IDENTITY_TOKEN: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "workloadIdentityToken",
     0,
-);
+)
+.with_sensitive();
 static GETRESOURCEOAUTH2TOKENINPUT_MEMBER_RESOURCE_CREDENTIAL_PROVIDER_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -100,7 +101,8 @@ static GETRESOURCEOAUTH2TOKENINPUT_MEMBER_CUSTOM_PARAMETERS_VALUE: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETRESOURCEOAUTH2TOKENINPUT_MEMBER_CUSTOM_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore.synthetic#GetResourceOauth2TokenInput$customParameters",
@@ -124,7 +126,8 @@ static GETRESOURCEOAUTH2TOKENINPUT_MEMBER_CUSTOM_STATE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "customState",
     8,
-);
+)
+.with_sensitive();
 static GETRESOURCEOAUTH2TOKENINPUT_MEMBER_RESOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#ResourcesListType$member",

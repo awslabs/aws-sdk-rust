@@ -82,7 +82,8 @@ static OAUTH2PROPERTIES_MEMBER_O_AUTH2_CREDENTIALS: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "oAuth2Credentials",
     5,
-);
+)
+.with_sensitive();
 static OAUTH2PROPERTIES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#OAuth2Properties", "com.amazonaws.datazone", "OAuth2Properties"),
     ::aws_smithy_schema::ShapeType::Structure,

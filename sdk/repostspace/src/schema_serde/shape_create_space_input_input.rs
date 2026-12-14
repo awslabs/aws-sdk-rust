@@ -8,7 +8,8 @@ static CREATESPACEINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CREATESPACEINPUT_MEMBER_SUBDOMAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace.synthetic#CreateSpaceInput$subdomain",
@@ -38,7 +39,8 @@ static CREATESPACEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static CREATESPACEINPUT_MEMBER_USER_KMS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace.synthetic#CreateSpaceInput$userKMSKey",
@@ -71,6 +73,7 @@ static CREATESPACEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     "tags",
     5,
 )
+.with_sensitive()
 .with_map_members(&CREATESPACEINPUT_MEMBER_TAGS_KEY, &CREATESPACEINPUT_MEMBER_TAGS_VALUE);
 static CREATESPACEINPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

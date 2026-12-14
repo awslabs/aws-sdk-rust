@@ -58,7 +58,8 @@ static CREATECONNECTIONINVITATIONINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     5,
-);
+)
+.with_sensitive();
 static CREATECONNECTIONINVITATIONINPUT_MEMBER_RECEIVER_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount.synthetic#CreateConnectionInvitationInput$ReceiverIdentifier",

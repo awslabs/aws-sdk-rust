@@ -83,6 +83,8 @@ pub struct CreateTrainingJobInput {
     pub mlflow_config: ::std::option::Option<crate::types::MlflowConfig>,
     /// <p>The configuration for the model package.</p>
     pub model_package_config: ::std::option::Option<crate::types::ModelPackageConfig>,
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub detailed_observability_config: ::std::option::Option<crate::types::DetailedObservabilityConfig>,
 }
 impl CreateTrainingJobInput {
     /// <p>The name of the training job. The name must be unique within an Amazon Web Services Region in an Amazon Web Services account.</p>
@@ -229,6 +231,10 @@ impl CreateTrainingJobInput {
     pub fn model_package_config(&self) -> ::std::option::Option<&crate::types::ModelPackageConfig> {
         self.model_package_config.as_ref()
     }
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub fn detailed_observability_config(&self) -> ::std::option::Option<&crate::types::DetailedObservabilityConfig> {
+        self.detailed_observability_config.as_ref()
+    }
 }
 impl CreateTrainingJobInput {
     /// Creates a new builder-style object to manufacture [`CreateTrainingJobInput`](crate::operation::create_training_job::CreateTrainingJobInput).
@@ -269,6 +275,7 @@ pub struct CreateTrainingJobInputBuilder {
     pub(crate) serverless_job_config: ::std::option::Option<crate::types::ServerlessJobConfig>,
     pub(crate) mlflow_config: ::std::option::Option<crate::types::MlflowConfig>,
     pub(crate) model_package_config: ::std::option::Option<crate::types::ModelPackageConfig>,
+    pub(crate) detailed_observability_config: ::std::option::Option<crate::types::DetailedObservabilityConfig>,
 }
 impl CreateTrainingJobInputBuilder {
     /// <p>The name of the training job. The name must be unique within an Amazon Web Services Region in an Amazon Web Services account.</p>
@@ -787,6 +794,20 @@ impl CreateTrainingJobInputBuilder {
     pub fn get_model_package_config(&self) -> &::std::option::Option<crate::types::ModelPackageConfig> {
         &self.model_package_config
     }
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub fn detailed_observability_config(mut self, input: crate::types::DetailedObservabilityConfig) -> Self {
+        self.detailed_observability_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub fn set_detailed_observability_config(mut self, input: ::std::option::Option<crate::types::DetailedObservabilityConfig>) -> Self {
+        self.detailed_observability_config = input;
+        self
+    }
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub fn get_detailed_observability_config(&self) -> &::std::option::Option<crate::types::DetailedObservabilityConfig> {
+        &self.detailed_observability_config
+    }
     /// Consumes the builder and constructs a [`CreateTrainingJobInput`](crate::operation::create_training_job::CreateTrainingJobInput).
     pub fn build(
         self,
@@ -820,6 +841,7 @@ impl CreateTrainingJobInputBuilder {
             serverless_job_config: self.serverless_job_config,
             mlflow_config: self.mlflow_config,
             model_package_config: self.model_package_config,
+            detailed_observability_config: self.detailed_observability_config,
         })
     }
 }

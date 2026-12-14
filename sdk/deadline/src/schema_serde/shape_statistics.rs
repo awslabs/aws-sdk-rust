@@ -91,6 +91,12 @@ static STATISTICS_MEMBER_AGGREGATION_END_TIME: ::aws_smithy_schema::Schema<'stat
     12,
 )
 .with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+static STATISTICS_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.deadline#Statistics$region", "com.amazonaws.deadline", "Statistics"),
+    ::aws_smithy_schema::ShapeType::String,
+    "region",
+    13,
+);
 static STATISTICS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.deadline#Statistics", "com.amazonaws.deadline", "Statistics"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -108,6 +114,7 @@ static STATISTICS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
         &STATISTICS_MEMBER_RUNTIME_IN_SECONDS,
         &STATISTICS_MEMBER_AGGREGATION_START_TIME,
         &STATISTICS_MEMBER_AGGREGATION_END_TIME,
+        &STATISTICS_MEMBER_REGION,
     ],
 );
 impl crate::types::Statistics {
@@ -163,6 +170,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Statistics
         }
         if let Some(ref val) = self.aggregation_end_time {
             ser.write_timestamp(&STATISTICS_MEMBER_AGGREGATION_END_TIME, val)?;
+        }
+        if let Some(ref val) = self.region {
+            ser.write_string(&STATISTICS_MEMBER_REGION, val)?;
         }
         Ok(())
     }
@@ -266,6 +276,13 @@ impl crate::types::builders::StatisticsBuilder {
                         deser.read_null()?;
                     } else {
                         self.aggregation_end_time = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.region = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

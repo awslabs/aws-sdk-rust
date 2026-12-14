@@ -3,15 +3,17 @@ impl super::Client {
     /// Constructs a fluent builder for the [`CreateCollector`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`r#type(CollectorType)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::type) / [`set_type(Option<CollectorType>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::set_type):<br>required: **false**<br>Source to collect. Defaults to AWS_COLLECTOR when omitted.<br>
-    ///   - [`kubernetes_cluster_role(KubernetesClusterRoleConfiguration)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::kubernetes_cluster_role) / [`set_kubernetes_cluster_role(Option<KubernetesClusterRoleConfiguration>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::set_kubernetes_cluster_role):<br>required: **false**<br>IAM role configuration used to collect Kubernetes cluster metadata. The authenticated caller must be allowed to pass its exact roleArn to Continuum.<br>
-    ///   - [`client_token(impl Into<String>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::client_token) / [`set_client_token(Option<String>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::set_client_token):<br>required: **false**<br>Caller-provided token that makes retried create requests return the original Collector rather than creating a duplicate.<br>
+    ///   - [`r#type(CollectorType)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::type) / [`set_type(Option<CollectorType>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::set_type):<br>required: **false**<br><p>The type.</p><br>
+    ///   - [`kubernetes_cluster_role(KubernetesClusterRoleConfiguration)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::kubernetes_cluster_role) / [`set_kubernetes_cluster_role(Option<KubernetesClusterRoleConfiguration>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::set_kubernetes_cluster_role):<br>required: **false**<br><p>The kubernetes Cluster Role.</p><br>
+    ///   - [`client_token(impl Into<String>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::client_token) / [`set_client_token(Option<String>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::set_client_token):<br>required: **false**<br><p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p><br>
+    ///   - [`tags(impl Into<String>, impl Into<String>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::tags) / [`set_tags(Option<HashMap::<String, String>>)`](crate::operation::create_collector::builders::CreateCollectorFluentBuilder::set_tags):<br>required: **false**<br>Tags to add to the Collector when it is created.<br>
     /// - On success, responds with [`CreateCollectorOutput`](crate::operation::create_collector::CreateCollectorOutput) with field(s):
-    ///   - [`collector_id(String)`](crate::operation::create_collector::CreateCollectorOutput::collector_id): The unique identifier assigned to the Collector.
-    ///   - [`collector_arn(String)`](crate::operation::create_collector::CreateCollectorOutput::collector_arn): The ARN of the created Collector.
-    ///   - [`r#type(CollectorType)`](crate::operation::create_collector::CreateCollectorOutput::type): The source collected by this Collector.
-    ///   - [`status(CollectorStatus)`](crate::operation::create_collector::CreateCollectorOutput::status): The current lifecycle status.
-    ///   - [`created_at(DateTime)`](crate::operation::create_collector::CreateCollectorOutput::created_at): The timestamp when the Collector was created.
+    ///   - [`collector_id(String)`](crate::operation::create_collector::CreateCollectorOutput::collector_id): <p>The identifier of the collector.</p>
+    ///   - [`collector_arn(String)`](crate::operation::create_collector::CreateCollectorOutput::collector_arn): <p>The Amazon Resource Name (ARN) of the collector.</p>
+    ///   - [`r#type(CollectorType)`](crate::operation::create_collector::CreateCollectorOutput::type): <p>The type.</p>
+    ///   - [`status(CollectorStatus)`](crate::operation::create_collector::CreateCollectorOutput::status): <p>The current status of the resource.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::create_collector::CreateCollectorOutput::created_at): <p>The timestamp when the resource was created.</p>
+    ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::create_collector::CreateCollectorOutput::tags): The tags on the Collector.
     /// - On failure, responds with [`SdkError<CreateCollectorError>`](crate::operation::create_collector::CreateCollectorError)
     pub fn create_collector(&self) -> crate::operation::create_collector::builders::CreateCollectorFluentBuilder {
         crate::operation::create_collector::builders::CreateCollectorFluentBuilder::new(self.handle.clone())

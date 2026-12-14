@@ -50,6 +50,7 @@ static CREATEUPLOADJOBINPUT_MEMBER_FIELDS: ::aws_smithy_schema::Schema<'static> 
     "Fields",
     2,
 )
+.with_sensitive()
 .with_map_members(&CREATEUPLOADJOBINPUT_MEMBER_FIELDS_KEY, &CREATEUPLOADJOBINPUT_MEMBER_FIELDS_VALUE);
 static CREATEUPLOADJOBINPUT_MEMBER_UNIQUE_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

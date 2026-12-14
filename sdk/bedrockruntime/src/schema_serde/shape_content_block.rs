@@ -98,7 +98,8 @@ static CONTENTBLOCK_MEMBER_REASONINGCONTENT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Union,
     "reasoningContent",
     9,
-);
+)
+.with_sensitive();
 static CONTENTBLOCK_MEMBER_CITATIONSCONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#ContentBlock$citationsContent",

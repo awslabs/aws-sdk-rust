@@ -10,7 +10,8 @@ static CONTACT_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     1,
-);
+)
+.with_sensitive();
 static CONTACT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.invoicing#Contact", "com.amazonaws.invoicing", "Contact"),
     ::aws_smithy_schema::ShapeType::Structure,

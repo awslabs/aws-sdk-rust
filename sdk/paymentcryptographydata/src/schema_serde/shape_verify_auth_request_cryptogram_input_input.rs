@@ -18,7 +18,8 @@ static VERIFYAUTHREQUESTCRYPTOGRAMINPUT_MEMBER_TRANSACTION_DATA: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "TransactionData",
     1,
-);
+)
+.with_sensitive();
 static VERIFYAUTHREQUESTCRYPTOGRAMINPUT_MEMBER_AUTH_REQUEST_CRYPTOGRAM: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +30,8 @@ static VERIFYAUTHREQUESTCRYPTOGRAMINPUT_MEMBER_AUTH_REQUEST_CRYPTOGRAM: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "AuthRequestCryptogram",
         2,
-    );
+    )
+    .with_sensitive();
 static VERIFYAUTHREQUESTCRYPTOGRAMINPUT_MEMBER_MAJOR_KEY_DERIVATION_MODE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

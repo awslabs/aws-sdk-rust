@@ -18,7 +18,8 @@ static ISAUTHORIZEDWITHTOKENINPUT_MEMBER_IDENTITY_TOKEN: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "identityToken",
     1,
-);
+)
+.with_sensitive();
 static ISAUTHORIZEDWITHTOKENINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#IsAuthorizedWithTokenInput$accessToken",
@@ -28,7 +29,8 @@ static ISAUTHORIZEDWITHTOKENINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     2,
-);
+)
+.with_sensitive();
 static ISAUTHORIZEDWITHTOKENINPUT_MEMBER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#IsAuthorizedWithTokenInput$action",

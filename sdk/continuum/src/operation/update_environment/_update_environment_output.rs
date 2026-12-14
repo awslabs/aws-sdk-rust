@@ -4,57 +4,57 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UpdateEnvironmentOutput {
-    /// The unique identifier of the updated environment.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::string::String,
-    /// The ARN of the updated environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub environment_arn: ::std::string::String,
-    /// The current customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub name: ::std::string::String,
-    /// The current operational status of the environment.
+    /// <p>The current status of the resource.</p>
     pub status: crate::types::EnvironmentStatus,
-    /// Human-readable details about the current status.
+    /// <p>The status Message.</p>
     pub status_message: ::std::option::Option<::std::string::String>,
-    /// The timestamp when the status last transitioned. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The status Updated At.</p>
     pub status_updated_at: ::aws_smithy_types::DateTime,
-    /// The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
-    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
+    /// <p>The configuration.</p>
     pub configuration: ::std::option::Option<crate::types::EnvironmentConfigurationDetails>,
     _request_id: Option<String>,
 }
 impl UpdateEnvironmentOutput {
-    /// The unique identifier of the updated environment.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> &str {
         use std::ops::Deref;
         self.environment_id.deref()
     }
-    /// The ARN of the updated environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn environment_arn(&self) -> &str {
         use std::ops::Deref;
         self.environment_arn.deref()
     }
-    /// The current customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> &str {
         use std::ops::Deref;
         self.name.deref()
     }
-    /// The current operational status of the environment.
+    /// <p>The current status of the resource.</p>
     pub fn status(&self) -> &crate::types::EnvironmentStatus {
         &self.status
     }
-    /// Human-readable details about the current status.
+    /// <p>The status Message.</p>
     pub fn status_message(&self) -> ::std::option::Option<&str> {
         self.status_message.as_deref()
     }
-    /// The timestamp when the status last transitioned. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The status Updated At.</p>
     pub fn status_updated_at(&self) -> &::aws_smithy_types::DateTime {
         &self.status_updated_at
     }
-    /// The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
-    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
+    /// <p>The configuration.</p>
     pub fn configuration(&self) -> ::std::option::Option<&crate::types::EnvironmentConfigurationDetails> {
         self.configuration.as_ref()
     }
@@ -86,122 +86,122 @@ pub struct UpdateEnvironmentOutputBuilder {
     _request_id: Option<String>,
 }
 impl UpdateEnvironmentOutputBuilder {
-    /// The unique identifier of the updated environment.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the updated environment.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The unique identifier of the updated environment.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The ARN of the updated environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     /// This field is required.
     pub fn environment_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the updated environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn set_environment_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_arn = input;
         self
     }
-    /// The ARN of the updated environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn get_environment_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_arn
     }
-    /// The current customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     /// This field is required.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// The current customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// The current customer-visible name of the environment.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// The current operational status of the environment.
+    /// <p>The current status of the resource.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::EnvironmentStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// The current operational status of the environment.
+    /// <p>The current status of the resource.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::EnvironmentStatus>) -> Self {
         self.status = input;
         self
     }
-    /// The current operational status of the environment.
+    /// <p>The current status of the resource.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::EnvironmentStatus> {
         &self.status
     }
-    /// Human-readable details about the current status.
+    /// <p>The status Message.</p>
     pub fn status_message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.status_message = ::std::option::Option::Some(input.into());
         self
     }
-    /// Human-readable details about the current status.
+    /// <p>The status Message.</p>
     pub fn set_status_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.status_message = input;
         self
     }
-    /// Human-readable details about the current status.
+    /// <p>The status Message.</p>
     pub fn get_status_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.status_message
     }
-    /// The timestamp when the status last transitioned. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The status Updated At.</p>
     /// This field is required.
     pub fn status_updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.status_updated_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the status last transitioned. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The status Updated At.</p>
     pub fn set_status_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.status_updated_at = input;
         self
     }
-    /// The timestamp when the status last transitioned. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The status Updated At.</p>
     pub fn get_status_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.status_updated_at
     }
-    /// The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
-    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
+    /// <p>The configuration.</p>
     /// This field is required.
     pub fn configuration(mut self, input: crate::types::EnvironmentConfigurationDetails) -> Self {
         self.configuration = ::std::option::Option::Some(input);
         self
     }
-    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
+    /// <p>The configuration.</p>
     pub fn set_configuration(mut self, input: ::std::option::Option<crate::types::EnvironmentConfigurationDetails>) -> Self {
         self.configuration = input;
         self
     }
-    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
+    /// <p>The configuration.</p>
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::EnvironmentConfigurationDetails> {
         &self.configuration
     }

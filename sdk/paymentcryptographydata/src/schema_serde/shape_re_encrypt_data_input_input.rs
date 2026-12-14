@@ -29,7 +29,8 @@ static REENCRYPTDATAINPUT_MEMBER_CIPHER_TEXT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "CipherText",
     2,
-);
+)
+.with_sensitive();
 static REENCRYPTDATAINPUT_MEMBER_INCOMING_ENCRYPTION_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#ReEncryptDataInput$IncomingEncryptionAttributes",

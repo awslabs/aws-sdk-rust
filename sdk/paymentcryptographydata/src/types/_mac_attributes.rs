@@ -5,6 +5,13 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum MacAttributes {
     /// <p>The encryption algorithm for MAC generation or verification.</p>
+    /// <p>For HMAC, the algorithm you choose depends on the key algorithm of the <code>TR31_M7_HMAC_KEY</code> key:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>HMAC</code>: the key algorithm must be <code>HMAC_SHA224</code>, <code>HMAC_SHA256</code>, <code>HMAC_SHA384</code>, or <code>HMAC_SHA512</code>. The hash algorithm is the one set by the key.</p></li>
+    /// <li>
+    /// <p><code>HMAC_SHA224</code>, <code>HMAC_SHA256</code>, <code>HMAC_SHA384</code>, and <code>HMAC_SHA512</code>: the key algorithm must be <code>TDES_2KEY</code>, <code>TDES_3KEY</code>, <code>AES_128</code>, <code>AES_192</code>, or <code>AES_256</code>. You cannot use these values with an <code>HMAC_SHA*</code> key; use <code>HMAC</code> instead.</p></li>
+    /// </ul>
     Algorithm(crate::types::MacAlgorithm),
     /// <p>Parameters that are required for MAC generation or verification using DUKPT CMAC algorithm.</p>
     DukptCmac(crate::types::MacAlgorithmDukpt),
@@ -14,6 +21,10 @@ pub enum MacAttributes {
     DukptIso9797Algorithm3(crate::types::MacAlgorithmDukpt),
     /// <p>Parameters that are required for MAC generation or verification using EMV MAC algorithm.</p>
     EmvMac(crate::types::MacAlgorithmEmv),
+    /// <p>Parameters that are required for MAC generation using a DK (ZKA) key. You can use these parameters only with <code>GenerateMac</code>.</p>
+    ZkaGenerate(crate::types::MacAlgorithmZkaGenerate),
+    /// <p>Parameters that are required for MAC verification using a DK (ZKA) key. You can use these parameters only with <code>VerifyMac</code>.</p>
+    ZkaVerify(crate::types::MacAlgorithmZkaVerify),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -89,6 +100,32 @@ impl MacAttributes {
     /// Returns true if this is a [`EmvMac`](crate::types::MacAttributes::EmvMac).
     pub fn is_emv_mac(&self) -> bool {
         self.as_emv_mac().is_ok()
+    }
+    /// Tries to convert the enum instance into [`ZkaGenerate`](crate::types::MacAttributes::ZkaGenerate), extracting the inner [`MacAlgorithmZkaGenerate`](crate::types::MacAlgorithmZkaGenerate).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_zka_generate(&self) -> ::std::result::Result<&crate::types::MacAlgorithmZkaGenerate, &Self> {
+        if let MacAttributes::ZkaGenerate(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`ZkaGenerate`](crate::types::MacAttributes::ZkaGenerate).
+    pub fn is_zka_generate(&self) -> bool {
+        self.as_zka_generate().is_ok()
+    }
+    /// Tries to convert the enum instance into [`ZkaVerify`](crate::types::MacAttributes::ZkaVerify), extracting the inner [`MacAlgorithmZkaVerify`](crate::types::MacAlgorithmZkaVerify).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_zka_verify(&self) -> ::std::result::Result<&crate::types::MacAlgorithmZkaVerify, &Self> {
+        if let MacAttributes::ZkaVerify(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`ZkaVerify`](crate::types::MacAttributes::ZkaVerify).
+    pub fn is_zka_verify(&self) -> bool {
+        self.as_zka_verify().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

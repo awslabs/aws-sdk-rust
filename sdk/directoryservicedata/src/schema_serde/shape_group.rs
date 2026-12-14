@@ -28,7 +28,8 @@ static GROUP_MEMBER_DISTINGUISHED_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "DistinguishedName",
     2,
-);
+)
+.with_sensitive();
 static GROUP_MEMBER_GROUP_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#Group$GroupType",

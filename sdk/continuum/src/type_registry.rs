@@ -80,6 +80,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::CreateEnvironmentConfiguration>(),
                 )
 .insert(
+                    crate::types::DeletePentestFailure::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DeletePentestFailure::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DeletePentestFailure::deserialize(d)?))
+                        },).with_serializable::<crate::types::DeletePentestFailure>(),
+                )
+.insert(
                     crate::types::DeliveredChangeRequest::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DeliveredChangeRequest::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DeliveredChangeRequest::deserialize(d)?))
@@ -314,6 +320,312 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::PatchDelivery>(),
                 )
 .insert(
+                    crate::types::Pentest::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::Pentest::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::Pentest::deserialize(d)?))
+                        },).with_serializable::<crate::types::Pentest>(),
+                )
+.insert(
+                    crate::types::PentestActor::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestActor::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestActor::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestActor>(),
+                )
+.insert(
+                    crate::types::PentestActorMessage::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestActorMessage::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestActorMessage::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestActorMessage>(),
+                )
+.insert(
+                    crate::types::PentestAssets::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestAssets::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestAssets::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestAssets>(),
+                )
+.insert(
+                    crate::types::PentestAuthentication::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestAuthentication::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestAuthentication::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestAuthentication>(),
+                )
+.insert(
+                    crate::types::PentestAwsResources::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestAwsResources::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestAwsResources::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestAwsResources>(),
+                )
+.insert(
+                    crate::types::PentestCategory::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestCategory::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestCategory::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestCategory>(),
+                )
+.insert(
+                    crate::types::PentestClientCertificate::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestClientCertificate::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestClientCertificate::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestClientCertificate>(),
+                )
+.insert(
+                    crate::types::PentestCloudWatchLog::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestCloudWatchLog::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestCloudWatchLog::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestCloudWatchLog>(),
+                )
+.insert(
+                    crate::types::PentestCodeRemediationTask::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestCodeRemediationTask::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestCodeRemediationTask::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestCodeRemediationTask>(),
+                )
+.insert(
+                    crate::types::PentestCodeRemediationTaskDetails::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestCodeRemediationTaskDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestCodeRemediationTaskDetails::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestCodeRemediationTaskDetails>(),
+                )
+.insert(
+                    crate::types::PentestConfigurationDetails::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestConfigurationDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestConfigurationDetails::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestConfigurationDetails>(),
+                )
+.insert(
+                    crate::types::PentestConfigurationInput::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestConfigurationInput::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestConfigurationInput::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestConfigurationInput>(),
+                )
+.insert(
+                    crate::types::PentestCustomHeader::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestCustomHeader::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestCustomHeader::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestCustomHeader>(),
+                )
+.insert(
+                    crate::types::PentestDiscoveredEndpoint::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestDiscoveredEndpoint::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestDiscoveredEndpoint::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestDiscoveredEndpoint>(),
+                )
+.insert(
+                    crate::types::PentestDocumentInfo::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestDocumentInfo::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestDocumentInfo::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestDocumentInfo>(),
+                )
+.insert(
+                    crate::types::PentestEndpoint::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestEndpoint::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestEndpoint::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestEndpoint>(),
+                )
+.insert(
+                    crate::types::PentestErrorInformation::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestErrorInformation::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestErrorInformation::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestErrorInformation>(),
+                )
+.insert(
+                    crate::types::PentestExecutionContext::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestExecutionContext::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestExecutionContext::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestExecutionContext>(),
+                )
+.insert(
+                    crate::types::PentestFinding::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestFinding::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestFinding::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestFinding>(),
+                )
+.insert(
+                    crate::types::PentestFindingSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestFindingSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestFindingSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestFindingSummary>(),
+                )
+.insert(
+                    crate::types::PentestGitHubRepositoryMetadata::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestGitHubRepositoryMetadata::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestGitHubRepositoryMetadata::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestGitHubRepositoryMetadata>(),
+                )
+.insert(
+                    crate::types::PentestGitHubRepositoryResource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestGitHubRepositoryResource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestGitHubRepositoryResource::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestGitHubRepositoryResource>(),
+                )
+.insert(
+                    crate::types::PentestGitHubResourceCapabilities::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestGitHubResourceCapabilities::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestGitHubResourceCapabilities::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestGitHubResourceCapabilities>(),
+                )
+.insert(
+                    crate::types::PentestGitLabRepositoryMetadata::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestGitLabRepositoryMetadata::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestGitLabRepositoryMetadata::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestGitLabRepositoryMetadata>(),
+                )
+.insert(
+                    crate::types::PentestGitLabRepositoryResource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestGitLabRepositoryResource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestGitLabRepositoryResource::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestGitLabRepositoryResource>(),
+                )
+.insert(
+                    crate::types::PentestGitLabResourceCapabilities::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestGitLabResourceCapabilities::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestGitLabResourceCapabilities::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestGitLabResourceCapabilities>(),
+                )
+.insert(
+                    crate::types::PentestIntegratedRepository::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestIntegratedRepository::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestIntegratedRepository::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestIntegratedRepository>(),
+                )
+.insert(
+                    crate::types::PentestIntegratedResourceInputItem::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestIntegratedResourceInputItem::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestIntegratedResourceInputItem::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestIntegratedResourceInputItem>(),
+                )
+.insert(
+                    crate::types::PentestIntegratedResourceSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestIntegratedResourceSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestIntegratedResourceSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestIntegratedResourceSummary>(),
+                )
+.insert(
+                    crate::types::PentestJob::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestJob::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestJob::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestJob>(),
+                )
+.insert(
+                    crate::types::PentestJobSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestJobSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestJobSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestJobSummary>(),
+                )
+.insert(
+                    crate::types::PentestLogLocation::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestLogLocation::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestLogLocation::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestLogLocation>(),
+                )
+.insert(
+                    crate::types::PentestNetworkTrafficConfig::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestNetworkTrafficConfig::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestNetworkTrafficConfig::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestNetworkTrafficConfig>(),
+                )
+.insert(
+                    crate::types::PentestNetworkTrafficRule::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestNetworkTrafficRule::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestNetworkTrafficRule::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestNetworkTrafficRule>(),
+                )
+.insert(
+                    crate::types::PentestSourceCodeRepository::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestSourceCodeRepository::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestSourceCodeRepository::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestSourceCodeRepository>(),
+                )
+.insert(
+                    crate::types::PentestStep::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestStep::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestStep::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestStep>(),
+                )
+.insert(
+                    crate::types::PentestSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestSummary>(),
+                )
+.insert(
+                    crate::types::PentestTask::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestTask::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestTask::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestTask>(),
+                )
+.insert(
+                    crate::types::PentestTaskSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestTaskSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestTaskSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestTaskSummary>(),
+                )
+.insert(
+                    crate::types::PentestThreat::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestThreat::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestThreat::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestThreat>(),
+                )
+.insert(
+                    crate::types::PentestThreatAnchorShape::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestThreatAnchorShape::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestThreatAnchorShape::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestThreatAnchorShape>(),
+                )
+.insert(
+                    crate::types::PentestThreatEvidenceShape::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestThreatEvidenceShape::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestThreatEvidenceShape::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestThreatEvidenceShape>(),
+                )
+.insert(
+                    crate::types::PentestThreatModelRun::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestThreatModelRun::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestThreatModelRun::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestThreatModelRun>(),
+                )
+.insert(
+                    crate::types::PentestThreatModelRunSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestThreatModelRunSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestThreatModelRunSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestThreatModelRunSummary>(),
+                )
+.insert(
+                    crate::types::PentestThreatSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestThreatSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestThreatSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestThreatSummary>(),
+                )
+.insert(
+                    crate::types::PentestTrustedCaCertificate::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestTrustedCaCertificate::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestTrustedCaCertificate::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestTrustedCaCertificate>(),
+                )
+.insert(
+                    crate::types::PentestVerificationScript::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestVerificationScript::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestVerificationScript::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestVerificationScript>(),
+                )
+.insert(
+                    crate::types::PentestVerificationScriptEnvVar::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestVerificationScriptEnvVar::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestVerificationScriptEnvVar::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestVerificationScriptEnvVar>(),
+                )
+.insert(
+                    crate::types::PentestVpc::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestVpc::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestVpc::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestVpc>(),
+                )
+.insert(
+                    crate::types::PentestVpcConfig::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PentestVpcConfig::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PentestVpcConfig::deserialize(d)?))
+                        },).with_serializable::<crate::types::PentestVpcConfig>(),
+                )
+.insert(
                     crate::types::PerFindingResult::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PerFindingResult::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PerFindingResult::deserialize(d)?))
@@ -480,6 +792,36 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::SupplyChainPolicyException::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::SupplyChainPolicyException::deserialize(d)?))
                         },).with_serializable::<crate::types::SupplyChainPolicyException>(),
+                )
+.insert(
+                    crate::types::TargetDomain::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TargetDomain::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TargetDomain::deserialize(d)?))
+                        },).with_serializable::<crate::types::TargetDomain>(),
+                )
+.insert(
+                    crate::types::TargetDomainDnsVerification::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TargetDomainDnsVerification::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TargetDomainDnsVerification::deserialize(d)?))
+                        },).with_serializable::<crate::types::TargetDomainDnsVerification>(),
+                )
+.insert(
+                    crate::types::TargetDomainHttpVerification::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TargetDomainHttpVerification::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TargetDomainHttpVerification::deserialize(d)?))
+                        },).with_serializable::<crate::types::TargetDomainHttpVerification>(),
+                )
+.insert(
+                    crate::types::TargetDomainSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TargetDomainSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TargetDomainSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::TargetDomainSummary>(),
+                )
+.insert(
+                    crate::types::TargetDomainVerificationDetails::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TargetDomainVerificationDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TargetDomainVerificationDetails::deserialize(d)?))
+                        },).with_serializable::<crate::types::TargetDomainVerificationDetails>(),
                 )
 .insert(
                     crate::types::error::ThrottlingException::SCHEMA.shape_id().clone(),

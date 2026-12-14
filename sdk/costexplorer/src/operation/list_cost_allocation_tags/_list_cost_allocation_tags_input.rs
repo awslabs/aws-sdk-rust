@@ -5,9 +5,23 @@
 pub struct ListCostAllocationTagsInput {
     /// <p>The status of cost allocation tag keys that are returned for this request.</p>
     pub status: ::std::option::Option<crate::types::CostAllocationTagStatus>,
-    /// <p>The list of cost allocation tag keys that are returned for this request.</p>
+    /// <p>The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a <code>ValidationException</code>.</p>
     pub tag_keys: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
-    /// <p>The type of <code>CostAllocationTag</code> object that are returned for this request. The <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. The <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The request returns only <code>CostAllocationTag</code> objects of this type. The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub r#type: ::std::option::Option<crate::types::CostAllocationTagType>,
     /// <p>The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
@@ -19,13 +33,27 @@ impl ListCostAllocationTagsInput {
     pub fn status(&self) -> ::std::option::Option<&crate::types::CostAllocationTagStatus> {
         self.status.as_ref()
     }
-    /// <p>The list of cost allocation tag keys that are returned for this request.</p>
+    /// <p>The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a <code>ValidationException</code>.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.tag_keys.is_none()`.
     pub fn tag_keys(&self) -> &[::std::string::String] {
         self.tag_keys.as_deref().unwrap_or_default()
     }
-    /// <p>The type of <code>CostAllocationTag</code> object that are returned for this request. The <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. The <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The request returns only <code>CostAllocationTag</code> objects of this type. The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub fn r#type(&self) -> ::std::option::Option<&crate::types::CostAllocationTagType> {
         self.r#type.as_ref()
     }
@@ -74,33 +102,75 @@ impl ListCostAllocationTagsInputBuilder {
     ///
     /// To override the contents of this collection use [`set_tag_keys`](Self::set_tag_keys).
     ///
-    /// <p>The list of cost allocation tag keys that are returned for this request.</p>
+    /// <p>The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a <code>ValidationException</code>.</p>
     pub fn tag_keys(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut v = self.tag_keys.unwrap_or_default();
         v.push(input.into());
         self.tag_keys = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The list of cost allocation tag keys that are returned for this request.</p>
+    /// <p>The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a <code>ValidationException</code>.</p>
     pub fn set_tag_keys(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.tag_keys = input;
         self
     }
-    /// <p>The list of cost allocation tag keys that are returned for this request.</p>
+    /// <p>The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a <code>ValidationException</code>.</p>
     pub fn get_tag_keys(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.tag_keys
     }
-    /// <p>The type of <code>CostAllocationTag</code> object that are returned for this request. The <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. The <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The request returns only <code>CostAllocationTag</code> objects of this type. The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub fn r#type(mut self, input: crate::types::CostAllocationTagType) -> Self {
         self.r#type = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The type of <code>CostAllocationTag</code> object that are returned for this request. The <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. The <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The request returns only <code>CostAllocationTag</code> objects of this type. The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub fn set_type(mut self, input: ::std::option::Option<crate::types::CostAllocationTagType>) -> Self {
         self.r#type = input;
         self
     }
-    /// <p>The type of <code>CostAllocationTag</code> object that are returned for this request. The <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. The <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The request returns only <code>CostAllocationTag</code> objects of this type. The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub fn get_type(&self) -> &::std::option::Option<crate::types::CostAllocationTagType> {
         &self.r#type
     }

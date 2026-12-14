@@ -22,7 +22,7 @@ impl crate::operation::list_environments::builders::ListEnvironmentsInputBuilder
 }
 /// Fluent builder constructing a request to `ListEnvironments`.
 ///
-/// Lists all environments in your account in descending environmentId order. This complete-inventory operation intentionally has no response filters; see the input documentation for the API standards justification.
+/// <p>Lists all environments in your account in descending environmentId order.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListEnvironmentsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

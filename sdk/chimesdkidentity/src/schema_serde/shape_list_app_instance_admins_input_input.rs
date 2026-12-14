@@ -31,7 +31,8 @@ static LISTAPPINSTANCEADMINSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema
     "NextToken",
     2,
 )
-.with_http_query("next-token");
+.with_http_query("next-token")
+.with_sensitive();
 static LISTAPPINSTANCEADMINSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#ListAppInstanceAdminsInput",

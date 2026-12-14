@@ -8,7 +8,8 @@ static ACTIONGROUPINVOCATIONINPUT_MEMBER_ACTION_GROUP_NAME: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "actionGroupName",
     0,
-);
+)
+.with_sensitive();
 static ACTIONGROUPINVOCATIONINPUT_MEMBER_VERB: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ActionGroupInvocationInput$verb",
@@ -18,7 +19,8 @@ static ACTIONGROUPINVOCATIONINPUT_MEMBER_VERB: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "verb",
     1,
-);
+)
+.with_sensitive();
 static ACTIONGROUPINVOCATIONINPUT_MEMBER_API_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ActionGroupInvocationInput$apiPath",
@@ -28,7 +30,8 @@ static ACTIONGROUPINVOCATIONINPUT_MEMBER_API_PATH: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "apiPath",
     2,
-);
+)
+.with_sensitive();
 static ACTIONGROUPINVOCATIONINPUT_MEMBER_PARAMETERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Parameters$member",
@@ -69,7 +72,8 @@ static ACTIONGROUPINVOCATIONINPUT_MEMBER_FUNCTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "function",
     5,
-);
+)
+.with_sensitive();
 static ACTIONGROUPINVOCATIONINPUT_MEMBER_EXECUTION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ActionGroupInvocationInput$executionType",

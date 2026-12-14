@@ -24,15 +24,15 @@ static DESCRIBERESERVEDELASTICSEARCHINSTANCEOFFERINGSOUTPUT_MEMBER_RESERVED_ELAS
 )
 .with_xml_name("ReservedElasticsearchInstanceOffering");
 static DESCRIBERESERVEDELASTICSEARCHINSTANCEOFFERINGSOUTPUT_MEMBER_RESERVED_ELASTICSEARCH_INSTANCE_OFFERINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-                            ::aws_smithy_schema::ShapeId::from_parts(
-                                "com.amazonaws.elasticsearchservice.synthetic#DescribeReservedElasticsearchInstanceOfferingsOutput$ReservedElasticsearchInstanceOfferings",
-                                "com.amazonaws.elasticsearchservice.synthetic",
-                                "DescribeReservedElasticsearchInstanceOfferingsOutput",
-                            ),
-                            ::aws_smithy_schema::ShapeType::List,
-                            "ReservedElasticsearchInstanceOfferings",
-                            1,
-                        )
+                ::aws_smithy_schema::ShapeId::from_parts(
+                    "com.amazonaws.elasticsearchservice.synthetic#DescribeReservedElasticsearchInstanceOfferingsOutput$ReservedElasticsearchInstanceOfferings",
+                    "com.amazonaws.elasticsearchservice.synthetic",
+                    "DescribeReservedElasticsearchInstanceOfferingsOutput",
+                ),
+                ::aws_smithy_schema::ShapeType::List,
+                "ReservedElasticsearchInstanceOfferings",
+                1,
+            )
     .with_list_member(&DESCRIBERESERVEDELASTICSEARCHINSTANCEOFFERINGSOUTPUT_MEMBER_RESERVED_ELASTICSEARCH_INSTANCE_OFFERINGS_MEMBER);
 static DESCRIBERESERVEDELASTICSEARCHINSTANCEOFFERINGSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

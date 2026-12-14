@@ -9,7 +9,8 @@ static VALIDATENOTIFYCODEVERIFICATIONINPUT_MEMBER_DESTINATION_IDENTITY: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "destinationIdentity",
         0,
-    );
+    )
+    .with_sensitive();
 static VALIDATENOTIFYCODEVERIFICATIONINPUT_MEMBER_REFERENCE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#ValidateNotifyCodeVerificationInput$referenceId",
@@ -29,7 +30,8 @@ static VALIDATENOTIFYCODEVERIFICATIONINPUT_MEMBER_CODE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "code",
     2,
-);
+)
+.with_sensitive();
 static VALIDATENOTIFYCODEVERIFICATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#ValidateNotifyCodeVerificationInput",

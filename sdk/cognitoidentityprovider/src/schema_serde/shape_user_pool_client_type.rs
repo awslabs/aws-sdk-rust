@@ -28,7 +28,8 @@ static USERPOOLCLIENTTYPE_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     2,
-);
+)
+.with_sensitive();
 static USERPOOLCLIENTTYPE_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#UserPoolClientType$ClientSecret",
@@ -38,7 +39,8 @@ static USERPOOLCLIENTTYPE_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     3,
-);
+)
+.with_sensitive();
 static USERPOOLCLIENTTYPE_MEMBER_CLIENT_SECRET_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#UserPoolClientType$ClientSecretArn",

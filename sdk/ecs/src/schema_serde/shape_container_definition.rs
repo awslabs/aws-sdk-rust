@@ -20,7 +20,8 @@ static CONTAINERDEFINITION_MEMBER_REPOSITORY_CREDENTIALS: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Structure,
     "repositoryCredentials",
     2,
-);
+)
+.with_sensitive();
 static CONTAINERDEFINITION_MEMBER_CPU: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecs#ContainerDefinition$cpu", "com.amazonaws.ecs", "ContainerDefinition"),
     ::aws_smithy_schema::ShapeType::Integer,
@@ -147,6 +148,7 @@ static CONTAINERDEFINITION_MEMBER_ENVIRONMENT: ::aws_smithy_schema::Schema<'stat
     "environment",
     12,
 )
+.with_sensitive()
 .with_list_member(&CONTAINERDEFINITION_MEMBER_ENVIRONMENT_MEMBER);
 static CONTAINERDEFINITION_MEMBER_ENVIRONMENT_FILES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecs#EnvironmentFiles$member", "com.amazonaws.ecs", "EnvironmentFiles"),

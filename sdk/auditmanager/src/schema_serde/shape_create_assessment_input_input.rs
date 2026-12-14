@@ -8,7 +8,8 @@ static CREATEASSESSMENTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CREATEASSESSMENTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#CreateAssessmentInput$description",
@@ -18,7 +19,8 @@ static CREATEASSESSMENTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEASSESSMENTINPUT_MEMBER_ASSESSMENT_REPORTS_DESTINATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#CreateAssessmentInput$assessmentReportsDestination",
@@ -28,7 +30,8 @@ static CREATEASSESSMENTINPUT_MEMBER_ASSESSMENT_REPORTS_DESTINATION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Structure,
     "assessmentReportsDestination",
     2,
-);
+)
+.with_sensitive();
 static CREATEASSESSMENTINPUT_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#CreateAssessmentInput$scope",
@@ -38,7 +41,8 @@ static CREATEASSESSMENTINPUT_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Structure,
     "scope",
     3,
-);
+)
+.with_sensitive();
 static CREATEASSESSMENTINPUT_MEMBER_ROLES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#Roles$member", "com.amazonaws.auditmanager", "Roles"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -55,6 +59,7 @@ static CREATEASSESSMENTINPUT_MEMBER_ROLES: ::aws_smithy_schema::Schema<'static> 
     "roles",
     4,
 )
+.with_sensitive()
 .with_list_member(&CREATEASSESSMENTINPUT_MEMBER_ROLES_MEMBER);
 static CREATEASSESSMENTINPUT_MEMBER_FRAMEWORK_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

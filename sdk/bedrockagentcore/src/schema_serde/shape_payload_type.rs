@@ -18,7 +18,8 @@ static PAYLOADTYPE_MEMBER_BLOB: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Document,
     "blob",
     1,
-);
+)
+.with_sensitive();
 static PAYLOADTYPE_MEMBER_JSON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#PayloadType$json",
@@ -28,7 +29,8 @@ static PAYLOADTYPE_MEMBER_JSON: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Structure,
     "json",
     2,
-);
+)
+.with_sensitive();
 static PAYLOADTYPE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#PayloadType",

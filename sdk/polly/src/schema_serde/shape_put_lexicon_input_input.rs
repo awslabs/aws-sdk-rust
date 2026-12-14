@@ -19,7 +19,8 @@ static PUTLEXICONINPUT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Content",
     1,
-);
+)
+.with_sensitive();
 static PUTLEXICONINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.polly#TagMap$key", "com.amazonaws.polly", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

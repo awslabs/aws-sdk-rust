@@ -16,7 +16,8 @@ static HIGHLIGHT_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     2,
-);
+)
+.with_sensitive();
 static HIGHLIGHT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Highlight", "com.amazonaws.geoplaces", "Highlight"),
     ::aws_smithy_schema::ShapeType::Structure,

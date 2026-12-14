@@ -142,7 +142,8 @@ static BATCHGETSESSIONACTIONITEM_MEMBER_PROGRESS_MESSAGE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "progressMessage",
     12,
-);
+)
+.with_sensitive();
 static BATCHGETSESSIONACTIONITEM_MEMBER_ACQUIRED_LIMITS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.deadline#AcquiredLimits$member", "com.amazonaws.deadline", "AcquiredLimits"),
     ::aws_smithy_schema::ShapeType::Structure,

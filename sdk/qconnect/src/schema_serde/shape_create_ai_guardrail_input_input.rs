@@ -39,7 +39,8 @@ static CREATEAIGUARDRAILINPUT_MEMBER_BLOCKED_INPUT_MESSAGING: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "blockedInputMessaging",
     3,
-);
+)
+.with_sensitive();
 static CREATEAIGUARDRAILINPUT_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect.synthetic#CreateAIGuardrailInput$blockedOutputsMessaging",
@@ -49,7 +50,8 @@ static CREATEAIGUARDRAILINPUT_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "blockedOutputsMessaging",
     4,
-);
+)
+.with_sensitive();
 static CREATEAIGUARDRAILINPUT_MEMBER_VISIBILITY_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect.synthetic#CreateAIGuardrailInput$visibilityStatus",
@@ -69,7 +71,8 @@ static CREATEAIGUARDRAILINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "description",
     6,
-);
+)
+.with_sensitive();
 static CREATEAIGUARDRAILINPUT_MEMBER_TOPIC_POLICY_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect.synthetic#CreateAIGuardrailInput$topicPolicyConfig",

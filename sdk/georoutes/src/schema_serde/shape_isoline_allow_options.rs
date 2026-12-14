@@ -8,7 +8,8 @@ static ISOLINEALLOWOPTIONS_MEMBER_HOT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Boolean,
     "Hot",
     0,
-);
+)
+.with_sensitive();
 static ISOLINEALLOWOPTIONS_MEMBER_HOV: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAllowOptions$Hov",
@@ -18,7 +19,8 @@ static ISOLINEALLOWOPTIONS_MEMBER_HOV: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Boolean,
     "Hov",
     1,
-);
+)
+.with_sensitive();
 static ISOLINEALLOWOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAllowOptions",

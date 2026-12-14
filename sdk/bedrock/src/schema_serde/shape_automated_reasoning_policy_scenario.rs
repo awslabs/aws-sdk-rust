@@ -8,7 +8,8 @@ static AUTOMATEDREASONINGPOLICYSCENARIO_MEMBER_EXPRESSION: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "expression",
     0,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYSCENARIO_MEMBER_ALTERNATE_EXPRESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyScenario$alternateExpression",
@@ -18,7 +19,8 @@ static AUTOMATEDREASONINGPOLICYSCENARIO_MEMBER_ALTERNATE_EXPRESSION: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "alternateExpression",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYSCENARIO_MEMBER_EXPECTED_RESULT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyScenario$expectedResult",

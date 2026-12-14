@@ -48,7 +48,8 @@ static ENGAGEMENTRESOURCEASSOCIATIONSUMMARY_MEMBER_CREATED_BY: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "CreatedBy",
     4,
-);
+)
+.with_sensitive();
 static ENGAGEMENTRESOURCEASSOCIATIONSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#EngagementResourceAssociationSummary",

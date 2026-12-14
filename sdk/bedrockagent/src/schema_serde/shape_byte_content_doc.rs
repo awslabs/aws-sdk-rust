@@ -18,7 +18,8 @@ static BYTECONTENTDOC_MEMBER_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Blob,
     "data",
     1,
-);
+)
+.with_sensitive();
 static BYTECONTENTDOC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#ByteContentDoc",

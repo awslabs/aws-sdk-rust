@@ -102,6 +102,7 @@ static STARTBACKUPJOBINPUT_MEMBER_RECOVERY_POINT_TAGS: ::aws_smithy_schema::Sche
     "RecoveryPointTags",
     8,
 )
+.with_sensitive()
 .with_map_members(
     &STARTBACKUPJOBINPUT_MEMBER_RECOVERY_POINT_TAGS_KEY,
     &STARTBACKUPJOBINPUT_MEMBER_RECOVERY_POINT_TAGS_VALUE,

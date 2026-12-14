@@ -50,7 +50,8 @@ static SELFMANAGEDACTIVEDIRECTORYCONFIGURATION_MEMBER_PASSWORD: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     4,
-);
+)
+.with_sensitive();
 static SELFMANAGEDACTIVEDIRECTORYCONFIGURATION_MEMBER_DNS_IPS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.fsx#DnsIps$member", "com.amazonaws.fsx", "DnsIps"),
     ::aws_smithy_schema::ShapeType::String,

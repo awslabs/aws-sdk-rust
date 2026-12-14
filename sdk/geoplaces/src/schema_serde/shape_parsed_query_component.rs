@@ -28,7 +28,8 @@ static PARSEDQUERYCOMPONENT_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     2,
-);
+)
+.with_sensitive();
 static PARSEDQUERYCOMPONENT_MEMBER_QUERY_COMPONENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ParsedQueryComponent$QueryComponent",
@@ -38,7 +39,8 @@ static PARSEDQUERYCOMPONENT_MEMBER_QUERY_COMPONENT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "QueryComponent",
     3,
-);
+)
+.with_sensitive();
 static PARSEDQUERYCOMPONENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ParsedQueryComponent",

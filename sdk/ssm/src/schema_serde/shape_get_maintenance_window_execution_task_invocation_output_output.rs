@@ -64,7 +64,8 @@ static GETMAINTENANCEWINDOWEXECUTIONTASKINVOCATIONOUTPUT_MEMBER_PARAMETERS: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "Parameters",
         5,
-    );
+    )
+    .with_sensitive();
 static GETMAINTENANCEWINDOWEXECUTIONTASKINVOCATIONOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -119,7 +120,8 @@ static GETMAINTENANCEWINDOWEXECUTIONTASKINVOCATIONOUTPUT_MEMBER_OWNER_INFORMATIO
         ::aws_smithy_schema::ShapeType::String,
         "OwnerInformation",
         10,
-    );
+    )
+    .with_sensitive();
 static GETMAINTENANCEWINDOWEXECUTIONTASKINVOCATIONOUTPUT_MEMBER_WINDOW_TARGET_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

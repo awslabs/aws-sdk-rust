@@ -18,7 +18,8 @@ static CHAPINFO_MEMBER_SECRET_TO_AUTHENTICATE_INITIATOR: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "SecretToAuthenticateInitiator",
     1,
-);
+)
+.with_sensitive();
 static CHAPINFO_MEMBER_INITIATOR_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.storagegateway#ChapInfo$InitiatorName",
@@ -38,7 +39,8 @@ static CHAPINFO_MEMBER_SECRET_TO_AUTHENTICATE_TARGET: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "SecretToAuthenticateTarget",
     3,
-);
+)
+.with_sensitive();
 static CHAPINFO_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.storagegateway#ChapInfo", "com.amazonaws.storagegateway", "ChapInfo"),
     ::aws_smithy_schema::ShapeType::Structure,

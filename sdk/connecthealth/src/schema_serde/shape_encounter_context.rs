@@ -8,7 +8,8 @@ static ENCOUNTERCONTEXT_MEMBER_UNSTRUCTURED_CONTEXT: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "unstructuredContext",
     0,
-);
+)
+.with_sensitive();
 static ENCOUNTERCONTEXT_MEMBER_MEDICAL_CODING_CONTEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#EncounterContext$medicalCodingContext",

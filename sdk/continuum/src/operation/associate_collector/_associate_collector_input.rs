@@ -4,29 +4,29 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AssociateCollectorInput {
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
-    /// Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
-    /// The ARN of the Collector to associate with this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub collector_arn: ::std::option::Option<::std::string::String>,
-    /// IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+    /// <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
     pub collector_data_access_role_arn: ::std::option::Option<::std::string::String>,
 }
 impl AssociateCollectorInput {
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
-    /// Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
-    /// The ARN of the Collector to associate with this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn collector_arn(&self) -> ::std::option::Option<&str> {
         self.collector_arn.as_deref()
     }
-    /// IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+    /// <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
     pub fn collector_data_access_role_arn(&self) -> ::std::option::Option<&str> {
         self.collector_data_access_role_arn.as_deref()
     }
@@ -48,62 +48,62 @@ pub struct AssociateCollectorInputBuilder {
     pub(crate) collector_data_access_role_arn: ::std::option::Option<::std::string::String>,
 }
 impl AssociateCollectorInputBuilder {
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_token = input;
         self
     }
-    /// Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
-    /// The ARN of the Collector to associate with this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     /// This field is required.
     pub fn collector_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the Collector to associate with this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn set_collector_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_arn = input;
         self
     }
-    /// The ARN of the Collector to associate with this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn get_collector_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_arn
     }
-    /// IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+    /// <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
     /// This field is required.
     pub fn collector_data_access_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_data_access_role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+    /// <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
     pub fn set_collector_data_access_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_data_access_role_arn = input;
         self
     }
-    /// IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+    /// <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
     pub fn get_collector_data_access_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_data_access_role_arn
     }

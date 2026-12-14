@@ -8,7 +8,8 @@ static FORGOTPASSWORDINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static FORGOTPASSWORDINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ForgotPasswordInput$SecretHash",
@@ -18,7 +19,8 @@ static FORGOTPASSWORDINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "SecretHash",
     1,
-);
+)
+.with_sensitive();
 static FORGOTPASSWORDINPUT_MEMBER_USER_CONTEXT_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ForgotPasswordInput$UserContextData",
@@ -28,7 +30,8 @@ static FORGOTPASSWORDINPUT_MEMBER_USER_CONTEXT_DATA: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "UserContextData",
     2,
-);
+)
+.with_sensitive();
 static FORGOTPASSWORDINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ForgotPasswordInput$Username",
@@ -38,7 +41,8 @@ static FORGOTPASSWORDINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     3,
-);
+)
+.with_sensitive();
 static FORGOTPASSWORDINPUT_MEMBER_ANALYTICS_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ForgotPasswordInput$AnalyticsMetadata",

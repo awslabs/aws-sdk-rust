@@ -8,7 +8,8 @@ static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_RESPONSE_LENGTH: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "ResponseLength",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_OUTPUT_STYLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInputParameters$OutputStyle",
@@ -18,7 +19,8 @@ static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_OUTPUT_STYLE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "OutputStyle",
     1,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_IDENTITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInputParameters$Identity",
@@ -28,7 +30,8 @@ static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_IDENTITY: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Identity",
     2,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_TONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInputParameters$Tone",
@@ -38,7 +41,8 @@ static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_TONE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Tone",
     3,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_CUSTOM_INSTRUCTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInputParameters$CustomInstructions",
@@ -48,7 +52,8 @@ static CUSTOMPROMPTINPUTPARAMETERS_MEMBER_CUSTOM_INSTRUCTIONS: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "CustomInstructions",
     4,
-);
+)
+.with_sensitive();
 static CUSTOMPROMPTINPUTPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomPromptInputParameters",

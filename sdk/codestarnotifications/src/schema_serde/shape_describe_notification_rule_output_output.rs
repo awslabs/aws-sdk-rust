@@ -18,7 +18,8 @@ static DESCRIBENOTIFICATIONRULEOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static DESCRIBENOTIFICATIONRULEOUTPUT_MEMBER_EVENT_TYPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.codestarnotifications#EventTypeBatch$member",

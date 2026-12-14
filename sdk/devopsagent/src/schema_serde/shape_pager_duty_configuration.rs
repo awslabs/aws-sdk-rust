@@ -29,7 +29,8 @@ static PAGERDUTYCONFIGURATION_MEMBER_CUSTOMER_EMAIL: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "customerEmail",
     1,
-);
+)
+.with_sensitive();
 static PAGERDUTYCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent#PagerDutyConfiguration",

@@ -9,7 +9,8 @@ static PAYLOADPART_MEMBER_BYTES: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "Bytes",
     0,
 )
-.with_event_payload();
+.with_event_payload()
+.with_sensitive();
 static PAYLOADPART_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakergatewayruntime#PayloadPart",

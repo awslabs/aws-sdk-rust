@@ -18,7 +18,8 @@ static SNAPSHOTJOBS3RESULT_MEMBER_S3_URI: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "S3Uri",
     1,
-);
+)
+.with_sensitive();
 static SNAPSHOTJOBS3RESULT_MEMBER_ERROR_INFO_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SnapshotJobResultErrorInfoList$member",

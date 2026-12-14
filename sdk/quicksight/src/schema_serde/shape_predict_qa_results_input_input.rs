@@ -19,7 +19,8 @@ static PREDICTQARESULTSINPUT_MEMBER_QUERY_TEXT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "QueryText",
     1,
-);
+)
+.with_sensitive();
 static PREDICTQARESULTSINPUT_MEMBER_INCLUDE_QUICK_SIGHT_Q_INDEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#PredictQAResultsInput$IncludeQuickSightQIndex",

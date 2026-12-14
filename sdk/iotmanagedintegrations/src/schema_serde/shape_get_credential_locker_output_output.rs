@@ -28,7 +28,8 @@ static GETCREDENTIALLOCKEROUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static GETCREDENTIALLOCKEROUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#GetCredentialLockerOutput$CreatedAt",
@@ -69,6 +70,7 @@ static GETCREDENTIALLOCKEROUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'stati
     "Tags",
     4,
 )
+.with_sensitive()
 .with_map_members(&GETCREDENTIALLOCKEROUTPUT_MEMBER_TAGS_KEY, &GETCREDENTIALLOCKEROUTPUT_MEMBER_TAGS_VALUE);
 static GETCREDENTIALLOCKEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -3,17 +3,17 @@ impl super::Client {
     /// Constructs a fluent builder for the [`GetIntegration`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`integration_id(impl Into<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::integration_id) / [`set_integration_id(Option<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::set_integration_id):<br>required: **true**<br><p>The unique identifier of the integration to retrieve.</p><br>
+    ///   - [`integration_id(impl Into<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::integration_id) / [`set_integration_id(Option<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::set_integration_id):<br>required: **true**<br><p>The identifier of the integration.</p><br>
     /// - On success, responds with [`GetIntegrationOutput`](crate::operation::get_integration::GetIntegrationOutput) with field(s):
-    ///   - [`integration_id(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_id): <p>The unique identifier of the integration.</p>
-    ///   - [`integration_arn(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_arn): <p>The ARN of the integration.</p>
-    ///   - [`name(String)`](crate::operation::get_integration::GetIntegrationOutput::name): <p>The name of the integration.</p>
+    ///   - [`integration_id(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_id): <p>The identifier of the integration.</p>
+    ///   - [`integration_arn(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_arn): <p>The Amazon Resource Name (ARN) of the integration.</p>
+    ///   - [`name(String)`](crate::operation::get_integration::GetIntegrationOutput::name): <p>The name of the resource.</p>
     ///   - [`integration_type(IntegrationType)`](crate::operation::get_integration::GetIntegrationOutput::integration_type): <p>The immutable provider type for the integration.</p>
-    ///   - [`provider_details(Option<ProviderDetails>)`](crate::operation::get_integration::GetIntegrationOutput::provider_details): <p>Provider-specific details for the integration.</p>
-    ///   - [`created_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::created_at): <p>The timestamp when the integration was created.</p>
-    ///   - [`updated_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::updated_at): <p>The timestamp when the integration was last updated.</p>
-    ///   - [`kms_key_id(Option<String>)`](crate::operation::get_integration::GetIntegrationOutput::kms_key_id): Customer managed KMS key ID, if the integration was created with one.
-    ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_integration::GetIntegrationOutput::tags): The tags on the integration.
+    ///   - [`provider_details(Option<ProviderDetails>)`](crate::operation::get_integration::GetIntegrationOutput::provider_details): <p>Provider-specific details for an integration. Only one member will be present.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::created_at): <p>The timestamp when the resource was created.</p>
+    ///   - [`updated_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::updated_at): <p>The timestamp when the resource was last updated.</p>
+    ///   - [`kms_key_id(Option<String>)`](crate::operation::get_integration::GetIntegrationOutput::kms_key_id): <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+    ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_integration::GetIntegrationOutput::tags): <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     /// - On failure, responds with [`SdkError<GetIntegrationError>`](crate::operation::get_integration::GetIntegrationError)
     pub fn get_integration(&self) -> crate::operation::get_integration::builders::GetIntegrationFluentBuilder {
         crate::operation::get_integration::builders::GetIntegrationFluentBuilder::new(self.handle.clone())

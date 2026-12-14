@@ -37,6 +37,10 @@ pub struct GetRunTaskOutput {
     pub image_details: ::std::option::Option<crate::types::ImageDetails>,
     /// <p>The universally unique identifier (UUID) for the workflow task.</p>
     pub uuid: ::std::option::Option<::std::string::String>,
+    /// <p>Configuration for task networking behavior.</p>
+    pub networking_mode: ::std::option::Option<crate::types::NetworkingMode>,
+    /// <p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>
+    pub configuration: ::std::option::Option<crate::types::ConfigurationDetails>,
     _request_id: Option<String>,
 }
 impl GetRunTaskOutput {
@@ -108,6 +112,14 @@ impl GetRunTaskOutput {
     pub fn uuid(&self) -> ::std::option::Option<&str> {
         self.uuid.as_deref()
     }
+    /// <p>Configuration for task networking behavior.</p>
+    pub fn networking_mode(&self) -> ::std::option::Option<&crate::types::NetworkingMode> {
+        self.networking_mode.as_ref()
+    }
+    /// <p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>
+    pub fn configuration(&self) -> ::std::option::Option<&crate::types::ConfigurationDetails> {
+        self.configuration.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetRunTaskOutput {
     fn request_id(&self) -> Option<&str> {
@@ -142,6 +154,8 @@ pub struct GetRunTaskOutputBuilder {
     pub(crate) failure_reason: ::std::option::Option<::std::string::String>,
     pub(crate) image_details: ::std::option::Option<crate::types::ImageDetails>,
     pub(crate) uuid: ::std::option::Option<::std::string::String>,
+    pub(crate) networking_mode: ::std::option::Option<crate::types::NetworkingMode>,
+    pub(crate) configuration: ::std::option::Option<crate::types::ConfigurationDetails>,
     _request_id: Option<String>,
 }
 impl GetRunTaskOutputBuilder {
@@ -383,6 +397,34 @@ impl GetRunTaskOutputBuilder {
     pub fn get_uuid(&self) -> &::std::option::Option<::std::string::String> {
         &self.uuid
     }
+    /// <p>Configuration for task networking behavior.</p>
+    pub fn networking_mode(mut self, input: crate::types::NetworkingMode) -> Self {
+        self.networking_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Configuration for task networking behavior.</p>
+    pub fn set_networking_mode(mut self, input: ::std::option::Option<crate::types::NetworkingMode>) -> Self {
+        self.networking_mode = input;
+        self
+    }
+    /// <p>Configuration for task networking behavior.</p>
+    pub fn get_networking_mode(&self) -> &::std::option::Option<crate::types::NetworkingMode> {
+        &self.networking_mode
+    }
+    /// <p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>
+    pub fn configuration(mut self, input: crate::types::ConfigurationDetails) -> Self {
+        self.configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>
+    pub fn set_configuration(mut self, input: ::std::option::Option<crate::types::ConfigurationDetails>) -> Self {
+        self.configuration = input;
+        self
+    }
+    /// <p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>
+    pub fn get_configuration(&self) -> &::std::option::Option<crate::types::ConfigurationDetails> {
+        &self.configuration
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -412,6 +454,8 @@ impl GetRunTaskOutputBuilder {
             failure_reason: self.failure_reason,
             image_details: self.image_details,
             uuid: self.uuid,
+            networking_mode: self.networking_mode,
+            configuration: self.configuration,
             _request_id: self._request_id,
         }
     }

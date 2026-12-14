@@ -18,7 +18,8 @@ static CREATECOMPONENTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATECOMPONENTINPUT_MEMBER_SERVICE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#CreateComponentInput$serviceName",
@@ -59,7 +60,8 @@ static CREATECOMPONENTINPUT_MEMBER_TEMPLATE_FILE: ::aws_smithy_schema::Schema<'s
     "templateFile",
     5,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static CREATECOMPONENTINPUT_MEMBER_MANIFEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#CreateComponentInput$manifest",
@@ -70,7 +72,8 @@ static CREATECOMPONENTINPUT_MEMBER_MANIFEST: ::aws_smithy_schema::Schema<'static
     "manifest",
     6,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static CREATECOMPONENTINPUT_MEMBER_SERVICE_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#CreateComponentInput$serviceSpec",
@@ -81,7 +84,8 @@ static CREATECOMPONENTINPUT_MEMBER_SERVICE_SPEC: ::aws_smithy_schema::Schema<'st
     "serviceSpec",
     7,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static CREATECOMPONENTINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#TagList$member", "com.amazonaws.proton", "TagList"),
     ::aws_smithy_schema::ShapeType::Structure,

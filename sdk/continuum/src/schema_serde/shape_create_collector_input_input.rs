@@ -30,6 +30,29 @@ static CREATECOLLECTORINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'st
     "clientToken",
     2,
 );
+static CREATECOLLECTORINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$key", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static CREATECOLLECTORINPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$value", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static CREATECOLLECTORINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum.synthetic#CreateCollectorInput$tags",
+        "com.amazonaws.continuum.synthetic",
+        "CreateCollectorInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "tags",
+    3,
+)
+.with_map_members(&CREATECOLLECTORINPUT_MEMBER_TAGS_KEY, &CREATECOLLECTORINPUT_MEMBER_TAGS_VALUE);
 static CREATECOLLECTORINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum.synthetic#CreateCollectorInput",
@@ -41,6 +64,7 @@ static CREATECOLLECTORINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &CREATECOLLECTORINPUT_MEMBER_TYPE,
         &CREATECOLLECTORINPUT_MEMBER_KUBERNETES_CLUSTER_ROLE,
         &CREATECOLLECTORINPUT_MEMBER_CLIENT_TOKEN,
+        &CREATECOLLECTORINPUT_MEMBER_TAGS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/collectors", Some(201)))
@@ -68,6 +92,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.client_token {
             ser.write_string(&CREATECOLLECTORINPUT_MEMBER_CLIENT_TOKEN, val)?;
+        }
+        if let Some(ref val) = self.tags {
+            ser.write_map(
+                &CREATECOLLECTORINPUT_MEMBER_TAGS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -105,6 +141,13 @@ impl crate::operation::create_collector::builders::CreateCollectorInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.client_token = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
                 _ => {}

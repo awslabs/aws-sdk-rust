@@ -29,6 +29,7 @@ static EKSLABELSELECTOR_MEMBER_MATCH_LABELS: ::aws_smithy_schema::Schema<'static
     "matchLabels",
     0,
 )
+.with_sensitive()
 .with_map_members(&EKSLABELSELECTOR_MEMBER_MATCH_LABELS_KEY, &EKSLABELSELECTOR_MEMBER_MATCH_LABELS_VALUE);
 static EKSLABELSELECTOR_MEMBER_MATCH_EXPRESSIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -50,6 +51,7 @@ static EKSLABELSELECTOR_MEMBER_MATCH_EXPRESSIONS: ::aws_smithy_schema::Schema<'s
     "matchExpressions",
     1,
 )
+.with_sensitive()
 .with_list_member(&EKSLABELSELECTOR_MEMBER_MATCH_EXPRESSIONS_MEMBER);
 static EKSLABELSELECTOR_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

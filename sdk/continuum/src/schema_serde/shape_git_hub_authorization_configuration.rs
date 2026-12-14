@@ -8,7 +8,8 @@ static GITHUBAUTHORIZATIONCONFIGURATION_MEMBER_AUTHORIZATION_CODE: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "authorizationCode",
     0,
-);
+)
+.with_sensitive();
 static GITHUBAUTHORIZATIONCONFIGURATION_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum#GitHubAuthorizationConfiguration$state",
@@ -18,7 +19,8 @@ static GITHUBAUTHORIZATIONCONFIGURATION_MEMBER_STATE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "state",
     1,
-);
+)
+.with_sensitive();
 static GITHUBAUTHORIZATIONCONFIGURATION_MEMBER_REDIRECT_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum#GitHubAuthorizationConfiguration$redirectUrl",
@@ -28,7 +30,8 @@ static GITHUBAUTHORIZATIONCONFIGURATION_MEMBER_REDIRECT_URL: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "redirectUrl",
     2,
-);
+)
+.with_sensitive();
 static GITHUBAUTHORIZATIONCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum#GitHubAuthorizationConfiguration",

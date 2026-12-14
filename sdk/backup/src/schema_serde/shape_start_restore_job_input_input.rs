@@ -31,6 +31,7 @@ static STARTRESTOREJOBINPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static
     "Metadata",
     1,
 )
+.with_sensitive()
 .with_map_members(&STARTRESTOREJOBINPUT_MEMBER_METADATA_KEY, &STARTRESTOREJOBINPUT_MEMBER_METADATA_VALUE);
 static STARTRESTOREJOBINPUT_MEMBER_IAM_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

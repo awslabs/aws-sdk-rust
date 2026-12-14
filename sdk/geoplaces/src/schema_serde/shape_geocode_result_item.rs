@@ -8,7 +8,8 @@ static GEOCODERESULTITEM_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     0,
-);
+)
+.with_sensitive();
 static GEOCODERESULTITEM_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeResultItem$PlaceType",
@@ -18,7 +19,8 @@ static GEOCODERESULTITEM_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "PlaceType",
     1,
-);
+)
+.with_sensitive();
 static GEOCODERESULTITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeResultItem$Title",
@@ -28,7 +30,8 @@ static GEOCODERESULTITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     2,
-);
+)
+.with_sensitive();
 static GEOCODERESULTITEM_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeResultItem$Address",
@@ -48,7 +51,8 @@ static GEOCODERESULTITEM_MEMBER_ADDRESS_NUMBER_CORRECTED: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Boolean,
     "AddressNumberCorrected",
     4,
-);
+)
+.with_sensitive();
 static GEOCODERESULTITEM_MEMBER_POSTAL_CODE_DETAILS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PostalCodeDetailsList$member",
@@ -86,6 +90,7 @@ static GEOCODERESULTITEM_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> =
     "Position",
     6,
 )
+.with_sensitive()
 .with_list_member(&GEOCODERESULTITEM_MEMBER_POSITION_MEMBER);
 static GEOCODERESULTITEM_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -96,7 +101,8 @@ static GEOCODERESULTITEM_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     7,
-);
+)
+.with_sensitive();
 static GEOCODERESULTITEM_MEMBER_MAP_VIEW_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BoundingBox$member", "com.amazonaws.geoplaces", "BoundingBox"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -113,6 +119,7 @@ static GEOCODERESULTITEM_MEMBER_MAP_VIEW: ::aws_smithy_schema::Schema<'static> =
     "MapView",
     8,
 )
+.with_sensitive()
 .with_list_member(&GEOCODERESULTITEM_MEMBER_MAP_VIEW_MEMBER);
 static GEOCODERESULTITEM_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#CategoryList$member", "com.amazonaws.geoplaces", "CategoryList"),
@@ -188,7 +195,8 @@ static GEOCODERESULTITEM_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     13,
-);
+)
+.with_sensitive();
 static GEOCODERESULTITEM_MEMBER_MATCH_SCORES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeResultItem$MatchScores",
@@ -280,7 +288,8 @@ static GEOCODERESULTITEM_MEMBER_ESTIMATED_POINT_ADDRESS: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Boolean,
     "EstimatedPointAddress",
     20,
-);
+)
+.with_sensitive();
 static GEOCODERESULTITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeResultItem",

@@ -28,7 +28,8 @@ static USER_MEMBER_DISTINGUISHED_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "DistinguishedName",
     2,
-);
+)
+.with_sensitive();
 static USER_MEMBER_USER_PRINCIPAL_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#User$UserPrincipalName",
@@ -38,7 +39,8 @@ static USER_MEMBER_USER_PRINCIPAL_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "UserPrincipalName",
     3,
-);
+)
+.with_sensitive();
 static USER_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#User$EmailAddress",
@@ -48,7 +50,8 @@ static USER_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     4,
-);
+)
+.with_sensitive();
 static USER_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#User$GivenName",
@@ -58,7 +61,8 @@ static USER_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "GivenName",
     5,
-);
+)
+.with_sensitive();
 static USER_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#User$Surname",
@@ -68,7 +72,8 @@ static USER_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Surname",
     6,
-);
+)
+.with_sensitive();
 static USER_MEMBER_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#User$Enabled",

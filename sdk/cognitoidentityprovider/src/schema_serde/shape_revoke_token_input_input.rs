@@ -8,7 +8,8 @@ static REVOKETOKENINPUT_MEMBER_TOKEN: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Token",
     0,
-);
+)
+.with_sensitive();
 static REVOKETOKENINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#RevokeTokenInput$ClientId",
@@ -18,7 +19,8 @@ static REVOKETOKENINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static REVOKETOKENINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#RevokeTokenInput$ClientSecret",
@@ -28,7 +30,8 @@ static REVOKETOKENINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     2,
-);
+)
+.with_sensitive();
 static REVOKETOKENINPUT_MEMBER_REVOKE_ASSOCIATED_SESSIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#RevokeTokenInput$RevokeAssociatedSessions",

@@ -18,7 +18,8 @@ static CODECONFIGURATIONVALUES_MEMBER_BUILD_COMMAND: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "BuildCommand",
     1,
-);
+)
+.with_sensitive();
 static CODECONFIGURATIONVALUES_MEMBER_START_COMMAND: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#CodeConfigurationValues$StartCommand",
@@ -28,7 +29,8 @@ static CODECONFIGURATIONVALUES_MEMBER_START_COMMAND: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "StartCommand",
     2,
-);
+)
+.with_sensitive();
 static CODECONFIGURATIONVALUES_MEMBER_PORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#CodeConfigurationValues$Port",
@@ -49,7 +51,8 @@ static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_KEY: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "key",
         0,
-    );
+    )
+    .with_sensitive();
 static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_VALUE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -60,7 +63,8 @@ static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_VALUE: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#CodeConfigurationValues$RuntimeEnvironmentVariables",
@@ -75,16 +79,18 @@ static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES: ::aws_smith
     &CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_KEY,
     &CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_VARIABLES_VALUE,
 );
-static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_SECRETS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.apprunner#RuntimeEnvironmentSecrets$key",
-        "com.amazonaws.apprunner",
-        "RuntimeEnvironmentSecrets",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "key",
-    0,
-);
+static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_SECRETS_KEY: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.apprunner#RuntimeEnvironmentSecrets$key",
+            "com.amazonaws.apprunner",
+            "RuntimeEnvironmentSecrets",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "key",
+        0,
+    )
+    .with_sensitive();
 static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_SECRETS_VALUE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -95,7 +101,8 @@ static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_SECRETS_VALUE: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static CODECONFIGURATIONVALUES_MEMBER_RUNTIME_ENVIRONMENT_SECRETS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.apprunner#CodeConfigurationValues$RuntimeEnvironmentSecrets",

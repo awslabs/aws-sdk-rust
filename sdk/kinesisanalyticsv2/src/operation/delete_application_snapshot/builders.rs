@@ -137,17 +137,17 @@ impl DeleteApplicationSnapshotFluentBuilder {
     pub fn get_snapshot_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_snapshot_name()
     }
-    /// <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using or .</p>
+    /// <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <code>DescribeApplicationSnapshot</code> or <code>ListApplicationSnapshots</code>.</p>
     pub fn snapshot_creation_timestamp(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.inner = self.inner.snapshot_creation_timestamp(input);
         self
     }
-    /// <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using or .</p>
+    /// <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <code>DescribeApplicationSnapshot</code> or <code>ListApplicationSnapshots</code>.</p>
     pub fn set_snapshot_creation_timestamp(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.inner = self.inner.set_snapshot_creation_timestamp(input);
         self
     }
-    /// <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using or .</p>
+    /// <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <code>DescribeApplicationSnapshot</code> or <code>ListApplicationSnapshots</code>.</p>
     pub fn get_snapshot_creation_timestamp(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         self.inner.get_snapshot_creation_timestamp()
     }

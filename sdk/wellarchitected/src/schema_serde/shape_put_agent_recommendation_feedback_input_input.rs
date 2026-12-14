@@ -39,7 +39,8 @@ static PUTAGENTRECOMMENDATIONFEEDBACKINPUT_MEMBER_COMMENTS: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "comments",
     3,
-);
+)
+.with_sensitive();
 static PUTAGENTRECOMMENDATIONFEEDBACKINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#PutAgentRecommendationFeedbackInput",

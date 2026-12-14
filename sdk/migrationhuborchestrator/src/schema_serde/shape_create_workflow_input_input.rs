@@ -69,6 +69,7 @@ static CREATEWORKFLOWINPUT_MEMBER_INPUT_PARAMETERS: ::aws_smithy_schema::Schema<
     "inputParameters",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEWORKFLOWINPUT_MEMBER_INPUT_PARAMETERS_KEY,
     &CREATEWORKFLOWINPUT_MEMBER_INPUT_PARAMETERS_VALUE,

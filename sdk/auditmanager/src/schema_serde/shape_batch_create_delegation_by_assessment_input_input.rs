@@ -21,6 +21,7 @@ static BATCHCREATEDELEGATIONBYASSESSMENTINPUT_MEMBER_CREATE_DELEGATION_REQUESTS:
         "createDelegationRequests",
         0,
     )
+    .with_sensitive()
     .with_list_member(&BATCHCREATEDELEGATIONBYASSESSMENTINPUT_MEMBER_CREATE_DELEGATION_REQUESTS_MEMBER);
 static BATCHCREATEDELEGATIONBYASSESSMENTINPUT_MEMBER_ASSESSMENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

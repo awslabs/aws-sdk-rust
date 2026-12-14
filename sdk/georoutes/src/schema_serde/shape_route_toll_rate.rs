@@ -8,7 +8,8 @@ static ROUTETOLLRATE_MEMBER_APPLICABLE_TIMES: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "ApplicableTimes",
     0,
-);
+)
+.with_sensitive();
 static ROUTETOLLRATE_MEMBER_CONVERTED_PRICE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollRate$ConvertedPrice",
@@ -24,7 +25,8 @@ static ROUTETOLLRATE_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Id",
     2,
-);
+)
+.with_sensitive();
 static ROUTETOLLRATE_MEMBER_LOCAL_PRICE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollRate$LocalPrice",
@@ -40,7 +42,8 @@ static ROUTETOLLRATE_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     4,
-);
+)
+.with_sensitive();
 static ROUTETOLLRATE_MEMBER_PASS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteTollRate$Pass", "com.amazonaws.georoutes", "RouteTollRate"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -56,7 +59,8 @@ static ROUTETOLLRATE_MEMBER_PAYMENT_METHODS_MEMBER: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTETOLLRATE_MEMBER_PAYMENT_METHODS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollRate$PaymentMethods",

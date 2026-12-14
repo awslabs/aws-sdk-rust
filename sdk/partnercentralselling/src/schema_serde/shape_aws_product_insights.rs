@@ -8,7 +8,8 @@ static AWSPRODUCTINSIGHTS_MEMBER_CURRENCY_CODE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "CurrencyCode",
     0,
-);
+)
+.with_sensitive();
 static AWSPRODUCTINSIGHTS_MEMBER_FREQUENCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AwsProductInsights$Frequency",
@@ -28,7 +29,8 @@ static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_AMOUNT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "TotalAmount",
     2,
-);
+)
+.with_sensitive();
 static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_OPTIMIZED_AMOUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AwsProductInsights$TotalOptimizedAmount",
@@ -38,7 +40,8 @@ static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_OPTIMIZED_AMOUNT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "TotalOptimizedAmount",
     3,
-);
+)
+.with_sensitive();
 static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_POTENTIAL_SAVINGS_AMOUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AwsProductInsights$TotalPotentialSavingsAmount",
@@ -48,7 +51,8 @@ static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_POTENTIAL_SAVINGS_AMOUNT: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "TotalPotentialSavingsAmount",
     4,
-);
+)
+.with_sensitive();
 static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_AMOUNT_BY_CATEGORY_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AmountMap$key",
@@ -68,7 +72,8 @@ static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_AMOUNT_BY_CATEGORY_VALUE: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static AWSPRODUCTINSIGHTS_MEMBER_TOTAL_AMOUNT_BY_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AwsProductInsights$TotalAmountByCategory",

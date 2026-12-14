@@ -5,12 +5,14 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UpdateParam {
     /// <p>The keys associated with an update request.</p>
+    /// <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the platform version of the cluster before the update.</p>
     pub r#type: ::std::option::Option<crate::types::UpdateParamType>,
     /// <p>The value of the keys submitted as part of an update request.</p>
     pub value: ::std::option::Option<::std::string::String>,
 }
 impl UpdateParam {
     /// <p>The keys associated with an update request.</p>
+    /// <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the platform version of the cluster before the update.</p>
     pub fn r#type(&self) -> ::std::option::Option<&crate::types::UpdateParamType> {
         self.r#type.as_ref()
     }
@@ -35,16 +37,19 @@ pub struct UpdateParamBuilder {
 }
 impl UpdateParamBuilder {
     /// <p>The keys associated with an update request.</p>
+    /// <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the platform version of the cluster before the update.</p>
     pub fn r#type(mut self, input: crate::types::UpdateParamType) -> Self {
         self.r#type = ::std::option::Option::Some(input);
         self
     }
     /// <p>The keys associated with an update request.</p>
+    /// <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the platform version of the cluster before the update.</p>
     pub fn set_type(mut self, input: ::std::option::Option<crate::types::UpdateParamType>) -> Self {
         self.r#type = input;
         self
     }
     /// <p>The keys associated with an update request.</p>
+    /// <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the platform version of the cluster before the update.</p>
     pub fn get_type(&self) -> &::std::option::Option<crate::types::UpdateParamType> {
         &self.r#type
     }

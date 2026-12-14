@@ -28,6 +28,12 @@ pub mod create_system;
 /// Types for the `CreateTest` operation.
 pub mod create_test;
 
+/// Types for the `CreateTestTemplate` operation.
+pub mod create_test_template;
+
+/// Types for the `CreateTestTemplateVersion` operation.
+pub mod create_test_template_version;
+
 /// Types for the `CreateUserJourney` operation.
 pub mod create_user_journey;
 
@@ -57,6 +63,9 @@ pub mod delete_test;
 
 /// Types for the `DeleteTestSources` operation.
 pub mod delete_test_sources;
+
+/// Types for the `DeleteTestTemplate` operation.
+pub mod delete_test_template;
 
 /// Types for the `DeleteUserJourney` operation.
 pub mod delete_user_journey;
@@ -172,6 +181,9 @@ pub mod list_test_runs;
 /// Types for the `ListTestSources` operation.
 pub mod list_test_sources;
 
+/// Types for the `ListTestTemplateVersions` operation.
+pub mod list_test_template_versions;
+
 /// Types for the `ListTestTemplates` operation.
 pub mod list_test_templates;
 
@@ -228,6 +240,9 @@ pub mod update_system;
 
 /// Types for the `UpdateTest` operation.
 pub mod update_test;
+
+/// Types for the `UpdateTestTemplate` operation.
+pub mod update_test_template;
 
 /// Types for the `UpdateUserJourney` operation.
 pub mod update_user_journey;

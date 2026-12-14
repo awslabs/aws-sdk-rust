@@ -369,6 +369,16 @@ static CREATETRAININGJOBINPUT_MEMBER_MODEL_PACKAGE_CONFIG: ::aws_smithy_schema::
     "ModelPackageConfig",
     27,
 );
+static CREATETRAININGJOBINPUT_MEMBER_DETAILED_OBSERVABILITY_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#CreateTrainingJobInput$DetailedObservabilityConfig",
+        "com.amazonaws.sagemaker.synthetic",
+        "CreateTrainingJobInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "DetailedObservabilityConfig",
+    28,
+);
 static CREATETRAININGJOBINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#CreateTrainingJobInput",
@@ -405,6 +415,7 @@ static CREATETRAININGJOBINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &CREATETRAININGJOBINPUT_MEMBER_SERVERLESS_JOB_CONFIG,
         &CREATETRAININGJOBINPUT_MEMBER_MLFLOW_CONFIG,
         &CREATETRAININGJOBINPUT_MEMBER_MODEL_PACKAGE_CONFIG,
+        &CREATETRAININGJOBINPUT_MEMBER_DETAILED_OBSERVABILITY_CONFIG,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -556,6 +567,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.model_package_config {
             ser.write_struct(&CREATETRAININGJOBINPUT_MEMBER_MODEL_PACKAGE_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.detailed_observability_config {
+            ser.write_struct(&CREATETRAININGJOBINPUT_MEMBER_DETAILED_OBSERVABILITY_CONFIG, val)?;
         }
         Ok(())
     }
@@ -796,6 +810,13 @@ impl crate::operation::create_training_job::builders::CreateTrainingJobInputBuil
                         deser.read_null()?;
                     } else {
                         self.model_package_config = Some(crate::types::ModelPackageConfig::deserialize(deser)?);
+                    }
+                }
+                Some(28) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.detailed_observability_config = Some(crate::types::DetailedObservabilityConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

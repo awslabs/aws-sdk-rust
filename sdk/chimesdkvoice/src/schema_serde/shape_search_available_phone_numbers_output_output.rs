@@ -9,7 +9,8 @@ static SEARCHAVAILABLEPHONENUMBERSOUTPUT_MEMBER_E164_PHONE_NUMBERS_MEMBER: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static SEARCHAVAILABLEPHONENUMBERSOUTPUT_MEMBER_E164_PHONE_NUMBERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#SearchAvailablePhoneNumbersOutput$E164PhoneNumbers",

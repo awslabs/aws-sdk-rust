@@ -4,32 +4,32 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct StartIntegrationAuthorizationOutput {
-    /// Opaque value to send as the OAuth `state` parameter. Pass the value the provider returns in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`.
+    /// <p>An opaque OAuth <code>state</code> value that binds the authorization callback to the request that started it.</p>
     pub state: ::std::string::String,
-    /// PKCE code challenge to send as the OAuth `code_challenge` parameter.
+    /// <p>PKCE code challenge to send as the OAuth <code>code_challenge</code> parameter.</p>
     pub code_challenge: ::std::string::String,
-    /// PKCE challenge method to send as the OAuth `code_challenge_method` parameter.
+    /// <p>The code Challenge Method.</p>
     pub code_challenge_method: crate::types::OAuthCodeChallengeMethod,
-    /// Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.
+    /// <p>Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.</p>
     pub expires_at: ::aws_smithy_types::DateTime,
     _request_id: Option<String>,
 }
 impl StartIntegrationAuthorizationOutput {
-    /// Opaque value to send as the OAuth `state` parameter. Pass the value the provider returns in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`.
+    /// <p>An opaque OAuth <code>state</code> value that binds the authorization callback to the request that started it.</p>
     pub fn state(&self) -> &str {
         use std::ops::Deref;
         self.state.deref()
     }
-    /// PKCE code challenge to send as the OAuth `code_challenge` parameter.
+    /// <p>PKCE code challenge to send as the OAuth <code>code_challenge</code> parameter.</p>
     pub fn code_challenge(&self) -> &str {
         use std::ops::Deref;
         self.code_challenge.deref()
     }
-    /// PKCE challenge method to send as the OAuth `code_challenge_method` parameter.
+    /// <p>The code Challenge Method.</p>
     pub fn code_challenge_method(&self) -> &crate::types::OAuthCodeChallengeMethod {
         &self.code_challenge_method
     }
-    /// Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.
+    /// <p>Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.</p>
     pub fn expires_at(&self) -> &::aws_smithy_types::DateTime {
         &self.expires_at
     }
@@ -68,63 +68,63 @@ pub struct StartIntegrationAuthorizationOutputBuilder {
     _request_id: Option<String>,
 }
 impl StartIntegrationAuthorizationOutputBuilder {
-    /// Opaque value to send as the OAuth `state` parameter. Pass the value the provider returns in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`.
+    /// <p>An opaque OAuth <code>state</code> value that binds the authorization callback to the request that started it.</p>
     /// This field is required.
     pub fn state(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.state = ::std::option::Option::Some(input.into());
         self
     }
-    /// Opaque value to send as the OAuth `state` parameter. Pass the value the provider returns in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`.
+    /// <p>An opaque OAuth <code>state</code> value that binds the authorization callback to the request that started it.</p>
     pub fn set_state(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.state = input;
         self
     }
-    /// Opaque value to send as the OAuth `state` parameter. Pass the value the provider returns in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`.
+    /// <p>An opaque OAuth <code>state</code> value that binds the authorization callback to the request that started it.</p>
     pub fn get_state(&self) -> &::std::option::Option<::std::string::String> {
         &self.state
     }
-    /// PKCE code challenge to send as the OAuth `code_challenge` parameter.
+    /// <p>PKCE code challenge to send as the OAuth <code>code_challenge</code> parameter.</p>
     /// This field is required.
     pub fn code_challenge(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.code_challenge = ::std::option::Option::Some(input.into());
         self
     }
-    /// PKCE code challenge to send as the OAuth `code_challenge` parameter.
+    /// <p>PKCE code challenge to send as the OAuth <code>code_challenge</code> parameter.</p>
     pub fn set_code_challenge(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.code_challenge = input;
         self
     }
-    /// PKCE code challenge to send as the OAuth `code_challenge` parameter.
+    /// <p>PKCE code challenge to send as the OAuth <code>code_challenge</code> parameter.</p>
     pub fn get_code_challenge(&self) -> &::std::option::Option<::std::string::String> {
         &self.code_challenge
     }
-    /// PKCE challenge method to send as the OAuth `code_challenge_method` parameter.
+    /// <p>The code Challenge Method.</p>
     /// This field is required.
     pub fn code_challenge_method(mut self, input: crate::types::OAuthCodeChallengeMethod) -> Self {
         self.code_challenge_method = ::std::option::Option::Some(input);
         self
     }
-    /// PKCE challenge method to send as the OAuth `code_challenge_method` parameter.
+    /// <p>The code Challenge Method.</p>
     pub fn set_code_challenge_method(mut self, input: ::std::option::Option<crate::types::OAuthCodeChallengeMethod>) -> Self {
         self.code_challenge_method = input;
         self
     }
-    /// PKCE challenge method to send as the OAuth `code_challenge_method` parameter.
+    /// <p>The code Challenge Method.</p>
     pub fn get_code_challenge_method(&self) -> &::std::option::Option<crate::types::OAuthCodeChallengeMethod> {
         &self.code_challenge_method
     }
-    /// Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.
+    /// <p>Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.</p>
     /// This field is required.
     pub fn expires_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.expires_at = ::std::option::Option::Some(input);
         self
     }
-    /// Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.
+    /// <p>Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.</p>
     pub fn set_expires_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.expires_at = input;
         self
     }
-    /// Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.
+    /// <p>Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.</p>
     pub fn get_expires_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.expires_at
     }

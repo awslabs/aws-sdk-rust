@@ -3,10 +3,10 @@ impl super::Client {
     /// Constructs a fluent builder for the [`GetCodeScan`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`environment_id(impl Into<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::set_environment_id):<br>required: **true**<br>Environment that owns the scan.<br>
-    ///   - [`scan_run_id(impl Into<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::scan_run_id) / [`set_scan_run_id(Option<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::set_scan_run_id):<br>required: **true**<br>Scan to retrieve.<br>
+    ///   - [`environment_id(impl Into<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::set_environment_id):<br>required: **true**<br><p>The identifier of the environment.</p><br>
+    ///   - [`scan_run_id(impl Into<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::scan_run_id) / [`set_scan_run_id(Option<String>)`](crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::set_scan_run_id):<br>required: **true**<br><p>The identifier of the scan Run.</p><br>
     /// - On success, responds with [`GetCodeScanOutput`](crate::operation::get_code_scan::GetCodeScanOutput) with field(s):
-    ///   - [`scan(Option<CodeScanData>)`](crate::operation::get_code_scan::GetCodeScanOutput::scan): Complete customer-visible scan data.
+    ///   - [`scan(Option<CodeScanData>)`](crate::operation::get_code_scan::GetCodeScanOutput::scan): <p>The scan.</p>
     /// - On failure, responds with [`SdkError<GetCodeScanError>`](crate::operation::get_code_scan::GetCodeScanError)
     pub fn get_code_scan(&self) -> crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder {
         crate::operation::get_code_scan::builders::GetCodeScanFluentBuilder::new(self.handle.clone())

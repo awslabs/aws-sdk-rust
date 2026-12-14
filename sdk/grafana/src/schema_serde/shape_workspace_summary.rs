@@ -18,7 +18,8 @@ static WORKSPACESUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static WORKSPACESUMMARY_MEMBER_ENDPOINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana#WorkspaceSummary$endpoint",
@@ -60,7 +61,8 @@ static WORKSPACESUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "name",
     6,
-);
+)
+.with_sensitive();
 static WORKSPACESUMMARY_MEMBER_NOTIFICATION_DESTINATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana#NotificationDestinationsList$member",

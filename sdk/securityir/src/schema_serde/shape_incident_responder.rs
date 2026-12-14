@@ -8,7 +8,8 @@ static INCIDENTRESPONDER_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static INCIDENTRESPONDER_MEMBER_JOB_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir#IncidentResponder$jobTitle",
@@ -18,7 +19,8 @@ static INCIDENTRESPONDER_MEMBER_JOB_TITLE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "jobTitle",
     1,
-);
+)
+.with_sensitive();
 static INCIDENTRESPONDER_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir#IncidentResponder$email",
@@ -28,7 +30,8 @@ static INCIDENTRESPONDER_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "email",
     2,
-);
+)
+.with_sensitive();
 static INCIDENTRESPONDER_MEMBER_COMMUNICATION_PREFERENCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir#CommunicationPreferences$member",

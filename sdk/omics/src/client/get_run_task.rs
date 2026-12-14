@@ -23,6 +23,8 @@ impl super::Client {
     ///   - [`failure_reason(Option<String>)`](crate::operation::get_run_task::GetRunTaskOutput::failure_reason): <p>The reason a task has failed.</p>
     ///   - [`image_details(Option<ImageDetails>)`](crate::operation::get_run_task::GetRunTaskOutput::image_details): <p>Details about the container image that this task uses.</p>
     ///   - [`uuid(Option<String>)`](crate::operation::get_run_task::GetRunTaskOutput::uuid): <p>The universally unique identifier (UUID) for the workflow task.</p>
+    ///   - [`networking_mode(Option<NetworkingMode>)`](crate::operation::get_run_task::GetRunTaskOutput::networking_mode): <p>Configuration for task networking behavior.</p>
+    ///   - [`configuration(Option<ConfigurationDetails>)`](crate::operation::get_run_task::GetRunTaskOutput::configuration): <p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>
     /// - On failure, responds with [`SdkError<GetRunTaskError>`](crate::operation::get_run_task::GetRunTaskError)
     pub fn get_run_task(&self) -> crate::operation::get_run_task::builders::GetRunTaskFluentBuilder {
         crate::operation::get_run_task::builders::GetRunTaskFluentBuilder::new(self.handle.clone())

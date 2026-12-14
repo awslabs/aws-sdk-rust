@@ -8,7 +8,8 @@ static COINBASECDPTOKENRESPONSEOUTPUT_MEMBER_BEARER_TOKEN: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "bearerToken",
     0,
-);
+)
+.with_sensitive();
 static COINBASECDPTOKENRESPONSEOUTPUT_MEMBER_WALLET_AUTH_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#CoinbaseCdpTokenResponseOutput$walletAuthToken",
@@ -18,7 +19,8 @@ static COINBASECDPTOKENRESPONSEOUTPUT_MEMBER_WALLET_AUTH_TOKEN: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "walletAuthToken",
     1,
-);
+)
+.with_sensitive();
 static COINBASECDPTOKENRESPONSEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#CoinbaseCdpTokenResponseOutput",

@@ -18,7 +18,8 @@ static DYNATRACESERVICEDETAILS_MEMBER_AUTHORIZATION_CONFIG: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Union,
     "authorizationConfig",
     1,
-);
+)
+.with_sensitive();
 static DYNATRACESERVICEDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent#DynatraceServiceDetails",

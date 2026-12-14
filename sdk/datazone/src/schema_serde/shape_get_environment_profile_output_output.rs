@@ -80,7 +80,8 @@ static GETENVIRONMENTPROFILEOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "name",
     7,
-);
+)
+.with_sensitive();
 static GETENVIRONMENTPROFILEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetEnvironmentProfileOutput$description",
@@ -90,7 +91,8 @@ static GETENVIRONMENTPROFILEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "description",
     8,
-);
+)
+.with_sensitive();
 static GETENVIRONMENTPROFILEOUTPUT_MEMBER_ENVIRONMENT_BLUEPRINT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetEnvironmentProfileOutput$environmentBlueprintId",

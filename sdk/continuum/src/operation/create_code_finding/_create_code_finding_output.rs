@@ -4,39 +4,39 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreateCodeFindingOutput {
-    /// The unique identifier assigned to the finding.
+    /// <p>The identifier of the finding.</p>
     pub finding_id: ::std::string::String,
-    /// The ARN of the ingested finding.
+    /// <p>The Amazon Resource Name (ARN) of the finding.</p>
     pub finding_arn: ::std::string::String,
-    /// The title extracted from the submitted document. Always populated at ingestion.
+    /// <p>The title.</p>
     pub title: ::std::string::String,
-    /// The finding's current lifecycle status -- SUBMITTED for a newly ingested finding, or the finding's present status when an idempotent retry replays an already-processed finding.
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
     pub status: crate::types::FindingStatus,
-    /// The timestamp when the finding was ingested.
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
     _request_id: Option<String>,
 }
 impl CreateCodeFindingOutput {
-    /// The unique identifier assigned to the finding.
+    /// <p>The identifier of the finding.</p>
     pub fn finding_id(&self) -> &str {
         use std::ops::Deref;
         self.finding_id.deref()
     }
-    /// The ARN of the ingested finding.
+    /// <p>The Amazon Resource Name (ARN) of the finding.</p>
     pub fn finding_arn(&self) -> &str {
         use std::ops::Deref;
         self.finding_arn.deref()
     }
-    /// The title extracted from the submitted document. Always populated at ingestion.
+    /// <p>The title.</p>
     pub fn title(&self) -> &str {
         use std::ops::Deref;
         self.title.deref()
     }
-    /// The finding's current lifecycle status -- SUBMITTED for a newly ingested finding, or the finding's present status when an idempotent retry replays an already-processed finding.
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
     pub fn status(&self) -> &crate::types::FindingStatus {
         &self.status
     }
-    /// The timestamp when the finding was ingested.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
@@ -65,78 +65,78 @@ pub struct CreateCodeFindingOutputBuilder {
     _request_id: Option<String>,
 }
 impl CreateCodeFindingOutputBuilder {
-    /// The unique identifier assigned to the finding.
+    /// <p>The identifier of the finding.</p>
     /// This field is required.
     pub fn finding_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.finding_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier assigned to the finding.
+    /// <p>The identifier of the finding.</p>
     pub fn set_finding_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.finding_id = input;
         self
     }
-    /// The unique identifier assigned to the finding.
+    /// <p>The identifier of the finding.</p>
     pub fn get_finding_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.finding_id
     }
-    /// The ARN of the ingested finding.
+    /// <p>The Amazon Resource Name (ARN) of the finding.</p>
     /// This field is required.
     pub fn finding_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.finding_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the ingested finding.
+    /// <p>The Amazon Resource Name (ARN) of the finding.</p>
     pub fn set_finding_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.finding_arn = input;
         self
     }
-    /// The ARN of the ingested finding.
+    /// <p>The Amazon Resource Name (ARN) of the finding.</p>
     pub fn get_finding_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.finding_arn
     }
-    /// The title extracted from the submitted document. Always populated at ingestion.
+    /// <p>The title.</p>
     /// This field is required.
     pub fn title(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.title = ::std::option::Option::Some(input.into());
         self
     }
-    /// The title extracted from the submitted document. Always populated at ingestion.
+    /// <p>The title.</p>
     pub fn set_title(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.title = input;
         self
     }
-    /// The title extracted from the submitted document. Always populated at ingestion.
+    /// <p>The title.</p>
     pub fn get_title(&self) -> &::std::option::Option<::std::string::String> {
         &self.title
     }
-    /// The finding's current lifecycle status -- SUBMITTED for a newly ingested finding, or the finding's present status when an idempotent retry replays an already-processed finding.
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::FindingStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// The finding's current lifecycle status -- SUBMITTED for a newly ingested finding, or the finding's present status when an idempotent retry replays an already-processed finding.
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::FindingStatus>) -> Self {
         self.status = input;
         self
     }
-    /// The finding's current lifecycle status -- SUBMITTED for a newly ingested finding, or the finding's present status when an idempotent retry replays an already-processed finding.
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::FindingStatus> {
         &self.status
     }
-    /// The timestamp when the finding was ingested.
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the finding was ingested.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// The timestamp when the finding was ingested.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }

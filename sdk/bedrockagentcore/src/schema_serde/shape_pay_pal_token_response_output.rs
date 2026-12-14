@@ -8,7 +8,8 @@ static PAYPALTOKENRESPONSEOUTPUT_MEMBER_BEARER_TOKEN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "bearerToken",
     0,
-);
+)
+.with_sensitive();
 static PAYPALTOKENRESPONSEOUTPUT_MEMBER_TOKEN_EXPIRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#PayPalTokenResponseOutput$tokenExpiry",

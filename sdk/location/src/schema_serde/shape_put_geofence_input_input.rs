@@ -53,6 +53,7 @@ static PUTGEOFENCEINPUT_MEMBER_GEOFENCE_PROPERTIES: ::aws_smithy_schema::Schema<
     "GeofenceProperties",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &PUTGEOFENCEINPUT_MEMBER_GEOFENCE_PROPERTIES_KEY,
     &PUTGEOFENCEINPUT_MEMBER_GEOFENCE_PROPERTIES_VALUE,

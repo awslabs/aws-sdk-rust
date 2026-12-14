@@ -42,6 +42,7 @@ static CONNECTIONFUNCTIONTESTRESULT_MEMBER_CONNECTION_FUNCTION_EXECUTION_LOGS: :
         "ConnectionFunctionExecutionLogs",
         2,
     )
+    .with_sensitive()
     .with_list_member(&CONNECTIONFUNCTIONTESTRESULT_MEMBER_CONNECTION_FUNCTION_EXECUTION_LOGS_MEMBER);
 static CONNECTIONFUNCTIONTESTRESULT_MEMBER_CONNECTION_FUNCTION_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -53,17 +54,20 @@ static CONNECTIONFUNCTIONTESTRESULT_MEMBER_CONNECTION_FUNCTION_ERROR_MESSAGE: ::
         ::aws_smithy_schema::ShapeType::String,
         "ConnectionFunctionErrorMessage",
         3,
-    );
-static CONNECTIONFUNCTIONTESTRESULT_MEMBER_CONNECTION_FUNCTION_OUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.cloudfront#ConnectionFunctionTestResult$ConnectionFunctionOutput",
-        "com.amazonaws.cloudfront",
-        "ConnectionFunctionTestResult",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "ConnectionFunctionOutput",
-    4,
-);
+    )
+    .with_sensitive();
+static CONNECTIONFUNCTIONTESTRESULT_MEMBER_CONNECTION_FUNCTION_OUTPUT: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.cloudfront#ConnectionFunctionTestResult$ConnectionFunctionOutput",
+            "com.amazonaws.cloudfront",
+            "ConnectionFunctionTestResult",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "ConnectionFunctionOutput",
+        4,
+    )
+    .with_sensitive();
 static CONNECTIONFUNCTIONTESTRESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront#ConnectionFunctionTestResult",

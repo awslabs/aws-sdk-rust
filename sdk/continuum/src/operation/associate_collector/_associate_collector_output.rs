@@ -4,26 +4,26 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AssociateCollectorOutput {
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::string::String,
-    /// The ARN of the Environment making the association.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub environment_arn: ::std::string::String,
-    /// The Collector identifier and ARN validated by this operation.
+    /// <p>The associated Collector.</p>
     pub associated_collector: ::std::option::Option<crate::types::AssociatedCollector>,
     _request_id: Option<String>,
 }
 impl AssociateCollectorOutput {
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> &str {
         use std::ops::Deref;
         self.environment_id.deref()
     }
-    /// The ARN of the Environment making the association.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn environment_arn(&self) -> &str {
         use std::ops::Deref;
         self.environment_arn.deref()
     }
-    /// The Collector identifier and ARN validated by this operation.
+    /// <p>The associated Collector.</p>
     pub fn associated_collector(&self) -> ::std::option::Option<&crate::types::AssociatedCollector> {
         self.associated_collector.as_ref()
     }
@@ -50,48 +50,48 @@ pub struct AssociateCollectorOutputBuilder {
     _request_id: Option<String>,
 }
 impl AssociateCollectorOutputBuilder {
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The unique identifier of the Environment making the association.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The ARN of the Environment making the association.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     /// This field is required.
     pub fn environment_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the Environment making the association.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn set_environment_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_arn = input;
         self
     }
-    /// The ARN of the Environment making the association.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn get_environment_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_arn
     }
-    /// The Collector identifier and ARN validated by this operation.
+    /// <p>The associated Collector.</p>
     /// This field is required.
     pub fn associated_collector(mut self, input: crate::types::AssociatedCollector) -> Self {
         self.associated_collector = ::std::option::Option::Some(input);
         self
     }
-    /// The Collector identifier and ARN validated by this operation.
+    /// <p>The associated Collector.</p>
     pub fn set_associated_collector(mut self, input: ::std::option::Option<crate::types::AssociatedCollector>) -> Self {
         self.associated_collector = input;
         self
     }
-    /// The Collector identifier and ARN validated by this operation.
+    /// <p>The associated Collector.</p>
     pub fn get_associated_collector(&self) -> &::std::option::Option<crate::types::AssociatedCollector> {
         &self.associated_collector
     }

@@ -8,7 +8,8 @@ static GUARDRAILCONTEXTUALGROUNDINGTIER_MEMBER_TIER_NAME: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "tierName",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTEXTUALGROUNDINGTIER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#GuardrailContextualGroundingTier",

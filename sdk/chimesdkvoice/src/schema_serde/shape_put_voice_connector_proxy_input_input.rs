@@ -53,7 +53,8 @@ static PUTVOICECONNECTORPROXYINPUT_MEMBER_FALL_BACK_PHONE_NUMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "FallBackPhoneNumber",
     3,
-);
+)
+.with_sensitive();
 static PUTVOICECONNECTORPROXYINPUT_MEMBER_DISABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#PutVoiceConnectorProxyInput$Disabled",

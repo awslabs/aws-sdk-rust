@@ -8,7 +8,8 @@ static MEDICALCODESPATIENTCONTEXT_MEMBER_SEX: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "sex",
     0,
-);
+)
+.with_sensitive();
 static MEDICALCODESPATIENTCONTEXT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodesPatientContext$status",
@@ -18,7 +19,8 @@ static MEDICALCODESPATIENTCONTEXT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "status",
     1,
-);
+)
+.with_sensitive();
 static MEDICALCODESPATIENTCONTEXT_MEMBER_DATE_OF_BIRTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodesPatientContext$dateOfBirth",
@@ -28,7 +30,8 @@ static MEDICALCODESPATIENTCONTEXT_MEMBER_DATE_OF_BIRTH: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "dateOfBirth",
     2,
-);
+)
+.with_sensitive();
 static MEDICALCODESPATIENTCONTEXT_MEMBER_INSURANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodesPatientContext$insurance",
@@ -38,7 +41,8 @@ static MEDICALCODESPATIENTCONTEXT_MEMBER_INSURANCE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "insurance",
     3,
-);
+)
+.with_sensitive();
 static MEDICALCODESPATIENTCONTEXT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodesPatientContext",

@@ -8,7 +8,8 @@ static WAYPOINTOPTIMIZATIONCONNECTION_MEMBER_DISTANCE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     0,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONCONNECTION_MEMBER_FROM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationConnection$From",
@@ -28,7 +29,8 @@ static WAYPOINTOPTIMIZATIONCONNECTION_MEMBER_REST_DURATION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Long,
     "RestDuration",
     2,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONCONNECTION_MEMBER_TO: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationConnection$To",
@@ -48,7 +50,8 @@ static WAYPOINTOPTIMIZATIONCONNECTION_MEMBER_TRAVEL_DURATION: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Long,
     "TravelDuration",
     4,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONCONNECTION_MEMBER_WAIT_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationConnection$WaitDuration",
@@ -58,7 +61,8 @@ static WAYPOINTOPTIMIZATIONCONNECTION_MEMBER_WAIT_DURATION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Long,
     "WaitDuration",
     5,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONCONNECTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationConnection",

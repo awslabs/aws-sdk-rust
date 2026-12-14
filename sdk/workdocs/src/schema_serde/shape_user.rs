@@ -10,25 +10,29 @@ static USER_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     1,
-);
+)
+.with_sensitive();
 static USER_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workdocs#User$EmailAddress", "com.amazonaws.workdocs", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     2,
-);
+)
+.with_sensitive();
 static USER_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workdocs#User$GivenName", "com.amazonaws.workdocs", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "GivenName",
     3,
-);
+)
+.with_sensitive();
 static USER_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workdocs#User$Surname", "com.amazonaws.workdocs", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "Surname",
     4,
-);
+)
+.with_sensitive();
 static USER_MEMBER_ORGANIZATION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workdocs#User$OrganizationId", "com.amazonaws.workdocs", "User"),
     ::aws_smithy_schema::ShapeType::String,

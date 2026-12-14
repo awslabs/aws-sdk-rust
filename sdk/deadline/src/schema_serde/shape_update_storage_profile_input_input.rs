@@ -62,7 +62,8 @@ static UPDATESTORAGEPROFILEINPUT_MEMBER_FILE_SYSTEM_LOCATIONS_TO_ADD_MEMBER: ::a
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static UPDATESTORAGEPROFILEINPUT_MEMBER_FILE_SYSTEM_LOCATIONS_TO_ADD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline.synthetic#UpdateStorageProfileInput$fileSystemLocationsToAdd",
@@ -84,7 +85,8 @@ static UPDATESTORAGEPROFILEINPUT_MEMBER_FILE_SYSTEM_LOCATIONS_TO_REMOVE_MEMBER: 
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static UPDATESTORAGEPROFILEINPUT_MEMBER_FILE_SYSTEM_LOCATIONS_TO_REMOVE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

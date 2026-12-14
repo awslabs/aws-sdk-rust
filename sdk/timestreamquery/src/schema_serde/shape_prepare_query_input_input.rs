@@ -8,7 +8,8 @@ static PREPAREQUERYINPUT_MEMBER_QUERY_STRING: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "QueryString",
     0,
-);
+)
+.with_sensitive();
 static PREPAREQUERYINPUT_MEMBER_VALIDATE_ONLY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.timestreamquery.synthetic#PrepareQueryInput$ValidateOnly",

@@ -8,7 +8,8 @@ static ROUTETOLLPRICEVALUERANGE_MEMBER_MIN: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Double,
     "Min",
     0,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICEVALUERANGE_MEMBER_MAX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPriceValueRange$Max",
@@ -18,7 +19,8 @@ static ROUTETOLLPRICEVALUERANGE_MEMBER_MAX: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Double,
     "Max",
     1,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICEVALUERANGE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPriceValueRange",

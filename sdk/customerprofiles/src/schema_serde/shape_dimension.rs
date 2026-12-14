@@ -9,7 +9,8 @@ static DIMENSION_MEMBER_PROFILEATTRIBUTES: ::aws_smithy_schema::Schema<'static> 
     "ProfileAttributes",
     0,
 )
-.with_json_name("ProfileAttributes");
+.with_json_name("ProfileAttributes")
+.with_sensitive();
 static DIMENSION_MEMBER_CALCULATEDATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CalculatedCustomAttributes$key",

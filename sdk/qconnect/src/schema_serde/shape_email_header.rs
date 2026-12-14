@@ -10,7 +10,8 @@ static EMAILHEADER_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static EMAILHEADER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#EmailHeader", "com.amazonaws.qconnect", "EmailHeader"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -29,7 +29,8 @@ static OPTIMIZEWAYPOINTSOUTPUT_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     1,
-);
+)
+.with_sensitive();
 static OPTIMIZEWAYPOINTSOUTPUT_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#OptimizeWaypointsOutput$Duration",
@@ -39,7 +40,8 @@ static OPTIMIZEWAYPOINTSOUTPUT_MEMBER_DURATION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     2,
-);
+)
+.with_sensitive();
 static OPTIMIZEWAYPOINTSOUTPUT_MEMBER_IMPEDING_WAYPOINTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationImpedingWaypointList$member",

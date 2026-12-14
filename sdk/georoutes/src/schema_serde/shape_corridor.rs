@@ -11,6 +11,7 @@ static CORRIDOR_MEMBER_LINE_STRING_MEMBER: ::aws_smithy_schema::Schema<'static> 
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&CORRIDOR_MEMBER_LINE_STRING_MEMBER_MEMBER);
 static CORRIDOR_MEMBER_LINE_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Corridor$LineString", "com.amazonaws.georoutes", "Corridor"),

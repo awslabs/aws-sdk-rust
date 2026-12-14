@@ -12,6 +12,8 @@ pub struct HostPropertiesResponse {
     pub ec2_instance_arn: ::std::option::Option<::std::string::String>,
     /// The instance type of the host EC2 instance.
     pub ec2_instance_type: ::std::option::Option<::std::string::String>,
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.
+    pub region: ::std::option::Option<::std::string::String>,
 }
 impl HostPropertiesResponse {
     /// The IP address of the host.
@@ -30,6 +32,10 @@ impl HostPropertiesResponse {
     pub fn ec2_instance_type(&self) -> ::std::option::Option<&str> {
         self.ec2_instance_type.as_deref()
     }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.
+    pub fn region(&self) -> ::std::option::Option<&str> {
+        self.region.as_deref()
+    }
 }
 impl HostPropertiesResponse {
     /// Creates a new builder-style object to manufacture [`HostPropertiesResponse`](crate::types::HostPropertiesResponse).
@@ -46,6 +52,7 @@ pub struct HostPropertiesResponseBuilder {
     pub(crate) host_name: ::std::option::Option<::std::string::String>,
     pub(crate) ec2_instance_arn: ::std::option::Option<::std::string::String>,
     pub(crate) ec2_instance_type: ::std::option::Option<::std::string::String>,
+    pub(crate) region: ::std::option::Option<::std::string::String>,
 }
 impl HostPropertiesResponseBuilder {
     /// The IP address of the host.
@@ -104,6 +111,20 @@ impl HostPropertiesResponseBuilder {
     pub fn get_ec2_instance_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.ec2_instance_type
     }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.
+    pub fn region(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.region = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.
+    pub fn set_region(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.region = input;
+        self
+    }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.
+    pub fn get_region(&self) -> &::std::option::Option<::std::string::String> {
+        &self.region
+    }
     /// Consumes the builder and constructs a [`HostPropertiesResponse`](crate::types::HostPropertiesResponse).
     pub fn build(self) -> crate::types::HostPropertiesResponse {
         crate::types::HostPropertiesResponse {
@@ -111,6 +132,7 @@ impl HostPropertiesResponseBuilder {
             host_name: self.host_name,
             ec2_instance_arn: self.ec2_instance_arn,
             ec2_instance_type: self.ec2_instance_type,
+            region: self.region,
         }
     }
 }

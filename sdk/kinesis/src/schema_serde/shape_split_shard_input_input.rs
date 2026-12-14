@@ -29,6 +29,17 @@ static SPLITSHARDINPUT_MEMBER_NEW_STARTING_HASH_KEY: ::aws_smithy_schema::Schema
     "NewStartingHashKey",
     2,
 );
+static SPLITSHARDINPUT_MEMBER_STREAM_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamARN".to_string()),
+        )])),
+    )));
+    map
+});
 static SPLITSHARDINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#SplitShardInput$StreamARN",
@@ -38,7 +49,19 @@ static SPLITSHARDINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "StreamARN",
     3,
-);
+)
+.with_traits(&SPLITSHARDINPUT_MEMBER_STREAM_ARN_TRAITS);
+static SPLITSHARDINPUT_MEMBER_STREAM_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamId".to_string()),
+        )])),
+    )));
+    map
+});
 static SPLITSHARDINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#SplitShardInput$StreamId",
@@ -48,7 +71,8 @@ static SPLITSHARDINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "StreamId",
     4,
-);
+)
+.with_traits(&SPLITSHARDINPUT_MEMBER_STREAM_ID_TRAITS);
 static SPLITSHARDINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#SplitShardInput",

@@ -20,7 +20,8 @@ static MEDIAINSIGHTSPIPELINECONFIGURATION_MEMBER_MEDIA_INSIGHTS_PIPELINE_CONFIGU
         ::aws_smithy_schema::ShapeType::String,
         "MediaInsightsPipelineConfigurationArn",
         1,
-    );
+    )
+    .with_sensitive();
 static MEDIAINSIGHTSPIPELINECONFIGURATION_MEMBER_RESOURCE_ACCESS_ROLE_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -31,7 +32,8 @@ static MEDIAINSIGHTSPIPELINECONFIGURATION_MEMBER_RESOURCE_ACCESS_ROLE_ARN: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "ResourceAccessRoleArn",
         2,
-    );
+    )
+    .with_sensitive();
 static MEDIAINSIGHTSPIPELINECONFIGURATION_MEMBER_REAL_TIME_ALERT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

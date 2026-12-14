@@ -17,7 +17,9 @@ pub struct VerifyPinDataInput {
     /// <p>The <code>ISO_Format_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
     /// <p>The <code>ISO_Format_3</code> PIN block format is the same as <code>ISO_Format_0</code> except that the fill digits are random values from 10 to 15.</p>
     pub pin_block_format: ::std::option::Option<crate::types::PinBlockFormatForPinData>,
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub pin_data_length: ::std::option::Option<i32>,
     /// <p>The attributes and values for the DUKPT encrypted PIN block data.</p>
     pub dukpt_attributes: ::std::option::Option<crate::types::DukptAttributes>,
@@ -51,7 +53,9 @@ impl VerifyPinDataInput {
     pub fn pin_block_format(&self) -> ::std::option::Option<&crate::types::PinBlockFormatForPinData> {
         self.pin_block_format.as_ref()
     }
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub fn pin_data_length(&self) -> ::std::option::Option<i32> {
         self.pin_data_length
     }
@@ -196,17 +200,23 @@ impl VerifyPinDataInputBuilder {
     pub fn get_pin_block_format(&self) -> &::std::option::Option<crate::types::PinBlockFormatForPinData> {
         &self.pin_block_format
     }
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub fn pin_data_length(mut self, input: i32) -> Self {
         self.pin_data_length = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub fn set_pin_data_length(mut self, input: ::std::option::Option<i32>) -> Self {
         self.pin_data_length = input;
         self
     }
-    /// <p>The length of PIN being verified.</p>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
+    /// </important>
     pub fn get_pin_data_length(&self) -> &::std::option::Option<i32> {
         &self.pin_data_length
     }

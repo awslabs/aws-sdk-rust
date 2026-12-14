@@ -18,7 +18,8 @@ static CREATECHANNELINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static CREATECHANNELINPUT_MEMBER_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#CreateChannelInput$Mode",
@@ -48,7 +49,8 @@ static CREATECHANNELINPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Metadata",
     4,
-);
+)
+.with_sensitive();
 static CREATECHANNELINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#CreateChannelInput$ClientRequestToken",
@@ -58,7 +60,8 @@ static CREATECHANNELINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "ClientRequestToken",
     5,
-);
+)
+.with_sensitive();
 static CREATECHANNELINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#TagList$member",
@@ -100,7 +103,8 @@ static CREATECHANNELINPUT_MEMBER_CHANNEL_ID: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "ChannelId",
     8,
-);
+)
+.with_sensitive();
 static CREATECHANNELINPUT_MEMBER_MEMBER_ARNS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#ChannelMemberArns$member",

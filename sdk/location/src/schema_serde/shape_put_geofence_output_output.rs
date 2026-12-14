@@ -19,7 +19,8 @@ static PUTGEOFENCEOUTPUT_MEMBER_CREATE_TIME: ::aws_smithy_schema::Schema<'static
     "CreateTime",
     1,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static PUTGEOFENCEOUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#PutGeofenceOutput$UpdateTime",
@@ -30,7 +31,8 @@ static PUTGEOFENCEOUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static
     "UpdateTime",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static PUTGEOFENCEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#PutGeofenceOutput",

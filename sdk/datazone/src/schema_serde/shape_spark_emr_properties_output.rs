@@ -18,7 +18,8 @@ static SPARKEMRPROPERTIESOUTPUT_MEMBER_CREDENTIALS: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "credentials",
     1,
-);
+)
+.with_sensitive();
 static SPARKEMRPROPERTIESOUTPUT_MEMBER_CREDENTIALS_EXPIRATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#SparkEmrPropertiesOutput$credentialsExpiration",
@@ -139,7 +140,8 @@ static SPARKEMRPROPERTIESOUTPUT_MEMBER_MANAGED_ENDPOINT_CREDENTIALS: ::aws_smith
     ::aws_smithy_schema::ShapeType::Structure,
     "managedEndpointCredentials",
     13,
-);
+)
+.with_sensitive();
 static SPARKEMRPROPERTIESOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#SparkEmrPropertiesOutput",

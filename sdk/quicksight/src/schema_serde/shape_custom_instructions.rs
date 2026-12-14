@@ -8,7 +8,8 @@ static CUSTOMINSTRUCTIONS_MEMBER_CUSTOM_INSTRUCTIONS_STRING: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "CustomInstructionsString",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMINSTRUCTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#CustomInstructions",

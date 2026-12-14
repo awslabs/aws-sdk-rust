@@ -8,7 +8,8 @@ static CATALOGITEM_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Id",
     0,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$Name",
@@ -18,7 +19,8 @@ static CATALOGITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$Code",
@@ -28,7 +30,8 @@ static CATALOGITEM_MEMBER_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Code",
     2,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$Type",
@@ -38,7 +41,8 @@ static CATALOGITEM_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     3,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$Category",
@@ -48,7 +52,8 @@ static CATALOGITEM_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Category",
     4,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$Description",
@@ -58,7 +63,8 @@ static CATALOGITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     5,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_ADDITIONAL_INFORMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$AdditionalInformation",
@@ -68,7 +74,8 @@ static CATALOGITEM_MEMBER_ADDITIONAL_INFORMATION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "AdditionalInformation",
     6,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_IMAGE_LINK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$ImageLink",
@@ -78,7 +85,8 @@ static CATALOGITEM_MEMBER_IMAGE_LINK: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "ImageLink",
     7,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_LINK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$Link",
@@ -88,7 +96,8 @@ static CATALOGITEM_MEMBER_LINK: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Link",
     8,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#CatalogItem$CreatedAt",
@@ -118,7 +127,8 @@ static CATALOGITEM_MEMBER_PRICE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Price",
     11,
-);
+)
+.with_sensitive();
 static CATALOGITEM_MEMBER_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#Attributes$key",
@@ -149,6 +159,7 @@ static CATALOGITEM_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::a
     "Attributes",
     12,
 )
+.with_sensitive()
 .with_map_members(&CATALOGITEM_MEMBER_ATTRIBUTES_KEY, &CATALOGITEM_MEMBER_ATTRIBUTES_VALUE);
 static CATALOGITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

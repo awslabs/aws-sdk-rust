@@ -18,7 +18,8 @@ static EVENTSCONFIGURATION_MEMBER_OUTBOUND_EVENTS_HTTPS_ENDPOINT: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "OutboundEventsHTTPSEndpoint",
     1,
-);
+)
+.with_sensitive();
 static EVENTSCONFIGURATION_MEMBER_LAMBDA_FUNCTION_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime#EventsConfiguration$LambdaFunctionArn",
@@ -28,7 +29,8 @@ static EVENTSCONFIGURATION_MEMBER_LAMBDA_FUNCTION_ARN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "LambdaFunctionArn",
     2,
-);
+)
+.with_sensitive();
 static EVENTSCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#EventsConfiguration", "com.amazonaws.chime", "EventsConfiguration"),
     ::aws_smithy_schema::ShapeType::Structure,

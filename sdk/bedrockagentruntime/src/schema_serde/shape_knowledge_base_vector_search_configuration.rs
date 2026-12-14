@@ -30,7 +30,8 @@ static KNOWLEDGEBASEVECTORSEARCHCONFIGURATION_MEMBER_FILTER: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Union,
     "filter",
     2,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASEVECTORSEARCHCONFIGURATION_MEMBER_RERANKING_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

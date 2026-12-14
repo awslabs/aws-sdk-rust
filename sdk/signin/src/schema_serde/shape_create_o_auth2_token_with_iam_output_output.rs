@@ -9,7 +9,8 @@ static CREATEOAUTH2TOKENWITHIAMOUTPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::
     "accessToken",
     0,
 )
-.with_json_name("access_token");
+.with_json_name("access_token")
+.with_sensitive();
 static CREATEOAUTH2TOKENWITHIAMOUTPUT_MEMBER_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.signin.synthetic#CreateOAuth2TokenWithIAMOutput$tokenType",

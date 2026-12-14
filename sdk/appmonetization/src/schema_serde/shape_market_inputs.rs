@@ -8,7 +8,8 @@ static MARKETINPUTS_MEMBER_EXPECTED_USERS: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "expectedUsers",
     0,
-);
+)
+.with_sensitive();
 static MARKETINPUTS_MEMBER_MEASURED_CONVERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#MarketInputs$measuredConversion",
@@ -18,7 +19,8 @@ static MARKETINPUTS_MEMBER_MEASURED_CONVERSION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "measuredConversion",
     1,
-);
+)
+.with_sensitive();
 static MARKETINPUTS_MEMBER_CUSTOMER_TYPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#CustomerTypeList$member",
@@ -28,7 +30,8 @@ static MARKETINPUTS_MEMBER_CUSTOMER_TYPES_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static MARKETINPUTS_MEMBER_CUSTOMER_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#MarketInputs$customerTypes",
@@ -49,7 +52,8 @@ static MARKETINPUTS_MEMBER_CHECKOUT_DROP_OFF: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Structure,
     "checkoutDropOff",
     3,
-);
+)
+.with_sensitive();
 static MARKETINPUTS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#MarketInputs",

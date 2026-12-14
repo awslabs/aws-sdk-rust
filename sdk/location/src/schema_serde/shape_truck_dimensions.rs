@@ -8,7 +8,8 @@ static TRUCKDIMENSIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Double,
     "Length",
     0,
-);
+)
+.with_sensitive();
 static TRUCKDIMENSIONS_MEMBER_HEIGHT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#TruckDimensions$Height",
@@ -18,7 +19,8 @@ static TRUCKDIMENSIONS_MEMBER_HEIGHT: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Double,
     "Height",
     1,
-);
+)
+.with_sensitive();
 static TRUCKDIMENSIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#TruckDimensions$Width",
@@ -28,7 +30,8 @@ static TRUCKDIMENSIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Double,
     "Width",
     2,
-);
+)
+.with_sensitive();
 static TRUCKDIMENSIONS_MEMBER_UNIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#TruckDimensions$Unit", "com.amazonaws.location", "TruckDimensions"),
     ::aws_smithy_schema::ShapeType::String,

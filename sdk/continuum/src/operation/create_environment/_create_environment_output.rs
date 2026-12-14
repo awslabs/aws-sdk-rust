@@ -4,34 +4,40 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreateEnvironmentOutput {
-    /// The unique identifier assigned to the environment.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::string::String,
-    /// The ARN of the created environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub environment_arn: ::std::string::String,
-    /// The initial status of the environment. Always ACTIVE on successful creation.
+    /// <p>The current status of the resource.</p>
     pub status: crate::types::EnvironmentStatus,
-    /// The timestamp when the environment was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
+    /// The tags on the environment.
+    pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl CreateEnvironmentOutput {
-    /// The unique identifier assigned to the environment.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> &str {
         use std::ops::Deref;
         self.environment_id.deref()
     }
-    /// The ARN of the created environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn environment_arn(&self) -> &str {
         use std::ops::Deref;
         self.environment_arn.deref()
     }
-    /// The initial status of the environment. Always ACTIVE on successful creation.
+    /// <p>The current status of the resource.</p>
     pub fn status(&self) -> &crate::types::EnvironmentStatus {
         &self.status
     }
-    /// The timestamp when the environment was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
+    }
+    /// The tags on the environment.
+    pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.tags.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for CreateEnvironmentOutput {
@@ -54,68 +60,89 @@ pub struct CreateEnvironmentOutputBuilder {
     pub(crate) environment_arn: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::EnvironmentStatus>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl CreateEnvironmentOutputBuilder {
-    /// The unique identifier assigned to the environment.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier assigned to the environment.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The unique identifier assigned to the environment.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The ARN of the created environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     /// This field is required.
     pub fn environment_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the created environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn set_environment_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_arn = input;
         self
     }
-    /// The ARN of the created environment.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn get_environment_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_arn
     }
-    /// The initial status of the environment. Always ACTIVE on successful creation.
+    /// <p>The current status of the resource.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::EnvironmentStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// The initial status of the environment. Always ACTIVE on successful creation.
+    /// <p>The current status of the resource.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::EnvironmentStatus>) -> Self {
         self.status = input;
         self
     }
-    /// The initial status of the environment. Always ACTIVE on successful creation.
+    /// <p>The current status of the resource.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::EnvironmentStatus> {
         &self.status
     }
-    /// The timestamp when the environment was created.
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the environment was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// The timestamp when the environment was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
+    }
+    /// Adds a key-value pair to `tags`.
+    ///
+    /// To override the contents of this collection use [`set_tags`](Self::set_tags).
+    ///
+    /// The tags on the environment.
+    pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut hash_map = self.tags.unwrap_or_default();
+        hash_map.insert(k.into(), v.into());
+        self.tags = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// The tags on the environment.
+    pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.tags = input;
+        self
+    }
+    /// The tags on the environment.
+    pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        &self.tags
     }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
@@ -160,6 +187,7 @@ impl CreateEnvironmentOutputBuilder {
                     "created_at was not specified but it is required when building CreateEnvironmentOutput",
                 )
             })?,
+            tags: self.tags,
             _request_id: self._request_id,
         })
     }

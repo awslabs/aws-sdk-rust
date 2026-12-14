@@ -128,6 +128,7 @@ static CONVERSESTREAMINPUT_MEMBER_PROMPT_VARIABLES: ::aws_smithy_schema::Schema<
     "promptVariables",
     8,
 )
+.with_sensitive()
 .with_map_members(
     &CONVERSESTREAMINPUT_MEMBER_PROMPT_VARIABLES_KEY,
     &CONVERSESTREAMINPUT_MEMBER_PROMPT_VARIABLES_VALUE,
@@ -185,6 +186,7 @@ static CONVERSESTREAMINPUT_MEMBER_REQUEST_METADATA: ::aws_smithy_schema::Schema<
     "requestMetadata",
     10,
 )
+.with_sensitive()
 .with_map_members(
     &CONVERSESTREAMINPUT_MEMBER_REQUEST_METADATA_KEY,
     &CONVERSESTREAMINPUT_MEMBER_REQUEST_METADATA_VALUE,

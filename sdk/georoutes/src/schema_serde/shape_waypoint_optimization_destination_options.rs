@@ -9,16 +9,18 @@ static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_ACCESS_HOURS: ::aws_smithy_
     "AccessHours",
     0,
 );
-static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_APPOINTMENT_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.georoutes#WaypointOptimizationDestinationOptions$AppointmentTime",
-        "com.amazonaws.georoutes",
-        "WaypointOptimizationDestinationOptions",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "AppointmentTime",
-    1,
-);
+static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_APPOINTMENT_TIME: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.georoutes#WaypointOptimizationDestinationOptions$AppointmentTime",
+            "com.amazonaws.georoutes",
+            "WaypointOptimizationDestinationOptions",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "AppointmentTime",
+        1,
+    )
+    .with_sensitive();
 static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationDestinationOptions$Heading",
@@ -28,7 +30,8 @@ static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_HEADING: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     2,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationDestinationOptions$Id",
@@ -39,16 +42,18 @@ static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_ID: ::aws_smithy_schema::Sc
     "Id",
     3,
 );
-static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_SERVICE_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.georoutes#WaypointOptimizationDestinationOptions$ServiceDuration",
-        "com.amazonaws.georoutes",
-        "WaypointOptimizationDestinationOptions",
-    ),
-    ::aws_smithy_schema::ShapeType::Long,
-    "ServiceDuration",
-    4,
-);
+static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_SERVICE_DURATION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.georoutes#WaypointOptimizationDestinationOptions$ServiceDuration",
+            "com.amazonaws.georoutes",
+            "WaypointOptimizationDestinationOptions",
+        ),
+        ::aws_smithy_schema::ShapeType::Long,
+        "ServiceDuration",
+        4,
+    )
+    .with_sensitive();
 static WAYPOINTOPTIMIZATIONDESTINATIONOPTIONS_MEMBER_SIDE_OF_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationDestinationOptions$SideOfStreet",

@@ -30,6 +30,8 @@ pub struct Statistics {
     pub aggregation_start_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// The end time for the aggregation.
     pub aggregation_end_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred.
+    pub region: ::std::option::Option<::std::string::String>,
 }
 impl Statistics {
     /// The queue ID.
@@ -84,6 +86,10 @@ impl Statistics {
     pub fn aggregation_end_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.aggregation_end_time.as_ref()
     }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred.
+    pub fn region(&self) -> ::std::option::Option<&str> {
+        self.region.as_deref()
+    }
 }
 impl Statistics {
     /// Creates a new builder-style object to manufacture [`Statistics`](crate::types::Statistics).
@@ -109,6 +115,7 @@ pub struct StatisticsBuilder {
     pub(crate) runtime_in_seconds: ::std::option::Option<crate::types::Stats>,
     pub(crate) aggregation_start_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) aggregation_end_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) region: ::std::option::Option<::std::string::String>,
 }
 impl StatisticsBuilder {
     /// The queue ID.
@@ -296,6 +303,20 @@ impl StatisticsBuilder {
     pub fn get_aggregation_end_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.aggregation_end_time
     }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred.
+    pub fn region(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.region = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred.
+    pub fn set_region(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.region = input;
+        self
+    }
+    /// The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred.
+    pub fn get_region(&self) -> &::std::option::Option<::std::string::String> {
+        &self.region
+    }
     /// Consumes the builder and constructs a [`Statistics`](crate::types::Statistics).
     /// This method will fail if any of the following fields are not set:
     /// - [`count`](crate::types::builders::StatisticsBuilder::count)
@@ -319,6 +340,7 @@ impl StatisticsBuilder {
             runtime_in_seconds: self.runtime_in_seconds,
             aggregation_start_time: self.aggregation_start_time,
             aggregation_end_time: self.aggregation_end_time,
+            region: self.region,
         })
     }
 }

@@ -28,7 +28,8 @@ static TASKSUBMITTEDEVENTDETAILS_MEMBER_OUTPUT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "output",
     2,
-);
+)
+.with_sensitive();
 static TASKSUBMITTEDEVENTDETAILS_MEMBER_OUTPUT_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#TaskSubmittedEventDetails$outputDetails",

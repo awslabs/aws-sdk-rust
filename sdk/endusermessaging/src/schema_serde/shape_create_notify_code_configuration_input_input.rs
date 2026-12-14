@@ -51,7 +51,8 @@ static CREATENOTIFYCODECONFIGURATIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "clientToken",
     4,
-);
+)
+.with_sensitive();
 static CREATENOTIFYCODECONFIGURATIONINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#TagList$member",

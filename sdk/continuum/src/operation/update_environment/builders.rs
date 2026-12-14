@@ -22,7 +22,7 @@ impl crate::operation::update_environment::builders::UpdateEnvironmentInputBuild
 }
 /// Fluent builder constructing a request to `UpdateEnvironment`.
 ///
-/// Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, its patch creation policy, its focus mode, and its pentest configuration can be changed.
+/// <p>Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateEnvironmentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,45 +109,45 @@ impl UpdateEnvironmentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The unique identifier of the environment to update.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.name(input.into());
         self
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_name(input);
         self
     }
-    /// The new customer-visible name.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_name()
     }
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub fn configuration(mut self, input: crate::types::UpdateEnvironmentConfiguration) -> Self {
         self.inner = self.inner.configuration(input);
         self
     }
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub fn set_configuration(mut self, input: ::std::option::Option<crate::types::UpdateEnvironmentConfiguration>) -> Self {
         self.inner = self.inner.set_configuration(input);
         self
     }
-    /// Type-specific configuration changes. Omission preserves the configuration.
+    /// <p>The configuration.</p>
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::UpdateEnvironmentConfiguration> {
         self.inner.get_configuration()
     }

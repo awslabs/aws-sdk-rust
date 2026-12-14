@@ -39,6 +39,7 @@ static PROTECTEDJOBPARAMETERS_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'st
     "parameters",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &PROTECTEDJOBPARAMETERS_MEMBER_PARAMETERS_KEY,
     &PROTECTEDJOBPARAMETERS_MEMBER_PARAMETERS_VALUE,

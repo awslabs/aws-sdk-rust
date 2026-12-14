@@ -28,7 +28,8 @@ static UPDATECUSTOMKEYSTOREINPUT_MEMBER_KEY_STORE_PASSWORD: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "KeyStorePassword",
     2,
-);
+)
+.with_sensitive();
 static UPDATECUSTOMKEYSTOREINPUT_MEMBER_CLOUD_HSM_CLUSTER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms.synthetic#UpdateCustomKeyStoreInput$CloudHsmClusterId",

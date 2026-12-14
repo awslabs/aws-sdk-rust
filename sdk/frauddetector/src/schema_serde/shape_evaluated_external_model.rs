@@ -49,6 +49,7 @@ static EVALUATEDEXTERNALMODEL_MEMBER_INPUT_VARIABLES: ::aws_smithy_schema::Schem
     "inputVariables",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &EVALUATEDEXTERNALMODEL_MEMBER_INPUT_VARIABLES_KEY,
     &EVALUATEDEXTERNALMODEL_MEMBER_INPUT_VARIABLES_VALUE,
@@ -83,6 +84,7 @@ static EVALUATEDEXTERNALMODEL_MEMBER_OUTPUT_VARIABLES: ::aws_smithy_schema::Sche
     "outputVariables",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &EVALUATEDEXTERNALMODEL_MEMBER_OUTPUT_VARIABLES_KEY,
     &EVALUATEDEXTERNALMODEL_MEMBER_OUTPUT_VARIABLES_VALUE,

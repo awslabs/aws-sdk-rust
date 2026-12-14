@@ -29,7 +29,8 @@ static CREATEGLOSSARYTERMINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static CREATEGLOSSARYTERMINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateGlossaryTermInput$status",
@@ -49,7 +50,8 @@ static CREATEGLOSSARYTERMINPUT_MEMBER_SHORT_DESCRIPTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "shortDescription",
     4,
-);
+)
+.with_sensitive();
 static CREATEGLOSSARYTERMINPUT_MEMBER_LONG_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateGlossaryTermInput$longDescription",
@@ -59,7 +61,8 @@ static CREATEGLOSSARYTERMINPUT_MEMBER_LONG_DESCRIPTION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "longDescription",
     5,
-);
+)
+.with_sensitive();
 static CREATEGLOSSARYTERMINPUT_MEMBER_TERM_RELATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateGlossaryTermInput$termRelations",

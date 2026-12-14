@@ -8,7 +8,8 @@ static DICOMTAGS_MEMBER_DICOM_PATIENT_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "DICOMPatientId",
     0,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_PATIENT_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMPatientName",
@@ -18,7 +19,8 @@ static DICOMTAGS_MEMBER_DICOM_PATIENT_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "DICOMPatientName",
     1,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_PATIENT_BIRTH_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMPatientBirthDate",
@@ -28,7 +30,8 @@ static DICOMTAGS_MEMBER_DICOM_PATIENT_BIRTH_DATE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "DICOMPatientBirthDate",
     2,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_PATIENT_SEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMPatientSex",
@@ -38,7 +41,8 @@ static DICOMTAGS_MEMBER_DICOM_PATIENT_SEX: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "DICOMPatientSex",
     3,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_STUDY_INSTANCE_UID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMStudyInstanceUID",
@@ -48,7 +52,8 @@ static DICOMTAGS_MEMBER_DICOM_STUDY_INSTANCE_UID: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyInstanceUID",
     4,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_STUDY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMStudyId",
@@ -58,7 +63,8 @@ static DICOMTAGS_MEMBER_DICOM_STUDY_ID: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyId",
     5,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_STUDY_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMStudyDescription",
@@ -68,7 +74,8 @@ static DICOMTAGS_MEMBER_DICOM_STUDY_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyDescription",
     6,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_NUMBER_OF_STUDY_RELATED_SERIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMNumberOfStudyRelatedSeries",
@@ -98,7 +105,8 @@ static DICOMTAGS_MEMBER_DICOM_ACCESSION_NUMBER: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "DICOMAccessionNumber",
     9,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_SERIES_INSTANCE_UID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMSeriesInstanceUID",
@@ -108,7 +116,8 @@ static DICOMTAGS_MEMBER_DICOM_SERIES_INSTANCE_UID: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "DICOMSeriesInstanceUID",
     10,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_SERIES_MODALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMSeriesModality",
@@ -118,7 +127,8 @@ static DICOMTAGS_MEMBER_DICOM_SERIES_MODALITY: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "DICOMSeriesModality",
     11,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_SERIES_BODY_PART: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMSeriesBodyPart",
@@ -128,7 +138,8 @@ static DICOMTAGS_MEMBER_DICOM_SERIES_BODY_PART: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "DICOMSeriesBodyPart",
     12,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_SERIES_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMSeriesNumber",
@@ -138,7 +149,8 @@ static DICOMTAGS_MEMBER_DICOM_SERIES_NUMBER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Integer,
     "DICOMSeriesNumber",
     13,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_STUDY_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMStudyDate",
@@ -148,7 +160,8 @@ static DICOMTAGS_MEMBER_DICOM_STUDY_DATE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyDate",
     14,
-);
+)
+.with_sensitive();
 static DICOMTAGS_MEMBER_DICOM_STUDY_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMTags$DICOMStudyTime",
@@ -158,7 +171,8 @@ static DICOMTAGS_MEMBER_DICOM_STUDY_TIME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyTime",
     15,
-);
+)
+.with_sensitive();
 static DICOMTAGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.medicalimaging#DICOMTags", "com.amazonaws.medicalimaging", "DICOMTags"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -8,7 +8,8 @@ static TOPICNUMERICEQUALITYFILTER_MEMBER_CONSTANT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "Constant",
     0,
-);
+)
+.with_sensitive();
 static TOPICNUMERICEQUALITYFILTER_MEMBER_AGGREGATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicNumericEqualityFilter$Aggregation",

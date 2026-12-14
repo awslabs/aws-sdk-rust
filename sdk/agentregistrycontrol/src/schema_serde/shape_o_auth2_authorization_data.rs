@@ -8,7 +8,8 @@ static OAUTH2AUTHORIZATIONDATA_MEMBER_AUTHORIZATION_URL: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "authorizationUrl",
     0,
-);
+)
+.with_sensitive();
 static OAUTH2AUTHORIZATIONDATA_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#OAuth2AuthorizationData$userId",
@@ -18,7 +19,8 @@ static OAUTH2AUTHORIZATIONDATA_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "userId",
     1,
-);
+)
+.with_sensitive();
 static OAUTH2AUTHORIZATIONDATA_MEMBER_AUTHORIZATION_ATTEMPT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#OAuth2AuthorizationData$authorizationAttemptId",

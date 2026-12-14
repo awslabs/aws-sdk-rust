@@ -18,7 +18,8 @@ static ADMINSETUSERSETTINGSINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     1,
-);
+)
+.with_sensitive();
 static ADMINSETUSERSETTINGSINPUT_MEMBER_MFA_OPTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#MFAOptionListType$member",

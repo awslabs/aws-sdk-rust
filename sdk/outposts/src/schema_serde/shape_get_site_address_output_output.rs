@@ -28,7 +28,8 @@ static GETSITEADDRESSOUTPUT_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "Address",
     2,
-);
+)
+.with_sensitive();
 static GETSITEADDRESSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.outposts.synthetic#GetSiteAddressOutput",

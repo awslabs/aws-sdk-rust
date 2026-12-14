@@ -69,6 +69,7 @@ static APPLICATION_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "tags",
     8,
 )
+.with_sensitive()
 .with_map_members(&APPLICATION_MEMBER_TAGS_KEY, &APPLICATION_MEMBER_TAGS_VALUE);
 static APPLICATION_MEMBER_WAVE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mgn#Application$waveID", "com.amazonaws.mgn", "Application"),

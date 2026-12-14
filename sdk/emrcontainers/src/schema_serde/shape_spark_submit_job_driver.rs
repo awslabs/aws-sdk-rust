@@ -8,7 +8,8 @@ static SPARKSUBMITJOBDRIVER_MEMBER_ENTRY_POINT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "entryPoint",
     0,
-);
+)
+.with_sensitive();
 static SPARKSUBMITJOBDRIVER_MEMBER_ENTRY_POINT_ARGUMENTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#EntryPointArguments$member",
@@ -18,7 +19,8 @@ static SPARKSUBMITJOBDRIVER_MEMBER_ENTRY_POINT_ARGUMENTS_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SPARKSUBMITJOBDRIVER_MEMBER_ENTRY_POINT_ARGUMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#SparkSubmitJobDriver$entryPointArguments",
@@ -39,7 +41,8 @@ static SPARKSUBMITJOBDRIVER_MEMBER_SPARK_SUBMIT_PARAMETERS: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "sparkSubmitParameters",
     2,
-);
+)
+.with_sensitive();
 static SPARKSUBMITJOBDRIVER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#SparkSubmitJobDriver",

@@ -8,13 +8,15 @@ static PATTERNOBJECTFILTER_MEMBER_OBJECT_TYPE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "objectType",
     0,
-);
+)
+.with_sensitive();
 static PATTERNOBJECTFILTER_MEMBER_INCLUSION_FILTERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagent#FilterList$member", "com.amazonaws.bedrockagent", "FilterList"),
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PATTERNOBJECTFILTER_MEMBER_INCLUSION_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#PatternObjectFilter$inclusionFilters",
@@ -25,13 +27,15 @@ static PATTERNOBJECTFILTER_MEMBER_INCLUSION_FILTERS: ::aws_smithy_schema::Schema
     "inclusionFilters",
     1,
 )
+.with_sensitive()
 .with_list_member(&PATTERNOBJECTFILTER_MEMBER_INCLUSION_FILTERS_MEMBER);
 static PATTERNOBJECTFILTER_MEMBER_EXCLUSION_FILTERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagent#FilterList$member", "com.amazonaws.bedrockagent", "FilterList"),
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PATTERNOBJECTFILTER_MEMBER_EXCLUSION_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#PatternObjectFilter$exclusionFilters",
@@ -42,6 +46,7 @@ static PATTERNOBJECTFILTER_MEMBER_EXCLUSION_FILTERS: ::aws_smithy_schema::Schema
     "exclusionFilters",
     2,
 )
+.with_sensitive()
 .with_list_member(&PATTERNOBJECTFILTER_MEMBER_EXCLUSION_FILTERS_MEMBER);
 static PATTERNOBJECTFILTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

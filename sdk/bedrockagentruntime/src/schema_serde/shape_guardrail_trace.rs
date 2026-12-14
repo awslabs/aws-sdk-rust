@@ -28,7 +28,8 @@ static GUARDRAILTRACE_MEMBER_INPUT_ASSESSMENTS_MEMBER: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILTRACE_MEMBER_INPUT_ASSESSMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailTrace$inputAssessments",
@@ -49,7 +50,8 @@ static GUARDRAILTRACE_MEMBER_OUTPUT_ASSESSMENTS_MEMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILTRACE_MEMBER_OUTPUT_ASSESSMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailTrace$outputAssessments",
@@ -70,7 +72,8 @@ static GUARDRAILTRACE_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Structure,
     "metadata",
     4,
-);
+)
+.with_sensitive();
 static GUARDRAILTRACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailTrace",

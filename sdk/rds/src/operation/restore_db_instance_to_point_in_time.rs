@@ -8,6 +8,12 @@ impl RestoreDBInstanceToPointInTime {
     pub fn new() -> Self {
         Self
     }
+    /// The schema for this operation's input shape.
+    pub const INPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> =
+        crate::operation::restore_db_instance_to_point_in_time::RestoreDbInstanceToPointInTimeInput::SCHEMA;
+    /// The schema for this operation's output shape.
+    pub const OUTPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> =
+        crate::operation::restore_db_instance_to_point_in_time::RestoreDbInstanceToPointInTimeOutput::SCHEMA;
     pub(crate) async fn orchestrate(
         runtime_plugins: &::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins,
         input: crate::operation::restore_db_instance_to_point_in_time::RestoreDbInstanceToPointInTimeInput,
@@ -76,7 +82,26 @@ impl RestoreDBInstanceToPointInTime {
         config_override: ::std::option::Option<crate::config::Builder>,
     ) -> ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins {
         let mut runtime_plugins = client_runtime_plugins.with_operation_plugin(Self::new());
-
+        runtime_plugins = runtime_plugins.with_operation_plugin(
+            ::aws_smithy_runtime_api::client::runtime_plugin::StaticRuntimePlugin::new().with_runtime_components(
+                ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("AwsErrorCodeClassifier").with_retry_classifier(
+                    ::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<
+                        crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError,
+                    >::builder()
+                    .invalid_credential_errors(
+                        if client_config
+                            .behavior_version
+                            .is_some_and(|bv| bv.is_at_least(::aws_smithy_runtime_api::client::behavior_version::BehaviorVersion::v2026_12_14()))
+                        {
+                            &["ExpiredToken", "ExpiredTokenException"] as &[&'static str]
+                        } else {
+                            &[]
+                        },
+                    )
+                    .build(),
+                ),
+            ),
+        );
         if let ::std::option::Option::Some(config_override) = config_override {
             for plugin in config_override.runtime_plugins.iter().cloned() {
                 runtime_plugins = runtime_plugins.with_operation_plugin(plugin);
@@ -90,8 +115,392 @@ impl RestoreDBInstanceToPointInTime {
         runtime_plugins
     }
 }
+/// Per-operation error registry. Contains an entry for every modeled
+/// error this operation can throw.
+///
+/// Used by the schema-serde error path as the operation-scoped lookup
+/// for registry-backed error reification: an error code that does not
+/// match one of the operation's modeled errors directly is resolved
+/// against this registry first, then widened to the service-wide error
+/// registry.
+pub(crate) mod error_registry {
+    pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry::TypeRegistry> = ::std::sync::LazyLock::new(|| {
+        ::aws_smithy_schema::registry::TypeRegistry::builder()
+                            .insert(
+                    crate::types::error::AuthorizationNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::AuthorizationNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::AuthorizationNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::AuthorizationNotFoundFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("AuthorizationNotFound").with_serializable::<crate::types::error::AuthorizationNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::BackupPolicyNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::BackupPolicyNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::BackupPolicyNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::BackupPolicyNotFoundFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::BackupPolicyNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::CertificateNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::CertificateNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::CertificateNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::CertificateNotFoundFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("CertificateNotFound").with_serializable::<crate::types::error::CertificateNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::DbCapacityReservationNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbCapacityReservationNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbCapacityReservationNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbCapacityReservationNotFoundFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("DBCapacityReservationNotFound").with_serializable::<crate::types::error::DbCapacityReservationNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::DbInstanceAlreadyExistsFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbInstanceAlreadyExistsFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbInstanceAlreadyExistsFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbInstanceAlreadyExistsFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("DBInstanceAlreadyExists").with_serializable::<crate::types::error::DbInstanceAlreadyExistsFault>(),
+                )
+.insert(
+                    crate::types::error::DbInstanceAutomatedBackupNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbInstanceAutomatedBackupNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbInstanceAutomatedBackupNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbInstanceAutomatedBackupNotFoundFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("DBInstanceAutomatedBackupNotFound").with_serializable::<crate::types::error::DbInstanceAutomatedBackupNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::DbInstanceNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbInstanceNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbInstanceNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbInstanceNotFoundFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("DBInstanceNotFound").with_serializable::<crate::types::error::DbInstanceNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::DbParameterGroupNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbParameterGroupNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbParameterGroupNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbParameterGroupNotFoundFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("DBParameterGroupNotFound").with_serializable::<crate::types::error::DbParameterGroupNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::DbSecurityGroupNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbSecurityGroupNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbSecurityGroupNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbSecurityGroupNotFoundFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("DBSecurityGroupNotFound").with_serializable::<crate::types::error::DbSecurityGroupNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::DbSubnetGroupDoesNotCoverEnoughAZs::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbSubnetGroupDoesNotCoverEnoughAZs::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbSubnetGroupDoesNotCoverEnoughAZs::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbSubnetGroupDoesNotCoverEnoughAZs::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::DbSubnetGroupDoesNotCoverEnoughAZs>(),
+                )
+.insert(
+                    crate::types::error::DbSubnetGroupNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DbSubnetGroupNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DbSubnetGroupNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DbSubnetGroupNotFoundFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::DbSubnetGroupNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::DomainNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DomainNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DomainNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DomainNotFoundFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::DomainNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::InstanceQuotaExceededFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InstanceQuotaExceededFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InstanceQuotaExceededFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InstanceQuotaExceededFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("InstanceQuotaExceeded").with_serializable::<crate::types::error::InstanceQuotaExceededFault>(),
+                )
+.insert(
+                    crate::types::error::InsufficientDbInstanceCapacityFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InsufficientDbInstanceCapacityFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InsufficientDbInstanceCapacityFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InsufficientDbInstanceCapacityFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("InsufficientDBInstanceCapacity").with_serializable::<crate::types::error::InsufficientDbInstanceCapacityFault>(),
+                )
+.insert(
+                    crate::types::error::InvalidDbCapacityReservationStateFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidDbCapacityReservationStateFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidDbCapacityReservationStateFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidDbCapacityReservationStateFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("InvalidDBCapacityReservationState").with_serializable::<crate::types::error::InvalidDbCapacityReservationStateFault>(),
+                )
+.insert(
+                    crate::types::error::InvalidDbInstanceStateFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidDbInstanceStateFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidDbInstanceStateFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidDbInstanceStateFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("InvalidDBInstanceState").with_serializable::<crate::types::error::InvalidDbInstanceStateFault>(),
+                )
+.insert(
+                    crate::types::error::InvalidRestoreFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidRestoreFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidRestoreFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidRestoreFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidRestoreFault>(),
+                )
+.insert(
+                    crate::types::error::InvalidSubnet::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidSubnet::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidSubnet::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidSubnet::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidSubnet>(),
+                )
+.insert(
+                    crate::types::error::InvalidVpcNetworkStateFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidVpcNetworkStateFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidVpcNetworkStateFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidVpcNetworkStateFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidVpcNetworkStateFault>(),
+                )
+.insert(
+                    crate::types::error::KmsKeyNotAccessibleFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::KmsKeyNotAccessibleFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::KmsKeyNotAccessibleFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::KmsKeyNotAccessibleFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::KmsKeyNotAccessibleFault>(),
+                )
+.insert(
+                    crate::types::error::NetworkTypeNotSupported::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::NetworkTypeNotSupported::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::NetworkTypeNotSupported::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::NetworkTypeNotSupported::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::NetworkTypeNotSupported>(),
+                )
+.insert(
+                    crate::types::error::OptionGroupNotFoundFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::OptionGroupNotFoundFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::OptionGroupNotFoundFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OptionGroupNotFoundFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::OptionGroupNotFoundFault>(),
+                )
+.insert(
+                    crate::types::error::PointInTimeRestoreNotEnabledFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::PointInTimeRestoreNotEnabledFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::PointInTimeRestoreNotEnabledFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::PointInTimeRestoreNotEnabledFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("PointInTimeRestoreNotEnabled").with_serializable::<crate::types::error::PointInTimeRestoreNotEnabledFault>(),
+                )
+.insert(
+                    crate::types::error::ProvisionedIopsNotAvailableInAzFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ProvisionedIopsNotAvailableInAzFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ProvisionedIopsNotAvailableInAzFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ProvisionedIopsNotAvailableInAzFault::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ProvisionedIopsNotAvailableInAzFault>(),
+                )
+.insert(
+                    crate::types::error::StorageQuotaExceededFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::StorageQuotaExceededFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::StorageQuotaExceededFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::StorageQuotaExceededFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("StorageQuotaExceeded").with_serializable::<crate::types::error::StorageQuotaExceededFault>(),
+                )
+.insert(
+                    crate::types::error::StorageTypeNotSupportedFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::StorageTypeNotSupportedFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::StorageTypeNotSupportedFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::StorageTypeNotSupportedFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("StorageTypeNotSupported").with_serializable::<crate::types::error::StorageTypeNotSupportedFault>(),
+                )
+.insert(
+                    crate::types::error::TenantDatabaseQuotaExceededFault::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::TenantDatabaseQuotaExceededFault::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::TenantDatabaseQuotaExceededFault::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::TenantDatabaseQuotaExceededFault::deserialize(d)?))
+                                },
+                            )
+.with_error_code("TenantDatabaseQuotaExceeded").with_serializable::<crate::types::error::TenantDatabaseQuotaExceededFault>(),
+                )
+.insert(
+                    crate::types::error::VpcEncryptionControlViolationException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::VpcEncryptionControlViolationException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::VpcEncryptionControlViolationException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::VpcEncryptionControlViolationException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::VpcEncryptionControlViolationException>(),
+                )
+                            .build()
+    });
+}
 impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for RestoreDBInstanceToPointInTime {
     fn config(&self) -> ::std::option::Option<::aws_smithy_types::config_bag::FrozenLayer> {
+        // The layer is the same for every request, so build it once per process.
+        static CONFIG: ::std::sync::OnceLock<::aws_smithy_types::config_bag::FrozenLayer> = ::std::sync::OnceLock::new();
+        ::std::option::Option::Some(CONFIG.get_or_init(Self::build_config).clone())
+    }
+
+    fn runtime_components(
+        &self,
+        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
+    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
+        // As for `config`: the components do not depend on the request.
+        static COMPONENTS: ::std::sync::OnceLock<::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> =
+            ::std::sync::OnceLock::new();
+        ::std::borrow::Cow::Borrowed(COMPONENTS.get_or_init(Self::build_runtime_components))
+    }
+}
+
+impl RestoreDBInstanceToPointInTime {
+    fn build_config() -> ::aws_smithy_types::config_bag::FrozenLayer {
         let mut cfg = ::aws_smithy_types::config_bag::Layer::new("RestoreDBInstanceToPointInTime");
 
         cfg.store_put(::aws_smithy_runtime_api::client::ser_de::SharedRequestSerializer::new(
@@ -124,15 +533,11 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for Restore
             ..::std::default::Default::default()
         });
 
-        ::std::option::Option::Some(cfg.freeze())
+        cfg.freeze()
     }
 
-    fn runtime_components(
-        &self,
-        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
-    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
-        #[allow(unused_mut)]
-        let mut rcb = ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("RestoreDBInstanceToPointInTime")
+    fn build_runtime_components() -> ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder {
+        ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("RestoreDBInstanceToPointInTime")
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 RestoreDBInstanceToPointInTimeTelemetryInputCaptureInterceptor,
             ))
@@ -142,20 +547,18 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for Restore
             .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
                 RestoreDBInstanceToPointInTimeEndpointParamsInterceptor,
             ))
+            .with_interceptor(::aws_runtime::static_stability::invalidation::CredentialAuthFailureInterceptor::<
+                crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError,
+            >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::TransientErrorClassifier::<
                 crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError,
             >::new())
             .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::ModeledAsRetryableClassifier::<
                 crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError,
             >::new())
-            .with_retry_classifier(::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<
-                crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError,
-            >::new())
             .with_retry_classifier(::aws_runtime::service_clock_skew::ServiceClockSkewClassifier::<
                 crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError,
-            >::new());
-
-        ::std::borrow::Cow::Owned(rcb)
+            >::new())
     }
 }
 
@@ -341,21 +744,426 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for RestoreDB
         _cfg: &::aws_smithy_types::config_bag::ConfigBag,
     ) -> ::aws_smithy_runtime_api::client::interceptors::context::OutputOrError {
         let (success, status) = (response.status().is_success(), response.status().as_u16());
-        let headers = response.headers();
+        // Load body and headers BEFORE BeforeParseResponse so customizations
+        // (e.g., S3's `body_is_error` check that detects errors returned with
+        // HTTP 200) can inspect them. The legacy non-streaming path also
+        // loads `body` before firing this hook.
+        #[allow(unused_variables)]
         let body = response.body().bytes().expect("body loaded");
+        let headers = response.headers();
         #[allow(unused_mut)]
         let mut force_error = false;
         ::tracing::debug!(request_id = ?::aws_types::request_id::RequestId::request_id(response));
-        let parse_result = if !success && status != 200 || force_error {
-            crate::protocol_serde::shape_restore_db_instance_to_point_in_time::de_restore_db_instance_to_point_in_time_http_error(
-                status, headers, body, _cfg,
-            )
+        if !success && status != 200 || force_error {
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            #[allow(unused_mut)]
+            let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                        crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::unhandled(e),
+                    ),
+                )
+            })?;
+            generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
+            let generic = generic_builder.build();
+            let error_code = match generic.code() {
+                ::std::option::Option::Some(code) => code,
+                ::std::option::Option::None => {
+                    return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                        ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                            crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::unhandled(generic),
+                        ),
+                    ))
+                }
+            };
+            let _error_message = generic.message().map(|msg| msg.to_owned());
+            let err = match error_code {
+"AuthorizationNotFound" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::AuthorizationNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::AuthorizationNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"BackupPolicyNotFoundFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::BackupPolicyNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::BackupPolicyNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"CertificateNotFound" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::CertificateNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::CertificateNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBCapacityReservationNotFound" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbCapacityReservationNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbCapacityReservationNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBInstanceAlreadyExists" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbInstanceAlreadyExistsFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbInstanceAlreadyExistsFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBInstanceAutomatedBackupNotFound" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbInstanceAutomatedBackupNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbInstanceAutomatedBackupNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBInstanceNotFound" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbInstanceNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbInstanceNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBParameterGroupNotFound" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbParameterGroupNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbParameterGroupNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBSecurityGroupNotFound" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbSecurityGroupNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbSecurityGroupNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBSubnetGroupDoesNotCoverEnoughAZs" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbSubnetGroupDoesNotCoverEnoughAZs({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbSubnetGroupDoesNotCoverEnoughAZsBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DBSubnetGroupNotFoundFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DbSubnetGroupNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DbSubnetGroupNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"DomainNotFoundFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::DomainNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::DomainNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"InstanceQuotaExceeded" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::InstanceQuotaExceededFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::InstanceQuotaExceededFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"InsufficientDBInstanceCapacity" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::InsufficientDbInstanceCapacityFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::InsufficientDbInstanceCapacityFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"InvalidDBCapacityReservationState" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::InvalidDbCapacityReservationStateFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::InvalidDbCapacityReservationStateFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"InvalidDBInstanceState" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::InvalidDbInstanceStateFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::InvalidDbInstanceStateFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"InvalidRestoreFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::InvalidRestoreFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::InvalidRestoreFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"InvalidSubnet" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::InvalidSubnet({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::InvalidSubnetBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"InvalidVPCNetworkStateFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::InvalidVpcNetworkStateFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::InvalidVpcNetworkStateFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"KMSKeyNotAccessibleFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::KmsKeyNotAccessibleFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::KmsKeyNotAccessibleFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"NetworkTypeNotSupported" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::NetworkTypeNotSupported({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::NetworkTypeNotSupportedBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"OptionGroupNotFoundFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::OptionGroupNotFoundFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::OptionGroupNotFoundFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"PointInTimeRestoreNotEnabled" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::PointInTimeRestoreNotEnabledFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::PointInTimeRestoreNotEnabledFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"ProvisionedIopsNotAvailableInAZFault" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::ProvisionedIopsNotAvailableInAzFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::ProvisionedIopsNotAvailableInAzFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"StorageQuotaExceeded" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::StorageQuotaExceededFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::StorageQuotaExceededFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"StorageTypeNotSupported" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::StorageTypeNotSupportedFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::StorageTypeNotSupportedFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"TenantDatabaseQuotaExceeded" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::TenantDatabaseQuotaExceededFault({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::TenantDatabaseQuotaExceededFaultBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+"VpcEncryptionControlViolationException" => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::VpcEncryptionControlViolationException({
+let mut deser = protocol.deserialize_error_response(response, _cfg)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+                    let mut tmp = <crate::types::error::builders::VpcEncryptionControlViolationExceptionBuilder>::default();
+                    tmp.deserialize_members(&mut *deser)
+                        .map_err(|e| ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e)))?;
+if tmp.message.is_none() {
+                                tmp.message = _error_message;
+                            }
+let tmp = tmp.meta(generic);
+tmp.build()
+}),
+_ => {
+                    // Registry-backed, operation-scoped reification of an error whose
+                    // code this operation does not model directly: the operation's own
+                    // error registry is consulted first, then the lookup widens to the
+                    // service-wide error registry. On a hit, the reified error is attached
+                    // as the source of the returned unhandled error while its metadata
+                    // (code, message, request id) is preserved; on a miss the generic
+                    // error is returned unchanged.
+                    match protocol
+                        .deserialize_error_response(response, _cfg)
+                        .ok()
+                        .and_then(|mut deser| {
+                            ::aws_smithy_schema::registry::reify_error(crate::operation::restore_db_instance_to_point_in_time::error_registry::REGISTRY.or(&crate::error_type_registry::REGISTRY), error_code, &mut *deser)
+                        }) {
+                        ::std::option::Option::Some(source) => <crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
+                        ::std::option::Option::None => crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::generic(generic),
+                    }
+                }
+};
+            ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(err),
+            ))
         } else {
-            crate::protocol_serde::shape_restore_db_instance_to_point_in_time::de_restore_db_instance_to_point_in_time_http_response(
-                status, headers, body, _cfg,
-            )
-        };
-        crate::protocol_serde::type_erase_result(parse_result)
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            let mut deser = protocol
+                .deserialize_response(response, RestoreDBInstanceToPointInTime::OUTPUT_SCHEMA, _cfg)
+                .map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+            // `headers` is already in scope from the top of the function; alias it as
+            // `_response_headers` so MutateOutput customizations have a stable name to
+            // read from.
+            let _response_headers = headers;
+            // `mut` is required because `deserialize_members` and the `MutateOutput`
+            // builder setters take `&mut self`. Marked `allow(unused_mut)` because an
+            // empty output has no members and no customizations to run.
+            #[allow(unused_mut)]
+            let mut output =
+                <crate::operation::restore_db_instance_to_point_in_time::builders::RestoreDbInstanceToPointInTimeOutputBuilder>::default();
+            output.deserialize_members(&mut *deser).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+            })?;
+            output._set_request_id(::aws_types::request_id::RequestId::request_id(_response_headers).map(str::to_string));
+            let output = output.build();
+            ::std::result::Result::Ok(::aws_smithy_runtime_api::client::interceptors::context::Output::erase(output))
+        }
     }
 }
 #[derive(Debug)]
@@ -370,44 +1178,15 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for RestoreDBIns
         let input = input
             .downcast::<crate::operation::restore_db_instance_to_point_in_time::RestoreDbInstanceToPointInTimeInput>()
             .expect("correct type");
-        let _header_serialization_settings = _cfg
-            .load::<crate::serialization_settings::HeaderSerializationSettings>()
-            .cloned()
-            .unwrap_or_default();
-        let mut request_builder = {
-            #[allow(clippy::uninlined_format_args)]
-            fn uri_base(
-                _input: &crate::operation::restore_db_instance_to_point_in_time::RestoreDbInstanceToPointInTimeInput,
-                output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                use ::std::fmt::Write as _;
-                ::std::write!(output, "/").expect("formatting should succeed");
-                ::std::result::Result::Ok(())
-            }
-            #[allow(clippy::unnecessary_wraps)]
-            fn update_http_builder(
-                input: &crate::operation::restore_db_instance_to_point_in_time::RestoreDbInstanceToPointInTimeInput,
-                builder: ::http_1x::request::Builder,
-            ) -> ::std::result::Result<::http_1x::request::Builder, ::aws_smithy_types::error::operation::BuildError> {
-                let mut uri = ::std::string::String::new();
-                uri_base(input, &mut uri)?;
-                ::std::result::Result::Ok(builder.method("POST").uri(uri))
-            }
-            let mut builder = update_http_builder(&input, ::http_1x::request::Builder::new())?;
-            builder =
-                _header_serialization_settings.set_default_header(builder, ::http_1x::header::CONTENT_TYPE, "application/x-www-form-urlencoded");
-            builder
-        };
-        let body = ::aws_smithy_types::body::SdkBody::from(
-            crate::protocol_serde::shape_restore_db_instance_to_point_in_time_input::ser_restore_db_instance_to_point_in_time_input_input_input(
-                &input,
-            )?,
-        );
-        if let Some(content_length) = body.content_length() {
-            let content_length = content_length.to_string();
-            request_builder = _header_serialization_settings.set_default_header(request_builder, ::http_1x::header::CONTENT_LENGTH, &content_length);
-        }
-        ::std::result::Result::Ok(request_builder.body(body).expect("valid request").try_into().unwrap())
+
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        let mut request = protocol
+            .serialize_request(&input, RestoreDBInstanceToPointInTime::INPUT_SCHEMA, "/", _cfg)
+            .map_err(::aws_smithy_runtime_api::box_error::BoxError::from)?;
+
+        return ::std::result::Result::Ok(request);
     }
 }
 #[derive(Debug)]

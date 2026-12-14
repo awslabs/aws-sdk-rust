@@ -4,17 +4,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCodeFindingInput {
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     pub finding_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCodeFindingInput {
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     pub fn finding_id(&self) -> ::std::option::Option<&str> {
         self.finding_id.as_deref()
     }
@@ -34,33 +34,33 @@ pub struct GetCodeFindingInputBuilder {
     pub(crate) finding_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCodeFindingInputBuilder {
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     /// This field is required.
     pub fn finding_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.finding_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     pub fn set_finding_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.finding_id = input;
         self
     }
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     pub fn get_finding_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.finding_id
     }

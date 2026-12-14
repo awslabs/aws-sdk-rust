@@ -4,7 +4,8 @@ static EMAILINSIGHTS_MEMBER_DESTINATION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Destination",
     0,
-);
+)
+.with_sensitive();
 static EMAILINSIGHTS_MEMBER_ISP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#EmailInsights$Isp", "com.amazonaws.sesv2", "EmailInsights"),
     ::aws_smithy_schema::ShapeType::String,

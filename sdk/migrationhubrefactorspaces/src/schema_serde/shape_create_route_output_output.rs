@@ -119,6 +119,7 @@ static CREATEROUTEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::a
     "Tags",
     9,
 )
+.with_sensitive()
 .with_map_members(&CREATEROUTEOUTPUT_MEMBER_TAGS_KEY, &CREATEROUTEOUTPUT_MEMBER_TAGS_VALUE);
 static CREATEROUTEOUTPUT_MEMBER_LAST_UPDATED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

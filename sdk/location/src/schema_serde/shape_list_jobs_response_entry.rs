@@ -29,7 +29,8 @@ static LISTJOBSRESPONSEENTRY_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'sta
     "CreatedAt",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTJOBSRESPONSEENTRY_MEMBER_EXECUTION_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListJobsResponseEntry$ExecutionRoleArn",
@@ -50,7 +51,8 @@ static LISTJOBSRESPONSEENTRY_MEMBER_ENDED_AT: ::aws_smithy_schema::Schema<'stati
     "EndedAt",
     4,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTJOBSRESPONSEENTRY_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListJobsResponseEntry$Error",
@@ -131,7 +133,8 @@ static LISTJOBSRESPONSEENTRY_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'sta
     "UpdatedAt",
     12,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTJOBSRESPONSEENTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListJobsResponseEntry",

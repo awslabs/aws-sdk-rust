@@ -8,7 +8,8 @@ static WRAPPEDKEYMATERIAL_MEMBER_TR31KEYBLOCK: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Tr31KeyBlock",
     0,
-);
+)
+.with_sensitive();
 static WRAPPEDKEYMATERIAL_MEMBER_DIFFIEHELLMANSYMMETRICKEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#WrappedKeyMaterial$DiffieHellmanSymmetricKey",

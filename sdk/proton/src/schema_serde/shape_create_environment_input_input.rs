@@ -48,7 +48,8 @@ static CREATEENVIRONMENTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static CREATEENVIRONMENTINPUT_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#CreateEnvironmentInput$spec",
@@ -59,7 +60,8 @@ static CREATEENVIRONMENTINPUT_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> 
     "spec",
     5,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static CREATEENVIRONMENTINPUT_MEMBER_PROTON_SERVICE_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#CreateEnvironmentInput$protonServiceRoleArn",

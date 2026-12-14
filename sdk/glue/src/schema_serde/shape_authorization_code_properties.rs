@@ -8,7 +8,8 @@ static AUTHORIZATIONCODEPROPERTIES_MEMBER_AUTHORIZATION_CODE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "AuthorizationCode",
     0,
-);
+)
+.with_sensitive();
 static AUTHORIZATIONCODEPROPERTIES_MEMBER_REDIRECT_URI: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue#AuthorizationCodeProperties$RedirectUri",

@@ -28,7 +28,8 @@ static CREATEPROJECTPROFILEOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static CREATEPROJECTPROFILEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateProjectProfileOutput$description",
@@ -38,7 +39,8 @@ static CREATEPROJECTPROFILEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static CREATEPROJECTPROFILEOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateProjectProfileOutput$status",
@@ -91,7 +93,8 @@ static CREATEPROJECTPROFILEOUTPUT_MEMBER_PROJECT_RESOURCE_TAGS_DESCRIPTION: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "projectResourceTagsDescription",
         7,
-    );
+    )
+    .with_sensitive();
 static CREATEPROJECTPROFILEOUTPUT_MEMBER_ENVIRONMENT_CONFIGURATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

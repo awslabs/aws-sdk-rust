@@ -97,6 +97,20 @@ impl crate::operation::import_key::builders::ImportKeyInputBuilder {
 /// <li>
 /// <p><code>CertificateAuthorityPublicKeyIdentifier</code>: The <code>keyARN</code> of the CA that signed the public key certificate of the receiving ECC key pair.</p></li>
 /// </ul>
+/// <p><b>To import keys with key usage <code>TR31_11_ZKA_MASTER_KEY</code> </b></p>
+/// <p>Using this operation, you can import a <code>TR31_11_ZKA_MASTER_KEY</code> key as a <code>Tr31KeyBlock</code>, <code>DiffieHellmanTr31KeyBlock</code>, <code>Tr34KeyBlock</code>, or <code>KeyCryptogram</code>. You can use the imported key for session key derivation.</p>
+/// <p>The key under import must have the following attributes:</p>
+/// <ul>
+/// <li>
+/// <p><code>KeyClass</code>: <code>SYMMETRIC_KEY</code></p></li>
+/// <li>
+/// <p><code>KeyAlgorithm</code>: <code>TDES_2KEY</code></p></li>
+/// <li>
+/// <p><code>KeyModesOfUse</code>: <code>DeriveKey</code></p></li>
+/// <li>
+/// <p><code>KeyUsage</code>: <code>TR31_11_ZKA_MASTER_KEY</code></p></li>
+/// </ul>
+/// <p>When you use <code>KeyCryptogram</code>, provide these values in <code>KeyAttributes</code> for the key under import.</p>
 /// <p><b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p>
 /// <p><b>Related operations:</b></p>
 /// <ul>

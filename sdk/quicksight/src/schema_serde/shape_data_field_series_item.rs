@@ -18,7 +18,8 @@ static DATAFIELDSERIESITEM_MEMBER_FIELD_VALUE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "FieldValue",
     1,
-);
+)
+.with_sensitive();
 static DATAFIELDSERIESITEM_MEMBER_AXIS_BINDING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#DataFieldSeriesItem$AxisBinding",

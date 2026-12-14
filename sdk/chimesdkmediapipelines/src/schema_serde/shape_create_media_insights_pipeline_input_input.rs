@@ -9,7 +9,8 @@ static CREATEMEDIAINSIGHTSPIPELINEINPUT_MEMBER_MEDIA_INSIGHTS_PIPELINE_CONFIGURA
         ::aws_smithy_schema::ShapeType::String,
         "MediaInsightsPipelineConfigurationArn",
         0,
-    );
+    )
+    .with_sensitive();
 static CREATEMEDIAINSIGHTSPIPELINEINPUT_MEMBER_KINESIS_VIDEO_STREAM_SOURCE_RUNTIME_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -54,6 +55,7 @@ static CREATEMEDIAINSIGHTSPIPELINEINPUT_MEMBER_MEDIA_INSIGHTS_RUNTIME_METADATA: 
         "MediaInsightsRuntimeMetadata",
         2,
     )
+    .with_sensitive()
     .with_map_members(
         &CREATEMEDIAINSIGHTSPIPELINEINPUT_MEMBER_MEDIA_INSIGHTS_RUNTIME_METADATA_KEY,
         &CREATEMEDIAINSIGHTSPIPELINEINPUT_MEMBER_MEDIA_INSIGHTS_RUNTIME_METADATA_VALUE,
@@ -110,7 +112,8 @@ static CREATEMEDIAINSIGHTSPIPELINEINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "ClientRequestToken",
     6,
-);
+)
+.with_sensitive();
 static CREATEMEDIAINSIGHTSPIPELINEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines.synthetic#CreateMediaInsightsPipelineInput",

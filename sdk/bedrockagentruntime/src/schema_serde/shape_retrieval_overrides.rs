@@ -8,7 +8,8 @@ static RETRIEVALOVERRIDES_MEMBER_FILTER: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Union,
     "filter",
     0,
-);
+)
+.with_sensitive();
 static RETRIEVALOVERRIDES_MEMBER_MAX_NUMBER_OF_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#RetrievalOverrides$maxNumberOfResults",

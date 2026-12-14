@@ -43,7 +43,8 @@ static INVOKEGLOBALINFERENCEGATEWAYINPUT_MEMBER_CUSTOMER_IDENTITY_TOKEN: ::aws_s
         "CustomerIdentityToken",
         3,
     )
-    .with_http_header("X-Amzn-SageMaker-Customer-Identity-Token");
+    .with_http_header("X-Amzn-SageMaker-Customer-Identity-Token")
+    .with_sensitive();
 static INVOKEGLOBALINFERENCEGATEWAYINPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakergatewayruntime.synthetic#InvokeGlobalInferenceGatewayInput$Body",
@@ -55,7 +56,8 @@ static INVOKEGLOBALINFERENCEGATEWAYINPUT_MEMBER_BODY: ::aws_smithy_schema::Schem
     4,
 )
 .with_http_payload()
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static INVOKEGLOBALINFERENCEGATEWAYINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakergatewayruntime.synthetic#InvokeGlobalInferenceGatewayInput",

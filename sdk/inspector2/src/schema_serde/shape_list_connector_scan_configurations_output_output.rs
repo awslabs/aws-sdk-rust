@@ -31,7 +31,8 @@ static LISTCONNECTORSCANCONFIGURATIONSOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "nextToken",
     1,
-);
+)
+.with_sensitive();
 static LISTCONNECTORSCANCONFIGURATIONSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2.synthetic#ListConnectorScanConfigurationsOutput",

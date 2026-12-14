@@ -9,7 +9,8 @@ static RESTOREPHONENUMBERINPUT_MEMBER_PHONE_NUMBER_ID: ::aws_smithy_schema::Sche
     "PhoneNumberId",
     0,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static RESTOREPHONENUMBERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#RestorePhoneNumberInput",

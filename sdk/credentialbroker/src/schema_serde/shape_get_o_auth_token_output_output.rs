@@ -8,7 +8,8 @@ static GETOAUTHTOKENOUTPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     0,
-);
+)
+.with_sensitive();
 static GETOAUTHTOKENOUTPUT_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.credentialbroker.synthetic#GetOAuthTokenOutput$expiresAt",

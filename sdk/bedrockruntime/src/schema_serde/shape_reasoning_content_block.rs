@@ -8,7 +8,8 @@ static REASONINGCONTENTBLOCK_MEMBER_REASONINGTEXT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "reasoningText",
     0,
-);
+)
+.with_sensitive();
 static REASONINGCONTENTBLOCK_MEMBER_REDACTEDCONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#ReasoningContentBlock$redactedContent",

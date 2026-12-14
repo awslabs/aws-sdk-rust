@@ -18,7 +18,8 @@ static INVOKERESTAPIOUTPUT_MEMBER_REST_API_RESPONSE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Document,
     "RestApiResponse",
     1,
-);
+)
+.with_sensitive();
 static INVOKERESTAPIOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaa.synthetic#InvokeRestApiOutput",

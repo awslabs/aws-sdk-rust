@@ -8,7 +8,8 @@ static ROUTETOLLPASS_MEMBER_INCLUDES_RETURN_TRIP: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Boolean,
     "IncludesReturnTrip",
     0,
-);
+)
+.with_sensitive();
 static ROUTETOLLPASS_MEMBER_SENIOR_PASS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPass$SeniorPass",
@@ -18,7 +19,8 @@ static ROUTETOLLPASS_MEMBER_SENIOR_PASS: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Boolean,
     "SeniorPass",
     1,
-);
+)
+.with_sensitive();
 static ROUTETOLLPASS_MEMBER_TRANSFER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPass$TransferCount",
@@ -28,7 +30,8 @@ static ROUTETOLLPASS_MEMBER_TRANSFER_COUNT: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Integer,
     "TransferCount",
     2,
-);
+)
+.with_sensitive();
 static ROUTETOLLPASS_MEMBER_TRIP_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPass$TripCount",
@@ -38,7 +41,8 @@ static ROUTETOLLPASS_MEMBER_TRIP_COUNT: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Integer,
     "TripCount",
     3,
-);
+)
+.with_sensitive();
 static ROUTETOLLPASS_MEMBER_VALIDITY_PERIOD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPass$ValidityPeriod",

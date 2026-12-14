@@ -4,7 +4,8 @@ static ROUTENUMBER_MEMBER_DIRECTION: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Direction",
     0,
-);
+)
+.with_sensitive();
 static ROUTENUMBER_MEMBER_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteNumber$Language", "com.amazonaws.georoutes", "RouteNumber"),
     ::aws_smithy_schema::ShapeType::String,
@@ -16,7 +17,8 @@ static ROUTENUMBER_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     2,
-);
+)
+.with_sensitive();
 static ROUTENUMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteNumber", "com.amazonaws.georoutes", "RouteNumber"),
     ::aws_smithy_schema::ShapeType::Structure,

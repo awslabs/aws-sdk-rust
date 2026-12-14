@@ -31,6 +31,7 @@ static CREATEBACKUPPLANINPUT_MEMBER_BACKUP_PLAN_TAGS: ::aws_smithy_schema::Schem
     "BackupPlanTags",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEBACKUPPLANINPUT_MEMBER_BACKUP_PLAN_TAGS_KEY,
     &CREATEBACKUPPLANINPUT_MEMBER_BACKUP_PLAN_TAGS_VALUE,

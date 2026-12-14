@@ -11,6 +11,7 @@ static LEG_MEMBER_START_POSITION: ::aws_smithy_schema::Schema<'static> = ::aws_s
     "StartPosition",
     0,
 )
+.with_sensitive()
 .with_list_member(&LEG_MEMBER_START_POSITION_MEMBER);
 static LEG_MEMBER_END_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
@@ -24,19 +25,22 @@ static LEG_MEMBER_END_POSITION: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "EndPosition",
     1,
 )
+.with_sensitive()
 .with_list_member(&LEG_MEMBER_END_POSITION_MEMBER);
 static LEG_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Leg$Distance", "com.amazonaws.location", "Leg"),
     ::aws_smithy_schema::ShapeType::Double,
     "Distance",
     2,
-);
+)
+.with_sensitive();
 static LEG_MEMBER_DURATION_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Leg$DurationSeconds", "com.amazonaws.location", "Leg"),
     ::aws_smithy_schema::ShapeType::Double,
     "DurationSeconds",
     3,
-);
+)
+.with_sensitive();
 static LEG_MEMBER_GEOMETRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Leg$Geometry", "com.amazonaws.location", "Leg"),
     ::aws_smithy_schema::ShapeType::Structure,

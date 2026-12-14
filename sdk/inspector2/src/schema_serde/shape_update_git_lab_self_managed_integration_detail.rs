@@ -8,7 +8,8 @@ static UPDATEGITLABSELFMANAGEDINTEGRATIONDETAIL_MEMBER_AUTH_CODE: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "authCode",
     0,
-);
+)
+.with_sensitive();
 static UPDATEGITLABSELFMANAGEDINTEGRATIONDETAIL_MEMBER_STATE_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2#UpdateGitLabSelfManagedIntegrationDetail$stateToken",
@@ -18,7 +19,8 @@ static UPDATEGITLABSELFMANAGEDINTEGRATIONDETAIL_MEMBER_STATE_TOKEN: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "stateToken",
     1,
-);
+)
+.with_sensitive();
 static UPDATEGITLABSELFMANAGEDINTEGRATIONDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2#UpdateGitLabSelfManagedIntegrationDetail",

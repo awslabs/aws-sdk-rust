@@ -18,7 +18,8 @@ static MEETING_MEMBER_MEETING_HOST_ID: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "MeetingHostId",
     1,
-);
+)
+.with_sensitive();
 static MEETING_MEMBER_EXTERNAL_MEETING_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings#Meeting$ExternalMeetingId",
@@ -28,7 +29,8 @@ static MEETING_MEMBER_EXTERNAL_MEETING_ID: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "ExternalMeetingId",
     2,
-);
+)
+.with_sensitive();
 static MEETING_MEMBER_MEDIA_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings#Meeting$MediaRegion",

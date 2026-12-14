@@ -8,7 +8,8 @@ static GUARDRAILAUTOMATEDREASONINGSTATEMENT_MEMBER_LOGIC: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "logic",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILAUTOMATEDREASONINGSTATEMENT_MEMBER_NATURAL_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#GuardrailAutomatedReasoningStatement$naturalLanguage",
@@ -18,7 +19,8 @@ static GUARDRAILAUTOMATEDREASONINGSTATEMENT_MEMBER_NATURAL_LANGUAGE: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "naturalLanguage",
     1,
-);
+)
+.with_sensitive();
 static GUARDRAILAUTOMATEDREASONINGSTATEMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#GuardrailAutomatedReasoningStatement",

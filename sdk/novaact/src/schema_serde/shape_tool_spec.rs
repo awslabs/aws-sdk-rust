@@ -10,13 +10,15 @@ static TOOLSPEC_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static TOOLSPEC_MEMBER_INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.novaact#ToolSpec$inputSchema", "com.amazonaws.novaact", "ToolSpec"),
     ::aws_smithy_schema::ShapeType::Union,
     "inputSchema",
     2,
-);
+)
+.with_sensitive();
 static TOOLSPEC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.novaact#ToolSpec", "com.amazonaws.novaact", "ToolSpec"),
     ::aws_smithy_schema::ShapeType::Structure,

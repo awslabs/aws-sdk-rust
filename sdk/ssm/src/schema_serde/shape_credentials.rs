@@ -10,13 +10,15 @@ static CREDENTIALS_MEMBER_SECRET_ACCESS_KEY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "SecretAccessKey",
     1,
-);
+)
+.with_sensitive();
 static CREDENTIALS_MEMBER_SESSION_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ssm#Credentials$SessionToken", "com.amazonaws.ssm", "Credentials"),
     ::aws_smithy_schema::ShapeType::String,
     "SessionToken",
     2,
-);
+)
+.with_sensitive();
 static CREDENTIALS_MEMBER_EXPIRATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ssm#Credentials$ExpirationTime", "com.amazonaws.ssm", "Credentials"),
     ::aws_smithy_schema::ShapeType::Timestamp,

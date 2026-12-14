@@ -101,6 +101,7 @@ static CREATEPOLICYINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::a
     "tags",
     8,
 )
+.with_sensitive()
 .with_map_members(&CREATEPOLICYINPUT_MEMBER_TAGS_KEY, &CREATEPOLICYINPUT_MEMBER_TAGS_VALUE);
 static CREATEPOLICYINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

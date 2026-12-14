@@ -89,7 +89,8 @@ static USERSETTINGSSUMMARY_MEMBER_COOKIE_SYNCHRONIZATION_CONFIGURATION: ::aws_sm
         ::aws_smithy_schema::ShapeType::Structure,
         "cookieSynchronizationConfiguration",
         8,
-    );
+    )
+    .with_sensitive();
 static USERSETTINGSSUMMARY_MEMBER_DEEP_LINK_ALLOWED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#UserSettingsSummary$deepLinkAllowed",

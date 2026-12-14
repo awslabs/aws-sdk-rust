@@ -8,7 +8,8 @@ static CREATEKEYOUTPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "Key",
     0,
-);
+)
+.with_sensitive();
 static CREATEKEYOUTPUT_MEMBER_KEY_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CreateKeyOutput$KeyArn",
@@ -39,7 +40,8 @@ static CREATEKEYOUTPUT_MEMBER_CREATE_TIME: ::aws_smithy_schema::Schema<'static> 
     "CreateTime",
     3,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static CREATEKEYOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CreateKeyOutput",

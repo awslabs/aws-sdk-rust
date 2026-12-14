@@ -10,7 +10,8 @@ static OIDCCONFIG_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     1,
-);
+)
+.with_sensitive();
 static OIDCCONFIG_MEMBER_ISSUER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#OidcConfig$Issuer", "com.amazonaws.sagemaker", "OidcConfig"),
     ::aws_smithy_schema::ShapeType::String,

@@ -19,7 +19,8 @@ static UPDATEASSESSMENTINPUT_MEMBER_ASSESSMENT_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "assessmentName",
     1,
-);
+)
+.with_sensitive();
 static UPDATEASSESSMENTINPUT_MEMBER_ASSESSMENT_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#UpdateAssessmentInput$assessmentDescription",
@@ -29,7 +30,8 @@ static UPDATEASSESSMENTINPUT_MEMBER_ASSESSMENT_DESCRIPTION: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "assessmentDescription",
     2,
-);
+)
+.with_sensitive();
 static UPDATEASSESSMENTINPUT_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#UpdateAssessmentInput$scope",
@@ -39,7 +41,8 @@ static UPDATEASSESSMENTINPUT_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Structure,
     "scope",
     3,
-);
+)
+.with_sensitive();
 static UPDATEASSESSMENTINPUT_MEMBER_ASSESSMENT_REPORTS_DESTINATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#UpdateAssessmentInput$assessmentReportsDestination",
@@ -49,7 +52,8 @@ static UPDATEASSESSMENTINPUT_MEMBER_ASSESSMENT_REPORTS_DESTINATION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Structure,
     "assessmentReportsDestination",
     4,
-);
+)
+.with_sensitive();
 static UPDATEASSESSMENTINPUT_MEMBER_ROLES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#Roles$member", "com.amazonaws.auditmanager", "Roles"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -66,6 +70,7 @@ static UPDATEASSESSMENTINPUT_MEMBER_ROLES: ::aws_smithy_schema::Schema<'static> 
     "roles",
     5,
 )
+.with_sensitive()
 .with_list_member(&UPDATEASSESSMENTINPUT_MEMBER_ROLES_MEMBER);
 static UPDATEASSESSMENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

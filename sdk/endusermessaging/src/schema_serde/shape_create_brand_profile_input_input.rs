@@ -18,7 +18,8 @@ static CREATEBRANDPROFILEINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "clientToken",
     1,
-);
+)
+.with_sensitive();
 static CREATEBRANDPROFILEINPUT_MEMBER_DELETION_PROTECTION_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#CreateBrandProfileInput$deletionProtectionEnabled",

@@ -4,19 +4,22 @@ static COUNTRY_MEMBER_CODE2: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Code2",
     0,
-);
+)
+.with_sensitive();
 static COUNTRY_MEMBER_CODE3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Country$Code3", "com.amazonaws.geoplaces", "Country"),
     ::aws_smithy_schema::ShapeType::String,
     "Code3",
     1,
-);
+)
+.with_sensitive();
 static COUNTRY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Country$Name", "com.amazonaws.geoplaces", "Country"),
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static COUNTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Country", "com.amazonaws.geoplaces", "Country"),
     ::aws_smithy_schema::ShapeType::Structure,

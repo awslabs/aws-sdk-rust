@@ -8,7 +8,8 @@ static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_TEXT: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "Text",
     0,
-);
+)
+.with_sensitive();
 static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_BIAS_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
@@ -26,6 +27,7 @@ static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_BIAS_POSITION: ::aws_smithy_
     "BiasPosition",
     1,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_BIAS_POSITION_MEMBER);
 static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_B_BOX_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -44,6 +46,7 @@ static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_B_BOX: ::aws_smithy_s
     "FilterBBox",
     2,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_B_BOX_MEMBER);
 static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_COUNTRIES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -55,7 +58,8 @@ static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_COUNTRIES_MEMBER: ::a
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_COUNTRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchPlaceIndexForSuggestionsSummary$FilterCountries",
@@ -107,7 +111,8 @@ static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_CATEGORIES_MEMBER: ::
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static SEARCHPLACEINDEXFORSUGGESTIONSSUMMARY_MEMBER_FILTER_CATEGORIES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

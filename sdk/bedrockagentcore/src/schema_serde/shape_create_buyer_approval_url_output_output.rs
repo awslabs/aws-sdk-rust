@@ -28,7 +28,8 @@ static CREATEBUYERAPPROVALURLOUTPUT_MEMBER_BUYER_APPROVAL_URL: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "buyerApprovalUrl",
     2,
-);
+)
+.with_sensitive();
 static CREATEBUYERAPPROVALURLOUTPUT_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore.synthetic#CreateBuyerApprovalUrlOutput$expiresAt",

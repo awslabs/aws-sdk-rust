@@ -8,7 +8,8 @@ static GETGUARDRAILOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static GETGUARDRAILOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetGuardrailOutput$description",
@@ -18,7 +19,8 @@ static GETGUARDRAILOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static GETGUARDRAILOUTPUT_MEMBER_GUARDRAIL_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetGuardrailOutput$guardrailId",
@@ -160,7 +162,8 @@ static GETGUARDRAILOUTPUT_MEMBER_STATUS_REASONS_MEMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GETGUARDRAILOUTPUT_MEMBER_STATUS_REASONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetGuardrailOutput$statusReasons",
@@ -181,7 +184,8 @@ static GETGUARDRAILOUTPUT_MEMBER_FAILURE_RECOMMENDATIONS_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GETGUARDRAILOUTPUT_MEMBER_FAILURE_RECOMMENDATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetGuardrailOutput$failureRecommendations",
@@ -202,7 +206,8 @@ static GETGUARDRAILOUTPUT_MEMBER_BLOCKED_INPUT_MESSAGING: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "blockedInputMessaging",
     17,
-);
+)
+.with_sensitive();
 static GETGUARDRAILOUTPUT_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetGuardrailOutput$blockedOutputsMessaging",
@@ -212,7 +217,8 @@ static GETGUARDRAILOUTPUT_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "blockedOutputsMessaging",
     18,
-);
+)
+.with_sensitive();
 static GETGUARDRAILOUTPUT_MEMBER_KMS_KEY_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetGuardrailOutput$kmsKeyArn",

@@ -18,7 +18,8 @@ static USERCONTEXT_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "userId",
     1,
-);
+)
+.with_sensitive();
 static USERCONTEXT_MEMBER_SPECIALTY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#UserContext$specialty",

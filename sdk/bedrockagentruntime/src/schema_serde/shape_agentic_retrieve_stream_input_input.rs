@@ -81,7 +81,8 @@ static AGENTICRETRIEVESTREAMINPUT_MEMBER_USER_CONTEXT: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "userContext",
     5,
-);
+)
+.with_sensitive();
 static AGENTICRETRIEVESTREAMINPUT_MEMBER_MEMORY_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#AgenticRetrieveStreamInput$memoryConfiguration",

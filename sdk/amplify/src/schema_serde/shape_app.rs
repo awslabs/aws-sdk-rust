@@ -134,7 +134,8 @@ static APP_MEMBER_BASIC_AUTH_CREDENTIALS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "basicAuthCredentials",
     16,
-);
+)
+.with_sensitive();
 static APP_MEMBER_CUSTOM_RULES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.amplify#CustomRules$member", "com.amazonaws.amplify", "CustomRules"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -159,7 +160,8 @@ static APP_MEMBER_BUILD_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "buildSpec",
     19,
-);
+)
+.with_sensitive();
 static APP_MEMBER_CUSTOM_HEADERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.amplify#App$customHeaders", "com.amazonaws.amplify", "App"),
     ::aws_smithy_schema::ShapeType::String,

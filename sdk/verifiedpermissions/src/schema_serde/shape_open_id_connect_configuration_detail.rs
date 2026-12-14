@@ -18,7 +18,8 @@ static OPENIDCONNECTCONFIGURATIONDETAIL_MEMBER_ENTITY_ID_PREFIX: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "entityIdPrefix",
     1,
-);
+)
+.with_sensitive();
 static OPENIDCONNECTCONFIGURATIONDETAIL_MEMBER_GROUP_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#OpenIdConnectConfigurationDetail$groupConfiguration",

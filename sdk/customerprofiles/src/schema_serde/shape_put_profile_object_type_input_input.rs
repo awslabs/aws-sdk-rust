@@ -30,7 +30,8 @@ static PUTPROFILEOBJECTTYPEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static PUTPROFILEOBJECTTYPEINPUT_MEMBER_TEMPLATE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#PutProfileObjectTypeInput$TemplateId",
@@ -132,6 +133,7 @@ static PUTPROFILEOBJECTTYPEINPUT_MEMBER_FIELDS: ::aws_smithy_schema::Schema<'sta
     "Fields",
     10,
 )
+.with_sensitive()
 .with_map_members(
     &PUTPROFILEOBJECTTYPEINPUT_MEMBER_FIELDS_KEY,
     &PUTPROFILEOBJECTTYPEINPUT_MEMBER_FIELDS_VALUE,
@@ -169,6 +171,7 @@ static PUTPROFILEOBJECTTYPEINPUT_MEMBER_KEYS: ::aws_smithy_schema::Schema<'stati
     "Keys",
     11,
 )
+.with_sensitive()
 .with_map_members(&PUTPROFILEOBJECTTYPEINPUT_MEMBER_KEYS_KEY, &PUTPROFILEOBJECTTYPEINPUT_MEMBER_KEYS_VALUE);
 static PUTPROFILEOBJECTTYPEINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.customerprofiles#TagMap$key", "com.amazonaws.customerprofiles", "TagMap"),

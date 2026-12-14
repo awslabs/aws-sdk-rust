@@ -8,7 +8,8 @@ static AWSCREDENTIALS_MEMBER_ACCESS_KEY_ID: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "accessKeyId",
     0,
-);
+)
+.with_sensitive();
 static AWSCREDENTIALS_MEMBER_SECRET_ACCESS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#AwsCredentials$secretAccessKey",
@@ -18,7 +19,8 @@ static AWSCREDENTIALS_MEMBER_SECRET_ACCESS_KEY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "secretAccessKey",
     1,
-);
+)
+.with_sensitive();
 static AWSCREDENTIALS_MEMBER_SESSION_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#AwsCredentials$sessionToken",
@@ -28,7 +30,8 @@ static AWSCREDENTIALS_MEMBER_SESSION_TOKEN: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "sessionToken",
     2,
-);
+)
+.with_sensitive();
 static AWSCREDENTIALS_MEMBER_EXPIRATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#AwsCredentials$expiration",

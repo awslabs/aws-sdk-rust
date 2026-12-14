@@ -18,7 +18,8 @@ static SERVERFILESYSTEMPOSTBACKUPSCRIPT_MEMBER_SCRIPT_PATH: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "ScriptPath",
     1,
-);
+)
+.with_sensitive();
 static SERVERFILESYSTEMPOSTBACKUPSCRIPT_MEMBER_TIMEOUT_IN_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal#ServerFilesystemPostBackupScript$TimeoutInMinutes",

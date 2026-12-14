@@ -8,7 +8,8 @@ static EMAILOVERVIEWCHUNKDATADETAILS_MEMBER_COMPLETION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "completion",
     0,
-);
+)
+.with_sensitive();
 static EMAILOVERVIEWCHUNKDATADETAILS_MEMBER_NEXT_CHUNK_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#EmailOverviewChunkDataDetails$nextChunkToken",

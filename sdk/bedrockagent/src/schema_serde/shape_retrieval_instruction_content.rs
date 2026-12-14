@@ -8,7 +8,8 @@ static RETRIEVALINSTRUCTIONCONTENT_MEMBER_RETRIEVAL_GUIDANCE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "retrievalGuidance",
     0,
-);
+)
+.with_sensitive();
 static RETRIEVALINSTRUCTIONCONTENT_MEMBER_PERSONA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#RetrievalInstructionContent$persona",
@@ -18,7 +19,8 @@ static RETRIEVALINSTRUCTIONCONTENT_MEMBER_PERSONA: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "persona",
     1,
-);
+)
+.with_sensitive();
 static RETRIEVALINSTRUCTIONCONTENT_MEMBER_ANSWER_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#RetrievalInstructionContent$answerFormat",
@@ -28,7 +30,8 @@ static RETRIEVALINSTRUCTIONCONTENT_MEMBER_ANSWER_FORMAT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "answerFormat",
     2,
-);
+)
+.with_sensitive();
 static RETRIEVALINSTRUCTIONCONTENT_MEMBER_ANSWER_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#RetrievalInstructionContent$answerPolicy",
@@ -38,7 +41,8 @@ static RETRIEVALINSTRUCTIONCONTENT_MEMBER_ANSWER_POLICY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "answerPolicy",
     3,
-);
+)
+.with_sensitive();
 static RETRIEVALINSTRUCTIONCONTENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#RetrievalInstructionContent",

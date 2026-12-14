@@ -27,6 +27,7 @@
 ///     UpdateType::DisassociateIdentityProviderConfig => { /* ... */ },
 ///     UpdateType::EndpointAccessUpdate => { /* ... */ },
 ///     UpdateType::LoggingUpdate => { /* ... */ },
+///     UpdateType::PlatformVersionUpdate => { /* ... */ },
 ///     UpdateType::RemoteNetworkConfigUpdate => { /* ... */ },
 ///     UpdateType::UpgradePolicyUpdate => { /* ... */ },
 ///     UpdateType::VendedLogsUpdate => { /* ... */ },
@@ -93,6 +94,8 @@ pub enum UpdateType {
     #[allow(missing_docs)] // documentation missing in model
     LoggingUpdate,
     #[allow(missing_docs)] // documentation missing in model
+    PlatformVersionUpdate,
+    #[allow(missing_docs)] // documentation missing in model
     RemoteNetworkConfigUpdate,
     #[allow(missing_docs)] // documentation missing in model
     UpgradePolicyUpdate,
@@ -128,6 +131,7 @@ impl ::std::convert::From<&str> for UpdateType {
             "DisassociateIdentityProviderConfig" => UpdateType::DisassociateIdentityProviderConfig,
             "EndpointAccessUpdate" => UpdateType::EndpointAccessUpdate,
             "LoggingUpdate" => UpdateType::LoggingUpdate,
+            "PlatformVersionUpdate" => UpdateType::PlatformVersionUpdate,
             "RemoteNetworkConfigUpdate" => UpdateType::RemoteNetworkConfigUpdate,
             "UpgradePolicyUpdate" => UpdateType::UpgradePolicyUpdate,
             "VendedLogsUpdate" => UpdateType::VendedLogsUpdate,
@@ -165,6 +169,7 @@ impl UpdateType {
             UpdateType::DisassociateIdentityProviderConfig => "DisassociateIdentityProviderConfig",
             UpdateType::EndpointAccessUpdate => "EndpointAccessUpdate",
             UpdateType::LoggingUpdate => "LoggingUpdate",
+            UpdateType::PlatformVersionUpdate => "PlatformVersionUpdate",
             UpdateType::RemoteNetworkConfigUpdate => "RemoteNetworkConfigUpdate",
             UpdateType::UpgradePolicyUpdate => "UpgradePolicyUpdate",
             UpdateType::VendedLogsUpdate => "VendedLogsUpdate",
@@ -193,6 +198,7 @@ impl UpdateType {
             "DisassociateIdentityProviderConfig",
             "EndpointAccessUpdate",
             "LoggingUpdate",
+            "PlatformVersionUpdate",
             "RemoteNetworkConfigUpdate",
             "UpgradePolicyUpdate",
             "VendedLogsUpdate",
@@ -238,6 +244,7 @@ impl ::std::fmt::Display for UpdateType {
             UpdateType::DisassociateIdentityProviderConfig => write!(f, "DisassociateIdentityProviderConfig"),
             UpdateType::EndpointAccessUpdate => write!(f, "EndpointAccessUpdate"),
             UpdateType::LoggingUpdate => write!(f, "LoggingUpdate"),
+            UpdateType::PlatformVersionUpdate => write!(f, "PlatformVersionUpdate"),
             UpdateType::RemoteNetworkConfigUpdate => write!(f, "RemoteNetworkConfigUpdate"),
             UpdateType::UpgradePolicyUpdate => write!(f, "UpgradePolicyUpdate"),
             UpdateType::VendedLogsUpdate => write!(f, "VendedLogsUpdate"),

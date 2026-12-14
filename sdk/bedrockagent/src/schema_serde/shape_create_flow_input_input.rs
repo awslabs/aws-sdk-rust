@@ -48,7 +48,8 @@ static CREATEFLOWINPUT_MEMBER_DEFINITION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "definition",
     4,
-);
+)
+.with_sensitive();
 static CREATEFLOWINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#CreateFlowInput$clientToken",

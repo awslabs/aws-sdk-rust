@@ -16,7 +16,8 @@ static BOT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     2,
-);
+)
+.with_sensitive();
 static BOT_MEMBER_BOT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#Bot$BotType", "com.amazonaws.chime", "Bot"),
     ::aws_smithy_schema::ShapeType::String,
@@ -48,13 +49,15 @@ static BOT_MEMBER_BOT_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "BotEmail",
     7,
-);
+)
+.with_sensitive();
 static BOT_MEMBER_SECURITY_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#Bot$SecurityToken", "com.amazonaws.chime", "Bot"),
     ::aws_smithy_schema::ShapeType::String,
     "SecurityToken",
     8,
-);
+)
+.with_sensitive();
 static BOT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#Bot", "com.amazonaws.chime", "Bot"),
     ::aws_smithy_schema::ShapeType::Structure,

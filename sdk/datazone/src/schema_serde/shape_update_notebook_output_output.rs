@@ -18,7 +18,8 @@ static UPDATENOTEBOOKOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static UPDATENOTEBOOKOUTPUT_MEMBER_OWNING_PROJECT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateNotebookOutput$owningProjectId",
@@ -85,7 +86,8 @@ static UPDATENOTEBOOKOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     7,
-);
+)
+.with_sensitive();
 static UPDATENOTEBOOKOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateNotebookOutput$createdAt",
@@ -177,7 +179,8 @@ static UPDATENOTEBOOKOUTPUT_MEMBER_METADATA_VALUE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static UPDATENOTEBOOKOUTPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateNotebookOutput$metadata",
@@ -211,6 +214,7 @@ static UPDATENOTEBOOKOUTPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'stat
     "parameters",
     17,
 )
+.with_sensitive()
 .with_map_members(&UPDATENOTEBOOKOUTPUT_MEMBER_PARAMETERS_KEY, &UPDATENOTEBOOKOUTPUT_MEMBER_PARAMETERS_VALUE);
 static UPDATENOTEBOOKOUTPUT_MEMBER_ENVIRONMENT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

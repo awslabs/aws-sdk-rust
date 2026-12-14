@@ -18,7 +18,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONRULE_MEMBER_EXPRESSION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "expression",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONRULE_MEMBER_ALTERNATE_EXPRESSION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +30,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONRULE_MEMBER_ALTERNATE_EXPRESSION: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "alternateExpression",
         2,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONRULE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyDefinitionRule",

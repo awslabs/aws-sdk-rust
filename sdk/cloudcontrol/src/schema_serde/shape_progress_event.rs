@@ -78,7 +78,8 @@ static PROGRESSEVENT_MEMBER_RESOURCE_MODEL: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "ResourceModel",
     7,
-);
+)
+.with_sensitive();
 static PROGRESSEVENT_MEMBER_STATUS_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudcontrol#ProgressEvent$StatusMessage",

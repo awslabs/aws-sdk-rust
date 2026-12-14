@@ -34,7 +34,8 @@ static EVENT_MEMBER_ITEM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "itemId",
     3,
-);
+)
+.with_sensitive();
 static EVENT_MEMBER_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeevents#Event$properties",
@@ -45,7 +46,8 @@ static EVENT_MEMBER_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "properties",
     4,
 )
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static EVENT_MEMBER_SENT_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.personalizeevents#Event$sentAt", "com.amazonaws.personalizeevents", "Event"),
     ::aws_smithy_schema::ShapeType::Timestamp,
@@ -71,7 +73,8 @@ static EVENT_MEMBER_IMPRESSION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static EVENT_MEMBER_IMPRESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeevents#Event$impression",

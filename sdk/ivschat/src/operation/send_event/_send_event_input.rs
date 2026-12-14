@@ -7,7 +7,7 @@ pub struct SendEventInput {
     pub room_identifier: ::std::option::Option<::std::string::String>,
     /// <p>Application-defined name of the event to send to clients.</p>
     pub event_name: ::std::option::Option<::std::string::String>,
-    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.</p>
+    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
     pub attributes: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
 impl SendEventInput {
@@ -19,7 +19,7 @@ impl SendEventInput {
     pub fn event_name(&self) -> ::std::option::Option<&str> {
         self.event_name.as_deref()
     }
-    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.</p>
+    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
     pub fn attributes(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.attributes.as_ref()
     }
@@ -74,19 +74,19 @@ impl SendEventInputBuilder {
     ///
     /// To override the contents of this collection use [`set_attributes`](Self::set_attributes).
     ///
-    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.</p>
+    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
     pub fn attributes(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut hash_map = self.attributes.unwrap_or_default();
         hash_map.insert(k.into(), v.into());
         self.attributes = ::std::option::Option::Some(hash_map);
         self
     }
-    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.</p>
+    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
     pub fn set_attributes(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
         self.attributes = input;
         self
     }
-    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.</p>
+    /// <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
     pub fn get_attributes(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.attributes
     }

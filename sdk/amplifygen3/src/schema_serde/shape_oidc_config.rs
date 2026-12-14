@@ -24,7 +24,8 @@ static OIDCCONFIG_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     2,
-);
+)
+.with_sensitive();
 static OIDCCONFIG_MEMBER_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifygen3#OidcConfig$TokenType",

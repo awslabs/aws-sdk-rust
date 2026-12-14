@@ -70,7 +70,8 @@ static BATCHUPDATECASEINPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "title",
     4,
-);
+)
+.with_sensitive();
 static BATCHUPDATECASEINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases.synthetic#BatchUpdateCaseInput$status",

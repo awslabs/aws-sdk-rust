@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListCodeIssueArtifactsInput {
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     pub issue_id: ::std::option::Option<::std::string::String>,
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub artifact_type: ::std::option::Option<crate::types::IssueArtifactType>,
     /// The maximum number of results to return in a single call.
     pub max_results: ::std::option::Option<i32>,
@@ -16,15 +16,15 @@ pub struct ListCodeIssueArtifactsInput {
     pub next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListCodeIssueArtifactsInput {
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     pub fn issue_id(&self) -> ::std::option::Option<&str> {
         self.issue_id.as_deref()
     }
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub fn artifact_type(&self) -> ::std::option::Option<&crate::types::IssueArtifactType> {
         self.artifact_type.as_ref()
     }
@@ -55,47 +55,47 @@ pub struct ListCodeIssueArtifactsInputBuilder {
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListCodeIssueArtifactsInputBuilder {
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     /// This field is required.
     pub fn issue_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.issue_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     pub fn set_issue_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.issue_id = input;
         self
     }
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     pub fn get_issue_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.issue_id
     }
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub fn artifact_type(mut self, input: crate::types::IssueArtifactType) -> Self {
         self.artifact_type = ::std::option::Option::Some(input);
         self
     }
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub fn set_artifact_type(mut self, input: ::std::option::Option<crate::types::IssueArtifactType>) -> Self {
         self.artifact_type = input;
         self
     }
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub fn get_artifact_type(&self) -> &::std::option::Option<crate::types::IssueArtifactType> {
         &self.artifact_type
     }

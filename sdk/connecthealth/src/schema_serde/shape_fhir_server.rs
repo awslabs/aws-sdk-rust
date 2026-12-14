@@ -18,7 +18,8 @@ static FHIRSERVER_MEMBER_OAUTH_TOKEN: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "oauthToken",
     1,
-);
+)
+.with_sensitive();
 static FHIRSERVER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connecthealth#FHIRServer", "com.amazonaws.connecthealth", "FHIRServer"),
     ::aws_smithy_schema::ShapeType::Structure,

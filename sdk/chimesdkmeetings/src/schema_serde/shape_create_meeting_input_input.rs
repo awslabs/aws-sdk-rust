@@ -8,7 +8,8 @@ static CREATEMEETINGINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "ClientRequestToken",
     0,
-);
+)
+.with_sensitive();
 static CREATEMEETINGINPUT_MEMBER_MEDIA_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings.synthetic#CreateMeetingInput$MediaRegion",
@@ -28,7 +29,8 @@ static CREATEMEETINGINPUT_MEMBER_MEETING_HOST_ID: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "MeetingHostId",
     2,
-);
+)
+.with_sensitive();
 static CREATEMEETINGINPUT_MEMBER_EXTERNAL_MEETING_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings.synthetic#CreateMeetingInput$ExternalMeetingId",
@@ -38,7 +40,8 @@ static CREATEMEETINGINPUT_MEMBER_EXTERNAL_MEETING_ID: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "ExternalMeetingId",
     3,
-);
+)
+.with_sensitive();
 static CREATEMEETINGINPUT_MEMBER_NOTIFICATIONS_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings.synthetic#CreateMeetingInput$NotificationsConfiguration",

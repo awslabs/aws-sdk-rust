@@ -18,7 +18,8 @@ static XKSPROXYCONFIGURATIONTYPE_MEMBER_ACCESS_KEY_ID: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "AccessKeyId",
     1,
-);
+)
+.with_sensitive();
 static XKSPROXYCONFIGURATIONTYPE_MEMBER_URI_ENDPOINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms#XksProxyConfigurationType$UriEndpoint",

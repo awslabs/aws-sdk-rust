@@ -63,7 +63,8 @@ static CREATESUBSCRIPTIONREQUESTINPUT_MEMBER_REQUEST_REASON: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "requestReason",
     3,
-);
+)
+.with_sensitive();
 static CREATESUBSCRIPTIONREQUESTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateSubscriptionRequestInput$clientToken",
@@ -83,7 +84,8 @@ static CREATESUBSCRIPTIONREQUESTINPUT_MEMBER_METADATA_FORMS_MEMBER: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATESUBSCRIPTIONREQUESTINPUT_MEMBER_METADATA_FORMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateSubscriptionRequestInput$metadataForms",

@@ -31,7 +31,8 @@ static UPDATEDATAPROTECTIONSETTINGSINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     2,
-);
+)
+.with_sensitive();
 static UPDATEDATAPROTECTIONSETTINGSINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#UpdateDataProtectionSettingsInput$description",
@@ -41,7 +42,8 @@ static UPDATEDATAPROTECTIONSETTINGSINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static UPDATEDATAPROTECTIONSETTINGSINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#UpdateDataProtectionSettingsInput$clientToken",

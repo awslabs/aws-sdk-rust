@@ -19,7 +19,8 @@ static STARTSPEAKERSEARCHTASKINPUT_MEMBER_VOICE_PROFILE_DOMAIN_ARN: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "VoiceProfileDomainArn",
     1,
-);
+)
+.with_sensitive();
 static STARTSPEAKERSEARCHTASKINPUT_MEMBER_KINESIS_VIDEO_STREAM_SOURCE_TASK_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -40,7 +41,8 @@ static STARTSPEAKERSEARCHTASKINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "ClientRequestToken",
     3,
-);
+)
+.with_sensitive();
 static STARTSPEAKERSEARCHTASKINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines.synthetic#StartSpeakerSearchTaskInput",

@@ -31,7 +31,8 @@ static SAMPLEINPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "Body",
     2,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static SAMPLEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerjobruntime.synthetic#SampleInput",

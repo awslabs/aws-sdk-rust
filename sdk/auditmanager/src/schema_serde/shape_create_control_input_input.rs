@@ -18,7 +18,8 @@ static CREATECONTROLINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATECONTROLINPUT_MEMBER_TESTING_INFORMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#CreateControlInput$testingInformation",
@@ -28,7 +29,8 @@ static CREATECONTROLINPUT_MEMBER_TESTING_INFORMATION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "testingInformation",
     2,
-);
+)
+.with_sensitive();
 static CREATECONTROLINPUT_MEMBER_ACTION_PLAN_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#CreateControlInput$actionPlanTitle",
@@ -38,7 +40,8 @@ static CREATECONTROLINPUT_MEMBER_ACTION_PLAN_TITLE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "actionPlanTitle",
     3,
-);
+)
+.with_sensitive();
 static CREATECONTROLINPUT_MEMBER_ACTION_PLAN_INSTRUCTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#CreateControlInput$actionPlanInstructions",
@@ -48,7 +51,8 @@ static CREATECONTROLINPUT_MEMBER_ACTION_PLAN_INSTRUCTIONS: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "actionPlanInstructions",
     4,
-);
+)
+.with_sensitive();
 static CREATECONTROLINPUT_MEMBER_CONTROL_MAPPING_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#CreateControlMappingSources$member",

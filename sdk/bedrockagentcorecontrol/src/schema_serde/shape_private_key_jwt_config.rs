@@ -38,7 +38,8 @@ static PRIVATEKEYJWTCONFIG_MEMBER_ADDITIONAL_HEADER_CLAIMS_VALUE: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static PRIVATEKEYJWTCONFIG_MEMBER_ADDITIONAL_HEADER_CLAIMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#PrivateKeyJwtConfig$additionalHeaderClaims",
@@ -72,7 +73,8 @@ static PRIVATEKEYJWTCONFIG_MEMBER_ADDITIONAL_PAYLOAD_CLAIMS_VALUE: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static PRIVATEKEYJWTCONFIG_MEMBER_ADDITIONAL_PAYLOAD_CLAIMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#PrivateKeyJwtConfig$additionalPayloadClaims",

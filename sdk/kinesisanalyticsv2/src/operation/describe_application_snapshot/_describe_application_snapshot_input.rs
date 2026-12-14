@@ -5,7 +5,7 @@
 pub struct DescribeApplicationSnapshotInput {
     /// <p>The name of an existing application.</p>
     pub application_name: ::std::option::Option<::std::string::String>,
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     pub snapshot_name: ::std::option::Option<::std::string::String>,
 }
 impl DescribeApplicationSnapshotInput {
@@ -13,7 +13,7 @@ impl DescribeApplicationSnapshotInput {
     pub fn application_name(&self) -> ::std::option::Option<&str> {
         self.application_name.as_deref()
     }
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     pub fn snapshot_name(&self) -> ::std::option::Option<&str> {
         self.snapshot_name.as_deref()
     }
@@ -48,18 +48,18 @@ impl DescribeApplicationSnapshotInputBuilder {
     pub fn get_application_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.application_name
     }
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     /// This field is required.
     pub fn snapshot_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.snapshot_name = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     pub fn set_snapshot_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.snapshot_name = input;
         self
     }
-    /// <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+    /// <p>The identifier of an application snapshot. You can retrieve this value using <code>ListApplicationSnapshots</code>.</p>
     pub fn get_snapshot_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.snapshot_name
     }

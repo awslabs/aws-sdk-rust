@@ -48,7 +48,8 @@ static ASSUMEROLEFORPODIDENTITYOUTPUT_MEMBER_CREDENTIALS: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Structure,
     "credentials",
     4,
-);
+)
+.with_sensitive();
 static ASSUMEROLEFORPODIDENTITYOUTPUT_MEMBER_WORKLOAD_IDENTITY_PROVIDER_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

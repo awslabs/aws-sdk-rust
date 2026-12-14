@@ -22,7 +22,7 @@ impl crate::operation::delete_collector::builders::DeleteCollectorInputBuilder {
 }
 /// Fluent builder constructing a request to `DeleteCollector`.
 ///
-/// Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.
+/// <p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteCollectorFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,17 +109,17 @@ impl DeleteCollectorFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The unique identifier of the Collector to delete.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.collector_id(input.into());
         self
     }
-    /// The unique identifier of the Collector to delete.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_collector_id(input);
         self
     }
-    /// The unique identifier of the Collector to delete.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_collector_id()
     }

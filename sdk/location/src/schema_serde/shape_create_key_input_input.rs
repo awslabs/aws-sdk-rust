@@ -39,7 +39,8 @@ static CREATEKEYINPUT_MEMBER_EXPIRE_TIME: ::aws_smithy_schema::Schema<'static> =
     "ExpireTime",
     3,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static CREATEKEYINPUT_MEMBER_NO_EXPIRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CreateKeyInput$NoExpiry",

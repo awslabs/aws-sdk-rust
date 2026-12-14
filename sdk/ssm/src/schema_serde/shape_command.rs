@@ -54,6 +54,7 @@ static COMMAND_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     "Parameters",
     5,
 )
+.with_sensitive()
 .with_map_members(&COMMAND_MEMBER_PARAMETERS_KEY, &COMMAND_MEMBER_PARAMETERS_VALUE);
 static COMMAND_MEMBER_INSTANCE_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ssm#InstanceIdList$member", "com.amazonaws.ssm", "InstanceIdList"),

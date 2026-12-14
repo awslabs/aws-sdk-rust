@@ -40,7 +40,8 @@ static TESTFUNCTIONINPUT_MEMBER_EVENT_OBJECT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Blob,
     "EventObject",
     3,
-);
+)
+.with_sensitive();
 static TESTFUNCTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront.synthetic#TestFunctionInput",

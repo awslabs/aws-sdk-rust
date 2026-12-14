@@ -28,7 +28,8 @@ static PHONENUMBERCONFIG_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "PhoneNumber",
     2,
-);
+)
+.with_sensitive();
 static PHONENUMBERCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#PhoneNumberConfig", "com.amazonaws.connect", "PhoneNumberConfig"),
     ::aws_smithy_schema::ShapeType::Structure,

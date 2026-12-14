@@ -38,7 +38,8 @@ static GETEVALUATIONJOBOUTPUT_MEMBER_JOB_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "jobDescription",
     3,
-);
+)
+.with_sensitive();
 static GETEVALUATIONJOBOUTPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetEvaluationJobOutput$roleArn",

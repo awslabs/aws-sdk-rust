@@ -58,7 +58,8 @@ static ORGANIZATION_MEMBER_MASTER_ACCOUNT_EMAIL: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "MasterAccountEmail",
     5,
-);
+)
+.with_sensitive();
 static ORGANIZATION_MEMBER_AVAILABLE_POLICY_TYPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.organizations#PolicyTypes$member",

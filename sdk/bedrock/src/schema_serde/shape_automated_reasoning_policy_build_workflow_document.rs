@@ -8,7 +8,8 @@ static AUTOMATEDREASONINGPOLICYBUILDWORKFLOWDOCUMENT_MEMBER_DOCUMENT: ::aws_smit
     ::aws_smithy_schema::ShapeType::Blob,
     "document",
     0,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYBUILDWORKFLOWDOCUMENT_MEMBER_DOCUMENT_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -30,7 +31,8 @@ static AUTOMATEDREASONINGPOLICYBUILDWORKFLOWDOCUMENT_MEMBER_DOCUMENT_NAME: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "documentName",
         2,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYBUILDWORKFLOWDOCUMENT_MEMBER_DOCUMENT_DESCRIPTION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -41,7 +43,8 @@ static AUTOMATEDREASONINGPOLICYBUILDWORKFLOWDOCUMENT_MEMBER_DOCUMENT_DESCRIPTION
         ::aws_smithy_schema::ShapeType::String,
         "documentDescription",
         3,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYBUILDWORKFLOWDOCUMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyBuildWorkflowDocument",

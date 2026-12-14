@@ -8,7 +8,8 @@ static UPDATEVOICEPARAMETERS_MEMBER_INLINE_TEMPLATE_BODY: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "inlineTemplateBody",
     0,
-);
+)
+.with_sensitive();
 static UPDATEVOICEPARAMETERS_MEMBER_LANGUAGE_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#UpdateVoiceParameters$languageCode",

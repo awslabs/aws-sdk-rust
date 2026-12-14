@@ -8,7 +8,8 @@ static CREDENTIALS_MEMBER_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "token",
     0,
-);
+)
+.with_sensitive();
 static CREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.emrcontainers#Credentials", "com.amazonaws.emrcontainers", "Credentials"),
     ::aws_smithy_schema::ShapeType::Union,

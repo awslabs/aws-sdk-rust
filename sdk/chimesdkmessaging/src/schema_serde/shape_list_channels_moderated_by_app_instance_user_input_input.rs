@@ -33,7 +33,8 @@ static LISTCHANNELSMODERATEDBYAPPINSTANCEUSERINPUT_MEMBER_NEXT_TOKEN: ::aws_smit
     "NextToken",
     2,
 )
-.with_http_query("next-token");
+.with_http_query("next-token")
+.with_sensitive();
 static LISTCHANNELSMODERATEDBYAPPINSTANCEUSERINPUT_MEMBER_CHIME_BEARER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

@@ -8,7 +8,8 @@ static BRANDPROFILEATTRIBUTEOUTPUT_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "attributeName",
     0,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTEOUTPUT_MEMBER_ATTRIBUTE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeOutput$attributeType",
@@ -28,7 +29,8 @@ static BRANDPROFILEATTRIBUTEOUTPUT_MEMBER_MEDIA_DOWNLOAD_URL: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "mediaDownloadUrl",
     2,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeOutput",

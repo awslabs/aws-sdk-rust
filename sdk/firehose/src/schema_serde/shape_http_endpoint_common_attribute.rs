@@ -8,7 +8,8 @@ static HTTPENDPOINTCOMMONATTRIBUTE_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "AttributeName",
     0,
-);
+)
+.with_sensitive();
 static HTTPENDPOINTCOMMONATTRIBUTE_MEMBER_ATTRIBUTE_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#HttpEndpointCommonAttribute$AttributeValue",
@@ -18,7 +19,8 @@ static HTTPENDPOINTCOMMONATTRIBUTE_MEMBER_ATTRIBUTE_VALUE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "AttributeValue",
     1,
-);
+)
+.with_sensitive();
 static HTTPENDPOINTCOMMONATTRIBUTE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#HttpEndpointCommonAttribute",

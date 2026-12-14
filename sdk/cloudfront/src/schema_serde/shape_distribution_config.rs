@@ -88,7 +88,8 @@ static DISTRIBUTIONCONFIG_MEMBER_COMMENT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Comment",
     8,
-);
+)
+.with_sensitive();
 static DISTRIBUTIONCONFIG_MEMBER_LOGGING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront#DistributionConfig$Logging",

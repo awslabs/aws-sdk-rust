@@ -26,6 +26,7 @@ static SEARCHPLACEINDEXFORPOSITIONINPUT_MEMBER_POSITION: ::aws_smithy_schema::Sc
     "Position",
     1,
 )
+.with_sensitive()
 .with_list_member(&SEARCHPLACEINDEXFORPOSITIONINPUT_MEMBER_POSITION_MEMBER);
 static SEARCHPLACEINDEXFORPOSITIONINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +58,8 @@ static SEARCHPLACEINDEXFORPOSITIONINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<
     "Key",
     4,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static SEARCHPLACEINDEXFORPOSITIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#SearchPlaceIndexForPositionInput",

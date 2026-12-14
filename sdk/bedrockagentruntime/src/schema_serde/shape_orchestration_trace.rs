@@ -8,7 +8,8 @@ static ORCHESTRATIONTRACE_MEMBER_RATIONALE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "rationale",
     0,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONTRACE_MEMBER_INVOCATIONINPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationTrace$invocationInput",
@@ -18,7 +19,8 @@ static ORCHESTRATIONTRACE_MEMBER_INVOCATIONINPUT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "invocationInput",
     1,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONTRACE_MEMBER_OBSERVATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationTrace$observation",
@@ -28,7 +30,8 @@ static ORCHESTRATIONTRACE_MEMBER_OBSERVATION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Structure,
     "observation",
     2,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONTRACE_MEMBER_MODELINVOCATIONINPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationTrace$modelInvocationInput",
@@ -38,7 +41,8 @@ static ORCHESTRATIONTRACE_MEMBER_MODELINVOCATIONINPUT: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "modelInvocationInput",
     3,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONTRACE_MEMBER_MODELINVOCATIONOUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationTrace$modelInvocationOutput",
@@ -48,7 +52,8 @@ static ORCHESTRATIONTRACE_MEMBER_MODELINVOCATIONOUTPUT: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "modelInvocationOutput",
     4,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONTRACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OrchestrationTrace",

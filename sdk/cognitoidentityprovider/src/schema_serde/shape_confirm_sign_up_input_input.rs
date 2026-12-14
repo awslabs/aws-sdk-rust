@@ -8,7 +8,8 @@ static CONFIRMSIGNUPINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static CONFIRMSIGNUPINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmSignUpInput$SecretHash",
@@ -18,7 +19,8 @@ static CONFIRMSIGNUPINPUT_MEMBER_SECRET_HASH: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "SecretHash",
     1,
-);
+)
+.with_sensitive();
 static CONFIRMSIGNUPINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmSignUpInput$Username",
@@ -28,7 +30,8 @@ static CONFIRMSIGNUPINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     2,
-);
+)
+.with_sensitive();
 static CONFIRMSIGNUPINPUT_MEMBER_CONFIRMATION_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmSignUpInput$ConfirmationCode",
@@ -68,7 +71,8 @@ static CONFIRMSIGNUPINPUT_MEMBER_USER_CONTEXT_DATA: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "UserContextData",
     6,
-);
+)
+.with_sensitive();
 static CONFIRMSIGNUPINPUT_MEMBER_CLIENT_METADATA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ClientMetadataType$key",
@@ -112,7 +116,8 @@ static CONFIRMSIGNUPINPUT_MEMBER_SESSION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Session",
     8,
-);
+)
+.with_sensitive();
 static CONFIRMSIGNUPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#ConfirmSignUpInput",

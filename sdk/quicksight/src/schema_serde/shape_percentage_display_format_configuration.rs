@@ -8,7 +8,8 @@ static PERCENTAGEDISPLAYFORMATCONFIGURATION_MEMBER_PREFIX: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "Prefix",
     0,
-);
+)
+.with_sensitive();
 static PERCENTAGEDISPLAYFORMATCONFIGURATION_MEMBER_SUFFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#PercentageDisplayFormatConfiguration$Suffix",
@@ -18,7 +19,8 @@ static PERCENTAGEDISPLAYFORMATCONFIGURATION_MEMBER_SUFFIX: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "Suffix",
     1,
-);
+)
+.with_sensitive();
 static PERCENTAGEDISPLAYFORMATCONFIGURATION_MEMBER_SEPARATOR_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

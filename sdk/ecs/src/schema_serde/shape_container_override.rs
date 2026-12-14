@@ -38,6 +38,7 @@ static CONTAINEROVERRIDE_MEMBER_ENVIRONMENT: ::aws_smithy_schema::Schema<'static
     "environment",
     2,
 )
+.with_sensitive()
 .with_list_member(&CONTAINEROVERRIDE_MEMBER_ENVIRONMENT_MEMBER);
 static CONTAINEROVERRIDE_MEMBER_ENVIRONMENT_FILES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecs#EnvironmentFiles$member", "com.amazonaws.ecs", "EnvironmentFiles"),

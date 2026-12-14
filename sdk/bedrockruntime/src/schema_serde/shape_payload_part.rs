@@ -8,7 +8,8 @@ static PAYLOADPART_MEMBER_BYTES: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::Blob,
     "bytes",
     0,
-);
+)
+.with_sensitive();
 static PAYLOADPART_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockruntime#PayloadPart", "com.amazonaws.bedrockruntime", "PayloadPart"),
     ::aws_smithy_schema::ShapeType::Structure,

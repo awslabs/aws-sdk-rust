@@ -18,7 +18,8 @@ static DECRYPTOUTPUT_MEMBER_PLAINTEXT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Blob,
     "Plaintext",
     1,
-);
+)
+.with_sensitive();
 static DECRYPTOUTPUT_MEMBER_ENCRYPTION_ALGORITHM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms.synthetic#DecryptOutput$EncryptionAlgorithm",

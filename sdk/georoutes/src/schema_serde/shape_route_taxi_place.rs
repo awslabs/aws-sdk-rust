@@ -14,7 +14,8 @@ static ROUTETAXIPLACE_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static ROUTETAXIPLACE_MEMBER_ORIGINAL_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position23$member", "com.amazonaws.georoutes", "Position23"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -31,6 +32,7 @@ static ROUTETAXIPLACE_MEMBER_ORIGINAL_POSITION: ::aws_smithy_schema::Schema<'sta
     "OriginalPosition",
     2,
 )
+.with_sensitive()
 .with_list_member(&ROUTETAXIPLACE_MEMBER_ORIGINAL_POSITION_MEMBER);
 static ROUTETAXIPLACE_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position23$member", "com.amazonaws.georoutes", "Position23"),
@@ -48,6 +50,7 @@ static ROUTETAXIPLACE_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::
     "Position",
     3,
 )
+.with_sensitive()
 .with_list_member(&ROUTETAXIPLACE_MEMBER_POSITION_MEMBER);
 static ROUTETAXIPLACE_MEMBER_STATION_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -64,7 +67,8 @@ static ROUTETAXIPLACE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     5,
-);
+)
+.with_sensitive();
 static ROUTETAXIPLACE_MEMBER_WAYPOINT_INDEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTaxiPlace$WaypointIndex",
@@ -74,7 +78,8 @@ static ROUTETAXIPLACE_MEMBER_WAYPOINT_INDEX: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Integer,
     "WaypointIndex",
     6,
-);
+)
+.with_sensitive();
 static ROUTETAXIPLACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteTaxiPlace", "com.amazonaws.georoutes", "RouteTaxiPlace"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -4,7 +4,8 @@ static AWSVPCCONFIGURATION_MEMBER_SUBNETS_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static AWSVPCCONFIGURATION_MEMBER_SUBNETS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#AwsVpcConfiguration$Subnets",
@@ -21,7 +22,8 @@ static AWSVPCCONFIGURATION_MEMBER_SECURITY_GROUPS_MEMBER: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static AWSVPCCONFIGURATION_MEMBER_SECURITY_GROUPS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#AwsVpcConfiguration$SecurityGroups",

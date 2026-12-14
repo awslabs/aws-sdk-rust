@@ -38,7 +38,8 @@ static GETCONFIGURATIONBUNDLEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static GETCONFIGURATIONBUNDLEOUTPUT_MEMBER_VERSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#GetConfigurationBundleOutput$versionId",
@@ -68,7 +69,8 @@ static GETCONFIGURATIONBUNDLEOUTPUT_MEMBER_COMPONENTS_VALUE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Structure,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETCONFIGURATIONBUNDLEOUTPUT_MEMBER_COMPONENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#GetConfigurationBundleOutput$components",

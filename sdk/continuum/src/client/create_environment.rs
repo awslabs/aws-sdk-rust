@@ -3,13 +3,15 @@ impl super::Client {
     /// Constructs a fluent builder for the [`CreateEnvironment`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`name(impl Into<String>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::name) / [`set_name(Option<String>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::set_name):<br>required: **true**<br>The customer-visible name of the environment.<br>
-    ///   - [`configuration(CreateEnvironmentConfiguration)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::configuration) / [`set_configuration(Option<CreateEnvironmentConfiguration>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::set_configuration):<br>required: **false**<br>Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.<br>
+    ///   - [`name(impl Into<String>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::name) / [`set_name(Option<String>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::set_name):<br>required: **true**<br><p>The name of the resource.</p><br>
+    ///   - [`configuration(CreateEnvironmentConfiguration)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::configuration) / [`set_configuration(Option<CreateEnvironmentConfiguration>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::set_configuration):<br>required: **false**<br><p>The configuration.</p><br>
+    ///   - [`tags(impl Into<String>, impl Into<String>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::tags) / [`set_tags(Option<HashMap::<String, String>>)`](crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::set_tags):<br>required: **false**<br>Tags to add to the environment when it is created.<br>
     /// - On success, responds with [`CreateEnvironmentOutput`](crate::operation::create_environment::CreateEnvironmentOutput) with field(s):
-    ///   - [`environment_id(String)`](crate::operation::create_environment::CreateEnvironmentOutput::environment_id): The unique identifier assigned to the environment.
-    ///   - [`environment_arn(String)`](crate::operation::create_environment::CreateEnvironmentOutput::environment_arn): The ARN of the created environment.
-    ///   - [`status(EnvironmentStatus)`](crate::operation::create_environment::CreateEnvironmentOutput::status): The initial status of the environment. Always ACTIVE on successful creation.
-    ///   - [`created_at(DateTime)`](crate::operation::create_environment::CreateEnvironmentOutput::created_at): The timestamp when the environment was created.
+    ///   - [`environment_id(String)`](crate::operation::create_environment::CreateEnvironmentOutput::environment_id): <p>The identifier of the environment.</p>
+    ///   - [`environment_arn(String)`](crate::operation::create_environment::CreateEnvironmentOutput::environment_arn): <p>The Amazon Resource Name (ARN) of the environment.</p>
+    ///   - [`status(EnvironmentStatus)`](crate::operation::create_environment::CreateEnvironmentOutput::status): <p>The current status of the resource.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::create_environment::CreateEnvironmentOutput::created_at): <p>The timestamp when the resource was created.</p>
+    ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::create_environment::CreateEnvironmentOutput::tags): The tags on the environment.
     /// - On failure, responds with [`SdkError<CreateEnvironmentError>`](crate::operation::create_environment::CreateEnvironmentError)
     pub fn create_environment(&self) -> crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder {
         crate::operation::create_environment::builders::CreateEnvironmentFluentBuilder::new(self.handle.clone())

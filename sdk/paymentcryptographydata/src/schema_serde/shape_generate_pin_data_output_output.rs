@@ -48,7 +48,8 @@ static GENERATEPINDATAOUTPUT_MEMBER_ENCRYPTED_PIN_BLOCK: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "EncryptedPinBlock",
     4,
-);
+)
+.with_sensitive();
 static GENERATEPINDATAOUTPUT_MEMBER_PIN_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GeneratePinDataOutput$PinData",

@@ -26,6 +26,7 @@ static UNTAGRESOURCEINPUT_MEMBER_TAG_KEY_LIST: ::aws_smithy_schema::Schema<'stat
     "TagKeyList",
     1,
 )
+.with_sensitive()
 .with_list_member(&UNTAGRESOURCEINPUT_MEMBER_TAG_KEY_LIST_MEMBER);
 static UNTAGRESOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

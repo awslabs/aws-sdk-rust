@@ -60,7 +60,8 @@ static VIEW_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::Structure,
     "Filters",
     6,
-);
+)
+.with_sensitive();
 static VIEW_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resourceexplorer2#View", "com.amazonaws.resourceexplorer2", "View"),
     ::aws_smithy_schema::ShapeType::Structure,

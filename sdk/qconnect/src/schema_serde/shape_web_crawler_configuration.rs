@@ -24,7 +24,8 @@ static WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS_MEMBER: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#WebCrawlerConfiguration$inclusionFilters",
@@ -35,13 +36,15 @@ static WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS: ::aws_smithy_schema::Sc
     "inclusionFilters",
     2,
 )
+.with_sensitive()
 .with_list_member(&WEBCRAWLERCONFIGURATION_MEMBER_INCLUSION_FILTERS_MEMBER);
 static WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#UrlFilterList$member", "com.amazonaws.qconnect", "UrlFilterList"),
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#WebCrawlerConfiguration$exclusionFilters",
@@ -52,6 +55,7 @@ static WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS: ::aws_smithy_schema::Sc
     "exclusionFilters",
     3,
 )
+.with_sensitive()
 .with_list_member(&WEBCRAWLERCONFIGURATION_MEMBER_EXCLUSION_FILTERS_MEMBER);
 static WEBCRAWLERCONFIGURATION_MEMBER_SCOPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

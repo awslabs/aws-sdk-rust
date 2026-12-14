@@ -20,7 +20,8 @@ static SEARCHIMAGESETSINPUT_MEMBER_SEARCH_CRITERIA: ::aws_smithy_schema::Schema<
     "searchCriteria",
     1,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static SEARCHIMAGESETSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging.synthetic#SearchImageSetsInput$maxResults",

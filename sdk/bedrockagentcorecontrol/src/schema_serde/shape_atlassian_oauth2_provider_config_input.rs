@@ -18,7 +18,8 @@ static ATLASSIANOAUTH2PROVIDERCONFIGINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     1,
-);
+)
+.with_sensitive();
 static ATLASSIANOAUTH2PROVIDERCONFIGINPUT_MEMBER_CLIENT_SECRET_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#AtlassianOauth2ProviderConfigInput$clientSecretConfig",

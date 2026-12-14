@@ -9,7 +9,8 @@ static INVOKEMODELOUTPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::a
     "body",
     0,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEMODELOUTPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime.synthetic#InvokeModelOutput$contentType",

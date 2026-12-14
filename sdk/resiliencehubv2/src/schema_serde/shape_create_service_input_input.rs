@@ -143,6 +143,7 @@ static CREATESERVICEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::
     "tags",
     10,
 )
+.with_sensitive()
 .with_map_members(&CREATESERVICEINPUT_MEMBER_TAGS_KEY, &CREATESERVICEINPUT_MEMBER_TAGS_VALUE);
 static CREATESERVICEINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

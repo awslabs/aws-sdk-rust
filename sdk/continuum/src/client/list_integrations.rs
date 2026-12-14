@@ -4,11 +4,11 @@ impl super::Client {
     /// This operation supports pagination; See [`into_paginator()`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::into_paginator).
     ///
     /// - The fluent builder is configurable:
-    ///   - [`max_results(i32)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::max_results) / [`set_max_results(Option<i32>)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::set_max_results):<br>required: **false**<br>Maximum number of integrations to return per page.<br>
-    ///   - [`next_token(impl Into<String>)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::next_token) / [`set_next_token(Option<String>)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::set_next_token):<br>required: **false**<br>Pagination token returned by a previous call. Omit for the first request.<br>
+    ///   - [`max_results(i32)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::max_results) / [`set_max_results(Option<i32>)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::set_max_results):<br>required: **false**<br><p>The maximum number of results to return in a single call. Must be between 1 and 100.</p><br>
+    ///   - [`next_token(impl Into<String>)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::next_token) / [`set_next_token(Option<String>)`](crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::set_next_token):<br>required: **false**<br><p>A pagination token returned by a previous call, used to retrieve the next page of results.</p><br>
     /// - On success, responds with [`ListIntegrationsOutput`](crate::operation::list_integrations::ListIntegrationsOutput) with field(s):
-    ///   - [`items(Vec::<IntegrationSummary>)`](crate::operation::list_integrations::ListIntegrationsOutput::items): <p>The integrations in the account, ordered by integrationId descending.</p>
-    ///   - [`next_token(Option<String>)`](crate::operation::list_integrations::ListIntegrationsOutput::next_token): Pagination token for the next page. Absent when there are no more results.
+    ///   - [`items(Vec::<IntegrationSummary>)`](crate::operation::list_integrations::ListIntegrationsOutput::items): <p>The items.</p>
+    ///   - [`next_token(Option<String>)`](crate::operation::list_integrations::ListIntegrationsOutput::next_token): <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
     /// - On failure, responds with [`SdkError<ListIntegrationsError>`](crate::operation::list_integrations::ListIntegrationsError)
     pub fn list_integrations(&self) -> crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder {
         crate::operation::list_integrations::builders::ListIntegrationsFluentBuilder::new(self.handle.clone())

@@ -103,6 +103,8 @@ pub(crate) mod shape_incoming_diffie_hellman_tr31_key_block;
 
 pub(crate) mod shape_incoming_key_material;
 
+pub(crate) mod shape_incoming_zka_pek_derivation_attributes;
+
 pub(crate) mod shape_internal_server_exception;
 
 pub(crate) mod shape_kek_validation_request;
@@ -113,6 +115,10 @@ pub(crate) mod shape_mac_algorithm_dukpt;
 
 pub(crate) mod shape_mac_algorithm_emv;
 
+pub(crate) mod shape_mac_algorithm_zka_generate;
+
+pub(crate) mod shape_mac_algorithm_zka_verify;
+
 pub(crate) mod shape_mac_attributes;
 
 pub(crate) mod shape_master_card_attributes;
@@ -120,6 +126,8 @@ pub(crate) mod shape_master_card_attributes;
 pub(crate) mod shape_outgoing_key_material;
 
 pub(crate) mod shape_outgoing_tr31_key_block;
+
+pub(crate) mod shape_outgoing_zka_pek_derivation_attributes;
 
 pub(crate) mod shape_pin_data;
 
@@ -208,3 +216,7 @@ pub(crate) mod shape_wrapped_key;
 pub(crate) mod shape_wrapped_key_material;
 
 pub(crate) mod shape_wrapped_working_key;
+
+pub(crate) mod shape_zka_decrypt_attributes;
+
+pub(crate) mod shape_zka_encrypt_attributes;

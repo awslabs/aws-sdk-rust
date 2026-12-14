@@ -19,7 +19,8 @@ static PROFILETYPEDIMENSION_MEMBER_VALUES_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PROFILETYPEDIMENSION_MEMBER_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles#ProfileTypeDimension$Values",

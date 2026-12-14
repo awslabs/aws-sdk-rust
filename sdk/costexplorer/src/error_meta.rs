@@ -5,7 +5,7 @@
 pub enum Error {
     /// <p>The requested analysis can't be found.</p>
     AnalysisNotFoundException(crate::types::error::AnalysisNotFoundException),
-    /// <p>A request to backfill is already in progress. Once the previous request is complete, you can create another request.</p>
+    /// <p>The error that's returned when a backfill request is already in progress or was made less than 24 hours ago. Wait until the current request finishes and 24 hours have passed since your last request, then try again.</p>
     BackfillLimitExceededException(crate::types::error::BackfillLimitExceededException),
     /// <p>The requested report expired. Update the date interval and try again.</p>
     BillExpirationException(crate::types::error::BillExpirationException),

@@ -10,7 +10,8 @@ static ROOM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static ROOM_MEMBER_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#Room$AccountId", "com.amazonaws.chime", "Room"),
     ::aws_smithy_schema::ShapeType::String,

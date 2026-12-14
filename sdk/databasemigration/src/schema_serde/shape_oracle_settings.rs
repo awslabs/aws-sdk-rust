@@ -169,7 +169,8 @@ static ORACLESETTINGS_MEMBER_ASM_PASSWORD: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "AsmPassword",
     15,
-);
+)
+.with_sensitive();
 static ORACLESETTINGS_MEMBER_ASM_SERVER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#OracleSettings$AsmServer",
@@ -249,7 +250,8 @@ static ORACLESETTINGS_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     23,
-);
+)
+.with_sensitive();
 static ORACLESETTINGS_MEMBER_PORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#OracleSettings$Port",
@@ -289,7 +291,8 @@ static ORACLESETTINGS_MEMBER_SECURITY_DB_ENCRYPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "SecurityDbEncryption",
     27,
-);
+)
+.with_sensitive();
 static ORACLESETTINGS_MEMBER_SECURITY_DB_ENCRYPTION_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#OracleSettings$SecurityDbEncryptionName",

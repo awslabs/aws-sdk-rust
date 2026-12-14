@@ -8,7 +8,8 @@ static ADDRESSSUMMARY_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "City",
     0,
-);
+)
+.with_sensitive();
 static ADDRESSSUMMARY_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AddressSummary$PostalCode",
@@ -18,7 +19,8 @@ static ADDRESSSUMMARY_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     1,
-);
+)
+.with_sensitive();
 static ADDRESSSUMMARY_MEMBER_STATE_OR_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AddressSummary$StateOrRegion",
@@ -28,7 +30,8 @@ static ADDRESSSUMMARY_MEMBER_STATE_OR_REGION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "StateOrRegion",
     2,
-);
+)
+.with_sensitive();
 static ADDRESSSUMMARY_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AddressSummary$CountryCode",
@@ -38,7 +41,8 @@ static ADDRESSSUMMARY_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "CountryCode",
     3,
-);
+)
+.with_sensitive();
 static ADDRESSSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AddressSummary",

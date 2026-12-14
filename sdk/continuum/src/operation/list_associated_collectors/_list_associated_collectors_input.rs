@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListAssociatedCollectorsInput {
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
     /// Maximum number of associated Collectors to return.
     pub max_results: ::std::option::Option<i32>,
@@ -12,7 +12,7 @@ pub struct ListAssociatedCollectorsInput {
     pub next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListAssociatedCollectorsInput {
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
@@ -41,18 +41,18 @@ pub struct ListAssociatedCollectorsInputBuilder {
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListAssociatedCollectorsInputBuilder {
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }

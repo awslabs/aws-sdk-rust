@@ -28,7 +28,8 @@ static GETRETRIEVALINSTRUCTIONOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static GETRETRIEVALINSTRUCTIONOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#GetRetrievalInstructionOutput$status",
@@ -58,7 +59,8 @@ static GETRETRIEVALINSTRUCTIONOUTPUT_MEMBER_INSTRUCTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "instruction",
     5,
-);
+)
+.with_sensitive();
 static GETRETRIEVALINSTRUCTIONOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#GetRetrievalInstructionOutput$createdAt",
@@ -90,7 +92,8 @@ static GETRETRIEVALINSTRUCTIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "description",
     8,
-);
+)
+.with_sensitive();
 static GETRETRIEVALINSTRUCTIONOUTPUT_MEMBER_CUSTOMER_ENCRYPTION_KEY_ARN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

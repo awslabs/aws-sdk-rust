@@ -10,16 +10,18 @@ static GETWHATSAPPCALLPERMISSIONINPUT_MEMBER_ORIGINATION_PHONE_NUMBER_ID: ::aws_
         "originationPhoneNumberId",
         0,
     );
-static GETWHATSAPPCALLPERMISSIONINPUT_MEMBER_DESTINATION_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.socialmessaging.synthetic#GetWhatsAppCallPermissionInput$destinationPhoneNumber",
-        "com.amazonaws.socialmessaging.synthetic",
-        "GetWhatsAppCallPermissionInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "destinationPhoneNumber",
-    1,
-);
+static GETWHATSAPPCALLPERMISSIONINPUT_MEMBER_DESTINATION_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.socialmessaging.synthetic#GetWhatsAppCallPermissionInput$destinationPhoneNumber",
+            "com.amazonaws.socialmessaging.synthetic",
+            "GetWhatsAppCallPermissionInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "destinationPhoneNumber",
+        1,
+    )
+    .with_sensitive();
 static GETWHATSAPPCALLPERMISSIONINPUT_MEMBER_END_USER_BSUID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#GetWhatsAppCallPermissionInput$endUserBsuid",
@@ -29,7 +31,8 @@ static GETWHATSAPPCALLPERMISSIONINPUT_MEMBER_END_USER_BSUID: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "endUserBsuid",
     2,
-);
+)
+.with_sensitive();
 static GETWHATSAPPCALLPERMISSIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#GetWhatsAppCallPermissionInput",

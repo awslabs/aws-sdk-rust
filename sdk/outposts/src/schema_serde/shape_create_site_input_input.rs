@@ -61,7 +61,8 @@ static CREATESITEINPUT_MEMBER_OPERATING_ADDRESS: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Structure,
     "OperatingAddress",
     4,
-);
+)
+.with_sensitive();
 static CREATESITEINPUT_MEMBER_SHIPPING_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.outposts.synthetic#CreateSiteInput$ShippingAddress",
@@ -71,7 +72,8 @@ static CREATESITEINPUT_MEMBER_SHIPPING_ADDRESS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "ShippingAddress",
     5,
-);
+)
+.with_sensitive();
 static CREATESITEINPUT_MEMBER_RACK_PHYSICAL_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.outposts.synthetic#CreateSiteInput$RackPhysicalProperties",

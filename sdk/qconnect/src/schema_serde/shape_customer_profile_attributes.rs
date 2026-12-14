@@ -8,7 +8,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_PROFILE_ID: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "profileId",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_PROFILE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$profileARN",
@@ -18,7 +19,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_PROFILE_ARN: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "profileARN",
     1,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$firstName",
@@ -28,7 +30,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "firstName",
     2,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MIDDLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$middleName",
@@ -38,7 +41,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MIDDLE_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "middleName",
     3,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$lastName",
@@ -48,7 +52,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "lastName",
     4,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_ACCOUNT_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$accountNumber",
@@ -58,7 +63,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_ACCOUNT_NUMBER: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "accountNumber",
     5,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$emailAddress",
@@ -68,7 +74,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "emailAddress",
     6,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$phoneNumber",
@@ -78,7 +85,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "phoneNumber",
     7,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDITIONAL_INFORMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$additionalInformation",
@@ -88,7 +96,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDITIONAL_INFORMATION: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "additionalInformation",
     8,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_PARTY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$partyType",
@@ -98,7 +107,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_PARTY_TYPE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "partyType",
     9,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BUSINESS_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$businessName",
@@ -108,7 +118,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BUSINESS_NAME: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "businessName",
     10,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BIRTH_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$birthDate",
@@ -118,7 +129,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BIRTH_DATE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "birthDate",
     11,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_GENDER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$gender",
@@ -128,7 +140,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_GENDER: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "gender",
     12,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MOBILE_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mobilePhoneNumber",
@@ -138,7 +151,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MOBILE_PHONE_NUMBER: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "mobilePhoneNumber",
     13,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_HOME_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$homePhoneNumber",
@@ -148,7 +162,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_HOME_PHONE_NUMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "homePhoneNumber",
     14,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BUSINESS_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$businessPhoneNumber",
@@ -158,7 +173,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BUSINESS_PHONE_NUMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "businessPhoneNumber",
     15,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BUSINESS_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$businessEmailAddress",
@@ -168,7 +184,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BUSINESS_EMAIL_ADDRESS: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "businessEmailAddress",
     16,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$address1",
@@ -178,7 +195,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS1: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "address1",
     17,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS2: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$address2",
@@ -188,7 +206,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS2: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "address2",
     18,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$address3",
@@ -198,7 +217,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS3: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "address3",
     19,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS4: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$address4",
@@ -208,7 +228,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_ADDRESS4: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "address4",
     20,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$city",
@@ -218,7 +239,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_CITY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "city",
     21,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_COUNTY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$county",
@@ -228,7 +250,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_COUNTY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "county",
     22,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$country",
@@ -238,7 +261,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "country",
     23,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$postalCode",
@@ -248,7 +272,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "postalCode",
     24,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_PROVINCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$province",
@@ -258,7 +283,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_PROVINCE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "province",
     25,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$state",
@@ -268,7 +294,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_STATE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "state",
     26,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingAddress1",
@@ -278,7 +305,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS1: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "shippingAddress1",
     27,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS2: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingAddress2",
@@ -288,7 +316,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS2: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "shippingAddress2",
     28,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingAddress3",
@@ -298,7 +327,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS3: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "shippingAddress3",
     29,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS4: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingAddress4",
@@ -308,7 +338,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_ADDRESS4: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "shippingAddress4",
     30,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingCity",
@@ -318,7 +349,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_CITY: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "shippingCity",
     31,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_COUNTY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingCounty",
@@ -328,7 +360,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_COUNTY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "shippingCounty",
     32,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingCountry",
@@ -338,7 +371,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_COUNTRY: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "shippingCountry",
     33,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingPostalCode",
@@ -348,7 +382,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_POSTAL_CODE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "shippingPostalCode",
     34,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_PROVINCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingProvince",
@@ -358,7 +393,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_PROVINCE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "shippingProvince",
     35,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$shippingState",
@@ -368,7 +404,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_SHIPPING_STATE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "shippingState",
     36,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingAddress1",
@@ -378,7 +415,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS1: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "mailingAddress1",
     37,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS2: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingAddress2",
@@ -388,7 +426,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS2: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "mailingAddress2",
     38,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingAddress3",
@@ -398,7 +437,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS3: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "mailingAddress3",
     39,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS4: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingAddress4",
@@ -408,7 +448,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_ADDRESS4: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "mailingAddress4",
     40,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingCity",
@@ -418,7 +459,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_CITY: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "mailingCity",
     41,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_COUNTY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingCounty",
@@ -428,7 +470,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_COUNTY: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "mailingCounty",
     42,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingCountry",
@@ -438,7 +481,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_COUNTRY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "mailingCountry",
     43,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingPostalCode",
@@ -448,7 +492,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_POSTAL_CODE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "mailingPostalCode",
     44,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_PROVINCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingProvince",
@@ -458,7 +503,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_PROVINCE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "mailingProvince",
     45,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$mailingState",
@@ -468,7 +514,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_MAILING_STATE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "mailingState",
     46,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingAddress1",
@@ -478,7 +525,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS1: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "billingAddress1",
     47,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS2: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingAddress2",
@@ -488,7 +536,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS2: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "billingAddress2",
     48,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingAddress3",
@@ -498,7 +547,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS3: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "billingAddress3",
     49,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS4: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingAddress4",
@@ -508,7 +558,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_ADDRESS4: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "billingAddress4",
     50,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingCity",
@@ -518,7 +569,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_CITY: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "billingCity",
     51,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_COUNTY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingCounty",
@@ -528,7 +580,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_COUNTY: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "billingCounty",
     52,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingCountry",
@@ -538,7 +591,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_COUNTRY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "billingCountry",
     53,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingPostalCode",
@@ -548,7 +602,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_POSTAL_CODE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "billingPostalCode",
     54,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_PROVINCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingProvince",
@@ -558,7 +613,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_PROVINCE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "billingProvince",
     55,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$billingState",
@@ -568,7 +624,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_BILLING_STATE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "billingState",
     56,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_CUSTOM_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomAttributes$key",
@@ -588,7 +645,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_CUSTOM_VALUE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_CUSTOM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$custom",
@@ -599,6 +657,7 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_CUSTOM: ::aws_smithy_schema::Schema<'sta
     "custom",
     57,
 )
+.with_sensitive()
 .with_map_members(
     &CUSTOMERPROFILEATTRIBUTES_MEMBER_CUSTOM_KEY,
     &CUSTOMERPROFILEATTRIBUTES_MEMBER_CUSTOM_VALUE,
@@ -643,7 +702,8 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_CALCULATED_ATTRIBUTES_VALUE: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static CUSTOMERPROFILEATTRIBUTES_MEMBER_CALCULATED_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#CustomerProfileAttributes$calculatedAttributes",
@@ -654,6 +714,7 @@ static CUSTOMERPROFILEATTRIBUTES_MEMBER_CALCULATED_ATTRIBUTES: ::aws_smithy_sche
     "calculatedAttributes",
     59,
 )
+.with_sensitive()
 .with_map_members(
     &CUSTOMERPROFILEATTRIBUTES_MEMBER_CALCULATED_ATTRIBUTES_KEY,
     &CUSTOMERPROFILEATTRIBUTES_MEMBER_CALCULATED_ATTRIBUTES_VALUE,

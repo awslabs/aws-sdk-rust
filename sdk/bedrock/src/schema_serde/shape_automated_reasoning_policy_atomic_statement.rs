@@ -18,7 +18,8 @@ static AUTOMATEDREASONINGPOLICYATOMICSTATEMENT_MEMBER_TEXT: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "text",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYATOMICSTATEMENT_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyAtomicStatement$location",

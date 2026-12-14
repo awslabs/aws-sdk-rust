@@ -48,7 +48,8 @@ static GETPLANRECOMMENDATIONINPUT_MEMBER_ACTIONS_MEMBER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONINPUT_MEMBER_ACTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationInput$actions",
@@ -69,7 +70,8 @@ static GETPLANRECOMMENDATIONINPUT_MEMBER_HOURLY_RATE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Double,
     "hourlyRate",
     5,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONINPUT_MEMBER_VALUE_SHARE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationInput$valueShare",
@@ -79,7 +81,8 @@ static GETPLANRECOMMENDATIONINPUT_MEMBER_VALUE_SHARE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Double,
     "valueShare",
     6,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONINPUT_MEMBER_FEATURES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationInput$features",
@@ -89,7 +92,8 @@ static GETPLANRECOMMENDATIONINPUT_MEMBER_FEATURES: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "features",
     7,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONINPUT_MEMBER_COSTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationInput$costs",
@@ -139,7 +143,8 @@ static GETPLANRECOMMENDATIONINPUT_MEMBER_CONTEXT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "context",
     12,
-);
+)
+.with_sensitive();
 static GETPLANRECOMMENDATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization.synthetic#GetPlanRecommendationInput",

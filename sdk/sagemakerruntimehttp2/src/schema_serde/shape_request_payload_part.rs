@@ -9,7 +9,8 @@ static REQUESTPAYLOADPART_MEMBER_BYTES: ::aws_smithy_schema::Schema<'static> = :
     "Bytes",
     0,
 )
-.with_event_payload();
+.with_event_payload()
+.with_sensitive();
 static REQUESTPAYLOADPART_MEMBER_DATA_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerruntimehttp2#RequestPayloadPart$DataType",

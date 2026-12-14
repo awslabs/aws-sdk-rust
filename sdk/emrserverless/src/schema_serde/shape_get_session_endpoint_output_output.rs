@@ -38,7 +38,8 @@ static GETSESSIONENDPOINTOUTPUT_MEMBER_AUTH_TOKEN: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "authToken",
     3,
-);
+)
+.with_sensitive();
 static GETSESSIONENDPOINTOUTPUT_MEMBER_AUTH_TOKEN_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrserverless.synthetic#GetSessionEndpointOutput$authTokenExpiresAt",

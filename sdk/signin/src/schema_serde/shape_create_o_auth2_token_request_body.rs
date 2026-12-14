@@ -63,7 +63,8 @@ static CREATEOAUTH2TOKENREQUESTBODY_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::S
     "refreshToken",
     5,
 )
-.with_json_name("refreshToken");
+.with_json_name("refreshToken")
+.with_sensitive();
 static CREATEOAUTH2TOKENREQUESTBODY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.signin#CreateOAuth2TokenRequestBody",

@@ -166,7 +166,8 @@ static QUICKRESPONSESEARCHRESULTDATA_MEMBER_CHANNELS_MEMBER: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static QUICKRESPONSESEARCHRESULTDATA_MEMBER_CHANNELS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#QuickResponseSearchResultData$channels",
@@ -210,6 +211,7 @@ static QUICKRESPONSESEARCHRESULTDATA_MEMBER_ATTRIBUTES_NOT_INTERPOLATED: ::aws_s
         "attributesNotInterpolated",
         18,
     )
+    .with_sensitive()
     .with_list_member(&QUICKRESPONSESEARCHRESULTDATA_MEMBER_ATTRIBUTES_NOT_INTERPOLATED_MEMBER);
 static QUICKRESPONSESEARCHRESULTDATA_MEMBER_ATTRIBUTES_INTERPOLATED_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -232,6 +234,7 @@ static QUICKRESPONSESEARCHRESULTDATA_MEMBER_ATTRIBUTES_INTERPOLATED: ::aws_smith
     "attributesInterpolated",
     19,
 )
+.with_sensitive()
 .with_list_member(&QUICKRESPONSESEARCHRESULTDATA_MEMBER_ATTRIBUTES_INTERPOLATED_MEMBER);
 static QUICKRESPONSESEARCHRESULTDATA_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#Tags$key", "com.amazonaws.qconnect", "Tags"),

@@ -8,7 +8,8 @@ static SERVICEACCOUNTCREDENTIALS_MEMBER_ACCOUNT_NAME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "AccountName",
     0,
-);
+)
+.with_sensitive();
 static SERVICEACCOUNTCREDENTIALS_MEMBER_ACCOUNT_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ServiceAccountCredentials$AccountPassword",
@@ -18,7 +19,8 @@ static SERVICEACCOUNTCREDENTIALS_MEMBER_ACCOUNT_PASSWORD: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "AccountPassword",
     1,
-);
+)
+.with_sensitive();
 static SERVICEACCOUNTCREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ServiceAccountCredentials",

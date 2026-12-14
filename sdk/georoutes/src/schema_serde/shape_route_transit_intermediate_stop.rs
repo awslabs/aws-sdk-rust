@@ -8,7 +8,8 @@ static ROUTETRANSITINTERMEDIATESTOP_MEMBER_ATTRIBUTES_MEMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINTERMEDIATESTOP_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIntermediateStop$Attributes",
@@ -39,7 +40,8 @@ static ROUTETRANSITINTERMEDIATESTOP_MEMBER_DURATION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     2,
-);
+)
+.with_sensitive();
 static ROUTETRANSITINTERMEDIATESTOP_MEMBER_GEOMETRY_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitIntermediateStop$GeometryOffset",

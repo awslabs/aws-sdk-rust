@@ -4,38 +4,38 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetIntegrationOutput {
-    /// <p>The unique identifier of the integration.</p>
+    /// <p>The identifier of the integration.</p>
     pub integration_id: ::std::string::String,
-    /// <p>The ARN of the integration.</p>
+    /// <p>The Amazon Resource Name (ARN) of the integration.</p>
     pub integration_arn: ::std::string::String,
-    /// <p>The name of the integration.</p>
+    /// <p>The name of the resource.</p>
     pub name: ::std::string::String,
     /// <p>The immutable provider type for the integration.</p>
     pub integration_type: crate::types::IntegrationType,
-    /// <p>Provider-specific details for the integration.</p>
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub provider_details: ::std::option::Option<crate::types::ProviderDetails>,
-    /// <p>The timestamp when the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
-    /// <p>The timestamp when the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub updated_at: ::aws_smithy_types::DateTime,
-    /// Customer managed KMS key ID, if the integration was created with one.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub kms_key_id: ::std::option::Option<::std::string::String>,
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl GetIntegrationOutput {
-    /// <p>The unique identifier of the integration.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn integration_id(&self) -> &str {
         use std::ops::Deref;
         self.integration_id.deref()
     }
-    /// <p>The ARN of the integration.</p>
+    /// <p>The Amazon Resource Name (ARN) of the integration.</p>
     pub fn integration_arn(&self) -> &str {
         use std::ops::Deref;
         self.integration_arn.deref()
     }
-    /// <p>The name of the integration.</p>
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> &str {
         use std::ops::Deref;
         self.name.deref()
@@ -44,23 +44,23 @@ impl GetIntegrationOutput {
     pub fn integration_type(&self) -> &crate::types::IntegrationType {
         &self.integration_type
     }
-    /// <p>Provider-specific details for the integration.</p>
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub fn provider_details(&self) -> ::std::option::Option<&crate::types::ProviderDetails> {
         self.provider_details.as_ref()
     }
-    /// <p>The timestamp when the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
-    /// <p>The timestamp when the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn updated_at(&self) -> &::aws_smithy_types::DateTime {
         &self.updated_at
     }
-    /// Customer managed KMS key ID, if the integration was created with one.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn kms_key_id(&self) -> ::std::option::Option<&str> {
         self.kms_key_id.as_deref()
     }
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
     }
@@ -93,48 +93,48 @@ pub struct GetIntegrationOutputBuilder {
     _request_id: Option<String>,
 }
 impl GetIntegrationOutputBuilder {
-    /// <p>The unique identifier of the integration.</p>
+    /// <p>The identifier of the integration.</p>
     /// This field is required.
     pub fn integration_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.integration_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier of the integration.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn set_integration_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.integration_id = input;
         self
     }
-    /// <p>The unique identifier of the integration.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn get_integration_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_id
     }
-    /// <p>The ARN of the integration.</p>
+    /// <p>The Amazon Resource Name (ARN) of the integration.</p>
     /// This field is required.
     pub fn integration_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.integration_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The ARN of the integration.</p>
+    /// <p>The Amazon Resource Name (ARN) of the integration.</p>
     pub fn set_integration_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.integration_arn = input;
         self
     }
-    /// <p>The ARN of the integration.</p>
+    /// <p>The Amazon Resource Name (ARN) of the integration.</p>
     pub fn get_integration_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_arn
     }
-    /// <p>The name of the integration.</p>
+    /// <p>The name of the resource.</p>
     /// This field is required.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The name of the integration.</p>
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// <p>The name of the integration.</p>
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
@@ -153,62 +153,62 @@ impl GetIntegrationOutputBuilder {
     pub fn get_integration_type(&self) -> &::std::option::Option<crate::types::IntegrationType> {
         &self.integration_type
     }
-    /// <p>Provider-specific details for the integration.</p>
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     /// This field is required.
     pub fn provider_details(mut self, input: crate::types::ProviderDetails) -> Self {
         self.provider_details = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Provider-specific details for the integration.</p>
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub fn set_provider_details(mut self, input: ::std::option::Option<crate::types::ProviderDetails>) -> Self {
         self.provider_details = input;
         self
     }
-    /// <p>Provider-specific details for the integration.</p>
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub fn get_provider_details(&self) -> &::std::option::Option<crate::types::ProviderDetails> {
         &self.provider_details
     }
-    /// <p>The timestamp when the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The timestamp when the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// <p>The timestamp when the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
-    /// <p>The timestamp when the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     /// This field is required.
     pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.updated_at = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The timestamp when the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.updated_at = input;
         self
     }
-    /// <p>The timestamp when the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }
-    /// Customer managed KMS key ID, if the integration was created with one.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn kms_key_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.kms_key_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// Customer managed KMS key ID, if the integration was created with one.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn set_kms_key_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.kms_key_id = input;
         self
     }
-    /// Customer managed KMS key ID, if the integration was created with one.
+    /// <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
     pub fn get_kms_key_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_id
     }
@@ -216,19 +216,19 @@ impl GetIntegrationOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
     ///
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut hash_map = self.tags.unwrap_or_default();
         hash_map.insert(k.into(), v.into());
         self.tags = ::std::option::Option::Some(hash_map);
         self
     }
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
         self.tags = input;
         self
     }
-    /// The tags on the integration.
+    /// <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.tags
     }

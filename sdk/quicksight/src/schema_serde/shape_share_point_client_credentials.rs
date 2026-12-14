@@ -8,7 +8,8 @@ static SHAREPOINTCLIENTCREDENTIALS_MEMBER_KMS_KEY_ARN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "KmsKeyArn",
     0,
-);
+)
+.with_sensitive();
 static SHAREPOINTCLIENTCREDENTIALS_MEMBER_CERT_THUMBPRINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SharePointClientCredentials$CertThumbprint",
@@ -18,7 +19,8 @@ static SHAREPOINTCLIENTCREDENTIALS_MEMBER_CERT_THUMBPRINT: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "CertThumbprint",
     1,
-);
+)
+.with_sensitive();
 static SHAREPOINTCLIENTCREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#SharePointClientCredentials",

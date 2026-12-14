@@ -8,7 +8,8 @@ static SIPMEDIAAPPLICATIONENDPOINT_MEMBER_LAMBDA_ARN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "LambdaArn",
     0,
-);
+)
+.with_sensitive();
 static SIPMEDIAAPPLICATIONENDPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#SipMediaApplicationEndpoint",

@@ -4,7 +4,8 @@ static PLACE_MEMBER_LABEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "Label",
     0,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_GEOMETRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Geometry", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -16,55 +17,64 @@ static PLACE_MEMBER_ADDRESS_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "AddressNumber",
     2,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Street", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "Street",
     3,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_NEIGHBORHOOD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Neighborhood", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "Neighborhood",
     4,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_MUNICIPALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Municipality", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "Municipality",
     5,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_SUB_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$SubRegion", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "SubRegion",
     6,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Region", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "Region",
     7,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Country", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     8,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$PostalCode", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     9,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_INTERPOLATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Interpolated", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::Boolean,
     "Interpolated",
     10,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_TIME_ZONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$TimeZone", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -76,13 +86,15 @@ static PLACE_MEMBER_UNIT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "UnitType",
     12,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_UNIT_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$UnitNumber", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::String,
     "UnitNumber",
     13,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#PlaceCategoryList$member",
@@ -92,7 +104,8 @@ static PLACE_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$Categories", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::List,
@@ -109,7 +122,8 @@ static PLACE_MEMBER_SUPPLEMENTAL_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PLACE_MEMBER_SUPPLEMENTAL_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place$SupplementalCategories", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::List,
@@ -122,7 +136,8 @@ static PLACE_MEMBER_SUB_MUNICIPALITY: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "SubMunicipality",
     16,
-);
+)
+.with_sensitive();
 static PLACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Place", "com.amazonaws.location", "Place"),
     ::aws_smithy_schema::ShapeType::Structure,

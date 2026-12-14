@@ -5,21 +5,55 @@ pub use crate::types::_enforcement_mode::EnforcementMode;
 
 pub use crate::types::_decision_reason::DecisionReason;
 
+pub use crate::types::_pentest_assets::PentestAssets;
+
+pub use crate::types::_pentest_cloud_watch_log::PentestCloudWatchLog;
+
+pub use crate::types::_pentest_network_traffic_config::PentestNetworkTrafficConfig;
+
+pub use crate::types::_pentest_code_remediation_strategy::PentestCodeRemediationStrategy;
+
+pub use crate::types::_pentest_threat_modeling_strategy::PentestThreatModelingStrategy;
+
+pub use crate::types::_pentest_clean_up_strategy::PentestCleanUpStrategy;
+
+pub use crate::types::_pentest_vpc_config::PentestVpcConfig;
+
 pub use crate::types::_supply_chain_policy::SupplyChainPolicy;
 
 pub use crate::types::_supply_chain_policy_exception::SupplyChainPolicyException;
 
 pub use crate::types::_exception_status::ExceptionStatus;
 
+pub use crate::types::_domain_verification_method::DomainVerificationMethod;
+
+pub use crate::types::_target_domain_status::TargetDomainStatus;
+
+pub use crate::types::_target_domain_verification_details::TargetDomainVerificationDetails;
+
 pub use crate::types::_vulnerability_severity::VulnerabilitySeverity;
 
 pub use crate::types::_vulnerability_analysis_state::VulnerabilityAnalysisState;
+
+pub use crate::types::_pentest_risk_level::PentestRiskLevel;
+
+pub use crate::types::_pentest_finding_status::PentestFindingStatus;
+
+pub use crate::types::_pentest_confidence_level::PentestConfidenceLevel;
+
+pub use crate::types::_pentest_resource_type::PentestResourceType;
+
+pub use crate::types::_pentest_job_type::PentestJobType;
+
+pub use crate::types::_pentest_step_name::PentestStepName;
 
 pub use crate::types::_supply_chain_policy_type::SupplyChainPolicyType;
 
 pub use crate::types::_integration_authorization_provider_type::IntegrationAuthorizationProviderType;
 
 pub use crate::types::_o_auth_code_challenge_method::OAuthCodeChallengeMethod;
+
+pub use crate::types::_pentest_job_status::PentestJobStatus;
 
 pub use crate::types::_collector_type::CollectorType;
 
@@ -47,17 +81,63 @@ pub use crate::types::_provider_details::ProviderDetails;
 
 pub use crate::types::_update_provider_configuration::UpdateProviderConfiguration;
 
+pub use crate::types::_pentest::Pentest;
+
+pub use crate::types::_delete_pentest_failure::DeletePentestFailure;
+
 pub use crate::types::_validation_exception_field::ValidationExceptionField;
 
+pub use crate::types::_pentest_finding::PentestFinding;
+
+pub use crate::types::_pentest_job::PentestJob;
+
+pub use crate::types::_pentest_task::PentestTask;
+
+pub use crate::types::_pentest_threat_model_run::PentestThreatModelRun;
+
+pub use crate::types::_pentest_threat::PentestThreat;
+
+pub use crate::types::_target_domain::TargetDomain;
+
+pub use crate::types::_pentest_risk_type::PentestRiskType;
+
+pub use crate::types::_pentest_skill_type::PentestSkillType;
+
 pub use crate::types::_package_identity::PackageIdentity;
+
+pub use crate::types::_target_domain_dns_verification::TargetDomainDnsVerification;
+
+pub use crate::types::_target_domain_http_verification::TargetDomainHttpVerification;
 
 pub use crate::types::_decision_evidence::DecisionEvidence;
 
 pub use crate::types::_package_decision_summary::PackageDecisionSummary;
 
+pub use crate::types::_pentest_actor_message::PentestActorMessage;
+
+pub use crate::types::_pentest_discovered_endpoint::PentestDiscoveredEndpoint;
+
+pub use crate::types::_pentest_finding_summary::PentestFindingSummary;
+
+pub use crate::types::_pentest_integrated_resource_summary::PentestIntegratedResourceSummary;
+
+pub use crate::types::_pentest_job_summary::PentestJobSummary;
+
+pub use crate::types::_pentest_task_summary::PentestTaskSummary;
+
+pub use crate::types::_pentest_summary::PentestSummary;
+
+pub use crate::types::_pentest_threat_model_run_summary::PentestThreatModelRunSummary;
+
+pub use crate::types::_pentest_threat_summary::PentestThreatSummary;
+
 pub use crate::types::_policy_list_entry::PolicyListEntry;
 
 pub use crate::types::_policy_exception_summary::PolicyExceptionSummary;
+
+pub use crate::types::_target_domain_summary::TargetDomainSummary;
+
+pub use crate::types::_pentest_integrated_resource_input_item::PentestIntegratedResourceInputItem;
 
 pub use crate::types::_finding_status::FindingStatus;
 
@@ -107,7 +187,11 @@ pub use crate::types::_environment_list_entry::EnvironmentListEntry;
 
 pub use crate::types::_create_code_configuration::CreateCodeConfiguration;
 
+pub use crate::types::_pentest_configuration_input::PentestConfigurationInput;
+
 pub use crate::types::_code_configuration_details::CodeConfigurationDetails;
+
+pub use crate::types::_pentest_configuration_details::PentestConfigurationDetails;
 
 pub use crate::types::_update_code_configuration::UpdateCodeConfiguration;
 
@@ -127,7 +211,47 @@ pub use crate::types::_s3_details::S3Details;
 
 pub use crate::types::_update_s3_configuration::UpdateS3Configuration;
 
+pub use crate::types::_pentest_code_remediation_task::PentestCodeRemediationTask;
+
+pub use crate::types::_pentest_verification_script::PentestVerificationScript;
+
+pub use crate::types::_pentest_finding_validation_status::PentestFindingValidationStatus;
+
+pub use crate::types::_pentest_error_information::PentestErrorInformation;
+
+pub use crate::types::_pentest_task_execution_status::PentestTaskExecutionStatus;
+
+pub use crate::types::_pentest_log_location::PentestLogLocation;
+
+pub use crate::types::_pentest_threat_severity::PentestThreatSeverity;
+
+pub use crate::types::_pentest_threat_status::PentestThreatStatus;
+
+pub use crate::types::_pentest_threat_anchor_shape::PentestThreatAnchorShape;
+
+pub use crate::types::_pentest_threat_actor::PentestThreatActor;
+
+pub use crate::types::_pentest_endpoint::PentestEndpoint;
+
+pub use crate::types::_pentest_actor::PentestActor;
+
+pub use crate::types::_pentest_document_info::PentestDocumentInfo;
+
+pub use crate::types::_pentest_source_code_repository::PentestSourceCodeRepository;
+
+pub use crate::types::_pentest_integrated_repository::PentestIntegratedRepository;
+
+pub use crate::types::_pentest_trusted_ca_certificate::PentestTrustedCaCertificate;
+
+pub use crate::types::_pentest_client_certificate::PentestClientCertificate;
+
+pub use crate::types::_pentest_network_traffic_rule::PentestNetworkTrafficRule;
+
+pub use crate::types::_pentest_custom_header::PentestCustomHeader;
+
 pub use crate::types::_rule::Rule;
+
+pub use crate::types::_target_domain_dns_record_type::TargetDomainDnsRecordType;
 
 pub use crate::types::_mandatory_baseline_evidence::MandatoryBaselineEvidence;
 
@@ -135,9 +259,15 @@ pub use crate::types::_policy_rule_match_evidence::PolicyRuleMatchEvidence;
 
 pub use crate::types::_policy_exception_evidence::PolicyExceptionEvidence;
 
+pub use crate::types::_pentest_integrated_resource_metadata::PentestIntegratedResourceMetadata;
+
+pub use crate::types::_pentest_provider_resource_capabilities::PentestProviderResourceCapabilities;
+
 pub use crate::types::_policy_summary::PolicySummary;
 
 pub use crate::types::_managed_policy_summary::ManagedPolicySummary;
+
+pub use crate::types::_pentest_integrated_resource::PentestIntegratedResource;
 
 pub use crate::types::_finding_summary::FindingSummary;
 
@@ -177,6 +307,8 @@ pub use crate::types::_environment_source_configuration::EnvironmentSourceConfig
 
 pub use crate::types::_environment_configuration::EnvironmentConfiguration;
 
+pub use crate::types::_pentest_aws_resources::PentestAwsResources;
+
 pub use crate::types::_collector_details::CollectorDetails;
 
 pub use crate::types::_git_hub_authorization_configuration::GitHubAuthorizationConfiguration;
@@ -185,9 +317,45 @@ pub use crate::types::_git_lab_target_type::GitLabTargetType;
 
 pub use crate::types::_git_lab_token_rotation::GitLabTokenRotation;
 
+pub use crate::types::_pentest_code_remediation_task_status::PentestCodeRemediationTaskStatus;
+
+pub use crate::types::_pentest_execution_context::PentestExecutionContext;
+
+pub use crate::types::_pentest_step::PentestStep;
+
+pub use crate::types::_pentest_error_code::PentestErrorCode;
+
+pub use crate::types::_pentest_category::PentestCategory;
+
+pub use crate::types::_pentest_log_type::PentestLogType;
+
+pub use crate::types::_pentest_threat_evidence_shape::PentestThreatEvidenceShape;
+
+pub use crate::types::_stride_category::StrideCategory;
+
+pub use crate::types::_pentest_authentication::PentestAuthentication;
+
+pub use crate::types::_pentest_ca_certificate_source::PentestCaCertificateSource;
+
+pub use crate::types::_pentest_network_traffic_rule_effect::PentestNetworkTrafficRuleEffect;
+
+pub use crate::types::_pentest_network_traffic_rule_type::PentestNetworkTrafficRuleType;
+
 pub use crate::types::_policy_enforcement_mode::PolicyEnforcementMode;
 
 pub use crate::types::_deny_when::DenyWhen;
+
+pub use crate::types::_pentest_git_hub_repository_metadata::PentestGitHubRepositoryMetadata;
+
+pub use crate::types::_pentest_git_lab_repository_metadata::PentestGitLabRepositoryMetadata;
+
+pub use crate::types::_pentest_git_hub_resource_capabilities::PentestGitHubResourceCapabilities;
+
+pub use crate::types::_pentest_git_lab_resource_capabilities::PentestGitLabResourceCapabilities;
+
+pub use crate::types::_pentest_git_hub_repository_resource::PentestGitHubRepositoryResource;
+
+pub use crate::types::_pentest_git_lab_repository_resource::PentestGitLabRepositoryResource;
 
 pub use crate::types::_finding_evidence::FindingEvidence;
 
@@ -217,6 +385,18 @@ pub use crate::types::_focus_mode::FocusMode;
 
 pub use crate::types::_issue_budget::IssueBudget;
 
+pub use crate::types::_pentest_code_remediation_task_details::PentestCodeRemediationTaskDetails;
+
+pub use crate::types::_pentest_verification_script_env_var::PentestVerificationScriptEnvVar;
+
+pub use crate::types::_pentest_context_type::PentestContextType;
+
+pub use crate::types::_pentest_step_status::PentestStepStatus;
+
+pub use crate::types::_pentest_authentication_provider_type::PentestAuthenticationProviderType;
+
+pub use crate::types::_pentest_repository_access_type::PentestRepositoryAccessType;
+
 pub use crate::types::_finding_location::FindingLocation;
 
 pub use crate::types::_flow_verdict::FlowVerdict;
@@ -244,6 +424,10 @@ pub use crate::types::_delivered_change_request::DeliveredChangeRequest;
 pub use crate::types::_environment_s3_integration_source::EnvironmentS3IntegrationSource;
 
 pub use crate::types::_environment_repository_source::EnvironmentRepositorySource;
+
+pub use crate::types::_pentest_vpc::PentestVpc;
+
+pub use crate::types::_pentest_code_remediation_job_status::PentestCodeRemediationJobStatus;
 
 pub use crate::types::_condition::Condition;
 
@@ -347,6 +531,8 @@ mod _decision_evidence;
 
 mod _decision_reason;
 
+mod _delete_pentest_failure;
+
 mod _delivered_change_request;
 
 mod _delivered_change_request_state;
@@ -358,6 +544,8 @@ mod _delivery_status;
 mod _deny_when;
 
 mod _destination_target;
+
+mod _domain_verification_method;
 
 mod _enforcement_mode;
 
@@ -501,6 +689,170 @@ mod _patch_delivery;
 
 mod _patch_format;
 
+mod _pentest;
+
+mod _pentest_actor;
+
+mod _pentest_actor_message;
+
+mod _pentest_assets;
+
+mod _pentest_authentication;
+
+mod _pentest_authentication_provider_type;
+
+mod _pentest_aws_resources;
+
+mod _pentest_ca_certificate_source;
+
+mod _pentest_category;
+
+mod _pentest_clean_up_strategy;
+
+mod _pentest_client_certificate;
+
+mod _pentest_cloud_watch_log;
+
+mod _pentest_code_remediation_job_status;
+
+mod _pentest_code_remediation_strategy;
+
+mod _pentest_code_remediation_task;
+
+mod _pentest_code_remediation_task_details;
+
+mod _pentest_code_remediation_task_status;
+
+mod _pentest_confidence_level;
+
+mod _pentest_configuration_details;
+
+mod _pentest_configuration_input;
+
+mod _pentest_context_type;
+
+mod _pentest_custom_header;
+
+mod _pentest_discovered_endpoint;
+
+mod _pentest_document_info;
+
+mod _pentest_endpoint;
+
+mod _pentest_error_code;
+
+mod _pentest_error_information;
+
+mod _pentest_execution_context;
+
+mod _pentest_finding;
+
+mod _pentest_finding_status;
+
+mod _pentest_finding_summary;
+
+mod _pentest_finding_validation_status;
+
+mod _pentest_git_hub_repository_metadata;
+
+mod _pentest_git_hub_repository_resource;
+
+mod _pentest_git_hub_resource_capabilities;
+
+mod _pentest_git_lab_repository_metadata;
+
+mod _pentest_git_lab_repository_resource;
+
+mod _pentest_git_lab_resource_capabilities;
+
+mod _pentest_integrated_repository;
+
+mod _pentest_integrated_resource;
+
+mod _pentest_integrated_resource_input_item;
+
+mod _pentest_integrated_resource_metadata;
+
+mod _pentest_integrated_resource_summary;
+
+mod _pentest_job;
+
+mod _pentest_job_status;
+
+mod _pentest_job_summary;
+
+mod _pentest_job_type;
+
+mod _pentest_log_location;
+
+mod _pentest_log_type;
+
+mod _pentest_network_traffic_config;
+
+mod _pentest_network_traffic_rule;
+
+mod _pentest_network_traffic_rule_effect;
+
+mod _pentest_network_traffic_rule_type;
+
+mod _pentest_provider_resource_capabilities;
+
+mod _pentest_repository_access_type;
+
+mod _pentest_resource_type;
+
+mod _pentest_risk_level;
+
+mod _pentest_risk_type;
+
+mod _pentest_skill_type;
+
+mod _pentest_source_code_repository;
+
+mod _pentest_step;
+
+mod _pentest_step_name;
+
+mod _pentest_step_status;
+
+mod _pentest_summary;
+
+mod _pentest_task;
+
+mod _pentest_task_execution_status;
+
+mod _pentest_task_summary;
+
+mod _pentest_threat;
+
+mod _pentest_threat_actor;
+
+mod _pentest_threat_anchor_shape;
+
+mod _pentest_threat_evidence_shape;
+
+mod _pentest_threat_model_run;
+
+mod _pentest_threat_model_run_summary;
+
+mod _pentest_threat_modeling_strategy;
+
+mod _pentest_threat_severity;
+
+mod _pentest_threat_status;
+
+mod _pentest_threat_summary;
+
+mod _pentest_trusted_ca_certificate;
+
+mod _pentest_verification_script;
+
+mod _pentest_verification_script_env_var;
+
+mod _pentest_vpc;
+
+mod _pentest_vpc_config;
+
 mod _per_finding_result;
 
 mod _policy_enforcement_mode;
@@ -581,11 +933,27 @@ mod _signal_target_value;
 
 mod _signal_target_value_dimension;
 
+mod _stride_category;
+
 mod _supply_chain_policy;
 
 mod _supply_chain_policy_exception;
 
 mod _supply_chain_policy_type;
+
+mod _target_domain;
+
+mod _target_domain_dns_record_type;
+
+mod _target_domain_dns_verification;
+
+mod _target_domain_http_verification;
+
+mod _target_domain_status;
+
+mod _target_domain_summary;
+
+mod _target_domain_verification_details;
 
 mod _update_code_configuration;
 

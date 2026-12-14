@@ -18,7 +18,8 @@ static METADATAATTRIBUTEVALUE_MEMBER_NUMBER_VALUE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Double,
     "numberValue",
     1,
-);
+)
+.with_sensitive();
 static METADATAATTRIBUTEVALUE_MEMBER_BOOLEAN_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#MetadataAttributeValue$booleanValue",
@@ -38,7 +39,8 @@ static METADATAATTRIBUTEVALUE_MEMBER_STRING_VALUE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "stringValue",
     3,
-);
+)
+.with_sensitive();
 static METADATAATTRIBUTEVALUE_MEMBER_STRING_LIST_VALUE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#StringListValue$member",
@@ -48,7 +50,8 @@ static METADATAATTRIBUTEVALUE_MEMBER_STRING_LIST_VALUE_MEMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static METADATAATTRIBUTEVALUE_MEMBER_STRING_LIST_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#MetadataAttributeValue$stringListValue",

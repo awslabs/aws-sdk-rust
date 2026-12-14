@@ -101,19 +101,22 @@ static GETSESSIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     9,
-);
+)
+.with_sensitive();
 static GETSESSIONOUTPUT_MEMBER_METADATA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mpa#SessionMetadata$key", "com.amazonaws.mpa", "SessionMetadata"),
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static GETSESSIONOUTPUT_MEMBER_METADATA_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mpa#SessionMetadata$value", "com.amazonaws.mpa", "SessionMetadata"),
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETSESSIONOUTPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mpa.synthetic#GetSessionOutput$Metadata",
@@ -124,6 +127,7 @@ static GETSESSIONOUTPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = 
     "Metadata",
     10,
 )
+.with_sensitive()
 .with_map_members(&GETSESSIONOUTPUT_MEMBER_METADATA_KEY, &GETSESSIONOUTPUT_MEMBER_METADATA_VALUE);
 static GETSESSIONOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -224,7 +228,8 @@ static GETSESSIONOUTPUT_MEMBER_REQUESTER_COMMENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "RequesterComment",
     20,
-);
+)
+.with_sensitive();
 static GETSESSIONOUTPUT_MEMBER_ACTION_COMPLETION_STRATEGY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mpa.synthetic#GetSessionOutput$ActionCompletionStrategy",

@@ -49,7 +49,8 @@ static INVOKERESTAPIINPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Document,
     "Body",
     4,
-);
+)
+.with_sensitive();
 static INVOKERESTAPIINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaa.synthetic#InvokeRestApiInput",

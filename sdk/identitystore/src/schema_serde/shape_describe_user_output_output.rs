@@ -48,7 +48,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_USER_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "UserName",
     4,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_EXTERNAL_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore#ExternalIds$member",
@@ -89,7 +90,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     7,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_NICK_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$NickName",
@@ -99,7 +101,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_NICK_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "NickName",
     8,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_PROFILE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$ProfileUrl",
@@ -109,7 +112,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_PROFILE_URL: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "ProfileUrl",
     9,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_EMAILS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Emails$member", "com.amazonaws.identitystore", "Emails"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -174,7 +178,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_USER_TYPE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "UserType",
     13,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$Title",
@@ -184,7 +189,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     14,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_PREFERRED_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$PreferredLanguage",
@@ -194,7 +200,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_PREFERRED_LANGUAGE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "PreferredLanguage",
     15,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_LOCALE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$Locale",
@@ -204,7 +211,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_LOCALE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Locale",
     16,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_TIMEZONE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$Timezone",
@@ -214,7 +222,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_TIMEZONE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Timezone",
     17,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_USER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$UserStatus",
@@ -251,7 +260,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_WEBSITE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Website",
     20,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_BIRTHDATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#DescribeUserOutput$Birthdate",
@@ -261,7 +271,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_BIRTHDATE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Birthdate",
     21,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_ROLES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Roles$member", "com.amazonaws.identitystore", "Roles"),
     ::aws_smithy_schema::ShapeType::Structure,

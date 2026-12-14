@@ -8,7 +8,8 @@ static CHIMEWEBHOOKCONFIGURATION_MEMBER_WEBHOOK_DESCRIPTION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "WebhookDescription",
     0,
-);
+)
+.with_sensitive();
 static CHIMEWEBHOOKCONFIGURATION_MEMBER_CHAT_CONFIGURATION_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chatbot#ChimeWebhookConfiguration$ChatConfigurationArn",

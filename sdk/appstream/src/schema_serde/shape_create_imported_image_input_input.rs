@@ -111,7 +111,8 @@ static CREATEIMPORTEDIMAGEINPUT_MEMBER_APP_CATALOG_CONFIG_MEMBER: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEIMPORTEDIMAGEINPUT_MEMBER_APP_CATALOG_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateImportedImageInput$AppCatalogConfig",

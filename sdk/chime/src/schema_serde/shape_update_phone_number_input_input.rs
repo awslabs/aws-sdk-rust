@@ -29,7 +29,8 @@ static UPDATEPHONENUMBERINPUT_MEMBER_CALLING_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "CallingName",
     2,
-);
+)
+.with_sensitive();
 static UPDATEPHONENUMBERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#UpdatePhoneNumberInput",

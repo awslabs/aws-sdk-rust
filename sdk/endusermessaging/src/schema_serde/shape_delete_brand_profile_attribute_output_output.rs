@@ -18,7 +18,8 @@ static DELETEBRANDPROFILEATTRIBUTEOUTPUT_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "attributeName",
     1,
-);
+)
+.with_sensitive();
 static DELETEBRANDPROFILEATTRIBUTEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#DeleteBrandProfileAttributeOutput",

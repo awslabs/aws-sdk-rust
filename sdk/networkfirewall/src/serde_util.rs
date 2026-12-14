@@ -824,6 +824,18 @@ pub(crate) fn stateless_rule_correct_errors(
     builder
 }
 
+pub(crate) fn container_attribute_predicate_correct_errors(
+    mut builder: crate::types::builders::ContainerAttributePredicateBuilder,
+) -> crate::types::builders::ContainerAttributePredicateBuilder {
+    if builder.key.is_none() {
+        builder.key = Some(Default::default())
+    }
+    if builder.value.is_none() {
+        builder.value = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn domain_match_correct_errors(mut builder: crate::types::builders::DomainMatchBuilder) -> crate::types::builders::DomainMatchBuilder {
     if builder.domains.is_none() {
         builder.domains = Some(Default::default())

@@ -8,7 +8,8 @@ static TEXTPROMPTTEMPLATECONFIGURATION_MEMBER_TEXT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "text",
     0,
-);
+)
+.with_sensitive();
 static TEXTPROMPTTEMPLATECONFIGURATION_MEMBER_CACHE_POINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#TextPromptTemplateConfiguration$cachePoint",
@@ -39,6 +40,7 @@ static TEXTPROMPTTEMPLATECONFIGURATION_MEMBER_INPUT_VARIABLES: ::aws_smithy_sche
     "inputVariables",
     2,
 )
+.with_sensitive()
 .with_list_member(&TEXTPROMPTTEMPLATECONFIGURATION_MEMBER_INPUT_VARIABLES_MEMBER);
 static TEXTPROMPTTEMPLATECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -16,7 +16,8 @@ static SESSION_MEMBER_TOKEN_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "tokenValue",
     2,
-);
+)
+.with_sensitive();
 static SESSION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecs#Session", "com.amazonaws.ecs", "Session"),
     ::aws_smithy_schema::ShapeType::Structure,

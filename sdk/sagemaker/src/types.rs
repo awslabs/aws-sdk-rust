@@ -379,6 +379,8 @@ pub use crate::types::_mlflow_config::MlflowConfig;
 
 pub use crate::types::_model_package_config::ModelPackageConfig;
 
+pub use crate::types::_detailed_observability_config::DetailedObservabilityConfig;
+
 pub use crate::types::_lora_config::LoraConfig;
 
 pub use crate::types::_training_session_model_config::TrainingSessionModelConfig;
@@ -1271,6 +1273,14 @@ pub use crate::types::_peft::Peft;
 
 pub use crate::types::_evaluation_type::EvaluationType;
 
+pub use crate::types::_dcgm_metrics::DcgmMetrics;
+
+pub use crate::types::_host_metrics::HostMetrics;
+
+pub use crate::types::_nccl_metrics::NcclMetrics;
+
+pub use crate::types::_network_metrics::NetworkMetrics;
+
 pub use crate::types::_training_session_s3_location::TrainingSessionS3Location;
 
 pub use crate::types::_transform_data_source::TransformDataSource;
@@ -1932,6 +1942,14 @@ pub use crate::types::_instance_group::InstanceGroup;
 pub use crate::types::_instance_preference::InstancePreference;
 
 pub use crate::types::_collection_configuration::CollectionConfiguration;
+
+pub use crate::types::_dcgm_metric_level::DcgmMetricLevel;
+
+pub use crate::types::_host_metric_level::HostMetricLevel;
+
+pub use crate::types::_nccl_metric_level::NcclMetricLevel;
+
+pub use crate::types::_network_metric_level::NetworkMetricLevel;
 
 pub use crate::types::_transform_s3_data_source::TransformS3DataSource;
 
@@ -3311,6 +3329,10 @@ mod _dataset_definition;
 
 mod _dataset_source;
 
+mod _dcgm_metric_level;
+
+mod _dcgm_metrics;
+
 mod _debug_hook_config;
 
 mod _debug_rule_configuration;
@@ -3346,6 +3368,8 @@ mod _destination;
 mod _detailed_algorithm_status;
 
 mod _detailed_model_package_status;
+
+mod _detailed_observability_config;
 
 mod _device;
 
@@ -3622,6 +3646,10 @@ mod _hidden_sage_maker_image;
 mod _holiday_config_attributes;
 
 mod _home_efs_file_system_creation;
+
+mod _host_metric_level;
+
+mod _host_metrics;
 
 mod _hub_access_config;
 
@@ -4309,11 +4337,19 @@ mod _move_cluster_nodes_error_code;
 
 mod _multi_model_config;
 
+mod _nccl_metric_level;
+
+mod _nccl_metrics;
+
 mod _neo_vpc_config;
 
 mod _nested_filters;
 
 mod _network_config;
+
+mod _network_metric_level;
+
+mod _network_metrics;
 
 mod _node_addition_result;
 

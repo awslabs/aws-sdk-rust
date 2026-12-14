@@ -72,7 +72,8 @@ static GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_TASK_PARAMETERS_MEMBER_VAL
         ::aws_smithy_schema::ShapeType::Structure,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_TASK_PARAMETERS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -84,6 +85,7 @@ static GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_TASK_PARAMETERS_MEMBER: ::
         "member",
         0,
     )
+    .with_sensitive()
     .with_map_members(
         &GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_TASK_PARAMETERS_MEMBER_KEY,
         &GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_TASK_PARAMETERS_MEMBER_VALUE,
@@ -99,6 +101,7 @@ static GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_TASK_PARAMETERS: ::aws_smi
         "TaskParameters",
         5,
     )
+    .with_sensitive()
     .with_list_member(&GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_TASK_PARAMETERS_MEMBER);
 static GETMAINTENANCEWINDOWEXECUTIONTASKOUTPUT_MEMBER_PRIORITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

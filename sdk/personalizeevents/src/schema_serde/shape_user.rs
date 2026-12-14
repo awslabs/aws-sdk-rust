@@ -15,7 +15,8 @@ static USER_MEMBER_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     "properties",
     1,
 )
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static USER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.personalizeevents#User", "com.amazonaws.personalizeevents", "User"),
     ::aws_smithy_schema::ShapeType::Structure,

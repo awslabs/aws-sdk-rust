@@ -49,6 +49,7 @@ static PREDICTEDINTENT_MEMBER_SLOTS: ::aws_smithy_schema::Schema<'static> = ::aw
     "slots",
     2,
 )
+.with_sensitive()
 .with_map_members(&PREDICTEDINTENT_MEMBER_SLOTS_KEY, &PREDICTEDINTENT_MEMBER_SLOTS_VALUE);
 static PREDICTEDINTENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

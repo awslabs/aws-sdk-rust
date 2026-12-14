@@ -8,7 +8,8 @@ static S3SYNCHRONIZEDSOURCE_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "url",
     0,
-);
+)
+.with_sensitive();
 static S3SYNCHRONIZEDSOURCE_MEMBER_SYNCHRONIZED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#S3SynchronizedSource$synchronizedAt",

@@ -91,6 +91,7 @@ static UPDATEREMOTESOURCEACTIONOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'
     "tags",
     7,
 )
+.with_sensitive()
 .with_map_members(
     &UPDATEREMOTESOURCEACTIONOUTPUT_MEMBER_TAGS_KEY,
     &UPDATEREMOTESOURCEACTIONOUTPUT_MEMBER_TAGS_VALUE,

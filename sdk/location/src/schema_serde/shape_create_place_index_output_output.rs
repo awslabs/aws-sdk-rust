@@ -29,7 +29,8 @@ static CREATEPLACEINDEXOUTPUT_MEMBER_CREATE_TIME: ::aws_smithy_schema::Schema<'s
     "CreateTime",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static CREATEPLACEINDEXOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#CreatePlaceIndexOutput",

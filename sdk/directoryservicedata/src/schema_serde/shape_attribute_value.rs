@@ -8,7 +8,8 @@ static ATTRIBUTEVALUE_MEMBER_S: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "S",
     0,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_N: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#AttributeValue$N",
@@ -18,7 +19,8 @@ static ATTRIBUTEVALUE_MEMBER_N: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Long,
     "N",
     1,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_BOOL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#AttributeValue$BOOL",
@@ -28,7 +30,8 @@ static ATTRIBUTEVALUE_MEMBER_BOOL: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Boolean,
     "BOOL",
     2,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_SS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#StringSetAttributeValue$member",
@@ -38,7 +41,8 @@ static ATTRIBUTEVALUE_MEMBER_SS_MEMBER: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ATTRIBUTEVALUE_MEMBER_SS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata#AttributeValue$SS",
@@ -49,6 +53,7 @@ static ATTRIBUTEVALUE_MEMBER_SS: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "SS",
     3,
 )
+.with_sensitive()
 .with_list_member(&ATTRIBUTEVALUE_MEMBER_SS_MEMBER);
 static ATTRIBUTEVALUE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

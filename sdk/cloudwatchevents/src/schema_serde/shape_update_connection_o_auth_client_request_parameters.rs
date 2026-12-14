@@ -19,7 +19,8 @@ static UPDATECONNECTIONOAUTHCLIENTREQUESTPARAMETERS_MEMBER_CLIENT_SECRET: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "ClientSecret",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATECONNECTIONOAUTHCLIENTREQUESTPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudwatchevents#UpdateConnectionOAuthClientRequestParameters",

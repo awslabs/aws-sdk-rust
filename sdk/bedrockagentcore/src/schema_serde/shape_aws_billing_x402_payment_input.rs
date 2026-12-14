@@ -18,7 +18,8 @@ static AWSBILLINGX402PAYMENTINPUT_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Document,
     "payload",
     1,
-);
+)
+.with_sensitive();
 static AWSBILLINGX402PAYMENTINPUT_MEMBER_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#AwsBillingX402PaymentInput$options",

@@ -28,7 +28,8 @@ static CREATEWORKSPACEINPUT_MEMBER_ORGANIZATION_ROLE_NAME: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "organizationRoleName",
     2,
-);
+)
+.with_sensitive();
 static CREATEWORKSPACEINPUT_MEMBER_PERMISSION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana.synthetic#CreateWorkspaceInput$permissionType",
@@ -79,7 +80,8 @@ static CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_DESCRIPTION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "workspaceDescription",
     6,
-);
+)
+.with_sensitive();
 static CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana.synthetic#CreateWorkspaceInput$workspaceName",
@@ -89,7 +91,8 @@ static CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "workspaceName",
     7,
-);
+)
+.with_sensitive();
 static CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_NOTIFICATION_DESTINATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -134,6 +137,7 @@ static CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_ORGANIZATIONAL_UNITS: ::aws_smithy_
     "workspaceOrganizationalUnits",
     9,
 )
+.with_sensitive()
 .with_list_member(&CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_ORGANIZATIONAL_UNITS_MEMBER);
 static CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -144,7 +148,8 @@ static CREATEWORKSPACEINPUT_MEMBER_WORKSPACE_ROLE_ARN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "workspaceRoleArn",
     10,
-);
+)
+.with_sensitive();
 static CREATEWORKSPACEINPUT_MEMBER_AUTHENTICATION_PROVIDERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.grafana#AuthenticationProviders$member",

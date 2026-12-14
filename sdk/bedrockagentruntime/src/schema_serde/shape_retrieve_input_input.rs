@@ -19,7 +19,8 @@ static RETRIEVEINPUT_MEMBER_RETRIEVAL_QUERY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "retrievalQuery",
     1,
-);
+)
+.with_sensitive();
 static RETRIEVEINPUT_MEMBER_RETRIEVAL_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#RetrieveInput$retrievalConfiguration",
@@ -59,7 +60,8 @@ static RETRIEVEINPUT_MEMBER_USER_CONTEXT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "userContext",
     5,
-);
+)
+.with_sensitive();
 static RETRIEVEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#RetrieveInput",

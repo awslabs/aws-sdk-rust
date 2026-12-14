@@ -8,7 +8,8 @@ static CLIENTSECRETINPUT_MEMBER_CLIENTSECRET: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     0,
-);
+)
+.with_sensitive();
 static CLIENTSECRETINPUT_MEMBER_CLIENTSECRETREFERENCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.credentialbrokercontrol#ClientSecretInput$clientSecretReference",

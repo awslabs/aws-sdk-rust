@@ -8,7 +8,8 @@ static GETPLACEOUTPUT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     0,
-);
+)
+.with_sensitive();
 static GETPLACEOUTPUT_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#GetPlaceOutput$PlaceType",
@@ -18,7 +19,8 @@ static GETPLACEOUTPUT_MEMBER_PLACE_TYPE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "PlaceType",
     1,
-);
+)
+.with_sensitive();
 static GETPLACEOUTPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#GetPlaceOutput$Title",
@@ -28,7 +30,8 @@ static GETPLACEOUTPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     2,
-);
+)
+.with_sensitive();
 static GETPLACEOUTPUT_MEMBER_PRICING_BUCKET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#GetPlaceOutput$PricingBucket",
@@ -59,7 +62,8 @@ static GETPLACEOUTPUT_MEMBER_ADDRESS_NUMBER_CORRECTED: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Boolean,
     "AddressNumberCorrected",
     5,
-);
+)
+.with_sensitive();
 static GETPLACEOUTPUT_MEMBER_POSTAL_CODE_DETAILS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PostalCodeDetailsList$member",
@@ -97,6 +101,7 @@ static GETPLACEOUTPUT_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::
     "Position",
     7,
 )
+.with_sensitive()
 .with_list_member(&GETPLACEOUTPUT_MEMBER_POSITION_MEMBER);
 static GETPLACEOUTPUT_MEMBER_MAP_VIEW_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BoundingBox$member", "com.amazonaws.geoplaces", "BoundingBox"),
@@ -114,6 +119,7 @@ static GETPLACEOUTPUT_MEMBER_MAP_VIEW: ::aws_smithy_schema::Schema<'static> = ::
     "MapView",
     8,
 )
+.with_sensitive()
 .with_list_member(&GETPLACEOUTPUT_MEMBER_MAP_VIEW_MEMBER);
 static GETPLACEOUTPUT_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#CategoryList$member", "com.amazonaws.geoplaces", "CategoryList"),
@@ -262,7 +268,8 @@ static GETPLACEOUTPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     17,
-);
+)
+.with_sensitive();
 static GETPLACEOUTPUT_MEMBER_PHONEMES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#GetPlaceOutput$Phonemes",
@@ -313,7 +320,8 @@ static GETPLACEOUTPUT_MEMBER_PLACE_ATTRIBUTES_MEMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GETPLACEOUTPUT_MEMBER_PLACE_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#GetPlaceOutput$PlaceAttributes",
@@ -334,7 +342,8 @@ static GETPLACEOUTPUT_MEMBER_ESTIMATED_POINT_ADDRESS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Boolean,
     "EstimatedPointAddress",
     22,
-);
+)
+.with_sensitive();
 static GETPLACEOUTPUT_MEMBER_CROSS_REFERENCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#CrossReferenceList$member",

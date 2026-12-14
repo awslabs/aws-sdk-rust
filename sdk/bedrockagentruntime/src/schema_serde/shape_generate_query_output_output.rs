@@ -8,7 +8,8 @@ static GENERATEQUERYOUTPUT_MEMBER_QUERIES_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GENERATEQUERYOUTPUT_MEMBER_QUERIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#GenerateQueryOutput$queries",

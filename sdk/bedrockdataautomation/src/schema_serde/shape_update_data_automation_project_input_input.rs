@@ -29,7 +29,8 @@ static UPDATEDATAAUTOMATIONPROJECTINPUT_MEMBER_PROJECT_DESCRIPTION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "projectDescription",
     2,
-);
+)
+.with_sensitive();
 static UPDATEDATAAUTOMATIONPROJECTINPUT_MEMBER_STANDARD_OUTPUT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

@@ -9,7 +9,8 @@ static TRUSTSTORECONFIGURATION_MEMBER_CERTIFICATE_AUTHORITY_CERTIFICATES_MEMBER:
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static TRUSTSTORECONFIGURATION_MEMBER_CERTIFICATE_AUTHORITY_CERTIFICATES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

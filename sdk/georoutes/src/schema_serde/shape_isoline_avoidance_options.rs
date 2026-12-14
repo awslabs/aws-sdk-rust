@@ -29,7 +29,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_CAR_SHUTTLE_TRAINS: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Boolean,
     "CarShuttleTrains",
     1,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_CONTROLLED_ACCESS_HIGHWAYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$ControlledAccessHighways",
@@ -39,7 +40,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_CONTROLLED_ACCESS_HIGHWAYS: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::Boolean,
     "ControlledAccessHighways",
     2,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_DIRT_ROADS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$DirtRoads",
@@ -49,7 +51,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_DIRT_ROADS: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Boolean,
     "DirtRoads",
     3,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_FERRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$Ferries",
@@ -59,7 +62,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_FERRIES: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Boolean,
     "Ferries",
     4,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_SEASONAL_CLOSURE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$SeasonalClosure",
@@ -69,7 +73,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_SEASONAL_CLOSURE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Boolean,
     "SeasonalClosure",
     5,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_TOLL_ROADS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$TollRoads",
@@ -79,7 +84,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_TOLL_ROADS: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Boolean,
     "TollRoads",
     6,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_TOLL_TRANSPONDERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$TollTransponders",
@@ -89,7 +95,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_TOLL_TRANSPONDERS: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Boolean,
     "TollTransponders",
     7,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_TRUCK_ROAD_TYPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#TruckRoadTypeList$member",
@@ -99,7 +106,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_TRUCK_ROAD_TYPES_MEMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_TRUCK_ROAD_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$TruckRoadTypes",
@@ -120,7 +128,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_TUNNELS: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Boolean,
     "Tunnels",
     9,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_U_TURNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceOptions$UTurns",
@@ -130,7 +139,8 @@ static ISOLINEAVOIDANCEOPTIONS_MEMBER_U_TURNS: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Boolean,
     "UTurns",
     10,
-);
+)
+.with_sensitive();
 static ISOLINEAVOIDANCEOPTIONS_MEMBER_ZONE_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineAvoidanceZoneCategoryList$member",

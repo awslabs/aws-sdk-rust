@@ -78,7 +78,8 @@ static GETACCOUNTASSOCIATIONOUTPUT_MEMBER_O_AUTH_AUTHORIZATION_URL: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "OAuthAuthorizationUrl",
     7,
-);
+)
+.with_sensitive();
 static GETACCOUNTASSOCIATIONOUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#TagsMap$key",
@@ -109,6 +110,7 @@ static GETACCOUNTASSOCIATIONOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'sta
     "Tags",
     8,
 )
+.with_sensitive()
 .with_map_members(
     &GETACCOUNTASSOCIATIONOUTPUT_MEMBER_TAGS_KEY,
     &GETACCOUNTASSOCIATIONOUTPUT_MEMBER_TAGS_VALUE,

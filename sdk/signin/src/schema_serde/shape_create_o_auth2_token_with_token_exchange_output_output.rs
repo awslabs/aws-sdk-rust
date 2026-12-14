@@ -9,7 +9,8 @@ static CREATEOAUTH2TOKENWITHTOKENEXCHANGEOUTPUT_MEMBER_ACCESS_TOKEN: ::aws_smith
     "accessToken",
     0,
 )
-.with_json_name("access_token");
+.with_json_name("access_token")
+.with_sensitive();
 static CREATEOAUTH2TOKENWITHTOKENEXCHANGEOUTPUT_MEMBER_ISSUED_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

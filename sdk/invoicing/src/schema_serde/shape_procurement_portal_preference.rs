@@ -59,7 +59,8 @@ static PROCUREMENTPORTALPREFERENCE_MEMBER_EINVOICE_DELIVERY_EMAIL: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "EinvoiceDeliveryEmail",
     5,
-);
+)
+.with_sensitive();
 static PROCUREMENTPORTALPREFERENCE_MEMBER_SUPPLIER_DOMAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing#ProcurementPortalPreference$SupplierDomain",
@@ -192,7 +193,8 @@ static PROCUREMENTPORTALPREFERENCE_MEMBER_CONTACTS_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PROCUREMENTPORTALPREFERENCE_MEMBER_CONTACTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing#ProcurementPortalPreference$Contacts",

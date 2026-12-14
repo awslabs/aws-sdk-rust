@@ -42,6 +42,7 @@ static TERMINATETARGETINSTANCESINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'s
     "tags",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &TERMINATETARGETINSTANCESINPUT_MEMBER_TAGS_KEY,
     &TERMINATETARGETINSTANCESINPUT_MEMBER_TAGS_VALUE,

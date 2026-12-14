@@ -55,7 +55,8 @@ static ROUTEROAD_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     3,
-);
+)
+.with_sensitive();
 static ROUTEROAD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteRoad", "com.amazonaws.georoutes", "RouteRoad"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -8,7 +8,8 @@ static FLOWEXECUTIONEVENT_MEMBER_FLOWINPUTEVENT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Structure,
     "flowInputEvent",
     0,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_FLOWOUTPUTEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$flowOutputEvent",
@@ -18,7 +19,8 @@ static FLOWEXECUTIONEVENT_MEMBER_FLOWOUTPUTEVENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "flowOutputEvent",
     1,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_NODEINPUTEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$nodeInputEvent",
@@ -28,7 +30,8 @@ static FLOWEXECUTIONEVENT_MEMBER_NODEINPUTEVENT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeInputEvent",
     2,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_NODEOUTPUTEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$nodeOutputEvent",
@@ -38,7 +41,8 @@ static FLOWEXECUTIONEVENT_MEMBER_NODEOUTPUTEVENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeOutputEvent",
     3,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_CONDITIONRESULTEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$conditionResultEvent",
@@ -48,7 +52,8 @@ static FLOWEXECUTIONEVENT_MEMBER_CONDITIONRESULTEVENT: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Structure,
     "conditionResultEvent",
     4,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_NODEFAILUREEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$nodeFailureEvent",
@@ -58,7 +63,8 @@ static FLOWEXECUTIONEVENT_MEMBER_NODEFAILUREEVENT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeFailureEvent",
     5,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_FLOWFAILUREEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$flowFailureEvent",
@@ -68,7 +74,8 @@ static FLOWEXECUTIONEVENT_MEMBER_FLOWFAILUREEVENT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "flowFailureEvent",
     6,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_NODEACTIONEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$nodeActionEvent",
@@ -78,7 +85,8 @@ static FLOWEXECUTIONEVENT_MEMBER_NODEACTIONEVENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeActionEvent",
     7,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_MEMBER_NODEDEPENDENCYEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent$nodeDependencyEvent",
@@ -88,7 +96,8 @@ static FLOWEXECUTIONEVENT_MEMBER_NODEDEPENDENCYEVENT: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeDependencyEvent",
     8,
-);
+)
+.with_sensitive();
 static FLOWEXECUTIONEVENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowExecutionEvent",

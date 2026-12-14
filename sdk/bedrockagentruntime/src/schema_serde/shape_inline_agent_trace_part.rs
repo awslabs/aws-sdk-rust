@@ -18,7 +18,8 @@ static INLINEAGENTTRACEPART_MEMBER_TRACE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Union,
     "trace",
     1,
-);
+)
+.with_sensitive();
 static INLINEAGENTTRACEPART_MEMBER_CALLER_CHAIN_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#CallerChain$member",
@@ -60,7 +61,8 @@ static INLINEAGENTTRACEPART_MEMBER_COLLABORATOR_NAME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "collaboratorName",
     4,
-);
+)
+.with_sensitive();
 static INLINEAGENTTRACEPART_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#InlineAgentTracePart",

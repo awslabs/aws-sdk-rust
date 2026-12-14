@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+use crate::tokenizer::{End, Tok, Tokenizer};
 use crate::unescape::{unescape, validate_references};
 use std::borrow::Cow;
 use std::collections::HashSet;
 use std::error::Error;
 use std::fmt::{Display, Formatter};
-use xmlparser::{ElementEnd, Token, Tokenizer};
 
 pub type Depth = usize;
 
@@ -84,7 +84,9 @@ pub struct Name<'a> {
 impl Name<'_> {
     /// Check if a given name matches a tag name composed of `prefix:local` or just `local`
     pub fn matches(&self, tag_name: &str) -> bool {
-        let split = tag_name.find(':');
+        // `':'` is ASCII, so a byte search finds the same position as `find(':')` and avoids a
+        // call into the general substring search for these short names.
+        let split = tag_name.bytes().position(|b| b == b':');
         match split {
             None => tag_name == self.local,
             Some(idx) => {
@@ -168,16 +170,14 @@ impl<'a> StartEl<'a> {
     }
 
     /// Returns true of `el` at `depth` is a match for this `start_el`
-    fn end_el(&self, el: ElementEnd<'_>, depth: Depth) -> bool {
+    fn end_el(&self, el: End<'_>, depth: Depth) -> bool {
         if depth != self.depth {
             return false;
         }
         match el {
-            ElementEnd::Open => false,
-            ElementEnd::Close(prefix, local) => {
-                prefix.as_str() == self.name.prefix && local.as_str() == self.name.local
-            }
-            ElementEnd::Empty => false,
+            End::Open => false,
+            End::Close { prefix, local } => prefix == self.name.prefix && local == self.name.local,
+            End::Empty => false,
         }
     }
 }
@@ -211,7 +211,7 @@ impl<'a> TryFrom<&'a [u8]> for Document<'a> {
 impl<'inp> Document<'inp> {
     pub fn new(doc: &'inp str) -> Self {
         Document {
-            tokenizer: Tokenizer::from(doc),
+            tokenizer: Tokenizer::new(doc),
             depth: 0,
             open_elements: None,
             attribute_names: None,
@@ -303,14 +303,14 @@ impl<'inp> Document<'inp> {
 
     /// Byte offset into the document of the first byte the tokenizer has not yet consumed.
     fn offset(&self) -> usize {
-        self.tokenizer.stream().pos()
+        self.tokenizer.offset()
     }
 }
 
-/// A new-type wrapper around `Token` to prevent the wrapped third party type from showing up in
+/// A new-type wrapper around a token to prevent the wrapped third party type from showing up in
 /// public API
 #[derive(Debug)]
-pub struct XmlToken<'inp>(Token<'inp>);
+pub struct XmlToken<'inp>(Tok<'inp>);
 
 /// Depth tracking iterator
 ///
@@ -348,13 +348,12 @@ impl<'inp> Iterator for Document<'inp> {
         };
         if let Some(attributes) = self.attribute_names.as_mut() {
             let references = match tok {
-                Token::Attribute {
+                Tok::Attribute {
                     prefix,
                     local,
                     value,
-                    ..
                 } => {
-                    let name = (prefix.as_str(), local.as_str());
+                    let name = (prefix, local);
                     if !attributes.insert(name) {
                         return Some(Err(self.record_malformed(
                             "duplicate attribute",
@@ -362,9 +361,9 @@ impl<'inp> Iterator for Document<'inp> {
                             name.1,
                         )));
                     }
-                    Some(value.as_str())
+                    Some(value)
                 }
-                Token::Text { text } => Some(text.as_str()),
+                Tok::Text(text) => Some(text),
                 _ => None,
             };
             if let Some(text) = references {
@@ -376,12 +375,8 @@ impl<'inp> Iterator for Document<'inp> {
         }
         // depth bookkeeping
         match tok {
-            Token::ElementEnd {
-                end: ElementEnd::Close(prefix, local),
-                ..
-            } => {
+            Tok::ElementEnd(End::Close { prefix, local }) => {
                 if let Some(open) = self.open_elements.as_mut() {
-                    let (prefix, local) = (prefix.as_str(), local.as_str());
                     // Almost every tag is unprefixed. Short-circuiting the empty-prefix case
                     // matters: comparing the two empty `prefix` slices directly more than
                     // doubled the cost of a tokenizer pass on a benchmark payload, whereas
@@ -399,18 +394,15 @@ impl<'inp> Iterator for Document<'inp> {
                 }
                 self.depth -= 1;
             }
-            Token::ElementEnd {
-                end: ElementEnd::Empty,
-                ..
-            } => {
+            Tok::ElementEnd(End::Empty) => {
                 if let Some(open) = self.open_elements.as_mut() {
                     open.pop();
                 }
                 self.depth -= 1
             }
-            t @ Token::ElementStart { prefix, local, .. } => {
+            t @ Tok::ElementStart { prefix, local } => {
                 if let Some(open) = self.open_elements.as_mut() {
-                    open.push((prefix.as_str(), local.as_str()));
+                    open.push((prefix, local));
                 }
                 if let Some(attributes) = self.attribute_names.as_mut() {
                     attributes.clear();
@@ -505,7 +497,7 @@ impl<'inp> Iterator for ScopedDecoder<'inp, '_> {
         };
 
         match tok.0 {
-            Token::ElementEnd { end, .. } if self.start_el.end_el(end, depth) => {
+            Tok::ElementEnd(end) if self.start_el.end_el(end, depth) => {
                 self.terminated = true;
                 return None;
             }
@@ -522,40 +514,24 @@ fn next_start_element<'a, 'inp>(
     let mut out = StartEl::new("", "", 0);
     loop {
         match tokens.next()? {
-            Ok((XmlToken(Token::ElementStart { local, prefix, .. }), depth)) => {
-                out.name.local = local.as_str();
-                out.name.prefix = prefix.as_str();
+            Ok((XmlToken(Tok::ElementStart { local, prefix }), depth)) => {
+                out.name.local = local;
+                out.name.prefix = prefix;
                 out.depth = depth;
             }
             Ok((
-                XmlToken(Token::Attribute {
+                XmlToken(Tok::Attribute {
                     prefix,
                     local,
                     value,
-                    ..
                 }),
                 _,
             )) => out.attributes.push(Attr {
-                name: Name {
-                    local: local.as_str(),
-                    prefix: prefix.as_str(),
-                },
-                value: unescape(value.as_str()).ok()?,
+                name: Name { local, prefix },
+                value: unescape(value).ok()?,
             }),
-            Ok((
-                XmlToken(Token::ElementEnd {
-                    end: ElementEnd::Open,
-                    ..
-                }),
-                _,
-            )) => break,
-            Ok((
-                XmlToken(Token::ElementEnd {
-                    end: ElementEnd::Empty,
-                    ..
-                }),
-                _,
-            )) => {
+            Ok((XmlToken(Tok::ElementEnd(End::Open)), _)) => break,
+            Ok((XmlToken(Tok::ElementEnd(End::Empty)), _)) => {
                 out.closed = true;
                 break;
             }
@@ -575,8 +551,8 @@ pub fn try_data<'a, 'inp>(
     loop {
         match tokens.next().map(|opt| opt.map(|opt| opt.0)) {
             None => return Ok(Cow::Borrowed("")),
-            Some(Ok(XmlToken(Token::Text { text }))) => return unescape(text.as_str()),
-            Some(Ok(e @ XmlToken(Token::ElementStart { .. }))) => {
+            Some(Ok(XmlToken(Tok::Text(text)))) => return unescape(text),
+            Some(Ok(e @ XmlToken(Tok::ElementStart { .. }))) => {
                 return Err(XmlDecodeError::custom(format!(
                     "looking for a data element, found: {e:?}"
                 )))

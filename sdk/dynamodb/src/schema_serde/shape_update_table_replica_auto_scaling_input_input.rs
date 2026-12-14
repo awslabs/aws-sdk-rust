@@ -22,6 +22,18 @@ static UPDATETABLEREPLICAAUTOSCALINGINPUT_MEMBER_GLOBAL_SECONDARY_INDEX_UPDATES:
         0,
     )
     .with_list_member(&UPDATETABLEREPLICAAUTOSCALINGINPUT_MEMBER_GLOBAL_SECONDARY_INDEX_UPDATES_MEMBER);
+static UPDATETABLEREPLICAAUTOSCALINGINPUT_MEMBER_TABLE_NAME_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> =
+    std::sync::LazyLock::new(|| {
+        let mut map = ::aws_smithy_schema::TraitMap::new();
+        map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+            ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+            ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+                "name".to_string(),
+                ::aws_smithy_types::Document::String("ResourceArn".to_string()),
+            )])),
+        )));
+        map
+    });
 static UPDATETABLEREPLICAAUTOSCALINGINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dynamodb.synthetic#UpdateTableReplicaAutoScalingInput$TableName",
@@ -31,7 +43,8 @@ static UPDATETABLEREPLICAAUTOSCALINGINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "TableName",
     1,
-);
+)
+.with_traits(&UPDATETABLEREPLICAAUTOSCALINGINPUT_MEMBER_TABLE_NAME_TRAITS);
 static UPDATETABLEREPLICAAUTOSCALINGINPUT_MEMBER_PROVISIONED_WRITE_CAPACITY_AUTO_SCALING_UPDATE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

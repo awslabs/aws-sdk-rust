@@ -108,7 +108,8 @@ static BATCHUPDATEJOBITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     10,
-);
+)
+.with_sensitive();
 static BATCHUPDATEJOBITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#BatchUpdateJobItem",

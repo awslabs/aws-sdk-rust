@@ -22,7 +22,7 @@ impl crate::operation::list_code_issues::builders::ListCodeIssuesInputBuilder {
 }
 /// Fluent builder constructing a request to `ListCodeIssues`.
 ///
-/// Lists the issues in an environment in descending issueId order.
+/// <p>Lists the issues in an environment in descending issueId order.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListCodeIssuesFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -115,17 +115,17 @@ impl ListCodeIssuesFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_code_issues::paginator::ListCodeIssuesPaginator {
         crate::operation::list_code_issues::paginator::ListCodeIssuesPaginator::new(self.handle, self.inner)
     }
-    /// The environment whose issues to list.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The environment whose issues to list.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The environment whose issues to list.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }

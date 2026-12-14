@@ -6,7 +6,7 @@
 pub struct CostCategorySplitChargeRuleParameter {
     /// <p>The parameter type.</p>
     pub r#type: crate::types::CostCategorySplitChargeRuleParameterType,
-    /// <p>The parameter values.</p>
+    /// <p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one percentage for each target, in the same order as <code>Targets</code>. The percentages must add up to 100.</p>
     pub values: ::std::vec::Vec<::std::string::String>,
 }
 impl CostCategorySplitChargeRuleParameter {
@@ -14,7 +14,7 @@ impl CostCategorySplitChargeRuleParameter {
     pub fn r#type(&self) -> &crate::types::CostCategorySplitChargeRuleParameterType {
         &self.r#type
     }
-    /// <p>The parameter values.</p>
+    /// <p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one percentage for each target, in the same order as <code>Targets</code>. The percentages must add up to 100.</p>
     pub fn values(&self) -> &[::std::string::String] {
         use std::ops::Deref;
         self.values.deref()
@@ -54,19 +54,19 @@ impl CostCategorySplitChargeRuleParameterBuilder {
     ///
     /// To override the contents of this collection use [`set_values`](Self::set_values).
     ///
-    /// <p>The parameter values.</p>
+    /// <p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one percentage for each target, in the same order as <code>Targets</code>. The percentages must add up to 100.</p>
     pub fn values(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut v = self.values.unwrap_or_default();
         v.push(input.into());
         self.values = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The parameter values.</p>
+    /// <p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one percentage for each target, in the same order as <code>Targets</code>. The percentages must add up to 100.</p>
     pub fn set_values(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.values = input;
         self
     }
-    /// <p>The parameter values.</p>
+    /// <p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one percentage for each target, in the same order as <code>Targets</code>. The percentages must add up to 100.</p>
     pub fn get_values(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.values
     }

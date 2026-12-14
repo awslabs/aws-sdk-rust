@@ -19,6 +19,7 @@ static GETPROFILERECOMMENDATIONSOUTPUT_MEMBER_RECOMMENDATIONS: ::aws_smithy_sche
     "Recommendations",
     0,
 )
+.with_sensitive()
 .with_list_member(&GETPROFILERECOMMENDATIONSOUTPUT_MEMBER_RECOMMENDATIONS_MEMBER);
 static GETPROFILERECOMMENDATIONSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

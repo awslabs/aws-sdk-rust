@@ -29,7 +29,8 @@ static SEARCHRASTERDATACOLLECTIONINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "NextToken",
     2,
-);
+)
+.with_sensitive();
 static SEARCHRASTERDATACOLLECTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakergeospatial.synthetic#SearchRasterDataCollectionInput",

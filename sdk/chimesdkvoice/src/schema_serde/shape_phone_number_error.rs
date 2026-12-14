@@ -8,7 +8,8 @@ static PHONENUMBERERROR_MEMBER_PHONE_NUMBER_ID: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "PhoneNumberId",
     0,
-);
+)
+.with_sensitive();
 static PHONENUMBERERROR_MEMBER_ERROR_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#PhoneNumberError$ErrorCode",

@@ -40,7 +40,8 @@ static SENDINVITESINPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "title",
     2,
-);
+)
+.with_sensitive();
 static SENDINVITESINPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace.synthetic#SendInvitesInput$body",
@@ -50,7 +51,8 @@ static SENDINVITESINPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "body",
     3,
-);
+)
+.with_sensitive();
 static SENDINVITESINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace.synthetic#SendInvitesInput",

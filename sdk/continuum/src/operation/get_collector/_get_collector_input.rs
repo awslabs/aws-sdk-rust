@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCollectorInput {
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     pub collector_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCollectorInput {
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(&self) -> ::std::option::Option<&str> {
         self.collector_id.as_deref()
     }
@@ -27,18 +27,18 @@ pub struct GetCollectorInputBuilder {
     pub(crate) collector_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCollectorInputBuilder {
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     /// This field is required.
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_id = input;
         self
     }
-    /// The unique identifier of the Collector to retrieve.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_id
     }

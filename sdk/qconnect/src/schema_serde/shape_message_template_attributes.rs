@@ -48,7 +48,8 @@ static MESSAGETEMPLATEATTRIBUTES_MEMBER_CUSTOM_ATTRIBUTES_VALUE: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static MESSAGETEMPLATEATTRIBUTES_MEMBER_CUSTOM_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#MessageTemplateAttributes$customAttributes",
@@ -59,6 +60,7 @@ static MESSAGETEMPLATEATTRIBUTES_MEMBER_CUSTOM_ATTRIBUTES: ::aws_smithy_schema::
     "customAttributes",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &MESSAGETEMPLATEATTRIBUTES_MEMBER_CUSTOM_ATTRIBUTES_KEY,
     &MESSAGETEMPLATEATTRIBUTES_MEMBER_CUSTOM_ATTRIBUTES_VALUE,
@@ -74,7 +76,8 @@ static MESSAGETEMPLATEATTRIBUTES_MEMBER_CASE_ATTRIBUTES_VALUE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static MESSAGETEMPLATEATTRIBUTES_MEMBER_CASE_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#MessageTemplateAttributes$caseAttributes",
@@ -85,6 +88,7 @@ static MESSAGETEMPLATEATTRIBUTES_MEMBER_CASE_ATTRIBUTES: ::aws_smithy_schema::Sc
     "caseAttributes",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &MESSAGETEMPLATEATTRIBUTES_MEMBER_CASE_ATTRIBUTES_KEY,
     &MESSAGETEMPLATEATTRIBUTES_MEMBER_CASE_ATTRIBUTES_VALUE,

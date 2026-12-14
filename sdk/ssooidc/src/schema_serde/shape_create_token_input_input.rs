@@ -18,7 +18,8 @@ static CREATETOKENINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     1,
-);
+)
+.with_sensitive();
 static CREATETOKENINPUT_MEMBER_GRANT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenInput$grantType",
@@ -58,7 +59,8 @@ static CREATETOKENINPUT_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "refreshToken",
     5,
-);
+)
+.with_sensitive();
 static CREATETOKENINPUT_MEMBER_SCOPE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ssooidc#Scopes$member", "com.amazonaws.ssooidc", "Scopes"),
     ::aws_smithy_schema::ShapeType::String,
@@ -95,7 +97,8 @@ static CREATETOKENINPUT_MEMBER_CODE_VERIFIER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "codeVerifier",
     8,
-);
+)
+.with_sensitive();
 static CREATETOKENINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssooidc.synthetic#CreateTokenInput",

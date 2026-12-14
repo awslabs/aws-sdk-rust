@@ -15,6 +15,7 @@ static REVERSEGEOCODEINPUT_MEMBER_QUERY_POSITION: ::aws_smithy_schema::Schema<'s
     "QueryPosition",
     0,
 )
+.with_sensitive()
 .with_list_member(&REVERSEGEOCODEINPUT_MEMBER_QUERY_POSITION_MEMBER);
 static REVERSEGEOCODEINPUT_MEMBER_QUERY_RADIUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -25,7 +26,8 @@ static REVERSEGEOCODEINPUT_MEMBER_QUERY_RADIUS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Long,
     "QueryRadius",
     1,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODEINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#ReverseGeocodeInput$MaxResults",
@@ -86,7 +88,8 @@ static REVERSEGEOCODEINPUT_MEMBER_POLITICAL_VIEW: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "PoliticalView",
     6,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODEINPUT_MEMBER_INTENDED_USE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#ReverseGeocodeInput$IntendedUse",
@@ -107,7 +110,8 @@ static REVERSEGEOCODEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::
     "Key",
     8,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static REVERSEGEOCODEINPUT_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#ReverseGeocodeInput$Heading",
@@ -117,7 +121,8 @@ static REVERSEGEOCODEINPUT_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     9,
-);
+)
+.with_sensitive();
 static REVERSEGEOCODEINPUT_MEMBER_ADDRESS_NAMES_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces.synthetic#ReverseGeocodeInput$AddressNamesMode",

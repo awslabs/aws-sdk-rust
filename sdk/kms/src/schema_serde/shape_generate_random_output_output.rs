@@ -8,7 +8,8 @@ static GENERATERANDOMOUTPUT_MEMBER_PLAINTEXT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Blob,
     "Plaintext",
     0,
-);
+)
+.with_sensitive();
 static GENERATERANDOMOUTPUT_MEMBER_CIPHERTEXT_FOR_RECIPIENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms.synthetic#GenerateRandomOutput$CiphertextForRecipient",

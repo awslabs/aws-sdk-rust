@@ -18,7 +18,8 @@ static EXPORTCERTIFICATEINPUT_MEMBER_PASSPHRASE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Blob,
     "Passphrase",
     1,
-);
+)
+.with_sensitive();
 static EXPORTCERTIFICATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.acm.synthetic#ExportCertificateInput",

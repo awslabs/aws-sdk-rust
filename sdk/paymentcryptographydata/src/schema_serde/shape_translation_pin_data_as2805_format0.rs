@@ -8,7 +8,8 @@ static TRANSLATIONPINDATAAS2805FORMAT0_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryAccountNumber",
     0,
-);
+)
+.with_sensitive();
 static TRANSLATIONPINDATAAS2805FORMAT0_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#TranslationPinDataAs2805Format0",

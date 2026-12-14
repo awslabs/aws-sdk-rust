@@ -25,6 +25,7 @@ static ROUTETOLLPAYMENTSITE_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static
     "Position",
     1,
 )
+.with_sensitive()
 .with_list_member(&ROUTETOLLPAYMENTSITE_MEMBER_POSITION_MEMBER);
 static ROUTETOLLPAYMENTSITE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

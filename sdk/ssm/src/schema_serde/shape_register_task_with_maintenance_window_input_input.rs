@@ -77,7 +77,8 @@ static REGISTERTASKWITHMAINTENANCEWINDOWINPUT_MEMBER_TASK_PARAMETERS_VALUE: ::aw
         ::aws_smithy_schema::ShapeType::Structure,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static REGISTERTASKWITHMAINTENANCEWINDOWINPUT_MEMBER_TASK_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#RegisterTaskWithMaintenanceWindowInput$TaskParameters",
@@ -88,6 +89,7 @@ static REGISTERTASKWITHMAINTENANCEWINDOWINPUT_MEMBER_TASK_PARAMETERS: ::aws_smit
     "TaskParameters",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &REGISTERTASKWITHMAINTENANCEWINDOWINPUT_MEMBER_TASK_PARAMETERS_KEY,
     &REGISTERTASKWITHMAINTENANCEWINDOWINPUT_MEMBER_TASK_PARAMETERS_VALUE,
@@ -162,7 +164,8 @@ static REGISTERTASKWITHMAINTENANCEWINDOWINPUT_MEMBER_DESCRIPTION: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     12,
-);
+)
+.with_sensitive();
 static REGISTERTASKWITHMAINTENANCEWINDOWINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#RegisterTaskWithMaintenanceWindowInput$ClientToken",

@@ -8,6 +8,8 @@ pub struct JobAttachmentSettings {
     pub s3_bucket_name: ::std::string::String,
     /// The root prefix.
     pub root_prefix: ::std::string::String,
+    /// The job attachment storage for additional Amazon Web Services Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
+    pub multi_region_settings: ::std::option::Option<crate::types::MultiRegionJobAttachmentSettings>,
 }
 impl JobAttachmentSettings {
     /// The Amazon S3 bucket name.
@@ -19,6 +21,10 @@ impl JobAttachmentSettings {
     pub fn root_prefix(&self) -> &str {
         use std::ops::Deref;
         self.root_prefix.deref()
+    }
+    /// The job attachment storage for additional Amazon Web Services Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
+    pub fn multi_region_settings(&self) -> ::std::option::Option<&crate::types::MultiRegionJobAttachmentSettings> {
+        self.multi_region_settings.as_ref()
     }
 }
 impl JobAttachmentSettings {
@@ -34,6 +40,7 @@ impl JobAttachmentSettings {
 pub struct JobAttachmentSettingsBuilder {
     pub(crate) s3_bucket_name: ::std::option::Option<::std::string::String>,
     pub(crate) root_prefix: ::std::option::Option<::std::string::String>,
+    pub(crate) multi_region_settings: ::std::option::Option<crate::types::MultiRegionJobAttachmentSettings>,
 }
 impl JobAttachmentSettingsBuilder {
     /// The Amazon S3 bucket name.
@@ -66,6 +73,20 @@ impl JobAttachmentSettingsBuilder {
     pub fn get_root_prefix(&self) -> &::std::option::Option<::std::string::String> {
         &self.root_prefix
     }
+    /// The job attachment storage for additional Amazon Web Services Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
+    pub fn multi_region_settings(mut self, input: crate::types::MultiRegionJobAttachmentSettings) -> Self {
+        self.multi_region_settings = ::std::option::Option::Some(input);
+        self
+    }
+    /// The job attachment storage for additional Amazon Web Services Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
+    pub fn set_multi_region_settings(mut self, input: ::std::option::Option<crate::types::MultiRegionJobAttachmentSettings>) -> Self {
+        self.multi_region_settings = input;
+        self
+    }
+    /// The job attachment storage for additional Amazon Web Services Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
+    pub fn get_multi_region_settings(&self) -> &::std::option::Option<crate::types::MultiRegionJobAttachmentSettings> {
+        &self.multi_region_settings
+    }
     /// Consumes the builder and constructs a [`JobAttachmentSettings`](crate::types::JobAttachmentSettings).
     /// This method will fail if any of the following fields are not set:
     /// - [`s3_bucket_name`](crate::types::builders::JobAttachmentSettingsBuilder::s3_bucket_name)
@@ -84,6 +105,7 @@ impl JobAttachmentSettingsBuilder {
                     "root_prefix was not specified but it is required when building JobAttachmentSettings",
                 )
             })?,
+            multi_region_settings: self.multi_region_settings,
         })
     }
 }

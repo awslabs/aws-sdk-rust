@@ -8,7 +8,8 @@ static STARTDEVENVIRONMENTSESSIONOUTPUT_MEMBER_ACCESS_DETAILS: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Structure,
     "accessDetails",
     0,
-);
+)
+.with_sensitive();
 static STARTDEVENVIRONMENTSESSIONOUTPUT_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.codecatalyst.synthetic#StartDevEnvironmentSessionOutput$sessionId",

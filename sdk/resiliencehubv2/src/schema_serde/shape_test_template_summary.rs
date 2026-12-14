@@ -29,6 +29,66 @@ static TESTTEMPLATESUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     "description",
     2,
 );
+static TESTTEMPLATESUMMARY_MEMBER_TEST_BOUNDARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateSummary$testBoundary",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testBoundary",
+    3,
+);
+static TESTTEMPLATESUMMARY_MEMBER_LATEST_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateSummary$latestVersion",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "latestVersion",
+    4,
+);
+static TESTTEMPLATESUMMARY_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateSummary$source",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "source",
+    5,
+);
+static TESTTEMPLATESUMMARY_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateSummary$createdAt",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "createdAt",
+    6,
+);
+static TESTTEMPLATESUMMARY_MEMBER_SHARING_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateSummary$sharingEnabled",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "sharingEnabled",
+    7,
+);
+static TESTTEMPLATESUMMARY_MEMBER_ORGANIZATION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestTemplateSummary$organizationId",
+        "com.amazonaws.resiliencehubv2",
+        "TestTemplateSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "organizationId",
+    8,
+);
 static TESTTEMPLATESUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2#TestTemplateSummary",
@@ -40,6 +100,12 @@ static TESTTEMPLATESUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &TESTTEMPLATESUMMARY_MEMBER_TEST_TEMPLATE_ARN,
         &TESTTEMPLATESUMMARY_MEMBER_NAME,
         &TESTTEMPLATESUMMARY_MEMBER_DESCRIPTION,
+        &TESTTEMPLATESUMMARY_MEMBER_TEST_BOUNDARY,
+        &TESTTEMPLATESUMMARY_MEMBER_LATEST_VERSION,
+        &TESTTEMPLATESUMMARY_MEMBER_SOURCE,
+        &TESTTEMPLATESUMMARY_MEMBER_CREATED_AT,
+        &TESTTEMPLATESUMMARY_MEMBER_SHARING_ENABLED,
+        &TESTTEMPLATESUMMARY_MEMBER_ORGANIZATION_ID,
     ],
 );
 impl crate::types::TestTemplateSummary {
@@ -68,6 +134,24 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TestTempla
             let val = &self.description;
             ser.write_string(&TESTTEMPLATESUMMARY_MEMBER_DESCRIPTION, val)?;
         }
+        if let Some(ref val) = self.test_boundary {
+            ser.write_string(&TESTTEMPLATESUMMARY_MEMBER_TEST_BOUNDARY, val.as_str())?;
+        }
+        if let Some(ref val) = self.latest_version {
+            ser.write_string(&TESTTEMPLATESUMMARY_MEMBER_LATEST_VERSION, val)?;
+        }
+        if let Some(ref val) = self.source {
+            ser.write_string(&TESTTEMPLATESUMMARY_MEMBER_SOURCE, val.as_str())?;
+        }
+        if let Some(ref val) = self.created_at {
+            ser.write_timestamp(&TESTTEMPLATESUMMARY_MEMBER_CREATED_AT, val)?;
+        }
+        if let Some(ref val) = self.sharing_enabled {
+            ser.write_boolean(&TESTTEMPLATESUMMARY_MEMBER_SHARING_ENABLED, *val)?;
+        }
+        if let Some(ref val) = self.organization_id {
+            ser.write_string(&TESTTEMPLATESUMMARY_MEMBER_ORGANIZATION_ID, val)?;
+        }
         Ok(())
     }
 }
@@ -93,6 +177,48 @@ impl crate::types::builders::TestTemplateSummaryBuilder {
                 }
                 Some(2) => {
                     self.description = Some(deser.read_string(member)?);
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.test_boundary = Some(crate::types::TestTemplateTestBoundary::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.latest_version = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.source = Some(crate::types::TestTemplateSource::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.created_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.sharing_enabled = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.organization_id = Some(deser.read_string(member)?);
+                    }
                 }
                 _ => {}
             }

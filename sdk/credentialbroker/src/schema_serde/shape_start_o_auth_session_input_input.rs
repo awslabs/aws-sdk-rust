@@ -97,7 +97,8 @@ static STARTOAUTHSESSIONINPUT_MEMBER_CUSTOM_PARAMETERS_VALUE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static STARTOAUTHSESSIONINPUT_MEMBER_CUSTOM_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.credentialbroker.synthetic#StartOAuthSessionInput$customParameters",
@@ -121,7 +122,8 @@ static STARTOAUTHSESSIONINPUT_MEMBER_CUSTOM_STATE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "customState",
     6,
-);
+)
+.with_sensitive();
 static STARTOAUTHSESSIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.credentialbroker.synthetic#StartOAuthSessionInput",

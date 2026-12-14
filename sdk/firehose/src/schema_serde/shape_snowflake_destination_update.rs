@@ -8,7 +8,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_ACCOUNT_URL: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "AccountUrl",
     0,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$PrivateKey",
@@ -18,7 +19,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "PrivateKey",
     1,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_KEY_PASSPHRASE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$KeyPassphrase",
@@ -28,7 +30,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_KEY_PASSPHRASE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "KeyPassphrase",
     2,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_USER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$User",
@@ -38,7 +41,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_USER: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "User",
     3,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_DATABASE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$Database",
@@ -48,7 +52,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_DATABASE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Database",
     4,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$Schema",
@@ -58,7 +63,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Schema",
     5,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_TABLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$Table",
@@ -68,7 +74,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_TABLE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Table",
     6,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_SNOWFLAKE_ROLE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$SnowflakeRoleConfiguration",
@@ -98,7 +105,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_META_DATA_COLUMN_NAME: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "MetaDataColumnName",
     9,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_CONTENT_COLUMN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$ContentColumnName",
@@ -108,7 +116,8 @@ static SNOWFLAKEDESTINATIONUPDATE_MEMBER_CONTENT_COLUMN_NAME: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "ContentColumnName",
     10,
-);
+)
+.with_sensitive();
 static SNOWFLAKEDESTINATIONUPDATE_MEMBER_CLOUD_WATCH_LOGGING_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#SnowflakeDestinationUpdate$CloudWatchLoggingOptions",

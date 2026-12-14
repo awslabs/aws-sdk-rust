@@ -40,13 +40,15 @@ static CONTACT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     6,
-);
+)
+.with_sensitive();
 static CONTACT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#Contact$Description", "com.amazonaws.connect", "Contact"),
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     7,
-);
+)
+.with_sensitive();
 static CONTACT_MEMBER_CHANNEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#Contact$Channel", "com.amazonaws.connect", "Contact"),
     ::aws_smithy_schema::ShapeType::String,

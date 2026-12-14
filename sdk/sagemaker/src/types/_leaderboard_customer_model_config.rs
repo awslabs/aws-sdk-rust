@@ -20,13 +20,13 @@
 pub struct LeaderboardCustomerModelConfig {
     /// <p>A reference to the model that was evaluated, such as the ARN of a SageMaker model package or a model identifier.</p>
     pub model_ref: ::std::option::Option<::std::string::String>,
-    /// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.
+    /// <p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>
     pub dataset_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the evaluation criteria that the candidate was evaluated with. Specify the ARN of a SageMaker hub content document of type <code>JsonDoc</code>, optionally with its version, for example <code>arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0</code>. For content in a public hub, the account is <code>aws</code>.</p>
     pub eval_criteria_arn: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Resource Name (ARN) of the prompt template that you use with the model. Optional. Specify the ARN of a SageMaker hub content document or of an Amazon Bedrock prompt, such as a prompt version ARN.</p>
     pub prompt_template_arn: ::std::option::Option<::std::string::String>,
-    /// Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.
+    /// <p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>
     pub dimensions: ::std::option::Option<::std::vec::Vec<crate::types::LeaderboardCandidateDimension>>,
 }
 impl LeaderboardCustomerModelConfig {
@@ -34,7 +34,7 @@ impl LeaderboardCustomerModelConfig {
     pub fn model_ref(&self) -> ::std::option::Option<&str> {
         self.model_ref.as_deref()
     }
-    /// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.
+    /// <p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>
     pub fn dataset_arn(&self) -> ::std::option::Option<&str> {
         self.dataset_arn.as_deref()
     }
@@ -46,7 +46,7 @@ impl LeaderboardCustomerModelConfig {
     pub fn prompt_template_arn(&self) -> ::std::option::Option<&str> {
         self.prompt_template_arn.as_deref()
     }
-    /// Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.
+    /// <p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.dimensions.is_none()`.
     pub fn dimensions(&self) -> &[crate::types::LeaderboardCandidateDimension] {
@@ -86,17 +86,17 @@ impl LeaderboardCustomerModelConfigBuilder {
     pub fn get_model_ref(&self) -> &::std::option::Option<::std::string::String> {
         &self.model_ref
     }
-    /// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.
+    /// <p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>
     pub fn dataset_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.dataset_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.
+    /// <p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>
     pub fn set_dataset_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.dataset_arn = input;
         self
     }
-    /// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.
+    /// <p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>
     pub fn get_dataset_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.dataset_arn
     }
@@ -133,19 +133,19 @@ impl LeaderboardCustomerModelConfigBuilder {
     ///
     /// To override the contents of this collection use [`set_dimensions`](Self::set_dimensions).
     ///
-    /// Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.
+    /// <p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>
     pub fn dimensions(mut self, input: crate::types::LeaderboardCandidateDimension) -> Self {
         let mut v = self.dimensions.unwrap_or_default();
         v.push(input);
         self.dimensions = ::std::option::Option::Some(v);
         self
     }
-    /// Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.
+    /// <p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>
     pub fn set_dimensions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::LeaderboardCandidateDimension>>) -> Self {
         self.dimensions = input;
         self
     }
-    /// Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.
+    /// <p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>
     pub fn get_dimensions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::LeaderboardCandidateDimension>> {
         &self.dimensions
     }

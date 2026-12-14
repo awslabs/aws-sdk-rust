@@ -19,7 +19,8 @@ static UPDATEPRIVATECONNECTIONCERTIFICATEINPUT_MEMBER_CERTIFICATE: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "certificate",
     1,
-);
+)
+.with_sensitive();
 static UPDATEPRIVATECONNECTIONCERTIFICATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent.synthetic#UpdatePrivateConnectionCertificateInput",

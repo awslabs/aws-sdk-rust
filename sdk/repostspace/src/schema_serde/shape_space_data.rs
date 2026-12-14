@@ -16,7 +16,8 @@ static SPACEDATA_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static SPACEDATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace#SpaceData$description",
@@ -26,7 +27,8 @@ static SPACEDATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static SPACEDATA_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.repostspace#SpaceData$status", "com.amazonaws.repostspace", "SpaceData"),
     ::aws_smithy_schema::ShapeType::String,

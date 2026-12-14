@@ -64,7 +64,8 @@ static AIGUARDRAILDATA_MEMBER_BLOCKED_INPUT_MESSAGING: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "blockedInputMessaging",
     6,
-);
+)
+.with_sensitive();
 static AIGUARDRAILDATA_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AIGuardrailData$blockedOutputsMessaging",
@@ -74,7 +75,8 @@ static AIGUARDRAILDATA_MEMBER_BLOCKED_OUTPUTS_MESSAGING: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "blockedOutputsMessaging",
     7,
-);
+)
+.with_sensitive();
 static AIGUARDRAILDATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AIGuardrailData$description",
@@ -84,7 +86,8 @@ static AIGUARDRAILDATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     8,
-);
+)
+.with_sensitive();
 static AIGUARDRAILDATA_MEMBER_TOPIC_POLICY_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#AIGuardrailData$topicPolicyConfig",

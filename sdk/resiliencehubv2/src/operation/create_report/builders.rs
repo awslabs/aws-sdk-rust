@@ -137,6 +137,20 @@ impl CreateReportFluentBuilder {
     pub fn get_report_type(&self) -> &::std::option::Option<crate::types::ReportType> {
         self.inner.get_report_type()
     }
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub fn test_run_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.test_run_id(input.into());
+        self
+    }
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub fn set_test_run_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_test_run_id(input);
+        self
+    }
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub fn get_test_run_id(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_test_run_id()
+    }
     /// <p>Idempotency token.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());

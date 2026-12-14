@@ -65,6 +65,7 @@ static IMPORTTASK_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     "tags",
     8,
 )
+.with_sensitive()
 .with_map_members(&IMPORTTASK_MEMBER_TAGS_KEY, &IMPORTTASK_MEMBER_TAGS_VALUE);
 static IMPORTTASK_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mgn#ImportTask", "com.amazonaws.mgn", "ImportTask"),

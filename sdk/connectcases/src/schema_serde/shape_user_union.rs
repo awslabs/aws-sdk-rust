@@ -14,7 +14,8 @@ static USERUNION_MEMBER_CUSTOMENTITY: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "customEntity",
     1,
-);
+)
+.with_sensitive();
 static USERUNION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connectcases#UserUnion", "com.amazonaws.connectcases", "UserUnion"),
     ::aws_smithy_schema::ShapeType::Union,

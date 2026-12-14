@@ -9,6 +9,10 @@ pub use crate::types::_dukpt_derivation_attributes::DukptDerivationAttributesBui
 
 pub use crate::types::_as2805_pek_derivation_attributes::As2805PekDerivationAttributesBuilder;
 
+pub use crate::types::_incoming_zka_pek_derivation_attributes::IncomingZkaPekDerivationAttributesBuilder;
+
+pub use crate::types::_outgoing_zka_pek_derivation_attributes::OutgoingZkaPekDerivationAttributesBuilder;
+
 pub use crate::types::_dukpt_attributes::DukptAttributesBuilder;
 
 pub use crate::types::_symmetric_encryption_attributes::SymmetricEncryptionAttributesBuilder;
@@ -18,6 +22,10 @@ pub use crate::types::_asymmetric_encryption_attributes::AsymmetricEncryptionAtt
 pub use crate::types::_dukpt_encryption_attributes::DukptEncryptionAttributesBuilder;
 
 pub use crate::types::_emv_encryption_attributes::EmvEncryptionAttributesBuilder;
+
+pub use crate::types::_zka_encrypt_attributes::ZkaEncryptAttributesBuilder;
+
+pub use crate::types::_zka_decrypt_attributes::ZkaDecryptAttributesBuilder;
 
 pub use crate::types::_validation_exception_field::ValidationExceptionFieldBuilder;
 
@@ -54,6 +62,10 @@ pub use crate::types::_dynamic_card_verification_value::DynamicCardVerificationV
 pub use crate::types::_mac_algorithm_emv::MacAlgorithmEmvBuilder;
 
 pub use crate::types::_mac_algorithm_dukpt::MacAlgorithmDukptBuilder;
+
+pub use crate::types::_mac_algorithm_zka_generate::MacAlgorithmZkaGenerateBuilder;
+
+pub use crate::types::_mac_algorithm_zka_verify::MacAlgorithmZkaVerifyBuilder;
 
 pub use crate::types::_emv_common_attributes::EmvCommonAttributesBuilder;
 

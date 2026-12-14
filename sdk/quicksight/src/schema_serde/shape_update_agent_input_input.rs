@@ -71,6 +71,7 @@ static UPDATEAGENTINPUT_MEMBER_STARTER_PROMPTS: ::aws_smithy_schema::Schema<'sta
     "StarterPrompts",
     5,
 )
+.with_sensitive()
 .with_list_member(&UPDATEAGENTINPUT_MEMBER_STARTER_PROMPTS_MEMBER);
 static UPDATEAGENTINPUT_MEMBER_WELCOME_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -81,7 +82,8 @@ static UPDATEAGENTINPUT_MEMBER_WELCOME_MESSAGE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "WelcomeMessage",
     6,
-);
+)
+.with_sensitive();
 static UPDATEAGENTINPUT_MEMBER_CUSTOM_PROMPT_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#UpdateAgentInput$CustomPromptInput",
@@ -91,7 +93,8 @@ static UPDATEAGENTINPUT_MEMBER_CUSTOM_PROMPT_INPUT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Union,
     "CustomPromptInput",
     7,
-);
+)
+.with_sensitive();
 static UPDATEAGENTINPUT_MEMBER_SPACES_TO_ADD_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#UpdateAgentRequestSpacesToAddList$member",

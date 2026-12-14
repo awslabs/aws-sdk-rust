@@ -8,7 +8,8 @@ static ENDOFOUTPUTEVENT_MEMBER_FINAL_RESPONSE_MESSAGE: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "FinalResponseMessage",
     0,
-);
+)
+.with_sensitive();
 static ENDOFOUTPUTEVENT_MEMBER_OPTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.healthlake#DataTransformationChatOptionsList$member",
@@ -18,7 +19,8 @@ static ENDOFOUTPUTEVENT_MEMBER_OPTIONS_MEMBER: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ENDOFOUTPUTEVENT_MEMBER_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.healthlake#EndOfOutputEvent$Options",

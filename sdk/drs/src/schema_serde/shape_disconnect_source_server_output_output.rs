@@ -41,6 +41,7 @@ static DISCONNECTSOURCESERVEROUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'st
     "tags",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &DISCONNECTSOURCESERVEROUTPUT_MEMBER_TAGS_KEY,
     &DISCONNECTSOURCESERVEROUTPUT_MEMBER_TAGS_VALUE,

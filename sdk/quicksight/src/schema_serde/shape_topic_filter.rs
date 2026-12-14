@@ -8,7 +8,8 @@ static TOPICFILTER_MEMBER_FILTER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "FilterDescription",
     0,
-);
+)
+.with_sensitive();
 static TOPICFILTER_MEMBER_FILTER_CLASS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicFilter$FilterClass",
@@ -34,7 +35,8 @@ static TOPICFILTER_MEMBER_FILTER_SYNONYMS_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static TOPICFILTER_MEMBER_FILTER_SYNONYMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicFilter$FilterSynonyms",

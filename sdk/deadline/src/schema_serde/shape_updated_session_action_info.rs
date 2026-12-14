@@ -28,7 +28,8 @@ static UPDATEDSESSIONACTIONINFO_MEMBER_PROGRESS_MESSAGE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "progressMessage",
     2,
-);
+)
+.with_sensitive();
 static UPDATEDSESSIONACTIONINFO_MEMBER_STARTED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#UpdatedSessionActionInfo$startedAt",

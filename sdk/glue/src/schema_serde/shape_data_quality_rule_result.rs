@@ -18,7 +18,8 @@ static DATAQUALITYRULERESULT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     1,
-);
+)
+.with_sensitive();
 static DATAQUALITYRULERESULT_MEMBER_EVALUATION_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue#DataQualityRuleResult$EvaluationMessage",
@@ -28,7 +29,8 @@ static DATAQUALITYRULERESULT_MEMBER_EVALUATION_MESSAGE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "EvaluationMessage",
     2,
-);
+)
+.with_sensitive();
 static DATAQUALITYRULERESULT_MEMBER_RESULT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue#DataQualityRuleResult$Result",
@@ -65,6 +67,7 @@ static DATAQUALITYRULERESULT_MEMBER_EVALUATED_METRICS: ::aws_smithy_schema::Sche
     "EvaluatedMetrics",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &DATAQUALITYRULERESULT_MEMBER_EVALUATED_METRICS_KEY,
     &DATAQUALITYRULERESULT_MEMBER_EVALUATED_METRICS_VALUE,
@@ -78,7 +81,8 @@ static DATAQUALITYRULERESULT_MEMBER_EVALUATED_RULE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "EvaluatedRule",
     5,
-);
+)
+.with_sensitive();
 static DATAQUALITYRULERESULT_MEMBER_RULE_METRICS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#RuleMetricsMap$key", "com.amazonaws.glue", "RuleMetricsMap"),
     ::aws_smithy_schema::ShapeType::String,
@@ -101,6 +105,7 @@ static DATAQUALITYRULERESULT_MEMBER_RULE_METRICS: ::aws_smithy_schema::Schema<'s
     "RuleMetrics",
     6,
 )
+.with_sensitive()
 .with_map_members(
     &DATAQUALITYRULERESULT_MEMBER_RULE_METRICS_KEY,
     &DATAQUALITYRULERESULT_MEMBER_RULE_METRICS_VALUE,

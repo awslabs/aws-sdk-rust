@@ -48,7 +48,8 @@ static TRANSLATEPINDATAINPUT_MEMBER_ENCRYPTED_PIN_BLOCK: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "EncryptedPinBlock",
     4,
-);
+)
+.with_sensitive();
 static TRANSLATEPINDATAINPUT_MEMBER_INCOMING_DUKPT_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#TranslatePinDataInput$IncomingDukptAttributes",
@@ -99,6 +100,26 @@ static TRANSLATEPINDATAINPUT_MEMBER_INCOMING_AS2805_ATTRIBUTES: ::aws_smithy_sch
     "IncomingAs2805Attributes",
     9,
 );
+static TRANSLATEPINDATAINPUT_MEMBER_INCOMING_ZKA_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata.synthetic#TranslatePinDataInput$IncomingZkaAttributes",
+        "com.amazonaws.paymentcryptographydata.synthetic",
+        "TranslatePinDataInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "IncomingZkaAttributes",
+    10,
+);
+static TRANSLATEPINDATAINPUT_MEMBER_OUTGOING_ZKA_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata.synthetic#TranslatePinDataInput$OutgoingZkaAttributes",
+        "com.amazonaws.paymentcryptographydata.synthetic",
+        "TranslatePinDataInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "OutgoingZkaAttributes",
+    11,
+);
 static TRANSLATEPINDATAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#TranslatePinDataInput",
@@ -117,6 +138,8 @@ static TRANSLATEPINDATAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &TRANSLATEPINDATAINPUT_MEMBER_INCOMING_WRAPPED_KEY,
         &TRANSLATEPINDATAINPUT_MEMBER_OUTGOING_WRAPPED_KEY,
         &TRANSLATEPINDATAINPUT_MEMBER_INCOMING_AS2805_ATTRIBUTES,
+        &TRANSLATEPINDATAINPUT_MEMBER_INCOMING_ZKA_ATTRIBUTES,
+        &TRANSLATEPINDATAINPUT_MEMBER_OUTGOING_ZKA_ATTRIBUTES,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/pindata/translate", None))
@@ -165,6 +188,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::transl
         }
         if let Some(ref val) = self.incoming_as2805_attributes {
             ser.write_struct(&TRANSLATEPINDATAINPUT_MEMBER_INCOMING_AS2805_ATTRIBUTES, val)?;
+        }
+        if let Some(ref val) = self.incoming_zka_attributes {
+            ser.write_struct(&TRANSLATEPINDATAINPUT_MEMBER_INCOMING_ZKA_ATTRIBUTES, val)?;
+        }
+        if let Some(ref val) = self.outgoing_zka_attributes {
+            ser.write_struct(&TRANSLATEPINDATAINPUT_MEMBER_OUTGOING_ZKA_ATTRIBUTES, val)?;
         }
         Ok(())
     }
@@ -251,6 +280,20 @@ impl crate::operation::translate_pin_data::builders::TranslatePinDataInputBuilde
                         deser.read_null()?;
                     } else {
                         self.incoming_as2805_attributes = Some(crate::types::As2805PekDerivationAttributes::deserialize(deser)?);
+                    }
+                }
+                Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.incoming_zka_attributes = Some(crate::types::IncomingZkaPekDerivationAttributes::deserialize(deser)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.outgoing_zka_attributes = Some(crate::types::OutgoingZkaPekDerivationAttributes::deserialize(deser)?);
                     }
                 }
                 _ => {}

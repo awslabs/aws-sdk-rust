@@ -72,7 +72,8 @@ static STARTFILETRANSFERINPUT_MEMBER_CUSTOM_HTTP_HEADERS_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static STARTFILETRANSFERINPUT_MEMBER_CUSTOM_HTTP_HEADERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#StartFileTransferInput$CustomHttpHeaders",

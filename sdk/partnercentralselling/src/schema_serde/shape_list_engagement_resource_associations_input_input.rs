@@ -70,7 +70,8 @@ static LISTENGAGEMENTRESOURCEASSOCIATIONSINPUT_MEMBER_CREATED_BY: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "CreatedBy",
     6,
-);
+)
+.with_sensitive();
 static LISTENGAGEMENTRESOURCEASSOCIATIONSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#ListEngagementResourceAssociationsInput",

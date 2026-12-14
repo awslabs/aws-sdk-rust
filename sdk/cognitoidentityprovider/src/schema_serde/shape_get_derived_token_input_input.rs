@@ -8,7 +8,8 @@ static GETDERIVEDTOKENINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static GETDERIVEDTOKENINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetDerivedTokenInput$ClientSecret",
@@ -18,7 +19,8 @@ static GETDERIVEDTOKENINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     1,
-);
+)
+.with_sensitive();
 static GETDERIVEDTOKENINPUT_MEMBER_SUBJECT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetDerivedTokenInput$SubjectToken",
@@ -28,7 +30,8 @@ static GETDERIVEDTOKENINPUT_MEMBER_SUBJECT_TOKEN: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "SubjectToken",
     2,
-);
+)
+.with_sensitive();
 static GETDERIVEDTOKENINPUT_MEMBER_SUBJECT_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetDerivedTokenInput$SubjectTokenType",
@@ -58,7 +61,8 @@ static GETDERIVEDTOKENINPUT_MEMBER_ACTOR_TOKEN: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "ActorToken",
     5,
-);
+)
+.with_sensitive();
 static GETDERIVEDTOKENINPUT_MEMBER_ACTOR_TOKEN_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetDerivedTokenInput$ActorTokenType",

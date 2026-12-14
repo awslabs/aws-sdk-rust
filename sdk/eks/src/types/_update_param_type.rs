@@ -45,6 +45,7 @@
 ///     UpdateParamType::NodeRepairEnabled => { /* ... */ },
 ///     UpdateParamType::PlatformVersion => { /* ... */ },
 ///     UpdateParamType::PodIdentityAssociations => { /* ... */ },
+///     UpdateParamType::PreviousPlatformVersion => { /* ... */ },
 ///     UpdateParamType::PreviousTier => { /* ... */ },
 ///     UpdateParamType::PublicAccessCidrs => { /* ... */ },
 ///     UpdateParamType::ReleaseVersion => { /* ... */ },
@@ -167,6 +168,8 @@ pub enum UpdateParamType {
     #[allow(missing_docs)] // documentation missing in model
     PodIdentityAssociations,
     #[allow(missing_docs)] // documentation missing in model
+    PreviousPlatformVersion,
+    #[allow(missing_docs)] // documentation missing in model
     PreviousTier,
     #[allow(missing_docs)] // documentation missing in model
     PublicAccessCidrs,
@@ -260,6 +263,7 @@ impl ::std::convert::From<&str> for UpdateParamType {
             "NodeRepairEnabled" => UpdateParamType::NodeRepairEnabled,
             "PlatformVersion" => UpdateParamType::PlatformVersion,
             "PodIdentityAssociations" => UpdateParamType::PodIdentityAssociations,
+            "PreviousPlatformVersion" => UpdateParamType::PreviousPlatformVersion,
             "PreviousTier" => UpdateParamType::PreviousTier,
             "PublicAccessCidrs" => UpdateParamType::PublicAccessCidrs,
             "ReleaseVersion" => UpdateParamType::ReleaseVersion,
@@ -335,6 +339,7 @@ impl UpdateParamType {
             UpdateParamType::NodeRepairEnabled => "NodeRepairEnabled",
             UpdateParamType::PlatformVersion => "PlatformVersion",
             UpdateParamType::PodIdentityAssociations => "PodIdentityAssociations",
+            UpdateParamType::PreviousPlatformVersion => "PreviousPlatformVersion",
             UpdateParamType::PreviousTier => "PreviousTier",
             UpdateParamType::PublicAccessCidrs => "PublicAccessCidrs",
             UpdateParamType::ReleaseVersion => "ReleaseVersion",
@@ -401,6 +406,7 @@ impl UpdateParamType {
             "NodeRepairEnabled",
             "PlatformVersion",
             "PodIdentityAssociations",
+            "PreviousPlatformVersion",
             "PreviousTier",
             "PublicAccessCidrs",
             "ReleaseVersion",
@@ -484,6 +490,7 @@ impl ::std::fmt::Display for UpdateParamType {
             UpdateParamType::NodeRepairEnabled => write!(f, "NodeRepairEnabled"),
             UpdateParamType::PlatformVersion => write!(f, "PlatformVersion"),
             UpdateParamType::PodIdentityAssociations => write!(f, "PodIdentityAssociations"),
+            UpdateParamType::PreviousPlatformVersion => write!(f, "PreviousPlatformVersion"),
             UpdateParamType::PreviousTier => write!(f, "PreviousTier"),
             UpdateParamType::PublicAccessCidrs => write!(f, "PublicAccessCidrs"),
             UpdateParamType::ReleaseVersion => write!(f, "ReleaseVersion"),

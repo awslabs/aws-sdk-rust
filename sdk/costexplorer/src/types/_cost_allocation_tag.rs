@@ -6,11 +6,25 @@
 pub struct CostAllocationTag {
     /// <p>The key for the cost allocation tag.</p>
     pub tag_key: ::std::string::String,
-    /// <p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub r#type: crate::types::CostAllocationTagType,
     /// <p>The status of a cost allocation tag.</p>
     pub status: crate::types::CostAllocationTagStatus,
-    /// <p>The last date that the tag was either activated or deactivated.</p>
+    /// <p>The tag status last changed on this date. This field is empty if the tag status has never changed.</p>
     pub last_updated_date: ::std::option::Option<::std::string::String>,
     /// <p>The last month that the tag was used on an Amazon Web Services resource.</p>
     pub last_used_date: ::std::option::Option<::std::string::String>,
@@ -21,7 +35,21 @@ impl CostAllocationTag {
         use std::ops::Deref;
         self.tag_key.deref()
     }
-    /// <p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub fn r#type(&self) -> &crate::types::CostAllocationTagType {
         &self.r#type
     }
@@ -29,7 +57,7 @@ impl CostAllocationTag {
     pub fn status(&self) -> &crate::types::CostAllocationTagStatus {
         &self.status
     }
-    /// <p>The last date that the tag was either activated or deactivated.</p>
+    /// <p>The tag status last changed on this date. This field is empty if the tag status has never changed.</p>
     pub fn last_updated_date(&self) -> ::std::option::Option<&str> {
         self.last_updated_date.as_deref()
     }
@@ -71,18 +99,60 @@ impl CostAllocationTagBuilder {
     pub fn get_tag_key(&self) -> &::std::option::Option<::std::string::String> {
         &self.tag_key
     }
-    /// <p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     /// This field is required.
     pub fn r#type(mut self, input: crate::types::CostAllocationTagType) -> Self {
         self.r#type = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub fn set_type(mut self, input: ::std::option::Option<crate::types::CostAllocationTagType>) -> Self {
         self.r#type = input;
         self
     }
-    /// <p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.</p>
+    /// <p>The tag type depends on the key:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSGenerated
+    /// </dt>
+    /// <dd>
+    /// <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+    /// </dd>
+    /// <dt>
+    /// UserDefined
+    /// </dt>
+    /// <dd>
+    /// <p>The key doesn't start with <code>aws:</code>.</p>
+    /// </dd>
+    /// </dl>
     pub fn get_type(&self) -> &::std::option::Option<crate::types::CostAllocationTagType> {
         &self.r#type
     }
@@ -101,17 +171,17 @@ impl CostAllocationTagBuilder {
     pub fn get_status(&self) -> &::std::option::Option<crate::types::CostAllocationTagStatus> {
         &self.status
     }
-    /// <p>The last date that the tag was either activated or deactivated.</p>
+    /// <p>The tag status last changed on this date. This field is empty if the tag status has never changed.</p>
     pub fn last_updated_date(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.last_updated_date = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The last date that the tag was either activated or deactivated.</p>
+    /// <p>The tag status last changed on this date. This field is empty if the tag status has never changed.</p>
     pub fn set_last_updated_date(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.last_updated_date = input;
         self
     }
-    /// <p>The last date that the tag was either activated or deactivated.</p>
+    /// <p>The tag status last changed on this date. This field is empty if the tag status has never changed.</p>
     pub fn get_last_updated_date(&self) -> &::std::option::Option<::std::string::String> {
         &self.last_updated_date
     }

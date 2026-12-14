@@ -45,7 +45,8 @@ static INVOKEENDPOINTWITHRESPONSESTREAMOUTPUT_MEMBER_CUSTOM_ATTRIBUTES: ::aws_sm
         "CustomAttributes",
         3,
     )
-    .with_http_header("X-Amzn-SageMaker-Custom-Attributes");
+    .with_http_header("X-Amzn-SageMaker-Custom-Attributes")
+    .with_sensitive();
 static INVOKEENDPOINTWITHRESPONSESTREAMOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerruntime.synthetic#InvokeEndpointWithResponseStreamOutput",

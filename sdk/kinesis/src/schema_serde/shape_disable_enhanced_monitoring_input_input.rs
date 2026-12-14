@@ -27,6 +27,17 @@ static DISABLEENHANCEDMONITORINGINPUT_MEMBER_SHARD_LEVEL_METRICS: ::aws_smithy_s
     1,
 )
 .with_list_member(&DISABLEENHANCEDMONITORINGINPUT_MEMBER_SHARD_LEVEL_METRICS_MEMBER);
+static DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamARN".to_string()),
+        )])),
+    )));
+    map
+});
 static DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#DisableEnhancedMonitoringInput$StreamARN",
@@ -36,7 +47,19 @@ static DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "StreamARN",
     2,
-);
+)
+.with_traits(&DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ARN_TRAITS);
+static DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamId".to_string()),
+        )])),
+    )));
+    map
+});
 static DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#DisableEnhancedMonitoringInput$StreamId",
@@ -46,7 +69,8 @@ static DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "StreamId",
     3,
-);
+)
+.with_traits(&DISABLEENHANCEDMONITORINGINPUT_MEMBER_STREAM_ID_TRAITS);
 static DISABLEENHANCEDMONITORINGINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#DisableEnhancedMonitoringInput",

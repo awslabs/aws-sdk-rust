@@ -8,7 +8,8 @@ static INLINEREDACTIONPATTERN_MEMBER_BUILT_IN_PATTERN_ID: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "builtInPatternId",
     0,
-);
+)
+.with_sensitive();
 static INLINEREDACTIONPATTERN_MEMBER_CUSTOM_PATTERN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#InlineRedactionPattern$customPattern",
@@ -38,7 +39,8 @@ static INLINEREDACTIONPATTERN_MEMBER_ENFORCED_URLS_MEMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static INLINEREDACTIONPATTERN_MEMBER_ENFORCED_URLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#InlineRedactionPattern$enforcedUrls",
@@ -59,7 +61,8 @@ static INLINEREDACTIONPATTERN_MEMBER_EXEMPT_URLS_MEMBER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static INLINEREDACTIONPATTERN_MEMBER_EXEMPT_URLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#InlineRedactionPattern$exemptUrls",

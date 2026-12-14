@@ -6,17 +6,17 @@
 pub struct UpdateIntegrationOutput {
     /// <p>Unique identifier of a Continuum integration.</p>
     pub integration_id: ::std::string::String,
-    /// <p>ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.</p>
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub integration_arn: ::std::string::String,
-    /// Caller-provided name of a Continuum integration.
+    /// <p>The name of the resource.</p>
     pub name: ::std::string::String,
-    /// Provider type for a Continuum integration.
+    /// <p>The immutable provider type for the integration.</p>
     pub integration_type: crate::types::IntegrationType,
-    /// Provider-specific details for an integration. Exactly one member is present.
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub provider_details: ::std::option::Option<crate::types::ProviderDetails>,
-    /// <p>When the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
-    /// <p>When the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub updated_at: ::aws_smithy_types::DateTime,
     _request_id: Option<String>,
 }
@@ -26,29 +26,29 @@ impl UpdateIntegrationOutput {
         use std::ops::Deref;
         self.integration_id.deref()
     }
-    /// <p>ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.</p>
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub fn integration_arn(&self) -> &str {
         use std::ops::Deref;
         self.integration_arn.deref()
     }
-    /// Caller-provided name of a Continuum integration.
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> &str {
         use std::ops::Deref;
         self.name.deref()
     }
-    /// Provider type for a Continuum integration.
+    /// <p>The immutable provider type for the integration.</p>
     pub fn integration_type(&self) -> &crate::types::IntegrationType {
         &self.integration_type
     }
-    /// Provider-specific details for an integration. Exactly one member is present.
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub fn provider_details(&self) -> ::std::option::Option<&crate::types::ProviderDetails> {
         self.provider_details.as_ref()
     }
-    /// <p>When the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
-    /// <p>When the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn updated_at(&self) -> &::aws_smithy_types::DateTime {
         &self.updated_at
     }
@@ -94,93 +94,93 @@ impl UpdateIntegrationOutputBuilder {
     pub fn get_integration_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_id
     }
-    /// <p>ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.</p>
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     /// This field is required.
     pub fn integration_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.integration_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.</p>
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub fn set_integration_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.integration_arn = input;
         self
     }
-    /// <p>ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.</p>
+    /// <p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
     pub fn get_integration_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_arn
     }
-    /// Caller-provided name of a Continuum integration.
+    /// <p>The name of the resource.</p>
     /// This field is required.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// Caller-provided name of a Continuum integration.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// Caller-provided name of a Continuum integration.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// Provider type for a Continuum integration.
+    /// <p>The immutable provider type for the integration.</p>
     /// This field is required.
     pub fn integration_type(mut self, input: crate::types::IntegrationType) -> Self {
         self.integration_type = ::std::option::Option::Some(input);
         self
     }
-    /// Provider type for a Continuum integration.
+    /// <p>The immutable provider type for the integration.</p>
     pub fn set_integration_type(mut self, input: ::std::option::Option<crate::types::IntegrationType>) -> Self {
         self.integration_type = input;
         self
     }
-    /// Provider type for a Continuum integration.
+    /// <p>The immutable provider type for the integration.</p>
     pub fn get_integration_type(&self) -> &::std::option::Option<crate::types::IntegrationType> {
         &self.integration_type
     }
-    /// Provider-specific details for an integration. Exactly one member is present.
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     /// This field is required.
     pub fn provider_details(mut self, input: crate::types::ProviderDetails) -> Self {
         self.provider_details = ::std::option::Option::Some(input);
         self
     }
-    /// Provider-specific details for an integration. Exactly one member is present.
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub fn set_provider_details(mut self, input: ::std::option::Option<crate::types::ProviderDetails>) -> Self {
         self.provider_details = input;
         self
     }
-    /// Provider-specific details for an integration. Exactly one member is present.
+    /// <p>Provider-specific details for an integration. Only one member will be present.</p>
     pub fn get_provider_details(&self) -> &::std::option::Option<crate::types::ProviderDetails> {
         &self.provider_details
     }
-    /// <p>When the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// <p>When the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// <p>When the integration was created.</p>
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
-    /// <p>When the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     /// This field is required.
     pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.updated_at = ::std::option::Option::Some(input);
         self
     }
-    /// <p>When the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.updated_at = input;
         self
     }
-    /// <p>When the integration was last updated.</p>
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }

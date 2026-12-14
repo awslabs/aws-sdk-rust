@@ -8,7 +8,8 @@ static ENVIRONMENTRESPONSE_MEMBER_VARIABLES_KEY: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static ENVIRONMENTRESPONSE_MEMBER_VARIABLES_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#EnvironmentVariables$value",
@@ -18,7 +19,8 @@ static ENVIRONMENTRESPONSE_MEMBER_VARIABLES_VALUE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static ENVIRONMENTRESPONSE_MEMBER_VARIABLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#EnvironmentResponse$Variables",
@@ -29,6 +31,7 @@ static ENVIRONMENTRESPONSE_MEMBER_VARIABLES: ::aws_smithy_schema::Schema<'static
     "Variables",
     0,
 )
+.with_sensitive()
 .with_map_members(&ENVIRONMENTRESPONSE_MEMBER_VARIABLES_KEY, &ENVIRONMENTRESPONSE_MEMBER_VARIABLES_VALUE);
 static ENVIRONMENTRESPONSE_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

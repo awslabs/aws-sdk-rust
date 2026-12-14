@@ -16,13 +16,15 @@ static MEMBER_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     2,
-);
+)
+.with_sensitive();
 static MEMBER_MEMBER_FULL_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#Member$FullName", "com.amazonaws.chime", "Member"),
     ::aws_smithy_schema::ShapeType::String,
     "FullName",
     3,
-);
+)
+.with_sensitive();
 static MEMBER_MEMBER_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#Member$AccountId", "com.amazonaws.chime", "Member"),
     ::aws_smithy_schema::ShapeType::String,

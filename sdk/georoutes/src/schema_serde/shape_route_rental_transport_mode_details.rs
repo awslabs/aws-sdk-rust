@@ -8,7 +8,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_AVAILABLE_SEATS: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Integer,
     "AvailableSeats",
     0,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$Category",
@@ -18,7 +19,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_CATEGORY: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "Category",
     1,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_COLOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$Color",
@@ -28,7 +30,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_COLOR: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Color",
     2,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_ENGINE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$Engine",
@@ -38,7 +41,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_ENGINE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Engine",
     3,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$LicensePlate",
@@ -48,7 +52,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_LICENSE_PLATE: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "LicensePlate",
     4,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$Mode",
@@ -58,7 +63,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_MODE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Mode",
     5,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$Model",
@@ -68,7 +74,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_MODEL: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Model",
     6,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$Name",
@@ -78,7 +85,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     7,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_TEXT_COLOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails$TextColor",
@@ -88,7 +96,8 @@ static ROUTERENTALTRANSPORTMODEDETAILS_MEMBER_TEXT_COLOR: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "TextColor",
     8,
-);
+)
+.with_sensitive();
 static ROUTERENTALTRANSPORTMODEDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteRentalTransportModeDetails",

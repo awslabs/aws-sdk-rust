@@ -8,7 +8,8 @@ static HARNESSCONTENTBLOCKDELTA_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "text",
     0,
-);
+)
+.with_sensitive();
 static HARNESSCONTENTBLOCKDELTA_MEMBER_TOOLUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HarnessContentBlockDelta$toolUse",
@@ -49,7 +50,8 @@ static HARNESSCONTENTBLOCKDELTA_MEMBER_REASONINGCONTENT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Union,
     "reasoningContent",
     3,
-);
+)
+.with_sensitive();
 static HARNESSCONTENTBLOCKDELTA_MEMBER_TOOLRESULTMETADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HarnessContentBlockDelta$toolResultMetadata",

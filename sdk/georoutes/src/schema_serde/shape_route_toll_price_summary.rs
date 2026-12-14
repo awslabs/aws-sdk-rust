@@ -18,7 +18,8 @@ static ROUTETOLLPRICESUMMARY_MEMBER_ESTIMATE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Boolean,
     "Estimate",
     1,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICESUMMARY_MEMBER_RANGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPriceSummary$Range",
@@ -28,7 +29,8 @@ static ROUTETOLLPRICESUMMARY_MEMBER_RANGE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Boolean,
     "Range",
     2,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICESUMMARY_MEMBER_RANGE_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPriceSummary$RangeValue",
@@ -48,7 +50,8 @@ static ROUTETOLLPRICESUMMARY_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Double,
     "Value",
     4,
-);
+)
+.with_sensitive();
 static ROUTETOLLPRICESUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollPriceSummary",

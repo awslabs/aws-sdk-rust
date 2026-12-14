@@ -8,7 +8,8 @@ static BRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "attributeName",
     0,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTRIBUTE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeInput$attributeType",
@@ -28,7 +29,8 @@ static BRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTRIBUTE_VALUE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "attributeValue",
     2,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTACHMENT_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeInput$attachmentBody",
@@ -38,7 +40,8 @@ static BRANDPROFILEATTRIBUTEINPUT_MEMBER_ATTACHMENT_BODY: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Blob,
     "attachmentBody",
     3,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeInput$description",
@@ -48,7 +51,8 @@ static BRANDPROFILEATTRIBUTEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static BRANDPROFILEATTRIBUTEINPUT_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging#BrandProfileAttributeInput$category",

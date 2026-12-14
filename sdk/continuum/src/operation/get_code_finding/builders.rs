@@ -22,7 +22,7 @@ impl crate::operation::get_code_finding::builders::GetCodeFindingInputBuilder {
 }
 /// Fluent builder constructing a request to `GetCodeFinding`.
 ///
-/// Retrieves the current state and details of a finding.
+/// <p>Retrieves the current state and details of a finding.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetCodeFindingFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,31 +109,31 @@ impl GetCodeFindingFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The environment that owns the finding.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     pub fn finding_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.finding_id(input.into());
         self
     }
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     pub fn set_finding_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_finding_id(input);
         self
     }
-    /// The unique identifier of the finding to retrieve.
+    /// <p>The identifier of the finding.</p>
     pub fn get_finding_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_finding_id()
     }

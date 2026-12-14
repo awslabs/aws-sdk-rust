@@ -31,7 +31,8 @@ static GETSEGMENTDEFINITIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     "Description",
     2,
 )
-.with_json_name("Description");
+.with_json_name("Description")
+.with_sensitive();
 static GETSEGMENTDEFINITIONOUTPUT_MEMBER_SEGMENT_GROUPS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#GetSegmentDefinitionOutput$SegmentGroups",
@@ -42,7 +43,8 @@ static GETSEGMENTDEFINITIONOUTPUT_MEMBER_SEGMENT_GROUPS: ::aws_smithy_schema::Sc
     "SegmentGroups",
     3,
 )
-.with_json_name("SegmentGroups");
+.with_json_name("SegmentGroups")
+.with_sensitive();
 static GETSEGMENTDEFINITIONOUTPUT_MEMBER_SEGMENT_SORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#GetSegmentDefinitionOutput$SegmentSort",
@@ -53,7 +55,8 @@ static GETSEGMENTDEFINITIONOUTPUT_MEMBER_SEGMENT_SORT: ::aws_smithy_schema::Sche
     "SegmentSort",
     4,
 )
-.with_json_name("SegmentSort");
+.with_json_name("SegmentSort")
+.with_sensitive();
 static GETSEGMENTDEFINITIONOUTPUT_MEMBER_SEGMENT_DEFINITION_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#GetSegmentDefinitionOutput$SegmentDefinitionArn",
@@ -110,7 +113,8 @@ static GETSEGMENTDEFINITIONOUTPUT_MEMBER_SEGMENT_SQL_QUERY: ::aws_smithy_schema:
     "SegmentSqlQuery",
     8,
 )
-.with_json_name("SegmentSqlQuery");
+.with_json_name("SegmentSqlQuery")
+.with_sensitive();
 static GETSEGMENTDEFINITIONOUTPUT_MEMBER_SEGMENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#GetSegmentDefinitionOutput$SegmentType",

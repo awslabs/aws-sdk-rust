@@ -18,7 +18,8 @@ static MATTERCLUSTER_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Document,
     "attributes",
     1,
-);
+)
+.with_sensitive();
 static MATTERCLUSTER_MEMBER_COMMANDS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#MatterCommands$key",
@@ -38,7 +39,8 @@ static MATTERCLUSTER_MEMBER_COMMANDS_VALUE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Document,
     "value",
     1,
-);
+)
+.with_sensitive();
 static MATTERCLUSTER_MEMBER_COMMANDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#MatterCluster$commands",
@@ -69,7 +71,8 @@ static MATTERCLUSTER_MEMBER_EVENTS_VALUE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Document,
     "value",
     1,
-);
+)
+.with_sensitive();
 static MATTERCLUSTER_MEMBER_EVENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#MatterCluster$events",

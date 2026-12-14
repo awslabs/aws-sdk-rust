@@ -29,7 +29,8 @@ static UPDATEAGENTORGANIZATIONALPROFILEINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     2,
-);
+)
+.with_sensitive();
 static UPDATEAGENTORGANIZATIONALPROFILEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#UpdateAgentOrganizationalProfileInput$description",
@@ -39,17 +40,20 @@ static UPDATEAGENTORGANIZATIONALPROFILEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
-static UPDATEAGENTORGANIZATIONALPROFILEINPUT_MEMBER_BUSINESS_OVERVIEW: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.wellarchitected.synthetic#UpdateAgentOrganizationalProfileInput$businessOverview",
-        "com.amazonaws.wellarchitected.synthetic",
-        "UpdateAgentOrganizationalProfileInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "businessOverview",
-    4,
-);
+)
+.with_sensitive();
+static UPDATEAGENTORGANIZATIONALPROFILEINPUT_MEMBER_BUSINESS_OVERVIEW: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.wellarchitected.synthetic#UpdateAgentOrganizationalProfileInput$businessOverview",
+            "com.amazonaws.wellarchitected.synthetic",
+            "UpdateAgentOrganizationalProfileInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "businessOverview",
+        4,
+    )
+    .with_sensitive();
 static UPDATEAGENTORGANIZATIONALPROFILEINPUT_MEMBER_PILLARS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wellarchitected#Pillars$member", "com.amazonaws.wellarchitected", "Pillars"),
     ::aws_smithy_schema::ShapeType::String,

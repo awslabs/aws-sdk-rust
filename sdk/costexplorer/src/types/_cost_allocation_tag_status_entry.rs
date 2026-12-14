@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CostAllocationTagStatusEntry {
-    /// <p>The key for the cost allocation tag.</p>
+    /// <p>The key identifies the cost allocation tag. Use the key exactly as <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.</p>
     pub tag_key: ::std::string::String,
     /// <p>The status of a cost allocation tag.</p>
     pub status: crate::types::CostAllocationTagStatus,
 }
 impl CostAllocationTagStatusEntry {
-    /// <p>The key for the cost allocation tag.</p>
+    /// <p>The key identifies the cost allocation tag. Use the key exactly as <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.</p>
     pub fn tag_key(&self) -> &str {
         use std::ops::Deref;
         self.tag_key.deref()
@@ -35,18 +35,18 @@ pub struct CostAllocationTagStatusEntryBuilder {
     pub(crate) status: ::std::option::Option<crate::types::CostAllocationTagStatus>,
 }
 impl CostAllocationTagStatusEntryBuilder {
-    /// <p>The key for the cost allocation tag.</p>
+    /// <p>The key identifies the cost allocation tag. Use the key exactly as <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.</p>
     /// This field is required.
     pub fn tag_key(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.tag_key = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The key for the cost allocation tag.</p>
+    /// <p>The key identifies the cost allocation tag. Use the key exactly as <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.</p>
     pub fn set_tag_key(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.tag_key = input;
         self
     }
-    /// <p>The key for the cost allocation tag.</p>
+    /// <p>The key identifies the cost allocation tag. Use the key exactly as <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.</p>
     pub fn get_tag_key(&self) -> &::std::option::Option<::std::string::String> {
         &self.tag_key
     }

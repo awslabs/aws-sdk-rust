@@ -19,6 +19,16 @@ static CREATEREPORTINPUT_MEMBER_REPORT_TYPE: ::aws_smithy_schema::Schema<'static
     "reportType",
     1,
 );
+static CREATEREPORTINPUT_MEMBER_TEST_RUN_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2.synthetic#CreateReportInput$testRunId",
+        "com.amazonaws.resiliencehubv2.synthetic",
+        "CreateReportInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testRunId",
+    2,
+);
 static CREATEREPORTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2.synthetic#CreateReportInput$clientToken",
@@ -27,7 +37,7 @@ static CREATEREPORTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "clientToken",
-    2,
+    3,
 );
 static CREATEREPORTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,6 +49,7 @@ static CREATEREPORTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     &[
         &CREATEREPORTINPUT_MEMBER_SERVICE_ARN,
         &CREATEREPORTINPUT_MEMBER_REPORT_TYPE,
+        &CREATEREPORTINPUT_MEMBER_TEST_RUN_ID,
         &CREATEREPORTINPUT_MEMBER_CLIENT_TOKEN,
     ],
 )
@@ -64,6 +75,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.report_type {
             ser.write_string(&CREATEREPORTINPUT_MEMBER_REPORT_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.test_run_id {
+            ser.write_string(&CREATEREPORTINPUT_MEMBER_TEST_RUN_ID, val)?;
         }
         if let Some(ref val) = self.client_token {
             ser.write_string(&CREATEREPORTINPUT_MEMBER_CLIENT_TOKEN, val)?;
@@ -100,6 +114,13 @@ impl crate::operation::create_report::builders::CreateReportInputBuilder {
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.test_run_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

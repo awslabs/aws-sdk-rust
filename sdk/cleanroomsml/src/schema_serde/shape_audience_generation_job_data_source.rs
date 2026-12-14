@@ -28,7 +28,8 @@ static AUDIENCEGENERATIONJOBDATASOURCE_MEMBER_SQL_PARAMETERS: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Structure,
     "sqlParameters",
     2,
-);
+)
+.with_sensitive();
 static AUDIENCEGENERATIONJOBDATASOURCE_MEMBER_SQL_COMPUTE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

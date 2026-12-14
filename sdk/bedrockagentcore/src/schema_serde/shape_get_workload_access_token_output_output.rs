@@ -8,7 +8,8 @@ static GETWORKLOADACCESSTOKENOUTPUT_MEMBER_WORKLOAD_ACCESS_TOKEN: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "workloadAccessToken",
     0,
-);
+)
+.with_sensitive();
 static GETWORKLOADACCESSTOKENOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore.synthetic#GetWorkloadAccessTokenOutput",

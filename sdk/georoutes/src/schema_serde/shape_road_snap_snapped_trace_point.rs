@@ -8,7 +8,8 @@ static ROADSNAPSNAPPEDTRACEPOINT_MEMBER_CONFIDENCE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Double,
     "Confidence",
     0,
-);
+)
+.with_sensitive();
 static ROADSNAPSNAPPEDTRACEPOINT_MEMBER_ORIGINAL_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -25,6 +26,7 @@ static ROADSNAPSNAPPEDTRACEPOINT_MEMBER_ORIGINAL_POSITION: ::aws_smithy_schema::
     "OriginalPosition",
     1,
 )
+.with_sensitive()
 .with_list_member(&ROADSNAPSNAPPEDTRACEPOINT_MEMBER_ORIGINAL_POSITION_MEMBER);
 static ROADSNAPSNAPPEDTRACEPOINT_MEMBER_SNAPPED_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
@@ -42,6 +44,7 @@ static ROADSNAPSNAPPEDTRACEPOINT_MEMBER_SNAPPED_POSITION: ::aws_smithy_schema::S
     "SnappedPosition",
     2,
 )
+.with_sensitive()
 .with_list_member(&ROADSNAPSNAPPEDTRACEPOINT_MEMBER_SNAPPED_POSITION_MEMBER);
 static ROADSNAPSNAPPEDTRACEPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

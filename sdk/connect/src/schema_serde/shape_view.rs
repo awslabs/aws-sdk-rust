@@ -16,7 +16,8 @@ static VIEW_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static VIEW_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#View$Status", "com.amazonaws.connect", "View"),
     ::aws_smithy_schema::ShapeType::String,

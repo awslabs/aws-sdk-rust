@@ -133,6 +133,7 @@ static STATISTICSUMMARY_MEMBER_STATISTIC_PROPERTIES: ::aws_smithy_schema::Schema
     "StatisticProperties",
     9,
 )
+.with_sensitive()
 .with_map_members(
     &STATISTICSUMMARY_MEMBER_STATISTIC_PROPERTIES_KEY,
     &STATISTICSUMMARY_MEMBER_STATISTIC_PROPERTIES_VALUE,

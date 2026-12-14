@@ -8,7 +8,8 @@ static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMPATIENTID: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "DICOMPatientId",
     0,
-);
+)
+.with_sensitive();
 static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMACCESSIONNUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#SearchByAttributeValue$DICOMAccessionNumber",
@@ -18,7 +19,8 @@ static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMACCESSIONNUMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "DICOMAccessionNumber",
     1,
-);
+)
+.with_sensitive();
 static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMSTUDYID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#SearchByAttributeValue$DICOMStudyId",
@@ -28,7 +30,8 @@ static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMSTUDYID: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyId",
     2,
-);
+)
+.with_sensitive();
 static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMSTUDYINSTANCEUID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#SearchByAttributeValue$DICOMStudyInstanceUID",
@@ -38,7 +41,8 @@ static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMSTUDYINSTANCEUID: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyInstanceUID",
     3,
-);
+)
+.with_sensitive();
 static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMSERIESINSTANCEUID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#SearchByAttributeValue$DICOMSeriesInstanceUID",
@@ -48,7 +52,8 @@ static SEARCHBYATTRIBUTEVALUE_MEMBER_DICOMSERIESINSTANCEUID: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "DICOMSeriesInstanceUID",
     4,
-);
+)
+.with_sensitive();
 static SEARCHBYATTRIBUTEVALUE_MEMBER_CREATEDAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#SearchByAttributeValue$createdAt",

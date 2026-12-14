@@ -10,7 +10,8 @@ static FORMTYPEDATA_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static FORMTYPEDATA_MEMBER_REVISION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#FormTypeData$revision", "com.amazonaws.datazone", "FormTypeData"),
     ::aws_smithy_schema::ShapeType::String,
@@ -22,7 +23,8 @@ static FORMTYPEDATA_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::Union,
     "model",
     3,
-);
+)
+.with_sensitive();
 static FORMTYPEDATA_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#FormTypeData$status", "com.amazonaws.datazone", "FormTypeData"),
     ::aws_smithy_schema::ShapeType::String,
@@ -80,7 +82,8 @@ static FORMTYPEDATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "description",
     10,
-);
+)
+.with_sensitive();
 static FORMTYPEDATA_MEMBER_IMPORTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#ImportList$member", "com.amazonaws.datazone", "ImportList"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -31,7 +31,8 @@ static MEDIAINSIGHTSPIPELINECONFIGURATIONSUMMARY_MEMBER_MEDIA_INSIGHTS_PIPELINE_
         ::aws_smithy_schema::ShapeType::String,
         "MediaInsightsPipelineConfigurationArn",
         2,
-    );
+    )
+    .with_sensitive();
 static MEDIAINSIGHTSPIPELINECONFIGURATIONSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#MediaInsightsPipelineConfigurationSummary",

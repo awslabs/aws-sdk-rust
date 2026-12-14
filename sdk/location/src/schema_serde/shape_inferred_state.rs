@@ -11,6 +11,7 @@ static INFERREDSTATE_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::a
     "Position",
     0,
 )
+.with_sensitive()
 .with_list_member(&INFERREDSTATE_MEMBER_POSITION_MEMBER);
 static INFERREDSTATE_MEMBER_ACCURACY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#InferredState$Accuracy", "com.amazonaws.location", "InferredState"),

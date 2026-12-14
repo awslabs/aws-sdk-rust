@@ -449,6 +449,8 @@ pub(crate) mod shape_container_association_summary;
 
 pub(crate) mod shape_container_attribute;
 
+pub(crate) mod shape_container_attribute_filter_group;
+
 pub(crate) mod shape_context_store;
 
 pub(crate) mod shape_context_store_sync_state;
@@ -551,6 +553,10 @@ pub(crate) mod shape_check_certificate_revocation_status_actions;
 
 pub(crate) mod shape_cidr_summary;
 
+pub(crate) mod shape_container_attribute_filter_groups;
+
+pub(crate) mod shape_container_attribute_predicate;
+
 pub(crate) mod shape_container_attributes;
 
 pub(crate) mod shape_context_set;
@@ -648,6 +654,8 @@ pub(crate) mod shape_stateless_rules;
 pub(crate) mod shape_sync_state_config;
 
 pub(crate) mod shape_target_types;
+
+pub(crate) mod shape_container_attribute_predicates;
 
 pub(crate) mod shape_context_definition_list;
 

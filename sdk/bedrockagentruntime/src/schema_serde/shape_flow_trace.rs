@@ -8,7 +8,8 @@ static FLOWTRACE_MEMBER_NODEINPUTTRACE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeInputTrace",
     0,
-);
+)
+.with_sensitive();
 static FLOWTRACE_MEMBER_NODEOUTPUTTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTrace$nodeOutputTrace",
@@ -18,7 +19,8 @@ static FLOWTRACE_MEMBER_NODEOUTPUTTRACE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeOutputTrace",
     1,
-);
+)
+.with_sensitive();
 static FLOWTRACE_MEMBER_CONDITIONNODERESULTTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTrace$conditionNodeResultTrace",
@@ -28,7 +30,8 @@ static FLOWTRACE_MEMBER_CONDITIONNODERESULTTRACE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "conditionNodeResultTrace",
     2,
-);
+)
+.with_sensitive();
 static FLOWTRACE_MEMBER_NODEACTIONTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTrace$nodeActionTrace",
@@ -38,7 +41,8 @@ static FLOWTRACE_MEMBER_NODEACTIONTRACE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeActionTrace",
     3,
-);
+)
+.with_sensitive();
 static FLOWTRACE_MEMBER_NODEDEPENDENCYTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTrace$nodeDependencyTrace",
@@ -48,7 +52,8 @@ static FLOWTRACE_MEMBER_NODEDEPENDENCYTRACE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "nodeDependencyTrace",
     4,
-);
+)
+.with_sensitive();
 static FLOWTRACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTrace",

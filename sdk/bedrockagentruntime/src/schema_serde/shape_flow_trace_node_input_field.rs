@@ -18,7 +18,8 @@ static FLOWTRACENODEINPUTFIELD_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Union,
     "content",
     1,
-);
+)
+.with_sensitive();
 static FLOWTRACENODEINPUTFIELD_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTraceNodeInputField$source",
@@ -28,7 +29,8 @@ static FLOWTRACENODEINPUTFIELD_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Structure,
     "source",
     2,
-);
+)
+.with_sensitive();
 static FLOWTRACENODEINPUTFIELD_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTraceNodeInputField$type",
@@ -58,7 +60,8 @@ static FLOWTRACENODEINPUTFIELD_MEMBER_EXECUTION_CHAIN_MEMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static FLOWTRACENODEINPUTFIELD_MEMBER_EXECUTION_CHAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTraceNodeInputField$executionChain",
@@ -69,6 +72,7 @@ static FLOWTRACENODEINPUTFIELD_MEMBER_EXECUTION_CHAIN: ::aws_smithy_schema::Sche
     "executionChain",
     5,
 )
+.with_sensitive()
 .with_list_member(&FLOWTRACENODEINPUTFIELD_MEMBER_EXECUTION_CHAIN_MEMBER);
 static FLOWTRACENODEINPUTFIELD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

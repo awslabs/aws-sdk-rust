@@ -16,6 +16,7 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEAREAGEOMETRY_MEMBER_BOUNDING_BOX: ::aws_smit
     "BoundingBox",
     0,
 )
+.with_sensitive()
 .with_list_member(&WAYPOINTOPTIMIZATIONAVOIDANCEAREAGEOMETRY_MEMBER_BOUNDING_BOX_MEMBER);
 static WAYPOINTOPTIMIZATIONAVOIDANCEAREAGEOMETRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -18,7 +18,8 @@ static HANDOFFAGENTCONFIGURATION_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "instruction",
     1,
-);
+)
+.with_sensitive();
 static HANDOFFAGENTCONFIGURATION_MEMBER_AUDIO_STREAMING_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#HandoffAgentConfiguration$audioStreamingEnabled",

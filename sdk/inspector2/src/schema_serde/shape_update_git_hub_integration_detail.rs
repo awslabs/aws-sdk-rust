@@ -8,7 +8,8 @@ static UPDATEGITHUBINTEGRATIONDETAIL_MEMBER_CODE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "code",
     0,
-);
+)
+.with_sensitive();
 static UPDATEGITHUBINTEGRATIONDETAIL_MEMBER_INSTALLATION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2#UpdateGitHubIntegrationDetail$installationId",
@@ -28,7 +29,8 @@ static UPDATEGITHUBINTEGRATIONDETAIL_MEMBER_STATE_TOKEN: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "stateToken",
     2,
-);
+)
+.with_sensitive();
 static UPDATEGITHUBINTEGRATIONDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2#UpdateGitHubIntegrationDetail",

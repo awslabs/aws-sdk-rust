@@ -65,13 +65,7 @@ impl crate::operation::create_cluster::builders::CreateClusterInputBuilder {
 /// dsql:UpdateClusterRecoveryConfiguration
 /// </dt>
 /// <dd>
-/// <p>With this permission, you can set the cluster's recovery period. You need this permission in the following cases:</p>
-/// <ul>
-/// <li>
-/// <p>You create an empty cluster and specify <code>recoveryPeriodInDays</code>.</p></li>
-/// <li>
-/// <p>You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify <code>recoveryPeriodInDays</code>, the new cluster copies the source cluster's recovery period.</p></li>
-/// </ul>
+/// <p>With this permission, you can set the cluster's recovery period. You need this permission when you specify <code>recoveryPeriodInDays</code>.</p>
 /// <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code></p>
 /// </dd>
 /// <dt>

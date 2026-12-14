@@ -25,6 +25,8 @@ pub struct GetServiceOutput {
     pub auth_type: ::std::option::Option<crate::types::AuthType>,
     /// <p>The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.</p>
     pub idle_timeout_seconds: ::std::option::Option<i32>,
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub max_request_duration_seconds: ::std::option::Option<i32>,
     /// <p>The failure code.</p>
     pub failure_code: ::std::option::Option<::std::string::String>,
     /// <p>The failure message.</p>
@@ -76,6 +78,10 @@ impl GetServiceOutput {
     pub fn idle_timeout_seconds(&self) -> ::std::option::Option<i32> {
         self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn max_request_duration_seconds(&self) -> ::std::option::Option<i32> {
+        self.max_request_duration_seconds
+    }
     /// <p>The failure code.</p>
     pub fn failure_code(&self) -> ::std::option::Option<&str> {
         self.failure_code.as_deref()
@@ -112,6 +118,7 @@ pub struct GetServiceOutputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::ServiceStatus>,
     pub(crate) auth_type: ::std::option::Option<crate::types::AuthType>,
     pub(crate) idle_timeout_seconds: ::std::option::Option<i32>,
+    pub(crate) max_request_duration_seconds: ::std::option::Option<i32>,
     pub(crate) failure_code: ::std::option::Option<::std::string::String>,
     pub(crate) failure_message: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
@@ -271,6 +278,20 @@ impl GetServiceOutputBuilder {
     pub fn get_idle_timeout_seconds(&self) -> &::std::option::Option<i32> {
         &self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn max_request_duration_seconds(mut self, input: i32) -> Self {
+        self.max_request_duration_seconds = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn set_max_request_duration_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_request_duration_seconds = input;
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn get_max_request_duration_seconds(&self) -> &::std::option::Option<i32> {
+        &self.max_request_duration_seconds
+    }
     /// <p>The failure code.</p>
     pub fn failure_code(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.failure_code = ::std::option::Option::Some(input.into());
@@ -322,6 +343,7 @@ impl GetServiceOutputBuilder {
             status: self.status,
             auth_type: self.auth_type,
             idle_timeout_seconds: self.idle_timeout_seconds,
+            max_request_duration_seconds: self.max_request_duration_seconds,
             failure_code: self.failure_code,
             failure_message: self.failure_message,
             _request_id: self._request_id,

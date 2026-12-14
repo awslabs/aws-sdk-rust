@@ -4,7 +4,8 @@ static SOURCELOCATION_MEMBER_S3: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "s3",
     0,
-);
+)
+.with_sensitive();
 static SOURCELOCATION_MEMBER_S3FILES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#SourceLocation$s3Files",

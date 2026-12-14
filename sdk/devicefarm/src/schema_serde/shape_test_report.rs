@@ -20,7 +20,8 @@ static TESTREPORT_MEMBER_TEST_DETAILS_URL: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "testDetailsUrl",
     2,
-);
+)
+.with_sensitive();
 static TESTREPORT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.devicefarm#TestReport", "com.amazonaws.devicefarm", "TestReport"),
     ::aws_smithy_schema::ShapeType::Structure,

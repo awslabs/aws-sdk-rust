@@ -8,7 +8,8 @@ static FLOWRESPONSESTREAM_MEMBER_FLOWOUTPUTEVENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "flowOutputEvent",
     0,
-);
+)
+.with_sensitive();
 static FLOWRESPONSESTREAM_MEMBER_FLOWCOMPLETIONEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowResponseStream$flowCompletionEvent",
@@ -18,7 +19,8 @@ static FLOWRESPONSESTREAM_MEMBER_FLOWCOMPLETIONEVENT: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Structure,
     "flowCompletionEvent",
     1,
-);
+)
+.with_sensitive();
 static FLOWRESPONSESTREAM_MEMBER_FLOWTRACEEVENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowResponseStream$flowTraceEvent",
@@ -38,7 +40,8 @@ static FLOWRESPONSESTREAM_MEMBER_FLOWMULTITURNINPUTREQUESTEVENT: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Structure,
     "flowMultiTurnInputRequestEvent",
     3,
-);
+)
+.with_sensitive();
 static FLOWRESPONSESTREAM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowResponseStream",

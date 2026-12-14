@@ -20,7 +20,8 @@ static LISTPROJECTPROFILESINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static
     "name",
     1,
 )
-.with_http_query("name");
+.with_http_query("name")
+.with_sensitive();
 static LISTPROJECTPROFILESINPUT_MEMBER_SORT_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#ListProjectProfilesInput$sortBy",

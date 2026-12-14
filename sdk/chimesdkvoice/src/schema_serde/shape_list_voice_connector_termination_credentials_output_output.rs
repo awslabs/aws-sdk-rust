@@ -9,7 +9,8 @@ static LISTVOICECONNECTORTERMINATIONCREDENTIALSOUTPUT_MEMBER_USERNAMES_MEMBER: :
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static LISTVOICECONNECTORTERMINATIONCREDENTIALSOUTPUT_MEMBER_USERNAMES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

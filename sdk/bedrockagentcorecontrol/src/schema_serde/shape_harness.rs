@@ -235,6 +235,7 @@ static HARNESS_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Schema<'static
     "environmentVariables",
     16,
 )
+.with_sensitive()
 .with_map_members(&HARNESS_MEMBER_ENVIRONMENT_VARIABLES_KEY, &HARNESS_MEMBER_ENVIRONMENT_VARIABLES_VALUE);
 static HARNESS_MEMBER_AUTHORIZER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

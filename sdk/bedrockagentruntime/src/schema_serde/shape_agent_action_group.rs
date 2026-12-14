@@ -8,7 +8,8 @@ static AGENTACTIONGROUP_MEMBER_ACTION_GROUP_NAME: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "actionGroupName",
     0,
-);
+)
+.with_sensitive();
 static AGENTACTIONGROUP_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#AgentActionGroup$description",
@@ -18,7 +19,8 @@ static AGENTACTIONGROUP_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static AGENTACTIONGROUP_MEMBER_PARENT_ACTION_GROUP_SIGNATURE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#AgentActionGroup$parentActionGroupSignature",

@@ -10,7 +10,8 @@ static ACCOUNTDETAILS_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "WebsiteURL",
     1,
-);
+)
+.with_sensitive();
 static ACCOUNTDETAILS_MEMBER_CONTACT_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2#AccountDetails$ContactLanguage",
@@ -30,7 +31,8 @@ static ACCOUNTDETAILS_MEMBER_USE_CASE_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "UseCaseDescription",
     3,
-);
+)
+.with_sensitive();
 static ACCOUNTDETAILS_MEMBER_ADDITIONAL_CONTACT_EMAIL_ADDRESSES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -41,7 +43,8 @@ static ACCOUNTDETAILS_MEMBER_ADDITIONAL_CONTACT_EMAIL_ADDRESSES_MEMBER: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static ACCOUNTDETAILS_MEMBER_ADDITIONAL_CONTACT_EMAIL_ADDRESSES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2#AccountDetails$AdditionalContactEmailAddresses",
@@ -52,6 +55,7 @@ static ACCOUNTDETAILS_MEMBER_ADDITIONAL_CONTACT_EMAIL_ADDRESSES: ::aws_smithy_sc
     "AdditionalContactEmailAddresses",
     4,
 )
+.with_sensitive()
 .with_list_member(&ACCOUNTDETAILS_MEMBER_ADDITIONAL_CONTACT_EMAIL_ADDRESSES_MEMBER);
 static ACCOUNTDETAILS_MEMBER_REVIEW_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

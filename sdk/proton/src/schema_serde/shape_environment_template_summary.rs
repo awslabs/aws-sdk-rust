@@ -48,7 +48,8 @@ static ENVIRONMENTTEMPLATESUMMARY_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     4,
-);
+)
+.with_sensitive();
 static ENVIRONMENTTEMPLATESUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#EnvironmentTemplateSummary$description",
@@ -58,7 +59,8 @@ static ENVIRONMENTTEMPLATESUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static ENVIRONMENTTEMPLATESUMMARY_MEMBER_RECOMMENDED_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#EnvironmentTemplateSummary$recommendedVersion",

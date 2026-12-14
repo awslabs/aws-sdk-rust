@@ -68,7 +68,8 @@ static DESCRIBEPORTALOUTPUT_MEMBER_PORTAL_CONTACT_EMAIL: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "portalContactEmail",
     6,
-);
+)
+.with_sensitive();
 static DESCRIBEPORTALOUTPUT_MEMBER_PORTAL_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#DescribePortalOutput$portalStatus",
@@ -138,7 +139,8 @@ static DESCRIBEPORTALOUTPUT_MEMBER_NOTIFICATION_SENDER_EMAIL: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "notificationSenderEmail",
     13,
-);
+)
+.with_sensitive();
 static DESCRIBEPORTALOUTPUT_MEMBER_ALARMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#DescribePortalOutput$alarms",

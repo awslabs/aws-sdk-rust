@@ -29,7 +29,8 @@ static COMPONENTSTATE_MEMBER_SERVICE_SPEC: ::aws_smithy_schema::Schema<'static> 
     "serviceSpec",
     2,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static COMPONENTSTATE_MEMBER_TEMPLATE_FILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ComponentState$templateFile",
@@ -40,7 +41,8 @@ static COMPONENTSTATE_MEMBER_TEMPLATE_FILE: ::aws_smithy_schema::Schema<'static>
     "templateFile",
     3,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static COMPONENTSTATE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#ComponentState", "com.amazonaws.proton", "ComponentState"),
     ::aws_smithy_schema::ShapeType::Structure,

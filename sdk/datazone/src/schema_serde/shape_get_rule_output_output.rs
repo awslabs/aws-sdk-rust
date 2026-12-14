@@ -28,7 +28,8 @@ static GETRULEOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static GETRULEOUTPUT_MEMBER_RULE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetRuleOutput$ruleType",
@@ -98,7 +99,8 @@ static GETRULEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     9,
-);
+)
+.with_sensitive();
 static GETRULEOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetRuleOutput$createdAt",

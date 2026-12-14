@@ -128,6 +128,12 @@ impl ListHostedZonesByVPCFluentBuilder {
         self.config_override = config_override;
         self
     }
+    /// Create a paginator for this request
+    ///
+    /// Paginators are used by calling [`send().await`](crate::operation::list_hosted_zones_by_vpc::paginator::ListHostedZonesByVpcPaginator::send) which returns a [`PaginationStream`](aws_smithy_async::future::pagination_stream::PaginationStream).
+    pub fn into_paginator(self) -> crate::operation::list_hosted_zones_by_vpc::paginator::ListHostedZonesByVpcPaginator {
+        crate::operation::list_hosted_zones_by_vpc::paginator::ListHostedZonesByVpcPaginator::new(self.handle, self.inner)
+    }
     /// <p>The ID of the Amazon VPC that you want to list hosted zones for.</p>
     pub fn vpc_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.vpc_id(input.into());

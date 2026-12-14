@@ -91,6 +91,7 @@ static CREATEREMOTESOURCEACTIONOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'
     "tags",
     7,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEREMOTESOURCEACTIONOUTPUT_MEMBER_TAGS_KEY,
     &CREATEREMOTESOURCEACTIONOUTPUT_MEMBER_TAGS_VALUE,

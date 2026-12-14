@@ -4,7 +4,8 @@ static CREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "AccessToken",
     0,
-);
+)
+.with_sensitive();
 static CREDENTIALS_MEMBER_ACCESS_TOKEN_EXPIRATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#Credentials$AccessTokenExpiration",
@@ -20,7 +21,8 @@ static CREDENTIALS_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "RefreshToken",
     2,
-);
+)
+.with_sensitive();
 static CREDENTIALS_MEMBER_REFRESH_TOKEN_EXPIRATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#Credentials$RefreshTokenExpiration",

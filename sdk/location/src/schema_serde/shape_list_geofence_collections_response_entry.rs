@@ -50,7 +50,8 @@ static LISTGEOFENCECOLLECTIONSRESPONSEENTRY_MEMBER_CREATE_TIME: ::aws_smithy_sch
     "CreateTime",
     4,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTGEOFENCECOLLECTIONSRESPONSEENTRY_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListGeofenceCollectionsResponseEntry$UpdateTime",
@@ -61,7 +62,8 @@ static LISTGEOFENCECOLLECTIONSRESPONSEENTRY_MEMBER_UPDATE_TIME: ::aws_smithy_sch
     "UpdateTime",
     5,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTGEOFENCECOLLECTIONSRESPONSEENTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListGeofenceCollectionsResponseEntry",

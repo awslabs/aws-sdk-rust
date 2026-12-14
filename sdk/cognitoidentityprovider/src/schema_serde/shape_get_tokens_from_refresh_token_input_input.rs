@@ -8,7 +8,8 @@ static GETTOKENSFROMREFRESHTOKENINPUT_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "RefreshToken",
     0,
-);
+)
+.with_sensitive();
 static GETTOKENSFROMREFRESHTOKENINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetTokensFromRefreshTokenInput$ClientId",
@@ -18,7 +19,8 @@ static GETTOKENSFROMREFRESHTOKENINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static GETTOKENSFROMREFRESHTOKENINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetTokensFromRefreshTokenInput$ClientSecret",
@@ -28,7 +30,8 @@ static GETTOKENSFROMREFRESHTOKENINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     2,
-);
+)
+.with_sensitive();
 static GETTOKENSFROMREFRESHTOKENINPUT_MEMBER_DEVICE_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetTokensFromRefreshTokenInput$DeviceKey",

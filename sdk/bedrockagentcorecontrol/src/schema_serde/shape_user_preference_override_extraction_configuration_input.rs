@@ -9,7 +9,8 @@ static USERPREFERENCEOVERRIDEEXTRACTIONCONFIGURATIONINPUT_MEMBER_APPEND_TO_PROMP
         ::aws_smithy_schema::ShapeType::String,
         "appendToPrompt",
         0,
-    );
+    )
+    .with_sensitive();
 static USERPREFERENCEOVERRIDEEXTRACTIONCONFIGURATIONINPUT_MEMBER_MODEL_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

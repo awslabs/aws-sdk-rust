@@ -18,7 +18,8 @@ static OUTSIDEOPTION_MEMBER_MONTHLY_COST: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Double,
     "monthlyCost",
     1,
-);
+)
+.with_sensitive();
 static OUTSIDEOPTION_MEMBER_QUALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#OutsideOption$quality",

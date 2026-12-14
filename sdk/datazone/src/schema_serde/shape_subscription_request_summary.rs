@@ -78,7 +78,8 @@ static SUBSCRIPTIONREQUESTSUMMARY_MEMBER_REQUEST_REASON: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "requestReason",
     7,
-);
+)
+.with_sensitive();
 static SUBSCRIPTIONREQUESTSUMMARY_MEMBER_SUBSCRIBED_PRINCIPALS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#SubscribedPrincipals$member",
@@ -140,7 +141,8 @@ static SUBSCRIPTIONREQUESTSUMMARY_MEMBER_DECISION_COMMENT: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "decisionComment",
     11,
-);
+)
+.with_sensitive();
 static SUBSCRIPTIONREQUESTSUMMARY_MEMBER_EXISTING_SUBSCRIPTION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#SubscriptionRequestSummary$existingSubscriptionId",

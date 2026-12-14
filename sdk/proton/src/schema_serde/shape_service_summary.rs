@@ -14,7 +14,8 @@ static SERVICESUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static SERVICESUMMARY_MEMBER_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#ServiceSummary$arn", "com.amazonaws.proton", "ServiceSummary"),
     ::aws_smithy_schema::ShapeType::String,
@@ -62,7 +63,8 @@ static SERVICESUMMARY_MEMBER_STATUS_MESSAGE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "statusMessage",
     7,
-);
+)
+.with_sensitive();
 static SERVICESUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#ServiceSummary", "com.amazonaws.proton", "ServiceSummary"),
     ::aws_smithy_schema::ShapeType::Structure,

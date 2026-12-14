@@ -203,6 +203,8 @@ pub struct DescribeTrainingJobOutput {
     pub progress_info: ::std::option::Option<crate::types::TrainingProgressInfo>,
     /// <p>The Amazon Resource Name (ARN) of the output model package containing model weights or checkpoints.</p>
     pub output_model_package_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The detailed metrics configuration of the training job.</p>
+    pub detailed_observability_config: ::std::option::Option<crate::types::DetailedObservabilityConfig>,
     _request_id: Option<String>,
 }
 impl DescribeTrainingJobOutput {
@@ -520,6 +522,10 @@ impl DescribeTrainingJobOutput {
     pub fn output_model_package_arn(&self) -> ::std::option::Option<&str> {
         self.output_model_package_arn.as_deref()
     }
+    /// <p>The detailed metrics configuration of the training job.</p>
+    pub fn detailed_observability_config(&self) -> ::std::option::Option<&crate::types::DetailedObservabilityConfig> {
+        self.detailed_observability_config.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for DescribeTrainingJobOutput {
     fn request_id(&self) -> Option<&str> {
@@ -587,6 +593,7 @@ pub struct DescribeTrainingJobOutputBuilder {
     pub(crate) mlflow_details: ::std::option::Option<crate::types::MlflowDetails>,
     pub(crate) progress_info: ::std::option::Option<crate::types::TrainingProgressInfo>,
     pub(crate) output_model_package_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) detailed_observability_config: ::std::option::Option<crate::types::DetailedObservabilityConfig>,
     _request_id: Option<String>,
 }
 impl DescribeTrainingJobOutputBuilder {
@@ -1673,6 +1680,20 @@ impl DescribeTrainingJobOutputBuilder {
     pub fn get_output_model_package_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.output_model_package_arn
     }
+    /// <p>The detailed metrics configuration of the training job.</p>
+    pub fn detailed_observability_config(mut self, input: crate::types::DetailedObservabilityConfig) -> Self {
+        self.detailed_observability_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The detailed metrics configuration of the training job.</p>
+    pub fn set_detailed_observability_config(mut self, input: ::std::option::Option<crate::types::DetailedObservabilityConfig>) -> Self {
+        self.detailed_observability_config = input;
+        self
+    }
+    /// <p>The detailed metrics configuration of the training job.</p>
+    pub fn get_detailed_observability_config(&self) -> &::std::option::Option<crate::types::DetailedObservabilityConfig> {
+        &self.detailed_observability_config
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -1735,6 +1756,7 @@ impl DescribeTrainingJobOutputBuilder {
             mlflow_details: self.mlflow_details,
             progress_info: self.progress_info,
             output_model_package_arn: self.output_model_package_arn,
+            detailed_observability_config: self.detailed_observability_config,
             _request_id: self._request_id,
         }
     }

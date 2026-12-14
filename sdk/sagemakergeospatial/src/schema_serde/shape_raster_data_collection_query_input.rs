@@ -19,7 +19,8 @@ static RASTERDATACOLLECTIONQUERYINPUT_MEMBER_TIME_RANGE_FILTER: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::Structure,
     "TimeRangeFilter",
     1,
-);
+)
+.with_sensitive();
 static RASTERDATACOLLECTIONQUERYINPUT_MEMBER_AREA_OF_INTEREST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakergeospatial#RasterDataCollectionQueryInput$AreaOfInterest",

@@ -8,7 +8,8 @@ static KNOWLEDGEBASERETRIEVALRESULT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "content",
     0,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASERETRIEVALRESULT_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#KnowledgeBaseRetrievalResult$location",
@@ -18,7 +19,8 @@ static KNOWLEDGEBASERETRIEVALRESULT_MEMBER_LOCATION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "location",
     1,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASERETRIEVALRESULT_MEMBER_SCORE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#KnowledgeBaseRetrievalResult$score",
@@ -59,6 +61,7 @@ static KNOWLEDGEBASERETRIEVALRESULT_MEMBER_METADATA: ::aws_smithy_schema::Schema
     "metadata",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &KNOWLEDGEBASERETRIEVALRESULT_MEMBER_METADATA_KEY,
     &KNOWLEDGEBASERETRIEVALRESULT_MEMBER_METADATA_VALUE,

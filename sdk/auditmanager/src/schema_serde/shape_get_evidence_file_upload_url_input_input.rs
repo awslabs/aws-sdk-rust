@@ -9,7 +9,8 @@ static GETEVIDENCEFILEUPLOADURLINPUT_MEMBER_FILE_NAME: ::aws_smithy_schema::Sche
     "fileName",
     0,
 )
-.with_http_query("fileName");
+.with_http_query("fileName")
+.with_sensitive();
 static GETEVIDENCEFILEUPLOADURLINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#GetEvidenceFileUploadUrlInput",

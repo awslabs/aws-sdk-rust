@@ -9,7 +9,8 @@ static INVOKEENDPOINTOUTPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = 
     "Body",
     0,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEENDPOINTOUTPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerruntime.synthetic#InvokeEndpointOutput$ContentType",
@@ -42,7 +43,8 @@ static INVOKEENDPOINTOUTPUT_MEMBER_CUSTOM_ATTRIBUTES: ::aws_smithy_schema::Schem
     "CustomAttributes",
     3,
 )
-.with_http_header("X-Amzn-SageMaker-Custom-Attributes");
+.with_http_header("X-Amzn-SageMaker-Custom-Attributes")
+.with_sensitive();
 static INVOKEENDPOINTOUTPUT_MEMBER_NEW_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerruntime.synthetic#InvokeEndpointOutput$NewSessionId",

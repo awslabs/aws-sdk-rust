@@ -26,6 +26,17 @@ static REMOVETAGSFROMSTREAMINPUT_MEMBER_TAG_KEYS: ::aws_smithy_schema::Schema<'s
     1,
 )
 .with_list_member(&REMOVETAGSFROMSTREAMINPUT_MEMBER_TAG_KEYS_MEMBER);
+static REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamARN".to_string()),
+        )])),
+    )));
+    map
+});
 static REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#RemoveTagsFromStreamInput$StreamARN",
@@ -35,7 +46,19 @@ static REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "StreamARN",
     2,
-);
+)
+.with_traits(&REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ARN_TRAITS);
+static REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamId".to_string()),
+        )])),
+    )));
+    map
+});
 static REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#RemoveTagsFromStreamInput$StreamId",
@@ -45,7 +68,8 @@ static REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "StreamId",
     3,
-);
+)
+.with_traits(&REMOVETAGSFROMSTREAMINPUT_MEMBER_STREAM_ID_TRAITS);
 static REMOVETAGSFROMSTREAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#RemoveTagsFromStreamInput",

@@ -78,6 +78,7 @@ static ASSOCIATIONVERSIONINFO_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'st
     "Parameters",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &ASSOCIATIONVERSIONINFO_MEMBER_PARAMETERS_KEY,
     &ASSOCIATIONVERSIONINFO_MEMBER_PARAMETERS_VALUE,

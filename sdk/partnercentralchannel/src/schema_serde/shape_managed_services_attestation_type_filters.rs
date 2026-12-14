@@ -32,7 +32,8 @@ static MANAGEDSERVICESATTESTATIONTYPEFILTERS_MEMBER_LEGAL_ENTITY_NAMES_MEMBER: :
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static MANAGEDSERVICESATTESTATIONTYPEFILTERS_MEMBER_LEGAL_ENTITY_NAMES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

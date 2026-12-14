@@ -36,15 +36,15 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Whether a GitLab integration targets an entire group or a single project.
+/// <p>Whether a GitLab integration targets an entire group or a single project.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum GitLabTargetType {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The integration targets an entire GitLab group.</p>
     Group,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The integration targets a single GitLab project.</p>
     Project,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

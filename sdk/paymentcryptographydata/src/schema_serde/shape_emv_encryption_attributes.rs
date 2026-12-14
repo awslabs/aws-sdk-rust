@@ -18,7 +18,8 @@ static EMVENCRYPTIONATTRIBUTES_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryAccountNumber",
     1,
-);
+)
+.with_sensitive();
 static EMVENCRYPTIONATTRIBUTES_MEMBER_PAN_SEQUENCE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#EmvEncryptionAttributes$PanSequenceNumber",
@@ -38,7 +39,8 @@ static EMVENCRYPTIONATTRIBUTES_MEMBER_SESSION_DERIVATION_DATA: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "SessionDerivationData",
     3,
-);
+)
+.with_sensitive();
 static EMVENCRYPTIONATTRIBUTES_MEMBER_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#EmvEncryptionAttributes$Mode",
@@ -58,7 +60,8 @@ static EMVENCRYPTIONATTRIBUTES_MEMBER_INITIALIZATION_VECTOR: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "InitializationVector",
     5,
-);
+)
+.with_sensitive();
 static EMVENCRYPTIONATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#EmvEncryptionAttributes",

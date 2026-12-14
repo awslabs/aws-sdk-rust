@@ -138,7 +138,8 @@ static KAFKASETTINGS_MEMBER_SSL_CLIENT_KEY_PASSWORD: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "SslClientKeyPassword",
     13,
-);
+)
+.with_sensitive();
 static KAFKASETTINGS_MEMBER_SSL_CA_CERTIFICATE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#KafkaSettings$SslCaCertificateArn",
@@ -168,7 +169,8 @@ static KAFKASETTINGS_MEMBER_SASL_PASSWORD: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "SaslPassword",
     16,
-);
+)
+.with_sensitive();
 static KAFKASETTINGS_MEMBER_NO_HEX_PREFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.databasemigrationservice#KafkaSettings$NoHexPrefix",

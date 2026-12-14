@@ -8,7 +8,8 @@ static RESPONSESTREAM_MEMBER_CHUNK: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::Structure,
     "chunk",
     0,
-);
+)
+.with_sensitive();
 static RESPONSESTREAM_MEMBER_TRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ResponseStream$trace",
@@ -18,7 +19,8 @@ static RESPONSESTREAM_MEMBER_TRACE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::Structure,
     "trace",
     1,
-);
+)
+.with_sensitive();
 static RESPONSESTREAM_MEMBER_RETURNCONTROL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ResponseStream$returnControl",
@@ -28,7 +30,8 @@ static RESPONSESTREAM_MEMBER_RETURNCONTROL: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "returnControl",
     2,
-);
+)
+.with_sensitive();
 static RESPONSESTREAM_MEMBER_FILES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ResponseStream$files",

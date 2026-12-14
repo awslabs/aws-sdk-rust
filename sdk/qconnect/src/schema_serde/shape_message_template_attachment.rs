@@ -18,7 +18,8 @@ static MESSAGETEMPLATEATTACHMENT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static MESSAGETEMPLATEATTACHMENT_MEMBER_UPLOADED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#MessageTemplateAttachment$uploadedTime",
@@ -39,7 +40,8 @@ static MESSAGETEMPLATEATTACHMENT_MEMBER_URL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "url",
     3,
-);
+)
+.with_sensitive();
 static MESSAGETEMPLATEATTACHMENT_MEMBER_URL_EXPIRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#MessageTemplateAttachment$urlExpiry",

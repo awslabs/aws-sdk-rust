@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ClusterStatusReason {
-    /// <p>The reason code.</p>
+    /// <p>The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
     pub error: crate::types::ClusterStatusReasonCode,
 }
 impl ClusterStatusReason {
-    /// <p>The reason code.</p>
+    /// <p>The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
     pub fn error(&self) -> &crate::types::ClusterStatusReasonCode {
         &self.error
     }
@@ -27,18 +27,18 @@ pub struct ClusterStatusReasonBuilder {
     pub(crate) error: ::std::option::Option<crate::types::ClusterStatusReasonCode>,
 }
 impl ClusterStatusReasonBuilder {
-    /// <p>The reason code.</p>
+    /// <p>The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
     /// This field is required.
     pub fn error(mut self, input: crate::types::ClusterStatusReasonCode) -> Self {
         self.error = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The reason code.</p>
+    /// <p>The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
     pub fn set_error(mut self, input: ::std::option::Option<crate::types::ClusterStatusReasonCode>) -> Self {
         self.error = input;
         self
     }
-    /// <p>The reason code.</p>
+    /// <p>The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
     pub fn get_error(&self) -> &::std::option::Option<crate::types::ClusterStatusReasonCode> {
         &self.error
     }

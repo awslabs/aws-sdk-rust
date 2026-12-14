@@ -4,13 +4,15 @@ static INTERSECTION_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     0,
-);
+)
+.with_sensitive();
 static INTERSECTION_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Intersection$Title", "com.amazonaws.geoplaces", "Intersection"),
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     1,
-);
+)
+.with_sensitive();
 static INTERSECTION_MEMBER_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Intersection$Address", "com.amazonaws.geoplaces", "Intersection"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -29,13 +31,15 @@ static INTERSECTION_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::aw
     "Position",
     3,
 )
+.with_sensitive()
 .with_list_member(&INTERSECTION_MEMBER_POSITION_MEMBER);
 static INTERSECTION_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#Intersection$Distance", "com.amazonaws.geoplaces", "Intersection"),
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     4,
-);
+)
+.with_sensitive();
 static INTERSECTION_MEMBER_ROUTE_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#Intersection$RouteDistance",
@@ -45,7 +49,8 @@ static INTERSECTION_MEMBER_ROUTE_DISTANCE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "RouteDistance",
     5,
-);
+)
+.with_sensitive();
 static INTERSECTION_MEMBER_MAP_VIEW_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BoundingBox$member", "com.amazonaws.geoplaces", "BoundingBox"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -58,6 +63,7 @@ static INTERSECTION_MEMBER_MAP_VIEW: ::aws_smithy_schema::Schema<'static> = ::aw
     "MapView",
     6,
 )
+.with_sensitive()
 .with_list_member(&INTERSECTION_MEMBER_MAP_VIEW_MEMBER);
 static INTERSECTION_MEMBER_ACCESS_POINTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

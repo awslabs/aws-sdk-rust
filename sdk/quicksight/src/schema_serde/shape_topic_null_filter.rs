@@ -18,7 +18,8 @@ static TOPICNULLFILTER_MEMBER_CONSTANT: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Structure,
     "Constant",
     1,
-);
+)
+.with_sensitive();
 static TOPICNULLFILTER_MEMBER_INVERSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicNullFilter$Inverse",

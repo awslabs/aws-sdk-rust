@@ -8,7 +8,8 @@ static GETPHONENUMBERSETTINGSOUTPUT_MEMBER_CALLING_NAME: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "CallingName",
     0,
-);
+)
+.with_sensitive();
 static GETPHONENUMBERSETTINGSOUTPUT_MEMBER_CALLING_NAME_UPDATED_TIMESTAMP: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

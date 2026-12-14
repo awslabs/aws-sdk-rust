@@ -29,7 +29,8 @@ static FLOWTRACEDEPENDENCYEVENT_MEMBER_TRACE_ELEMENTS: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Union,
     "traceElements",
     2,
-);
+)
+.with_sensitive();
 static FLOWTRACEDEPENDENCYEVENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTraceDependencyEvent",

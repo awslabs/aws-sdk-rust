@@ -48,7 +48,8 @@ static GETASYNCINVOKEOUTPUT_MEMBER_FAILURE_MESSAGE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "failureMessage",
     4,
-);
+)
+.with_sensitive();
 static GETASYNCINVOKEOUTPUT_MEMBER_SUBMIT_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime.synthetic#GetAsyncInvokeOutput$submitTime",

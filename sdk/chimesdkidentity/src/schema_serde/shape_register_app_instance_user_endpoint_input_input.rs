@@ -10,7 +10,8 @@ static REGISTERAPPINSTANCEUSERENDPOINTINPUT_MEMBER_APP_INSTANCE_USER_ARN: ::aws_
         "AppInstanceUserArn",
         0,
     )
-    .with_http_label();
+    .with_http_label()
+    .with_sensitive();
 static REGISTERAPPINSTANCEUSERENDPOINTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#RegisterAppInstanceUserEndpointInput$Name",
@@ -20,7 +21,8 @@ static REGISTERAPPINSTANCEUSERENDPOINTINPUT_MEMBER_NAME: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static REGISTERAPPINSTANCEUSERENDPOINTINPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#RegisterAppInstanceUserEndpointInput$Type",

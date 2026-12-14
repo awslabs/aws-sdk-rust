@@ -8,7 +8,8 @@ static DESCRIBEKEYOUTPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Key",
     0,
-);
+)
+.with_sensitive();
 static DESCRIBEKEYOUTPUT_MEMBER_KEY_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeKeyOutput$KeyArn",
@@ -49,7 +50,8 @@ static DESCRIBEKEYOUTPUT_MEMBER_CREATE_TIME: ::aws_smithy_schema::Schema<'static
     "CreateTime",
     4,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DESCRIBEKEYOUTPUT_MEMBER_EXPIRE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeKeyOutput$ExpireTime",
@@ -60,7 +62,8 @@ static DESCRIBEKEYOUTPUT_MEMBER_EXPIRE_TIME: ::aws_smithy_schema::Schema<'static
     "ExpireTime",
     5,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DESCRIBEKEYOUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeKeyOutput$UpdateTime",
@@ -71,7 +74,8 @@ static DESCRIBEKEYOUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static
     "UpdateTime",
     6,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DESCRIBEKEYOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeKeyOutput$Description",

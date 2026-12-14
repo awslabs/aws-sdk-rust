@@ -18,7 +18,8 @@ static MASTERUSEROPTIONS_MEMBER_MASTER_USER_NAME: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "MasterUserName",
     1,
-);
+)
+.with_sensitive();
 static MASTERUSEROPTIONS_MEMBER_MASTER_USER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.opensearch#MasterUserOptions$MasterUserPassword",
@@ -28,7 +29,8 @@ static MASTERUSEROPTIONS_MEMBER_MASTER_USER_PASSWORD: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "MasterUserPassword",
     2,
-);
+)
+.with_sensitive();
 static MASTERUSEROPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.opensearch#MasterUserOptions",

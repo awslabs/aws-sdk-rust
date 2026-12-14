@@ -35,6 +35,7 @@ static CREATEINDEXINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     "Tags",
     1,
 )
+.with_sensitive()
 .with_map_members(&CREATEINDEXINPUT_MEMBER_TAGS_KEY, &CREATEINDEXINPUT_MEMBER_TAGS_VALUE);
 static CREATEINDEXINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

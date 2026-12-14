@@ -4,13 +4,15 @@ static SUBREGION_MEMBER_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Code",
     0,
-);
+)
+.with_sensitive();
 static SUBREGION_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#SubRegion$Name", "com.amazonaws.geoplaces", "SubRegion"),
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static SUBREGION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#SubRegion", "com.amazonaws.geoplaces", "SubRegion"),
     ::aws_smithy_schema::ShapeType::Structure,

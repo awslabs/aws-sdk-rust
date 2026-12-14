@@ -25,7 +25,8 @@ static NOTIFYRESOURCEDEPLOYMENTSTATUSCHANGEINPUT_MEMBER_OUTPUTS_MEMBER: ::aws_sm
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static NOTIFYRESOURCEDEPLOYMENTSTATUSCHANGEINPUT_MEMBER_OUTPUTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#NotifyResourceDeploymentStatusChangeInput$outputs",
@@ -57,7 +58,8 @@ static NOTIFYRESOURCEDEPLOYMENTSTATUSCHANGEINPUT_MEMBER_STATUS_MESSAGE: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "statusMessage",
         4,
-    );
+    )
+    .with_sensitive();
 static NOTIFYRESOURCEDEPLOYMENTSTATUSCHANGEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#NotifyResourceDeploymentStatusChangeInput",

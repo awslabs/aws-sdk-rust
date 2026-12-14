@@ -10,7 +10,8 @@ static ATTENDEE_MEMBER_JOIN_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "JoinToken",
     1,
-);
+)
+.with_sensitive();
 static ATTENDEE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#Attendee", "com.amazonaws.connect", "Attendee"),
     ::aws_smithy_schema::ShapeType::Structure,

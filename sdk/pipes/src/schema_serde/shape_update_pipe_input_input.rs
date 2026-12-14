@@ -19,7 +19,8 @@ static UPDATEPIPEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     1,
-);
+)
+.with_sensitive();
 static UPDATEPIPEINPUT_MEMBER_DESIRED_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes.synthetic#UpdatePipeInput$DesiredState",

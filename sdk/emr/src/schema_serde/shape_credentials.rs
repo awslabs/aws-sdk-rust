@@ -4,7 +4,8 @@ static CREDENTIALS_MEMBER_USERNAMEPASSWORD: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "UsernamePassword",
     0,
-);
+)
+.with_sensitive();
 static CREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.emr#Credentials", "com.amazonaws.emr", "Credentials"),
     ::aws_smithy_schema::ShapeType::Union,

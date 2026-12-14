@@ -80,6 +80,7 @@ static CREATEAPPLICATIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> 
     "Tags",
     5,
 )
+.with_sensitive()
 .with_map_members(&CREATEAPPLICATIONINPUT_MEMBER_TAGS_KEY, &CREATEAPPLICATIONINPUT_MEMBER_TAGS_VALUE);
 static CREATEAPPLICATIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

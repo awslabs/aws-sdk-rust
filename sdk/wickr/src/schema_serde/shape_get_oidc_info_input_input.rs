@@ -75,7 +75,8 @@ static GETOIDCINFOINPUT_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'stati
     "clientSecret",
     6,
 )
-.with_http_query("clientSecret");
+.with_http_query("clientSecret")
+.with_sensitive();
 static GETOIDCINFOINPUT_MEMBER_CODE_VERIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#GetOidcInfoInput$codeVerifier",

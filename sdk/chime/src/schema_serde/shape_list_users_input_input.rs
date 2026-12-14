@@ -20,7 +20,8 @@ static LISTUSERSINPUT_MEMBER_USER_EMAIL: ::aws_smithy_schema::Schema<'static> = 
     "UserEmail",
     1,
 )
-.with_http_query("user-email");
+.with_http_query("user-email")
+.with_sensitive();
 static LISTUSERSINPUT_MEMBER_USER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#ListUsersInput$UserType",

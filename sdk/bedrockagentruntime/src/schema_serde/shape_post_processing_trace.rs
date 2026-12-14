@@ -8,7 +8,8 @@ static POSTPROCESSINGTRACE_MEMBER_MODELINVOCATIONINPUT: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "modelInvocationInput",
     0,
-);
+)
+.with_sensitive();
 static POSTPROCESSINGTRACE_MEMBER_MODELINVOCATIONOUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#PostProcessingTrace$modelInvocationOutput",
@@ -18,7 +19,8 @@ static POSTPROCESSINGTRACE_MEMBER_MODELINVOCATIONOUTPUT: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "modelInvocationOutput",
     1,
-);
+)
+.with_sensitive();
 static POSTPROCESSINGTRACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#PostProcessingTrace",

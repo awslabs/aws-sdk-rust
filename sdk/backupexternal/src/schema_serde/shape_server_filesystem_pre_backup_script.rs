@@ -29,7 +29,8 @@ static SERVERFILESYSTEMPREBACKUPSCRIPT_MEMBER_SCRIPT_PATH: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "ScriptPath",
     2,
-);
+)
+.with_sensitive();
 static SERVERFILESYSTEMPREBACKUPSCRIPT_MEMBER_TIMEOUT_IN_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal#ServerFilesystemPreBackupScript$TimeoutInMinutes",

@@ -4,7 +4,7 @@ impl super::Client {
     ///
     /// - The fluent builder takes no input, just [`send`](crate::operation::list_collectors::builders::ListCollectorsFluentBuilder::send) it.
     /// - On success, responds with [`ListCollectorsOutput`](crate::operation::list_collectors::ListCollectorsOutput) with field(s):
-    ///   - [`items(Vec::<CollectorSummary>)`](crate::operation::list_collectors::ListCollectorsOutput::items): The Collectors owned by the authenticated caller's account. At most one result is currently returned, so no result ordering applies.
+    ///   - [`items(Vec::<CollectorSummary>)`](crate::operation::list_collectors::ListCollectorsOutput::items): <p>The items.</p>
     /// - On failure, responds with [`SdkError<ListCollectorsError>`](crate::operation::list_collectors::ListCollectorsError)
     pub fn list_collectors(&self) -> crate::operation::list_collectors::builders::ListCollectorsFluentBuilder {
         crate::operation::list_collectors::builders::ListCollectorsFluentBuilder::new(self.handle.clone())

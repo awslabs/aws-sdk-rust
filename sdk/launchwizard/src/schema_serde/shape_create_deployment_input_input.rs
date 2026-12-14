@@ -59,6 +59,7 @@ static CREATEDEPLOYMENTINPUT_MEMBER_SPECIFICATIONS: ::aws_smithy_schema::Schema<
     "specifications",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEDEPLOYMENTINPUT_MEMBER_SPECIFICATIONS_KEY,
     &CREATEDEPLOYMENTINPUT_MEMBER_SPECIFICATIONS_VALUE,

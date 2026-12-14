@@ -181,7 +181,8 @@ static STARTCHATCONTACTINPUT_MEMBER_CUSTOMER_ID: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "CustomerId",
     12,
-);
+)
+.with_sensitive();
 static STARTCHATCONTACTINPUT_MEMBER_DISCONNECT_ON_CUSTOMER_EXIT_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

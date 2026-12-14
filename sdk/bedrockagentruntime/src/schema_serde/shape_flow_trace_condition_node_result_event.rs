@@ -30,7 +30,8 @@ static FLOWTRACECONDITIONNODERESULTEVENT_MEMBER_SATISFIED_CONDITIONS_MEMBER: ::a
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static FLOWTRACECONDITIONNODERESULTEVENT_MEMBER_SATISFIED_CONDITIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FlowTraceConditionNodeResultEvent$satisfiedConditions",

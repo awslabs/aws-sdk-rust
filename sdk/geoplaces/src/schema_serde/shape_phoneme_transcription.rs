@@ -8,7 +8,8 @@ static PHONEMETRANSCRIPTION_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     0,
-);
+)
+.with_sensitive();
 static PHONEMETRANSCRIPTION_MEMBER_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PhonemeTranscription$Language",
@@ -28,7 +29,8 @@ static PHONEMETRANSCRIPTION_MEMBER_PREFERRED: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Boolean,
     "Preferred",
     2,
-);
+)
+.with_sensitive();
 static PHONEMETRANSCRIPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#PhonemeTranscription",

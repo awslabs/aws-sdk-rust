@@ -28,7 +28,8 @@ static EMAILADDRESSMETADATA_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     2,
-);
+)
+.with_sensitive();
 static EMAILADDRESSMETADATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#EmailAddressMetadata$Description",
@@ -38,7 +39,8 @@ static EMAILADDRESSMETADATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     3,
-);
+)
+.with_sensitive();
 static EMAILADDRESSMETADATA_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#EmailAddressMetadata$DisplayName",
@@ -48,7 +50,8 @@ static EMAILADDRESSMETADATA_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     4,
-);
+)
+.with_sensitive();
 static EMAILADDRESSMETADATA_MEMBER_ALIAS_CONFIGURATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#AliasConfigurationList$member",

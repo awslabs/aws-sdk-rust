@@ -8,7 +8,8 @@ static SEARCHABLESEGMENTATTRIBUTESCRITERIA_MEMBER_KEY: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "Key",
     0,
-);
+)
+.with_sensitive();
 static SEARCHABLESEGMENTATTRIBUTESCRITERIA_MEMBER_VALUES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#SearchableSegmentAttributeValueList$member",
@@ -18,7 +19,8 @@ static SEARCHABLESEGMENTATTRIBUTESCRITERIA_MEMBER_VALUES_MEMBER: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHABLESEGMENTATTRIBUTESCRITERIA_MEMBER_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#SearchableSegmentAttributesCriteria$Values",
@@ -29,6 +31,7 @@ static SEARCHABLESEGMENTATTRIBUTESCRITERIA_MEMBER_VALUES: ::aws_smithy_schema::S
     "Values",
     1,
 )
+.with_sensitive()
 .with_list_member(&SEARCHABLESEGMENTATTRIBUTESCRITERIA_MEMBER_VALUES_MEMBER);
 static SEARCHABLESEGMENTATTRIBUTESCRITERIA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -8,7 +8,8 @@ static SUGGESTRESULTITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     0,
-);
+)
+.with_sensitive();
 static SUGGESTRESULTITEM_MEMBER_SUGGEST_RESULT_ITEM_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#SuggestResultItem$SuggestResultItemType",

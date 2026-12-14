@@ -18,7 +18,8 @@ static AUTOMATEDREASONINGPOLICYTESTCASE_MEMBER_GUARD_CONTENT: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "guardContent",
     1,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYTESTCASE_MEMBER_QUERY_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyTestCase$queryContent",
@@ -28,7 +29,8 @@ static AUTOMATEDREASONINGPOLICYTESTCASE_MEMBER_QUERY_CONTENT: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "queryContent",
     2,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYTESTCASE_MEMBER_EXPECTED_AGGREGATED_FINDINGS_RESULT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

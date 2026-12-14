@@ -8,7 +8,8 @@ static NEPTUNEANALYTICSCONFIGURATION_MEMBER_GRAPH_ARN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "graphArn",
     0,
-);
+)
+.with_sensitive();
 static NEPTUNEANALYTICSCONFIGURATION_MEMBER_FIELD_MAPPING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#NeptuneAnalyticsConfiguration$fieldMapping",

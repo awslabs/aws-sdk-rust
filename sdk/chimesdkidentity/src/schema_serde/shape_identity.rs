@@ -18,7 +18,8 @@ static IDENTITY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static IDENTITY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chimesdkidentity#Identity", "com.amazonaws.chimesdkidentity", "Identity"),
     ::aws_smithy_schema::ShapeType::Structure,

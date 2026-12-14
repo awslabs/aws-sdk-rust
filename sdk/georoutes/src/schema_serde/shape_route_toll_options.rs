@@ -8,7 +8,8 @@ static ROUTETOLLOPTIONS_MEMBER_ALL_TRANSPONDERS: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Boolean,
     "AllTransponders",
     0,
-);
+)
+.with_sensitive();
 static ROUTETOLLOPTIONS_MEMBER_ALL_VIGNETTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollOptions$AllVignettes",
@@ -18,7 +19,8 @@ static ROUTETOLLOPTIONS_MEMBER_ALL_VIGNETTES: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Boolean,
     "AllVignettes",
     1,
-);
+)
+.with_sensitive();
 static ROUTETOLLOPTIONS_MEMBER_CURRENCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTollOptions$Currency",
@@ -48,7 +50,8 @@ static ROUTETOLLOPTIONS_MEMBER_VEHICLE_CATEGORY: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "VehicleCategory",
     4,
-);
+)
+.with_sensitive();
 static ROUTETOLLOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteTollOptions", "com.amazonaws.georoutes", "RouteTollOptions"),
     ::aws_smithy_schema::ShapeType::Structure,

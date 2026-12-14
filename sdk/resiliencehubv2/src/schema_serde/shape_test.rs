@@ -15,17 +15,27 @@ static TEST_MEMBER_TEST_TEMPLATE_ARN: ::aws_smithy_schema::Schema<'static> = ::a
     "testTemplateArn",
     1,
 );
+static TEST_MEMBER_TEST_TEMPLATE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#Test$testTemplateVersion",
+        "com.amazonaws.resiliencehubv2",
+        "Test",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testTemplateVersion",
+    2,
+);
 static TEST_MEMBER_SERVICE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test$serviceArn", "com.amazonaws.resiliencehubv2", "Test"),
     ::aws_smithy_schema::ShapeType::String,
     "serviceArn",
-    2,
+    3,
 );
 static TEST_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test$name", "com.amazonaws.resiliencehubv2", "Test"),
     ::aws_smithy_schema::ShapeType::String,
     "name",
-    3,
+    4,
 );
 static TEST_MEMBER_ACTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -41,7 +51,7 @@ static TEST_MEMBER_ACTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test$actions", "com.amazonaws.resiliencehubv2", "Test"),
     ::aws_smithy_schema::ShapeType::List,
     "actions",
-    4,
+    5,
 )
 .with_list_member(&TEST_MEMBER_ACTIONS_MEMBER);
 static TEST_MEMBER_LOGGING_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -52,7 +62,7 @@ static TEST_MEMBER_LOGGING_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "loggingConfiguration",
-    5,
+    6,
 );
 static TEST_MEMBER_STOP_CONDITIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -72,14 +82,14 @@ static TEST_MEMBER_STOP_CONDITIONS: ::aws_smithy_schema::Schema<'static> = ::aws
     ),
     ::aws_smithy_schema::ShapeType::List,
     "stopConditions",
-    6,
+    7,
 )
 .with_list_member(&TEST_MEMBER_STOP_CONDITIONS_MEMBER);
 static TEST_MEMBER_ROLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test$roleName", "com.amazonaws.resiliencehubv2", "Test"),
     ::aws_smithy_schema::ShapeType::String,
     "roleName",
-    7,
+    8,
 );
 static TEST_MEMBER_PARAMETERS_VALUE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -116,9 +126,35 @@ static TEST_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test$parameters", "com.amazonaws.resiliencehubv2", "Test"),
     ::aws_smithy_schema::ShapeType::Map,
     "parameters",
-    8,
+    9,
 )
 .with_map_members(&TEST_MEMBER_PARAMETERS_KEY, &TEST_MEMBER_PARAMETERS_VALUE);
+static TEST_MEMBER_EVALUATION_CRITERIA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#Test$evaluationCriteria",
+        "com.amazonaws.resiliencehubv2",
+        "Test",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "evaluationCriteria",
+    10,
+);
+static TEST_MEMBER_TEST_BOUNDARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test$testBoundary", "com.amazonaws.resiliencehubv2", "Test"),
+    ::aws_smithy_schema::ShapeType::String,
+    "testBoundary",
+    11,
+);
+static TEST_MEMBER_MAX_DURATION_IN_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#Test$maxDurationInMinutes",
+        "com.amazonaws.resiliencehubv2",
+        "Test",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "maxDurationInMinutes",
+    12,
+);
 static TEST_MEMBER_TOTAL_TEST_RUNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2#Test$totalTestRuns",
@@ -127,7 +163,7 @@ static TEST_MEMBER_TOTAL_TEST_RUNS: ::aws_smithy_schema::Schema<'static> = ::aws
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "totalTestRuns",
-    9,
+    13,
 );
 static TEST_MEMBER_SUCCESSFUL_TEST_RUNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -137,13 +173,13 @@ static TEST_MEMBER_SUCCESSFUL_TEST_RUNS: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "successfulTestRuns",
-    10,
+    14,
 );
 static TEST_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test$creationTime", "com.amazonaws.resiliencehubv2", "Test"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "creationTime",
-    11,
+    15,
 );
 static TEST_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#Test", "com.amazonaws.resiliencehubv2", "Test"),
@@ -151,6 +187,7 @@ static TEST_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::
     &[
         &TEST_MEMBER_TEST_ID,
         &TEST_MEMBER_TEST_TEMPLATE_ARN,
+        &TEST_MEMBER_TEST_TEMPLATE_VERSION,
         &TEST_MEMBER_SERVICE_ARN,
         &TEST_MEMBER_NAME,
         &TEST_MEMBER_ACTIONS,
@@ -158,6 +195,9 @@ static TEST_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::
         &TEST_MEMBER_STOP_CONDITIONS,
         &TEST_MEMBER_ROLE_NAME,
         &TEST_MEMBER_PARAMETERS,
+        &TEST_MEMBER_EVALUATION_CRITERIA,
+        &TEST_MEMBER_TEST_BOUNDARY,
+        &TEST_MEMBER_MAX_DURATION_IN_MINUTES,
         &TEST_MEMBER_TOTAL_TEST_RUNS,
         &TEST_MEMBER_SUCCESSFUL_TEST_RUNS,
         &TEST_MEMBER_CREATION_TIME,
@@ -184,6 +224,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Test {
         {
             let val = &self.test_template_arn;
             ser.write_string(&TEST_MEMBER_TEST_TEMPLATE_ARN, val)?;
+        }
+        if let Some(ref val) = self.test_template_version {
+            ser.write_string(&TEST_MEMBER_TEST_TEMPLATE_VERSION, val)?;
         }
         {
             let val = &self.service_arn;
@@ -236,6 +279,15 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Test {
                 Ok(())
             })?;
         }
+        if let Some(ref val) = self.evaluation_criteria {
+            ser.write_string(&TEST_MEMBER_EVALUATION_CRITERIA, val.as_str())?;
+        }
+        if let Some(ref val) = self.test_boundary {
+            ser.write_string(&TEST_MEMBER_TEST_BOUNDARY, val.as_str())?;
+        }
+        if let Some(ref val) = self.max_duration_in_minutes {
+            ser.write_integer(&TEST_MEMBER_MAX_DURATION_IN_MINUTES, *val)?;
+        }
         {
             let val = &self.total_test_runs;
             ser.write_integer(&TEST_MEMBER_TOTAL_TEST_RUNS, *val)?;
@@ -272,12 +324,19 @@ impl crate::types::builders::TestBuilder {
                     self.test_template_arn = Some(deser.read_string(member)?);
                 }
                 Some(2) => {
-                    self.service_arn = Some(deser.read_string(member)?);
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.test_template_version = Some(deser.read_string(member)?);
+                    }
                 }
                 Some(3) => {
-                    self.name = Some(deser.read_string(member)?);
+                    self.service_arn = Some(deser.read_string(member)?);
                 }
                 Some(4) => {
+                    self.name = Some(deser.read_string(member)?);
+                }
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -291,14 +350,14 @@ impl crate::types::builders::TestBuilder {
                         });
                     }
                 }
-                Some(5) => {
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.logging_configuration = Some(crate::types::LoggingConfiguration::deserialize(deser)?);
                     }
                 }
-                Some(6) => {
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -312,14 +371,14 @@ impl crate::types::builders::TestBuilder {
                         });
                     }
                 }
-                Some(7) => {
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.role_name = Some(deser.read_string(member)?);
                     }
                 }
-                Some(8) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -340,13 +399,34 @@ impl crate::types::builders::TestBuilder {
                         });
                     }
                 }
-                Some(9) => {
-                    self.total_test_runs = Some(deser.read_integer(member)?);
-                }
                 Some(10) => {
-                    self.successful_test_runs = Some(deser.read_integer(member)?);
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.evaluation_criteria = Some(crate::types::TestEvaluationCriteria::from(deser.read_string(member)?.as_str()));
+                    }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.test_boundary = Some(crate::types::TestBoundary::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.max_duration_in_minutes = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(13) => {
+                    self.total_test_runs = Some(deser.read_integer(member)?);
+                }
+                Some(14) => {
+                    self.successful_test_runs = Some(deser.read_integer(member)?);
+                }
+                Some(15) => {
                     self.creation_time = Some(deser.read_timestamp(member)?);
                 }
                 _ => {}

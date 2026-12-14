@@ -5,7 +5,8 @@ static PIPEENRICHMENTHTTPPARAMETERS_MEMBER_PATH_PARAMETER_VALUES_MEMBER: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static PIPEENRICHMENTHTTPPARAMETERS_MEMBER_PATH_PARAMETER_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeEnrichmentHttpParameters$PathParameterValues",
@@ -36,7 +37,8 @@ static PIPEENRICHMENTHTTPPARAMETERS_MEMBER_HEADER_PARAMETERS_VALUE: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static PIPEENRICHMENTHTTPPARAMETERS_MEMBER_HEADER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeEnrichmentHttpParameters$HeaderParameters",
@@ -72,7 +74,8 @@ static PIPEENRICHMENTHTTPPARAMETERS_MEMBER_QUERY_STRING_PARAMETERS_VALUE: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static PIPEENRICHMENTHTTPPARAMETERS_MEMBER_QUERY_STRING_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeEnrichmentHttpParameters$QueryStringParameters",

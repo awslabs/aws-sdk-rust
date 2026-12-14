@@ -8,7 +8,8 @@ static MEMORYSTRATEGYCONFIGURATION_MEMBER_EXTRACTION_PROMPT: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "extractionPrompt",
     0,
-);
+)
+.with_sensitive();
 static MEMORYSTRATEGYCONFIGURATION_MEMBER_EXTRACT_EVERY_N_MESSAGES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.opensearchmemory#MemoryStrategyConfiguration$extractEveryNMessages",

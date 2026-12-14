@@ -8,7 +8,8 @@ static CROSSREFERENCE_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Source",
     0,
-);
+)
+.with_sensitive();
 static CROSSREFERENCE_MEMBER_SOURCE_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#CrossReference$SourcePlaceId",
@@ -18,7 +19,8 @@ static CROSSREFERENCE_MEMBER_SOURCE_PLACE_ID: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "SourcePlaceId",
     1,
-);
+)
+.with_sensitive();
 static CROSSREFERENCE_MEMBER_SOURCE_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#CategoryList$member", "com.amazonaws.geoplaces", "CategoryList"),
     ::aws_smithy_schema::ShapeType::Structure,

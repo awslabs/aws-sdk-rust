@@ -8,7 +8,8 @@ static SAMPLEOPERATIONRESULT_MEMBER_SAMPLE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Structure,
     "sample",
     0,
-);
+)
+.with_sensitive();
 static SAMPLEOPERATIONRESULT_MEMBER_COMPUTELOGPROBS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakertrainingsessionruntime#SampleOperationResult$computeLogprobs",

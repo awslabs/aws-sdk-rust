@@ -8,7 +8,8 @@ static EXPECTEDCUSTOMERSPEND_MEMBER_AMOUNT: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Amount",
     0,
-);
+)
+.with_sensitive();
 static EXPECTEDCUSTOMERSPEND_MEMBER_CURRENCY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#ExpectedCustomerSpend$CurrencyCode",
@@ -18,7 +19,8 @@ static EXPECTEDCUSTOMERSPEND_MEMBER_CURRENCY_CODE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "CurrencyCode",
     1,
-);
+)
+.with_sensitive();
 static EXPECTEDCUSTOMERSPEND_MEMBER_FREQUENCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#ExpectedCustomerSpend$Frequency",

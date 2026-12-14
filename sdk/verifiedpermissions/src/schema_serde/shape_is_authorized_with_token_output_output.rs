@@ -39,7 +39,8 @@ static ISAUTHORIZEDWITHTOKENOUTPUT_MEMBER_ERRORS_MEMBER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ISAUTHORIZEDWITHTOKENOUTPUT_MEMBER_ERRORS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#IsAuthorizedWithTokenOutput$errors",

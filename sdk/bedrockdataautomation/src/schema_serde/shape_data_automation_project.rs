@@ -40,7 +40,8 @@ static DATAAUTOMATIONPROJECT_MEMBER_PROJECT_NAME: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "projectName",
     3,
-);
+)
+.with_sensitive();
 static DATAAUTOMATIONPROJECT_MEMBER_PROJECT_STAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation#DataAutomationProject$projectStage",
@@ -70,7 +71,8 @@ static DATAAUTOMATIONPROJECT_MEMBER_PROJECT_DESCRIPTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "projectDescription",
     6,
-);
+)
+.with_sensitive();
 static DATAAUTOMATIONPROJECT_MEMBER_STANDARD_OUTPUT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation#DataAutomationProject$standardOutputConfiguration",

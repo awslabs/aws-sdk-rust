@@ -4,7 +4,8 @@ static S3FILE_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static S3FILE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#S3File", "com.amazonaws.datazone", "S3File"),
     ::aws_smithy_schema::ShapeType::Structure,

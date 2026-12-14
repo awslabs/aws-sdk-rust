@@ -42,6 +42,7 @@ static RENDERMESSAGETEMPLATEOUTPUT_MEMBER_ATTRIBUTES_NOT_INTERPOLATED: ::aws_smi
         "attributesNotInterpolated",
         2,
     )
+    .with_sensitive()
     .with_list_member(&RENDERMESSAGETEMPLATEOUTPUT_MEMBER_ATTRIBUTES_NOT_INTERPOLATED_MEMBER);
 static RENDERMESSAGETEMPLATEOUTPUT_MEMBER_ATTACHMENTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

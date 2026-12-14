@@ -10,7 +10,8 @@ static LISTAPPINSTANCEUSERENDPOINTSINPUT_MEMBER_APP_INSTANCE_USER_ARN: ::aws_smi
         "AppInstanceUserArn",
         0,
     )
-    .with_http_label();
+    .with_http_label()
+    .with_sensitive();
 static LISTAPPINSTANCEUSERENDPOINTSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#ListAppInstanceUserEndpointsInput$MaxResults",
@@ -32,7 +33,8 @@ static LISTAPPINSTANCEUSERENDPOINTSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema:
     "NextToken",
     2,
 )
-.with_http_query("next-token");
+.with_http_query("next-token")
+.with_sensitive();
 static LISTAPPINSTANCEUSERENDPOINTSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#ListAppInstanceUserEndpointsInput",

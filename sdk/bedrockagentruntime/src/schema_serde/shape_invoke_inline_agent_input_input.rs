@@ -28,7 +28,8 @@ static INVOKEINLINEAGENTINPUT_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "instruction",
     2,
-);
+)
+.with_sensitive();
 static INVOKEINLINEAGENTINPUT_MEMBER_IDLE_SESSION_TTL_IN_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#InvokeInlineAgentInput$idleSessionTTLInSeconds",
@@ -100,7 +101,8 @@ static INVOKEINLINEAGENTINPUT_MEMBER_PROMPT_OVERRIDE_CONFIGURATION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Structure,
     "promptOverrideConfiguration",
     7,
-);
+)
+.with_sensitive();
 static INVOKEINLINEAGENTINPUT_MEMBER_AGENT_COLLABORATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#InvokeInlineAgentInput$agentCollaboration",
@@ -142,7 +144,8 @@ static INVOKEINLINEAGENTINPUT_MEMBER_AGENT_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "agentName",
     10,
-);
+)
+.with_sensitive();
 static INVOKEINLINEAGENTINPUT_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#InvokeInlineAgentInput$sessionId",
@@ -183,7 +186,8 @@ static INVOKEINLINEAGENTINPUT_MEMBER_INPUT_TEXT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "inputText",
     14,
-);
+)
+.with_sensitive();
 static INVOKEINLINEAGENTINPUT_MEMBER_STREAMING_CONFIGURATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#InvokeInlineAgentInput$streamingConfigurations",

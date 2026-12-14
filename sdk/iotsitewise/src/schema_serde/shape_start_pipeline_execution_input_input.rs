@@ -31,7 +31,8 @@ static STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_ENVIRONMENT_VARIABLE_OVERRID
         ::aws_smithy_schema::ShapeType::Structure,
         "executionEnvironmentVariableOverrides",
         2,
-    );
+    )
+    .with_sensitive();
 static STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_MOUNT_OVERRIDES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#StartPipelineExecutionInput$executionMountOverrides",

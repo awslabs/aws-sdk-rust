@@ -28,7 +28,8 @@ static APIINVOCATIONINPUT_MEMBER_API_PATH: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "apiPath",
     2,
-);
+)
+.with_sensitive();
 static APIINVOCATIONINPUT_MEMBER_PARAMETERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ApiParameters$member",
@@ -89,7 +90,8 @@ static APIINVOCATIONINPUT_MEMBER_COLLABORATOR_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "collaboratorName",
     7,
-);
+)
+.with_sensitive();
 static APIINVOCATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ApiInvocationInput",

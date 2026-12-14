@@ -68,7 +68,8 @@ static OBSERVATION_MEMBER_REPROMPT_RESPONSE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "repromptResponse",
     6,
-);
+)
+.with_sensitive();
 static OBSERVATION_MEMBER_CODE_INTERPRETER_INVOCATION_OUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Observation$codeInterpreterInvocationOutput",

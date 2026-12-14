@@ -18,7 +18,8 @@ static HARNESSREASONINGCONTENTBLOCKDELTA_MEMBER_REDACTEDCONTENT: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Blob,
     "redactedContent",
     1,
-);
+)
+.with_sensitive();
 static HARNESSREASONINGCONTENTBLOCKDELTA_MEMBER_SIGNATURE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HarnessReasoningContentBlockDelta$signature",

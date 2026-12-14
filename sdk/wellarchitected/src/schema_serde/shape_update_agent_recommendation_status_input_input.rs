@@ -30,7 +30,8 @@ static UPDATEAGENTRECOMMENDATIONSTATUSINPUT_MEMBER_UPDATE_REASON: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "updateReason",
     2,
-);
+)
+.with_sensitive();
 static UPDATEAGENTRECOMMENDATIONSTATUSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#UpdateAgentRecommendationStatusInput",

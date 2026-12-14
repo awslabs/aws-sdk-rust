@@ -83,7 +83,8 @@ static STARTDEVICEDISCOVERYINPUT_MEMBER_AUTHENTICATION_MATERIAL: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "AuthenticationMaterial",
     5,
-);
+)
+.with_sensitive();
 static STARTDEVICEDISCOVERYINPUT_MEMBER_AUTHENTICATION_MATERIAL_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#StartDeviceDiscoveryInput$AuthenticationMaterialType",
@@ -134,6 +135,7 @@ static STARTDEVICEDISCOVERYINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'stati
     "Tags",
     8,
 )
+.with_sensitive()
 .with_map_members(&STARTDEVICEDISCOVERYINPUT_MEMBER_TAGS_KEY, &STARTDEVICEDISCOVERYINPUT_MEMBER_TAGS_VALUE);
 static STARTDEVICEDISCOVERYINPUT_MEMBER_CONNECTOR_DEVICE_ID_LIST_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -145,7 +147,8 @@ static STARTDEVICEDISCOVERYINPUT_MEMBER_CONNECTOR_DEVICE_ID_LIST_MEMBER: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static STARTDEVICEDISCOVERYINPUT_MEMBER_CONNECTOR_DEVICE_ID_LIST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#StartDeviceDiscoveryInput$ConnectorDeviceIdList",

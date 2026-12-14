@@ -28,7 +28,8 @@ static GETSPACEOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static GETSPACEOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace.synthetic#GetSpaceOutput$status",
@@ -88,7 +89,8 @@ static GETSPACEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "description",
     8,
-);
+)
+.with_sensitive();
 static GETSPACEOUTPUT_MEMBER_VANITY_DOMAIN_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.repostspace.synthetic#GetSpaceOutput$vanityDomainStatus",

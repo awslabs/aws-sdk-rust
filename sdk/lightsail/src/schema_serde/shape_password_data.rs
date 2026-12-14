@@ -8,7 +8,8 @@ static PASSWORDDATA_MEMBER_CIPHERTEXT: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "ciphertext",
     0,
-);
+)
+.with_sensitive();
 static PASSWORDDATA_MEMBER_KEY_PAIR_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail#PasswordData$keyPairName",

@@ -3,12 +3,18 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListTestTemplatesInput {
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub source: ::std::option::Option<crate::types::TestTemplateSource>,
     /// <p>Pagination page size.</p>
     pub max_results: ::std::option::Option<i32>,
     /// <p>Pagination token.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListTestTemplatesInput {
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub fn source(&self) -> ::std::option::Option<&crate::types::TestTemplateSource> {
+        self.source.as_ref()
+    }
     /// <p>Pagination page size.</p>
     pub fn max_results(&self) -> ::std::option::Option<i32> {
         self.max_results
@@ -29,10 +35,25 @@ impl ListTestTemplatesInput {
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 #[non_exhaustive]
 pub struct ListTestTemplatesInputBuilder {
+    pub(crate) source: ::std::option::Option<crate::types::TestTemplateSource>,
     pub(crate) max_results: ::std::option::Option<i32>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListTestTemplatesInputBuilder {
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub fn source(mut self, input: crate::types::TestTemplateSource) -> Self {
+        self.source = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub fn set_source(mut self, input: ::std::option::Option<crate::types::TestTemplateSource>) -> Self {
+        self.source = input;
+        self
+    }
+    /// <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+    pub fn get_source(&self) -> &::std::option::Option<crate::types::TestTemplateSource> {
+        &self.source
+    }
     /// <p>Pagination page size.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.max_results = ::std::option::Option::Some(input);
@@ -66,6 +87,7 @@ impl ListTestTemplatesInputBuilder {
         self,
     ) -> ::std::result::Result<crate::operation::list_test_templates::ListTestTemplatesInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::list_test_templates::ListTestTemplatesInput {
+            source: self.source,
             max_results: self.max_results,
             next_token: self.next_token,
         })

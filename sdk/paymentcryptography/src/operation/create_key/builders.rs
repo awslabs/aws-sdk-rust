@@ -28,6 +28,19 @@ impl crate::operation::create_key::builders::CreateKeyInputBuilder {
 /// <p>For information about valid combinations of key attributes, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding key attributes</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. The mutable data contained within a key includes usage timestamp and key deletion timestamp and can be modified after creation.</p>
 /// <p>You can use the <code>CreateKey</code> operation to generate an ECC (Elliptic Curve Cryptography) key pair used for establishing an ECDH (Elliptic Curve Diffie-Hellman) key agreement between two parties. In the ECDH key agreement process, both parties generate their own ECC key pair with key usage K3 and exchange the public keys. Each party then use their private key, the received public key from the other party, and the key derivation parameters including key derivation function, hash algorithm, derivation data, and key algorithm to derive a shared key.</p>
 /// <p>To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys should not be used for multiple purposes, such as a <code>TR31_P0_PIN_ENCRYPTION_KEY</code> and <code>TR31_K1_KEY_BLOCK_PROTECTION_KEY</code>. When creating ECC key pairs in Amazon Web Services Payment Cryptography you can optionally set the <code>DeriveKeyUsage</code> parameter, which defines the key usage bound to the symmetric key that will be derived using the ECC key pair.</p>
+/// <p>You can use the <code>CreateKey</code> operation to generate a <code>TR31_11_ZKA_MASTER_KEY</code> key used for session key derivation.</p>
+/// <p>Set the following parameters:</p>
+/// <ul>
+/// <li>
+/// <p><code>KeyClass</code>: <code>SYMMETRIC_KEY</code></p></li>
+/// <li>
+/// <p><code>KeyAlgorithm</code>: <code>TDES_2KEY</code></p></li>
+/// <li>
+/// <p><code>KeyModesOfUse</code>: <code>DeriveKey</code></p></li>
+/// <li>
+/// <p><code>KeyUsage</code>: <code>TR31_11_ZKA_MASTER_KEY</code></p></li>
+/// </ul>
+/// <p><code>TDES_2KEY</code> is the only key algorithm allowed, and <code>DeriveKey</code> is the only key mode of use allowed, for this key usage.</p>
 /// <p><b>Cross-account use</b>: This operation can't be used across different Amazon Web Services accounts.</p>
 /// <p><b>Related operations:</b></p>
 /// <ul>

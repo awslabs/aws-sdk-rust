@@ -46,7 +46,8 @@ static RESOURCE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     7,
-);
+)
+.with_sensitive();
 static RESOURCE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workmail#Resource", "com.amazonaws.workmail", "Resource"),
     ::aws_smithy_schema::ShapeType::Structure,

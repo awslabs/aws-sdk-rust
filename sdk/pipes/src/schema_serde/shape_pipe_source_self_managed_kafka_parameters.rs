@@ -8,7 +8,8 @@ static PIPESOURCESELFMANAGEDKAFKAPARAMETERS_MEMBER_TOPIC_NAME: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "TopicName",
     0,
-);
+)
+.with_sensitive();
 static PIPESOURCESELFMANAGEDKAFKAPARAMETERS_MEMBER_STARTING_POSITION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeSourceSelfManagedKafkaParameters$StartingPosition",
@@ -29,7 +30,8 @@ static PIPESOURCESELFMANAGEDKAFKAPARAMETERS_MEMBER_ADDITIONAL_BOOTSTRAP_SERVERS_
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static PIPESOURCESELFMANAGEDKAFKAPARAMETERS_MEMBER_ADDITIONAL_BOOTSTRAP_SERVERS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -72,7 +74,8 @@ static PIPESOURCESELFMANAGEDKAFKAPARAMETERS_MEMBER_CONSUMER_GROUP_ID: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "ConsumerGroupID",
     5,
-);
+)
+.with_sensitive();
 static PIPESOURCESELFMANAGEDKAFKAPARAMETERS_MEMBER_CREDENTIALS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeSourceSelfManagedKafkaParameters$Credentials",

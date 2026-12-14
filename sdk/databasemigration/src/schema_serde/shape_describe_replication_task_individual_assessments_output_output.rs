@@ -23,15 +23,15 @@ static DESCRIBEREPLICATIONTASKINDIVIDUALASSESSMENTSOUTPUT_MEMBER_REPLICATION_TAS
     0,
 );
 static DESCRIBEREPLICATIONTASKINDIVIDUALASSESSMENTSOUTPUT_MEMBER_REPLICATION_TASK_INDIVIDUAL_ASSESSMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-                            ::aws_smithy_schema::ShapeId::from_parts(
-                                "com.amazonaws.databasemigrationservice.synthetic#DescribeReplicationTaskIndividualAssessmentsOutput$ReplicationTaskIndividualAssessments",
-                                "com.amazonaws.databasemigrationservice.synthetic",
-                                "DescribeReplicationTaskIndividualAssessmentsOutput",
-                            ),
-                            ::aws_smithy_schema::ShapeType::List,
-                            "ReplicationTaskIndividualAssessments",
-                            1,
-                        )
+                ::aws_smithy_schema::ShapeId::from_parts(
+                    "com.amazonaws.databasemigrationservice.synthetic#DescribeReplicationTaskIndividualAssessmentsOutput$ReplicationTaskIndividualAssessments",
+                    "com.amazonaws.databasemigrationservice.synthetic",
+                    "DescribeReplicationTaskIndividualAssessmentsOutput",
+                ),
+                ::aws_smithy_schema::ShapeType::List,
+                "ReplicationTaskIndividualAssessments",
+                1,
+            )
     .with_list_member(&DESCRIBEREPLICATIONTASKINDIVIDUALASSESSMENTSOUTPUT_MEMBER_REPLICATION_TASK_INDIVIDUAL_ASSESSMENTS_MEMBER);
 static DESCRIBEREPLICATIONTASKINDIVIDUALASSESSMENTSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

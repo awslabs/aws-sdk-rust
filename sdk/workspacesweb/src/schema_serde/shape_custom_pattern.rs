@@ -8,7 +8,8 @@ static CUSTOMPATTERN_MEMBER_PATTERN_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "patternName",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMPATTERN_MEMBER_PATTERN_REGEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#CustomPattern$patternRegex",
@@ -18,7 +19,8 @@ static CUSTOMPATTERN_MEMBER_PATTERN_REGEX: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "patternRegex",
     1,
-);
+)
+.with_sensitive();
 static CUSTOMPATTERN_MEMBER_PATTERN_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#CustomPattern$patternDescription",
@@ -28,7 +30,8 @@ static CUSTOMPATTERN_MEMBER_PATTERN_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "patternDescription",
     2,
-);
+)
+.with_sensitive();
 static CUSTOMPATTERN_MEMBER_KEYWORD_REGEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#CustomPattern$keywordRegex",
@@ -38,7 +41,8 @@ static CUSTOMPATTERN_MEMBER_KEYWORD_REGEX: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "keywordRegex",
     3,
-);
+)
+.with_sensitive();
 static CUSTOMPATTERN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#CustomPattern",

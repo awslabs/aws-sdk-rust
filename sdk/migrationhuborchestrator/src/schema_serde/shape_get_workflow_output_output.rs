@@ -210,6 +210,7 @@ static GETWORKFLOWOUTPUT_MEMBER_WORKFLOW_INPUTS: ::aws_smithy_schema::Schema<'st
     "workflowInputs",
     17,
 )
+.with_sensitive()
 .with_map_members(
     &GETWORKFLOWOUTPUT_MEMBER_WORKFLOW_INPUTS_KEY,
     &GETWORKFLOWOUTPUT_MEMBER_WORKFLOW_INPUTS_VALUE,

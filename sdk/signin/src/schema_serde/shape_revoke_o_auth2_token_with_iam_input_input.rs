@@ -9,7 +9,8 @@ static REVOKEOAUTH2TOKENWITHIAMINPUT_MEMBER_TOKEN: ::aws_smithy_schema::Schema<'
     "token",
     0,
 )
-.with_json_name("token");
+.with_json_name("token")
+.with_sensitive();
 static REVOKEOAUTH2TOKENWITHIAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.signin.synthetic#RevokeOAuth2TokenWithIAMInput",

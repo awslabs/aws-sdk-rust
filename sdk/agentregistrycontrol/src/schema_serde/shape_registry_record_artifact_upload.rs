@@ -8,7 +8,8 @@ static REGISTRYRECORDARTIFACTUPLOAD_MEMBER_CONTENT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Blob,
     "content",
     0,
-);
+)
+.with_sensitive();
 static REGISTRYRECORDARTIFACTUPLOAD_MEMBER_SHA256: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#RegistryRecordArtifactUpload$sha256",

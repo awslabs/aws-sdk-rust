@@ -8,7 +8,8 @@ static USPSZIPPLUS4_MEMBER_RECORD_TYPE_CODE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "RecordTypeCode",
     0,
-);
+)
+.with_sensitive();
 static USPSZIPPLUS4_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#UspsZipPlus4", "com.amazonaws.geoplaces", "UspsZipPlus4"),
     ::aws_smithy_schema::ShapeType::Structure,

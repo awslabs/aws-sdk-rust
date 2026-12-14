@@ -59,7 +59,8 @@ static CREATEVIEWINPUT_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Structure,
     "Filters",
     4,
-);
+)
+.with_sensitive();
 static CREATEVIEWINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resourceexplorer2#TagMap$key", "com.amazonaws.resourceexplorer2", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,
@@ -86,6 +87,7 @@ static CREATEVIEWINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws
     "Tags",
     5,
 )
+.with_sensitive()
 .with_map_members(&CREATEVIEWINPUT_MEMBER_TAGS_KEY, &CREATEVIEWINPUT_MEMBER_TAGS_VALUE);
 static CREATEVIEWINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -18,7 +18,8 @@ static LISTCHANNELMESSAGESOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "NextToken",
     1,
-);
+)
+.with_sensitive();
 static LISTCHANNELMESSAGESOUTPUT_MEMBER_CHANNEL_MESSAGES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#ChannelMessageSummaryList$member",

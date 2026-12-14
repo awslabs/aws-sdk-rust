@@ -8,7 +8,8 @@ static CALCULATEROUTETRUCKMODEOPTIONS_MEMBER_AVOID_FERRIES: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Boolean,
     "AvoidFerries",
     0,
-);
+)
+.with_sensitive();
 static CALCULATEROUTETRUCKMODEOPTIONS_MEMBER_AVOID_TOLLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#CalculateRouteTruckModeOptions$AvoidTolls",
@@ -18,7 +19,8 @@ static CALCULATEROUTETRUCKMODEOPTIONS_MEMBER_AVOID_TOLLS: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Boolean,
     "AvoidTolls",
     1,
-);
+)
+.with_sensitive();
 static CALCULATEROUTETRUCKMODEOPTIONS_MEMBER_DIMENSIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#CalculateRouteTruckModeOptions$Dimensions",

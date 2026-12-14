@@ -41,7 +41,8 @@ static ENVIRONMENTCONFIGURATIONUSERPARAMETER_MEMBER_ENVIRONMENT_CONFIGURATION_NA
         ::aws_smithy_schema::ShapeType::String,
         "environmentConfigurationName",
         3,
-    );
+    )
+    .with_sensitive();
 static ENVIRONMENTCONFIGURATIONUSERPARAMETER_MEMBER_ENVIRONMENT_PARAMETERS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

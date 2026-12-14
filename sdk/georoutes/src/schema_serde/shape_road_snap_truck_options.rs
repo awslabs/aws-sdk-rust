@@ -8,7 +8,8 @@ static ROADSNAPTRUCKOPTIONS_MEMBER_GROSS_WEIGHT: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Long,
     "GrossWeight",
     0,
-);
+)
+.with_sensitive();
 static ROADSNAPTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapHazardousCargoTypeList$member",
@@ -18,7 +19,8 @@ static ROADSNAPTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROADSNAPTRUCKOPTIONS_MEMBER_HAZARDOUS_CARGOS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTruckOptions$HazardousCargos",
@@ -39,7 +41,8 @@ static ROADSNAPTRUCKOPTIONS_MEMBER_HEIGHT: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "Height",
     2,
-);
+)
+.with_sensitive();
 static ROADSNAPTRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTruckOptions$Length",
@@ -49,7 +52,8 @@ static ROADSNAPTRUCKOPTIONS_MEMBER_LENGTH: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::Long,
     "Length",
     3,
-);
+)
+.with_sensitive();
 static ROADSNAPTRUCKOPTIONS_MEMBER_TRAILER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTruckOptions$Trailer",
@@ -69,7 +73,8 @@ static ROADSNAPTRUCKOPTIONS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "TunnelRestrictionCode",
     5,
-);
+)
+.with_sensitive();
 static ROADSNAPTRUCKOPTIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTruckOptions$Width",
@@ -79,7 +84,8 @@ static ROADSNAPTRUCKOPTIONS_MEMBER_WIDTH: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Long,
     "Width",
     6,
-);
+)
+.with_sensitive();
 static ROADSNAPTRUCKOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTruckOptions",

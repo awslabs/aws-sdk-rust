@@ -29,7 +29,8 @@ static PAUSEDURABLEEXECUTIONINPUT_MEMBER_REASON: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Reason",
     2,
-);
+)
+.with_sensitive();
 static PAUSEDURABLEEXECUTIONINPUT_MEMBER_EXECUTION_TIMEOUT_PAUSED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#PauseDurableExecutionInput$ExecutionTimeoutPaused",

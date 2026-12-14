@@ -8,7 +8,8 @@ static RERANKINPUT_MEMBER_QUERIES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static RERANKINPUT_MEMBER_QUERIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#RerankInput$queries",
@@ -19,6 +20,7 @@ static RERANKINPUT_MEMBER_QUERIES: ::aws_smithy_schema::Schema<'static> = ::aws_
     "queries",
     0,
 )
+.with_sensitive()
 .with_list_member(&RERANKINPUT_MEMBER_QUERIES_MEMBER);
 static RERANKINPUT_MEMBER_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +31,8 @@ static RERANKINPUT_MEMBER_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static RERANKINPUT_MEMBER_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#RerankInput$sources",
@@ -40,6 +43,7 @@ static RERANKINPUT_MEMBER_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_
     "sources",
     1,
 )
+.with_sensitive()
 .with_list_member(&RERANKINPUT_MEMBER_SOURCES_MEMBER);
 static RERANKINPUT_MEMBER_RERANKING_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

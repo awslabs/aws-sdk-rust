@@ -9,7 +9,8 @@ static UPDATEDOCUMENTINPUT_MEMBER_AUTHENTICATION_TOKEN: ::aws_smithy_schema::Sch
     "AuthenticationToken",
     0,
 )
-.with_http_header("Authentication");
+.with_http_header("Authentication")
+.with_sensitive();
 static UPDATEDOCUMENTINPUT_MEMBER_DOCUMENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#UpdateDocumentInput$DocumentId",
@@ -30,7 +31,8 @@ static UPDATEDOCUMENTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static UPDATEDOCUMENTINPUT_MEMBER_PARENT_FOLDER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#UpdateDocumentInput$ParentFolderId",

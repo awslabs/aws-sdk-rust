@@ -68,7 +68,8 @@ static MODELINVOCATIONJOBSUMMARY_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "message",
     6,
-);
+)
+.with_sensitive();
 static MODELINVOCATIONJOBSUMMARY_MEMBER_SUBMIT_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#ModelInvocationJobSummary$submitTime",

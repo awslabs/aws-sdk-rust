@@ -18,7 +18,8 @@ static FORWARDCONFIG_MEMBER_DATUM_LIST_MEMBER: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static FORWARDCONFIG_MEMBER_DATUM_LIST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakertrainingsessionruntime#ForwardConfig$datumList",

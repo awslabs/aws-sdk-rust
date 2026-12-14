@@ -67,13 +67,15 @@ static AGENT_MEMBER_STARTER_PROMPTS: ::aws_smithy_schema::Schema<'static> = ::aw
     "StarterPrompts",
     5,
 )
+.with_sensitive()
 .with_list_member(&AGENT_MEMBER_STARTER_PROMPTS_MEMBER);
 static AGENT_MEMBER_WELCOME_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Agent$WelcomeMessage", "com.amazonaws.quicksight", "Agent"),
     ::aws_smithy_schema::ShapeType::String,
     "WelcomeMessage",
     6,
-);
+)
+.with_sensitive();
 static AGENT_MEMBER_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Agent$Arn", "com.amazonaws.quicksight", "Agent"),
     ::aws_smithy_schema::ShapeType::String,

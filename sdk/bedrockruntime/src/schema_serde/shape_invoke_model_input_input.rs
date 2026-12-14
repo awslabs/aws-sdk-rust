@@ -9,7 +9,8 @@ static INVOKEMODELINPUT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aw
     "body",
     0,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEMODELINPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime.synthetic#InvokeModelInput$contentType",
@@ -108,7 +109,8 @@ static INVOKEMODELINPUT_MEMBER_REQUEST_METADATA: ::aws_smithy_schema::Schema<'st
     "requestMetadata",
     9,
 )
-.with_http_header("X-Amzn-Bedrock-Request-Metadata");
+.with_http_header("X-Amzn-Bedrock-Request-Metadata")
+.with_sensitive();
 static INVOKEMODELINPUT_MEMBER_PROJECT_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime.synthetic#InvokeModelInput$projectIdentifier",

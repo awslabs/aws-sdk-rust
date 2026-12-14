@@ -38,7 +38,8 @@ static AGENTSPACECONFIGURATION_MEMBER_TARGET_AGENT_SPACE_DESCRIPTION: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "targetAgentSpaceDescription",
     3,
-);
+)
+.with_sensitive();
 static AGENTSPACECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent#AgentSpaceConfiguration",

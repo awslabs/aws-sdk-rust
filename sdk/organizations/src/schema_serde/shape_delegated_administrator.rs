@@ -28,7 +28,8 @@ static DELEGATEDADMINISTRATOR_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Email",
     2,
-);
+)
+.with_sensitive();
 static DELEGATEDADMINISTRATOR_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.organizations#DelegatedAdministrator$Name",
@@ -38,7 +39,8 @@ static DELEGATEDADMINISTRATOR_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     3,
-);
+)
+.with_sensitive();
 static DELEGATEDADMINISTRATOR_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.organizations#DelegatedAdministrator$Status",

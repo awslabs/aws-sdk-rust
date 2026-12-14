@@ -28,7 +28,8 @@ static UPDATEWEBAPPCUSTOMIZATIONINPUT_MEMBER_LOGO_FILE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Blob,
     "LogoFile",
     2,
-);
+)
+.with_sensitive();
 static UPDATEWEBAPPCUSTOMIZATIONINPUT_MEMBER_FAVICON_FILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#UpdateWebAppCustomizationInput$FaviconFile",
@@ -38,7 +39,8 @@ static UPDATEWEBAPPCUSTOMIZATIONINPUT_MEMBER_FAVICON_FILE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Blob,
     "FaviconFile",
     3,
-);
+)
+.with_sensitive();
 static UPDATEWEBAPPCUSTOMIZATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#UpdateWebAppCustomizationInput",

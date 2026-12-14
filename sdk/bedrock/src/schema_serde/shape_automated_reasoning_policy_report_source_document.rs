@@ -9,7 +9,8 @@ static AUTOMATEDREASONINGPOLICYREPORTSOURCEDOCUMENT_MEMBER_DOCUMENT_NAME: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "documentName",
         0,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYREPORTSOURCEDOCUMENT_MEMBER_DOCUMENT_HASH: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

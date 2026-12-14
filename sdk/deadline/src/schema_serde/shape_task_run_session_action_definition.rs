@@ -30,7 +30,8 @@ static TASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_VALUE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Union,
     "value",
     1,
-);
+)
+.with_sensitive();
 static TASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#TaskRunSessionActionDefinition$parameters",
@@ -41,6 +42,7 @@ static TASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS: ::aws_smithy_schema::Sc
     "parameters",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &TASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_KEY,
     &TASKRUNSESSIONACTIONDEFINITION_MEMBER_PARAMETERS_VALUE,

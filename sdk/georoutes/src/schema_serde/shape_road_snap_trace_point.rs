@@ -8,7 +8,8 @@ static ROADSNAPTRACEPOINT_MEMBER_HEADING: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Double,
     "Heading",
     0,
-);
+)
+.with_sensitive();
 static ROADSNAPTRACEPOINT_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -25,6 +26,7 @@ static ROADSNAPTRACEPOINT_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> 
     "Position",
     1,
 )
+.with_sensitive()
 .with_list_member(&ROADSNAPTRACEPOINT_MEMBER_POSITION_MEMBER);
 static ROADSNAPTRACEPOINT_MEMBER_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -35,7 +37,8 @@ static ROADSNAPTRACEPOINT_MEMBER_SPEED: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Double,
     "Speed",
     2,
-);
+)
+.with_sensitive();
 static ROADSNAPTRACEPOINT_MEMBER_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTracePoint$Timestamp",
@@ -45,7 +48,8 @@ static ROADSNAPTRACEPOINT_MEMBER_TIMESTAMP: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Timestamp",
     3,
-);
+)
+.with_sensitive();
 static ROADSNAPTRACEPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoadSnapTracePoint",

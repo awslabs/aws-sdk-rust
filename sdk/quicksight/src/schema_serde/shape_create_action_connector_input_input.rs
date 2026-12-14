@@ -29,7 +29,8 @@ static CREATEACTIONCONNECTORINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static CREATEACTIONCONNECTORINPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#CreateActionConnectorInput$Type",
@@ -59,7 +60,8 @@ static CREATEACTIONCONNECTORINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     5,
-);
+)
+.with_sensitive();
 static CREATEACTIONCONNECTORINPUT_MEMBER_PERMISSIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#ResourcePermissionList$member",

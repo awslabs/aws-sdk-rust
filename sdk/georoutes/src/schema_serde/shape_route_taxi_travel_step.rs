@@ -18,7 +18,8 @@ static ROUTETAXITRAVELSTEP_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     1,
-);
+)
+.with_sensitive();
 static ROUTETAXITRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTaxiTravelStep$Duration",
@@ -28,7 +29,8 @@ static ROUTETAXITRAVELSTEP_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     2,
-);
+)
+.with_sensitive();
 static ROUTETAXITRAVELSTEP_MEMBER_EXIT_STEP_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTaxiTravelStep$ExitStepDetails",
@@ -58,7 +60,8 @@ static ROUTETAXITRAVELSTEP_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Instruction",
     5,
-);
+)
+.with_sensitive();
 static ROUTETAXITRAVELSTEP_MEMBER_KEEP_STEP_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTaxiTravelStep$KeepStepDetails",
@@ -128,7 +131,8 @@ static ROUTETAXITRAVELSTEP_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     12,
-);
+)
+.with_sensitive();
 static ROUTETAXITRAVELSTEP_MEMBER_U_TURN_STEP_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTaxiTravelStep$UTurnStepDetails",

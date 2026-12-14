@@ -25,6 +25,7 @@ static ROUTEMATRIXDESTINATION_MEMBER_POSITION: ::aws_smithy_schema::Schema<'stat
     "Position",
     1,
 )
+.with_sensitive()
 .with_list_member(&ROUTEMATRIXDESTINATION_MEMBER_POSITION_MEMBER);
 static ROUTEMATRIXDESTINATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

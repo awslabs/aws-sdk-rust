@@ -22,7 +22,7 @@ impl crate::operation::list_associated_collectors::builders::ListAssociatedColle
 }
 /// Fluent builder constructing a request to `ListAssociatedCollectors`.
 ///
-/// Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.
+/// <p>Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListAssociatedCollectorsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -115,17 +115,17 @@ impl ListAssociatedCollectorsFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_associated_collectors::paginator::ListAssociatedCollectorsPaginator {
         crate::operation::list_associated_collectors::paginator::ListAssociatedCollectorsPaginator::new(self.handle, self.inner)
     }
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The unique identifier of the Environment whose associations to list.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }

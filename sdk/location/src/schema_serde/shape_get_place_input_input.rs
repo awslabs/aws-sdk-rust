@@ -20,7 +20,8 @@ static GETPLACEINPUT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::a
     "PlaceId",
     1,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETPLACEINPUT_MEMBER_LANGUAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetPlaceInput$Language",
@@ -42,7 +43,8 @@ static GETPLACEINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "Key",
     3,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static GETPLACEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetPlaceInput",

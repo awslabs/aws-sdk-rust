@@ -18,7 +18,8 @@ static CONTAINERSERVICEREGISTRYLOGIN_MEMBER_PASSWORD: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "password",
     1,
-);
+)
+.with_sensitive();
 static CONTAINERSERVICEREGISTRYLOGIN_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail#ContainerServiceRegistryLogin$expiresAt",

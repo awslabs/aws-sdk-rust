@@ -38,7 +38,8 @@ static DESCRIBESEARCHOUTPUT_MEMBER_QUERY_STATEMENT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "queryStatement",
     3,
-);
+)
+.with_sensitive();
 static DESCRIBESEARCHOUTPUT_MEMBER_SEARCH_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#DescribeSearchOutput$searchType",

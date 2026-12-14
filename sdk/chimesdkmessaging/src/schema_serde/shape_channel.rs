@@ -8,7 +8,8 @@ static CHANNEL_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     0,
-);
+)
+.with_sensitive();
 static CHANNEL_MEMBER_CHANNEL_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#Channel$ChannelArn",
@@ -48,7 +49,8 @@ static CHANNEL_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Metadata",
     4,
-);
+)
+.with_sensitive();
 static CHANNEL_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#Channel$CreatedBy",

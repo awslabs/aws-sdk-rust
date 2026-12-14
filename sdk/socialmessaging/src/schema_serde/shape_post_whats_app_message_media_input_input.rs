@@ -19,7 +19,8 @@ static POSTWHATSAPPMESSAGEMEDIAINPUT_MEMBER_SOURCE_S3_PRESIGNED_URL: ::aws_smith
     ::aws_smithy_schema::ShapeType::Structure,
     "sourceS3PresignedUrl",
     1,
-);
+)
+.with_sensitive();
 static POSTWHATSAPPMESSAGEMEDIAINPUT_MEMBER_SOURCE_S3_FILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#PostWhatsAppMessageMediaInput$sourceS3File",
@@ -29,7 +30,8 @@ static POSTWHATSAPPMESSAGEMEDIAINPUT_MEMBER_SOURCE_S3_FILE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Structure,
     "sourceS3File",
     2,
-);
+)
+.with_sensitive();
 static POSTWHATSAPPMESSAGEMEDIAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#PostWhatsAppMessageMediaInput",

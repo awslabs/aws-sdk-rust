@@ -19,7 +19,8 @@ static UPDATEBLUEPRINTINPUT_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "schema",
     1,
-);
+)
+.with_sensitive();
 static UPDATEBLUEPRINTINPUT_MEMBER_BLUEPRINT_STAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation.synthetic#UpdateBlueprintInput$blueprintStage",

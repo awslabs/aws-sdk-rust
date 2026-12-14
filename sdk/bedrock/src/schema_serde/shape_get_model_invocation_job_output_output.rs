@@ -68,7 +68,8 @@ static GETMODELINVOCATIONJOBOUTPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "message",
     6,
-);
+)
+.with_sensitive();
 static GETMODELINVOCATIONJOBOUTPUT_MEMBER_SUBMIT_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock.synthetic#GetModelInvocationJobOutput$submitTime",

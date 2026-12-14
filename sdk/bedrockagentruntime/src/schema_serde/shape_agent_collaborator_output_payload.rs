@@ -18,7 +18,8 @@ static AGENTCOLLABORATOROUTPUTPAYLOAD_MEMBER_TEXT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "text",
     1,
-);
+)
+.with_sensitive();
 static AGENTCOLLABORATOROUTPUTPAYLOAD_MEMBER_RETURN_CONTROL_PAYLOAD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#AgentCollaboratorOutputPayload$returnControlPayload",
@@ -28,7 +29,8 @@ static AGENTCOLLABORATOROUTPUTPAYLOAD_MEMBER_RETURN_CONTROL_PAYLOAD: ::aws_smith
     ::aws_smithy_schema::ShapeType::Structure,
     "returnControlPayload",
     2,
-);
+)
+.with_sensitive();
 static AGENTCOLLABORATOROUTPUTPAYLOAD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#AgentCollaboratorOutputPayload",

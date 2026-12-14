@@ -22,7 +22,7 @@ impl crate::operation::update_cost_category_definition::builders::UpdateCostCate
 }
 /// Fluent builder constructing a request to `UpdateCostCategoryDefinition`.
 ///
-/// <p>Updates an existing cost category. Changes made to the cost category rules will be used to categorize the current month’s expenses and future expenses. This won’t change categorization for the previous months.</p>
+/// <p>Updates an existing cost category. Changes apply from <code>EffectiveStart</code>, or from the first day of the current month if you don't specify it. To apply changes to earlier months, set <code>EffectiveStart</code> to the first day of a month in the previous 12 months.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateCostCategoryDefinitionFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

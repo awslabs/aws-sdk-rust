@@ -4,19 +4,22 @@ static HIVE_MEMBER_QUERY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "query",
     0,
-);
+)
+.with_sensitive();
 static HIVE_MEMBER_INIT_QUERY_FILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.emrserverless#Hive$initQueryFile", "com.amazonaws.emrserverless", "Hive"),
     ::aws_smithy_schema::ShapeType::String,
     "initQueryFile",
     1,
-);
+)
+.with_sensitive();
 static HIVE_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.emrserverless#Hive$parameters", "com.amazonaws.emrserverless", "Hive"),
     ::aws_smithy_schema::ShapeType::String,
     "parameters",
     2,
-);
+)
+.with_sensitive();
 static HIVE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.emrserverless#Hive", "com.amazonaws.emrserverless", "Hive"),
     ::aws_smithy_schema::ShapeType::Structure,

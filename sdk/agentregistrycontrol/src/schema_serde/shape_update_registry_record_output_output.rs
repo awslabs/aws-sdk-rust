@@ -58,7 +58,8 @@ static UPDATEREGISTRYRECORDOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static UPDATEREGISTRYRECORDOUTPUT_MEMBER_RECORD_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#UpdateRegistryRecordOutput$recordType",
@@ -181,7 +182,8 @@ static UPDATEREGISTRYRECORDOUTPUT_MEMBER_CUSTOM_METADATA: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Document,
     "customMetadata",
     16,
-);
+)
+.with_sensitive();
 static UPDATEREGISTRYRECORDOUTPUT_MEMBER_CUSTOM_METADATA_SCHEMA_COMPLIANCE_STATUS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -233,7 +235,8 @@ static UPDATEREGISTRYRECORDOUTPUT_MEMBER_QUARANTINE_REASON: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "quarantineReason",
     21,
-);
+)
+.with_sensitive();
 static UPDATEREGISTRYRECORDOUTPUT_MEMBER_AUTHORIZATION_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#UpdateRegistryRecordOutput$authorizationData",

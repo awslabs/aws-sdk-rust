@@ -58,7 +58,8 @@ static PROMPTVARIANT_MEMBER_METADATA_MEMBER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PROMPTVARIANT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#PromptVariant$metadata",
@@ -69,6 +70,7 @@ static PROMPTVARIANT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::a
     "metadata",
     5,
 )
+.with_sensitive()
 .with_list_member(&PROMPTVARIANT_MEMBER_METADATA_MEMBER);
 static PROMPTVARIANT_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -89,7 +91,8 @@ static PROMPTVARIANT_MEMBER_GEN_AI_RESOURCE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Union,
     "genAiResource",
     7,
-);
+)
+.with_sensitive();
 static PROMPTVARIANT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagent#PromptVariant", "com.amazonaws.bedrockagent", "PromptVariant"),
     ::aws_smithy_schema::ShapeType::Structure,

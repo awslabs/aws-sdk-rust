@@ -18,7 +18,8 @@ static WABAPHONENUMBERSETUPFINALIZATION_MEMBER_TWO_FACTOR_PIN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "twoFactorPin",
     1,
-);
+)
+.with_sensitive();
 static WABAPHONENUMBERSETUPFINALIZATION_MEMBER_DATA_LOCALIZATION_REGION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

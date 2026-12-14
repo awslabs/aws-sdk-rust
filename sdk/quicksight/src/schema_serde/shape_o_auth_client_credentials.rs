@@ -8,7 +8,8 @@ static OAUTHCLIENTCREDENTIALS_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     0,
-);
+)
+.with_sensitive();
 static OAUTHCLIENTCREDENTIALS_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#OAuthClientCredentials$ClientSecret",
@@ -18,7 +19,8 @@ static OAUTHCLIENTCREDENTIALS_MEMBER_CLIENT_SECRET: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecret",
     1,
-);
+)
+.with_sensitive();
 static OAUTHCLIENTCREDENTIALS_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#OAuthClientCredentials$Username",
@@ -28,7 +30,8 @@ static OAUTHCLIENTCREDENTIALS_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     2,
-);
+)
+.with_sensitive();
 static OAUTHCLIENTCREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#OAuthClientCredentials",

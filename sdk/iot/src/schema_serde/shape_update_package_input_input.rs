@@ -19,7 +19,8 @@ static UPDATEPACKAGEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static UPDATEPACKAGEINPUT_MEMBER_DEFAULT_VERSION_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#UpdatePackageInput$defaultVersionName",

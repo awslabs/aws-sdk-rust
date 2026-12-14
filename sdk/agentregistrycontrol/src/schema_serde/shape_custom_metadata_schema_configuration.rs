@@ -8,7 +8,8 @@ static CUSTOMMETADATASCHEMACONFIGURATION_MEMBER_DEFAULT_SCHEMA: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "defaultSchema",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMMETADATASCHEMACONFIGURATION_MEMBER_RECORD_TYPE_SCHEMA_OVERRIDES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

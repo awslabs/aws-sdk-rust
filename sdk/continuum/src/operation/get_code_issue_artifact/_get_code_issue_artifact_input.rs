@@ -4,23 +4,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCodeIssueArtifactInput {
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub environment_id: ::std::option::Option<::std::string::String>,
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     pub issue_id: ::std::option::Option<::std::string::String>,
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     pub artifact_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCodeIssueArtifactInput {
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(&self) -> ::std::option::Option<&str> {
         self.environment_id.as_deref()
     }
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     pub fn issue_id(&self) -> ::std::option::Option<&str> {
         self.issue_id.as_deref()
     }
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     pub fn artifact_id(&self) -> ::std::option::Option<&str> {
         self.artifact_id.as_deref()
     }
@@ -41,48 +41,48 @@ pub struct GetCodeIssueArtifactInputBuilder {
     pub(crate) artifact_id: ::std::option::Option<::std::string::String>,
 }
 impl GetCodeIssueArtifactInputBuilder {
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     /// This field is required.
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_id = input;
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_id
     }
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     /// This field is required.
     pub fn issue_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.issue_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     pub fn set_issue_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.issue_id = input;
         self
     }
-    /// The issue the artifact is attached to.
+    /// <p>The identifier of the issue.</p>
     pub fn get_issue_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.issue_id
     }
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     /// This field is required.
     pub fn artifact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.artifact_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     pub fn set_artifact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.artifact_id = input;
         self
     }
-    /// The unique identifier of the artifact to retrieve.
+    /// <p>The identifier of the artifact.</p>
     pub fn get_artifact_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.artifact_id
     }

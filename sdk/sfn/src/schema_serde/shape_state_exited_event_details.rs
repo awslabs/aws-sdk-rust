@@ -18,7 +18,8 @@ static STATEEXITEDEVENTDETAILS_MEMBER_OUTPUT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "output",
     1,
-);
+)
+.with_sensitive();
 static STATEEXITEDEVENTDETAILS_MEMBER_OUTPUT_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#StateExitedEventDetails$outputDetails",
@@ -34,13 +35,15 @@ static STATEEXITEDEVENTDETAILS_MEMBER_ASSIGNED_VARIABLES_KEY: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static STATEEXITEDEVENTDETAILS_MEMBER_ASSIGNED_VARIABLES_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#AssignedVariables$value", "com.amazonaws.sfn", "AssignedVariables"),
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static STATEEXITEDEVENTDETAILS_MEMBER_ASSIGNED_VARIABLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#StateExitedEventDetails$assignedVariables",

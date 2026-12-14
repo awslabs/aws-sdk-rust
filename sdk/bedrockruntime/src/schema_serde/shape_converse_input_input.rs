@@ -128,6 +128,7 @@ static CONVERSEINPUT_MEMBER_PROMPT_VARIABLES: ::aws_smithy_schema::Schema<'stati
     "promptVariables",
     8,
 )
+.with_sensitive()
 .with_map_members(&CONVERSEINPUT_MEMBER_PROMPT_VARIABLES_KEY, &CONVERSEINPUT_MEMBER_PROMPT_VARIABLES_VALUE);
 static CONVERSEINPUT_MEMBER_ADDITIONAL_MODEL_RESPONSE_FIELD_PATHS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -181,6 +182,7 @@ static CONVERSEINPUT_MEMBER_REQUEST_METADATA: ::aws_smithy_schema::Schema<'stati
     "requestMetadata",
     10,
 )
+.with_sensitive()
 .with_map_members(&CONVERSEINPUT_MEMBER_REQUEST_METADATA_KEY, &CONVERSEINPUT_MEMBER_REQUEST_METADATA_VALUE);
 static CONVERSEINPUT_MEMBER_PERFORMANCE_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -8,7 +8,8 @@ static POSITIONALACCURACY_MEMBER_HORIZONTAL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Double,
     "Horizontal",
     0,
-);
+)
+.with_sensitive();
 static POSITIONALACCURACY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#PositionalAccuracy",

@@ -30,7 +30,8 @@ static UPDATENETWORKINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'stat
     "clientToken",
     2,
 )
-.with_http_header("X-Client-Token");
+.with_http_header("X-Client-Token")
+.with_sensitive();
 static UPDATENETWORKINPUT_MEMBER_ENCRYPTION_KEY_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#UpdateNetworkInput$encryptionKeyArn",

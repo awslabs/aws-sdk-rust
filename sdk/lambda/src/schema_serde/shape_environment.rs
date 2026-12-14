@@ -8,7 +8,8 @@ static ENVIRONMENT_MEMBER_VARIABLES_KEY: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static ENVIRONMENT_MEMBER_VARIABLES_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#EnvironmentVariables$value",
@@ -18,13 +19,15 @@ static ENVIRONMENT_MEMBER_VARIABLES_VALUE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static ENVIRONMENT_MEMBER_VARIABLES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#Environment$Variables", "com.amazonaws.lambda", "Environment"),
     ::aws_smithy_schema::ShapeType::Map,
     "Variables",
     0,
 )
+.with_sensitive()
 .with_map_members(&ENVIRONMENT_MEMBER_VARIABLES_KEY, &ENVIRONMENT_MEMBER_VARIABLES_VALUE);
 static ENVIRONMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#Environment", "com.amazonaws.lambda", "Environment"),

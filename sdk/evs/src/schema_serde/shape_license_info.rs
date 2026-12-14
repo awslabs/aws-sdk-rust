@@ -4,13 +4,15 @@ static LICENSEINFO_MEMBER_SOLUTION_KEY: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "solutionKey",
     0,
-);
+)
+.with_sensitive();
 static LICENSEINFO_MEMBER_VSAN_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.evs#LicenseInfo$vsanKey", "com.amazonaws.evs", "LicenseInfo"),
     ::aws_smithy_schema::ShapeType::String,
     "vsanKey",
     1,
-);
+)
+.with_sensitive();
 static LICENSEINFO_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.evs#LicenseInfo", "com.amazonaws.evs", "LicenseInfo"),
     ::aws_smithy_schema::ShapeType::Structure,

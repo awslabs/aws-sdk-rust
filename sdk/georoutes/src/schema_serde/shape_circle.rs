@@ -11,13 +11,15 @@ static CIRCLE_MEMBER_CENTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     "Center",
     0,
 )
+.with_sensitive()
 .with_list_member(&CIRCLE_MEMBER_CENTER_MEMBER);
 static CIRCLE_MEMBER_RADIUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Circle$Radius", "com.amazonaws.georoutes", "Circle"),
     ::aws_smithy_schema::ShapeType::Double,
     "Radius",
     1,
-);
+)
+.with_sensitive();
 static CIRCLE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Circle", "com.amazonaws.georoutes", "Circle"),
     ::aws_smithy_schema::ShapeType::Structure,

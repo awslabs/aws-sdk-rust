@@ -105,7 +105,8 @@ static ORCHESTRATIONAIAGENTCONFIGURATION_MEMBER_INPUT_SCHEMAS_MEMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::Document,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ORCHESTRATIONAIAGENTCONFIGURATION_MEMBER_INPUT_SCHEMAS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#OrchestrationAIAgentConfiguration$inputSchemas",
@@ -117,16 +118,18 @@ static ORCHESTRATIONAIAGENTCONFIGURATION_MEMBER_INPUT_SCHEMAS: ::aws_smithy_sche
     7,
 )
 .with_list_member(&ORCHESTRATIONAIAGENTCONFIGURATION_MEMBER_INPUT_SCHEMAS_MEMBER);
-static ORCHESTRATIONAIAGENTCONFIGURATION_MEMBER_OUTPUT_SCHEMAS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.qconnect#JSONDocumentList$member",
-        "com.amazonaws.qconnect",
-        "JSONDocumentList",
-    ),
-    ::aws_smithy_schema::ShapeType::Document,
-    "member",
-    0,
-);
+static ORCHESTRATIONAIAGENTCONFIGURATION_MEMBER_OUTPUT_SCHEMAS_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.qconnect#JSONDocumentList$member",
+            "com.amazonaws.qconnect",
+            "JSONDocumentList",
+        ),
+        ::aws_smithy_schema::ShapeType::Document,
+        "member",
+        0,
+    )
+    .with_sensitive();
 static ORCHESTRATIONAIAGENTCONFIGURATION_MEMBER_OUTPUT_SCHEMAS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#OrchestrationAIAgentConfiguration$outputSchemas",

@@ -48,7 +48,8 @@ static PERIODONTALTOOTH_MEMBER_SITES_MEMBER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PERIODONTALTOOTH_MEMBER_SITES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#PeriodontalTooth$sites",

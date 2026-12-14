@@ -18,7 +18,8 @@ static MEDICALCODESENCOUNTERCONTEXT_MEMBER_ENCOUNTER_REASON: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "encounterReason",
     1,
-);
+)
+.with_sensitive();
 static MEDICALCODESENCOUNTERCONTEXT_MEMBER_AFTER_HOURS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodesEncounterContext$afterHours",
@@ -38,17 +39,20 @@ static MEDICALCODESENCOUNTERCONTEXT_MEMBER_ENCOUNTER_DATE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "encounterDate",
     3,
-);
-static MEDICALCODESENCOUNTERCONTEXT_MEMBER_ENCOUNTER_DURATION_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.connecthealth#MedicalCodesEncounterContext$encounterDurationMinutes",
-        "com.amazonaws.connecthealth",
-        "MedicalCodesEncounterContext",
-    ),
-    ::aws_smithy_schema::ShapeType::Integer,
-    "encounterDurationMinutes",
-    4,
-);
+)
+.with_sensitive();
+static MEDICALCODESENCOUNTERCONTEXT_MEMBER_ENCOUNTER_DURATION_MINUTES: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.connecthealth#MedicalCodesEncounterContext$encounterDurationMinutes",
+            "com.amazonaws.connecthealth",
+            "MedicalCodesEncounterContext",
+        ),
+        ::aws_smithy_schema::ShapeType::Integer,
+        "encounterDurationMinutes",
+        4,
+    )
+    .with_sensitive();
 static MEDICALCODESENCOUNTERCONTEXT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#MedicalCodesEncounterContext",

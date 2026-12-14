@@ -8,7 +8,8 @@ static ATTENDEE_MEMBER_EXTERNAL_USER_ID: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "ExternalUserId",
     0,
-);
+)
+.with_sensitive();
 static ATTENDEE_MEMBER_ATTENDEE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings#Attendee$AttendeeId",
@@ -28,7 +29,8 @@ static ATTENDEE_MEMBER_JOIN_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "JoinToken",
     2,
-);
+)
+.with_sensitive();
 static ATTENDEE_MEMBER_CAPABILITIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings#Attendee$Capabilities",

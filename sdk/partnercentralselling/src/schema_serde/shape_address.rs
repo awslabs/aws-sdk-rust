@@ -8,7 +8,8 @@ static ADDRESS_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "City",
     0,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Address$PostalCode",
@@ -18,7 +19,8 @@ static ADDRESS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     1,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_STATE_OR_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Address$StateOrRegion",
@@ -28,7 +30,8 @@ static ADDRESS_MEMBER_STATE_OR_REGION: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "StateOrRegion",
     2,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Address$CountryCode",
@@ -38,7 +41,8 @@ static ADDRESS_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "CountryCode",
     3,
-);
+)
+.with_sensitive();
 static ADDRESS_MEMBER_STREET_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Address$StreetAddress",
@@ -48,7 +52,8 @@ static ADDRESS_MEMBER_STREET_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "StreetAddress",
     4,
-);
+)
+.with_sensitive();
 static ADDRESS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#Address",

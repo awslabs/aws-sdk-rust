@@ -174,7 +174,8 @@ static INVOKEAGENTRUNTIMEINPUT_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'stat
     "payload",
     15,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEAGENTRUNTIMEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore.synthetic#InvokeAgentRuntimeInput",

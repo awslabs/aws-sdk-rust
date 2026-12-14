@@ -28,7 +28,8 @@ static COLLABORATOR_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "instruction",
     2,
-);
+)
+.with_sensitive();
 static COLLABORATOR_MEMBER_IDLE_SESSION_TTL_IN_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Collaborator$idleSessionTTLInSeconds",
@@ -100,7 +101,8 @@ static COLLABORATOR_MEMBER_PROMPT_OVERRIDE_CONFIGURATION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Structure,
     "promptOverrideConfiguration",
     7,
-);
+)
+.with_sensitive();
 static COLLABORATOR_MEMBER_AGENT_COLLABORATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Collaborator$agentCollaboration",
@@ -141,7 +143,8 @@ static COLLABORATOR_MEMBER_AGENT_NAME: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "agentName",
     10,
-);
+)
+.with_sensitive();
 static COLLABORATOR_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Collaborator",

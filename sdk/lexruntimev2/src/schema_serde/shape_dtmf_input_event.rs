@@ -8,7 +8,8 @@ static DTMFINPUTEVENT_MEMBER_INPUT_CHARACTER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "inputCharacter",
     0,
-);
+)
+.with_sensitive();
 static DTMFINPUTEVENT_MEMBER_EVENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimev2#DTMFInputEvent$eventId",

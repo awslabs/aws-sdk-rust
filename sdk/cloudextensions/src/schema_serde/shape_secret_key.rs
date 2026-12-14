@@ -8,7 +8,8 @@ static SECRETKEY_MEMBER_LITERAL: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "literal",
     0,
-);
+)
+.with_sensitive();
 static SECRETKEY_MEMBER_REFERENCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudextensions#SecretKey$reference",

@@ -44,7 +44,8 @@ static MOUNTSESSIONENDPOINT_MEMBER_MOUNT_TOKEN: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "MountToken",
     4,
-);
+)
+.with_sensitive();
 static MOUNTSESSIONENDPOINT_MEMBER_ISSUED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.efs#MountSessionEndpoint$IssuedAt",

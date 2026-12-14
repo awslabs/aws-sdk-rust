@@ -71,6 +71,7 @@ static CREATEREMOTESOURCEACTIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'s
     "tags",
     5,
 )
+.with_sensitive()
 .with_map_members(
     &CREATEREMOTESOURCEACTIONINPUT_MEMBER_TAGS_KEY,
     &CREATEREMOTESOURCEACTIONINPUT_MEMBER_TAGS_VALUE,

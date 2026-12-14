@@ -18,7 +18,8 @@ static GETRESOURCEPOLICYOUTPUT_MEMBER_POLICY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "policy",
     1,
-);
+)
+.with_sensitive();
 static GETRESOURCEPOLICYOUTPUT_MEMBER_REVISION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum.synthetic#GetResourcePolicyOutput$revisionId",

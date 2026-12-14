@@ -8,6 +8,8 @@ pub struct TestSummary {
     pub test_id: ::std::string::String,
     /// <p>The ARN of the test template the test was created from.</p>
     pub test_template_arn: ::std::string::String,
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub test_template_version: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the service the test belongs to.</p>
     pub service_arn: ::std::string::String,
     /// <p>The total number of runs of the test.</p>
@@ -27,6 +29,10 @@ impl TestSummary {
     pub fn test_template_arn(&self) -> &str {
         use std::ops::Deref;
         self.test_template_arn.deref()
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(&self) -> ::std::option::Option<&str> {
+        self.test_template_version.as_deref()
     }
     /// <p>The ARN of the service the test belongs to.</p>
     pub fn service_arn(&self) -> &str {
@@ -59,6 +65,7 @@ impl TestSummary {
 pub struct TestSummaryBuilder {
     pub(crate) test_id: ::std::option::Option<::std::string::String>,
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) test_template_version: ::std::option::Option<::std::string::String>,
     pub(crate) service_arn: ::std::option::Option<::std::string::String>,
     pub(crate) total_test_runs: ::std::option::Option<i32>,
     pub(crate) successful_test_runs: ::std::option::Option<i32>,
@@ -94,6 +101,20 @@ impl TestSummaryBuilder {
     /// <p>The ARN of the test template the test was created from.</p>
     pub fn get_test_template_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.test_template_arn
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_template_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_template_version = input;
+        self
+    }
+    /// <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_template_version
     }
     /// <p>The ARN of the service the test belongs to.</p>
     /// This field is required.
@@ -177,6 +198,7 @@ impl TestSummaryBuilder {
                     "test_template_arn was not specified but it is required when building TestSummary",
                 )
             })?,
+            test_template_version: self.test_template_version,
             service_arn: self.service_arn.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "service_arn",

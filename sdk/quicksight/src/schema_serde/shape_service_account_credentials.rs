@@ -18,7 +18,8 @@ static SERVICEACCOUNTCREDENTIALS_MEMBER_SERVICE_ACCOUNT_PRIVATE_KEY: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "ServiceAccountPrivateKey",
     1,
-);
+)
+.with_sensitive();
 static SERVICEACCOUNTCREDENTIALS_MEMBER_CLIENT_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#ServiceAccountCredentials$ClientEmail",

@@ -8,7 +8,8 @@ static HARNESSTOOLUSEBLOCKDELTA_MEMBER_INPUT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "input",
     0,
-);
+)
+.with_sensitive();
 static HARNESSTOOLUSEBLOCKDELTA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#HarnessToolUseBlockDelta",

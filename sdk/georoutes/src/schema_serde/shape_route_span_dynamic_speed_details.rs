@@ -8,7 +8,8 @@ static ROUTESPANDYNAMICSPEEDDETAILS_MEMBER_BEST_CASE_SPEED: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Double,
     "BestCaseSpeed",
     0,
-);
+)
+.with_sensitive();
 static ROUTESPANDYNAMICSPEEDDETAILS_MEMBER_TURN_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanDynamicSpeedDetails$TurnDuration",
@@ -18,7 +19,8 @@ static ROUTESPANDYNAMICSPEEDDETAILS_MEMBER_TURN_DURATION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Long,
     "TurnDuration",
     1,
-);
+)
+.with_sensitive();
 static ROUTESPANDYNAMICSPEEDDETAILS_MEMBER_TYPICAL_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanDynamicSpeedDetails$TypicalSpeed",
@@ -28,7 +30,8 @@ static ROUTESPANDYNAMICSPEEDDETAILS_MEMBER_TYPICAL_SPEED: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Double,
     "TypicalSpeed",
     2,
-);
+)
+.with_sensitive();
 static ROUTESPANDYNAMICSPEEDDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanDynamicSpeedDetails",

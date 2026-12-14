@@ -51,6 +51,7 @@ static UPDATESOURCESERVEROUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static
     "tags",
     3,
 )
+.with_sensitive()
 .with_map_members(&UPDATESOURCESERVEROUTPUT_MEMBER_TAGS_KEY, &UPDATESOURCESERVEROUTPUT_MEMBER_TAGS_VALUE);
 static UPDATESOURCESERVEROUTPUT_MEMBER_LAUNCHED_INSTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

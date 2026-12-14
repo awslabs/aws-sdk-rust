@@ -8,7 +8,8 @@ static CHECKACCESSNOTGRANTEDINPUT_MEMBER_POLICY_DOCUMENT: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "policyDocument",
     0,
-);
+)
+.with_sensitive();
 static CHECKACCESSNOTGRANTEDINPUT_MEMBER_ACCESS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.accessanalyzer#AccessList$member",

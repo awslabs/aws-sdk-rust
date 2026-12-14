@@ -4,7 +4,8 @@ static IMPORT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static IMPORT_MEMBER_REVISION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#Import$revision", "com.amazonaws.datazone", "Import"),
     ::aws_smithy_schema::ShapeType::String,

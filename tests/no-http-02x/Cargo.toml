@@ -10,8 +10,8 @@ repository = "https://github.com/smithy-lang/smithy-rs"
 publish = false
 [dependencies.aws-config]
 path = "../../sdk/aws-config"
-version = "1.14.0"
+version = "1.15.0"
 
 [dependencies.aws-sdk-s3]
 path = "../../sdk/s3"
-version = "1.165.0"
+version = "1.166.0"

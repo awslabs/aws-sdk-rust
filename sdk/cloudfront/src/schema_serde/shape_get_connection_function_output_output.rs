@@ -9,7 +9,8 @@ static GETCONNECTIONFUNCTIONOUTPUT_MEMBER_CONNECTION_FUNCTION_CODE: ::aws_smithy
     "ConnectionFunctionCode",
     0,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static GETCONNECTIONFUNCTIONOUTPUT_MEMBER_E_TAG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront.synthetic#GetConnectionFunctionOutput$ETag",

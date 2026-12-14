@@ -8,7 +8,8 @@ static PUTALTERNATECONTACTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     0,
-);
+)
+.with_sensitive();
 static PUTALTERNATECONTACTINPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#PutAlternateContactInput$Title",
@@ -18,7 +19,8 @@ static PUTALTERNATECONTACTINPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     1,
-);
+)
+.with_sensitive();
 static PUTALTERNATECONTACTINPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#PutAlternateContactInput$EmailAddress",
@@ -28,7 +30,8 @@ static PUTALTERNATECONTACTINPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     2,
-);
+)
+.with_sensitive();
 static PUTALTERNATECONTACTINPUT_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#PutAlternateContactInput$PhoneNumber",
@@ -38,7 +41,8 @@ static PUTALTERNATECONTACTINPUT_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "PhoneNumber",
     3,
-);
+)
+.with_sensitive();
 static PUTALTERNATECONTACTINPUT_MEMBER_ALTERNATE_CONTACT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#PutAlternateContactInput$AlternateContactType",

@@ -8,7 +8,8 @@ static SPARKSQLJOBDRIVER_MEMBER_ENTRY_POINT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "entryPoint",
     0,
-);
+)
+.with_sensitive();
 static SPARKSQLJOBDRIVER_MEMBER_SPARK_SQL_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#SparkSqlJobDriver$sparkSqlParameters",
@@ -18,7 +19,8 @@ static SPARKSQLJOBDRIVER_MEMBER_SPARK_SQL_PARAMETERS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "sparkSqlParameters",
     1,
-);
+)
+.with_sensitive();
 static SPARKSQLJOBDRIVER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#SparkSqlJobDriver",

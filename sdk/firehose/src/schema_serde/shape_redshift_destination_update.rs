@@ -38,7 +38,8 @@ static REDSHIFTDESTINATIONUPDATE_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     3,
-);
+)
+.with_sensitive();
 static REDSHIFTDESTINATIONUPDATE_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#RedshiftDestinationUpdate$Password",
@@ -48,7 +49,8 @@ static REDSHIFTDESTINATIONUPDATE_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Password",
     4,
-);
+)
+.with_sensitive();
 static REDSHIFTDESTINATIONUPDATE_MEMBER_RETRY_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.firehose#RedshiftDestinationUpdate$RetryOptions",

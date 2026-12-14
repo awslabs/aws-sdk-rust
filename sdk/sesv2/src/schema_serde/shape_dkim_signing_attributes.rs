@@ -18,7 +18,8 @@ static DKIMSIGNINGATTRIBUTES_MEMBER_DOMAIN_SIGNING_PRIVATE_KEY: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "DomainSigningPrivateKey",
     1,
-);
+)
+.with_sensitive();
 static DKIMSIGNINGATTRIBUTES_MEMBER_NEXT_SIGNING_KEY_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2#DkimSigningAttributes$NextSigningKeyLength",

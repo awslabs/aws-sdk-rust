@@ -18,7 +18,8 @@ static REMOTEAGENTOAUTHCLIENTCREDENTIALSCONFIG_MEMBER_CLIENT_ID: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "clientId",
     1,
-);
+)
+.with_sensitive();
 static REMOTEAGENTOAUTHCLIENTCREDENTIALSCONFIG_MEMBER_EXCHANGE_PARAMETERS_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -40,7 +41,8 @@ static REMOTEAGENTOAUTHCLIENTCREDENTIALSCONFIG_MEMBER_EXCHANGE_PARAMETERS_VALUE:
         ::aws_smithy_schema::ShapeType::String,
         "value",
         1,
-    );
+    )
+    .with_sensitive();
 static REMOTEAGENTOAUTHCLIENTCREDENTIALSCONFIG_MEMBER_EXCHANGE_PARAMETERS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -65,7 +67,8 @@ static REMOTEAGENTOAUTHCLIENTCREDENTIALSCONFIG_MEMBER_CLIENT_SECRET: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "clientSecret",
     3,
-);
+)
+.with_sensitive();
 static REMOTEAGENTOAUTHCLIENTCREDENTIALSCONFIG_MEMBER_EXCHANGE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent#RemoteAgentOAuthClientCredentialsConfig$exchangeUrl",

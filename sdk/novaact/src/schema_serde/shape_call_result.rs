@@ -14,7 +14,8 @@ static CALLRESULT_MEMBER_CONTENT_MEMBER: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Union,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CALLRESULT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.novaact#CallResult$content", "com.amazonaws.novaact", "CallResult"),
     ::aws_smithy_schema::ShapeType::List,

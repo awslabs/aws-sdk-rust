@@ -4,6 +4,7 @@ impl super::Client {
     ///
     /// - The fluent builder is configurable:
     ///   - [`test_template_arn(impl Into<String>)`](crate::operation::get_test_template::builders::GetTestTemplateFluentBuilder::test_template_arn) / [`set_test_template_arn(Option<String>)`](crate::operation::get_test_template::builders::GetTestTemplateFluentBuilder::set_test_template_arn):<br>required: **true**<br><p>The ARN of the test template to retrieve.</p><br>
+    ///   - [`test_template_version(impl Into<String>)`](crate::operation::get_test_template::builders::GetTestTemplateFluentBuilder::test_template_version) / [`set_test_template_version(Option<String>)`](crate::operation::get_test_template::builders::GetTestTemplateFluentBuilder::set_test_template_version):<br>required: **false**<br><p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p><br>
     /// - On success, responds with [`GetTestTemplateOutput`](crate::operation::get_test_template::GetTestTemplateOutput) with field(s):
     ///   - [`test_template(Option<TestTemplate>)`](crate::operation::get_test_template::GetTestTemplateOutput::test_template): <p>The requested test template.</p>
     /// - On failure, responds with [`SdkError<GetTestTemplateError>`](crate::operation::get_test_template::GetTestTemplateError)

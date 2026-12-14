@@ -22,7 +22,7 @@ impl crate::operation::get_resource_policy::builders::GetResourcePolicyInputBuil
 }
 /// Fluent builder constructing a request to `GetResourcePolicy`.
 ///
-/// Retrieves the resource policy attached to a Continuum resource.
+/// <p>Retrieves the resource policy attached to a Continuum resource.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetResourcePolicyFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,17 +109,17 @@ impl GetResourcePolicyFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The ARN of a resource in the caller's account.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.arn(input.into());
         self
     }
-    /// The ARN of a resource in the caller's account.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn set_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_arn(input);
         self
     }
-    /// The ARN of a resource in the caller's account.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_arn()
     }

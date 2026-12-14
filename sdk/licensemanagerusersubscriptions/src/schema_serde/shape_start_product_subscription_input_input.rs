@@ -69,6 +69,7 @@ static STARTPRODUCTSUBSCRIPTIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'s
     "Tags",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &STARTPRODUCTSUBSCRIPTIONINPUT_MEMBER_TAGS_KEY,
     &STARTPRODUCTSUBSCRIPTIONINPUT_MEMBER_TAGS_VALUE,

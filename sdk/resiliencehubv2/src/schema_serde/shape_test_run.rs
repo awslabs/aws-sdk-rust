@@ -124,6 +124,16 @@ static TESTRUN_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     8,
 )
 .with_map_members(&TESTRUN_MEMBER_PARAMETERS_KEY, &TESTRUN_MEMBER_PARAMETERS_VALUE);
+static TESTRUN_MEMBER_MAX_DURATION_IN_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestRun$maxDurationInMinutes",
+        "com.amazonaws.resiliencehubv2",
+        "TestRun",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "maxDurationInMinutes",
+    9,
+);
 static TESTRUN_MEMBER_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2#TestRun$errorMessage",
@@ -132,7 +142,7 @@ static TESTRUN_MEMBER_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::String,
     "errorMessage",
-    9,
+    10,
 );
 static TESTRUN_MEMBER_REASON_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -142,7 +152,7 @@ static TESTRUN_MEMBER_REASON_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ),
     ::aws_smithy_schema::ShapeType::String,
     "reasonCode",
-    10,
+    11,
 );
 static TESTRUN_MEMBER_STOP_CONDITIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -162,7 +172,7 @@ static TESTRUN_MEMBER_STOP_CONDITIONS: ::aws_smithy_schema::Schema<'static> = ::
     ),
     ::aws_smithy_schema::ShapeType::List,
     "stopConditions",
-    11,
+    12,
 )
 .with_list_member(&TESTRUN_MEMBER_STOP_CONDITIONS_MEMBER);
 static TESTRUN_MEMBER_LOGGING_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -173,7 +183,7 @@ static TESTRUN_MEMBER_LOGGING_CONFIGURATION: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "loggingConfiguration",
-    12,
+    13,
 );
 static TESTRUN_MEMBER_ROLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -183,7 +193,7 @@ static TESTRUN_MEMBER_ROLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ),
     ::aws_smithy_schema::ShapeType::String,
     "roleName",
-    13,
+    14,
 );
 static TESTRUN_MEMBER_TEST_TEMPLATE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -193,7 +203,17 @@ static TESTRUN_MEMBER_TEST_TEMPLATE_ARN: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::String,
     "testTemplateArn",
-    14,
+    15,
+);
+static TESTRUN_MEMBER_TEST_TEMPLATE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestRun$testTemplateVersion",
+        "com.amazonaws.resiliencehubv2",
+        "TestRun",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testTemplateVersion",
+    16,
 );
 static TESTRUN_MEMBER_REPORT_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -203,13 +223,13 @@ static TESTRUN_MEMBER_REPORT_CONFIGURATION: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "reportConfiguration",
-    15,
+    17,
 );
 static TESTRUN_MEMBER_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#TestRun$policy", "com.amazonaws.resiliencehubv2", "TestRun"),
     ::aws_smithy_schema::ShapeType::Structure,
     "policy",
-    16,
+    18,
 );
 static TESTRUN_MEMBER_EFFECTIVE_POLICY_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -219,7 +239,7 @@ static TESTRUN_MEMBER_EFFECTIVE_POLICY_VALUES: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "effectivePolicyValues",
-    17,
+    19,
 );
 static TESTRUN_MEMBER_REPORT_OUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -229,7 +249,7 @@ static TESTRUN_MEMBER_REPORT_OUTPUT: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "reportOutput",
-    18,
+    20,
 );
 static TESTRUN_MEMBER_REGION_SWITCH_PLAN_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -239,7 +259,7 @@ static TESTRUN_MEMBER_REGION_SWITCH_PLAN_ARN: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "regionSwitchPlanArn",
-    19,
+    21,
 );
 static TESTRUN_MEMBER_REGION_SWITCH_EXECUTION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -249,7 +269,7 @@ static TESTRUN_MEMBER_REGION_SWITCH_EXECUTION_ID: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "regionSwitchExecutionId",
-    20,
+    22,
 );
 static TESTRUN_MEMBER_PERMISSION_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -259,7 +279,7 @@ static TESTRUN_MEMBER_PERMISSION_MODEL: ::aws_smithy_schema::Schema<'static> = :
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "permissionModel",
-    21,
+    23,
 );
 static TESTRUN_MEMBER_REGIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -279,7 +299,7 @@ static TESTRUN_MEMBER_REGIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ),
     ::aws_smithy_schema::ShapeType::List,
     "regions",
-    22,
+    24,
 )
 .with_list_member(&TESTRUN_MEMBER_REGIONS_MEMBER);
 static TESTRUN_MEMBER_ACCOUNT_TARGETING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -290,7 +310,7 @@ static TESTRUN_MEMBER_ACCOUNT_TARGETING: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::String,
     "accountTargeting",
-    23,
+    25,
 );
 static TESTRUN_MEMBER_DEV_OPS_AGENT_INVESTIGATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -300,7 +320,7 @@ static TESTRUN_MEMBER_DEV_OPS_AGENT_INVESTIGATION: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "devOpsAgentInvestigation",
-    24,
+    26,
 );
 static TESTRUN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.resiliencehubv2#TestRun", "com.amazonaws.resiliencehubv2", "TestRun"),
@@ -315,12 +335,14 @@ static TESTRUN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schem
         &TESTRUN_MEMBER_EXPERIMENTS,
         &TESTRUN_MEMBER_EVENT_COUNT,
         &TESTRUN_MEMBER_PARAMETERS,
+        &TESTRUN_MEMBER_MAX_DURATION_IN_MINUTES,
         &TESTRUN_MEMBER_ERROR_MESSAGE,
         &TESTRUN_MEMBER_REASON_CODE,
         &TESTRUN_MEMBER_STOP_CONDITIONS,
         &TESTRUN_MEMBER_LOGGING_CONFIGURATION,
         &TESTRUN_MEMBER_ROLE_NAME,
         &TESTRUN_MEMBER_TEST_TEMPLATE_ARN,
+        &TESTRUN_MEMBER_TEST_TEMPLATE_VERSION,
         &TESTRUN_MEMBER_REPORT_CONFIGURATION,
         &TESTRUN_MEMBER_POLICY,
         &TESTRUN_MEMBER_EFFECTIVE_POLICY_VALUES,
@@ -404,6 +426,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TestRun {
                 },
             )?;
         }
+        if let Some(ref val) = self.max_duration_in_minutes {
+            ser.write_integer(&TESTRUN_MEMBER_MAX_DURATION_IN_MINUTES, *val)?;
+        }
         if let Some(ref val) = self.error_message {
             ser.write_string(&TESTRUN_MEMBER_ERROR_MESSAGE, val)?;
         }
@@ -430,6 +455,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TestRun {
         {
             let val = &self.test_template_arn;
             ser.write_string(&TESTRUN_MEMBER_TEST_TEMPLATE_ARN, val)?;
+        }
+        if let Some(ref val) = self.test_template_version {
+            ser.write_string(&TESTRUN_MEMBER_TEST_TEMPLATE_VERSION, val)?;
         }
         if let Some(ref val) = self.report_configuration {
             ser.write_struct(&TESTRUN_MEMBER_REPORT_CONFIGURATION, val)?;
@@ -555,17 +583,24 @@ impl crate::types::builders::TestRunBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.error_message = Some(deser.read_string(member)?);
+                        self.max_duration_in_minutes = Some(deser.read_integer(member)?);
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.reason_code = Some(crate::types::TestRunReasonCode::from(deser.read_string(member)?.as_str()));
+                        self.error_message = Some(deser.read_string(member)?);
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.reason_code = Some(crate::types::TestRunReasonCode::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -579,87 +614,94 @@ impl crate::types::builders::TestRunBuilder {
                         });
                     }
                 }
-                Some(12) => {
+                Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.logging_configuration = Some(crate::types::LoggingConfiguration::deserialize(deser)?);
                     }
                 }
-                Some(13) => {
+                Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.role_name = Some(deser.read_string(member)?);
                     }
                 }
-                Some(14) => {
-                    self.test_template_arn = Some(deser.read_string(member)?);
-                }
                 Some(15) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.report_configuration = Some(crate::types::TestRunReportConfiguration::deserialize(deser)?);
-                    }
+                    self.test_template_arn = Some(deser.read_string(member)?);
                 }
                 Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.policy = Some(crate::types::TestRunPolicySnapshot::deserialize(deser)?);
+                        self.test_template_version = Some(deser.read_string(member)?);
                     }
                 }
                 Some(17) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.effective_policy_values = Some(crate::types::TestRunEffectivePolicyValues::deserialize(deser)?);
+                        self.report_configuration = Some(crate::types::TestRunReportConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(18) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.report_output = Some(crate::types::ReportGenerationResult::deserialize(deser)?);
+                        self.policy = Some(crate::types::TestRunPolicySnapshot::deserialize(deser)?);
                     }
                 }
                 Some(19) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.region_switch_plan_arn = Some(deser.read_string(member)?);
+                        self.effective_policy_values = Some(crate::types::TestRunEffectivePolicyValues::deserialize(deser)?);
                     }
                 }
                 Some(20) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.region_switch_execution_id = Some(deser.read_string(member)?);
+                        self.report_output = Some(crate::types::ReportGenerationResult::deserialize(deser)?);
                     }
                 }
                 Some(21) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.permission_model = Some(crate::types::PermissionModel::deserialize(deser)?);
+                        self.region_switch_plan_arn = Some(deser.read_string(member)?);
                     }
                 }
                 Some(22) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.regions = Some(deser.read_string_list(member)?);
+                        self.region_switch_execution_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(23) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.account_targeting = Some(crate::types::AccountTargeting::from(deser.read_string(member)?.as_str()));
+                        self.permission_model = Some(crate::types::PermissionModel::deserialize(deser)?);
                     }
                 }
                 Some(24) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.regions = Some(deser.read_string_list(member)?);
+                    }
+                }
+                Some(25) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.account_targeting = Some(crate::types::AccountTargeting::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(26) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

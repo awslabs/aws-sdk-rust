@@ -18,7 +18,8 @@ static ADMINDELETEUSERATTRIBUTESINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "Username",
     1,
-);
+)
+.with_sensitive();
 static ADMINDELETEUSERATTRIBUTESINPUT_MEMBER_USER_ATTRIBUTE_NAMES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

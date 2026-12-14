@@ -38,7 +38,8 @@ static VERIFYPINDATAINPUT_MEMBER_ENCRYPTED_PIN_BLOCK: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "EncryptedPinBlock",
     3,
-);
+)
+.with_sensitive();
 static VERIFYPINDATAINPUT_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#VerifyPinDataInput$PrimaryAccountNumber",
@@ -48,7 +49,8 @@ static VERIFYPINDATAINPUT_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryAccountNumber",
     4,
-);
+)
+.with_sensitive();
 static VERIFYPINDATAINPUT_MEMBER_PIN_BLOCK_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#VerifyPinDataInput$PinBlockFormat",

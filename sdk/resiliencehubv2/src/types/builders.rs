@@ -29,6 +29,8 @@ pub use crate::types::_logging_configuration::LoggingConfigurationBuilder;
 
 pub use crate::types::_test::TestBuilder;
 
+pub use crate::types::_test_template::TestTemplateBuilder;
+
 pub use crate::types::_user_journey::UserJourneyBuilder;
 
 pub use crate::types::_finding::FindingBuilder;
@@ -42,8 +44,6 @@ pub use crate::types::_resilience_score::ResilienceScoreBuilder;
 pub use crate::types::_scoring_configuration::ScoringConfigurationBuilder;
 
 pub use crate::types::_test_run::TestRunBuilder;
-
-pub use crate::types::_test_template::TestTemplateBuilder;
 
 pub use crate::types::_validation_exception_field::ValidationExceptionFieldBuilder;
 
@@ -64,6 +64,8 @@ pub use crate::types::_resource_discovery_status::ResourceDiscoveryStatusBuilder
 pub use crate::types::_dev_ops_agent_configuration_view::DevOpsAgentConfigurationViewBuilder;
 
 pub use crate::types::_stop_condition::StopConditionBuilder;
+
+pub use crate::types::_test_template_action_input::TestTemplateActionInputBuilder;
 
 pub use crate::types::_dependency_insight::DependencyInsightBuilder;
 
@@ -119,6 +121,8 @@ pub use crate::types::_test_summary::TestSummaryBuilder;
 
 pub use crate::types::_test_template_summary::TestTemplateSummaryBuilder;
 
+pub use crate::types::_test_template_version_summary::TestTemplateVersionSummaryBuilder;
+
 pub use crate::types::_user_journey_summary::UserJourneySummaryBuilder;
 
 pub use crate::types::_resource_tag::ResourceTagBuilder;
@@ -138,6 +142,8 @@ pub use crate::types::_target_source::TargetSourceBuilder;
 pub use crate::types::_disaster_recovery_source::DisasterRecoverySourceBuilder;
 
 pub use crate::types::_test_action::TestActionBuilder;
+
+pub use crate::types::_test_template_parameter::TestTemplateParameterBuilder;
 
 pub use crate::types::_success_criteria_alarm_input::SuccessCriteriaAlarmInputBuilder;
 
@@ -162,8 +168,6 @@ pub use crate::types::_test_run_success_rate_signal::TestRunSuccessRateSignalBui
 pub use crate::types::_score_signal::ScoreSignalBuilder;
 
 pub use crate::types::_experiment_details::ExperimentDetailsBuilder;
-
-pub use crate::types::_test_template_parameter::TestTemplateParameterBuilder;
 
 pub use crate::types::_query_range::QueryRangeBuilder;
 

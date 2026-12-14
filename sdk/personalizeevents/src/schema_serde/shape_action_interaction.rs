@@ -8,7 +8,8 @@ static ACTIONINTERACTION_MEMBER_ACTION_ID: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "actionId",
     0,
-);
+)
+.with_sensitive();
 static ACTIONINTERACTION_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeevents#ActionInteraction$userId",
@@ -18,7 +19,8 @@ static ACTIONINTERACTION_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "userId",
     1,
-);
+)
+.with_sensitive();
 static ACTIONINTERACTION_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeevents#ActionInteraction$sessionId",
@@ -78,7 +80,8 @@ static ACTIONINTERACTION_MEMBER_IMPRESSION_MEMBER: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ACTIONINTERACTION_MEMBER_IMPRESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeevents#ActionInteraction$impression",
@@ -100,7 +103,8 @@ static ACTIONINTERACTION_MEMBER_PROPERTIES: ::aws_smithy_schema::Schema<'static>
     "properties",
     8,
 )
-.with_media_type("application/json");
+.with_media_type("application/json")
+.with_sensitive();
 static ACTIONINTERACTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.personalizeevents#ActionInteraction",

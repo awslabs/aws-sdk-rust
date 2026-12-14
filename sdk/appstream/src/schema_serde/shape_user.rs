@@ -10,7 +10,8 @@ static USER_MEMBER_USER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "UserName",
     1,
-);
+)
+.with_sensitive();
 static USER_MEMBER_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#User$Enabled", "com.amazonaws.appstream", "User"),
     ::aws_smithy_schema::ShapeType::Boolean,
@@ -28,13 +29,15 @@ static USER_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     4,
-);
+)
+.with_sensitive();
 static USER_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#User$LastName", "com.amazonaws.appstream", "User"),
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     5,
-);
+)
+.with_sensitive();
 static USER_MEMBER_CREATED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#User$CreatedTime", "com.amazonaws.appstream", "User"),
     ::aws_smithy_schema::ShapeType::Timestamp,

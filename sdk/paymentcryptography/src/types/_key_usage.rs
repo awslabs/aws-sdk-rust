@@ -12,6 +12,7 @@
 /// ```text
 /// # let keyusage = unimplemented!();
 /// match keyusage {
+///     KeyUsage::Tr3111ZkaMasterKey => { /* ... */ },
 ///     KeyUsage::Tr31B0BaseDerivationKey => { /* ... */ },
 ///     KeyUsage::Tr31C0CardVerificationKey => { /* ... */ },
 ///     KeyUsage::Tr31D0SymmetricDataEncryptionKey => { /* ... */ },
@@ -64,6 +65,8 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum KeyUsage {
+    #[allow(missing_docs)] // documentation missing in model
+    Tr3111ZkaMasterKey,
     #[allow(missing_docs)] // documentation missing in model
     Tr31B0BaseDerivationKey,
     #[allow(missing_docs)] // documentation missing in model
@@ -119,6 +122,7 @@ pub enum KeyUsage {
 impl ::std::convert::From<&str> for KeyUsage {
     fn from(s: &str) -> Self {
         match s {
+            "TR31_11_ZKA_MASTER_KEY" => KeyUsage::Tr3111ZkaMasterKey,
             "TR31_B0_BASE_DERIVATION_KEY" => KeyUsage::Tr31B0BaseDerivationKey,
             "TR31_C0_CARD_VERIFICATION_KEY" => KeyUsage::Tr31C0CardVerificationKey,
             "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY" => KeyUsage::Tr31D0SymmetricDataEncryptionKey,
@@ -158,6 +162,7 @@ impl KeyUsage {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            KeyUsage::Tr3111ZkaMasterKey => "TR31_11_ZKA_MASTER_KEY",
             KeyUsage::Tr31B0BaseDerivationKey => "TR31_B0_BASE_DERIVATION_KEY",
             KeyUsage::Tr31C0CardVerificationKey => "TR31_C0_CARD_VERIFICATION_KEY",
             KeyUsage::Tr31D0SymmetricDataEncryptionKey => "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY",
@@ -188,6 +193,7 @@ impl KeyUsage {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "TR31_11_ZKA_MASTER_KEY",
             "TR31_B0_BASE_DERIVATION_KEY",
             "TR31_C0_CARD_VERIFICATION_KEY",
             "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY",
@@ -235,6 +241,7 @@ impl KeyUsage {
 impl ::std::fmt::Display for KeyUsage {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            KeyUsage::Tr3111ZkaMasterKey => write!(f, "TR31_11_ZKA_MASTER_KEY"),
             KeyUsage::Tr31B0BaseDerivationKey => write!(f, "TR31_B0_BASE_DERIVATION_KEY"),
             KeyUsage::Tr31C0CardVerificationKey => write!(f, "TR31_C0_CARD_VERIFICATION_KEY"),
             KeyUsage::Tr31D0SymmetricDataEncryptionKey => write!(f, "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"),

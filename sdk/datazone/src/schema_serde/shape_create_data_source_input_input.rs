@@ -8,7 +8,8 @@ static CREATEDATASOURCEINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CREATEDATASOURCEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateDataSourceInput$description",
@@ -18,7 +19,8 @@ static CREATEDATASOURCEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEDATASOURCEINPUT_MEMBER_DOMAIN_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateDataSourceInput$domainIdentifier",
@@ -109,7 +111,8 @@ static CREATEDATASOURCEINPUT_MEMBER_SCHEDULE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Structure,
     "schedule",
     10,
-);
+)
+.with_sensitive();
 static CREATEDATASOURCEINPUT_MEMBER_PUBLISH_ON_IMPORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateDataSourceInput$publishOnImport",
@@ -125,7 +128,8 @@ static CREATEDATASOURCEINPUT_MEMBER_ASSET_FORMS_INPUT_MEMBER: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEDATASOURCEINPUT_MEMBER_ASSET_FORMS_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateDataSourceInput$assetFormsInput",
@@ -136,6 +140,7 @@ static CREATEDATASOURCEINPUT_MEMBER_ASSET_FORMS_INPUT: ::aws_smithy_schema::Sche
     "assetFormsInput",
     12,
 )
+.with_sensitive()
 .with_list_member(&CREATEDATASOURCEINPUT_MEMBER_ASSET_FORMS_INPUT_MEMBER);
 static CREATEDATASOURCEINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

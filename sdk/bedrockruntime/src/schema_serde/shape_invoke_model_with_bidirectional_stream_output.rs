@@ -8,7 +8,8 @@ static INVOKEMODELWITHBIDIRECTIONALSTREAMOUTPUT_MEMBER_CHUNK: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Structure,
     "chunk",
     0,
-);
+)
+.with_sensitive();
 static INVOKEMODELWITHBIDIRECTIONALSTREAMOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockruntime#InvokeModelWithBidirectionalStreamOutput",

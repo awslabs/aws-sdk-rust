@@ -8,7 +8,8 @@ static LEGALENTITY_MEMBER_LEGAL_ENTITY_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "legalEntityName",
     0,
-);
+)
+.with_sensitive();
 static LEGALENTITY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.billing#LegalEntity", "com.amazonaws.billing", "LegalEntity"),
     ::aws_smithy_schema::ShapeType::Structure,

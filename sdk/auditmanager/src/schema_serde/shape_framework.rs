@@ -32,7 +32,8 @@ static FRAMEWORK_MEMBER_COMPLIANCE_TYPE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "complianceType",
     4,
-);
+)
+.with_sensitive();
 static FRAMEWORK_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Framework$description",
@@ -79,6 +80,7 @@ static FRAMEWORK_MEMBER_CONTROL_SETS: ::aws_smithy_schema::Schema<'static> = ::a
     "controlSets",
     8,
 )
+.with_sensitive()
 .with_list_member(&FRAMEWORK_MEMBER_CONTROL_SETS_MEMBER);
 static FRAMEWORK_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -109,7 +111,8 @@ static FRAMEWORK_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "createdBy",
     11,
-);
+)
+.with_sensitive();
 static FRAMEWORK_MEMBER_LAST_UPDATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Framework$lastUpdatedBy",
@@ -119,7 +122,8 @@ static FRAMEWORK_MEMBER_LAST_UPDATED_BY: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "lastUpdatedBy",
     12,
-);
+)
+.with_sensitive();
 static FRAMEWORK_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#TagMap$key", "com.amazonaws.auditmanager", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

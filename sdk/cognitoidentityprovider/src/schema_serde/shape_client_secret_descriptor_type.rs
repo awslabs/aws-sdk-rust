@@ -18,7 +18,8 @@ static CLIENTSECRETDESCRIPTORTYPE_MEMBER_CLIENT_SECRET_VALUE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "ClientSecretValue",
     1,
-);
+)
+.with_sensitive();
 static CLIENTSECRETDESCRIPTORTYPE_MEMBER_CLIENT_SECRET_CREATE_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ClientSecretDescriptorType$ClientSecretCreateDate",

@@ -42,7 +42,8 @@ static REMOTEIPDETAILS_MEMBER_IP_ADDRESS_V4: ::aws_smithy_schema::Schema<'static
     "IpAddressV4",
     3,
 )
-.with_json_name("ipAddressV4");
+.with_json_name("ipAddressV4")
+.with_sensitive();
 static REMOTEIPDETAILS_MEMBER_IP_ADDRESS_V6: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.guardduty#RemoteIpDetails$IpAddressV6",
@@ -53,7 +54,8 @@ static REMOTEIPDETAILS_MEMBER_IP_ADDRESS_V6: ::aws_smithy_schema::Schema<'static
     "IpAddressV6",
     4,
 )
-.with_json_name("ipAddressV6");
+.with_json_name("ipAddressV6")
+.with_sensitive();
 static REMOTEIPDETAILS_MEMBER_ORGANIZATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.guardduty#RemoteIpDetails$Organization",

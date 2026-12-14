@@ -118,7 +118,8 @@ static ONTAPFILESYSTEMCONFIGURATION_MEMBER_FSX_ADMIN_PASSWORD: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "FsxAdminPassword",
     10,
-);
+)
+.with_sensitive();
 static ONTAPFILESYSTEMCONFIGURATION_MEMBER_HA_PAIRS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.fsx#OntapFileSystemConfiguration$HAPairs",

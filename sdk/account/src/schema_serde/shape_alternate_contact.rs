@@ -4,7 +4,8 @@ static ALTERNATECONTACT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     0,
-);
+)
+.with_sensitive();
 static ALTERNATECONTACT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#AlternateContact$Title",
@@ -14,7 +15,8 @@ static ALTERNATECONTACT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     1,
-);
+)
+.with_sensitive();
 static ALTERNATECONTACT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#AlternateContact$EmailAddress",
@@ -24,7 +26,8 @@ static ALTERNATECONTACT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     2,
-);
+)
+.with_sensitive();
 static ALTERNATECONTACT_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#AlternateContact$PhoneNumber",
@@ -34,7 +37,8 @@ static ALTERNATECONTACT_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "PhoneNumber",
     3,
-);
+)
+.with_sensitive();
 static ALTERNATECONTACT_MEMBER_ALTERNATE_CONTACT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#AlternateContact$AlternateContactType",

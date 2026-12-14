@@ -18,7 +18,8 @@ static GENERATECARDVALIDATIONDATAINPUT_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryAccountNumber",
     1,
-);
+)
+.with_sensitive();
 static GENERATECARDVALIDATIONDATAINPUT_MEMBER_GENERATION_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GenerateCardValidationDataInput$GenerationAttributes",

@@ -4,7 +4,8 @@ static MESSAGE_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "content",
     0,
-);
+)
+.with_sensitive();
 static MESSAGE_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lexruntimev2#Message$contentType", "com.amazonaws.lexruntimev2", "Message"),
     ::aws_smithy_schema::ShapeType::String,

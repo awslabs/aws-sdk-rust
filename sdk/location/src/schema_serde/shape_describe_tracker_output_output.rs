@@ -82,7 +82,8 @@ static DESCRIBETRACKEROUTPUT_MEMBER_CREATE_TIME: ::aws_smithy_schema::Schema<'st
     "CreateTime",
     6,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DESCRIBETRACKEROUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeTrackerOutput$UpdateTime",
@@ -93,7 +94,8 @@ static DESCRIBETRACKEROUTPUT_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'st
     "UpdateTime",
     7,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static DESCRIBETRACKEROUTPUT_MEMBER_KMS_KEY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#DescribeTrackerOutput$KmsKeyId",

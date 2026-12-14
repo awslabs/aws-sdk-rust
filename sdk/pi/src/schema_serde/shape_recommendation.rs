@@ -14,7 +14,8 @@ static RECOMMENDATION_MEMBER_RECOMMENDATION_DESCRIPTION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "RecommendationDescription",
     1,
-);
+)
+.with_sensitive();
 static RECOMMENDATION_MEMBER_RECOMMENDATION_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pi#Recommendation$RecommendationDetails",
@@ -24,7 +25,8 @@ static RECOMMENDATION_MEMBER_RECOMMENDATION_DETAILS: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "RecommendationDetails",
     2,
-);
+)
+.with_sensitive();
 static RECOMMENDATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.pi#Recommendation", "com.amazonaws.pi", "Recommendation"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -38,7 +38,8 @@ static GETOPPORTUNITYBULKJOBREPORTURLOUTPUT_MEMBER_URL: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "Url",
     3,
-);
+)
+.with_sensitive();
 static GETOPPORTUNITYBULKJOBREPORTURLOUTPUT_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling.synthetic#GetOpportunityBulkJobReportUrlOutput$ExpiresAt",

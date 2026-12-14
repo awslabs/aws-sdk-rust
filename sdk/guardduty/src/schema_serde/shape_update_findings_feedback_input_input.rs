@@ -49,7 +49,8 @@ static UPDATEFINDINGSFEEDBACKINPUT_MEMBER_COMMENTS: ::aws_smithy_schema::Schema<
     "Comments",
     3,
 )
-.with_json_name("comments");
+.with_json_name("comments")
+.with_sensitive();
 static UPDATEFINDINGSFEEDBACKINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.guardduty.synthetic#UpdateFindingsFeedbackInput",

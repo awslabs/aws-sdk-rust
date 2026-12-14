@@ -8,7 +8,8 @@ static ISOLINEMATCHINGOPTIONS_MEMBER_NAME_HINT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "NameHint",
     0,
-);
+)
+.with_sensitive();
 static ISOLINEMATCHINGOPTIONS_MEMBER_ON_ROAD_THRESHOLD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineMatchingOptions$OnRoadThreshold",
@@ -18,7 +19,8 @@ static ISOLINEMATCHINGOPTIONS_MEMBER_ON_ROAD_THRESHOLD: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Long,
     "OnRoadThreshold",
     1,
-);
+)
+.with_sensitive();
 static ISOLINEMATCHINGOPTIONS_MEMBER_RADIUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineMatchingOptions$Radius",
@@ -28,7 +30,8 @@ static ISOLINEMATCHINGOPTIONS_MEMBER_RADIUS: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Long,
     "Radius",
     2,
-);
+)
+.with_sensitive();
 static ISOLINEMATCHINGOPTIONS_MEMBER_STRATEGY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineMatchingOptions$Strategy",

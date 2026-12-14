@@ -22,4 +22,6 @@ pub mod decode;
 pub mod encode;
 mod escape;
 pub mod protocol;
+mod scan;
+mod tokenizer;
 mod unescape;

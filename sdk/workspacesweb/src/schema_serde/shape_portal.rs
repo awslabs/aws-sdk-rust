@@ -38,7 +38,8 @@ static PORTAL_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     5,
-);
+)
+.with_sensitive();
 static PORTAL_MEMBER_CREATION_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workspacesweb#Portal$creationDate", "com.amazonaws.workspacesweb", "Portal"),
     ::aws_smithy_schema::ShapeType::Timestamp,

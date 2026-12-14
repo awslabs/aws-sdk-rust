@@ -18,7 +18,8 @@ static FAILURETRACE_MEMBER_FAILURE_REASON: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "failureReason",
     1,
-);
+)
+.with_sensitive();
 static FAILURETRACE_MEMBER_FAILURE_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FailureTrace$failureCode",
@@ -38,7 +39,8 @@ static FAILURETRACE_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::Structure,
     "metadata",
     3,
-);
+)
+.with_sensitive();
 static FAILURETRACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#FailureTrace",

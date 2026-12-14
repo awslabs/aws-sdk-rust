@@ -18,7 +18,8 @@ static CREATEASSETOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static CREATEASSETOUTPUT_MEMBER_TYPE_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateAssetOutput$typeIdentifier",
@@ -68,7 +69,8 @@ static CREATEASSETOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "description",
     6,
-);
+)
+.with_sensitive();
 static CREATEASSETOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateAssetOutput$createdAt",

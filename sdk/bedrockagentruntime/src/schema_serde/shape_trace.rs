@@ -8,7 +8,8 @@ static TRACE_MEMBER_GUARDRAILTRACE: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::Structure,
     "guardrailTrace",
     0,
-);
+)
+.with_sensitive();
 static TRACE_MEMBER_PREPROCESSINGTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Trace$preProcessingTrace",
@@ -18,7 +19,8 @@ static TRACE_MEMBER_PREPROCESSINGTRACE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Union,
     "preProcessingTrace",
     1,
-);
+)
+.with_sensitive();
 static TRACE_MEMBER_ORCHESTRATIONTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Trace$orchestrationTrace",
@@ -28,7 +30,8 @@ static TRACE_MEMBER_ORCHESTRATIONTRACE: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Union,
     "orchestrationTrace",
     2,
-);
+)
+.with_sensitive();
 static TRACE_MEMBER_POSTPROCESSINGTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Trace$postProcessingTrace",
@@ -38,7 +41,8 @@ static TRACE_MEMBER_POSTPROCESSINGTRACE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Union,
     "postProcessingTrace",
     3,
-);
+)
+.with_sensitive();
 static TRACE_MEMBER_ROUTINGCLASSIFIERTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Trace$routingClassifierTrace",
@@ -48,7 +52,8 @@ static TRACE_MEMBER_ROUTINGCLASSIFIERTRACE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Union,
     "routingClassifierTrace",
     4,
-);
+)
+.with_sensitive();
 static TRACE_MEMBER_FAILURETRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Trace$failureTrace",
@@ -58,7 +63,8 @@ static TRACE_MEMBER_FAILURETRACE: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::Structure,
     "failureTrace",
     5,
-);
+)
+.with_sensitive();
 static TRACE_MEMBER_CUSTOMORCHESTRATIONTRACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#Trace$customOrchestrationTrace",
@@ -68,7 +74,8 @@ static TRACE_MEMBER_CUSTOMORCHESTRATIONTRACE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Structure,
     "customOrchestrationTrace",
     6,
-);
+)
+.with_sensitive();
 static TRACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagentruntime#Trace", "com.amazonaws.bedrockagentruntime", "Trace"),
     ::aws_smithy_schema::ShapeType::Union,

@@ -8,7 +8,8 @@ static NOTIFICATIONSCONFIGURATION_MEMBER_LAMBDA_FUNCTION_ARN: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "LambdaFunctionArn",
     0,
-);
+)
+.with_sensitive();
 static NOTIFICATIONSCONFIGURATION_MEMBER_SNS_TOPIC_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings#NotificationsConfiguration$SnsTopicArn",
@@ -18,7 +19,8 @@ static NOTIFICATIONSCONFIGURATION_MEMBER_SNS_TOPIC_ARN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "SnsTopicArn",
     1,
-);
+)
+.with_sensitive();
 static NOTIFICATIONSCONFIGURATION_MEMBER_SQS_QUEUE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings#NotificationsConfiguration$SqsQueueArn",
@@ -28,7 +30,8 @@ static NOTIFICATIONSCONFIGURATION_MEMBER_SQS_QUEUE_ARN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "SqsQueueArn",
     2,
-);
+)
+.with_sensitive();
 static NOTIFICATIONSCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmeetings#NotificationsConfiguration",

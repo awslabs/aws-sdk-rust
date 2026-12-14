@@ -28,7 +28,8 @@ static CONTROL_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static CONTROL_MEMBER_TESTING_INFORMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Control$testingInformation",
@@ -38,7 +39,8 @@ static CONTROL_MEMBER_TESTING_INFORMATION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "testingInformation",
     5,
-);
+)
+.with_sensitive();
 static CONTROL_MEMBER_ACTION_PLAN_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Control$actionPlanTitle",
@@ -48,7 +50,8 @@ static CONTROL_MEMBER_ACTION_PLAN_TITLE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "actionPlanTitle",
     6,
-);
+)
+.with_sensitive();
 static CONTROL_MEMBER_ACTION_PLAN_INSTRUCTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Control$actionPlanInstructions",
@@ -58,7 +61,8 @@ static CONTROL_MEMBER_ACTION_PLAN_INSTRUCTIONS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "actionPlanInstructions",
     7,
-);
+)
+.with_sensitive();
 static CONTROL_MEMBER_CONTROL_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Control$controlSources",
@@ -111,7 +115,8 @@ static CONTROL_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "createdBy",
     12,
-);
+)
+.with_sensitive();
 static CONTROL_MEMBER_LAST_UPDATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Control$lastUpdatedBy",
@@ -121,7 +126,8 @@ static CONTROL_MEMBER_LAST_UPDATED_BY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "lastUpdatedBy",
     13,
-);
+)
+.with_sensitive();
 static CONTROL_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#TagMap$key", "com.amazonaws.auditmanager", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

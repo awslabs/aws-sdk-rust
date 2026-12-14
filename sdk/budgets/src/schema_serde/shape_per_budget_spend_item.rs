@@ -95,7 +95,8 @@ static PERBUDGETSPENDITEM_MEMBER_KEYS_MEMBER: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static PERBUDGETSPENDITEM_MEMBER_KEYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.budgets#PerBudgetSpendItem$Keys",
@@ -106,6 +107,7 @@ static PERBUDGETSPENDITEM_MEMBER_KEYS: ::aws_smithy_schema::Schema<'static> = ::
     "Keys",
     8,
 )
+.with_sensitive()
 .with_list_member(&PERBUDGETSPENDITEM_MEMBER_KEYS_MEMBER);
 static PERBUDGETSPENDITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#PerBudgetSpendItem", "com.amazonaws.budgets", "PerBudgetSpendItem"),

@@ -18,7 +18,8 @@ static ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_CIRCLE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "Circle",
     1,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_BOUNDING_BOX_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#BoundingBox$member", "com.amazonaws.georoutes", "BoundingBox"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -35,6 +36,7 @@ static ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_BOUNDING_BOX: ::aws_smithy_schema::Sch
     "BoundingBox",
     2,
 )
+.with_sensitive()
 .with_list_member(&ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_BOUNDING_BOX_MEMBER);
 static ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -49,6 +51,7 @@ static ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER: ::aws_smithy_sc
     "member",
     0,
 )
+.with_sensitive()
 .with_list_member(&ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_POLYGON_MEMBER_MEMBER_MEMBER);
 static ROUTEMATRIXBOUNDARYGEOMETRY_MEMBER_POLYGON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#LinearRings$member", "com.amazonaws.georoutes", "LinearRings"),

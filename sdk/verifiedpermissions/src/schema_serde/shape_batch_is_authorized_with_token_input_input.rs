@@ -18,7 +18,8 @@ static BATCHISAUTHORIZEDWITHTOKENINPUT_MEMBER_IDENTITY_TOKEN: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "identityToken",
     1,
-);
+)
+.with_sensitive();
 static BATCHISAUTHORIZEDWITHTOKENINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#BatchIsAuthorizedWithTokenInput$accessToken",
@@ -28,7 +29,8 @@ static BATCHISAUTHORIZEDWITHTOKENINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     2,
-);
+)
+.with_sensitive();
 static BATCHISAUTHORIZEDWITHTOKENINPUT_MEMBER_ENTITIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions.synthetic#BatchIsAuthorizedWithTokenInput$entities",

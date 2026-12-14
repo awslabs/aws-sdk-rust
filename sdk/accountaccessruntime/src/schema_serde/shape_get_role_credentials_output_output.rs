@@ -8,7 +8,8 @@ static GETROLECREDENTIALSOUTPUT_MEMBER_CREDENTIALS_DETAILS: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Union,
     "credentialsDetails",
     0,
-);
+)
+.with_sensitive();
 static GETROLECREDENTIALSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.accountaccessruntime.synthetic#GetRoleCredentialsOutput",

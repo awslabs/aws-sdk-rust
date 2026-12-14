@@ -4,23 +4,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCollectorDataAccessAuthorizationInput {
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     pub account_id: ::std::option::Option<::std::string::String>,
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub collector_id: ::std::option::Option<::std::string::String>,
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub environment_arn: ::std::option::Option<::std::string::String>,
 }
 impl GetCollectorDataAccessAuthorizationInput {
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     pub fn account_id(&self) -> ::std::option::Option<&str> {
         self.account_id.as_deref()
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(&self) -> ::std::option::Option<&str> {
         self.collector_id.as_deref()
     }
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn environment_arn(&self) -> ::std::option::Option<&str> {
         self.environment_arn.as_deref()
     }
@@ -41,47 +41,47 @@ pub struct GetCollectorDataAccessAuthorizationInputBuilder {
     pub(crate) environment_arn: ::std::option::Option<::std::string::String>,
 }
 impl GetCollectorDataAccessAuthorizationInputBuilder {
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     /// This field is required.
     pub fn account_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.account_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     pub fn set_account_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.account_id = input;
         self
     }
-    /// The AWS account that owns the Collector.
+    /// <p>The identifier of the account.</p>
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.account_id
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     /// This field is required.
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.collector_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.collector_id = input;
         self
     }
-    /// The unique identifier of the Collector.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.collector_id
     }
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn environment_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.environment_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn set_environment_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.environment_arn = input;
         self
     }
-    /// The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+    /// <p>The Amazon Resource Name (ARN) of the environment.</p>
     pub fn get_environment_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.environment_arn
     }

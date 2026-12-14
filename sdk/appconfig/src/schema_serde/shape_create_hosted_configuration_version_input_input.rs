@@ -43,7 +43,8 @@ static CREATEHOSTEDCONFIGURATIONVERSIONINPUT_MEMBER_CONTENT: ::aws_smithy_schema
     "Content",
     3,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static CREATEHOSTEDCONFIGURATIONVERSIONINPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appconfig.synthetic#CreateHostedConfigurationVersionInput$ContentType",

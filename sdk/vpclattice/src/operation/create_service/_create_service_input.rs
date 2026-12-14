@@ -23,6 +23,8 @@ pub struct CreateServiceInput {
     pub auth_type: ::std::option::Option<crate::types::AuthType>,
     /// <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
     pub idle_timeout_seconds: ::std::option::Option<i32>,
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub max_request_duration_seconds: ::std::option::Option<i32>,
 }
 impl CreateServiceInput {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
@@ -59,6 +61,10 @@ impl CreateServiceInput {
     pub fn idle_timeout_seconds(&self) -> ::std::option::Option<i32> {
         self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub fn max_request_duration_seconds(&self) -> ::std::option::Option<i32> {
+        self.max_request_duration_seconds
+    }
 }
 impl CreateServiceInput {
     /// Creates a new builder-style object to manufacture [`CreateServiceInput`](crate::operation::create_service::CreateServiceInput).
@@ -78,6 +84,7 @@ pub struct CreateServiceInputBuilder {
     pub(crate) certificate_arn: ::std::option::Option<::std::string::String>,
     pub(crate) auth_type: ::std::option::Option<crate::types::AuthType>,
     pub(crate) idle_timeout_seconds: ::std::option::Option<i32>,
+    pub(crate) max_request_duration_seconds: ::std::option::Option<i32>,
 }
 impl CreateServiceInputBuilder {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
@@ -203,6 +210,20 @@ impl CreateServiceInputBuilder {
     pub fn get_idle_timeout_seconds(&self) -> &::std::option::Option<i32> {
         &self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub fn max_request_duration_seconds(mut self, input: i32) -> Self {
+        self.max_request_duration_seconds = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub fn set_max_request_duration_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_request_duration_seconds = input;
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+    pub fn get_max_request_duration_seconds(&self) -> &::std::option::Option<i32> {
+        &self.max_request_duration_seconds
+    }
     /// Consumes the builder and constructs a [`CreateServiceInput`](crate::operation::create_service::CreateServiceInput).
     pub fn build(
         self,
@@ -215,6 +236,7 @@ impl CreateServiceInputBuilder {
             certificate_arn: self.certificate_arn,
             auth_type: self.auth_type,
             idle_timeout_seconds: self.idle_timeout_seconds,
+            max_request_duration_seconds: self.max_request_duration_seconds,
         })
     }
 }

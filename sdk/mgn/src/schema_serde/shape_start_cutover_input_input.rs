@@ -42,6 +42,7 @@ static STARTCUTOVERINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::a
     "tags",
     1,
 )
+.with_sensitive()
 .with_map_members(&STARTCUTOVERINPUT_MEMBER_TAGS_KEY, &STARTCUTOVERINPUT_MEMBER_TAGS_VALUE);
 static STARTCUTOVERINPUT_MEMBER_ACCOUNT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

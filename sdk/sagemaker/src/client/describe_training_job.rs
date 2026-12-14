@@ -55,6 +55,7 @@ impl super::Client {
     ///   - [`mlflow_details(Option<MlflowDetails>)`](crate::operation::describe_training_job::DescribeTrainingJobOutput::mlflow_details): <p>The MLflow details of this job.</p>
     ///   - [`progress_info(Option<TrainingProgressInfo>)`](crate::operation::describe_training_job::DescribeTrainingJobOutput::progress_info): <p>The Serverless training job progress information.</p>
     ///   - [`output_model_package_arn(Option<String>)`](crate::operation::describe_training_job::DescribeTrainingJobOutput::output_model_package_arn): <p>The Amazon Resource Name (ARN) of the output model package containing model weights or checkpoints.</p>
+    ///   - [`detailed_observability_config(Option<DetailedObservabilityConfig>)`](crate::operation::describe_training_job::DescribeTrainingJobOutput::detailed_observability_config): <p>The detailed metrics configuration of the training job.</p>
     /// - On failure, responds with [`SdkError<DescribeTrainingJobError>`](crate::operation::describe_training_job::DescribeTrainingJobError)
     pub fn describe_training_job(&self) -> crate::operation::describe_training_job::builders::DescribeTrainingJobFluentBuilder {
         crate::operation::describe_training_job::builders::DescribeTrainingJobFluentBuilder::new(self.handle.clone())

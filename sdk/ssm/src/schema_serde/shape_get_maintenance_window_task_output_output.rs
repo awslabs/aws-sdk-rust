@@ -85,7 +85,8 @@ static GETMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_VALUE: ::aws_smithy
     ::aws_smithy_schema::ShapeType::Structure,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#GetMaintenanceWindowTaskOutput$TaskParameters",
@@ -96,6 +97,7 @@ static GETMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS: ::aws_smithy_schem
     "TaskParameters",
     6,
 )
+.with_sensitive()
 .with_map_members(
     &GETMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_KEY,
     &GETMAINTENANCEWINDOWTASKOUTPUT_MEMBER_TASK_PARAMETERS_VALUE,
@@ -170,7 +172,8 @@ static GETMAINTENANCEWINDOWTASKOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     13,
-);
+)
+.with_sensitive();
 static GETMAINTENANCEWINDOWTASKOUTPUT_MEMBER_CUTOFF_BEHAVIOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#GetMaintenanceWindowTaskOutput$CutoffBehavior",

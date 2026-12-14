@@ -38,7 +38,8 @@ static GETSECRETVALUEOUTPUT_MEMBER_SECRET_BINARY: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Blob,
     "SecretBinary",
     3,
-);
+)
+.with_sensitive();
 static GETSECRETVALUEOUTPUT_MEMBER_SECRET_STRING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.secretsmanager.synthetic#GetSecretValueOutput$SecretString",
@@ -48,7 +49,8 @@ static GETSECRETVALUEOUTPUT_MEMBER_SECRET_STRING: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "SecretString",
     4,
-);
+)
+.with_sensitive();
 static GETSECRETVALUEOUTPUT_MEMBER_VERSION_STAGES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.secretsmanager#SecretVersionStagesType$member",

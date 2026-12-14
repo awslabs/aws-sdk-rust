@@ -163,7 +163,8 @@ static PIPETARGETECSTASKPARAMETERS_MEMBER_REFERENCE_ID: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "ReferenceId",
     12,
-);
+)
+.with_sensitive();
 static PIPETARGETECSTASKPARAMETERS_MEMBER_OVERRIDES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetEcsTaskParameters$Overrides",

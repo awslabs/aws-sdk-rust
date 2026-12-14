@@ -8,7 +8,8 @@ static CUSTOMMETRICDEFINITION_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CUSTOMMETRICDEFINITION_MEMBER_INSTRUCTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#CustomMetricDefinition$instructions",

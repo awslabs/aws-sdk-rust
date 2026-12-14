@@ -161,6 +161,8 @@ pub use crate::types::_address::AddressBuilder;
 
 pub use crate::types::_container_attribute::ContainerAttributeBuilder;
 
+pub use crate::types::_container_attribute_filter_group::ContainerAttributeFilterGroupBuilder;
+
 pub use crate::types::_attachment::AttachmentBuilder;
 
 pub use crate::types::_address_translations::AddressTranslationsBuilder;
@@ -202,6 +204,8 @@ pub use crate::types::_rule_metadata::RuleMetadataBuilder;
 pub use crate::types::_server_certificate::ServerCertificateBuilder;
 
 pub use crate::types::_server_certificate_scope::ServerCertificateScopeBuilder;
+
+pub use crate::types::_container_attribute_predicate::ContainerAttributePredicateBuilder;
 
 pub use crate::types::_rule_option::RuleOptionBuilder;
 

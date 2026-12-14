@@ -20,7 +20,8 @@ static AUTOMATEDREASONINGPOLICYBUILDRESULTASSETMANIFESTENTRY_MEMBER_ASSET_NAME: 
         ::aws_smithy_schema::ShapeType::String,
         "assetName",
         1,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYBUILDRESULTASSETMANIFESTENTRY_MEMBER_ASSET_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

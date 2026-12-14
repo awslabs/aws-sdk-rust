@@ -38,7 +38,8 @@ static KEYBLOCKHEADERS_MEMBER_OPTIONAL_BLOCKS_KEY: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static KEYBLOCKHEADERS_MEMBER_OPTIONAL_BLOCKS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptography#OptionalBlocks$value",
@@ -48,7 +49,8 @@ static KEYBLOCKHEADERS_MEMBER_OPTIONAL_BLOCKS_VALUE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static KEYBLOCKHEADERS_MEMBER_OPTIONAL_BLOCKS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptography#KeyBlockHeaders$OptionalBlocks",

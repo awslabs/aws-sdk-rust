@@ -28,7 +28,8 @@ static UPDATEDOMAINUNITOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static UPDATEDOMAINUNITOUTPUT_MEMBER_OWNERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#DomainUnitOwners$member",
@@ -59,7 +60,8 @@ static UPDATEDOMAINUNITOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static UPDATEDOMAINUNITOUTPUT_MEMBER_PARENT_DOMAIN_UNIT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateDomainUnitOutput$parentDomainUnitId",

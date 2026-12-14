@@ -28,7 +28,8 @@ static INTEGRATIONENVIRONMENTVARIABLEINPUT_MEMBER_VALUE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     2,
-);
+)
+.with_sensitive();
 static INTEGRATIONENVIRONMENTVARIABLEINPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifygen3#IntegrationEnvironmentVariableInput$Type",

@@ -29,7 +29,8 @@ static CREATESITEINPUT_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Structure,
     "Location",
     2,
-);
+)
+.with_sensitive();
 static CREATESITEINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.networkmanager#TagList$member", "com.amazonaws.networkmanager", "TagList"),
     ::aws_smithy_schema::ShapeType::Structure,

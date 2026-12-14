@@ -8,7 +8,8 @@ static BYTECONTENTDOC_MEMBER_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "identifier",
     0,
-);
+)
+.with_sensitive();
 static BYTECONTENTDOC_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ByteContentDoc$contentType",
@@ -28,7 +29,8 @@ static BYTECONTENTDOC_MEMBER_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Blob,
     "data",
     2,
-);
+)
+.with_sensitive();
 static BYTECONTENTDOC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#ByteContentDoc",

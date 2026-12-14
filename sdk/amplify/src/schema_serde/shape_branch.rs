@@ -159,13 +159,15 @@ static BRANCH_MEMBER_BASIC_AUTH_CREDENTIALS: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "basicAuthCredentials",
     19,
-);
+)
+.with_sensitive();
 static BRANCH_MEMBER_BUILD_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.amplify#Branch$buildSpec", "com.amazonaws.amplify", "Branch"),
     ::aws_smithy_schema::ShapeType::String,
     "buildSpec",
     20,
-);
+)
+.with_sensitive();
 static BRANCH_MEMBER_TTL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.amplify#Branch$ttl", "com.amazonaws.amplify", "Branch"),
     ::aws_smithy_schema::ShapeType::String,

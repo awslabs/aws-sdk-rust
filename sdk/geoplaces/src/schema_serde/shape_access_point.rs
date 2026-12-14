@@ -11,6 +11,7 @@ static ACCESSPOINT_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static> = ::aws
     "Position",
     0,
 )
+.with_sensitive()
 .with_list_member(&ACCESSPOINT_MEMBER_POSITION_MEMBER);
 static ACCESSPOINT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#AccessPoint$Type", "com.amazonaws.geoplaces", "AccessPoint"),
@@ -23,13 +24,15 @@ static ACCESSPOINT_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Boolean,
     "Primary",
     2,
-);
+)
+.with_sensitive();
 static ACCESSPOINT_MEMBER_LABEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#AccessPoint$Label", "com.amazonaws.geoplaces", "AccessPoint"),
     ::aws_smithy_schema::ShapeType::String,
     "Label",
     3,
-);
+)
+.with_sensitive();
 static ACCESSPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#AccessPoint", "com.amazonaws.geoplaces", "AccessPoint"),
     ::aws_smithy_schema::ShapeType::Structure,

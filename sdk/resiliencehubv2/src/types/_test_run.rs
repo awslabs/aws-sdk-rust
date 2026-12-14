@@ -22,6 +22,8 @@ pub struct TestRun {
     pub event_count: ::std::option::Option<i32>,
     /// <p>The parameter values used for the test run.</p>
     pub parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    /// <p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>
+    pub max_duration_in_minutes: ::std::option::Option<i32>,
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
     pub error_message: ::std::option::Option<::std::string::String>,
     /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
@@ -34,6 +36,8 @@ pub struct TestRun {
     pub role_name: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the test template snapshotted from the test when the run was started.</p>
     pub test_template_arn: ::std::string::String,
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub test_template_version: ::std::option::Option<::std::string::String>,
     /// <p>The report configuration snapshotted from the service when the run was started.</p>
     pub report_configuration: ::std::option::Option<crate::types::TestRunReportConfiguration>,
     /// <p>The resilience policy snapshotted from the service when the run was started.</p>
@@ -96,6 +100,10 @@ impl TestRun {
     pub fn parameters(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         self.parameters.as_ref()
     }
+    /// <p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>
+    pub fn max_duration_in_minutes(&self) -> ::std::option::Option<i32> {
+        self.max_duration_in_minutes
+    }
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
     pub fn error_message(&self) -> ::std::option::Option<&str> {
         self.error_message.as_deref()
@@ -122,6 +130,10 @@ impl TestRun {
     pub fn test_template_arn(&self) -> &str {
         use std::ops::Deref;
         self.test_template_arn.deref()
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(&self) -> ::std::option::Option<&str> {
+        self.test_template_version.as_deref()
     }
     /// <p>The report configuration snapshotted from the service when the run was started.</p>
     pub fn report_configuration(&self) -> ::std::option::Option<&crate::types::TestRunReportConfiguration> {
@@ -186,12 +198,14 @@ pub struct TestRunBuilder {
     pub(crate) experiments: ::std::option::Option<::std::vec::Vec<crate::types::ExperimentDetails>>,
     pub(crate) event_count: ::std::option::Option<i32>,
     pub(crate) parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    pub(crate) max_duration_in_minutes: ::std::option::Option<i32>,
     pub(crate) error_message: ::std::option::Option<::std::string::String>,
     pub(crate) reason_code: ::std::option::Option<crate::types::TestRunReasonCode>,
     pub(crate) stop_conditions: ::std::option::Option<::std::vec::Vec<crate::types::StopCondition>>,
     pub(crate) logging_configuration: ::std::option::Option<crate::types::LoggingConfiguration>,
     pub(crate) role_name: ::std::option::Option<::std::string::String>,
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) test_template_version: ::std::option::Option<::std::string::String>,
     pub(crate) report_configuration: ::std::option::Option<crate::types::TestRunReportConfiguration>,
     pub(crate) policy: ::std::option::Option<crate::types::TestRunPolicySnapshot>,
     pub(crate) effective_policy_values: ::std::option::Option<crate::types::TestRunEffectivePolicyValues>,
@@ -351,6 +365,20 @@ impl TestRunBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         &self.parameters
     }
+    /// <p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>
+    pub fn max_duration_in_minutes(mut self, input: i32) -> Self {
+        self.max_duration_in_minutes = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>
+    pub fn set_max_duration_in_minutes(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_duration_in_minutes = input;
+        self
+    }
+    /// <p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>
+    pub fn get_max_duration_in_minutes(&self) -> &::std::option::Option<i32> {
+        &self.max_duration_in_minutes
+    }
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
     pub fn error_message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.error_message = ::std::option::Option::Some(input.into());
@@ -441,6 +469,20 @@ impl TestRunBuilder {
     /// <p>The ARN of the test template snapshotted from the test when the run was started.</p>
     pub fn get_test_template_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.test_template_arn
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_template_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_template_version = input;
+        self
+    }
+    /// <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_template_version
     }
     /// <p>The report configuration snapshotted from the service when the run was started.</p>
     pub fn report_configuration(mut self, input: crate::types::TestRunReportConfiguration) -> Self {
@@ -626,6 +668,7 @@ impl TestRunBuilder {
             experiments: self.experiments,
             event_count: self.event_count,
             parameters: self.parameters,
+            max_duration_in_minutes: self.max_duration_in_minutes,
             error_message: self.error_message,
             reason_code: self.reason_code,
             stop_conditions: self.stop_conditions,
@@ -637,6 +680,7 @@ impl TestRunBuilder {
                     "test_template_arn was not specified but it is required when building TestRun",
                 )
             })?,
+            test_template_version: self.test_template_version,
             report_configuration: self.report_configuration,
             policy: self.policy,
             effective_policy_values: self.effective_policy_values,

@@ -123,4 +123,18 @@ impl GetTestTemplateFluentBuilder {
     pub fn get_test_template_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_test_template_arn()
     }
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.test_template_version(input.into());
+        self
+    }
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_test_template_version(input);
+        self
+    }
+    /// <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_test_template_version()
+    }
 }

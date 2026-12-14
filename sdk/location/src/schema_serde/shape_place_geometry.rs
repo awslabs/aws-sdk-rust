@@ -11,6 +11,7 @@ static PLACEGEOMETRY_MEMBER_POINT: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Point",
     0,
 )
+.with_sensitive()
 .with_list_member(&PLACEGEOMETRY_MEMBER_POINT_MEMBER);
 static PLACEGEOMETRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#PlaceGeometry", "com.amazonaws.location", "PlaceGeometry"),

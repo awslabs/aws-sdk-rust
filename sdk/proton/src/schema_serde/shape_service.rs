@@ -10,7 +10,8 @@ static SERVICE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static SERVICE_MEMBER_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#Service$arn", "com.amazonaws.proton", "Service"),
     ::aws_smithy_schema::ShapeType::String,
@@ -46,14 +47,16 @@ static SERVICE_MEMBER_STATUS_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "statusMessage",
     7,
-);
+)
+.with_sensitive();
 static SERVICE_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#Service$spec", "com.amazonaws.proton", "Service"),
     ::aws_smithy_schema::ShapeType::String,
     "spec",
     8,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static SERVICE_MEMBER_PIPELINE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#Service$pipeline", "com.amazonaws.proton", "Service"),
     ::aws_smithy_schema::ShapeType::Structure,

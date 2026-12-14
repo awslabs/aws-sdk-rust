@@ -18,7 +18,8 @@ static UPDATESTATEMACHINEALIASINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static UPDATESTATEMACHINEALIASINPUT_MEMBER_ROUTING_CONFIGURATION_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

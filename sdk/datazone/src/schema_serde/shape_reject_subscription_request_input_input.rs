@@ -30,7 +30,8 @@ static REJECTSUBSCRIPTIONREQUESTINPUT_MEMBER_DECISION_COMMENT: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "decisionComment",
     2,
-);
+)
+.with_sensitive();
 static REJECTSUBSCRIPTIONREQUESTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#RejectSubscriptionRequestInput",

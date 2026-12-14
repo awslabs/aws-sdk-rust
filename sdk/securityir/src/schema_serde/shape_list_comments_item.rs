@@ -58,7 +58,8 @@ static LISTCOMMENTSITEM_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "body",
     5,
-);
+)
+.with_sensitive();
 static LISTCOMMENTSITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir#ListCommentsItem",

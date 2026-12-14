@@ -8,7 +8,8 @@ static PIPESOURCEMANAGEDSTREAMINGKAFKAPARAMETERS_MEMBER_TOPIC_NAME: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "TopicName",
     0,
-);
+)
+.with_sensitive();
 static PIPESOURCEMANAGEDSTREAMINGKAFKAPARAMETERS_MEMBER_STARTING_POSITION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -51,7 +52,8 @@ static PIPESOURCEMANAGEDSTREAMINGKAFKAPARAMETERS_MEMBER_CONSUMER_GROUP_ID: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "ConsumerGroupID",
         4,
-    );
+    )
+    .with_sensitive();
 static PIPESOURCEMANAGEDSTREAMINGKAFKAPARAMETERS_MEMBER_CREDENTIALS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeSourceManagedStreamingKafkaParameters$Credentials",

@@ -8,7 +8,8 @@ static LISTINVESTIGATIONGROUPSOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "nextToken",
     0,
-);
+)
+.with_sensitive();
 static LISTINVESTIGATIONGROUPSOUTPUT_MEMBER_INVESTIGATION_GROUPS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

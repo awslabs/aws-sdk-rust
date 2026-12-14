@@ -19,7 +19,8 @@ static SENDCONNECTOREVENTINPUT_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "UserId",
     1,
-);
+)
+.with_sensitive();
 static SENDCONNECTOREVENTINPUT_MEMBER_OPERATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#SendConnectorEventInput$Operation",
@@ -59,7 +60,8 @@ static SENDCONNECTOREVENTINPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Message",
     5,
-);
+)
+.with_sensitive();
 static SENDCONNECTOREVENTINPUT_MEMBER_DEVICE_DISCOVERY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#SendConnectorEventInput$DeviceDiscoveryId",
@@ -79,7 +81,8 @@ static SENDCONNECTOREVENTINPUT_MEMBER_CONNECTOR_DEVICE_ID: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "ConnectorDeviceId",
     7,
-);
+)
+.with_sensitive();
 static SENDCONNECTOREVENTINPUT_MEMBER_TRACE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#SendConnectorEventInput$TraceId",

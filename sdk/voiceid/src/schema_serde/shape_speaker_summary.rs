@@ -14,7 +14,8 @@ static SPEAKERSUMMARY_MEMBER_CUSTOMER_SPEAKER_ID: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "CustomerSpeakerId",
     1,
-);
+)
+.with_sensitive();
 static SPEAKERSUMMARY_MEMBER_GENERATED_SPEAKER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.voiceid#SpeakerSummary$GeneratedSpeakerId",

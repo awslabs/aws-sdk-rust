@@ -8,7 +8,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_ALL_HAZARDS_RESTRICTED: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Boolean,
     "AllHazardsRestricted",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_AXLE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$AxleCount",
@@ -28,7 +29,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_HAZARDOUS_CARGOS_MEMBER: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_HAZARDOUS_CARGOS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$HazardousCargos",
@@ -49,7 +51,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_HEIGHT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Long,
     "MaxHeight",
     3,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_KPRA_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$MaxKpraLength",
@@ -59,7 +62,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_KPRA_LENGTH: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Long,
     "MaxKpraLength",
     4,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$MaxLength",
@@ -69,7 +73,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_LENGTH: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Long,
     "MaxLength",
     5,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_PAYLOAD_CAPACITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$MaxPayloadCapacity",
@@ -79,7 +84,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_PAYLOAD_CAPACITY: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Long,
     "MaxPayloadCapacity",
     6,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_WEIGHT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$MaxWeight",
@@ -99,7 +105,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_WEIGHT_PER_AXLE: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Long,
     "MaxWeightPerAxle",
     8,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_WEIGHT_PER_AXLE_GROUP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$MaxWeightPerAxleGroup",
@@ -119,7 +126,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_MAX_WIDTH: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Long,
     "MaxWidth",
     10,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_OCCUPANCY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$Occupancy",
@@ -149,7 +157,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_TIME_DEPENDENT: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Boolean,
     "TimeDependent",
     13,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_TRAILER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$TrailerCount",
@@ -169,7 +178,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_TRAVEL_MODE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Boolean,
     "TravelMode",
     15,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_TRUCK_ROAD_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$TruckRoadType",
@@ -189,7 +199,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_TRUCK_TYPE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "TruckType",
     17,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints$TunnelRestrictionCode",
@@ -199,7 +210,8 @@ static ROUTEVIOLATEDCONSTRAINTS_MEMBER_TUNNEL_RESTRICTION_CODE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "TunnelRestrictionCode",
     18,
-);
+)
+.with_sensitive();
 static ROUTEVIOLATEDCONSTRAINTS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteViolatedConstraints",

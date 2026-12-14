@@ -4,26 +4,26 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct GetResourcePolicyOutput {
-    /// The ARN of a Continuum resource that supports a resource policy. Collectors are the only supported resource type; other well-formed Continuum ARNs are rejected with ValidationException.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub arn: ::std::string::String,
-    /// A resource policy in displayable JSON form.
+    /// <p>The policy.</p>
     pub policy: ::std::string::String,
-    /// Opaque optimistic-concurrency token for a resource policy.
+    /// <p>The identifier of the revision.</p>
     pub revision_id: ::std::string::String,
     _request_id: Option<String>,
 }
 impl GetResourcePolicyOutput {
-    /// The ARN of a Continuum resource that supports a resource policy. Collectors are the only supported resource type; other well-formed Continuum ARNs are rejected with ValidationException.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn arn(&self) -> &str {
         use std::ops::Deref;
         self.arn.deref()
     }
-    /// A resource policy in displayable JSON form.
+    /// <p>The policy.</p>
     pub fn policy(&self) -> &str {
         use std::ops::Deref;
         self.policy.deref()
     }
-    /// Opaque optimistic-concurrency token for a resource policy.
+    /// <p>The identifier of the revision.</p>
     pub fn revision_id(&self) -> &str {
         use std::ops::Deref;
         self.revision_id.deref()
@@ -61,48 +61,48 @@ pub struct GetResourcePolicyOutputBuilder {
     _request_id: Option<String>,
 }
 impl GetResourcePolicyOutputBuilder {
-    /// The ARN of a Continuum resource that supports a resource policy. Collectors are the only supported resource type; other well-formed Continuum ARNs are rejected with ValidationException.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     /// This field is required.
     pub fn arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of a Continuum resource that supports a resource policy. Collectors are the only supported resource type; other well-formed Continuum ARNs are rejected with ValidationException.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn set_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.arn = input;
         self
     }
-    /// The ARN of a Continuum resource that supports a resource policy. Collectors are the only supported resource type; other well-formed Continuum ARNs are rejected with ValidationException.
+    /// <p>The Amazon Resource Name (ARN) of the resource.</p>
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.arn
     }
-    /// A resource policy in displayable JSON form.
+    /// <p>The policy.</p>
     /// This field is required.
     pub fn policy(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.policy = ::std::option::Option::Some(input.into());
         self
     }
-    /// A resource policy in displayable JSON form.
+    /// <p>The policy.</p>
     pub fn set_policy(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.policy = input;
         self
     }
-    /// A resource policy in displayable JSON form.
+    /// <p>The policy.</p>
     pub fn get_policy(&self) -> &::std::option::Option<::std::string::String> {
         &self.policy
     }
-    /// Opaque optimistic-concurrency token for a resource policy.
+    /// <p>The identifier of the revision.</p>
     /// This field is required.
     pub fn revision_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.revision_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// Opaque optimistic-concurrency token for a resource policy.
+    /// <p>The identifier of the revision.</p>
     pub fn set_revision_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.revision_id = input;
         self
     }
-    /// Opaque optimistic-concurrency token for a resource policy.
+    /// <p>The identifier of the revision.</p>
     pub fn get_revision_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.revision_id
     }

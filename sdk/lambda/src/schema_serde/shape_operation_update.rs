@@ -40,7 +40,8 @@ static OPERATIONUPDATE_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Payload",
     6,
-);
+)
+.with_sensitive();
 static OPERATIONUPDATE_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#OperationUpdate$Error", "com.amazonaws.lambda", "OperationUpdate"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -28,7 +28,8 @@ static DESCRIBEPIPEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static DESCRIBEPIPEOUTPUT_MEMBER_DESIRED_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes.synthetic#DescribePipeOutput$DesiredState",
@@ -140,7 +141,8 @@ static DESCRIBEPIPEOUTPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static DESCRIBEPIPEOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes.synthetic#DescribePipeOutput$Tags",

@@ -28,7 +28,8 @@ static GETPARAMETERSFORIMPORTOUTPUT_MEMBER_PUBLIC_KEY: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::Blob,
     "PublicKey",
     2,
-);
+)
+.with_sensitive();
 static GETPARAMETERSFORIMPORTOUTPUT_MEMBER_PARAMETERS_VALID_TO: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms.synthetic#GetParametersForImportOutput$ParametersValidTo",

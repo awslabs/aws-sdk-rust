@@ -19,6 +19,7 @@ static LISTDOMAINOBJECTTYPESOUTPUT_MEMBER_ITEMS: ::aws_smithy_schema::Schema<'st
     "Items",
     0,
 )
+.with_sensitive()
 .with_list_member(&LISTDOMAINOBJECTTYPESOUTPUT_MEMBER_ITEMS_MEMBER);
 static LISTDOMAINOBJECTTYPESOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

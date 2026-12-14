@@ -8,7 +8,8 @@ static EVALUATIONFAILEDEVENTDETAILS_MEMBER_ERROR: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "error",
     0,
-);
+)
+.with_sensitive();
 static EVALUATIONFAILEDEVENTDETAILS_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#EvaluationFailedEventDetails$cause",
@@ -18,7 +19,8 @@ static EVALUATIONFAILEDEVENTDETAILS_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "cause",
     1,
-);
+)
+.with_sensitive();
 static EVALUATIONFAILEDEVENTDETAILS_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#EvaluationFailedEventDetails$location",
@@ -28,7 +30,8 @@ static EVALUATIONFAILEDEVENTDETAILS_MEMBER_LOCATION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "location",
     2,
-);
+)
+.with_sensitive();
 static EVALUATIONFAILEDEVENTDETAILS_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#EvaluationFailedEventDetails$state",

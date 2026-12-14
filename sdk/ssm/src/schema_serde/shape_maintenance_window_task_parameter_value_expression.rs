@@ -9,7 +9,8 @@ static MAINTENANCEWINDOWTASKPARAMETERVALUEEXPRESSION_MEMBER_VALUES_MEMBER: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static MAINTENANCEWINDOWTASKPARAMETERVALUEEXPRESSION_MEMBER_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm#MaintenanceWindowTaskParameterValueExpression$Values",
@@ -20,6 +21,7 @@ static MAINTENANCEWINDOWTASKPARAMETERVALUEEXPRESSION_MEMBER_VALUES: ::aws_smithy
     "Values",
     0,
 )
+.with_sensitive()
 .with_list_member(&MAINTENANCEWINDOWTASKPARAMETERVALUEEXPRESSION_MEMBER_VALUES_MEMBER);
 static MAINTENANCEWINDOWTASKPARAMETERVALUEEXPRESSION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

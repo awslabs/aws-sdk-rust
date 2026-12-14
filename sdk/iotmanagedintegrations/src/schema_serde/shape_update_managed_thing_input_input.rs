@@ -19,7 +19,8 @@ static UPDATEMANAGEDTHINGINPUT_MEMBER_OWNER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Owner",
     1,
-);
+)
+.with_sensitive();
 static UPDATEMANAGEDTHINGINPUT_MEMBER_CREDENTIAL_LOCKER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#UpdateManagedThingInput$CredentialLockerId",
@@ -39,7 +40,8 @@ static UPDATEMANAGEDTHINGINPUT_MEMBER_SERIAL_NUMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "SerialNumber",
     3,
-);
+)
+.with_sensitive();
 static UPDATEMANAGEDTHINGINPUT_MEMBER_WI_FI_SIMPLE_SETUP_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -60,7 +62,8 @@ static UPDATEMANAGEDTHINGINPUT_MEMBER_BRAND: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Brand",
     5,
-);
+)
+.with_sensitive();
 static UPDATEMANAGEDTHINGINPUT_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#UpdateManagedThingInput$Model",
@@ -70,7 +73,8 @@ static UPDATEMANAGEDTHINGINPUT_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Model",
     6,
-);
+)
+.with_sensitive();
 static UPDATEMANAGEDTHINGINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#UpdateManagedThingInput$Name",
@@ -131,7 +135,8 @@ static UPDATEMANAGEDTHINGINPUT_MEMBER_CLASSIFICATION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Classification",
     11,
-);
+)
+.with_sensitive();
 static UPDATEMANAGEDTHINGINPUT_MEMBER_HUB_NETWORK_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#UpdateManagedThingInput$HubNetworkMode",

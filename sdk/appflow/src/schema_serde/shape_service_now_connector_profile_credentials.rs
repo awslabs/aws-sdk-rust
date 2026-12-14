@@ -18,7 +18,8 @@ static SERVICENOWCONNECTORPROFILECREDENTIALS_MEMBER_PASSWORD: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "password",
     1,
-);
+)
+.with_sensitive();
 static SERVICENOWCONNECTORPROFILECREDENTIALS_MEMBER_O_AUTH2_CREDENTIALS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

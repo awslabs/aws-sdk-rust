@@ -8,7 +8,8 @@ static WAYPOINTOPTIMIZATIONFAILEDCONSTRAINT_MEMBER_CONSTRAINT: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "Constraint",
     0,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONFAILEDCONSTRAINT_MEMBER_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationFailedConstraint$Reason",
@@ -18,7 +19,8 @@ static WAYPOINTOPTIMIZATIONFAILEDCONSTRAINT_MEMBER_REASON: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "Reason",
     1,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONFAILEDCONSTRAINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationFailedConstraint",

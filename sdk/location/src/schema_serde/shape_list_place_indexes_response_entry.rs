@@ -49,7 +49,8 @@ static LISTPLACEINDEXESRESPONSEENTRY_MEMBER_CREATE_TIME: ::aws_smithy_schema::Sc
     "CreateTime",
     4,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTPLACEINDEXESRESPONSEENTRY_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListPlaceIndexesResponseEntry$UpdateTime",
@@ -60,7 +61,8 @@ static LISTPLACEINDEXESRESPONSEENTRY_MEMBER_UPDATE_TIME: ::aws_smithy_schema::Sc
     "UpdateTime",
     5,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static LISTPLACEINDEXESRESPONSEENTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#ListPlaceIndexesResponseEntry",

@@ -58,7 +58,8 @@ static DESCRIBEAUTOMATIONJOBOUTPUT_MEMBER_INPUT_PAYLOAD: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "InputPayload",
     5,
-);
+)
+.with_sensitive();
 static DESCRIBEAUTOMATIONJOBOUTPUT_MEMBER_OUTPUT_PAYLOAD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#DescribeAutomationJobOutput$OutputPayload",
@@ -68,7 +69,8 @@ static DESCRIBEAUTOMATIONJOBOUTPUT_MEMBER_OUTPUT_PAYLOAD: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "OutputPayload",
     6,
-);
+)
+.with_sensitive();
 static DESCRIBEAUTOMATIONJOBOUTPUT_MEMBER_REQUEST_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight.synthetic#DescribeAutomationJobOutput$RequestId",

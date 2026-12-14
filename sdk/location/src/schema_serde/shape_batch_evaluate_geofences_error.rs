@@ -19,7 +19,8 @@ static BATCHEVALUATEGEOFENCESERROR_MEMBER_SAMPLE_TIME: ::aws_smithy_schema::Sche
     "SampleTime",
     1,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static BATCHEVALUATEGEOFENCESERROR_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#BatchEvaluateGeofencesError$Error",

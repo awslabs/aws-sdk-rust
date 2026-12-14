@@ -60,7 +60,8 @@ static CREATEBRANDPROFILEFROMREGISTRATIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "clientToken",
     4,
-);
+)
+.with_sensitive();
 static CREATEBRANDPROFILEFROMREGISTRATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.endusermessaging.synthetic#CreateBrandProfileFromRegistrationInput",

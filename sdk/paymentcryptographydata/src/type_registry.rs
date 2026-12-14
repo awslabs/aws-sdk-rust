@@ -170,6 +170,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::IncomingDiffieHellmanTr31KeyBlock>(),
                 )
 .insert(
+                    crate::types::IncomingZkaPekDerivationAttributes::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::IncomingZkaPekDerivationAttributes::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::IncomingZkaPekDerivationAttributes::deserialize(d)?))
+                        },).with_serializable::<crate::types::IncomingZkaPekDerivationAttributes>(),
+                )
+.insert(
                     crate::types::error::InternalServerException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::error::InternalServerException::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InternalServerException::deserialize(d)?))
@@ -200,6 +206,18 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::MacAlgorithmEmv>(),
                 )
 .insert(
+                    crate::types::MacAlgorithmZkaGenerate::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::MacAlgorithmZkaGenerate::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::MacAlgorithmZkaGenerate::deserialize(d)?))
+                        },).with_serializable::<crate::types::MacAlgorithmZkaGenerate>(),
+                )
+.insert(
+                    crate::types::MacAlgorithmZkaVerify::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::MacAlgorithmZkaVerify::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::MacAlgorithmZkaVerify::deserialize(d)?))
+                        },).with_serializable::<crate::types::MacAlgorithmZkaVerify>(),
+                )
+.insert(
                     crate::types::MasterCardAttributes::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::MasterCardAttributes::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::MasterCardAttributes::deserialize(d)?))
@@ -210,6 +228,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::OutgoingTr31KeyBlock::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::OutgoingTr31KeyBlock::deserialize(d)?))
                         },).with_serializable::<crate::types::OutgoingTr31KeyBlock>(),
+                )
+.insert(
+                    crate::types::OutgoingZkaPekDerivationAttributes::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::OutgoingZkaPekDerivationAttributes::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::OutgoingZkaPekDerivationAttributes::deserialize(d)?))
+                        },).with_serializable::<crate::types::OutgoingZkaPekDerivationAttributes>(),
                 )
 .insert(
                     crate::types::error::ResourceNotFoundException::SCHEMA.shape_id().clone(),
@@ -342,6 +366,18 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::WrappedWorkingKey::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::WrappedWorkingKey::deserialize(d)?))
                         },).with_serializable::<crate::types::WrappedWorkingKey>(),
+                )
+.insert(
+                    crate::types::ZkaDecryptAttributes::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ZkaDecryptAttributes::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ZkaDecryptAttributes::deserialize(d)?))
+                        },).with_serializable::<crate::types::ZkaDecryptAttributes>(),
+                )
+.insert(
+                    crate::types::ZkaEncryptAttributes::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ZkaEncryptAttributes::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ZkaEncryptAttributes::deserialize(d)?))
+                        },).with_serializable::<crate::types::ZkaEncryptAttributes>(),
                 )
                         .build()
 });

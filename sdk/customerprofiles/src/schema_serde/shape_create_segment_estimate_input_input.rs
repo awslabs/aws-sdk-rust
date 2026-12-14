@@ -29,7 +29,8 @@ static CREATESEGMENTESTIMATEINPUT_MEMBER_SEGMENT_SQL_QUERY: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "SegmentSqlQuery",
     2,
-);
+)
+.with_sensitive();
 static CREATESEGMENTESTIMATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#CreateSegmentEstimateInput",

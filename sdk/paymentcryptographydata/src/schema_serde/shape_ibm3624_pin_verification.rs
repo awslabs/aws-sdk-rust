@@ -8,7 +8,8 @@ static IBM3624PINVERIFICATION_MEMBER_DECIMALIZATION_TABLE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "DecimalizationTable",
     0,
-);
+)
+.with_sensitive();
 static IBM3624PINVERIFICATION_MEMBER_PIN_VALIDATION_DATA_PAD_CHARACTER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +30,8 @@ static IBM3624PINVERIFICATION_MEMBER_PIN_VALIDATION_DATA: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "PinValidationData",
     2,
-);
+)
+.with_sensitive();
 static IBM3624PINVERIFICATION_MEMBER_PIN_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#Ibm3624PinVerification$PinOffset",
@@ -39,7 +41,8 @@ static IBM3624PINVERIFICATION_MEMBER_PIN_OFFSET: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "PinOffset",
     3,
-);
+)
+.with_sensitive();
 static IBM3624PINVERIFICATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#Ibm3624PinVerification",

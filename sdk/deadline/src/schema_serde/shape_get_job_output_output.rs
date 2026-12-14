@@ -229,6 +229,7 @@ static GETJOBOUTPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::
     "parameters",
     18,
 )
+.with_sensitive()
 .with_map_members(&GETJOBOUTPUT_MEMBER_PARAMETERS_KEY, &GETJOBOUTPUT_MEMBER_PARAMETERS_VALUE);
 static GETJOBOUTPUT_MEMBER_ATTACHMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -249,7 +250,8 @@ static GETJOBOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "description",
     20,
-);
+)
+.with_sensitive();
 static GETJOBOUTPUT_MEMBER_MAX_WORKER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline.synthetic#GetJobOutput$maxWorkerCount",

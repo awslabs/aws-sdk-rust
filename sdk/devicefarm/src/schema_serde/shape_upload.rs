@@ -34,7 +34,8 @@ static UPLOAD_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "url",
     5,
-);
+)
+.with_sensitive();
 static UPLOAD_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.devicefarm#Upload$metadata", "com.amazonaws.devicefarm", "Upload"),
     ::aws_smithy_schema::ShapeType::String,

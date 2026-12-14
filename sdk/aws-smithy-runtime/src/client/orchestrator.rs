@@ -15,6 +15,7 @@ use auth::{resolve_identity, sign_request};
 use aws_smithy_async::rt::sleep::AsyncSleep;
 use aws_smithy_runtime_api::box_error::BoxError;
 use aws_smithy_runtime_api::client::http::{HttpClient, HttpConnector, HttpConnectorSettings};
+use aws_smithy_runtime_api::client::identity::ResolveCachedIdentity;
 use aws_smithy_runtime_api::client::interceptors::context::{
     Error, Input, InterceptorContext, Output, RewindResult,
 };
@@ -30,7 +31,7 @@ use aws_smithy_runtime_api::client::ser_de::{
 };
 use aws_smithy_types::body::SdkBody;
 use aws_smithy_types::byte_stream::ByteStream;
-use aws_smithy_types::config_bag::ConfigBag;
+use aws_smithy_types::config_bag::{ConfigBag, Storable, StoreReplace};
 use aws_smithy_types::retry::{MergeRetryConfig, RetryConfig, RetrySpec};
 use aws_smithy_types::timeout::{MergeTimeoutConfig, TimeoutConfig};
 use endpoints::apply_endpoint;
@@ -48,6 +49,21 @@ mod http;
 
 /// Utility for making one-off unmodeled requests with the orchestrator.
 pub mod operation;
+
+/// Config-bag marker requesting that the identity resolved for the current attempt be invalidated
+/// after the target service rejected it with an authentication failure.
+///
+/// Read (and consumed) at the end of `try_attempt`, while the resolved identity is still in
+/// scope, so it must be set no later than the `read_after_deserialization` interceptor hook.
+/// Setting it from `read_after_attempt` is too late: that hook runs afterward in `finally_attempt`,
+/// so the flag would be missed on the final (retries-exhausted) attempt.
+#[doc(hidden)]
+#[derive(Clone, Debug)]
+pub struct InvalidateResolvedIdentity;
+
+impl Storable for InvalidateResolvedIdentity {
+    type Storer = StoreReplace<Self>;
+}
 
 macro_rules! halt {
     ([$ctx:ident] => $err:expr) => {{
@@ -89,7 +105,7 @@ macro_rules! run_interceptors {
         halt_on_err!([$ctx] => run_interceptors!(__private $interceptor($ctx, $rc, $cfg)))
     };
     (__private $interceptor:ident($ctx:ident, $rc:ident, $cfg:ident)) => {
-        Interceptors::new($rc.interceptors()).$interceptor($ctx, $rc, $cfg)
+        Interceptors::new($rc.interceptors_ref()).$interceptor($ctx, $rc, $cfg)
     };
 }
 
@@ -222,10 +238,10 @@ fn apply_configuration(
     runtime_plugins: &RuntimePlugins,
 ) -> Result<RuntimeComponents, BoxError> {
     let client_rc_builder = runtime_plugins.apply_client_configuration(cfg)?;
-    continue_on_err!([ctx] => Interceptors::new(client_rc_builder.interceptors()).read_before_execution(false, ctx, cfg));
+    continue_on_err!([ctx] => Interceptors::new(client_rc_builder.interceptors_ref()).read_before_execution(false, ctx, cfg));
 
     let operation_rc_builder = runtime_plugins.apply_operation_configuration(cfg)?;
-    continue_on_err!([ctx] => Interceptors::new(operation_rc_builder.interceptors()).read_before_execution(true, ctx, cfg));
+    continue_on_err!([ctx] => Interceptors::new(operation_rc_builder.interceptors_ref()).read_before_execution(true, ctx, cfg));
 
     // The order below is important. Client interceptors must run before operation interceptors.
     let components = client_rc_builder
@@ -585,6 +601,18 @@ async fn try_attempt(
 
     ctx.enter_after_deserialization_phase();
     run_interceptors!(halt_on_err: read_after_deserialization(ctx, runtime_components, cfg));
+
+    // An interceptor may flag (via `InvalidateResolvedIdentity`) that the service rejected the
+    // resolved identity. Honor it with the in-scope signing identity, then consume the marker so a
+    // stale flag can't affect the next attempt. `invalidate` is a trait-default no-op for caches
+    // that don't override it.
+    if cfg.load::<InvalidateResolvedIdentity>().is_some() {
+        runtime_components
+            .identity_cache()
+            .invalidate(&identity, runtime_components, cfg);
+        cfg.interceptor_state()
+            .unset::<InvalidateResolvedIdentity>();
+    }
 }
 
 async fn finally_attempt(

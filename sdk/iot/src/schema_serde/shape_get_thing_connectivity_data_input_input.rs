@@ -9,7 +9,8 @@ static GETTHINGCONNECTIVITYDATAINPUT_MEMBER_THING_NAME: ::aws_smithy_schema::Sch
     "thingName",
     0,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static GETTHINGCONNECTIVITYDATAINPUT_MEMBER_INCLUDE_SOCKET_INFORMATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

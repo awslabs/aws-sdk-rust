@@ -18,7 +18,8 @@ static IDENTITYPROVIDERSUMMARY_MEMBER_IDENTITY_PROVIDER_NAME: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "identityProviderName",
     1,
-);
+)
+.with_sensitive();
 static IDENTITYPROVIDERSUMMARY_MEMBER_IDENTITY_PROVIDER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#IdentityProviderSummary$identityProviderType",

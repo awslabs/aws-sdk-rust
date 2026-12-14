@@ -22,7 +22,7 @@ impl crate::operation::get_code_scan::builders::GetCodeScanInputBuilder {
 }
 /// Fluent builder constructing a request to `GetCodeScan`.
 ///
-/// Retrieves one customer-visible environment scan.
+/// <p>Retrieves one customer-visible environment scan.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetCodeScanFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,31 +109,31 @@ impl GetCodeScanFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// Environment that owns the scan.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     pub fn scan_run_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.scan_run_id(input.into());
         self
     }
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     pub fn set_scan_run_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_scan_run_id(input);
         self
     }
-    /// Scan to retrieve.
+    /// <p>The identifier of the scan Run.</p>
     pub fn get_scan_run_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_scan_run_id()
     }

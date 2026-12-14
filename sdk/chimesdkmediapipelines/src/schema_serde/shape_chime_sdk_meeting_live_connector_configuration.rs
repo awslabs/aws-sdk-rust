@@ -8,7 +8,8 @@ static CHIMESDKMEETINGLIVECONNECTORCONFIGURATION_MEMBER_ARN: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "Arn",
     0,
-);
+)
+.with_sensitive();
 static CHIMESDKMEETINGLIVECONNECTORCONFIGURATION_MEMBER_MUX_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmediapipelines#ChimeSdkMeetingLiveConnectorConfiguration$MuxType",

@@ -28,7 +28,8 @@ static OUTPUTFILE_MEMBER_BYTES: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Blob,
     "bytes",
     2,
-);
+)
+.with_sensitive();
 static OUTPUTFILE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#OutputFile",

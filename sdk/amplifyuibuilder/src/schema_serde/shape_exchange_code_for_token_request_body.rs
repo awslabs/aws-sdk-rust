@@ -8,7 +8,8 @@ static EXCHANGECODEFORTOKENREQUESTBODY_MEMBER_CODE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "code",
     0,
-);
+)
+.with_sensitive();
 static EXCHANGECODEFORTOKENREQUESTBODY_MEMBER_REDIRECT_URI: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifyuibuilder#ExchangeCodeForTokenRequestBody$redirectUri",
@@ -28,7 +29,8 @@ static EXCHANGECODEFORTOKENREQUESTBODY_MEMBER_CLIENT_ID: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "clientId",
     2,
-);
+)
+.with_sensitive();
 static EXCHANGECODEFORTOKENREQUESTBODY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifyuibuilder#ExchangeCodeForTokenRequestBody",

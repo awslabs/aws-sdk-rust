@@ -7,6 +7,8 @@ pub struct CreateReportInput {
     pub service_arn: ::std::option::Option<::std::string::String>,
     /// <p>The type of report to generate.</p>
     pub report_type: ::std::option::Option<crate::types::ReportType>,
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub test_run_id: ::std::option::Option<::std::string::String>,
     /// <p>Idempotency token.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
 }
@@ -18,6 +20,10 @@ impl CreateReportInput {
     /// <p>The type of report to generate.</p>
     pub fn report_type(&self) -> ::std::option::Option<&crate::types::ReportType> {
         self.report_type.as_ref()
+    }
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub fn test_run_id(&self) -> ::std::option::Option<&str> {
+        self.test_run_id.as_deref()
     }
     /// <p>Idempotency token.</p>
     pub fn client_token(&self) -> ::std::option::Option<&str> {
@@ -37,6 +43,7 @@ impl CreateReportInput {
 pub struct CreateReportInputBuilder {
     pub(crate) service_arn: ::std::option::Option<::std::string::String>,
     pub(crate) report_type: ::std::option::Option<crate::types::ReportType>,
+    pub(crate) test_run_id: ::std::option::Option<::std::string::String>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
 }
 impl CreateReportInputBuilder {
@@ -70,6 +77,20 @@ impl CreateReportInputBuilder {
     pub fn get_report_type(&self) -> &::std::option::Option<crate::types::ReportType> {
         &self.report_type
     }
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub fn test_run_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_run_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub fn set_test_run_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_run_id = input;
+        self
+    }
+    /// <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+    pub fn get_test_run_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_run_id
+    }
     /// <p>Idempotency token.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_token = ::std::option::Option::Some(input.into());
@@ -91,6 +112,7 @@ impl CreateReportInputBuilder {
         ::std::result::Result::Ok(crate::operation::create_report::CreateReportInput {
             service_arn: self.service_arn,
             report_type: self.report_type,
+            test_run_id: self.test_run_id,
             client_token: self.client_token,
         })
     }

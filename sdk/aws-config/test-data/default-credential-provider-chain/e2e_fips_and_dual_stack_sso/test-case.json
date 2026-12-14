@@ -1,6 +1,7 @@
 {
   "name": "e2e_fips_and_dual_stack_sso",
   "docs": "end to end SSO test with FIPS and dual stack enabled",
+  "secrets": ["secret-access-token"],
   "result": {
     "Ok": {
       "access_key_id": "ASIARCORRECT",

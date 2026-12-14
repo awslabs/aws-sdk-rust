@@ -8,7 +8,8 @@ static UPDATEUSERDETAILS_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "firstName",
     0,
-);
+)
+.with_sensitive();
 static UPDATEUSERDETAILS_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr#UpdateUserDetails$lastName",
@@ -18,7 +19,8 @@ static UPDATEUSERDETAILS_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "lastName",
     1,
-);
+)
+.with_sensitive();
 static UPDATEUSERDETAILS_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr#UpdateUserDetails$username",

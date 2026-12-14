@@ -4,11 +4,11 @@ impl super::Client {
     /// This operation supports pagination; See [`into_paginator()`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::into_paginator).
     ///
     /// - The fluent builder is configurable:
-    ///   - [`environment_id(impl Into<String>)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::set_environment_id):<br>required: **true**<br>Environment whose scans to list.<br>
+    ///   - [`environment_id(impl Into<String>)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::set_environment_id):<br>required: **true**<br><p>The identifier of the environment.</p><br>
     ///   - [`max_results(i32)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::max_results) / [`set_max_results(Option<i32>)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::set_max_results):<br>required: **false**<br>Maximum number of scans to return.<br>
     ///   - [`next_token(impl Into<String>)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::next_token) / [`set_next_token(Option<String>)`](crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder::set_next_token):<br>required: **false**<br>Pagination token returned by a prior request.<br>
     /// - On success, responds with [`ListCodeScansOutput`](crate::operation::list_code_scans::ListCodeScansOutput) with field(s):
-    ///   - [`scans(Vec::<CodeScanSummary>)`](crate::operation::list_code_scans::ListCodeScansOutput::scans): Customer-visible scans ordered by scanRunId descending.
+    ///   - [`scans(Vec::<CodeScanSummary>)`](crate::operation::list_code_scans::ListCodeScansOutput::scans): <p>The scans.</p>
     ///   - [`next_token(Option<String>)`](crate::operation::list_code_scans::ListCodeScansOutput::next_token): Pagination token for the next page, if present.
     /// - On failure, responds with [`SdkError<ListCodeScansError>`](crate::operation::list_code_scans::ListCodeScansError)
     pub fn list_code_scans(&self) -> crate::operation::list_code_scans::builders::ListCodeScansFluentBuilder {

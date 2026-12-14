@@ -9,7 +9,8 @@ static LISTINVESTIGATIONGROUPSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Sche
     "nextToken",
     0,
 )
-.with_http_query("nextToken");
+.with_http_query("nextToken")
+.with_sensitive();
 static LISTINVESTIGATIONGROUPSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.aiops.synthetic#ListInvestigationGroupsInput$maxResults",

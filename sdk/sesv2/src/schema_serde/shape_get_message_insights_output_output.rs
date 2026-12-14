@@ -18,7 +18,8 @@ static GETMESSAGEINSIGHTSOUTPUT_MEMBER_FROM_EMAIL_ADDRESS: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "FromEmailAddress",
     1,
-);
+)
+.with_sensitive();
 static GETMESSAGEINSIGHTSOUTPUT_MEMBER_SUBJECT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#GetMessageInsightsOutput$Subject",
@@ -28,7 +29,8 @@ static GETMESSAGEINSIGHTSOUTPUT_MEMBER_SUBJECT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Subject",
     2,
-);
+)
+.with_sensitive();
 static GETMESSAGEINSIGHTSOUTPUT_MEMBER_EMAIL_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#MessageTagList$member", "com.amazonaws.sesv2", "MessageTagList"),
     ::aws_smithy_schema::ShapeType::Structure,

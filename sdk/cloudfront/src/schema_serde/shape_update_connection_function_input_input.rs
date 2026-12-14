@@ -41,7 +41,8 @@ static UPDATECONNECTIONFUNCTIONINPUT_MEMBER_CONNECTION_FUNCTION_CODE: ::aws_smit
     ::aws_smithy_schema::ShapeType::Blob,
     "ConnectionFunctionCode",
     3,
-);
+)
+.with_sensitive();
 static UPDATECONNECTIONFUNCTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront.synthetic#UpdateConnectionFunctionInput",

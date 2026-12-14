@@ -8,7 +8,8 @@ static S3RECORDINGSINKRUNTIMECONFIGURATION_MEMBER_DESTINATION: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "Destination",
     0,
-);
+)
+.with_sensitive();
 static S3RECORDINGSINKRUNTIMECONFIGURATION_MEMBER_RECORDING_FILE_FORMAT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

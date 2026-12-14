@@ -3,60 +3,60 @@ impl super::Client {
     /// Constructs a fluent builder for the [`GetCodeFinding`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`environment_id(impl Into<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::set_environment_id):<br>required: **true**<br>The environment that owns the finding.<br>
-    ///   - [`finding_id(impl Into<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::finding_id) / [`set_finding_id(Option<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::set_finding_id):<br>required: **true**<br>The unique identifier of the finding to retrieve.<br>
+    ///   - [`environment_id(impl Into<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::environment_id) / [`set_environment_id(Option<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::set_environment_id):<br>required: **true**<br><p>The identifier of the environment.</p><br>
+    ///   - [`finding_id(impl Into<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::finding_id) / [`set_finding_id(Option<String>)`](crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::set_finding_id):<br>required: **true**<br><p>The identifier of the finding.</p><br>
     /// - On success, responds with [`GetCodeFindingOutput`](crate::operation::get_code_finding::GetCodeFindingOutput) with field(s):
-    ///   - [`r#type(FindingType)`](crate::operation::get_code_finding::GetCodeFindingOutput::type): What kind of finding this is. Determines which of the type-specific members below are populated.
-    ///   - [`title(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::title): The producer's title for the finding.
-    ///   - [`severity(FindingSeverityId)`](crate::operation::get_code_finding::GetCodeFindingOutput::severity): The finding's severity.
-    ///   - [`summary(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::summary): A one-paragraph description.
-    ///   - [`detailed_description(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::detailed_description): The full analysis.
-    ///   - [`category(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::category): The producer's vulnerability category. Not a stable filter key across finding types -- see FindingCategory.
-    ///   - [`sub_category(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::sub_category): A more specific classification within `category`.
-    ///   - [`cwe_ids(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::cwe_ids): CWE identifiers classifying the finding.
-    ///   - [`owasp_category(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::owasp_category): The OWASP Top 10 category, when the producer supplies one.
-    ///   - [`mitigation(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::mitigation): How to fix the finding.
-    ///   - [`file_path(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::file_path): The file the finding is about.
-    ///   - [`line_number(Option<i32>)`](crate::operation::get_code_finding::GetCodeFindingOutput::line_number): The 1-indexed line the finding is about. Bounds are enforced server-side rather than by a constraint trait: a numeric constraint generates a distinct newtype per enclosing structure, so the same concept would not share a type across the create input and the read output.
-    ///   - [`cve_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::cve_id): The CVE this finding reports, for software-composition findings. Both code types can carry one: a customer document supplies it under vulnerabilities\[\].cve, and Continuum's scanner reports CVEs for dependency-manifest findings.
-    ///   - [`cvss_base_score(Option<f64>)`](crate::operation::get_code_finding::GetCodeFindingOutput::cvss_base_score): The CVSS base score accompanying `cveId`, when the producer supplies one, from 0.0 to 10.0. Not computed by Continuum. The range is enforced server-side, not by a @range trait -- the smithy-rs server SDK does not support range constraints on double shapes (smithy-rs#2007).
-    ///   - [`affected_packages(Option<Vec::<AffectedPackage>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::affected_packages): Packages implicated by the finding.
-    ///   - [`vulnerable_code(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::vulnerable_code): The vulnerable code fragment.
-    ///   - [`relevant_inputs(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::relevant_inputs): User-controlled inputs that reach the vulnerability.
-    ///   - [`steps_to_reproduce(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::steps_to_reproduce): Steps to reproduce or exploit the finding.
+    ///   - [`r#type(FindingType)`](crate::operation::get_code_finding::GetCodeFindingOutput::type): <p>What kind of finding this is, and who produced it.</p>
+    ///   - [`title(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::title): <p>The title.</p>
+    ///   - [`severity(FindingSeverityId)`](crate::operation::get_code_finding::GetCodeFindingOutput::severity): <p>The severity.</p>
+    ///   - [`summary(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::summary): <p>The summary.</p>
+    ///   - [`detailed_description(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::detailed_description): <p>The detailed Description.</p>
+    ///   - [`category(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::category): <p>The category.</p>
+    ///   - [`sub_category(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::sub_category): <p>The sub Category.</p>
+    ///   - [`cwe_ids(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::cwe_ids): <p>The cwe Ids.</p>
+    ///   - [`owasp_category(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::owasp_category): <p>The owasp Category.</p>
+    ///   - [`mitigation(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::mitigation): <p>The mitigation.</p>
+    ///   - [`file_path(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::file_path): <p>The file Path.</p>
+    ///   - [`line_number(Option<i32>)`](crate::operation::get_code_finding::GetCodeFindingOutput::line_number): <p>The line Number.</p>
+    ///   - [`cve_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::cve_id): <p>The identifier of the cve.</p>
+    ///   - [`cvss_base_score(Option<f64>)`](crate::operation::get_code_finding::GetCodeFindingOutput::cvss_base_score): <p>The cvss Base Score.</p>
+    ///   - [`affected_packages(Option<Vec::<AffectedPackage>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::affected_packages): <p>The affected Packages.</p>
+    ///   - [`vulnerable_code(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::vulnerable_code): <p>The vulnerable Code.</p>
+    ///   - [`relevant_inputs(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::relevant_inputs): <p>The relevant Inputs.</p>
+    ///   - [`steps_to_reproduce(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::steps_to_reproduce): <p>The steps To Reproduce.</p>
     ///   - [`validation(Option<FindingValidation>)`](crate::operation::get_code_finding::GetCodeFindingOutput::validation): The validator's assessment. Absent when no validation ran.
-    ///   - [`end_line(Option<i32>)`](crate::operation::get_code_finding::GetCodeFindingOutput::end_line): The last line of the affected range, from the document's affected_code\[\].end_line.
-    ///   - [`mitre_techniques(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::mitre_techniques): MITRE ATT&amp;CK technique identifiers, from the document's finding_info.attacks\[\].technique.uid.
-    ///   - [`remediation_references(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::remediation_references): Remediation references, from the document's vulnerabilities\[\].remediation.references.
-    ///   - [`ocsf_class(Option<FindingOcsfClass>)`](crate::operation::get_code_finding::GetCodeFindingOutput::ocsf_class): The OCSF class the document declared. Determines whether `posture` is populated.
-    ///   - [`ocsf_schema_version(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::ocsf_schema_version): The OCSF schema version the producer wrote against (metadata.version).
-    ///   - [`product_name(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::product_name): The producing product and vendor (metadata.product).
-    ///   - [`product_vendor_name(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::product_vendor_name): A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP category. Deliberately unconstrained beyond length -- producers do not share a taxonomy, so this is NOT a stable filter key across finding types. Use `cweIds` when a stable classification is needed.
-    ///   - [`product_version(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::product_version): A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP category. Deliberately unconstrained beyond length -- producers do not share a taxonomy, so this is NOT a stable filter key across finding types. Use `cweIds` when a stable classification is needed.
-    ///   - [`source_status(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_status): The producer's own status for the finding, and the enum value behind it. Distinct from `status`, which is Continuum's lifecycle state -- a producer may call a finding "New" while Continuum has it SUBMITTED.
-    ///   - [`source_status_id(Option<i32>)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_status_id): The producer's numeric enum value for `sourceStatus`.
-    ///   - [`first_seen_at(Option<DateTime>)`](crate::operation::get_code_finding::GetCodeFindingOutput::first_seen_at): When the producer first observed the finding (finding_info.first_seen_time). The producer's own clock, not Continuum's.
-    ///   - [`finding_types(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::finding_types): The producer's own classification of the finding (finding_info.types).
-    ///   - [`vulnerabilities(Option<Vec::<FindingVulnerability>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::vulnerabilities): Every vulnerability the document reported. A document may report several; the flat `cveId`/`cvssBaseScore`/`filePath`/`lineNumber` members above carry the first one's identity so a caller that only needs "what and where" does not have to walk this list.
-    ///   - [`resources(Option<Vec::<FindingResource>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::resources): Resources the document named (resources\[\]).
+    ///   - [`end_line(Option<i32>)`](crate::operation::get_code_finding::GetCodeFindingOutput::end_line): <p>The end Line.</p>
+    ///   - [`mitre_techniques(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::mitre_techniques): <p>The mitre Techniques.</p>
+    ///   - [`remediation_references(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::remediation_references): <p>The remediation References.</p>
+    ///   - [`ocsf_class(Option<FindingOcsfClass>)`](crate::operation::get_code_finding::GetCodeFindingOutput::ocsf_class): <p>The ocsf Class.</p>
+    ///   - [`ocsf_schema_version(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::ocsf_schema_version): <p>The ocsf Schema Version.</p>
+    ///   - [`product_name(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::product_name): <p>The product Name.</p>
+    ///   - [`product_vendor_name(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::product_vendor_name): <p>The product Vendor Name.</p>
+    ///   - [`product_version(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::product_version): <p>The product Version.</p>
+    ///   - [`source_status(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_status): <p>The source Status.</p>
+    ///   - [`source_status_id(Option<i32>)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_status_id): <p>The identifier of the source Status.</p>
+    ///   - [`first_seen_at(Option<DateTime>)`](crate::operation::get_code_finding::GetCodeFindingOutput::first_seen_at): <p>The first Seen At.</p>
+    ///   - [`finding_types(Option<Vec::<String>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::finding_types): <p>The finding Types.</p>
+    ///   - [`vulnerabilities(Option<Vec::<FindingVulnerability>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::vulnerabilities): <p>The vulnerabilities.</p>
+    ///   - [`resources(Option<Vec::<FindingResource>>)`](crate::operation::get_code_finding::GetCodeFindingOutput::resources): <p>The resources.</p>
     ///   - [`posture(Option<FindingPosture>)`](crate::operation::get_code_finding::GetCodeFindingOutput::posture): The compliance posture, for an Application Security Posture Finding. Absent for a vulnerability finding.
-    ///   - [`finding_id(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::finding_id): The unique identifier of the finding.
-    ///   - [`finding_arn(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::finding_arn): The ARN of the finding.
-    ///   - [`environment_id(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::environment_id): The environment that owns the finding.
-    ///   - [`source(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::source): The system that produced the finding.
-    ///   - [`source_finding_id(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_finding_id): The producer's own identifier for the finding.
-    ///   - [`reported_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::reported_at): When the producer reported the finding -- its own clock, which is not Continuum's ingestion time. `createdAt` is when Continuum accepted it; these are genuinely different instants and a reader usually wants this one. For CreateCodeFinding, this is the submitted OCSF document's own top-level `time`. For findings Continuum's scanner produces, it is the finding's own creation time. Continuum does not validate it for plausibility: a producer's value is echoed as given, so a `timestamp` here asserts the unit and format, not that the instant is genuine.
-    ///   - [`status(FindingStatus)`](crate::operation::get_code_finding::GetCodeFindingOutput::status): The current lifecycle status of the finding.
-    ///   - [`status_updated_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::status_updated_at): The timestamp when the status last transitioned.
-    ///   - [`created_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::created_at): The timestamp when the finding was ingested.
-    ///   - [`scan_run_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::scan_run_id): The scan that produced the finding, when it came from one. For a finding Continuum's scanner produced, this is the Continuum scan run (see GetCodeScan). For a finding submitted with CreateCodeFinding, it is the OCSF document's `metadata.correlation_uid`, when that value is a valid ScanRunId. Absent when the finding did not come from a scan.
-    ///   - [`status_message(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::status_message): Human-readable context about the current status.
-    ///   - [`discard_reason(Option<FindingDiscardReason>)`](crate::operation::get_code_finding::GetCodeFindingOutput::discard_reason): Why the finding was not escalated. Present only when status is DISCARDED.
-    ///   - [`discard_reasoning(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::discard_reasoning): Customer-facing explanation accompanying `discardReason`.
-    ///   - [`duplicate_of_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::duplicate_of_issue_id): The existing issue this finding duplicates. Present only for the DUPLICATE_OF_* discard reasons.
-    ///   - [`created_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::created_issue_id): The issue Continuum created from this finding.
-    ///   - [`completed_at(Option<DateTime>)`](crate::operation::get_code_finding::GetCodeFindingOutput::completed_at): When processing finished, whether by creating an issue or discarding. Absent while the finding is still in flight.
-    ///   - [`not_pursued_reason(Option<NotPursuedReason>)`](crate::operation::get_code_finding::GetCodeFindingOutput::not_pursued_reason): May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
+    ///   - [`finding_id(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::finding_id): <p>The identifier of the finding.</p>
+    ///   - [`finding_arn(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::finding_arn): <p>The Amazon Resource Name (ARN) of the finding.</p>
+    ///   - [`environment_id(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::environment_id): <p>The identifier of the environment.</p>
+    ///   - [`source(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::source): <p>The source.</p>
+    ///   - [`source_finding_id(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_finding_id): <p>The identifier of the source Finding.</p>
+    ///   - [`reported_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::reported_at): <p>The reported At.</p>
+    ///   - [`status(FindingStatus)`](crate::operation::get_code_finding::GetCodeFindingOutput::status): <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    ///   - [`status_updated_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::status_updated_at): <p>The status Updated At.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::created_at): <p>The timestamp when the resource was created.</p>
+    ///   - [`scan_run_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::scan_run_id): <p>The identifier of the scan Run.</p>
+    ///   - [`status_message(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::status_message): <p>The status Message.</p>
+    ///   - [`discard_reason(Option<FindingDiscardReason>)`](crate::operation::get_code_finding::GetCodeFindingOutput::discard_reason): <p>Why a finding was not escalated into an issue. Present only when status is DISCARDED.</p>
+    ///   - [`discard_reasoning(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::discard_reasoning): <p>The discard Reasoning.</p>
+    ///   - [`duplicate_of_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::duplicate_of_issue_id): <p>The identifier of the duplicate Of Issue.</p>
+    ///   - [`created_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::created_issue_id): <p>The identifier of the created Issue.</p>
+    ///   - [`completed_at(Option<DateTime>)`](crate::operation::get_code_finding::GetCodeFindingOutput::completed_at): <p>The completed At.</p>
+    ///   - [`not_pursued_reason(Option<NotPursuedReason>)`](crate::operation::get_code_finding::GetCodeFindingOutput::not_pursued_reason): <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.</p>
     /// - On failure, responds with [`SdkError<GetCodeFindingError>`](crate::operation::get_code_finding::GetCodeFindingError)
     pub fn get_code_finding(&self) -> crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder {
         crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::new(self.handle.clone())

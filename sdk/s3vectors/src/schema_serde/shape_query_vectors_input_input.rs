@@ -94,7 +94,8 @@ static QUERYVECTORSINPUT_MEMBER_QUERY_TEXTS_MEMBER: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static QUERYVECTORSINPUT_MEMBER_QUERY_TEXTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.s3vectors.synthetic#QueryVectorsInput$queryTexts",

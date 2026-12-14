@@ -28,7 +28,8 @@ static GETWORKUNITRESULTSINPUT_MEMBER_WORK_UNIT_TOKEN: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "WorkUnitToken",
     2,
-);
+)
+.with_sensitive();
 static GETWORKUNITRESULTSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lakeformation.synthetic#GetWorkUnitResultsInput",

@@ -8,7 +8,8 @@ static AUTHENTICATIONRESULTTYPE_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "AccessToken",
     0,
-);
+)
+.with_sensitive();
 static AUTHENTICATIONRESULTTYPE_MEMBER_EXPIRES_IN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#AuthenticationResultType$ExpiresIn",
@@ -38,7 +39,8 @@ static AUTHENTICATIONRESULTTYPE_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "RefreshToken",
     3,
-);
+)
+.with_sensitive();
 static AUTHENTICATIONRESULTTYPE_MEMBER_ID_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#AuthenticationResultType$IdToken",
@@ -48,7 +50,8 @@ static AUTHENTICATIONRESULTTYPE_MEMBER_ID_TOKEN: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "IdToken",
     4,
-);
+)
+.with_sensitive();
 static AUTHENTICATIONRESULTTYPE_MEMBER_NEW_DEVICE_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#AuthenticationResultType$NewDeviceMetadata",

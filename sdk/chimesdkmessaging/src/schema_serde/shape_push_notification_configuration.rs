@@ -8,7 +8,8 @@ static PUSHNOTIFICATIONCONFIGURATION_MEMBER_TITLE: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Title",
     0,
-);
+)
+.with_sensitive();
 static PUSHNOTIFICATIONCONFIGURATION_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#PushNotificationConfiguration$Body",
@@ -18,7 +19,8 @@ static PUSHNOTIFICATIONCONFIGURATION_MEMBER_BODY: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Body",
     1,
-);
+)
+.with_sensitive();
 static PUSHNOTIFICATIONCONFIGURATION_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#PushNotificationConfiguration$Type",

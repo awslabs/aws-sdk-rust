@@ -78,7 +78,8 @@ static GETCODESECURITYINTEGRATIONOUTPUT_MEMBER_AUTHORIZATION_URL: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "authorizationUrl",
     7,
-);
+)
+.with_sensitive();
 static GETCODESECURITYINTEGRATIONOUTPUT_MEMBER_VPC_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspector2.synthetic#GetCodeSecurityIntegrationOutput$vpcConfiguration",
@@ -98,7 +99,8 @@ static GETCODESECURITYINTEGRATIONOUTPUT_MEMBER_INSTANCE_URL: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "instanceUrl",
     9,
-);
+)
+.with_sensitive();
 static GETCODESECURITYINTEGRATIONOUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.inspector2#TagMap$key", "com.amazonaws.inspector2", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

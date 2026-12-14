@@ -8,7 +8,8 @@ static STRIPEPRIVYTOKENRESPONSEOUTPUT_MEMBER_AUTHORIZATION_SIGNATURE: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "authorizationSignature",
     0,
-);
+)
+.with_sensitive();
 static STRIPEPRIVYTOKENRESPONSEOUTPUT_MEMBER_REQUEST_EXPIRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#StripePrivyTokenResponseOutput$requestExpiry",
@@ -38,7 +39,8 @@ static STRIPEPRIVYTOKENRESPONSEOUTPUT_MEMBER_BASIC_AUTH_TOKEN: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "basicAuthToken",
     3,
-);
+)
+.with_sensitive();
 static STRIPEPRIVYTOKENRESPONSEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore#StripePrivyTokenResponseOutput",

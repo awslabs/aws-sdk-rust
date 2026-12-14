@@ -15,6 +15,9 @@ pub struct UpdateTestInput {
     pub role_name: ::std::option::Option<::std::string::String>,
     /// <p>The updated parameter values for the test.</p>
     pub parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    /// <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p>
+    /// <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
+    pub test_template_version: ::std::option::Option<::std::string::String>,
 }
 impl UpdateTestInput {
     /// <p>The identifier of the test to update.</p>
@@ -43,6 +46,11 @@ impl UpdateTestInput {
     pub fn parameters(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         self.parameters.as_ref()
     }
+    /// <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p>
+    /// <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
+    pub fn test_template_version(&self) -> ::std::option::Option<&str> {
+        self.test_template_version.as_deref()
+    }
 }
 impl UpdateTestInput {
     /// Creates a new builder-style object to manufacture [`UpdateTestInput`](crate::operation::update_test::UpdateTestInput).
@@ -61,6 +69,7 @@ pub struct UpdateTestInputBuilder {
     pub(crate) stop_conditions: ::std::option::Option<::std::vec::Vec<crate::types::StopCondition>>,
     pub(crate) role_name: ::std::option::Option<::std::string::String>,
     pub(crate) parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
+    pub(crate) test_template_version: ::std::option::Option<::std::string::String>,
 }
 impl UpdateTestInputBuilder {
     /// <p>The identifier of the test to update.</p>
@@ -166,6 +175,23 @@ impl UpdateTestInputBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>> {
         &self.parameters
     }
+    /// <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p>
+    /// <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
+    pub fn test_template_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.test_template_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p>
+    /// <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
+    pub fn set_test_template_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.test_template_version = input;
+        self
+    }
+    /// <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p>
+    /// <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
+    pub fn get_test_template_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.test_template_version
+    }
     /// Consumes the builder and constructs a [`UpdateTestInput`](crate::operation::update_test::UpdateTestInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::update_test::UpdateTestInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::update_test::UpdateTestInput {
@@ -175,6 +201,7 @@ impl UpdateTestInputBuilder {
             stop_conditions: self.stop_conditions,
             role_name: self.role_name,
             parameters: self.parameters,
+            test_template_version: self.test_template_version,
         })
     }
 }

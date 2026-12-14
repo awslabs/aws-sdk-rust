@@ -9,7 +9,8 @@ static LISTSUPPLEMENTALTAXREGISTRATIONSOUTPUT_MEMBER_TAX_REGISTRATIONS_MEMBER: :
         ::aws_smithy_schema::ShapeType::Structure,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static LISTSUPPLEMENTALTAXREGISTRATIONSOUTPUT_MEMBER_TAX_REGISTRATIONS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

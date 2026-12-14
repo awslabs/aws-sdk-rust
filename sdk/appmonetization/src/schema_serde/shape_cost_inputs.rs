@@ -18,7 +18,8 @@ static COSTINPUTS_MEMBER_UNKNOWN_MEMBER: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static COSTINPUTS_MEMBER_UNKNOWN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#CostInputs$unknown",
@@ -39,7 +40,8 @@ static COSTINPUTS_MEMBER_FIXED_MONTHLY_COST: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Double,
     "fixedMonthlyCost",
     2,
-);
+)
+.with_sensitive();
 static COSTINPUTS_MEMBER_MARGINS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#MarginList$member",
@@ -60,6 +62,7 @@ static COSTINPUTS_MEMBER_MARGINS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     "margins",
     3,
 )
+.with_sensitive()
 .with_list_member(&COSTINPUTS_MEMBER_MARGINS_MEMBER);
 static COSTINPUTS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appmonetization#CostInputs", "com.amazonaws.appmonetization", "CostInputs"),

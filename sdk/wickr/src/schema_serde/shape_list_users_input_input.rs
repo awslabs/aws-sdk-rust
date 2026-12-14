@@ -64,7 +64,8 @@ static LISTUSERSINPUT_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = 
     "firstName",
     5,
 )
-.with_http_query("firstName");
+.with_http_query("firstName")
+.with_sensitive();
 static LISTUSERSINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#ListUsersInput$lastName",
@@ -75,7 +76,8 @@ static LISTUSERSINPUT_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = :
     "lastName",
     6,
 )
-.with_http_query("lastName");
+.with_http_query("lastName")
+.with_sensitive();
 static LISTUSERSINPUT_MEMBER_USERNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wickr.synthetic#ListUsersInput$username",

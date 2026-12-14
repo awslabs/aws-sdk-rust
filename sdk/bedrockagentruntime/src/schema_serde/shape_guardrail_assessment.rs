@@ -8,7 +8,8 @@ static GUARDRAILASSESSMENT_MEMBER_TOPIC_POLICY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "topicPolicy",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILASSESSMENT_MEMBER_CONTENT_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailAssessment$contentPolicy",
@@ -18,7 +19,8 @@ static GUARDRAILASSESSMENT_MEMBER_CONTENT_POLICY: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Structure,
     "contentPolicy",
     1,
-);
+)
+.with_sensitive();
 static GUARDRAILASSESSMENT_MEMBER_WORD_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailAssessment$wordPolicy",
@@ -28,7 +30,8 @@ static GUARDRAILASSESSMENT_MEMBER_WORD_POLICY: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Structure,
     "wordPolicy",
     2,
-);
+)
+.with_sensitive();
 static GUARDRAILASSESSMENT_MEMBER_SENSITIVE_INFORMATION_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailAssessment$sensitiveInformationPolicy",
@@ -38,7 +41,8 @@ static GUARDRAILASSESSMENT_MEMBER_SENSITIVE_INFORMATION_POLICY: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::Structure,
     "sensitiveInformationPolicy",
     3,
-);
+)
+.with_sensitive();
 static GUARDRAILASSESSMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailAssessment",

@@ -53,15 +53,13 @@ static SERVICEQUOTAEXCEEDEDEXCEPTION_TRAITS: std::sync::LazyLock<::aws_smithy_sc
     let mut map = ::aws_smithy_schema::TraitMap::new();
     map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("aws.protocols#awsQueryError", "aws.protocols", "awsQueryError"),
-        {
-            let mut obj = ::std::collections::HashMap::new();
-            obj.insert("code".to_string(), ::aws_smithy_types::Document::String("ServiceQuotaCode".to_string()));
-            obj.insert(
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([
+            ("code".to_string(), ::aws_smithy_types::Document::String("ServiceQuotaCode".to_string())),
+            (
                 "httpResponseCode".to_string(),
                 ::aws_smithy_types::Document::Number(::aws_smithy_types::Number::PosInt(402u64)),
-            );
-            ::aws_smithy_types::Document::Object(obj)
-        },
+            ),
+        ])),
     )));
     map
 });

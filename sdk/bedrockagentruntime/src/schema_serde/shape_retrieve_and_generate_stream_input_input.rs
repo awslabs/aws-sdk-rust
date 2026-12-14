@@ -18,7 +18,8 @@ static RETRIEVEANDGENERATESTREAMINPUT_MEMBER_INPUT: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Structure,
     "input",
     1,
-);
+)
+.with_sensitive();
 static RETRIEVEANDGENERATESTREAMINPUT_MEMBER_RETRIEVE_AND_GENERATE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -49,7 +50,8 @@ static RETRIEVEANDGENERATESTREAMINPUT_MEMBER_USER_CONTEXT: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::Structure,
     "userContext",
     4,
-);
+)
+.with_sensitive();
 static RETRIEVEANDGENERATESTREAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#RetrieveAndGenerateStreamInput",

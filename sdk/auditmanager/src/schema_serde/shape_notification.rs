@@ -24,7 +24,8 @@ static NOTIFICATION_MEMBER_ASSESSMENT_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "assessmentName",
     2,
-);
+)
+.with_sensitive();
 static NOTIFICATION_MEMBER_CONTROL_SET_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Notification$controlSetId",

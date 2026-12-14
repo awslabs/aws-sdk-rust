@@ -58,7 +58,8 @@ static UPDATERESOURCEINPUT_MEMBER_PATCH_DOCUMENT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "PatchDocument",
     5,
-);
+)
+.with_sensitive();
 static UPDATERESOURCEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudcontrol.synthetic#UpdateResourceInput",

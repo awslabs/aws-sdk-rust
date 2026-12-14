@@ -39,7 +39,8 @@ static UPDATEASSESSMENTFRAMEWORKINPUT_MEMBER_COMPLIANCE_TYPE: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "complianceType",
     3,
-);
+)
+.with_sensitive();
 static UPDATEASSESSMENTFRAMEWORKINPUT_MEMBER_CONTROL_SETS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#UpdateAssessmentFrameworkControlSets$member",

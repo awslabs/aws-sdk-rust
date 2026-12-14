@@ -19,7 +19,8 @@ static SENDCHANNELMESSAGEINPUT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Content",
     1,
-);
+)
+.with_sensitive();
 static SENDCHANNELMESSAGEINPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#SendChannelMessageInput$Type",
@@ -49,7 +50,8 @@ static SENDCHANNELMESSAGEINPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Metadata",
     4,
-);
+)
+.with_sensitive();
 static SENDCHANNELMESSAGEINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#SendChannelMessageInput$ClientRequestToken",
@@ -59,7 +61,8 @@ static SENDCHANNELMESSAGEINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "ClientRequestToken",
     5,
-);
+)
+.with_sensitive();
 static SENDCHANNELMESSAGEINPUT_MEMBER_CHIME_BEARER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging.synthetic#SendChannelMessageInput$ChimeBearer",
@@ -90,7 +93,8 @@ static SENDCHANNELMESSAGEINPUT_MEMBER_MESSAGE_ATTRIBUTES_KEY: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static SENDCHANNELMESSAGEINPUT_MEMBER_MESSAGE_ATTRIBUTES_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#MessageAttributeMap$value",
@@ -134,7 +138,8 @@ static SENDCHANNELMESSAGEINPUT_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "ContentType",
     10,
-);
+)
+.with_sensitive();
 static SENDCHANNELMESSAGEINPUT_MEMBER_TARGET_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#TargetList$member",

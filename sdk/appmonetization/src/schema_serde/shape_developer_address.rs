@@ -8,7 +8,8 @@ static DEVELOPERADDRESS_MEMBER_STREET1: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "street1",
     0,
-);
+)
+.with_sensitive();
 static DEVELOPERADDRESS_MEMBER_STREET2: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#DeveloperAddress$street2",
@@ -18,7 +19,8 @@ static DEVELOPERADDRESS_MEMBER_STREET2: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "street2",
     1,
-);
+)
+.with_sensitive();
 static DEVELOPERADDRESS_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#DeveloperAddress$city",
@@ -28,7 +30,8 @@ static DEVELOPERADDRESS_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "city",
     2,
-);
+)
+.with_sensitive();
 static DEVELOPERADDRESS_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#DeveloperAddress$state",
@@ -38,7 +41,8 @@ static DEVELOPERADDRESS_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "state",
     3,
-);
+)
+.with_sensitive();
 static DEVELOPERADDRESS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#DeveloperAddress$postalCode",
@@ -48,7 +52,8 @@ static DEVELOPERADDRESS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "postalCode",
     4,
-);
+)
+.with_sensitive();
 static DEVELOPERADDRESS_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#DeveloperAddress$country",

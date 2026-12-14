@@ -68,7 +68,8 @@ static STARTSYNCEXECUTIONOUTPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "error",
     6,
-);
+)
+.with_sensitive();
 static STARTSYNCEXECUTIONOUTPUT_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#StartSyncExecutionOutput$cause",
@@ -78,7 +79,8 @@ static STARTSYNCEXECUTIONOUTPUT_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "cause",
     7,
-);
+)
+.with_sensitive();
 static STARTSYNCEXECUTIONOUTPUT_MEMBER_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#StartSyncExecutionOutput$input",
@@ -88,7 +90,8 @@ static STARTSYNCEXECUTIONOUTPUT_MEMBER_INPUT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "input",
     8,
-);
+)
+.with_sensitive();
 static STARTSYNCEXECUTIONOUTPUT_MEMBER_INPUT_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#StartSyncExecutionOutput$inputDetails",
@@ -108,7 +111,8 @@ static STARTSYNCEXECUTIONOUTPUT_MEMBER_OUTPUT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "output",
     10,
-);
+)
+.with_sensitive();
 static STARTSYNCEXECUTIONOUTPUT_MEMBER_OUTPUT_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#StartSyncExecutionOutput$outputDetails",

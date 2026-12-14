@@ -40,7 +40,8 @@ static UPDATESITEINPUT_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Structure,
     "Location",
     3,
-);
+)
+.with_sensitive();
 static UPDATESITEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.networkmanager.synthetic#UpdateSiteInput",

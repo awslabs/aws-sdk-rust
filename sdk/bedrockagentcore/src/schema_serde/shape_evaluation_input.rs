@@ -15,6 +15,7 @@ static EVALUATIONINPUT_MEMBER_SESSIONSPANS: ::aws_smithy_schema::Schema<'static>
     "sessionSpans",
     0,
 )
+.with_sensitive()
 .with_list_member(&EVALUATIONINPUT_MEMBER_SESSIONSPANS_MEMBER);
 static EVALUATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

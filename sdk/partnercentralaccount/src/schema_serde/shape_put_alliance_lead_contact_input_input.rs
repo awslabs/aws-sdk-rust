@@ -38,7 +38,8 @@ static PUTALLIANCELEADCONTACTINPUT_MEMBER_EMAIL_VERIFICATION_CODE: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "EmailVerificationCode",
     3,
-);
+)
+.with_sensitive();
 static PUTALLIANCELEADCONTACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount.synthetic#PutAllianceLeadContactInput",

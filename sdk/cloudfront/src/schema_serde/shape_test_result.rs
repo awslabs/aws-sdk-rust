@@ -39,6 +39,7 @@ static TESTRESULT_MEMBER_FUNCTION_EXECUTION_LOGS: ::aws_smithy_schema::Schema<'s
     "FunctionExecutionLogs",
     2,
 )
+.with_sensitive()
 .with_list_member(&TESTRESULT_MEMBER_FUNCTION_EXECUTION_LOGS_MEMBER);
 static TESTRESULT_MEMBER_FUNCTION_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -49,7 +50,8 @@ static TESTRESULT_MEMBER_FUNCTION_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "FunctionErrorMessage",
     3,
-);
+)
+.with_sensitive();
 static TESTRESULT_MEMBER_FUNCTION_OUTPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront#TestResult$FunctionOutput",
@@ -59,7 +61,8 @@ static TESTRESULT_MEMBER_FUNCTION_OUTPUT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "FunctionOutput",
     4,
-);
+)
+.with_sensitive();
 static TESTRESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.cloudfront#TestResult", "com.amazonaws.cloudfront", "TestResult"),
     ::aws_smithy_schema::ShapeType::Structure,

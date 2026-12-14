@@ -22,7 +22,7 @@ impl crate::operation::list_code_scans::builders::ListCodeScansInputBuilder {
 }
 /// Fluent builder constructing a request to `ListCodeScans`.
 ///
-/// Lists customer-visible scans for one environment in descending scanRunId order.
+/// <p>Lists customer-visible scans for one environment in descending scanRunId order.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListCodeScansFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -115,17 +115,17 @@ impl ListCodeScansFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_code_scans::paginator::ListCodeScansPaginator {
         crate::operation::list_code_scans::paginator::ListCodeScansPaginator::new(self.handle, self.inner)
     }
-    /// Environment whose scans to list.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// Environment whose scans to list.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// Environment whose scans to list.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }

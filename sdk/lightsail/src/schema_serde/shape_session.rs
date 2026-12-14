@@ -10,7 +10,8 @@ static SESSION_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "url",
     1,
-);
+)
+.with_sensitive();
 static SESSION_MEMBER_IS_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lightsail#Session$isPrimary", "com.amazonaws.lightsail", "Session"),
     ::aws_smithy_schema::ShapeType::Boolean,

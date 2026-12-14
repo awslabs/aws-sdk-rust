@@ -14,7 +14,8 @@ static SIGNINPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::Blob,
     "Message",
     1,
-);
+)
+.with_sensitive();
 static SIGNINPUT_MEMBER_MESSAGE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kms.synthetic#SignInput$MessageType",

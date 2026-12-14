@@ -70,7 +70,8 @@ static TASKSEARCHSUMMARY_MEMBER_PARAMETERS_VALUE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Union,
     "value",
     1,
-);
+)
+.with_sensitive();
 static TASKSEARCHSUMMARY_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#TaskSearchSummary$parameters",
@@ -81,6 +82,7 @@ static TASKSEARCHSUMMARY_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static>
     "parameters",
     6,
 )
+.with_sensitive()
 .with_map_members(&TASKSEARCHSUMMARY_MEMBER_PARAMETERS_KEY, &TASKSEARCHSUMMARY_MEMBER_PARAMETERS_VALUE);
 static TASKSEARCHSUMMARY_MEMBER_FAILURE_RETRY_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

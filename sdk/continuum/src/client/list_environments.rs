@@ -7,7 +7,7 @@ impl super::Client {
     ///   - [`max_results(i32)`](crate::operation::list_environments::builders::ListEnvironmentsFluentBuilder::max_results) / [`set_max_results(Option<i32>)`](crate::operation::list_environments::builders::ListEnvironmentsFluentBuilder::set_max_results):<br>required: **false**<br>The maximum number of results to return in a single call.<br>
     ///   - [`next_token(impl Into<String>)`](crate::operation::list_environments::builders::ListEnvironmentsFluentBuilder::next_token) / [`set_next_token(Option<String>)`](crate::operation::list_environments::builders::ListEnvironmentsFluentBuilder::set_next_token):<br>required: **false**<br>A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.<br>
     /// - On success, responds with [`ListEnvironmentsOutput`](crate::operation::list_environments::ListEnvironmentsOutput) with field(s):
-    ///   - [`items(Vec::<EnvironmentListEntry>)`](crate::operation::list_environments::ListEnvironmentsOutput::items): Common metadata for the environments in the account, ordered by environmentId descending.
+    ///   - [`items(Vec::<EnvironmentListEntry>)`](crate::operation::list_environments::ListEnvironmentsOutput::items): <p>The items.</p>
     ///   - [`next_token(Option<String>)`](crate::operation::list_environments::ListEnvironmentsOutput::next_token): A pagination token to retrieve the next page of results. Absent when there are no more results.
     /// - On failure, responds with [`SdkError<ListEnvironmentsError>`](crate::operation::list_environments::ListEnvironmentsError)
     pub fn list_environments(&self) -> crate::operation::list_environments::builders::ListEnvironmentsFluentBuilder {

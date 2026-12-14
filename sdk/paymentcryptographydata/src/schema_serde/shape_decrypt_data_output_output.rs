@@ -28,7 +28,8 @@ static DECRYPTDATAOUTPUT_MEMBER_PLAIN_TEXT: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "PlainText",
     2,
-);
+)
+.with_sensitive();
 static DECRYPTDATAOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#DecryptDataOutput",

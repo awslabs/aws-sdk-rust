@@ -28,7 +28,8 @@ static CREATESTREAMSESSIONADMINSHELLOUTPUT_MEMBER_TOKEN_VALUE: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "TokenValue",
     2,
-);
+)
+.with_sensitive();
 static CREATESTREAMSESSIONADMINSHELLOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.gameliftstreams.synthetic#CreateStreamSessionAdminShellOutput",

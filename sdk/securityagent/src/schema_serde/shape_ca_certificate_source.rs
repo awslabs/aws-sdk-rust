@@ -8,7 +8,8 @@ static CACERTIFICATESOURCE_MEMBER_INLINEPEM: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "inlinePem",
     0,
-);
+)
+.with_sensitive();
 static CACERTIFICATESOURCE_MEMBER_ARTIFACTID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityagent#CaCertificateSource$artifactId",

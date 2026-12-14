@@ -70,7 +70,8 @@ static CREATERELATIONALDATABASEINPUT_MEMBER_MASTER_USER_PASSWORD: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "masterUserPassword",
     6,
-);
+)
+.with_sensitive();
 static CREATERELATIONALDATABASEINPUT_MEMBER_PREFERRED_BACKUP_WINDOW: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail.synthetic#CreateRelationalDatabaseInput$preferredBackupWindow",

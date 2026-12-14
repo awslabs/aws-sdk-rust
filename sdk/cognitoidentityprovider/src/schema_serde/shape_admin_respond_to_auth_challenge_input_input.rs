@@ -18,7 +18,8 @@ static ADMINRESPONDTOAUTHCHALLENGEINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static ADMINRESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AdminRespondToAuthChallengeInput$ChallengeName",
@@ -61,6 +62,7 @@ static ADMINRESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_RESPONSES: ::aws_smithy
     "ChallengeResponses",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &ADMINRESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_RESPONSES_KEY,
     &ADMINRESPONDTOAUTHCHALLENGEINPUT_MEMBER_CHALLENGE_RESPONSES_VALUE,
@@ -74,7 +76,8 @@ static ADMINRESPONDTOAUTHCHALLENGEINPUT_MEMBER_SESSION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "Session",
     4,
-);
+)
+.with_sensitive();
 static ADMINRESPONDTOAUTHCHALLENGEINPUT_MEMBER_ANALYTICS_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AdminRespondToAuthChallengeInput$AnalyticsMetadata",

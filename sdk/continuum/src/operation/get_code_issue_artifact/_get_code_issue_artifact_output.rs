@@ -4,51 +4,51 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct GetCodeIssueArtifactOutput {
-    /// The unique identifier of the artifact.
+    /// <p>The identifier of the artifact.</p>
     pub artifact_id: ::std::string::String,
-    /// Semantic category of the artifact.
+    /// <p>The artifact Type.</p>
     pub artifact_type: crate::types::IssueArtifactType,
-    /// MIME type the producer declared for its content.
+    /// <p>The media Type.</p>
     pub media_type: ::std::string::String,
-    /// The artifact body, projected against the shape defined for its artifactType. A type with a defined shape is returned as that structure, and anything else through `IssueArtifactBody.raw`.
+    /// <p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>
     pub body: ::std::option::Option<crate::types::IssueArtifactBody>,
-    /// Producer-defined structured metadata, when the producer supplied any. Returned only for an artifactType whose content has no defined shape, so that the artifact stays inspectable. For an artifactType with a defined shape, `body` carries the content and this member is omitted.
+    /// <p>The metadata.</p>
     pub metadata: ::std::option::Option<::aws_smithy_types::Document>,
-    /// The agent that produced the artifact.
+    /// <p>The producer.</p>
     pub producer: ::std::option::Option<crate::types::IssueArtifactProducerSummary>,
-    /// The timestamp when the artifact was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
     metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl GetCodeIssueArtifactOutput {
-    /// The unique identifier of the artifact.
+    /// <p>The identifier of the artifact.</p>
     pub fn artifact_id(&self) -> &str {
         use std::ops::Deref;
         self.artifact_id.deref()
     }
-    /// Semantic category of the artifact.
+    /// <p>The artifact Type.</p>
     pub fn artifact_type(&self) -> &crate::types::IssueArtifactType {
         &self.artifact_type
     }
-    /// MIME type the producer declared for its content.
+    /// <p>The media Type.</p>
     pub fn media_type(&self) -> &str {
         use std::ops::Deref;
         self.media_type.deref()
     }
-    /// The artifact body, projected against the shape defined for its artifactType. A type with a defined shape is returned as that structure, and anything else through `IssueArtifactBody.raw`.
+    /// <p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>
     pub fn body(&self) -> ::std::option::Option<&crate::types::IssueArtifactBody> {
         self.body.as_ref()
     }
-    /// Producer-defined structured metadata, when the producer supplied any. Returned only for an artifactType whose content has no defined shape, so that the artifact stays inspectable. For an artifactType with a defined shape, `body` carries the content and this member is omitted.
+    /// <p>The metadata.</p>
     pub fn metadata(&self) -> ::std::option::Option<&::aws_smithy_types::Document> {
         self.metadata.as_ref()
     }
-    /// The agent that produced the artifact.
+    /// <p>The producer.</p>
     pub fn producer(&self) -> ::std::option::Option<&crate::types::IssueArtifactProducerSummary> {
         self.producer.as_ref()
     }
-    /// The timestamp when the artifact was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
@@ -110,107 +110,107 @@ pub struct GetCodeIssueArtifactOutputBuilder {
     _request_id: Option<String>,
 }
 impl GetCodeIssueArtifactOutputBuilder {
-    /// The unique identifier of the artifact.
+    /// <p>The identifier of the artifact.</p>
     /// This field is required.
     pub fn artifact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.artifact_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the artifact.
+    /// <p>The identifier of the artifact.</p>
     pub fn set_artifact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.artifact_id = input;
         self
     }
-    /// The unique identifier of the artifact.
+    /// <p>The identifier of the artifact.</p>
     pub fn get_artifact_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.artifact_id
     }
-    /// Semantic category of the artifact.
+    /// <p>The artifact Type.</p>
     /// This field is required.
     pub fn artifact_type(mut self, input: crate::types::IssueArtifactType) -> Self {
         self.artifact_type = ::std::option::Option::Some(input);
         self
     }
-    /// Semantic category of the artifact.
+    /// <p>The artifact Type.</p>
     pub fn set_artifact_type(mut self, input: ::std::option::Option<crate::types::IssueArtifactType>) -> Self {
         self.artifact_type = input;
         self
     }
-    /// Semantic category of the artifact.
+    /// <p>The artifact Type.</p>
     pub fn get_artifact_type(&self) -> &::std::option::Option<crate::types::IssueArtifactType> {
         &self.artifact_type
     }
-    /// MIME type the producer declared for its content.
+    /// <p>The media Type.</p>
     /// This field is required.
     pub fn media_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.media_type = ::std::option::Option::Some(input.into());
         self
     }
-    /// MIME type the producer declared for its content.
+    /// <p>The media Type.</p>
     pub fn set_media_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.media_type = input;
         self
     }
-    /// MIME type the producer declared for its content.
+    /// <p>The media Type.</p>
     pub fn get_media_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.media_type
     }
-    /// The artifact body, projected against the shape defined for its artifactType. A type with a defined shape is returned as that structure, and anything else through `IssueArtifactBody.raw`.
+    /// <p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>
     /// This field is required.
     pub fn body(mut self, input: crate::types::IssueArtifactBody) -> Self {
         self.body = ::std::option::Option::Some(input);
         self
     }
-    /// The artifact body, projected against the shape defined for its artifactType. A type with a defined shape is returned as that structure, and anything else through `IssueArtifactBody.raw`.
+    /// <p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>
     pub fn set_body(mut self, input: ::std::option::Option<crate::types::IssueArtifactBody>) -> Self {
         self.body = input;
         self
     }
-    /// The artifact body, projected against the shape defined for its artifactType. A type with a defined shape is returned as that structure, and anything else through `IssueArtifactBody.raw`.
+    /// <p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>
     pub fn get_body(&self) -> &::std::option::Option<crate::types::IssueArtifactBody> {
         &self.body
     }
-    /// Producer-defined structured metadata, when the producer supplied any. Returned only for an artifactType whose content has no defined shape, so that the artifact stays inspectable. For an artifactType with a defined shape, `body` carries the content and this member is omitted.
+    /// <p>The metadata.</p>
     pub fn metadata(mut self, input: ::aws_smithy_types::Document) -> Self {
         self.metadata = ::std::option::Option::Some(input);
         self
     }
-    /// Producer-defined structured metadata, when the producer supplied any. Returned only for an artifactType whose content has no defined shape, so that the artifact stays inspectable. For an artifactType with a defined shape, `body` carries the content and this member is omitted.
+    /// <p>The metadata.</p>
     pub fn set_metadata(mut self, input: ::std::option::Option<::aws_smithy_types::Document>) -> Self {
         self.metadata = input;
         self
     }
-    /// Producer-defined structured metadata, when the producer supplied any. Returned only for an artifactType whose content has no defined shape, so that the artifact stays inspectable. For an artifactType with a defined shape, `body` carries the content and this member is omitted.
+    /// <p>The metadata.</p>
     pub fn get_metadata(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.metadata
     }
-    /// The agent that produced the artifact.
+    /// <p>The producer.</p>
     /// This field is required.
     pub fn producer(mut self, input: crate::types::IssueArtifactProducerSummary) -> Self {
         self.producer = ::std::option::Option::Some(input);
         self
     }
-    /// The agent that produced the artifact.
+    /// <p>The producer.</p>
     pub fn set_producer(mut self, input: ::std::option::Option<crate::types::IssueArtifactProducerSummary>) -> Self {
         self.producer = input;
         self
     }
-    /// The agent that produced the artifact.
+    /// <p>The producer.</p>
     pub fn get_producer(&self) -> &::std::option::Option<crate::types::IssueArtifactProducerSummary> {
         &self.producer
     }
-    /// The timestamp when the artifact was created.
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the artifact was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// The timestamp when the artifact was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }

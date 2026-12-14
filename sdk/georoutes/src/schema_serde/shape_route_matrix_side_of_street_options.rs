@@ -15,6 +15,7 @@ static ROUTEMATRIXSIDEOFSTREETOPTIONS_MEMBER_POSITION: ::aws_smithy_schema::Sche
     "Position",
     0,
 )
+.with_sensitive()
 .with_list_member(&ROUTEMATRIXSIDEOFSTREETOPTIONS_MEMBER_POSITION_MEMBER);
 static ROUTEMATRIXSIDEOFSTREETOPTIONS_MEMBER_USE_WITH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

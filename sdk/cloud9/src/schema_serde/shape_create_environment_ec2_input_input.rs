@@ -18,7 +18,8 @@ static CREATEENVIRONMENTEC2INPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEENVIRONMENTEC2INPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloud9.synthetic#CreateEnvironmentEC2Input$clientRequestToken",
@@ -84,7 +85,8 @@ static CREATEENVIRONMENTEC2INPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEENVIRONMENTEC2INPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloud9.synthetic#CreateEnvironmentEC2Input$tags",
@@ -95,6 +97,7 @@ static CREATEENVIRONMENTEC2INPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'stati
     "tags",
     8,
 )
+.with_sensitive()
 .with_list_member(&CREATEENVIRONMENTEC2INPUT_MEMBER_TAGS_MEMBER);
 static CREATEENVIRONMENTEC2INPUT_MEMBER_CONNECTION_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

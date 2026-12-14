@@ -19,17 +19,20 @@ static GOOGLEANALYTICSCONNECTORPROFILECREDENTIALS_MEMBER_CLIENT_SECRET: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "clientSecret",
         1,
-    );
-static GOOGLEANALYTICSCONNECTORPROFILECREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.appflow#GoogleAnalyticsConnectorProfileCredentials$accessToken",
-        "com.amazonaws.appflow",
-        "GoogleAnalyticsConnectorProfileCredentials",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "accessToken",
-    2,
-);
+    )
+    .with_sensitive();
+static GOOGLEANALYTICSCONNECTORPROFILECREDENTIALS_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.appflow#GoogleAnalyticsConnectorProfileCredentials$accessToken",
+            "com.amazonaws.appflow",
+            "GoogleAnalyticsConnectorProfileCredentials",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "accessToken",
+        2,
+    )
+    .with_sensitive();
 static GOOGLEANALYTICSCONNECTORPROFILECREDENTIALS_MEMBER_REFRESH_TOKEN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

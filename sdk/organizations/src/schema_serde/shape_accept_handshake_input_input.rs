@@ -18,7 +18,8 @@ static ACCEPTHANDSHAKEINPUT_MEMBER_ONE_TIME_PASSCODE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "OneTimePasscode",
     1,
-);
+)
+.with_sensitive();
 static ACCEPTHANDSHAKEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.organizations.synthetic#AcceptHandshakeInput",

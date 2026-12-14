@@ -18,7 +18,8 @@ static CREATEREGISTRYINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEREGISTRYINPUT_MEMBER_AUTHORIZER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#CreateRegistryInput$authorizerType",

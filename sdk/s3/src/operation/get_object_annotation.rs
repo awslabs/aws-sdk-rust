@@ -70,7 +70,32 @@ impl GetObjectAnnotation {
         config_override: ::std::option::Option<crate::config::Builder>,
     ) -> ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins {
         let mut runtime_plugins = client_runtime_plugins.with_operation_plugin(Self::new());
-
+        runtime_plugins =
+            runtime_plugins.with_operation_plugin(
+                ::aws_smithy_runtime_api::client::runtime_plugin::StaticRuntimePlugin::new().with_runtime_components(
+                    ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("AwsErrorCodeClassifier")
+                        .with_retry_classifier(
+                            ::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<
+                                crate::operation::get_object_annotation::GetObjectAnnotationError,
+                            >::builder()
+                            .transient_errors({
+                                let mut transient_errors: Vec<&'static str> = ::aws_runtime::retries::classifiers::TRANSIENT_ERRORS.into();
+                                transient_errors.push("InternalError");
+                                ::std::borrow::Cow::Owned(transient_errors)
+                            })
+                            .invalid_credential_errors(
+                                if client_config.behavior_version.is_some_and(|bv| {
+                                    bv.is_at_least(::aws_smithy_runtime_api::client::behavior_version::BehaviorVersion::v2026_12_14())
+                                }) {
+                                    &["ExpiredToken", "ExpiredTokenException"] as &[&'static str]
+                                } else {
+                                    &[]
+                                },
+                            )
+                            .build(),
+                        ),
+                ),
+            );
         if let ::std::option::Option::Some(config_override) = config_override {
             for plugin in config_override.runtime_plugins.iter().cloned() {
                 runtime_plugins = runtime_plugins.with_operation_plugin(plugin);
@@ -86,6 +111,24 @@ impl GetObjectAnnotation {
 }
 impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for GetObjectAnnotation {
     fn config(&self) -> ::std::option::Option<::aws_smithy_types::config_bag::FrozenLayer> {
+        // The layer is the same for every request, so build it once per process.
+        static CONFIG: ::std::sync::OnceLock<::aws_smithy_types::config_bag::FrozenLayer> = ::std::sync::OnceLock::new();
+        ::std::option::Option::Some(CONFIG.get_or_init(Self::build_config).clone())
+    }
+
+    fn runtime_components(
+        &self,
+        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
+    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
+        // As for `config`: the components do not depend on the request.
+        static COMPONENTS: ::std::sync::OnceLock<::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> =
+            ::std::sync::OnceLock::new();
+        ::std::borrow::Cow::Borrowed(COMPONENTS.get_or_init(Self::build_runtime_components))
+    }
+}
+
+impl GetObjectAnnotation {
+    fn build_config() -> ::aws_smithy_types::config_bag::FrozenLayer {
         let mut cfg = ::aws_smithy_types::config_bag::Layer::new("GetObjectAnnotation");
 
         cfg.store_put(::aws_smithy_runtime_api::client::ser_de::SharedRequestSerializer::new(
@@ -114,71 +157,87 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for GetObje
             ..::std::default::Default::default()
         });
 
-        ::std::option::Option::Some(cfg.freeze())
+        cfg.freeze()
     }
 
-    fn runtime_components(
-        &self,
-        _: &::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder,
-    ) -> ::std::borrow::Cow<'_, ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder> {
-        #[allow(unused_mut)]
-                    let mut rcb = ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("GetObjectAnnotation")
-                            .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(GetObjectAnnotationTelemetryInputCaptureInterceptor))
-.with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(::aws_smithy_runtime::client::stalled_stream_protection::StalledStreamProtectionInterceptor::default()))
-.with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(GetObjectAnnotationEndpointParamsInterceptor))
-.with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(crate::http_response_checksum::ResponseChecksumInterceptor::new(
-                                ["crc64nvme", "crc32", "crc32c", "sha256", "sha1", "sha512", "md5", "xxhash64", "xxhash3", "xxhash128"].as_slice(),
-                                |input: &::aws_smithy_runtime_api::client::interceptors::context::Input| {
+    fn build_runtime_components() -> ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder {
+        ::aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder::new("GetObjectAnnotation")
+            .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
+                GetObjectAnnotationTelemetryInputCaptureInterceptor,
+            ))
+            .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
+                ::aws_smithy_runtime::client::stalled_stream_protection::StalledStreamProtectionInterceptor::default(),
+            ))
+            .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
+                GetObjectAnnotationEndpointParamsInterceptor,
+            ))
+            .with_interceptor(::aws_smithy_runtime_api::client::interceptors::SharedInterceptor::permanent(
+                crate::http_response_checksum::ResponseChecksumInterceptor::new(
+                    [
+                        "crc64nvme",
+                        "crc32",
+                        "crc32c",
+                        "sha256",
+                        "sha1",
+                        "sha512",
+                        "md5",
+                        "xxhash64",
+                        "xxhash3",
+                        "xxhash128",
+                    ]
+                    .as_slice(),
+                    |input: &::aws_smithy_runtime_api::client::interceptors::context::Input| {
+                        let input: &crate::operation::get_object_annotation::GetObjectAnnotationInput = input.downcast_ref().expect("correct type");
+                        matches!(input.checksum_mode(), ::std::option::Option::Some(crate::types::ChecksumMode::Enabled))
+                    },
+                    |input: &mut ::aws_smithy_runtime_api::client::interceptors::context::Input, cfg: &::aws_smithy_types::config_bag::ConfigBag| {
+                        let input = input
+                            .downcast_mut::<crate::operation::get_object_annotation::GetObjectAnnotationInput>()
+                            .ok_or("failed to downcast to crate::operation::get_object_annotation::GetObjectAnnotationInput")?;
 
-                                    let input: &crate::operation::get_object_annotation::GetObjectAnnotationInput = input.downcast_ref().expect("correct type");
-                                    matches!(input.checksum_mode(), ::std::option::Option::Some(crate::types::ChecksumMode::Enabled))
-                                },
-                                |input: &mut ::aws_smithy_runtime_api::client::interceptors::context::Input, cfg: &::aws_smithy_types::config_bag::ConfigBag|  {
-                                    let input = input
-                                        .downcast_mut::<crate::operation::get_object_annotation::GetObjectAnnotationInput>()
-                                        .ok_or("failed to downcast to crate::operation::get_object_annotation::GetObjectAnnotationInput")?;
+                        let request_validation_enabled = matches!(input.checksum_mode(), Some(crate::types::ChecksumMode::Enabled));
 
-                                    let request_validation_enabled =
-                                        matches!(input.checksum_mode(), Some(crate::types::ChecksumMode::Enabled));
+                        if !request_validation_enabled {
+                            // This value is set by the user on the SdkConfig to indicate their preference
+                            let response_checksum_validation = cfg
+                                .load::<::aws_smithy_types::checksum_config::ResponseChecksumValidation>()
+                                .unwrap_or(&::aws_smithy_types::checksum_config::ResponseChecksumValidation::WhenSupported);
 
-                                    if !request_validation_enabled {
-                                        // This value is set by the user on the SdkConfig to indicate their preference
-                                        let response_checksum_validation = cfg
-                                            .load::<::aws_smithy_types::checksum_config::ResponseChecksumValidation>()
-                                            .unwrap_or(&::aws_smithy_types::checksum_config::ResponseChecksumValidation::WhenSupported);
+                            let is_presigned_req = cfg.load::<crate::presigning_marker::PresigningMarker>().is_some();
 
-                                        let is_presigned_req = cfg.load::<crate::presigning_marker::PresigningMarker>().is_some();
+                            // For presigned requests we do not enable the checksum-mode header.
+                            if is_presigned_req {
+                                return ::std::result::Result::Ok(());
+                            }
 
-                                        // For presigned requests we do not enable the checksum-mode header.
-                                        if is_presigned_req {
-                                            return ::std::result::Result::Ok(())
-                                        }
-
-                                        // If validation setting is WhenSupported (or unknown) we enable response checksum
-                                        // validation. If it is WhenRequired we do not enable (since there is no way to
-                                        // indicate that a response checksum is required).
-                                        #[allow(clippy::wildcard_in_or_patterns)]
-                                        match response_checksum_validation {
-                                            ::aws_smithy_types::checksum_config::ResponseChecksumValidation::WhenRequired => {}
-                                            ::aws_smithy_types::checksum_config::ResponseChecksumValidation::WhenSupported | _ => {
-                                                input.checksum_mode = Some(crate::types::ChecksumMode::Enabled);
-                                            }
-                                        }
-                                    }
-
-                                    ::std::result::Result::Ok(())
+                            // If validation setting is WhenSupported (or unknown) we enable response checksum
+                            // validation. If it is WhenRequired we do not enable (since there is no way to
+                            // indicate that a response checksum is required).
+                            #[allow(clippy::wildcard_in_or_patterns)]
+                            match response_checksum_validation {
+                                ::aws_smithy_types::checksum_config::ResponseChecksumValidation::WhenRequired => {}
+                                ::aws_smithy_types::checksum_config::ResponseChecksumValidation::WhenSupported | _ => {
+                                    input.checksum_mode = Some(crate::types::ChecksumMode::Enabled);
                                 }
-                            )))
-                            .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::TransientErrorClassifier::<crate::operation::get_object_annotation::GetObjectAnnotationError>::new())
-.with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::ModeledAsRetryableClassifier::<crate::operation::get_object_annotation::GetObjectAnnotationError>::new())
-.with_retry_classifier(::aws_runtime::retries::classifiers::AwsErrorCodeClassifier::<crate::operation::get_object_annotation::GetObjectAnnotationError>::builder().transient_errors({
-                                            let mut transient_errors: Vec<&'static str> = ::aws_runtime::retries::classifiers::TRANSIENT_ERRORS.into();
-                                            transient_errors.push("InternalError");
-                                            ::std::borrow::Cow::Owned(transient_errors)
-                                            }).build())
-.with_retry_classifier(::aws_runtime::service_clock_skew::ServiceClockSkewClassifier::<crate::operation::get_object_annotation::GetObjectAnnotationError>::new());
+                            }
+                        }
 
-        ::std::borrow::Cow::Owned(rcb)
+                        ::std::result::Result::Ok(())
+                    },
+                ),
+            ))
+            .with_interceptor(::aws_runtime::static_stability::invalidation::CredentialAuthFailureInterceptor::<
+                crate::operation::get_object_annotation::GetObjectAnnotationError,
+            >::new())
+            .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::TransientErrorClassifier::<
+                crate::operation::get_object_annotation::GetObjectAnnotationError,
+            >::new())
+            .with_retry_classifier(::aws_smithy_runtime::client::retries::classifiers::ModeledAsRetryableClassifier::<
+                crate::operation::get_object_annotation::GetObjectAnnotationError,
+            >::new())
+            .with_retry_classifier(::aws_runtime::service_clock_skew::ServiceClockSkewClassifier::<
+                crate::operation::get_object_annotation::GetObjectAnnotationError,
+            >::new())
     }
 }
 

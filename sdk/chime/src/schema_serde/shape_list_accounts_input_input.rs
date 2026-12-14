@@ -20,7 +20,8 @@ static LISTACCOUNTSINPUT_MEMBER_USER_EMAIL: ::aws_smithy_schema::Schema<'static>
     "UserEmail",
     1,
 )
-.with_http_query("user-email");
+.with_http_query("user-email")
+.with_sensitive();
 static LISTACCOUNTSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chime.synthetic#ListAccountsInput$NextToken",

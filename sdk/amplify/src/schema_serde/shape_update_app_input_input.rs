@@ -133,7 +133,8 @@ static UPDATEAPPINPUT_MEMBER_BASIC_AUTH_CREDENTIALS: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "basicAuthCredentials",
     10,
-);
+)
+.with_sensitive();
 static UPDATEAPPINPUT_MEMBER_CUSTOM_RULES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.amplify#CustomRules$member", "com.amazonaws.amplify", "CustomRules"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -160,7 +161,8 @@ static UPDATEAPPINPUT_MEMBER_BUILD_SPEC: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "buildSpec",
     12,
-);
+)
+.with_sensitive();
 static UPDATEAPPINPUT_MEMBER_CUSTOM_HEADERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplify.synthetic#UpdateAppInput$customHeaders",
@@ -231,7 +233,8 @@ static UPDATEAPPINPUT_MEMBER_OAUTH_TOKEN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "oauthToken",
     18,
-);
+)
+.with_sensitive();
 static UPDATEAPPINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplify.synthetic#UpdateAppInput$accessToken",
@@ -241,7 +244,8 @@ static UPDATEAPPINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "accessToken",
     19,
-);
+)
+.with_sensitive();
 static UPDATEAPPINPUT_MEMBER_JOB_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplify.synthetic#UpdateAppInput$jobConfig",

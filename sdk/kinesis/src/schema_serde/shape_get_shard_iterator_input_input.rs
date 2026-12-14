@@ -49,6 +49,17 @@ static GETSHARDITERATORINPUT_MEMBER_TIMESTAMP: ::aws_smithy_schema::Schema<'stat
     "Timestamp",
     4,
 );
+static GETSHARDITERATORINPUT_MEMBER_STREAM_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamARN".to_string()),
+        )])),
+    )));
+    map
+});
 static GETSHARDITERATORINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#GetShardIteratorInput$StreamARN",
@@ -58,7 +69,19 @@ static GETSHARDITERATORINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "StreamARN",
     5,
-);
+)
+.with_traits(&GETSHARDITERATORINPUT_MEMBER_STREAM_ARN_TRAITS);
+static GETSHARDITERATORINPUT_MEMBER_STREAM_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("StreamId".to_string()),
+        )])),
+    )));
+    map
+});
 static GETSHARDITERATORINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#GetShardIteratorInput$StreamId",
@@ -68,7 +91,8 @@ static GETSHARDITERATORINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "StreamId",
     6,
-);
+)
+.with_traits(&GETSHARDITERATORINPUT_MEMBER_STREAM_ID_TRAITS);
 static GETSHARDITERATORINPUT_MEMBER_DRY_RUN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kinesis.synthetic#GetShardIteratorInput$DryRun",

@@ -18,7 +18,8 @@ static MANUALEVIDENCE_MEMBER_TEXT_RESPONSE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "textResponse",
     1,
-);
+)
+.with_sensitive();
 static MANUALEVIDENCE_MEMBER_EVIDENCE_FILE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#ManualEvidence$evidenceFileName",
@@ -28,7 +29,8 @@ static MANUALEVIDENCE_MEMBER_EVIDENCE_FILE_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "evidenceFileName",
     2,
-);
+)
+.with_sensitive();
 static MANUALEVIDENCE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#ManualEvidence",

@@ -8,7 +8,8 @@ static SERVERSIDEENCRYPTIONCONFIGURATION_MEMBER_KMS_KEY_ARN: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "KmsKeyArn",
     0,
-);
+)
+.with_sensitive();
 static SERVERSIDEENCRYPTIONCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#ServerSideEncryptionConfiguration",

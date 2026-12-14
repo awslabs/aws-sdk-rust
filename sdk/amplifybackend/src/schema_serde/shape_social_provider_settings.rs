@@ -8,7 +8,8 @@ static SOCIALPROVIDERSETTINGS_MEMBER_FACEBOOK: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Structure,
     "Facebook",
     0,
-);
+)
+.with_sensitive();
 static SOCIALPROVIDERSETTINGS_MEMBER_GOOGLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifybackend#SocialProviderSettings$Google",
@@ -18,7 +19,8 @@ static SOCIALPROVIDERSETTINGS_MEMBER_GOOGLE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "Google",
     1,
-);
+)
+.with_sensitive();
 static SOCIALPROVIDERSETTINGS_MEMBER_LOGIN_WITH_AMAZON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifybackend#SocialProviderSettings$LoginWithAmazon",
@@ -28,7 +30,8 @@ static SOCIALPROVIDERSETTINGS_MEMBER_LOGIN_WITH_AMAZON: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Structure,
     "LoginWithAmazon",
     2,
-);
+)
+.with_sensitive();
 static SOCIALPROVIDERSETTINGS_MEMBER_SIGN_IN_WITH_APPLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifybackend#SocialProviderSettings$SignInWithApple",
@@ -38,7 +41,8 @@ static SOCIALPROVIDERSETTINGS_MEMBER_SIGN_IN_WITH_APPLE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::Structure,
     "SignInWithApple",
     3,
-);
+)
+.with_sensitive();
 static SOCIALPROVIDERSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.amplifybackend#SocialProviderSettings",

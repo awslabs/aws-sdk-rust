@@ -65,7 +65,8 @@ static LISTENVIRONMENTPROFILESINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'st
     "name",
     5,
 )
-.with_http_query("name");
+.with_http_query("name")
+.with_sensitive();
 static LISTENVIRONMENTPROFILESINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#ListEnvironmentProfilesInput$nextToken",

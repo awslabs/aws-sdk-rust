@@ -18,7 +18,8 @@ static EMVCOMMONATTRIBUTES_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryAccountNumber",
     1,
-);
+)
+.with_sensitive();
 static EMVCOMMONATTRIBUTES_MEMBER_PAN_SEQUENCE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#EmvCommonAttributes$PanSequenceNumber",
@@ -38,7 +39,8 @@ static EMVCOMMONATTRIBUTES_MEMBER_APPLICATION_CRYPTOGRAM: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "ApplicationCryptogram",
     3,
-);
+)
+.with_sensitive();
 static EMVCOMMONATTRIBUTES_MEMBER_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#EmvCommonAttributes$Mode",

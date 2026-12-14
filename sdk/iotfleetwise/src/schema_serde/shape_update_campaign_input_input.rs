@@ -40,6 +40,7 @@ static UPDATECAMPAIGNINPUT_MEMBER_DATA_EXTRA_DIMENSIONS: ::aws_smithy_schema::Sc
     "dataExtraDimensions",
     2,
 )
+.with_sensitive()
 .with_list_member(&UPDATECAMPAIGNINPUT_MEMBER_DATA_EXTRA_DIMENSIONS_MEMBER);
 static UPDATECAMPAIGNINPUT_MEMBER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

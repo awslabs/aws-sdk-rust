@@ -18,7 +18,8 @@ static APISCHEMA_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "payload",
     1,
-);
+)
+.with_sensitive();
 static APISCHEMA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#APISchema",

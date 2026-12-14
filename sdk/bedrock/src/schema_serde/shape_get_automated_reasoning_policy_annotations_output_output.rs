@@ -18,7 +18,8 @@ static GETAUTOMATEDREASONINGPOLICYANNOTATIONSOUTPUT_MEMBER_NAME: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static GETAUTOMATEDREASONINGPOLICYANNOTATIONSOUTPUT_MEMBER_BUILD_WORKFLOW_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

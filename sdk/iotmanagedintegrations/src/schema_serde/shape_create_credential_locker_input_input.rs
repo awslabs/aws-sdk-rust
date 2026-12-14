@@ -8,7 +8,8 @@ static CREATECREDENTIALLOCKERINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     0,
-);
+)
+.with_sensitive();
 static CREATECREDENTIALLOCKERINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#CreateCredentialLockerInput$ClientToken",
@@ -49,6 +50,7 @@ static CREATECREDENTIALLOCKERINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'sta
     "Tags",
     2,
 )
+.with_sensitive()
 .with_map_members(
     &CREATECREDENTIALLOCKERINPUT_MEMBER_TAGS_KEY,
     &CREATECREDENTIALLOCKERINPUT_MEMBER_TAGS_VALUE,

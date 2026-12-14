@@ -28,7 +28,8 @@ static S3CONFIGURATION_MEMBER_EXTERNAL_ID: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "externalId",
     2,
-);
+)
+.with_sensitive();
 static S3CONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#S3Configuration", "com.amazonaws.continuum", "S3Configuration"),
     ::aws_smithy_schema::ShapeType::Structure,

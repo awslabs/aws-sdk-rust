@@ -25,7 +25,8 @@ static CHATPROMPTTEMPLATECONFIGURATION_MEMBER_SYSTEM_MEMBER: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Union,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CHATPROMPTTEMPLATECONFIGURATION_MEMBER_SYSTEM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#ChatPromptTemplateConfiguration$system",
@@ -57,6 +58,7 @@ static CHATPROMPTTEMPLATECONFIGURATION_MEMBER_INPUT_VARIABLES: ::aws_smithy_sche
     "inputVariables",
     2,
 )
+.with_sensitive()
 .with_list_member(&CHATPROMPTTEMPLATECONFIGURATION_MEMBER_INPUT_VARIABLES_MEMBER);
 static CHATPROMPTTEMPLATECONFIGURATION_MEMBER_TOOL_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -90,7 +90,8 @@ static UPDATEDEVICEINPUT_MEMBER_LOCATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Structure,
     "Location",
     8,
-);
+)
+.with_sensitive();
 static UPDATEDEVICEINPUT_MEMBER_SITE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.networkmanager.synthetic#UpdateDeviceInput$SiteId",

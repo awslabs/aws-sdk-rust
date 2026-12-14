@@ -29,7 +29,8 @@ static RESUMEDURABLEEXECUTIONINPUT_MEMBER_REASON: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Reason",
     2,
-);
+)
+.with_sensitive();
 static RESUMEDURABLEEXECUTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#ResumeDurableExecutionInput",

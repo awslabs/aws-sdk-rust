@@ -142,7 +142,8 @@ static GETCONNECTIONINVITATIONOUTPUT_MEMBER_INVITER_NAME: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "InviterName",
     13,
-);
+)
+.with_sensitive();
 static GETCONNECTIONINVITATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount.synthetic#GetConnectionInvitationOutput",

@@ -49,7 +49,8 @@ static CREATEAPPROVALTEAMINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     3,
-);
+)
+.with_sensitive();
 static CREATEAPPROVALTEAMINPUT_MEMBER_POLICIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mpa#PoliciesReferences$member", "com.amazonaws.mpa", "PoliciesReferences"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -82,13 +83,15 @@ static CREATEAPPROVALTEAMINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static CREATEAPPROVALTEAMINPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mpa#Tags$value", "com.amazonaws.mpa", "Tags"),
     ::aws_smithy_schema::ShapeType::String,
     "value",
     1,
-);
+)
+.with_sensitive();
 static CREATEAPPROVALTEAMINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mpa.synthetic#CreateApprovalTeamInput$Tags",
@@ -99,6 +102,7 @@ static CREATEAPPROVALTEAMINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static>
     "Tags",
     6,
 )
+.with_sensitive()
 .with_map_members(&CREATEAPPROVALTEAMINPUT_MEMBER_TAGS_KEY, &CREATEAPPROVALTEAMINPUT_MEMBER_TAGS_VALUE);
 static CREATEAPPROVALTEAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -19,6 +19,16 @@ static TESTSUMMARY_MEMBER_TEST_TEMPLATE_ARN: ::aws_smithy_schema::Schema<'static
     "testTemplateArn",
     1,
 );
+static TESTSUMMARY_MEMBER_TEST_TEMPLATE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TestSummary$testTemplateVersion",
+        "com.amazonaws.resiliencehubv2",
+        "TestSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "testTemplateVersion",
+    2,
+);
 static TESTSUMMARY_MEMBER_SERVICE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2#TestSummary$serviceArn",
@@ -27,7 +37,7 @@ static TESTSUMMARY_MEMBER_SERVICE_ARN: ::aws_smithy_schema::Schema<'static> = ::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "serviceArn",
-    2,
+    3,
 );
 static TESTSUMMARY_MEMBER_TOTAL_TEST_RUNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -37,7 +47,7 @@ static TESTSUMMARY_MEMBER_TOTAL_TEST_RUNS: ::aws_smithy_schema::Schema<'static> 
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "totalTestRuns",
-    3,
+    4,
 );
 static TESTSUMMARY_MEMBER_SUCCESSFUL_TEST_RUNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -47,7 +57,7 @@ static TESTSUMMARY_MEMBER_SUCCESSFUL_TEST_RUNS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "successfulTestRuns",
-    4,
+    5,
 );
 static TESTSUMMARY_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static TESTSUMMARY_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "creationTime",
-    5,
+    6,
 );
 static TESTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -69,6 +79,7 @@ static TESTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     &[
         &TESTSUMMARY_MEMBER_TEST_ID,
         &TESTSUMMARY_MEMBER_TEST_TEMPLATE_ARN,
+        &TESTSUMMARY_MEMBER_TEST_TEMPLATE_VERSION,
         &TESTSUMMARY_MEMBER_SERVICE_ARN,
         &TESTSUMMARY_MEMBER_TOTAL_TEST_RUNS,
         &TESTSUMMARY_MEMBER_SUCCESSFUL_TEST_RUNS,
@@ -96,6 +107,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TestSummar
         {
             let val = &self.test_template_arn;
             ser.write_string(&TESTSUMMARY_MEMBER_TEST_TEMPLATE_ARN, val)?;
+        }
+        if let Some(ref val) = self.test_template_version {
+            ser.write_string(&TESTSUMMARY_MEMBER_TEST_TEMPLATE_VERSION, val)?;
         }
         {
             let val = &self.service_arn;
@@ -137,15 +151,22 @@ impl crate::types::builders::TestSummaryBuilder {
                     self.test_template_arn = Some(deser.read_string(member)?);
                 }
                 Some(2) => {
-                    self.service_arn = Some(deser.read_string(member)?);
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.test_template_version = Some(deser.read_string(member)?);
+                    }
                 }
                 Some(3) => {
-                    self.total_test_runs = Some(deser.read_integer(member)?);
+                    self.service_arn = Some(deser.read_string(member)?);
                 }
                 Some(4) => {
-                    self.successful_test_runs = Some(deser.read_integer(member)?);
+                    self.total_test_runs = Some(deser.read_integer(member)?);
                 }
                 Some(5) => {
+                    self.successful_test_runs = Some(deser.read_integer(member)?);
+                }
+                Some(6) => {
                     self.creation_time = Some(deser.read_timestamp(member)?);
                 }
                 _ => {}

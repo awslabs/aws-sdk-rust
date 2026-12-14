@@ -28,7 +28,8 @@ static LIFECYCLESUMMARY_MEMBER_NEXT_STEPS: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "NextSteps",
     2,
-);
+)
+.with_sensitive();
 static LIFECYCLESUMMARY_MEMBER_TARGET_CLOSE_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#LifeCycleSummary$TargetCloseDate",

@@ -18,7 +18,8 @@ static CREATEAPPINSTANCEUSERINPUT_MEMBER_APP_INSTANCE_USER_ID: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "AppInstanceUserId",
     1,
-);
+)
+.with_sensitive();
 static CREATEAPPINSTANCEUSERINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#CreateAppInstanceUserInput$Name",
@@ -28,7 +29,8 @@ static CREATEAPPINSTANCEUSERINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     2,
-);
+)
+.with_sensitive();
 static CREATEAPPINSTANCEUSERINPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#CreateAppInstanceUserInput$Metadata",
@@ -38,7 +40,8 @@ static CREATEAPPINSTANCEUSERINPUT_MEMBER_METADATA: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Metadata",
     3,
-);
+)
+.with_sensitive();
 static CREATEAPPINSTANCEUSERINPUT_MEMBER_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity.synthetic#CreateAppInstanceUserInput$ClientRequestToken",

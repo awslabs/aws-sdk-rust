@@ -174,6 +174,7 @@ static DATAMIGRATION_MEMBER_PUBLIC_IP_ADDRESSES: ::aws_smithy_schema::Schema<'st
     "PublicIpAddresses",
     13,
 )
+.with_sensitive()
 .with_list_member(&DATAMIGRATION_MEMBER_PUBLIC_IP_ADDRESSES_MEMBER);
 static DATAMIGRATION_MEMBER_DATA_MIGRATION_CIDR_BLOCKS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

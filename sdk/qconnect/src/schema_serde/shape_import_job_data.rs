@@ -56,7 +56,8 @@ static IMPORTJOBDATA_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "url",
     6,
-);
+)
+.with_sensitive();
 static IMPORTJOBDATA_MEMBER_FAILED_RECORD_REPORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ImportJobData$failedRecordReport",
@@ -66,7 +67,8 @@ static IMPORTJOBDATA_MEMBER_FAILED_RECORD_REPORT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "failedRecordReport",
     7,
-);
+)
+.with_sensitive();
 static IMPORTJOBDATA_MEMBER_URL_EXPIRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#ImportJobData$urlExpiry",

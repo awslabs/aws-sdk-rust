@@ -62,6 +62,7 @@ static POSTTEXTINPUT_MEMBER_SESSION_ATTRIBUTES: ::aws_smithy_schema::Schema<'sta
     "sessionAttributes",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &POSTTEXTINPUT_MEMBER_SESSION_ATTRIBUTES_KEY,
     &POSTTEXTINPUT_MEMBER_SESSION_ATTRIBUTES_VALUE,
@@ -96,6 +97,7 @@ static POSTTEXTINPUT_MEMBER_REQUEST_ATTRIBUTES: ::aws_smithy_schema::Schema<'sta
     "requestAttributes",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &POSTTEXTINPUT_MEMBER_REQUEST_ATTRIBUTES_KEY,
     &POSTTEXTINPUT_MEMBER_REQUEST_ATTRIBUTES_VALUE,
@@ -109,7 +111,8 @@ static POSTTEXTINPUT_MEMBER_INPUT_TEXT: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "inputText",
     5,
-);
+)
+.with_sensitive();
 static POSTTEXTINPUT_MEMBER_ACTIVE_CONTEXTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexruntimeservice#ActiveContextsList$member",
@@ -130,6 +133,7 @@ static POSTTEXTINPUT_MEMBER_ACTIVE_CONTEXTS: ::aws_smithy_schema::Schema<'static
     "activeContexts",
     6,
 )
+.with_sensitive()
 .with_list_member(&POSTTEXTINPUT_MEMBER_ACTIVE_CONTEXTS_MEMBER);
 static POSTTEXTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

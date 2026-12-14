@@ -18,7 +18,8 @@ static SEARCHFORPOSITIONRESULT_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Double,
     "Distance",
     1,
-);
+)
+.with_sensitive();
 static SEARCHFORPOSITIONRESULT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForPositionResult$PlaceId",
@@ -28,7 +29,8 @@ static SEARCHFORPOSITIONRESULT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     2,
-);
+)
+.with_sensitive();
 static SEARCHFORPOSITIONRESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForPositionResult",

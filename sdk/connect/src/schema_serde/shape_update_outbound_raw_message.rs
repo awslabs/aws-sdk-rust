@@ -8,7 +8,8 @@ static UPDATEOUTBOUNDRAWMESSAGE_MEMBER_BODY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Body",
     0,
-);
+)
+.with_sensitive();
 static UPDATEOUTBOUNDRAWMESSAGE_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#UpdateOutboundRawMessage$ContentType",

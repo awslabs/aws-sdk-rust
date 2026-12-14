@@ -49,7 +49,8 @@ static AWSPRODUCTDETAILS_MEMBER_AMOUNT: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Amount",
     3,
-);
+)
+.with_sensitive();
 static AWSPRODUCTDETAILS_MEMBER_OPTIMIZED_AMOUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AwsProductDetails$OptimizedAmount",
@@ -59,7 +60,8 @@ static AWSPRODUCTDETAILS_MEMBER_OPTIMIZED_AMOUNT: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "OptimizedAmount",
     4,
-);
+)
+.with_sensitive();
 static AWSPRODUCTDETAILS_MEMBER_POTENTIAL_SAVINGS_AMOUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AwsProductDetails$PotentialSavingsAmount",
@@ -69,7 +71,8 @@ static AWSPRODUCTDETAILS_MEMBER_POTENTIAL_SAVINGS_AMOUNT: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "PotentialSavingsAmount",
     5,
-);
+)
+.with_sensitive();
 static AWSPRODUCTDETAILS_MEMBER_OPTIMIZATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#AwsProductOptimizationsList$member",

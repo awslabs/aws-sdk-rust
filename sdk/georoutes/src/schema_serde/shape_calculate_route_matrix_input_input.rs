@@ -8,7 +8,8 @@ static CALCULATEROUTEMATRIXINPUT_MEMBER_ALLOW: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Structure,
     "Allow",
     0,
-);
+)
+.with_sensitive();
 static CALCULATEROUTEMATRIXINPUT_MEMBER_AVOID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateRouteMatrixInput$Avoid",
@@ -28,7 +29,8 @@ static CALCULATEROUTEMATRIXINPUT_MEMBER_DEPART_NOW: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Boolean,
     "DepartNow",
     2,
-);
+)
+.with_sensitive();
 static CALCULATEROUTEMATRIXINPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateRouteMatrixInput$DepartureTime",
@@ -38,7 +40,8 @@ static CALCULATEROUTEMATRIXINPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "DepartureTime",
     3,
-);
+)
+.with_sensitive();
 static CALCULATEROUTEMATRIXINPUT_MEMBER_DESTINATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixDestinationList$member",
@@ -80,7 +83,8 @@ static CALCULATEROUTEMATRIXINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static
     "Key",
     6,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static CALCULATEROUTEMATRIXINPUT_MEMBER_OPTIMIZE_ROUTING_FOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#CalculateRouteMatrixInput$OptimizeRoutingFor",

@@ -18,7 +18,8 @@ static ROUTEPEDESTRIANPLACE_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANPLACE_MEMBER_ORIGINAL_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position23$member", "com.amazonaws.georoutes", "Position23"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -35,6 +36,7 @@ static ROUTEPEDESTRIANPLACE_MEMBER_ORIGINAL_POSITION: ::aws_smithy_schema::Schem
     "OriginalPosition",
     2,
 )
+.with_sensitive()
 .with_list_member(&ROUTEPEDESTRIANPLACE_MEMBER_ORIGINAL_POSITION_MEMBER);
 static ROUTEPEDESTRIANPLACE_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position23$member", "com.amazonaws.georoutes", "Position23"),
@@ -52,6 +54,7 @@ static ROUTEPEDESTRIANPLACE_MEMBER_POSITION: ::aws_smithy_schema::Schema<'static
     "Position",
     3,
 )
+.with_sensitive()
 .with_list_member(&ROUTEPEDESTRIANPLACE_MEMBER_POSITION_MEMBER);
 static ROUTEPEDESTRIANPLACE_MEMBER_SIDE_OF_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -62,7 +65,8 @@ static ROUTEPEDESTRIANPLACE_MEMBER_SIDE_OF_STREET: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "SideOfStreet",
     4,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANPLACE_MEMBER_STATION_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianPlace$StationDetails",
@@ -82,7 +86,8 @@ static ROUTEPEDESTRIANPLACE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     6,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANPLACE_MEMBER_WAYPOINT_INDEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianPlace$WaypointIndex",
@@ -92,7 +97,8 @@ static ROUTEPEDESTRIANPLACE_MEMBER_WAYPOINT_INDEX: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Integer,
     "WaypointIndex",
     7,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANPLACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianPlace",

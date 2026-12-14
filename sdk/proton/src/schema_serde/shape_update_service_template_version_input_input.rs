@@ -38,7 +38,8 @@ static UPDATESERVICETEMPLATEVERSIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static UPDATESERVICETEMPLATEVERSIONINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton.synthetic#UpdateServiceTemplateVersionInput$status",

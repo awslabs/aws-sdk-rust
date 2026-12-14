@@ -18,7 +18,8 @@ static SETRISKCONFIGURATIONINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static SETRISKCONFIGURATIONINPUT_MEMBER_COMPROMISED_CREDENTIALS_RISK_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

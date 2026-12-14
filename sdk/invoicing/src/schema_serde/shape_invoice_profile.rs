@@ -28,7 +28,8 @@ static INVOICEPROFILE_MEMBER_RECEIVER_ADDRESS: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Structure,
     "ReceiverAddress",
     2,
-);
+)
+.with_sensitive();
 static INVOICEPROFILE_MEMBER_RECEIVER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing#InvoiceProfile$ReceiverEmail",
@@ -38,7 +39,8 @@ static INVOICEPROFILE_MEMBER_RECEIVER_EMAIL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "ReceiverEmail",
     3,
-);
+)
+.with_sensitive();
 static INVOICEPROFILE_MEMBER_ISSUER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing#InvoiceProfile$Issuer",
@@ -58,7 +60,8 @@ static INVOICEPROFILE_MEMBER_TAX_REGISTRATION_NUMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "TaxRegistrationNumber",
     5,
-);
+)
+.with_sensitive();
 static INVOICEPROFILE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.invoicing#InvoiceProfile", "com.amazonaws.invoicing", "InvoiceProfile"),
     ::aws_smithy_schema::ShapeType::Structure,

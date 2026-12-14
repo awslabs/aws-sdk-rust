@@ -18,7 +18,8 @@ static RESTAPICLIENTEXCEPTION_MEMBER_REST_API_RESPONSE: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Document,
     "RestApiResponse",
     1,
-);
+)
+.with_sensitive();
 static RESTAPICLIENTEXCEPTION_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaa#RestApiClientException$Message",

@@ -4,13 +4,15 @@ static TAG_MEMBER_TAG_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "tagKey",
     0,
-);
+)
+.with_sensitive();
 static TAG_MEMBER_TAG_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.personalize#Tag$tagValue", "com.amazonaws.personalize", "Tag"),
     ::aws_smithy_schema::ShapeType::String,
     "tagValue",
     1,
-);
+)
+.with_sensitive();
 static TAG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.personalize#Tag", "com.amazonaws.personalize", "Tag"),
     ::aws_smithy_schema::ShapeType::Structure,

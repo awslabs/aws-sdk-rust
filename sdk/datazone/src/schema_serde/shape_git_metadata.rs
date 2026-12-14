@@ -10,13 +10,15 @@ static GITMETADATA_MEMBER_REPOSITORY: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "repository",
     1,
-);
+)
+.with_sensitive();
 static GITMETADATA_MEMBER_BRANCH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GitMetadata$branch", "com.amazonaws.datazone", "GitMetadata"),
     ::aws_smithy_schema::ShapeType::String,
     "branch",
     2,
-);
+)
+.with_sensitive();
 static GITMETADATA_MEMBER_COMMIT_HASH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GitMetadata$commitHash", "com.amazonaws.datazone", "GitMetadata"),
     ::aws_smithy_schema::ShapeType::String,
@@ -44,7 +46,8 @@ static GITMETADATA_MEMBER_COMMIT_MESSAGE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "commitMessage",
     6,
-);
+)
+.with_sensitive();
 static GITMETADATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GitMetadata", "com.amazonaws.datazone", "GitMetadata"),
     ::aws_smithy_schema::ShapeType::Structure,

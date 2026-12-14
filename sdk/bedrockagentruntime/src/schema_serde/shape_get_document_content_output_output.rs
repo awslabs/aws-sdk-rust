@@ -18,7 +18,8 @@ static GETDOCUMENTCONTENTOUTPUT_MEMBER_PRESIGNED_URL: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "presignedUrl",
     1,
-);
+)
+.with_sensitive();
 static GETDOCUMENTCONTENTOUTPUT_MEMBER_DOCUMENT_CONTENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime.synthetic#GetDocumentContentOutput$documentContentLength",

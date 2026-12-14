@@ -8,7 +8,8 @@ static BUSINESSVERIFICATIONDETAILS_MEMBER_LEGAL_NAME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "LegalName",
     0,
-);
+)
+.with_sensitive();
 static BUSINESSVERIFICATIONDETAILS_MEMBER_REGISTRATION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount#BusinessVerificationDetails$RegistrationId",
@@ -18,7 +19,8 @@ static BUSINESSVERIFICATIONDETAILS_MEMBER_REGISTRATION_ID: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "RegistrationId",
     1,
-);
+)
+.with_sensitive();
 static BUSINESSVERIFICATIONDETAILS_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralaccount#BusinessVerificationDetails$CountryCode",

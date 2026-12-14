@@ -18,7 +18,8 @@ static DATAAUTOMATIONLIBRARYSUMMARY_MEMBER_LIBRARY_NAME: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "libraryName",
     1,
-);
+)
+.with_sensitive();
 static DATAAUTOMATIONLIBRARYSUMMARY_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation#DataAutomationLibrarySummary$creationTime",

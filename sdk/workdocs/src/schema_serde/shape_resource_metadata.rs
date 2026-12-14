@@ -18,7 +18,8 @@ static RESOURCEMETADATA_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static RESOURCEMETADATA_MEMBER_ORIGINAL_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs#ResourceMetadata$OriginalName",
@@ -28,7 +29,8 @@ static RESOURCEMETADATA_MEMBER_ORIGINAL_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "OriginalName",
     2,
-);
+)
+.with_sensitive();
 static RESOURCEMETADATA_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workdocs#ResourceMetadata$Id", "com.amazonaws.workdocs", "ResourceMetadata"),
     ::aws_smithy_schema::ShapeType::String,

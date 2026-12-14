@@ -59,7 +59,8 @@ static CREATEVIEWINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     5,
-);
+)
+.with_sensitive();
 static CREATEVIEWINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

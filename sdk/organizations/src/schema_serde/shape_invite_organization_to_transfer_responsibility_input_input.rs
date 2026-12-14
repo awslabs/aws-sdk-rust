@@ -28,7 +28,8 @@ static INVITEORGANIZATIONTOTRANSFERRESPONSIBILITYINPUT_MEMBER_NOTES: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Notes",
     2,
-);
+)
+.with_sensitive();
 static INVITEORGANIZATIONTOTRANSFERRESPONSIBILITYINPUT_MEMBER_START_TIMESTAMP: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -50,7 +51,8 @@ static INVITEORGANIZATIONTOTRANSFERRESPONSIBILITYINPUT_MEMBER_SOURCE_NAME: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "SourceName",
         4,
-    );
+    )
+    .with_sensitive();
 static INVITEORGANIZATIONTOTRANSFERRESPONSIBILITYINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.organizations#Tags$member", "com.amazonaws.organizations", "Tags"),

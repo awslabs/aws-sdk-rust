@@ -15,6 +15,7 @@ static AGENTTRACESCONFIG_MEMBER_SESSIONSPANS: ::aws_smithy_schema::Schema<'stati
     "sessionSpans",
     0,
 )
+.with_sensitive()
 .with_list_member(&AGENTTRACESCONFIG_MEMBER_SESSIONSPANS_MEMBER);
 static AGENTTRACESCONFIG_MEMBER_CLOUDWATCHLOGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

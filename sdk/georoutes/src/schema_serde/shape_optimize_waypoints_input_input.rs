@@ -28,7 +28,8 @@ static OPTIMIZEWAYPOINTSINPUT_MEMBER_DEPARTURE_TIME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "DepartureTime",
     2,
-);
+)
+.with_sensitive();
 static OPTIMIZEWAYPOINTSINPUT_MEMBER_DESTINATION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position$member", "com.amazonaws.georoutes", "Position"),
     ::aws_smithy_schema::ShapeType::Double,
@@ -45,6 +46,7 @@ static OPTIMIZEWAYPOINTSINPUT_MEMBER_DESTINATION: ::aws_smithy_schema::Schema<'s
     "Destination",
     3,
 )
+.with_sensitive()
 .with_list_member(&OPTIMIZEWAYPOINTSINPUT_MEMBER_DESTINATION_MEMBER);
 static OPTIMIZEWAYPOINTSINPUT_MEMBER_DESTINATION_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -86,7 +88,8 @@ static OPTIMIZEWAYPOINTSINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> =
     "Key",
     7,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static OPTIMIZEWAYPOINTSINPUT_MEMBER_OPTIMIZE_SEQUENCING_FOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes.synthetic#OptimizeWaypointsInput$OptimizeSequencingFor",
@@ -113,6 +116,7 @@ static OPTIMIZEWAYPOINTSINPUT_MEMBER_ORIGIN: ::aws_smithy_schema::Schema<'static
     "Origin",
     9,
 )
+.with_sensitive()
 .with_list_member(&OPTIMIZEWAYPOINTSINPUT_MEMBER_ORIGIN_MEMBER);
 static OPTIMIZEWAYPOINTSINPUT_MEMBER_ORIGIN_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

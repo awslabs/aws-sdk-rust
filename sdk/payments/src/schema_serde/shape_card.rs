@@ -10,19 +10,22 @@ static CARD_MEMBER_LAST4: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "last4",
     1,
-);
+)
+.with_sensitive();
 static CARD_MEMBER_EXPIRATION_MONTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.payments#Card$expirationMonth", "com.amazonaws.payments", "Card"),
     ::aws_smithy_schema::ShapeType::Integer,
     "expirationMonth",
     2,
-);
+)
+.with_sensitive();
 static CARD_MEMBER_EXPIRATION_YEAR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.payments#Card$expirationYear", "com.amazonaws.payments", "Card"),
     ::aws_smithy_schema::ShapeType::Integer,
     "expirationYear",
     3,
-);
+)
+.with_sensitive();
 static CARD_MEMBER_CARD_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.payments#Card$cardType", "com.amazonaws.payments", "Card"),
     ::aws_smithy_schema::ShapeType::String,

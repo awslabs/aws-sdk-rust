@@ -42,7 +42,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONQUALITYREPORT_MEMBER_UNUSED_TYPES_MEMBE
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONQUALITYREPORT_MEMBER_UNUSED_TYPES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -88,7 +89,8 @@ static AUTOMATEDREASONINGPOLICYDEFINITIONQUALITYREPORT_MEMBER_UNUSED_VARIABLES_M
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYDEFINITIONQUALITYREPORT_MEMBER_UNUSED_VARIABLES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

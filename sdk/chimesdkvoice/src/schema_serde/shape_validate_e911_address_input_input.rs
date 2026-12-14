@@ -18,7 +18,8 @@ static VALIDATEE911ADDRESSINPUT_MEMBER_STREET_NUMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "StreetNumber",
     1,
-);
+)
+.with_sensitive();
 static VALIDATEE911ADDRESSINPUT_MEMBER_STREET_INFO: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#ValidateE911AddressInput$StreetInfo",
@@ -28,7 +29,8 @@ static VALIDATEE911ADDRESSINPUT_MEMBER_STREET_INFO: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "StreetInfo",
     2,
-);
+)
+.with_sensitive();
 static VALIDATEE911ADDRESSINPUT_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#ValidateE911AddressInput$City",
@@ -38,7 +40,8 @@ static VALIDATEE911ADDRESSINPUT_MEMBER_CITY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "City",
     3,
-);
+)
+.with_sensitive();
 static VALIDATEE911ADDRESSINPUT_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#ValidateE911AddressInput$State",
@@ -48,7 +51,8 @@ static VALIDATEE911ADDRESSINPUT_MEMBER_STATE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "State",
     4,
-);
+)
+.with_sensitive();
 static VALIDATEE911ADDRESSINPUT_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#ValidateE911AddressInput$Country",
@@ -58,7 +62,8 @@ static VALIDATEE911ADDRESSINPUT_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     5,
-);
+)
+.with_sensitive();
 static VALIDATEE911ADDRESSINPUT_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#ValidateE911AddressInput$PostalCode",
@@ -68,7 +73,8 @@ static VALIDATEE911ADDRESSINPUT_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     6,
-);
+)
+.with_sensitive();
 static VALIDATEE911ADDRESSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#ValidateE911AddressInput",

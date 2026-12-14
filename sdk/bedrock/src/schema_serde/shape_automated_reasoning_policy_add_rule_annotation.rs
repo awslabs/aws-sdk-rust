@@ -8,7 +8,8 @@ static AUTOMATEDREASONINGPOLICYADDRULEANNOTATION_MEMBER_EXPRESSION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "expression",
     0,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYADDRULEANNOTATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyAddRuleAnnotation",

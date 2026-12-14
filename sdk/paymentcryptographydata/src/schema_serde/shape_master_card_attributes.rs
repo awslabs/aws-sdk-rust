@@ -18,7 +18,8 @@ static MASTERCARDATTRIBUTES_MEMBER_PRIMARY_ACCOUNT_NUMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "PrimaryAccountNumber",
     1,
-);
+)
+.with_sensitive();
 static MASTERCARDATTRIBUTES_MEMBER_PAN_SEQUENCE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#MasterCardAttributes$PanSequenceNumber",
@@ -38,7 +39,8 @@ static MASTERCARDATTRIBUTES_MEMBER_APPLICATION_CRYPTOGRAM: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "ApplicationCryptogram",
     3,
-);
+)
+.with_sensitive();
 static MASTERCARDATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#MasterCardAttributes",

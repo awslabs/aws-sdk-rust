@@ -112,7 +112,8 @@ static ROUTEFERRYLEGDETAILS_MEMBER_ROUTE_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "RouteName",
     6,
-);
+)
+.with_sensitive();
 static ROUTEFERRYLEGDETAILS_MEMBER_SPANS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteFerrySpanList$member",

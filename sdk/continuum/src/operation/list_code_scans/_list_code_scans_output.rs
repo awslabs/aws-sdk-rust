@@ -3,14 +3,14 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListCodeScansOutput {
-    /// Customer-visible scans ordered by scanRunId descending.
+    /// <p>The scans.</p>
     pub scans: ::std::vec::Vec<crate::types::CodeScanSummary>,
     /// Pagination token for the next page, if present.
     pub next_token: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl ListCodeScansOutput {
-    /// Customer-visible scans ordered by scanRunId descending.
+    /// <p>The scans.</p>
     pub fn scans(&self) -> &[crate::types::CodeScanSummary] {
         use std::ops::Deref;
         self.scans.deref()
@@ -45,19 +45,19 @@ impl ListCodeScansOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_scans`](Self::set_scans).
     ///
-    /// Customer-visible scans ordered by scanRunId descending.
+    /// <p>The scans.</p>
     pub fn scans(mut self, input: crate::types::CodeScanSummary) -> Self {
         let mut v = self.scans.unwrap_or_default();
         v.push(input);
         self.scans = ::std::option::Option::Some(v);
         self
     }
-    /// Customer-visible scans ordered by scanRunId descending.
+    /// <p>The scans.</p>
     pub fn set_scans(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CodeScanSummary>>) -> Self {
         self.scans = input;
         self
     }
-    /// Customer-visible scans ordered by scanRunId descending.
+    /// <p>The scans.</p>
     pub fn get_scans(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CodeScanSummary>> {
         &self.scans
     }

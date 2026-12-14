@@ -40,7 +40,8 @@ static CREATEPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_EINVOICE_DELIVERY_EMAIL: ::
         ::aws_smithy_schema::ShapeType::String,
         "EinvoiceDeliveryEmail",
         3,
-    );
+    )
+    .with_sensitive();
 static CREATEPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_SUPPLIER_DOMAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing.synthetic#CreateProcurementPortalPreferenceInput$SupplierDomain",
@@ -82,7 +83,8 @@ static CREATEPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_PROCUREMENT_PORTAL_SHARED_S
         ::aws_smithy_schema::ShapeType::String,
         "ProcurementPortalSharedSecret",
         7,
-    );
+    )
+    .with_sensitive();
 static CREATEPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_PROCUREMENT_PORTAL_INSTANCE_ENDPOINT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -165,7 +167,8 @@ static CREATEPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_CONTACTS_MEMBER: ::aws_smit
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEPROCUREMENTPORTALPREFERENCEINPUT_MEMBER_CONTACTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.invoicing.synthetic#CreateProcurementPortalPreferenceInput$Contacts",

@@ -10,7 +10,8 @@ static RECORDINGDATA_MEMBER_BYTES: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::Blob,
     "Bytes",
     1,
-);
+)
+.with_sensitive();
 static RECORDINGDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.polly#RecordingData", "com.amazonaws.polly", "RecordingData"),
     ::aws_smithy_schema::ShapeType::Structure,

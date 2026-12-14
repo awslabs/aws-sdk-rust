@@ -18,7 +18,8 @@ static ENCRYPTIONSETTING_MEMBER_BOT_LOCALE_EXPORT_PASSWORD: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "botLocaleExportPassword",
     1,
-);
+)
+.with_sensitive();
 static ENCRYPTIONSETTING_MEMBER_ASSOCIATED_TRANSCRIPTS_PASSWORD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexmodelsv2#EncryptionSetting$associatedTranscriptsPassword",
@@ -28,7 +29,8 @@ static ENCRYPTIONSETTING_MEMBER_ASSOCIATED_TRANSCRIPTS_PASSWORD: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "associatedTranscriptsPassword",
     2,
-);
+)
+.with_sensitive();
 static ENCRYPTIONSETTING_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lexmodelsv2#EncryptionSetting",

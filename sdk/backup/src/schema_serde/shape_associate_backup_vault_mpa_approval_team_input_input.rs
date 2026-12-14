@@ -32,7 +32,8 @@ static ASSOCIATEBACKUPVAULTMPAAPPROVALTEAMINPUT_MEMBER_REQUESTER_COMMENT: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "RequesterComment",
         2,
-    );
+    )
+    .with_sensitive();
 static ASSOCIATEBACKUPVAULTMPAAPPROVALTEAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backup.synthetic#AssociateBackupVaultMpaApprovalTeamInput",

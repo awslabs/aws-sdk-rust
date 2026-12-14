@@ -8,7 +8,8 @@ static VERIFYSOFTWARETOKENINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "AccessToken",
     0,
-);
+)
+.with_sensitive();
 static VERIFYSOFTWARETOKENINPUT_MEMBER_SESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#VerifySoftwareTokenInput$Session",
@@ -18,7 +19,8 @@ static VERIFYSOFTWARETOKENINPUT_MEMBER_SESSION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Session",
     1,
-);
+)
+.with_sensitive();
 static VERIFYSOFTWARETOKENINPUT_MEMBER_USER_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#VerifySoftwareTokenInput$UserCode",
@@ -28,7 +30,8 @@ static VERIFYSOFTWARETOKENINPUT_MEMBER_USER_CODE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "UserCode",
     2,
-);
+)
+.with_sensitive();
 static VERIFYSOFTWARETOKENINPUT_MEMBER_FRIENDLY_DEVICE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#VerifySoftwareTokenInput$FriendlyDeviceName",

@@ -18,7 +18,8 @@ static ROUTESTATIONDETAILS_MEMBER_PLATFORM_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "PlatformName",
     1,
-);
+)
+.with_sensitive();
 static ROUTESTATIONDETAILS_MEMBER_SHORT_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteStationDetails$ShortName",
@@ -28,7 +29,8 @@ static ROUTESTATIONDETAILS_MEMBER_SHORT_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "ShortName",
     2,
-);
+)
+.with_sensitive();
 static ROUTESTATIONDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteStationDetails",

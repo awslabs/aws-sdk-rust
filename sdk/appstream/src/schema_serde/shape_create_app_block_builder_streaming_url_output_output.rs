@@ -8,7 +8,8 @@ static CREATEAPPBLOCKBUILDERSTREAMINGURLOUTPUT_MEMBER_STREAMING_URL: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "StreamingURL",
     0,
-);
+)
+.with_sensitive();
 static CREATEAPPBLOCKBUILDERSTREAMINGURLOUTPUT_MEMBER_EXPIRES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateAppBlockBuilderStreamingURLOutput$Expires",

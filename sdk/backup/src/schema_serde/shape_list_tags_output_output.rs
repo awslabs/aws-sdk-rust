@@ -31,6 +31,7 @@ static LISTTAGSOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Tags",
     1,
 )
+.with_sensitive()
 .with_map_members(&LISTTAGSOUTPUT_MEMBER_TAGS_KEY, &LISTTAGSOUTPUT_MEMBER_TAGS_VALUE);
 static LISTTAGSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

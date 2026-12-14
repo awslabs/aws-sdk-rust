@@ -99,6 +99,96 @@ pub(crate) fn reflens_list_package_decisions_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_pentest_actor_messages_output_output_next_token(
+    input: &crate::operation::list_pentest_actor_messages::ListPentestActorMessagesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentest_discovered_endpoints_output_output_next_token(
+    input: &crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentest_findings_output_output_next_token(
+    input: &crate::operation::list_pentest_findings::ListPentestFindingsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentest_integrated_resources_output_output_next_token(
+    input: &crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentest_job_tasks_output_output_next_token(
+    input: &crate::operation::list_pentest_job_tasks::ListPentestJobTasksOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentest_jobs_output_output_next_token(
+    input: &crate::operation::list_pentest_jobs::ListPentestJobsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentest_threat_model_runs_output_output_next_token(
+    input: &crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentest_threats_output_output_next_token(
+    input: &crate::operation::list_pentest_threats::ListPentestThreatsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_pentests_output_output_next_token(
+    input: &crate::operation::list_pentests::ListPentestsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_supply_chain_policies_output_output_next_token(
     input: &crate::operation::list_supply_chain_policies::ListSupplyChainPoliciesOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -111,6 +201,16 @@ pub(crate) fn reflens_list_supply_chain_policies_output_output_next_token(
 
 pub(crate) fn reflens_list_supply_chain_policy_exceptions_output_output_next_token(
     input: &crate::operation::list_supply_chain_policy_exceptions::ListSupplyChainPolicyExceptionsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_target_domains_output_output_next_token(
+    input: &crate::operation::list_target_domains::ListTargetDomainsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.next_token {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -189,6 +289,69 @@ pub(crate) fn lens_list_package_decisions_output_output_decisions(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_pentest_actor_messages_output_output_messages(
+    input: crate::operation::list_pentest_actor_messages::ListPentestActorMessagesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestActorMessage>> {
+    let input = input.messages?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentest_discovered_endpoints_output_output_discovered_endpoints(
+    input: crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestDiscoveredEndpoint>> {
+    let input = input.discovered_endpoints?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentest_findings_output_output_findings_summaries(
+    input: crate::operation::list_pentest_findings::ListPentestFindingsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestFindingSummary>> {
+    let input = input.findings_summaries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentest_integrated_resources_output_output_integrated_resource_summaries(
+    input: crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestIntegratedResourceSummary>> {
+    let input = input.integrated_resource_summaries;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentest_job_tasks_output_output_task_summaries(
+    input: crate::operation::list_pentest_job_tasks::ListPentestJobTasksOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestTaskSummary>> {
+    let input = input.task_summaries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentest_jobs_output_output_pentest_job_summaries(
+    input: crate::operation::list_pentest_jobs::ListPentestJobsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestJobSummary>> {
+    let input = input.pentest_job_summaries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentest_threat_model_runs_output_output_pentest_threat_model_run_summaries(
+    input: crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestThreatModelRunSummary>> {
+    let input = input.pentest_threat_model_run_summaries;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentest_threats_output_output_threats(
+    input: crate::operation::list_pentest_threats::ListPentestThreatsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestThreatSummary>> {
+    let input = input.threats;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_pentests_output_output_pentest_summaries(
+    input: crate::operation::list_pentests::ListPentestsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PentestSummary>> {
+    let input = input.pentest_summaries?;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_supply_chain_policies_output_output_policies(
     input: crate::operation::list_supply_chain_policies::ListSupplyChainPoliciesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::PolicyListEntry>> {
@@ -200,5 +363,12 @@ pub(crate) fn lens_list_supply_chain_policy_exceptions_output_output_exceptions(
     input: crate::operation::list_supply_chain_policy_exceptions::ListSupplyChainPolicyExceptionsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::PolicyExceptionSummary>> {
     let input = input.exceptions;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_target_domains_output_output_target_domain_summaries(
+    input: crate::operation::list_target_domains::ListTargetDomainsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::TargetDomainSummary>> {
+    let input = input.target_domain_summaries?;
     ::std::option::Option::Some(input)
 }

@@ -71,7 +71,8 @@ static LISTSESSIONSRESPONSESESSION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     6,
-);
+)
+.with_sensitive();
 static LISTSESSIONSRESPONSESESSION_MEMBER_ACTION_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mpa#ListSessionsResponseSession$ActionName",

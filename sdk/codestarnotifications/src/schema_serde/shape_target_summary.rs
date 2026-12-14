@@ -8,7 +8,8 @@ static TARGETSUMMARY_MEMBER_TARGET_ADDRESS: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "TargetAddress",
     0,
-);
+)
+.with_sensitive();
 static TARGETSUMMARY_MEMBER_TARGET_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.codestarnotifications#TargetSummary$TargetType",

@@ -11,6 +11,7 @@ static STEP_MEMBER_START_POSITION: ::aws_smithy_schema::Schema<'static> = ::aws_
     "StartPosition",
     0,
 )
+.with_sensitive()
 .with_list_member(&STEP_MEMBER_START_POSITION_MEMBER);
 static STEP_MEMBER_END_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Position$member", "com.amazonaws.location", "Position"),
@@ -24,19 +25,22 @@ static STEP_MEMBER_END_POSITION: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "EndPosition",
     1,
 )
+.with_sensitive()
 .with_list_member(&STEP_MEMBER_END_POSITION_MEMBER);
 static STEP_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Step$Distance", "com.amazonaws.location", "Step"),
     ::aws_smithy_schema::ShapeType::Double,
     "Distance",
     2,
-);
+)
+.with_sensitive();
 static STEP_MEMBER_DURATION_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Step$DurationSeconds", "com.amazonaws.location", "Step"),
     ::aws_smithy_schema::ShapeType::Double,
     "DurationSeconds",
     3,
-);
+)
+.with_sensitive();
 static STEP_MEMBER_GEOMETRY_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#Step$GeometryOffset", "com.amazonaws.location", "Step"),
     ::aws_smithy_schema::ShapeType::Integer,

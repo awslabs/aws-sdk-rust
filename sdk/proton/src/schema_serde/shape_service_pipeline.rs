@@ -84,14 +84,16 @@ static SERVICEPIPELINE_MEMBER_DEPLOYMENT_STATUS_MESSAGE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "deploymentStatusMessage",
     8,
-);
+)
+.with_sensitive();
 static SERVICEPIPELINE_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#ServicePipeline$spec", "com.amazonaws.proton", "ServicePipeline"),
     ::aws_smithy_schema::ShapeType::String,
     "spec",
     9,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static SERVICEPIPELINE_MEMBER_LAST_ATTEMPTED_DEPLOYMENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServicePipeline$lastAttemptedDeploymentId",

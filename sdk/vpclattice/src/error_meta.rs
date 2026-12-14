@@ -2367,6 +2367,9 @@ impl From<crate::operation::update_resource_configuration::UpdateResourceConfigu
             crate::operation::update_resource_configuration::UpdateResourceConfigurationError::AccessDeniedException(inner) => {
                 Error::AccessDeniedException(inner)
             }
+            crate::operation::update_resource_configuration::UpdateResourceConfigurationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
             crate::operation::update_resource_configuration::UpdateResourceConfigurationError::InternalServerException(inner) => {
                 Error::InternalServerException(inner)
             }

@@ -8,7 +8,8 @@ static CLIENTAUTHENTICATIONRESULTTYPE_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "AccessToken",
     0,
-);
+)
+.with_sensitive();
 static CLIENTAUTHENTICATIONRESULTTYPE_MEMBER_EXPIRES_IN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ClientAuthenticationResultType$ExpiresIn",

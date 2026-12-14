@@ -46,6 +46,18 @@ pub struct Unhandled {
     source: Box<dyn Error + Send + Sync + 'static>,
 }
 
+/// Details for [`CredentialsError::NonRecoverable`]
+#[derive(Debug)]
+pub struct NonRecoverable {
+    source: Box<dyn Error + Send + Sync + 'static>,
+}
+
+/// Details for [`CredentialsError::SourceExpired`]
+#[derive(Debug)]
+pub struct SourceExpired {
+    source: Box<dyn Error + Send + Sync + 'static>,
+}
+
 /// Error returned when credentials failed to load.
 #[derive(Debug)]
 #[non_exhaustive]
@@ -76,6 +88,14 @@ pub enum CredentialsError {
     /// - Returned data not UTF-8
     /// - A provider returns data that is missing required fields
     Unhandled(Unhandled),
+
+    /// The credentials provider experienced a terminal, non-recoverable error; the caller must act
+    /// (e.g. re-authenticate, `aws sso login`).
+    NonRecoverable(NonRecoverable),
+
+    /// The credentials provider cannot issue new credentials until the caller acts (e.g.
+    /// `aws sso login`). Credentials that it issued earlier can still be used until they expire.
+    SourceExpired(SourceExpired),
 }
 
 impl CredentialsError {
@@ -132,6 +152,29 @@ impl CredentialsError {
     pub fn provider_timed_out(timeout_duration: Duration) -> Self {
         Self::ProviderTimedOut(ProviderTimedOut { timeout_duration })
     }
+
+    /// The credentials provider experienced a terminal, non-recoverable error.
+    ///
+    /// The caller must act (for example, re-authenticate).
+    pub fn non_recoverable(source: impl Into<Box<dyn Error + Send + Sync + 'static>>) -> Self {
+        Self::NonRecoverable(NonRecoverable {
+            source: source.into(),
+        })
+    }
+
+    /// The credentials provider cannot issue new credentials until the caller acts (for example,
+    /// re-authenticates). Credentials that it issued earlier can still be used until they expire.
+    pub fn source_expired(source: impl Into<Box<dyn Error + Send + Sync + 'static>>) -> Self {
+        Self::SourceExpired(SourceExpired {
+            source: source.into(),
+        })
+    }
+
+    /// Returns `true` if this is a terminal, non-recoverable error
+    /// ([`CredentialsError::NonRecoverable`]).
+    pub fn is_non_recoverable(&self) -> bool {
+        matches!(self, Self::NonRecoverable(_))
+    }
 }
 
 impl fmt::Display for CredentialsError {
@@ -154,6 +197,18 @@ impl fmt::Display for CredentialsError {
             CredentialsError::Unhandled(_) => {
                 write!(f, "unexpected credentials error")
             }
+            CredentialsError::NonRecoverable(_) => {
+                write!(
+                    f,
+                    "a non-recoverable error occurred while loading credentials"
+                )
+            }
+            CredentialsError::SourceExpired(_) => {
+                write!(
+                    f,
+                    "the credentials provider cannot issue new credentials until the caller acts"
+                )
+            }
         }
     }
 }
@@ -168,6 +223,8 @@ impl Error for CredentialsError {
             CredentialsError::InvalidConfiguration(details) => Some(details.source.as_ref() as _),
             CredentialsError::ProviderError(details) => Some(details.source.as_ref() as _),
             CredentialsError::Unhandled(details) => Some(details.source.as_ref() as _),
+            CredentialsError::NonRecoverable(details) => Some(details.source.as_ref() as _),
+            CredentialsError::SourceExpired(details) => Some(details.source.as_ref() as _),
         }
     }
 }

@@ -8,7 +8,8 @@ static CONTACTINFORMATION_MEMBER_FULL_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "FullName",
     0,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_ADDRESS_LINE1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$AddressLine1",
@@ -18,7 +19,8 @@ static CONTACTINFORMATION_MEMBER_ADDRESS_LINE1: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "AddressLine1",
     1,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_ADDRESS_LINE2: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$AddressLine2",
@@ -28,7 +30,8 @@ static CONTACTINFORMATION_MEMBER_ADDRESS_LINE2: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "AddressLine2",
     2,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_ADDRESS_LINE3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$AddressLine3",
@@ -38,7 +41,8 @@ static CONTACTINFORMATION_MEMBER_ADDRESS_LINE3: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "AddressLine3",
     3,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$City",
@@ -48,7 +52,8 @@ static CONTACTINFORMATION_MEMBER_CITY: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "City",
     4,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_STATE_OR_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$StateOrRegion",
@@ -58,7 +63,8 @@ static CONTACTINFORMATION_MEMBER_STATE_OR_REGION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "StateOrRegion",
     5,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_DISTRICT_OR_COUNTY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$DistrictOrCounty",
@@ -68,7 +74,8 @@ static CONTACTINFORMATION_MEMBER_DISTRICT_OR_COUNTY: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "DistrictOrCounty",
     6,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$PostalCode",
@@ -78,7 +85,8 @@ static CONTACTINFORMATION_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     7,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$CountryCode",
@@ -88,7 +96,8 @@ static CONTACTINFORMATION_MEMBER_COUNTRY_CODE: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "CountryCode",
     8,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$PhoneNumber",
@@ -98,7 +107,8 @@ static CONTACTINFORMATION_MEMBER_PHONE_NUMBER: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "PhoneNumber",
     9,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_COMPANY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$CompanyName",
@@ -108,7 +118,8 @@ static CONTACTINFORMATION_MEMBER_COMPANY_NAME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "CompanyName",
     10,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account#ContactInformation$WebsiteUrl",
@@ -118,7 +129,8 @@ static CONTACTINFORMATION_MEMBER_WEBSITE_URL: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "WebsiteUrl",
     11,
-);
+)
+.with_sensitive();
 static CONTACTINFORMATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.account#ContactInformation", "com.amazonaws.account", "ContactInformation"),
     ::aws_smithy_schema::ShapeType::Structure,

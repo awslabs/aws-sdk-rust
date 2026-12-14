@@ -8,7 +8,8 @@ static CALCULATEROUTECARMODEOPTIONS_MEMBER_AVOID_FERRIES: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Boolean,
     "AvoidFerries",
     0,
-);
+)
+.with_sensitive();
 static CALCULATEROUTECARMODEOPTIONS_MEMBER_AVOID_TOLLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#CalculateRouteCarModeOptions$AvoidTolls",
@@ -18,7 +19,8 @@ static CALCULATEROUTECARMODEOPTIONS_MEMBER_AVOID_TOLLS: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::Boolean,
     "AvoidTolls",
     1,
-);
+)
+.with_sensitive();
 static CALCULATEROUTECARMODEOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#CalculateRouteCarModeOptions",

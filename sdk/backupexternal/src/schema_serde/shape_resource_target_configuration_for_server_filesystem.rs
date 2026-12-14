@@ -20,7 +20,8 @@ static RESOURCETARGETCONFIGURATIONFORSERVERFILESYSTEM_MEMBER_POST_BACKUP_SCRIPT:
         ::aws_smithy_schema::ShapeType::Structure,
         "PostBackupScript",
         1,
-    );
+    )
+    .with_sensitive();
 static RESOURCETARGETCONFIGURATIONFORSERVERFILESYSTEM_MEMBER_PRE_BACKUP_SCRIPT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -31,7 +32,8 @@ static RESOURCETARGETCONFIGURATIONFORSERVERFILESYSTEM_MEMBER_PRE_BACKUP_SCRIPT: 
         ::aws_smithy_schema::ShapeType::Structure,
         "PreBackupScript",
         2,
-    );
+    )
+    .with_sensitive();
 static RESOURCETARGETCONFIGURATIONFORSERVERFILESYSTEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backupexternal#ResourceTargetConfigurationForServerFilesystem",

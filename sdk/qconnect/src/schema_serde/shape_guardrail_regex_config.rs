@@ -8,7 +8,8 @@ static GUARDRAILREGEXCONFIG_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILREGEXCONFIG_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailRegexConfig$description",
@@ -18,7 +19,8 @@ static GUARDRAILREGEXCONFIG_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static GUARDRAILREGEXCONFIG_MEMBER_PATTERN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailRegexConfig$pattern",
@@ -28,7 +30,8 @@ static GUARDRAILREGEXCONFIG_MEMBER_PATTERN: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "pattern",
     2,
-);
+)
+.with_sensitive();
 static GUARDRAILREGEXCONFIG_MEMBER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailRegexConfig$action",
@@ -38,7 +41,8 @@ static GUARDRAILREGEXCONFIG_MEMBER_ACTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "action",
     3,
-);
+)
+.with_sensitive();
 static GUARDRAILREGEXCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#GuardrailRegexConfig",

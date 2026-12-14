@@ -31,7 +31,8 @@ static CREATERECOMMENDERFILTERINPUT_MEMBER_RECOMMENDER_FILTER_EXPRESSION: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "RecommenderFilterExpression",
         2,
-    );
+    )
+    .with_sensitive();
 static CREATERECOMMENDERFILTERINPUT_MEMBER_RECOMMENDER_SCHEMA_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#CreateRecommenderFilterInput$RecommenderSchemaName",
@@ -51,7 +52,8 @@ static CREATERECOMMENDERFILTERINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     4,
-);
+)
+.with_sensitive();
 static CREATERECOMMENDERFILTERINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.customerprofiles#TagMap$key", "com.amazonaws.customerprofiles", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

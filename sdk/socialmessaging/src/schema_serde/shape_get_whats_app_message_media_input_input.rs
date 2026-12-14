@@ -40,7 +40,8 @@ static GETWHATSAPPMESSAGEMEDIAINPUT_MEMBER_DESTINATION_S3_PRESIGNED_URL: ::aws_s
         ::aws_smithy_schema::ShapeType::Structure,
         "destinationS3PresignedUrl",
         3,
-    );
+    )
+    .with_sensitive();
 static GETWHATSAPPMESSAGEMEDIAINPUT_MEMBER_DESTINATION_S3_FILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#GetWhatsAppMessageMediaInput$destinationS3File",
@@ -50,7 +51,8 @@ static GETWHATSAPPMESSAGEMEDIAINPUT_MEMBER_DESTINATION_S3_FILE: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::Structure,
     "destinationS3File",
     4,
-);
+)
+.with_sensitive();
 static GETWHATSAPPMESSAGEMEDIAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.socialmessaging.synthetic#GetWhatsAppMessageMediaInput",

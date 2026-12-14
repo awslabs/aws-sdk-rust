@@ -42,7 +42,8 @@ static GETMAPGLYPHSINPUT_MEMBER_KEY: ::aws_smithy_schema::Schema<'static> = ::aw
     "Key",
     3,
 )
-.with_http_query("key");
+.with_http_query("key")
+.with_sensitive();
 static GETMAPGLYPHSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetMapGlyphsInput",

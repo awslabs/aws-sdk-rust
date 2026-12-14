@@ -631,6 +631,19 @@ impl<'a> BindingState<'a> {
         None
     }
 
+    /// Whether the headers bound to `member` carry sensitive data: the member, its list element
+    /// or map value, or the whole input has `@sensitive`. Codegen copies `@sensitive` from a
+    /// member's target onto the member schema. Mirrors the server's response bindings.
+    fn is_sensitive(&self, member: &Schema<'_>) -> bool {
+        member.sensitive().is_some()
+            || member
+                .member()
+                .is_some_and(|element| element.sensitive().is_some())
+            || self
+                .input_schema
+                .is_some_and(|input| input.sensitive().is_some())
+    }
+
     /// The `@httpQuery` parameter name for a member, as a `Cow<'a, str>` so it
     /// can be pushed into `query_params` without allocating.
     ///
@@ -662,24 +675,52 @@ impl<'a> BindingState<'a> {
 /// contain any character a string member allows (a newline, for instance), so either can be
 /// invalid. The error names the member and `location` (the header, or the prefix for a prefix
 /// header) but never the value, which may be sensitive.
+///
+/// A `sensitive` value is inserted as an `http::HeaderValue` marked sensitive, so that the
+/// `Debug` output of `Headers`, which the orchestrator logs, redacts it.
 fn insert_header(
     headers: &mut Headers,
     name: Cow<'static, str>,
     value: String,
+    sensitive: bool,
     member: &Schema<'_>,
     location: std::fmt::Arguments<'_>,
 ) -> Result<(), SerdeError> {
-    headers
-        .try_insert(name, value)
+    let result = match HeaderInput::new(value, sensitive) {
+        Ok(HeaderInput::Plain(value)) => headers.try_insert(name, value),
+        Ok(HeaderInput::Sensitive(value)) => headers.try_insert(name, value),
+        Err(err) => return Err(header_error(member, location, err)),
+    };
+    result
         .map(|_| ())
         .map_err(|err| header_error(member, location, err))
+}
+
+/// A header value to insert into `Headers`.
+enum HeaderInput {
+    Plain(String),
+    /// Marked [sensitive](http::HeaderValue::set_sensitive).
+    Sensitive(http::HeaderValue),
+}
+
+impl HeaderInput {
+    fn new(value: String, sensitive: bool) -> Result<Self, http::header::InvalidHeaderValue> {
+        if !sensitive {
+            return Ok(Self::Plain(value));
+        }
+        // Not `HeaderValue::try_from(String)`, which rejects non-ASCII characters since `http`
+        // 1.6.0. The byte conversion accepts the same values as `Headers::try_insert`.
+        let mut value = http::HeaderValue::from_bytes(value.as_bytes())?;
+        value.set_sensitive(true);
+        Ok(Self::Sensitive(value))
+    }
 }
 
 #[cold]
 fn header_error(
     member: &Schema<'_>,
     location: std::fmt::Arguments<'_>,
-    err: aws_smithy_runtime_api::http::HttpError,
+    err: impl std::fmt::Display,
 ) -> SerdeError {
     SerdeError::invalid_input(format!(
         "cannot serialize {} to {location}: {err}",
@@ -711,20 +752,32 @@ fn insert_bound_header(
     member: &Schema<'_>,
     header: &crate::traits::HttpHeaderTrait<'_>,
     value: String,
+    sensitive: bool,
 ) -> Result<(), SerdeError> {
-    match member.extension(&HTTP_HEADER_NAME) {
-        Some(name) => headers
-            .try_insert(name.clone(), value)
-            .map(|_| ())
-            .map_err(|err| header_error(member, format_args!("header `{}`", header.value()), err)),
-        None => insert_header(
+    let Some(name) = member.extension(&HTTP_HEADER_NAME) else {
+        return insert_header(
             headers,
             header_name(header),
             value,
+            sensitive,
             member,
             format_args!("header `{}`", header.value()),
-        ),
-    }
+        );
+    };
+    let result = match HeaderInput::new(value, sensitive) {
+        Ok(HeaderInput::Plain(value)) => headers.try_insert(name.clone(), value),
+        Ok(HeaderInput::Sensitive(value)) => headers.try_insert(name.clone(), value),
+        Err(err) => {
+            return Err(header_error(
+                member,
+                format_args!("header `{}`", header.value()),
+                err,
+            ))
+        }
+    };
+    result
+        .map(|_| ())
+        .map_err(|err| header_error(member, format_args!("header `{}`", header.value()), err))
 }
 
 /// Resolves an `@httpHeader` name into the `Cow<'static, str>` that
@@ -857,7 +910,8 @@ impl<'s, 'b, 'a> ShapeSerializer for BindingRouter<'s, 'b, 'a> {
                 })
                 .collect::<Vec<_>>()
                 .join(", ");
-            insert_bound_header(self.state.headers, schema, header, header_val)?;
+            let sensitive = self.state.is_sensitive(schema);
+            insert_bound_header(self.state.headers, schema, header, header_val, sensitive)?;
             return Ok(());
         }
         // @httpQuery on a list: add each element as a separate query param
@@ -896,11 +950,13 @@ impl<'s, 'b, 'a> ShapeSerializer for BindingRouter<'s, 'b, 'a> {
             let mut collector = MapEntryCollector::new(prefix.value().to_string());
             write_entries(&mut collector)?;
             // Names are dynamic (prefix + map key) — owned Strings.
+            let sensitive = self.state.is_sensitive(schema);
             for (k, v) in collector.entries {
                 insert_header(
                     self.state.headers,
                     Cow::Owned(k),
                     v,
+                    sensitive,
                     schema,
                     format_args!("headers with prefix `{}`", prefix.value()),
                 )?;
@@ -1060,7 +1116,8 @@ impl<'s, 'b, 'a> ShapeSerializer for BindingRouter<'s, 'b, 'a> {
             }
             let encoded = aws_smithy_types::base64::encode(value.as_ref());
             let header = schema.http_header().unwrap();
-            insert_bound_header(self.state.headers, schema, header, encoded)?;
+            let sensitive = self.state.is_sensitive(schema);
+            insert_bound_header(self.state.headers, schema, header, encoded, sensitive)?;
             return Ok(());
         }
         if schema.http_payload().is_some() {
@@ -1170,7 +1227,14 @@ impl<'a> BindingState<'a> {
         match binding {
             HttpBinding::Header => {
                 if let Some(header) = schema.http_header() {
-                    insert_bound_header(self.headers, schema, header, value.to_string())?;
+                    let sensitive = self.is_sensitive(schema);
+                    insert_bound_header(
+                        self.headers,
+                        schema,
+                        header,
+                        value.to_string(),
+                        sensitive,
+                    )?;
                 }
             }
             HttpBinding::Query => {
@@ -3278,6 +3342,152 @@ mod tests {
             .unwrap();
         assert_eq!(request.headers().get("X-Meta-Color").unwrap(), "red");
         assert_eq!(request.headers().get("X-Meta-Size").unwrap(), "large");
+    }
+
+    // -- @sensitive header bindings --
+
+    static SECRET_ELEMENT: Schema<'static> = Schema::new_member(
+        crate::shape_id!("test", "L"),
+        ShapeType::String,
+        "member",
+        0,
+    )
+    .with_sensitive();
+    static SECRET_KEY: Schema<'static> =
+        Schema::new_member(crate::shape_id!("test", "M"), ShapeType::String, "key", 0);
+    static SECRET_VALUE: Schema<'static> =
+        Schema::new_member(crate::shape_id!("test", "M"), ShapeType::String, "value", 1)
+            .with_sensitive();
+    static SENSITIVE_SCALAR: Schema<'static> =
+        Schema::new_member(crate::shape_id!("test", "S"), ShapeType::String, "token", 0)
+            .with_http_header("X-Token")
+            .with_sensitive();
+    static SENSITIVE_BLOB: Schema<'static> =
+        Schema::new_member(crate::shape_id!("test", "S"), ShapeType::Blob, "key", 1)
+            .with_http_header("X-Key")
+            .with_sensitive();
+    static SENSITIVE_ELEMENTS: Schema<'static> =
+        Schema::new_member(crate::shape_id!("test", "S"), ShapeType::List, "codes", 2)
+            .with_http_header("X-Codes")
+            .with_list_member(&SECRET_ELEMENT);
+    static SENSITIVE_VALUES: Schema<'static> =
+        Schema::new_member(crate::shape_id!("test", "S"), ShapeType::Map, "meta", 3)
+            .with_http_prefix_headers("X-Meta-")
+            .with_map_members(&SECRET_KEY, &SECRET_VALUE);
+    static PLAIN_HEADER: Schema<'static> =
+        Schema::new_member(crate::shape_id!("test", "S"), ShapeType::String, "color", 4)
+            .with_http_header("X-Color");
+    static SENSITIVE_HEADERS_SCHEMA: Schema<'static> = Schema::new_struct(
+        crate::shape_id!("test", "S"),
+        ShapeType::Structure,
+        &[
+            &SENSITIVE_SCALAR,
+            &SENSITIVE_BLOB,
+            &SENSITIVE_ELEMENTS,
+            &SENSITIVE_VALUES,
+            &PLAIN_HEADER,
+        ],
+    );
+
+    struct SensitiveHeaders;
+    impl SerializableStruct for SensitiveHeaders {
+        fn schema(&self) -> &Schema<'_> {
+            &SENSITIVE_HEADERS_SCHEMA
+        }
+
+        fn serialize_members(&self, s: &mut dyn ShapeSerializer) -> Result<(), SerdeError> {
+            s.write_string(&SENSITIVE_SCALAR, "SECRET_SCALAR")?;
+            s.write_blob(&SENSITIVE_BLOB, aws_smithy_types::Blob::new("SECRET_BLOB"))?;
+            s.write_list(&SENSITIVE_ELEMENTS, &|s| {
+                s.write_string(&SECRET_ELEMENT, "SECRET_ELEMENT")
+            })?;
+            s.write_map(&SENSITIVE_VALUES, &|s| {
+                s.write_string(&SECRET_KEY, "Owner")?;
+                s.write_string(&SECRET_VALUE, "SECRET_VALUE")
+            })?;
+            s.write_string(&PLAIN_HEADER, "blue")
+        }
+    }
+
+    #[test]
+    fn sensitive_headers_are_redacted_in_debug_output() {
+        let request = make_protocol()
+            .serialize_request(
+                &SensitiveHeaders,
+                &SENSITIVE_HEADERS_SCHEMA,
+                "https://example.com",
+                &ConfigBag::base(),
+            )
+            .unwrap();
+        let headers = request.headers();
+        assert_eq!(headers.get("X-Token"), Some("SECRET_SCALAR"));
+        assert_eq!(headers.get("X-Key"), Some("U0VDUkVUX0JMT0I="));
+        assert_eq!(headers.get("X-Codes"), Some("SECRET_ELEMENT"));
+        assert_eq!(headers.get("X-Meta-Owner"), Some("SECRET_VALUE"));
+
+        let output = format!("{request:?}");
+        for secret in ["SECRET", "U0VDUkVUX0JMT0I="] {
+            assert!(!output.contains(secret), "{output}");
+        }
+        for name in ["x-token", "x-key", "x-codes", "x-meta-owner"] {
+            assert!(
+                output.contains(&format!("\"{name}\": ** redacted")),
+                "{name}: {output}"
+            );
+        }
+        assert!(output.contains("\"x-color\": \"blue\""), "{output}");
+    }
+
+    #[test]
+    fn every_header_of_a_sensitive_input_is_redacted() {
+        static COLOR: Schema<'static> =
+            Schema::new_member(crate::shape_id!("test", "S"), ShapeType::String, "color", 0)
+                .with_http_header("X-Color");
+        static INPUT: Schema<'static> = Schema::new_struct(
+            crate::shape_id!("test", "S"),
+            ShapeType::Structure,
+            &[&COLOR],
+        )
+        .with_sensitive();
+        struct Input;
+        impl SerializableStruct for Input {
+            fn schema(&self) -> &Schema<'_> {
+                &INPUT
+            }
+            fn serialize_members(&self, s: &mut dyn ShapeSerializer) -> Result<(), SerdeError> {
+                s.write_string(&COLOR, "blue")
+            }
+        }
+        let request = make_protocol()
+            .serialize_request(&Input, &INPUT, "https://example.com", &ConfigBag::base())
+            .unwrap();
+        assert_eq!(request.headers().get("X-Color"), Some("blue"));
+        let output = format!("{:?}", request.headers());
+        assert!(output.contains("\"x-color\": ** redacted"), "{output}");
+    }
+
+    #[test]
+    fn invalid_sensitive_header_value_is_an_error_that_omits_the_value() {
+        struct Input;
+        impl SerializableStruct for Input {
+            fn schema(&self) -> &Schema<'_> {
+                &SENSITIVE_HEADERS_SCHEMA
+            }
+            fn serialize_members(&self, s: &mut dyn ShapeSerializer) -> Result<(), SerdeError> {
+                s.write_string(&SENSITIVE_SCALAR, "SECRET\r\ninjected: 1")
+            }
+        }
+        let err = make_protocol()
+            .serialize_request(
+                &Input,
+                &SENSITIVE_HEADERS_SCHEMA,
+                "https://example.com",
+                &ConfigBag::base(),
+            )
+            .expect_err("an invalid header value must be rejected");
+        let message = err.to_string();
+        assert!(message.contains("token to header `X-Token`"), "{message}");
+        assert!(!message.contains("SECRET"), "value leaked: {message}");
     }
 
     /// Serializes a single prefix-header entry; the map key becomes part of the header name.

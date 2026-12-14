@@ -38,7 +38,8 @@ static MANAGEDTHINGSUMMARY_MEMBER_BRAND: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Brand",
     3,
-);
+)
+.with_sensitive();
 static MANAGEDTHINGSUMMARY_MEMBER_CLASSIFICATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#ManagedThingSummary$Classification",
@@ -48,7 +49,8 @@ static MANAGEDTHINGSUMMARY_MEMBER_CLASSIFICATION: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Classification",
     4,
-);
+)
+.with_sensitive();
 static MANAGEDTHINGSUMMARY_MEMBER_CONNECTOR_DEVICE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#ManagedThingSummary$ConnectorDeviceId",
@@ -58,7 +60,8 @@ static MANAGEDTHINGSUMMARY_MEMBER_CONNECTOR_DEVICE_ID: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "ConnectorDeviceId",
     5,
-);
+)
+.with_sensitive();
 static MANAGEDTHINGSUMMARY_MEMBER_CONNECTOR_POLICY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#ManagedThingSummary$ConnectorPolicyId",
@@ -88,7 +91,8 @@ static MANAGEDTHINGSUMMARY_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Model",
     8,
-);
+)
+.with_sensitive();
 static MANAGEDTHINGSUMMARY_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#ManagedThingSummary$Name",
@@ -108,7 +112,8 @@ static MANAGEDTHINGSUMMARY_MEMBER_OWNER: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Owner",
     10,
-);
+)
+.with_sensitive();
 static MANAGEDTHINGSUMMARY_MEMBER_CREDENTIAL_LOCKER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#ManagedThingSummary$CredentialLockerId",
@@ -158,7 +163,8 @@ static MANAGEDTHINGSUMMARY_MEMBER_SERIAL_NUMBER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "SerialNumber",
     15,
-);
+)
+.with_sensitive();
 static MANAGEDTHINGSUMMARY_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#ManagedThingSummary$CreatedAt",

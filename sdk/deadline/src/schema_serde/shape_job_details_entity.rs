@@ -71,6 +71,7 @@ static JOBDETAILSENTITY_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> 
     "parameters",
     5,
 )
+.with_sensitive()
 .with_map_members(&JOBDETAILSENTITY_MEMBER_PARAMETERS_KEY, &JOBDETAILSENTITY_MEMBER_PARAMETERS_VALUE);
 static JOBDETAILSENTITY_MEMBER_SCHEMA_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -112,7 +113,8 @@ static JOBDETAILSENTITY_MEMBER_PATH_MAPPING_RULES_MEMBER: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static JOBDETAILSENTITY_MEMBER_PATH_MAPPING_RULES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline#JobDetailsEntity$pathMappingRules",

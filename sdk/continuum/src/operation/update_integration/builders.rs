@@ -22,7 +22,8 @@ impl crate::operation::update_integration::builders::UpdateIntegrationInputBuild
 }
 /// Fluent builder constructing a request to `UpdateIntegration`.
 ///
-/// Updates a Continuum integration. Only S3 integrations can be updated today; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.
+/// <p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p>
+/// <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateIntegrationFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,31 +110,31 @@ impl UpdateIntegrationFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn integration_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.integration_id(input.into());
         self
     }
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn set_integration_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_integration_id(input);
         self
     }
-    /// <p>The unique identifier of the S3 integration to update.</p>
+    /// <p>The identifier of the integration.</p>
     pub fn get_integration_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_integration_id()
     }
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     pub fn provider_configuration(mut self, input: crate::types::UpdateProviderConfiguration) -> Self {
         self.inner = self.inner.provider_configuration(input);
         self
     }
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     pub fn set_provider_configuration(mut self, input: ::std::option::Option<crate::types::UpdateProviderConfiguration>) -> Self {
         self.inner = self.inner.set_provider_configuration(input);
         self
     }
-    /// Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+    /// <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
     pub fn get_provider_configuration(&self) -> &::std::option::Option<crate::types::UpdateProviderConfiguration> {
         self.inner.get_provider_configuration()
     }

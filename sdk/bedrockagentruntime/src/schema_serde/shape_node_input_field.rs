@@ -18,7 +18,8 @@ static NODEINPUTFIELD_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Union,
     "content",
     1,
-);
+)
+.with_sensitive();
 static NODEINPUTFIELD_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#NodeInputField$source",

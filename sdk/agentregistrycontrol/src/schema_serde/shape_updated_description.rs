@@ -8,7 +8,8 @@ static UPDATEDDESCRIPTION_MEMBER_OPTIONAL_VALUE: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "optionalValue",
     0,
-);
+)
+.with_sensitive();
 static UPDATEDDESCRIPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol#UpdatedDescription",

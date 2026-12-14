@@ -8,7 +8,8 @@ static ROUTETRANSITNEXTDEPARTURE_MEMBER_DELAY: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Long,
     "Delay",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSITNEXTDEPARTURE_MEMBER_PLATFORM_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitNextDeparture$PlatformName",
@@ -18,7 +19,8 @@ static ROUTETRANSITNEXTDEPARTURE_MEMBER_PLATFORM_NAME: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "PlatformName",
     1,
-);
+)
+.with_sensitive();
 static ROUTETRANSITNEXTDEPARTURE_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitNextDeparture$Status",
@@ -28,7 +30,8 @@ static ROUTETRANSITNEXTDEPARTURE_MEMBER_STATUS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Status",
     2,
-);
+)
+.with_sensitive();
 static ROUTETRANSITNEXTDEPARTURE_MEMBER_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitNextDeparture$Time",
@@ -38,7 +41,8 @@ static ROUTETRANSITNEXTDEPARTURE_MEMBER_TIME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Time",
     3,
-);
+)
+.with_sensitive();
 static ROUTETRANSITNEXTDEPARTURE_MEMBER_TRANSPORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitNextDeparture$Transport",

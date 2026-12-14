@@ -88,6 +88,7 @@ static BACKUPRULEINPUT_MEMBER_RECOVERY_POINT_TAGS: ::aws_smithy_schema::Schema<'
     "RecoveryPointTags",
     7,
 )
+.with_sensitive()
 .with_map_members(
     &BACKUPRULEINPUT_MEMBER_RECOVERY_POINT_TAGS_KEY,
     &BACKUPRULEINPUT_MEMBER_RECOVERY_POINT_TAGS_VALUE,

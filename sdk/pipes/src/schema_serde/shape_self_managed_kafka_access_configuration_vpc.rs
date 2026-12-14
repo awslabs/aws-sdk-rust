@@ -4,7 +4,8 @@ static SELFMANAGEDKAFKAACCESSCONFIGURATIONVPC_MEMBER_SUBNETS_MEMBER: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SELFMANAGEDKAFKAACCESSCONFIGURATIONVPC_MEMBER_SUBNETS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#SelfManagedKafkaAccessConfigurationVpc$Subnets",
@@ -22,7 +23,8 @@ static SELFMANAGEDKAFKAACCESSCONFIGURATIONVPC_MEMBER_SECURITY_GROUP_MEMBER: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static SELFMANAGEDKAFKAACCESSCONFIGURATIONVPC_MEMBER_SECURITY_GROUP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#SelfManagedKafkaAccessConfigurationVpc$SecurityGroup",

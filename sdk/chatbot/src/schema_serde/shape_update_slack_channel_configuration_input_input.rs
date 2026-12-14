@@ -20,16 +20,18 @@ static UPDATESLACKCHANNELCONFIGURATIONINPUT_MEMBER_SLACK_CHANNEL_ID: ::aws_smith
     "SlackChannelId",
     1,
 );
-static UPDATESLACKCHANNELCONFIGURATIONINPUT_MEMBER_SLACK_CHANNEL_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.chatbot.synthetic#UpdateSlackChannelConfigurationInput$SlackChannelName",
-        "com.amazonaws.chatbot.synthetic",
-        "UpdateSlackChannelConfigurationInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "SlackChannelName",
-    2,
-);
+static UPDATESLACKCHANNELCONFIGURATIONINPUT_MEMBER_SLACK_CHANNEL_NAME: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.chatbot.synthetic#UpdateSlackChannelConfigurationInput$SlackChannelName",
+            "com.amazonaws.chatbot.synthetic",
+            "UpdateSlackChannelConfigurationInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "SlackChannelName",
+        2,
+    )
+    .with_sensitive();
 static UPDATESLACKCHANNELCONFIGURATIONINPUT_MEMBER_SNS_TOPIC_ARNS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chatbot#SnsTopicArnList$member", "com.amazonaws.chatbot", "SnsTopicArnList"),

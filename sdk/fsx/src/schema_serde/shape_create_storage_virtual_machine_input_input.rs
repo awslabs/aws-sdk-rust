@@ -49,7 +49,8 @@ static CREATESTORAGEVIRTUALMACHINEINPUT_MEMBER_SVM_ADMIN_PASSWORD: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "SvmAdminPassword",
     4,
-);
+)
+.with_sensitive();
 static CREATESTORAGEVIRTUALMACHINEINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.fsx#Tags$member", "com.amazonaws.fsx", "Tags"),
     ::aws_smithy_schema::ShapeType::Structure,

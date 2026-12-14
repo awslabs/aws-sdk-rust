@@ -4,37 +4,43 @@ static NAME_MEMBER_FORMATTED: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "Formatted",
     0,
-);
+)
+.with_sensitive();
 static NAME_MEMBER_FAMILY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Name$FamilyName", "com.amazonaws.identitystore", "Name"),
     ::aws_smithy_schema::ShapeType::String,
     "FamilyName",
     1,
-);
+)
+.with_sensitive();
 static NAME_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Name$GivenName", "com.amazonaws.identitystore", "Name"),
     ::aws_smithy_schema::ShapeType::String,
     "GivenName",
     2,
-);
+)
+.with_sensitive();
 static NAME_MEMBER_MIDDLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Name$MiddleName", "com.amazonaws.identitystore", "Name"),
     ::aws_smithy_schema::ShapeType::String,
     "MiddleName",
     3,
-);
+)
+.with_sensitive();
 static NAME_MEMBER_HONORIFIC_PREFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Name$HonorificPrefix", "com.amazonaws.identitystore", "Name"),
     ::aws_smithy_schema::ShapeType::String,
     "HonorificPrefix",
     4,
-);
+)
+.with_sensitive();
 static NAME_MEMBER_HONORIFIC_SUFFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Name$HonorificSuffix", "com.amazonaws.identitystore", "Name"),
     ::aws_smithy_schema::ShapeType::String,
     "HonorificSuffix",
     5,
-);
+)
+.with_sensitive();
 static NAME_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Name", "com.amazonaws.identitystore", "Name"),
     ::aws_smithy_schema::ShapeType::Structure,

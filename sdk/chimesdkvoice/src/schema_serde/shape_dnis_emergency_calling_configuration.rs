@@ -9,7 +9,8 @@ static DNISEMERGENCYCALLINGCONFIGURATION_MEMBER_EMERGENCY_PHONE_NUMBER: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "EmergencyPhoneNumber",
         0,
-    );
+    )
+    .with_sensitive();
 static DNISEMERGENCYCALLINGCONFIGURATION_MEMBER_TEST_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#DNISEmergencyCallingConfiguration$TestPhoneNumber",
@@ -19,7 +20,8 @@ static DNISEMERGENCYCALLINGCONFIGURATION_MEMBER_TEST_PHONE_NUMBER: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "TestPhoneNumber",
     1,
-);
+)
+.with_sensitive();
 static DNISEMERGENCYCALLINGCONFIGURATION_MEMBER_CALLING_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice#DNISEmergencyCallingConfiguration$CallingCountry",

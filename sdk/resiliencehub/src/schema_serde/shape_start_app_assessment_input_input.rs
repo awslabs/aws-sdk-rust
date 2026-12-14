@@ -61,6 +61,7 @@ static STARTAPPASSESSMENTINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static>
     "tags",
     4,
 )
+.with_sensitive()
 .with_map_members(&STARTAPPASSESSMENTINPUT_MEMBER_TAGS_KEY, &STARTAPPASSESSMENTINPUT_MEMBER_TAGS_VALUE);
 static STARTAPPASSESSMENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

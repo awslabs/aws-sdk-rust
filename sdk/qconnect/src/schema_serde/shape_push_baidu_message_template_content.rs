@@ -8,7 +8,8 @@ static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_TITLE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "title",
     0,
-);
+)
+.with_sensitive();
 static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_BODY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushBaiduMessageTemplateContent$body",
@@ -38,7 +39,8 @@ static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_SOUND: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "sound",
     3,
-);
+)
+.with_sensitive();
 static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushBaiduMessageTemplateContent$url",
@@ -48,7 +50,8 @@ static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_URL: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "url",
     4,
-);
+)
+.with_sensitive();
 static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_IMAGE_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushBaiduMessageTemplateContent$imageUrl",
@@ -58,7 +61,8 @@ static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_IMAGE_URL: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "imageUrl",
     5,
-);
+)
+.with_sensitive();
 static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_IMAGE_ICON_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushBaiduMessageTemplateContent$imageIconUrl",
@@ -68,7 +72,8 @@ static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_IMAGE_ICON_URL: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "imageIconUrl",
     6,
-);
+)
+.with_sensitive();
 static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_SMALL_IMAGE_ICON_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushBaiduMessageTemplateContent$smallImageIconUrl",
@@ -78,7 +83,8 @@ static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_SMALL_IMAGE_ICON_URL: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "smallImageIconUrl",
     7,
-);
+)
+.with_sensitive();
 static PUSHBAIDUMESSAGETEMPLATECONTENT_MEMBER_RAW_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#PushBaiduMessageTemplateContent$rawContent",

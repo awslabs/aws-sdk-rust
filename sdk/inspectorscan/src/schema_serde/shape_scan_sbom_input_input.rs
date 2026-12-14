@@ -19,6 +19,36 @@ static SCANSBOMINPUT_MEMBER_OUTPUT_FORMAT: ::aws_smithy_schema::Schema<'static> 
     "outputFormat",
     1,
 );
+static SCANSBOMINPUT_MEMBER_TRUNCATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.inspectorscan.synthetic#ScanSbomInput$truncated",
+        "com.amazonaws.inspectorscan.synthetic",
+        "ScanSbomInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "truncated",
+    2,
+);
+static SCANSBOMINPUT_MEMBER_SCAN_DUPLICATES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.inspectorscan.synthetic#ScanSbomInput$scanDuplicates",
+        "com.amazonaws.inspectorscan.synthetic",
+        "ScanSbomInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "scanDuplicates",
+    3,
+);
+static SCANSBOMINPUT_MEMBER_USE_VENDOR_ADVISORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.inspectorscan.synthetic#ScanSbomInput$useVendorAdvisories",
+        "com.amazonaws.inspectorscan.synthetic",
+        "ScanSbomInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "useVendorAdvisories",
+    4,
+);
 static SCANSBOMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.inspectorscan.synthetic#ScanSbomInput",
@@ -26,7 +56,13 @@ static SCANSBOMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
         "ScanSbomInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&SCANSBOMINPUT_MEMBER_SBOM, &SCANSBOMINPUT_MEMBER_OUTPUT_FORMAT],
+    &[
+        &SCANSBOMINPUT_MEMBER_SBOM,
+        &SCANSBOMINPUT_MEMBER_OUTPUT_FORMAT,
+        &SCANSBOMINPUT_MEMBER_TRUNCATED,
+        &SCANSBOMINPUT_MEMBER_SCAN_DUPLICATES,
+        &SCANSBOMINPUT_MEMBER_USE_VENDOR_ADVISORIES,
+    ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/scan/sbom", None))
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -52,6 +88,15 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::scan_s
         }
         if let Some(ref val) = self.output_format {
             ser.write_string(&SCANSBOMINPUT_MEMBER_OUTPUT_FORMAT, val.as_str())?;
+        }
+        if let Some(ref val) = self.truncated {
+            ser.write_boolean(&SCANSBOMINPUT_MEMBER_TRUNCATED, *val)?;
+        }
+        if let Some(ref val) = self.scan_duplicates {
+            ser.write_boolean(&SCANSBOMINPUT_MEMBER_SCAN_DUPLICATES, *val)?;
+        }
+        if let Some(ref val) = self.use_vendor_advisories {
+            ser.write_boolean(&SCANSBOMINPUT_MEMBER_USE_VENDOR_ADVISORIES, *val)?;
         }
         Ok(())
     }
@@ -82,6 +127,27 @@ impl crate::operation::scan_sbom::builders::ScanSbomInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.output_format = Some(crate::types::OutputFormat::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.truncated = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.scan_duplicates = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_vendor_advisories = Some(deser.read_boolean(member)?);
                     }
                 }
                 _ => {}

@@ -8,7 +8,8 @@ static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_MEMBER_REST_DURATION: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Long,
     "RestDuration",
     0,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_MEMBER_SERVICE_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTimeBreakdown$ServiceDuration",
@@ -18,7 +19,8 @@ static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_MEMBER_SERVICE_DURATION: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::Long,
     "ServiceDuration",
     1,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_MEMBER_TRAVEL_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTimeBreakdown$TravelDuration",
@@ -28,7 +30,8 @@ static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_MEMBER_TRAVEL_DURATION: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::Long,
     "TravelDuration",
     2,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_MEMBER_WAIT_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTimeBreakdown$WaitDuration",
@@ -38,7 +41,8 @@ static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_MEMBER_WAIT_DURATION: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Long,
     "WaitDuration",
     3,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONTIMEBREAKDOWN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationTimeBreakdown",

@@ -8,7 +8,8 @@ static DICOMMETADATAMAPPING_MEMBER_STUDY_INSTANCE_UID: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "studyInstanceUID",
     0,
-);
+)
+.with_sensitive();
 static DICOMMETADATAMAPPING_MEMBER_SERIES_INSTANCE_UID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DicomMetadataMapping$seriesInstanceUID",
@@ -18,7 +19,8 @@ static DICOMMETADATAMAPPING_MEMBER_SERIES_INSTANCE_UID: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "seriesInstanceUID",
     1,
-);
+)
+.with_sensitive();
 static DICOMMETADATAMAPPING_MEMBER_METADATA_FILE_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DicomMetadataMapping$metadataFilePath",

@@ -97,6 +97,290 @@ impl From<crate::operation::associate_collector::AssociateCollectorError> for Er
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_delete_pentests::BatchDeletePentestsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_delete_pentests::BatchDeletePentestsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_delete_pentests::BatchDeletePentestsError> for Error {
+    fn from(err: crate::operation::batch_delete_pentests::BatchDeletePentestsError) -> Self {
+        match err {
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_delete_pentests::BatchDeletePentestsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError> for Error {
+    fn from(err: crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError) -> Self {
+        match err {
+            crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_pentest_findings::BatchGetPentestFindingsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError> for Error {
+    fn from(err: crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError) -> Self {
+        match err {
+            crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_pentest_jobs::BatchGetPentestJobsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError> for Error {
+    fn from(err: crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError) -> Self {
+        match err {
+            crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_pentest_job_tasks::BatchGetPentestJobTasksError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentests::BatchGetPentestsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentests::BatchGetPentestsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_pentests::BatchGetPentestsError> for Error {
+    fn from(err: crate::operation::batch_get_pentests::BatchGetPentestsError) -> Self {
+        match err {
+            crate::operation::batch_get_pentests::BatchGetPentestsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::batch_get_pentests::BatchGetPentestsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::batch_get_pentests::BatchGetPentestsError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::batch_get_pentests::BatchGetPentestsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_pentests::BatchGetPentestsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_pentests::BatchGetPentestsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError> for Error {
+    fn from(err: crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError) -> Self {
+        match err {
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_pentest_threat_model_runs::BatchGetPentestThreatModelRunsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError> for Error {
+    fn from(err: crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError) -> Self {
+        match err {
+            crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_pentest_threats::BatchGetPentestThreatsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_target_domains::BatchGetTargetDomainsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_target_domains::BatchGetTargetDomainsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_target_domains::BatchGetTargetDomainsError> for Error {
+    fn from(err: crate::operation::batch_get_target_domains::BatchGetTargetDomainsError) -> Self {
+        match err {
+            crate::operation::batch_get_target_domains::BatchGetTargetDomainsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_target_domains::BatchGetTargetDomainsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_target_domains::BatchGetTargetDomainsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_target_domains::BatchGetTargetDomainsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_target_domains::BatchGetTargetDomainsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_target_domains::BatchGetTargetDomainsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_code_finding::CreateCodeFindingError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -275,6 +559,34 @@ impl From<crate::operation::create_package_decision::CreatePackageDecisionError>
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_pentest::CreatePentestError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_pentest::CreatePentestError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_pentest::CreatePentestError> for Error {
+    fn from(err: crate::operation::create_pentest::CreatePentestError) -> Self {
+        match err {
+            crate::operation::create_pentest::CreatePentestError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_pentest::CreatePentestError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_pentest::CreatePentestError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_pentest::CreatePentestError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::create_pentest::CreatePentestError::ServiceQuotaExceededException(inner) => Error::ServiceQuotaExceededException(inner),
+            crate::operation::create_pentest::CreatePentestError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_pentest::CreatePentestError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_pentest::CreatePentestError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_supply_chain_policy::CreateSupplyChainPolicyError, R>>
     for Error
 where
@@ -361,6 +673,35 @@ impl From<crate::operation::create_supply_chain_policy_exception::CreateSupplyCh
             crate::operation::create_supply_chain_policy_exception::CreateSupplyChainPolicyExceptionError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_target_domain::CreateTargetDomainError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_target_domain::CreateTargetDomainError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_target_domain::CreateTargetDomainError> for Error {
+    fn from(err: crate::operation::create_target_domain::CreateTargetDomainError) -> Self {
+        match err {
+            crate::operation::create_target_domain::CreateTargetDomainError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_target_domain::CreateTargetDomainError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_target_domain::CreateTargetDomainError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_target_domain::CreateTargetDomainError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_target_domain::CreateTargetDomainError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_target_domain::CreateTargetDomainError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_target_domain::CreateTargetDomainError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -528,6 +869,35 @@ impl From<crate::operation::delete_supply_chain_policy_exception::DeleteSupplyCh
             crate::operation::delete_supply_chain_policy_exception::DeleteSupplyChainPolicyExceptionError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_target_domain::DeleteTargetDomainError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_target_domain::DeleteTargetDomainError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_target_domain::DeleteTargetDomainError> for Error {
+    fn from(err: crate::operation::delete_target_domain::DeleteTargetDomainError) -> Self {
+        match err {
+            crate::operation::delete_target_domain::DeleteTargetDomainError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_target_domain::DeleteTargetDomainError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_target_domain::DeleteTargetDomainError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_target_domain::DeleteTargetDomainError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_target_domain::DeleteTargetDomainError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_target_domain::DeleteTargetDomainError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_target_domain::DeleteTargetDomainError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1322,6 +1692,318 @@ impl From<crate::operation::list_package_decisions::ListPackageDecisionsError> f
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError> for Error {
+    fn from(err: crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError) -> Self {
+        match err {
+            crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_pentest_actor_messages::ListPentestActorMessagesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError> for Error {
+    fn from(err: crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError) -> Self {
+        match err {
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_pentest_discovered_endpoints::ListPentestDiscoveredEndpointsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_findings::ListPentestFindingsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_findings::ListPentestFindingsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_findings::ListPentestFindingsError> for Error {
+    fn from(err: crate::operation::list_pentest_findings::ListPentestFindingsError) -> Self {
+        match err {
+            crate::operation::list_pentest_findings::ListPentestFindingsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_pentest_findings::ListPentestFindingsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_pentest_findings::ListPentestFindingsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_pentest_findings::ListPentestFindingsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_pentest_findings::ListPentestFindingsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_pentest_findings::ListPentestFindingsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError> for Error {
+    fn from(err: crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError) -> Self {
+        match err {
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_pentest_integrated_resources::ListPentestIntegratedResourcesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_jobs::ListPentestJobsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_jobs::ListPentestJobsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_jobs::ListPentestJobsError> for Error {
+    fn from(err: crate::operation::list_pentest_jobs::ListPentestJobsError) -> Self {
+        match err {
+            crate::operation::list_pentest_jobs::ListPentestJobsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_pentest_jobs::ListPentestJobsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_pentest_jobs::ListPentestJobsError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::list_pentest_jobs::ListPentestJobsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_pentest_jobs::ListPentestJobsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_pentest_jobs::ListPentestJobsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_job_tasks::ListPentestJobTasksError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_job_tasks::ListPentestJobTasksError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_job_tasks::ListPentestJobTasksError> for Error {
+    fn from(err: crate::operation::list_pentest_job_tasks::ListPentestJobTasksError) -> Self {
+        match err {
+            crate::operation::list_pentest_job_tasks::ListPentestJobTasksError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_pentest_job_tasks::ListPentestJobTasksError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_pentest_job_tasks::ListPentestJobTasksError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_pentest_job_tasks::ListPentestJobTasksError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_pentest_job_tasks::ListPentestJobTasksError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_pentest_job_tasks::ListPentestJobTasksError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentests::ListPentestsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentests::ListPentestsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentests::ListPentestsError> for Error {
+    fn from(err: crate::operation::list_pentests::ListPentestsError) -> Self {
+        match err {
+            crate::operation::list_pentests::ListPentestsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_pentests::ListPentestsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_pentests::ListPentestsError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::list_pentests::ListPentestsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_pentests::ListPentestsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_pentests::ListPentestsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError> for Error {
+    fn from(err: crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError) -> Self {
+        match err {
+            crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_pentest_threat_model_runs::ListPentestThreatModelRunsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_threats::ListPentestThreatsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_pentest_threats::ListPentestThreatsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_pentest_threats::ListPentestThreatsError> for Error {
+    fn from(err: crate::operation::list_pentest_threats::ListPentestThreatsError) -> Self {
+        match err {
+            crate::operation::list_pentest_threats::ListPentestThreatsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_pentest_threats::ListPentestThreatsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_pentest_threats::ListPentestThreatsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_pentest_threats::ListPentestThreatsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_pentest_threats::ListPentestThreatsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_pentest_threats::ListPentestThreatsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_supply_chain_policies::ListSupplyChainPoliciesError, R>>
     for Error
 where
@@ -1432,6 +2114,31 @@ impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> fo
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_target_domains::ListTargetDomainsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_target_domains::ListTargetDomainsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_target_domains::ListTargetDomainsError> for Error {
+    fn from(err: crate::operation::list_target_domains::ListTargetDomainsError) -> Self {
+        match err {
+            crate::operation::list_target_domains::ListTargetDomainsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_target_domains::ListTargetDomainsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_target_domains::ListTargetDomainsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_target_domains::ListTargetDomainsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_target_domains::ListTargetDomainsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_resource_policy::PutResourcePolicyError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1494,6 +2201,9 @@ impl From<crate::operation::start_integration_authorization::StartIntegrationAut
             crate::operation::start_integration_authorization::StartIntegrationAuthorizationError::InternalServerException(inner) => {
                 Error::InternalServerException(inner)
             }
+            crate::operation::start_integration_authorization::StartIntegrationAuthorizationError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
             crate::operation::start_integration_authorization::StartIntegrationAuthorizationError::ThrottlingException(inner) => {
                 Error::ThrottlingException(inner)
             }
@@ -1501,6 +2211,199 @@ impl From<crate::operation::start_integration_authorization::StartIntegrationAut
                 Error::ValidationException(inner)
             }
             crate::operation::start_integration_authorization::StartIntegrationAuthorizationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError> for Error {
+    fn from(err: crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError) -> Self {
+        match err {
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::start_pentest_code_remediation::StartPentestCodeRemediationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_pentest_job::StartPentestJobError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_pentest_job::StartPentestJobError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_pentest_job::StartPentestJobError> for Error {
+    fn from(err: crate::operation::start_pentest_job::StartPentestJobError) -> Self {
+        match err {
+            crate::operation::start_pentest_job::StartPentestJobError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::start_pentest_job::StartPentestJobError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::start_pentest_job::StartPentestJobError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::start_pentest_job::StartPentestJobError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::start_pentest_job::StartPentestJobError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::start_pentest_job::StartPentestJobError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::start_pentest_job::StartPentestJobError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::start_pentest_job::StartPentestJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError> for Error {
+    fn from(err: crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError) -> Self {
+        match err {
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::start_pentest_threat_model_run::StartPentestThreatModelRunError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_pentest_job::StopPentestJobError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_pentest_job::StopPentestJobError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::stop_pentest_job::StopPentestJobError> for Error {
+    fn from(err: crate::operation::stop_pentest_job::StopPentestJobError) -> Self {
+        match err {
+            crate::operation::stop_pentest_job::StopPentestJobError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::stop_pentest_job::StopPentestJobError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::stop_pentest_job::StopPentestJobError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::stop_pentest_job::StopPentestJobError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::stop_pentest_job::StopPentestJobError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::stop_pentest_job::StopPentestJobError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::stop_pentest_job::StopPentestJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError> for Error {
+    fn from(err: crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError) -> Self {
+        match err {
+            crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::stop_pentest_threat_model_run::StopPentestThreatModelRunError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1637,6 +2540,114 @@ impl From<crate::operation::update_integration::UpdateIntegrationError> for Erro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_pentest::UpdatePentestError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_pentest::UpdatePentestError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_pentest::UpdatePentestError> for Error {
+    fn from(err: crate::operation::update_pentest::UpdatePentestError) -> Self {
+        match err {
+            crate::operation::update_pentest::UpdatePentestError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_pentest::UpdatePentestError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_pentest::UpdatePentestError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_pentest::UpdatePentestError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::update_pentest::UpdatePentestError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_pentest::UpdatePentestError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_pentest::UpdatePentestError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_pentest_finding::UpdatePentestFindingError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_pentest_finding::UpdatePentestFindingError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_pentest_finding::UpdatePentestFindingError> for Error {
+    fn from(err: crate::operation::update_pentest_finding::UpdatePentestFindingError) -> Self {
+        match err {
+            crate::operation::update_pentest_finding::UpdatePentestFindingError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_pentest_finding::UpdatePentestFindingError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_pentest_finding::UpdatePentestFindingError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_pentest_finding::UpdatePentestFindingError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_pentest_finding::UpdatePentestFindingError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_pentest_finding::UpdatePentestFindingError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_pentest_finding::UpdatePentestFindingError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError> for Error {
+    fn from(err: crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError) -> Self {
+        match err {
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::update_pentest_integrated_resources::UpdatePentestIntegratedResourcesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_supply_chain_policy::UpdateSupplyChainPolicyError, R>>
     for Error
 where
@@ -1726,6 +2737,64 @@ impl From<crate::operation::update_supply_chain_policy_exception::UpdateSupplyCh
             crate::operation::update_supply_chain_policy_exception::UpdateSupplyChainPolicyExceptionError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_target_domain::UpdateTargetDomainError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_target_domain::UpdateTargetDomainError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_target_domain::UpdateTargetDomainError> for Error {
+    fn from(err: crate::operation::update_target_domain::UpdateTargetDomainError) -> Self {
+        match err {
+            crate::operation::update_target_domain::UpdateTargetDomainError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_target_domain::UpdateTargetDomainError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_target_domain::UpdateTargetDomainError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_target_domain::UpdateTargetDomainError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_target_domain::UpdateTargetDomainError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_target_domain::UpdateTargetDomainError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_target_domain::UpdateTargetDomainError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::verify_target_domain::VerifyTargetDomainError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::verify_target_domain::VerifyTargetDomainError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::verify_target_domain::VerifyTargetDomainError> for Error {
+    fn from(err: crate::operation::verify_target_domain::VerifyTargetDomainError) -> Self {
+        match err {
+            crate::operation::verify_target_domain::VerifyTargetDomainError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::verify_target_domain::VerifyTargetDomainError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::verify_target_domain::VerifyTargetDomainError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::verify_target_domain::VerifyTargetDomainError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::verify_target_domain::VerifyTargetDomainError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::verify_target_domain::VerifyTargetDomainError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::verify_target_domain::VerifyTargetDomainError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

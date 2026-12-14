@@ -645,4 +645,18 @@ impl CreateTrainingJobFluentBuilder {
     pub fn get_model_package_config(&self) -> &::std::option::Option<crate::types::ModelPackageConfig> {
         self.inner.get_model_package_config()
     }
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub fn detailed_observability_config(mut self, input: crate::types::DetailedObservabilityConfig) -> Self {
+        self.inner = self.inner.detailed_observability_config(input);
+        self
+    }
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub fn set_detailed_observability_config(mut self, input: ::std::option::Option<crate::types::DetailedObservabilityConfig>) -> Self {
+        self.inner = self.inner.set_detailed_observability_config(input);
+        self
+    }
+    /// <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+    pub fn get_detailed_observability_config(&self) -> &::std::option::Option<crate::types::DetailedObservabilityConfig> {
+        self.inner.get_detailed_observability_config()
+    }
 }

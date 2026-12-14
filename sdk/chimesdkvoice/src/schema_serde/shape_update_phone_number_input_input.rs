@@ -9,7 +9,8 @@ static UPDATEPHONENUMBERINPUT_MEMBER_PHONE_NUMBER_ID: ::aws_smithy_schema::Schem
     "PhoneNumberId",
     0,
 )
-.with_http_label();
+.with_http_label()
+.with_sensitive();
 static UPDATEPHONENUMBERINPUT_MEMBER_PRODUCT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#UpdatePhoneNumberInput$ProductType",
@@ -29,7 +30,8 @@ static UPDATEPHONENUMBERINPUT_MEMBER_CALLING_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "CallingName",
     2,
-);
+)
+.with_sensitive();
 static UPDATEPHONENUMBERINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#UpdatePhoneNumberInput$Name",
@@ -39,7 +41,8 @@ static UPDATEPHONENUMBERINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     3,
-);
+)
+.with_sensitive();
 static UPDATEPHONENUMBERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkvoice.synthetic#UpdatePhoneNumberInput",

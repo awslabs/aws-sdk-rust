@@ -18,7 +18,8 @@ static BASICAUTHCREDENTIALS_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "password",
     1,
-);
+)
+.with_sensitive();
 static BASICAUTHCREDENTIALS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appflow#BasicAuthCredentials",

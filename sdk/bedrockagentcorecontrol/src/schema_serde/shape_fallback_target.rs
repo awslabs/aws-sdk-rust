@@ -8,7 +8,8 @@ static FALLBACKTARGET_MEMBER_TARGET_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "targetName",
     0,
-);
+)
+.with_sensitive();
 static FALLBACKTARGET_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#FallbackTarget$model",

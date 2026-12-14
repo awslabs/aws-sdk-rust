@@ -8,7 +8,8 @@ static DICOMSTUDYDATEANDTIME_MEMBER_DICOM_STUDY_DATE: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyDate",
     0,
-);
+)
+.with_sensitive();
 static DICOMSTUDYDATEANDTIME_MEMBER_DICOM_STUDY_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMStudyDateAndTime$DICOMStudyTime",
@@ -18,7 +19,8 @@ static DICOMSTUDYDATEANDTIME_MEMBER_DICOM_STUDY_TIME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "DICOMStudyTime",
     1,
-);
+)
+.with_sensitive();
 static DICOMSTUDYDATEANDTIME_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medicalimaging#DICOMStudyDateAndTime",

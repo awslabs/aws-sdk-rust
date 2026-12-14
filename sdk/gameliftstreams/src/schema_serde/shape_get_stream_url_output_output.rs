@@ -28,7 +28,8 @@ static GETSTREAMURLOUTPUT_MEMBER_STREAM_URL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "StreamUrl",
     2,
-);
+)
+.with_sensitive();
 static GETSTREAMURLOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.gameliftstreams.synthetic#GetStreamUrlOutput$Status",
@@ -225,7 +226,8 @@ static GETSTREAMURLOUTPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "RoleArn",
     17,
-);
+)
+.with_sensitive();
 static GETSTREAMURLOUTPUT_MEMBER_DISPLAY_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.gameliftstreams.synthetic#GetStreamUrlOutput$DisplayConfiguration",

@@ -29,7 +29,8 @@ static CREATEASSETTYPEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static CREATEASSETTYPEINPUT_MEMBER_FORMS_INPUT_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#FormsInputMap$key", "com.amazonaws.datazone", "FormsInputMap"),
     ::aws_smithy_schema::ShapeType::String,

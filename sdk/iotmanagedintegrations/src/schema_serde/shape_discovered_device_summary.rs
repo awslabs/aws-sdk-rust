@@ -8,7 +8,8 @@ static DISCOVEREDDEVICESUMMARY_MEMBER_CONNECTOR_DEVICE_ID: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "ConnectorDeviceId",
     0,
-);
+)
+.with_sensitive();
 static DISCOVEREDDEVICESUMMARY_MEMBER_CONNECTOR_DEVICE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#DiscoveredDeviceSummary$ConnectorDeviceName",
@@ -79,7 +80,8 @@ static DISCOVEREDDEVICESUMMARY_MEMBER_BRAND: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Brand",
     6,
-);
+)
+.with_sensitive();
 static DISCOVEREDDEVICESUMMARY_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#DiscoveredDeviceSummary$Model",
@@ -89,7 +91,8 @@ static DISCOVEREDDEVICESUMMARY_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Model",
     7,
-);
+)
+.with_sensitive();
 static DISCOVEREDDEVICESUMMARY_MEMBER_AUTHENTICATION_MATERIAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#DiscoveredDeviceSummary$AuthenticationMaterial",
@@ -99,7 +102,8 @@ static DISCOVEREDDEVICESUMMARY_MEMBER_AUTHENTICATION_MATERIAL: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "AuthenticationMaterial",
     8,
-);
+)
+.with_sensitive();
 static DISCOVEREDDEVICESUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#DiscoveredDeviceSummary",

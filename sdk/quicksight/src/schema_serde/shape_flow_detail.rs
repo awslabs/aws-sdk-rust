@@ -82,7 +82,8 @@ static FLOWDETAIL_MEMBER_FLOW_DEFINITION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Document,
     "FlowDefinition",
     9,
-);
+)
+.with_sensitive();
 static FLOWDETAIL_MEMBER_STEP_ALIASES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#StepAliasList$member",

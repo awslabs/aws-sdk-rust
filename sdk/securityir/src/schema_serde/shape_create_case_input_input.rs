@@ -28,7 +28,8 @@ static CREATECASEINPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "title",
     2,
-);
+)
+.with_sensitive();
 static CREATECASEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir.synthetic#CreateCaseInput$description",
@@ -38,7 +39,8 @@ static CREATECASEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static CREATECASEINPUT_MEMBER_ENGAGEMENT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir.synthetic#CreateCaseInput$engagementType",

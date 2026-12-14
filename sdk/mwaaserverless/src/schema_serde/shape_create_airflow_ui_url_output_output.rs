@@ -8,7 +8,8 @@ static CREATEAIRFLOWUIURLOUTPUT_MEMBER_AUTHORIZED_URL: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "AuthorizedUrl",
     0,
-);
+)
+.with_sensitive();
 static CREATEAIRFLOWUIURLOUTPUT_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaaserverless.synthetic#CreateAirflowUiUrlOutput$SessionId",
@@ -18,7 +19,8 @@ static CREATEAIRFLOWUIURLOUTPUT_MEMBER_SESSION_ID: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "SessionId",
     1,
-);
+)
+.with_sensitive();
 static CREATEAIRFLOWUIURLOUTPUT_MEMBER_URL_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaaserverless.synthetic#CreateAirflowUiUrlOutput$UrlExpiresAt",

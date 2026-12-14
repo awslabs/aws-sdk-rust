@@ -10,6 +10,8 @@ pub struct GenerateMacOutput {
     pub key_check_value: ::std::string::String,
     /// <p>The MAC cryptogram generated within Amazon Web Services Payment Cryptography.</p>
     pub mac: ::std::string::String,
+    /// <p>This is the random value used to derive the MAC session key. Amazon Web Services Payment Cryptography returns it only when <code>GenerationAttributes</code> is <code>ZkaGenerate</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub random_value: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl GenerateMacOutput {
@@ -29,6 +31,10 @@ impl GenerateMacOutput {
         use std::ops::Deref;
         self.mac.deref()
     }
+    /// <p>This is the random value used to derive the MAC session key. Amazon Web Services Payment Cryptography returns it only when <code>GenerationAttributes</code> is <code>ZkaGenerate</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn random_value(&self) -> ::std::option::Option<&str> {
+        self.random_value.as_deref()
+    }
 }
 impl ::std::fmt::Debug for GenerateMacOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -36,6 +42,7 @@ impl ::std::fmt::Debug for GenerateMacOutput {
         formatter.field("key_arn", &self.key_arn);
         formatter.field("key_check_value", &self.key_check_value);
         formatter.field("mac", &"*** Sensitive Data Redacted ***");
+        formatter.field("random_value", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -59,6 +66,7 @@ pub struct GenerateMacOutputBuilder {
     pub(crate) key_arn: ::std::option::Option<::std::string::String>,
     pub(crate) key_check_value: ::std::option::Option<::std::string::String>,
     pub(crate) mac: ::std::option::Option<::std::string::String>,
+    pub(crate) random_value: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl GenerateMacOutputBuilder {
@@ -110,6 +118,20 @@ impl GenerateMacOutputBuilder {
     pub fn get_mac(&self) -> &::std::option::Option<::std::string::String> {
         &self.mac
     }
+    /// <p>This is the random value used to derive the MAC session key. Amazon Web Services Payment Cryptography returns it only when <code>GenerationAttributes</code> is <code>ZkaGenerate</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn random_value(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.random_value = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>This is the random value used to derive the MAC session key. Amazon Web Services Payment Cryptography returns it only when <code>GenerationAttributes</code> is <code>ZkaGenerate</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn set_random_value(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.random_value = input;
+        self
+    }
+    /// <p>This is the random value used to derive the MAC session key. Amazon Web Services Payment Cryptography returns it only when <code>GenerationAttributes</code> is <code>ZkaGenerate</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+    pub fn get_random_value(&self) -> &::std::option::Option<::std::string::String> {
+        &self.random_value
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -144,6 +166,7 @@ impl GenerateMacOutputBuilder {
                     "mac was not specified but it is required when building GenerateMacOutput",
                 )
             })?,
+            random_value: self.random_value,
             _request_id: self._request_id,
         })
     }
@@ -154,6 +177,7 @@ impl ::std::fmt::Debug for GenerateMacOutputBuilder {
         formatter.field("key_arn", &self.key_arn);
         formatter.field("key_check_value", &self.key_check_value);
         formatter.field("mac", &"*** Sensitive Data Redacted ***");
+        formatter.field("random_value", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

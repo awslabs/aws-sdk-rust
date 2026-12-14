@@ -19,7 +19,8 @@ static UPDATEFUNCTIONCODEINPUT_MEMBER_ZIP_FILE: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Blob,
     "ZipFile",
     1,
-);
+)
+.with_sensitive();
 static UPDATEFUNCTIONCODEINPUT_MEMBER_S3_BUCKET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#UpdateFunctionCodeInput$S3Bucket",

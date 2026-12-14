@@ -64,7 +64,8 @@ static STARTTASKCONTACTINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     4,
-);
+)
+.with_sensitive();
 static STARTTASKCONTACTINPUT_MEMBER_REFERENCES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#ContactReferences$key",
@@ -108,7 +109,8 @@ static STARTTASKCONTACTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     6,
-);
+)
+.with_sensitive();
 static STARTTASKCONTACTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#StartTaskContactInput$ClientToken",
@@ -209,6 +211,7 @@ static STARTTASKCONTACTINPUT_MEMBER_ATTACHMENTS: ::aws_smithy_schema::Schema<'st
     "Attachments",
     13,
 )
+.with_sensitive()
 .with_list_member(&STARTTASKCONTACTINPUT_MEMBER_ATTACHMENTS_MEMBER);
 static STARTTASKCONTACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

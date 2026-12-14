@@ -8,7 +8,8 @@ static ENTITYDISPLAYDATA_MEMBER_USER_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "UserName",
     0,
-);
+)
+.with_sensitive();
 static ENTITYDISPLAYDATA_MEMBER_GROUP_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kendra#EntityDisplayData$GroupName",
@@ -18,7 +19,8 @@ static ENTITYDISPLAYDATA_MEMBER_GROUP_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "GroupName",
     1,
-);
+)
+.with_sensitive();
 static ENTITYDISPLAYDATA_MEMBER_IDENTIFIED_USER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kendra#EntityDisplayData$IdentifiedUserName",
@@ -28,7 +30,8 @@ static ENTITYDISPLAYDATA_MEMBER_IDENTIFIED_USER_NAME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "IdentifiedUserName",
     2,
-);
+)
+.with_sensitive();
 static ENTITYDISPLAYDATA_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kendra#EntityDisplayData$FirstName",
@@ -38,7 +41,8 @@ static ENTITYDISPLAYDATA_MEMBER_FIRST_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "FirstName",
     3,
-);
+)
+.with_sensitive();
 static ENTITYDISPLAYDATA_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.kendra#EntityDisplayData$LastName",
@@ -48,7 +52,8 @@ static ENTITYDISPLAYDATA_MEMBER_LAST_NAME: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "LastName",
     4,
-);
+)
+.with_sensitive();
 static ENTITYDISPLAYDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.kendra#EntityDisplayData", "com.amazonaws.kendra", "EntityDisplayData"),
     ::aws_smithy_schema::ShapeType::Structure,

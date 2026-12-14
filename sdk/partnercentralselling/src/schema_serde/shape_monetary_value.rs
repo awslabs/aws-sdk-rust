@@ -18,7 +18,8 @@ static MONETARYVALUE_MEMBER_CURRENCY_CODE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "CurrencyCode",
     1,
-);
+)
+.with_sensitive();
 static MONETARYVALUE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#MonetaryValue",

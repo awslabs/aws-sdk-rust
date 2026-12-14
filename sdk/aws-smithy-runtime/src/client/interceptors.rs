@@ -103,15 +103,15 @@ pub(crate) struct Interceptors<I> {
     interceptors: I,
 }
 
-impl<I> Interceptors<I>
+impl<'a, I> Interceptors<I>
 where
-    I: Iterator<Item = SharedInterceptor>,
+    I: Iterator<Item = &'a SharedInterceptor>,
 {
     pub(crate) fn new(interceptors: I) -> Self {
         Self { interceptors }
     }
 
-    fn into_iter(self) -> impl Iterator<Item = ConditionallyEnabledInterceptor> {
+    fn into_iter(self) -> impl Iterator<Item = ConditionallyEnabledInterceptor<'a>> {
         self.interceptors.map(ConditionallyEnabledInterceptor)
     }
 
@@ -294,11 +294,11 @@ where
 
 /// A interceptor wrapper to conditionally enable the interceptor based on
 /// [`DisableInterceptor`](aws_smithy_runtime_api::client::interceptors::DisableInterceptor)
-struct ConditionallyEnabledInterceptor(SharedInterceptor);
-impl ConditionallyEnabledInterceptor {
+struct ConditionallyEnabledInterceptor<'a>(&'a SharedInterceptor);
+impl ConditionallyEnabledInterceptor<'_> {
     fn if_enabled(&self, cfg: &ConfigBag) -> Option<&dyn Intercept> {
         if self.0.enabled(cfg) {
-            Some(&self.0)
+            Some(self.0)
         } else {
             None
         }
@@ -444,7 +444,7 @@ mod tests {
             .unwrap();
 
         let mut cfg = ConfigBag::base();
-        let interceptors = Interceptors::new(rc.interceptors());
+        let interceptors = Interceptors::new(rc.interceptors_ref());
         assert_eq!(
             interceptors
                 .into_iter()
@@ -453,7 +453,7 @@ mod tests {
             2
         );
 
-        Interceptors::new(rc.interceptors())
+        Interceptors::new(rc.interceptors_ref())
             .read_before_transmit(
                 &InterceptorContext::new(Input::doesnt_matter()),
                 &rc,
@@ -463,14 +463,14 @@ mod tests {
         cfg.interceptor_state()
             .store_put(disable_interceptor::<PanicInterceptor>("test"));
         assert_eq!(
-            Interceptors::new(rc.interceptors())
+            Interceptors::new(rc.interceptors_ref())
                 .into_iter()
                 .filter(|i| i.if_enabled(&cfg).is_some())
                 .count(),
             1
         );
         // shouldn't error because interceptors won't run
-        Interceptors::new(rc.interceptors())
+        Interceptors::new(rc.interceptors_ref())
             .read_before_transmit(
                 &InterceptorContext::new(Input::doesnt_matter()),
                 &rc,

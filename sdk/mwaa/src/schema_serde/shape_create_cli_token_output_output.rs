@@ -8,7 +8,8 @@ static CREATECLITOKENOUTPUT_MEMBER_CLI_TOKEN: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "CliToken",
     0,
-);
+)
+.with_sensitive();
 static CREATECLITOKENOUTPUT_MEMBER_WEB_SERVER_HOSTNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mwaa.synthetic#CreateCliTokenOutput$WebServerHostname",

@@ -68,6 +68,7 @@ static SEARCHQUICKRESPONSESINPUT_MEMBER_ATTRIBUTES: ::aws_smithy_schema::Schema<
     "attributes",
     4,
 )
+.with_sensitive()
 .with_map_members(
     &SEARCHQUICKRESPONSESINPUT_MEMBER_ATTRIBUTES_KEY,
     &SEARCHQUICKRESPONSESINPUT_MEMBER_ATTRIBUTES_VALUE,

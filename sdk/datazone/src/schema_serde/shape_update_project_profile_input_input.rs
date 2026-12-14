@@ -30,7 +30,8 @@ static UPDATEPROJECTPROFILEINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "name",
     2,
-);
+)
+.with_sensitive();
 static UPDATEPROJECTPROFILEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateProjectProfileInput$description",
@@ -40,7 +41,8 @@ static UPDATEPROJECTPROFILEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     3,
-);
+)
+.with_sensitive();
 static UPDATEPROJECTPROFILEINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#UpdateProjectProfileInput$status",
@@ -93,7 +95,8 @@ static UPDATEPROJECTPROFILEINPUT_MEMBER_PROJECT_RESOURCE_TAGS_DESCRIPTION: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "projectResourceTagsDescription",
         7,
-    );
+    )
+    .with_sensitive();
 static UPDATEPROJECTPROFILEINPUT_MEMBER_ENVIRONMENT_CONFIGURATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

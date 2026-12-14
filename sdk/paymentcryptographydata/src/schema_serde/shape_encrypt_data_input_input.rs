@@ -19,7 +19,8 @@ static ENCRYPTDATAINPUT_MEMBER_PLAIN_TEXT: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "PlainText",
     1,
-);
+)
+.with_sensitive();
 static ENCRYPTDATAINPUT_MEMBER_ENCRYPTION_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#EncryptDataInput$EncryptionAttributes",

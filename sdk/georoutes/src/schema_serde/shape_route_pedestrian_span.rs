@@ -8,7 +8,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_BEST_CASE_DURATION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Long,
     "BestCaseDuration",
     0,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan$Country",
@@ -18,7 +19,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     1,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan$Distance",
@@ -28,7 +30,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     2,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan$Duration",
@@ -38,7 +41,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     3,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_DYNAMIC_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan$DynamicSpeed",
@@ -58,7 +62,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_FUNCTIONAL_CLASSIFICATION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Integer,
     "FunctionalClassification",
     5,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_GEOMETRY_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan$GeometryOffset",
@@ -116,7 +121,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_PEDESTRIAN_ACCESS_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_PEDESTRIAN_ACCESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan$PedestrianAccess",
@@ -137,7 +143,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Region",
     10,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_ROAD_ATTRIBUTES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanRoadAttributeList$member",
@@ -147,7 +154,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_ROAD_ATTRIBUTES_MEMBER: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_MEMBER_ROAD_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan$RoadAttributes",
@@ -199,7 +207,8 @@ static ROUTEPEDESTRIANSPAN_MEMBER_TYPICAL_DURATION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Long,
     "TypicalDuration",
     14,
-);
+)
+.with_sensitive();
 static ROUTEPEDESTRIANSPAN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePedestrianSpan",

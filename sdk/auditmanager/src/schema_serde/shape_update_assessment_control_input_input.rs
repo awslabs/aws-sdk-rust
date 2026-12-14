@@ -51,7 +51,8 @@ static UPDATEASSESSMENTCONTROLINPUT_MEMBER_COMMENT_BODY: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "commentBody",
     4,
-);
+)
+.with_sensitive();
 static UPDATEASSESSMENTCONTROLINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#UpdateAssessmentControlInput",

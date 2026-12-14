@@ -30,7 +30,8 @@ static QUARANTINEREGISTEREDWORKLOADINPUT_MEMBER_REASON: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "reason",
     2,
-);
+)
+.with_sensitive();
 static QUARANTINEREGISTEREDWORKLOADINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#QuarantineRegisteredWorkloadInput",

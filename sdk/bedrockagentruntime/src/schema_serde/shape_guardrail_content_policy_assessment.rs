@@ -8,7 +8,8 @@ static GUARDRAILCONTENTPOLICYASSESSMENT_MEMBER_FILTERS_MEMBER: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILCONTENTPOLICYASSESSMENT_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailContentPolicyAssessment$filters",
@@ -19,6 +20,7 @@ static GUARDRAILCONTENTPOLICYASSESSMENT_MEMBER_FILTERS: ::aws_smithy_schema::Sch
     "filters",
     0,
 )
+.with_sensitive()
 .with_list_member(&GUARDRAILCONTENTPOLICYASSESSMENT_MEMBER_FILTERS_MEMBER);
 static GUARDRAILCONTENTPOLICYASSESSMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

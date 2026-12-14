@@ -28,7 +28,8 @@ static CREATEMODELCARDINPUT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Content",
     2,
-);
+)
+.with_sensitive();
 static CREATEMODELCARDINPUT_MEMBER_MODEL_CARD_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#CreateModelCardInput$ModelCardStatus",

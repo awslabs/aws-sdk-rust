@@ -22,7 +22,7 @@ impl crate::operation::disassociate_collector::builders::DisassociateCollectorIn
 }
 /// Fluent builder constructing a request to `DisassociateCollector`.
 ///
-/// Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.
+/// <p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DisassociateCollectorFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,31 +109,31 @@ impl DisassociateCollectorFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The unique identifier of the Environment whose associations are updated.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn collector_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.collector_arn(input.into());
         self
     }
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn set_collector_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_collector_arn(input);
         self
     }
-    /// The ARN of the Collector to disassociate from this Environment.
+    /// <p>The Amazon Resource Name (ARN) of the collector.</p>
     pub fn get_collector_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_collector_arn()
     }

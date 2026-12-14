@@ -8,7 +8,8 @@ static AUTOMATEDREASONINGPOLICYVARIABLEREPORT_MEMBER_POLICY_VARIABLE: ::aws_smit
     ::aws_smithy_schema::ShapeType::String,
     "policyVariable",
     0,
-);
+)
+.with_sensitive();
 static AUTOMATEDREASONINGPOLICYVARIABLEREPORT_MEMBER_GROUNDING_STATEMENTS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -42,7 +43,8 @@ static AUTOMATEDREASONINGPOLICYVARIABLEREPORT_MEMBER_GROUNDING_JUSTIFICATIONS_ME
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYVARIABLEREPORT_MEMBER_GROUNDING_JUSTIFICATIONS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -75,7 +77,8 @@ static AUTOMATEDREASONINGPOLICYVARIABLEREPORT_MEMBER_ACCURACY_JUSTIFICATION: ::a
         ::aws_smithy_schema::ShapeType::String,
         "accuracyJustification",
         4,
-    );
+    )
+    .with_sensitive();
 static AUTOMATEDREASONINGPOLICYVARIABLEREPORT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrock#AutomatedReasoningPolicyVariableReport",

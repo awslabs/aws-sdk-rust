@@ -18,7 +18,8 @@ static DESCRIBEMANAGEDLOGINBRANDINGBYCLIENTINPUT_MEMBER_CLIENT_ID: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-);
+)
+.with_sensitive();
 static DESCRIBEMANAGEDLOGINBRANDINGBYCLIENTINPUT_MEMBER_RETURN_MERGED_RESOURCES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

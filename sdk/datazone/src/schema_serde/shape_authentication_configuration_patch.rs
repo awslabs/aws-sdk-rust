@@ -19,7 +19,8 @@ static AUTHENTICATIONCONFIGURATIONPATCH_MEMBER_BASIC_AUTHENTICATION_CREDENTIALS:
         ::aws_smithy_schema::ShapeType::Structure,
         "basicAuthenticationCredentials",
         1,
-    );
+    )
+    .with_sensitive();
 static AUTHENTICATIONCONFIGURATIONPATCH_MEMBER_O_AUTH2_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#AuthenticationConfigurationPatch$oAuth2Properties",

@@ -110,14 +110,16 @@ static SERVICEINSTANCE_MEMBER_DEPLOYMENT_STATUS_MESSAGE: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "deploymentStatusMessage",
     11,
-);
+)
+.with_sensitive();
 static SERVICEINSTANCE_MEMBER_SPEC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.proton#ServiceInstance$spec", "com.amazonaws.proton", "ServiceInstance"),
     ::aws_smithy_schema::ShapeType::String,
     "spec",
     12,
 )
-.with_media_type("application/yaml");
+.with_media_type("application/yaml")
+.with_sensitive();
 static SERVICEINSTANCE_MEMBER_LAST_CLIENT_REQUEST_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.proton#ServiceInstance$lastClientRequestToken",

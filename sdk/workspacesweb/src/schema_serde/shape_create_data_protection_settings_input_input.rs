@@ -8,7 +8,8 @@ static CREATEDATAPROTECTIONSETTINGSINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     0,
-);
+)
+.with_sensitive();
 static CREATEDATAPROTECTIONSETTINGSINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#CreateDataProtectionSettingsInput$description",
@@ -18,13 +19,15 @@ static CREATEDATAPROTECTIONSETTINGSINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEDATAPROTECTIONSETTINGSINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.workspacesweb#TagList$member", "com.amazonaws.workspacesweb", "TagList"),
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEDATAPROTECTIONSETTINGSINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb.synthetic#CreateDataProtectionSettingsInput$tags",

@@ -18,7 +18,8 @@ static VERIFYMACINPUT_MEMBER_MESSAGE_DATA: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "MessageData",
     1,
-);
+)
+.with_sensitive();
 static VERIFYMACINPUT_MEMBER_MAC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#VerifyMacInput$Mac",
@@ -28,7 +29,8 @@ static VERIFYMACINPUT_MEMBER_MAC: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "Mac",
     2,
-);
+)
+.with_sensitive();
 static VERIFYMACINPUT_MEMBER_VERIFICATION_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#VerifyMacInput$VerificationAttributes",

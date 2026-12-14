@@ -19,7 +19,8 @@ static CREATEBILLINGGROUPINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static CREATEBILLINGGROUPINPUT_MEMBER_ACCOUNT_GROUPING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.billingconductor.synthetic#CreateBillingGroupInput$AccountGrouping",
@@ -59,7 +60,8 @@ static CREATEBILLINGGROUPINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     5,
-);
+)
+.with_sensitive();
 static CREATEBILLINGGROUPINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.billingconductor#TagMap$key", "com.amazonaws.billingconductor", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

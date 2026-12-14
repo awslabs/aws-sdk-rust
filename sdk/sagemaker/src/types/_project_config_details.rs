@@ -10,7 +10,7 @@ pub struct ProjectConfigDetails {
     pub repository_url: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Resource Name (ARN) of the project's leaderboard.</p>
     pub leaderboard_arn: ::std::option::Option<::std::string::String>,
-    /// Why creating the project failed. Set only when creation fails.
+    /// <p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>
     pub status_message: ::std::option::Option<::std::string::String>,
 }
 impl ProjectConfigDetails {
@@ -26,7 +26,7 @@ impl ProjectConfigDetails {
     pub fn leaderboard_arn(&self) -> ::std::option::Option<&str> {
         self.leaderboard_arn.as_deref()
     }
-    /// Why creating the project failed. Set only when creation fails.
+    /// <p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>
     pub fn status_message(&self) -> ::std::option::Option<&str> {
         self.status_message.as_deref()
     }
@@ -90,17 +90,17 @@ impl ProjectConfigDetailsBuilder {
     pub fn get_leaderboard_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.leaderboard_arn
     }
-    /// Why creating the project failed. Set only when creation fails.
+    /// <p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>
     pub fn status_message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.status_message = ::std::option::Option::Some(input.into());
         self
     }
-    /// Why creating the project failed. Set only when creation fails.
+    /// <p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>
     pub fn set_status_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.status_message = input;
         self
     }
-    /// Why creating the project failed. Set only when creation fails.
+    /// <p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>
     pub fn get_status_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.status_message
     }

@@ -8,7 +8,8 @@ static ROUTEVEHICLESPAN_MEMBER_BEST_CASE_DURATION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Long,
     "BestCaseDuration",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_CAR_ACCESS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanCarAccessAttributeList$member",
@@ -18,7 +19,8 @@ static ROUTEVEHICLESPAN_MEMBER_CAR_ACCESS_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_CAR_ACCESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$CarAccess",
@@ -39,7 +41,8 @@ static ROUTEVEHICLESPAN_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     2,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$Distance",
@@ -49,7 +52,8 @@ static ROUTEVEHICLESPAN_MEMBER_DISTANCE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Long,
     "Distance",
     3,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$Duration",
@@ -59,7 +63,8 @@ static ROUTEVEHICLESPAN_MEMBER_DURATION: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::Long,
     "Duration",
     4,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_DYNAMIC_SPEED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$DynamicSpeed",
@@ -79,7 +84,8 @@ static ROUTEVEHICLESPAN_MEMBER_FUNCTIONAL_CLASSIFICATION: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Integer,
     "FunctionalClassification",
     6,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_GATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$Gate",
@@ -89,7 +95,8 @@ static ROUTEVEHICLESPAN_MEMBER_GATE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "Gate",
     7,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_GEOMETRY_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$GeometryOffset",
@@ -164,7 +171,8 @@ static ROUTEVEHICLESPAN_MEMBER_RAILWAY_CROSSING: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "RailwayCrossing",
     12,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$Region",
@@ -174,7 +182,8 @@ static ROUTEVEHICLESPAN_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Region",
     13,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_ROAD_ATTRIBUTES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanRoadAttributeList$member",
@@ -184,7 +193,8 @@ static ROUTEVEHICLESPAN_MEMBER_ROAD_ATTRIBUTES_MEMBER: ::aws_smithy_schema::Sche
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_ROAD_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$RoadAttributes",
@@ -226,7 +236,8 @@ static ROUTEVEHICLESPAN_MEMBER_SCOOTER_ACCESS_MEMBER: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_SCOOTER_ACCESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$ScooterAccess",
@@ -274,7 +285,8 @@ static ROUTEVEHICLESPAN_MEMBER_TRUCK_ACCESS_MEMBER: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_TRUCK_ACCESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleSpan$TruckAccess",
@@ -312,7 +324,8 @@ static ROUTEVEHICLESPAN_MEMBER_TYPICAL_DURATION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::Long,
     "TypicalDuration",
     21,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLESPAN_MEMBER_ZONES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#IndexList$member", "com.amazonaws.georoutes", "IndexList"),
     ::aws_smithy_schema::ShapeType::Integer,

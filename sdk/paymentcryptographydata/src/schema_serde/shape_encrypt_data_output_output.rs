@@ -28,7 +28,19 @@ static ENCRYPTDATAOUTPUT_MEMBER_CIPHER_TEXT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "CipherText",
     2,
-);
+)
+.with_sensitive();
+static ENCRYPTDATAOUTPUT_MEMBER_RANDOM_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata.synthetic#EncryptDataOutput$RandomValue",
+        "com.amazonaws.paymentcryptographydata.synthetic",
+        "EncryptDataOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RandomValue",
+    3,
+)
+.with_sensitive();
 static ENCRYPTDATAOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#EncryptDataOutput",
@@ -40,6 +52,7 @@ static ENCRYPTDATAOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &ENCRYPTDATAOUTPUT_MEMBER_KEY_ARN,
         &ENCRYPTDATAOUTPUT_MEMBER_KEY_CHECK_VALUE,
         &ENCRYPTDATAOUTPUT_MEMBER_CIPHER_TEXT,
+        &ENCRYPTDATAOUTPUT_MEMBER_RANDOM_VALUE,
     ],
 )
 .with_original_name("EncryptDataOutput");
@@ -67,6 +80,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::encryp
         {
             let val = &self.cipher_text;
             ser.write_string(&ENCRYPTDATAOUTPUT_MEMBER_CIPHER_TEXT, val)?;
+        }
+        if let Some(ref val) = self.random_value {
+            ser.write_string(&ENCRYPTDATAOUTPUT_MEMBER_RANDOM_VALUE, val)?;
         }
         Ok(())
     }
@@ -97,6 +113,13 @@ impl crate::operation::encrypt_data::builders::EncryptDataOutputBuilder {
                 }
                 Some(2) => {
                     self.cipher_text = Some(deser.read_string(member)?);
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.random_value = Some(deser.read_string(member)?);
+                    }
                 }
                 _ => {}
             }

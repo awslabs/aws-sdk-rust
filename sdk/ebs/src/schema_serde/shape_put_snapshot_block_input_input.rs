@@ -32,7 +32,8 @@ static PUTSNAPSHOTBLOCKINPUT_MEMBER_BLOCK_DATA: ::aws_smithy_schema::Schema<'sta
     2,
 )
 .with_http_payload()
-.with_streaming();
+.with_streaming()
+.with_sensitive();
 static PUTSNAPSHOTBLOCKINPUT_MEMBER_DATA_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ebs.synthetic#PutSnapshotBlockInput$DataLength",

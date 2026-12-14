@@ -48,7 +48,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_DISTINGUISHED_NAME: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "DistinguishedName",
     4,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_USER_PRINCIPAL_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#DescribeUserOutput$UserPrincipalName",
@@ -58,7 +59,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_USER_PRINCIPAL_NAME: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "UserPrincipalName",
     5,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#DescribeUserOutput$EmailAddress",
@@ -68,7 +70,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "EmailAddress",
     6,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#DescribeUserOutput$GivenName",
@@ -78,7 +81,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_GIVEN_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "GivenName",
     7,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#DescribeUserOutput$Surname",
@@ -88,7 +92,8 @@ static DESCRIBEUSEROUTPUT_MEMBER_SURNAME: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Surname",
     8,
-);
+)
+.with_sensitive();
 static DESCRIBEUSEROUTPUT_MEMBER_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.directoryservicedata.synthetic#DescribeUserOutput$Enabled",

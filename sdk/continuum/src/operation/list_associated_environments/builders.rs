@@ -22,7 +22,7 @@ impl crate::operation::list_associated_environments::builders::ListAssociatedEnv
 }
 /// Fluent builder constructing a request to `ListAssociatedEnvironments`.
 ///
-/// Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.
+/// <p>Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListAssociatedEnvironmentsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -115,17 +115,17 @@ impl ListAssociatedEnvironmentsFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_associated_environments::paginator::ListAssociatedEnvironmentsPaginator {
         crate::operation::list_associated_environments::paginator::ListAssociatedEnvironmentsPaginator::new(self.handle, self.inner)
     }
-    /// The unique identifier of the Collector whose associations to list.
+    /// <p>The identifier of the collector.</p>
     pub fn collector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.collector_id(input.into());
         self
     }
-    /// The unique identifier of the Collector whose associations to list.
+    /// <p>The identifier of the collector.</p>
     pub fn set_collector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_collector_id(input);
         self
     }
-    /// The unique identifier of the Collector whose associations to list.
+    /// <p>The identifier of the collector.</p>
     pub fn get_collector_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_collector_id()
     }

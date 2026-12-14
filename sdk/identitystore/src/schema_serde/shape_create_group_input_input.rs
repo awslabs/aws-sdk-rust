@@ -18,7 +18,8 @@ static CREATEGROUPINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "DisplayName",
     1,
-);
+)
+.with_sensitive();
 static CREATEGROUPINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#CreateGroupInput$Description",
@@ -28,7 +29,8 @@ static CREATEGROUPINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static CREATEGROUPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.identitystore.synthetic#CreateGroupInput",

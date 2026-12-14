@@ -29,6 +29,7 @@ static REQUESTMETADATAFILTERS_MEMBER_EQUALS: ::aws_smithy_schema::Schema<'static
     "equals",
     0,
 )
+.with_sensitive()
 .with_map_members(&REQUESTMETADATAFILTERS_MEMBER_EQUALS_KEY, &REQUESTMETADATAFILTERS_MEMBER_EQUALS_VALUE);
 static REQUESTMETADATAFILTERS_MEMBER_NOTEQUALS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -60,6 +61,7 @@ static REQUESTMETADATAFILTERS_MEMBER_NOTEQUALS: ::aws_smithy_schema::Schema<'sta
     "notEquals",
     1,
 )
+.with_sensitive()
 .with_map_members(
     &REQUESTMETADATAFILTERS_MEMBER_NOTEQUALS_KEY,
     &REQUESTMETADATAFILTERS_MEMBER_NOTEQUALS_VALUE,

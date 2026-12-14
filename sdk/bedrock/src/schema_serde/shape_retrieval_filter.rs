@@ -106,7 +106,8 @@ static RETRIEVALFILTER_MEMBER_ANDALL_MEMBER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Union,
     "member",
     0,
-);
+)
+.with_sensitive();
 static RETRIEVALFILTER_MEMBER_ANDALL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrock#RetrievalFilter$andAll", "com.amazonaws.bedrock", "RetrievalFilter"),
     ::aws_smithy_schema::ShapeType::List,
@@ -123,7 +124,8 @@ static RETRIEVALFILTER_MEMBER_ORALL_MEMBER: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Union,
     "member",
     0,
-);
+)
+.with_sensitive();
 static RETRIEVALFILTER_MEMBER_ORALL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrock#RetrievalFilter$orAll", "com.amazonaws.bedrock", "RetrievalFilter"),
     ::aws_smithy_schema::ShapeType::List,

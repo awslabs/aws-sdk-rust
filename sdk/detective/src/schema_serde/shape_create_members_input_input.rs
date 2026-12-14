@@ -18,7 +18,8 @@ static CREATEMEMBERSINPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Message",
     1,
-);
+)
+.with_sensitive();
 static CREATEMEMBERSINPUT_MEMBER_DISABLE_EMAIL_NOTIFICATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.detective.synthetic#CreateMembersInput$DisableEmailNotification",

@@ -8,7 +8,8 @@ static CREATEASSETINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "name",
     0,
-);
+)
+.with_sensitive();
 static CREATEASSETINPUT_MEMBER_DOMAIN_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateAssetInput$domainIdentifier",
@@ -59,7 +60,8 @@ static CREATEASSETINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "description",
     5,
-);
+)
+.with_sensitive();
 static CREATEASSETINPUT_MEMBER_GLOSSARY_TERMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#GlossaryTerms$member", "com.amazonaws.datazone", "GlossaryTerms"),
     ::aws_smithy_schema::ShapeType::String,
@@ -82,7 +84,8 @@ static CREATEASSETINPUT_MEMBER_FORMS_INPUT_MEMBER: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static CREATEASSETINPUT_MEMBER_FORMS_INPUT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateAssetInput$formsInput",
@@ -93,6 +96,7 @@ static CREATEASSETINPUT_MEMBER_FORMS_INPUT: ::aws_smithy_schema::Schema<'static>
     "formsInput",
     7,
 )
+.with_sensitive()
 .with_list_member(&CREATEASSETINPUT_MEMBER_FORMS_INPUT_MEMBER);
 static CREATEASSETINPUT_MEMBER_OWNING_PROJECT_IDENTIFIER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

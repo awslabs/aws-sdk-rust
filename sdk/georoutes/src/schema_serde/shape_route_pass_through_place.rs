@@ -15,6 +15,7 @@ static ROUTEPASSTHROUGHPLACE_MEMBER_ORIGINAL_POSITION: ::aws_smithy_schema::Sche
     "OriginalPosition",
     0,
 )
+.with_sensitive()
 .with_list_member(&ROUTEPASSTHROUGHPLACE_MEMBER_ORIGINAL_POSITION_MEMBER);
 static ROUTEPASSTHROUGHPLACE_MEMBER_POSITION_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#Position23$member", "com.amazonaws.georoutes", "Position23"),
@@ -32,6 +33,7 @@ static ROUTEPASSTHROUGHPLACE_MEMBER_POSITION: ::aws_smithy_schema::Schema<'stati
     "Position",
     1,
 )
+.with_sensitive()
 .with_list_member(&ROUTEPASSTHROUGHPLACE_MEMBER_POSITION_MEMBER);
 static ROUTEPASSTHROUGHPLACE_MEMBER_WAYPOINT_INDEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -42,7 +44,8 @@ static ROUTEPASSTHROUGHPLACE_MEMBER_WAYPOINT_INDEX: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Integer,
     "WaypointIndex",
     2,
-);
+)
+.with_sensitive();
 static ROUTEPASSTHROUGHPLACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RoutePassThroughPlace",

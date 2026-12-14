@@ -53,7 +53,8 @@ static INVOKEINFERENCEROUTERASYNCINPUT_MEMBER_CUSTOM_ATTRIBUTES: ::aws_smithy_sc
     "CustomAttributes",
     4,
 )
-.with_http_header("X-Amzn-SageMaker-Custom-Attributes");
+.with_http_header("X-Amzn-SageMaker-Custom-Attributes")
+.with_sensitive();
 static INVOKEINFERENCEROUTERASYNCINPUT_MEMBER_INFERENCE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemakerinferencerouterruntime.synthetic#InvokeInferenceRouterAsyncInput$InferenceId",

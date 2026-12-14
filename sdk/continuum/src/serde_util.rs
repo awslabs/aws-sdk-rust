@@ -71,6 +71,33 @@ pub(crate) fn associate_collector_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn service_quota_exceeded_exception_correct_errors(
+    mut builder: crate::types::error::builders::ServiceQuotaExceededExceptionBuilder,
+) -> crate::types::error::builders::ServiceQuotaExceededExceptionBuilder {
+    if builder.message.is_none() {
+        builder.message = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn batch_get_pentest_threat_model_runs_output_output_correct_errors(
+    mut builder: crate::operation::batch_get_pentest_threat_model_runs::builders::BatchGetPentestThreatModelRunsOutputBuilder,
+) -> crate::operation::batch_get_pentest_threat_model_runs::builders::BatchGetPentestThreatModelRunsOutputBuilder {
+    if builder.pentest_threat_model_runs.is_none() {
+        builder.pentest_threat_model_runs = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn batch_get_pentest_threats_output_output_correct_errors(
+    mut builder: crate::operation::batch_get_pentest_threats::builders::BatchGetPentestThreatsOutputBuilder,
+) -> crate::operation::batch_get_pentest_threats::builders::BatchGetPentestThreatsOutputBuilder {
+    if builder.threats.is_none() {
+        builder.threats = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn create_code_finding_output_output_correct_errors(
     mut builder: crate::operation::create_code_finding::builders::CreateCodeFindingOutputBuilder,
 ) -> crate::operation::create_code_finding::builders::CreateCodeFindingOutputBuilder {
@@ -88,15 +115,6 @@ pub(crate) fn create_code_finding_output_output_correct_errors(
     }
     if builder.created_at.is_none() {
         builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    builder
-}
-
-pub(crate) fn service_quota_exceeded_exception_correct_errors(
-    mut builder: crate::types::error::builders::ServiceQuotaExceededExceptionBuilder,
-) -> crate::types::error::builders::ServiceQuotaExceededExceptionBuilder {
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
     }
     builder
 }
@@ -238,6 +256,21 @@ pub(crate) fn create_supply_chain_policy_exception_output_output_correct_errors(
     }
     if builder.updated_at.is_none() {
         builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn create_target_domain_output_output_correct_errors(
+    mut builder: crate::operation::create_target_domain::builders::CreateTargetDomainOutputBuilder,
+) -> crate::operation::create_target_domain::builders::CreateTargetDomainOutputBuilder {
+    if builder.target_domain_id.is_none() {
+        builder.target_domain_id = Some(Default::default())
+    }
+    if builder.domain_name.is_none() {
+        builder.domain_name = Some(Default::default())
+    }
+    if builder.verification_status.is_none() {
+        builder.verification_status = "no value was set".parse::<crate::types::TargetDomainStatus>().ok()
     }
     builder
 }
@@ -662,6 +695,33 @@ pub(crate) fn list_package_decisions_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_pentest_integrated_resources_output_output_correct_errors(
+    mut builder: crate::operation::list_pentest_integrated_resources::builders::ListPentestIntegratedResourcesOutputBuilder,
+) -> crate::operation::list_pentest_integrated_resources::builders::ListPentestIntegratedResourcesOutputBuilder {
+    if builder.integrated_resource_summaries.is_none() {
+        builder.integrated_resource_summaries = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_pentest_threat_model_runs_output_output_correct_errors(
+    mut builder: crate::operation::list_pentest_threat_model_runs::builders::ListPentestThreatModelRunsOutputBuilder,
+) -> crate::operation::list_pentest_threat_model_runs::builders::ListPentestThreatModelRunsOutputBuilder {
+    if builder.pentest_threat_model_run_summaries.is_none() {
+        builder.pentest_threat_model_run_summaries = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_pentest_threats_output_output_correct_errors(
+    mut builder: crate::operation::list_pentest_threats::builders::ListPentestThreatsOutputBuilder,
+) -> crate::operation::list_pentest_threats::builders::ListPentestThreatsOutputBuilder {
+    if builder.threats.is_none() {
+        builder.threats = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_supply_chain_policies_output_output_correct_errors(
     mut builder: crate::operation::list_supply_chain_policies::builders::ListSupplyChainPoliciesOutputBuilder,
 ) -> crate::operation::list_supply_chain_policies::builders::ListSupplyChainPoliciesOutputBuilder {
@@ -709,6 +769,15 @@ pub(crate) fn start_integration_authorization_output_output_correct_errors(
     }
     if builder.expires_at.is_none() {
         builder.expires_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn start_pentest_threat_model_run_output_output_correct_errors(
+    mut builder: crate::operation::start_pentest_threat_model_run::builders::StartPentestThreatModelRunOutputBuilder,
+) -> crate::operation::start_pentest_threat_model_run::builders::StartPentestThreatModelRunOutputBuilder {
+    if builder.pentest_threat_model_run_id.is_none() {
+        builder.pentest_threat_model_run_id = Some(Default::default())
     }
     builder
 }
@@ -794,6 +863,15 @@ pub(crate) fn update_integration_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn update_pentest_output_output_correct_errors(
+    mut builder: crate::operation::update_pentest::builders::UpdatePentestOutputBuilder,
+) -> crate::operation::update_pentest::builders::UpdatePentestOutputBuilder {
+    if builder.pentest_id.is_none() {
+        builder.pentest_id = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn update_supply_chain_policy_output_output_correct_errors(
     mut builder: crate::operation::update_supply_chain_policy::builders::UpdateSupplyChainPolicyOutputBuilder,
 ) -> crate::operation::update_supply_chain_policy::builders::UpdateSupplyChainPolicyOutputBuilder {
@@ -841,6 +919,21 @@ pub(crate) fn update_supply_chain_policy_exception_output_output_correct_errors(
     }
     if builder.updated_at.is_none() {
         builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn update_target_domain_output_output_correct_errors(
+    mut builder: crate::operation::update_target_domain::builders::UpdateTargetDomainOutputBuilder,
+) -> crate::operation::update_target_domain::builders::UpdateTargetDomainOutputBuilder {
+    if builder.target_domain_id.is_none() {
+        builder.target_domain_id = Some(Default::default())
+    }
+    if builder.domain_name.is_none() {
+        builder.domain_name = Some(Default::default())
+    }
+    if builder.verification_status.is_none() {
+        builder.verification_status = "no value was set".parse::<crate::types::TargetDomainStatus>().ok()
     }
     builder
 }

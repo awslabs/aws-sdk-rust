@@ -39,7 +39,8 @@ static UPDATEPORTALINPUT_MEMBER_PORTAL_CONTACT_EMAIL: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "portalContactEmail",
     3,
-);
+)
+.with_sensitive();
 static UPDATEPORTALINPUT_MEMBER_PORTAL_LOGO_IMAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#UpdatePortalInput$portalLogoImage",
@@ -79,7 +80,8 @@ static UPDATEPORTALINPUT_MEMBER_NOTIFICATION_SENDER_EMAIL: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "notificationSenderEmail",
     7,
-);
+)
+.with_sensitive();
 static UPDATEPORTALINPUT_MEMBER_ALARMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#UpdatePortalInput$alarms",

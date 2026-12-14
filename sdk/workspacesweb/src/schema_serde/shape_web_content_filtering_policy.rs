@@ -29,7 +29,8 @@ static WEBCONTENTFILTERINGPOLICY_MEMBER_ALLOWED_URLS_MEMBER: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static WEBCONTENTFILTERINGPOLICY_MEMBER_ALLOWED_URLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#WebContentFilteringPolicy$allowedUrls",
@@ -50,7 +51,8 @@ static WEBCONTENTFILTERINGPOLICY_MEMBER_BLOCKED_URLS_MEMBER: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static WEBCONTENTFILTERINGPOLICY_MEMBER_BLOCKED_URLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#WebContentFilteringPolicy$blockedUrls",

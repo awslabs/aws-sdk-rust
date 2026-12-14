@@ -8,7 +8,8 @@ static TESTSTATEOUTPUT_MEMBER_OUTPUT: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "output",
     0,
-);
+)
+.with_sensitive();
 static TESTSTATEOUTPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateOutput$error",
@@ -18,7 +19,8 @@ static TESTSTATEOUTPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "error",
     1,
-);
+)
+.with_sensitive();
 static TESTSTATEOUTPUT_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateOutput$cause",
@@ -28,7 +30,8 @@ static TESTSTATEOUTPUT_MEMBER_CAUSE: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeType::String,
     "cause",
     2,
-);
+)
+.with_sensitive();
 static TESTSTATEOUTPUT_MEMBER_INSPECTION_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateOutput$inspectionData",
@@ -38,7 +41,8 @@ static TESTSTATEOUTPUT_MEMBER_INSPECTION_DATA: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::Structure,
     "inspectionData",
     3,
-);
+)
+.with_sensitive();
 static TESTSTATEOUTPUT_MEMBER_NEXT_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#TestStateOutput$nextState",

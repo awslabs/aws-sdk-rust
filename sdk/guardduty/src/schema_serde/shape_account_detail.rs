@@ -16,7 +16,8 @@ static ACCOUNTDETAIL_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Email",
     1,
 )
-.with_json_name("email");
+.with_json_name("email")
+.with_sensitive();
 static ACCOUNTDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.guardduty#AccountDetail", "com.amazonaws.guardduty", "AccountDetail"),
     ::aws_smithy_schema::ShapeType::Structure,

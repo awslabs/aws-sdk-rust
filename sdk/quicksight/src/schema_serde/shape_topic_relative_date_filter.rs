@@ -28,7 +28,8 @@ static TOPICRELATIVEDATEFILTER_MEMBER_CONSTANT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Structure,
     "Constant",
     2,
-);
+)
+.with_sensitive();
 static TOPICRELATIVEDATEFILTER_MEMBER_NULL_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicRelativeDateFilter$NullFilter",

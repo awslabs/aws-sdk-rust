@@ -49,6 +49,7 @@ static INTENTSUMMARY_MEMBER_SLOTS: ::aws_smithy_schema::Schema<'static> = ::aws_
     "slots",
     2,
 )
+.with_sensitive()
 .with_map_members(&INTENTSUMMARY_MEMBER_SLOTS_KEY, &INTENTSUMMARY_MEMBER_SLOTS_VALUE);
 static INTENTSUMMARY_MEMBER_CONFIRMATION_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

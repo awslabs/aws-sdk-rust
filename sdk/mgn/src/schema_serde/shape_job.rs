@@ -76,6 +76,7 @@ static JOB_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sche
     "tags",
     8,
 )
+.with_sensitive()
 .with_map_members(&JOB_MEMBER_TAGS_KEY, &JOB_MEMBER_TAGS_VALUE);
 static JOB_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mgn#Job", "com.amazonaws.mgn", "Job"),

@@ -38,7 +38,8 @@ static GETAGENTRECOMMENDATIONOUTPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "title",
     3,
-);
+)
+.with_sensitive();
 static GETAGENTRECOMMENDATIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#GetAgentRecommendationOutput$description",
@@ -48,7 +49,8 @@ static GETAGENTRECOMMENDATIONOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "description",
     4,
-);
+)
+.with_sensitive();
 static GETAGENTRECOMMENDATIONOUTPUT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#GetAgentRecommendationOutput$type",
@@ -118,7 +120,8 @@ static GETAGENTRECOMMENDATIONOUTPUT_MEMBER_UPDATE_REASON: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "updateReason",
     11,
-);
+)
+.with_sensitive();
 static GETAGENTRECOMMENDATIONOUTPUT_MEMBER_IMPACT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wellarchitected.synthetic#GetAgentRecommendationOutput$impact",

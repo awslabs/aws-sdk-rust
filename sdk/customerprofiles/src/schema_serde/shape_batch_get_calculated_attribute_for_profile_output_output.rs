@@ -54,7 +54,8 @@ static BATCHGETCALCULATEDATTRIBUTEFORPROFILEOUTPUT_MEMBER_CONDITION_OVERRIDES: :
         ::aws_smithy_schema::ShapeType::Structure,
         "ConditionOverrides",
         2,
-    );
+    )
+    .with_sensitive();
 static BATCHGETCALCULATEDATTRIBUTEFORPROFILEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#BatchGetCalculatedAttributeForProfileOutput",

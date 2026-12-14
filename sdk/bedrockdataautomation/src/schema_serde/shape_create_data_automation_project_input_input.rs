@@ -8,7 +8,8 @@ static CREATEDATAAUTOMATIONPROJECTINPUT_MEMBER_PROJECT_NAME: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "projectName",
     0,
-);
+)
+.with_sensitive();
 static CREATEDATAAUTOMATIONPROJECTINPUT_MEMBER_PROJECT_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation.synthetic#CreateDataAutomationProjectInput$projectDescription",
@@ -18,7 +19,8 @@ static CREATEDATAAUTOMATIONPROJECTINPUT_MEMBER_PROJECT_DESCRIPTION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "projectDescription",
     1,
-);
+)
+.with_sensitive();
 static CREATEDATAAUTOMATIONPROJECTINPUT_MEMBER_PROJECT_STAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation.synthetic#CreateDataAutomationProjectInput$projectStage",

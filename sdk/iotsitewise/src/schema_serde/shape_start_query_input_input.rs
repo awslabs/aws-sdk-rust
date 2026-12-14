@@ -29,7 +29,8 @@ static STARTQUERYINPUT_MEMBER_QUERY_STATEMENT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "queryStatement",
     2,
-);
+)
+.with_sensitive();
 static STARTQUERYINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#StartQueryInput",

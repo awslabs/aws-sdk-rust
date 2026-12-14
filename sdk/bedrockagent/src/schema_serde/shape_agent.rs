@@ -34,7 +34,8 @@ static AGENT_MEMBER_INSTRUCTION: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "instruction",
     5,
-);
+)
+.with_sensitive();
 static AGENT_MEMBER_AGENT_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagent#Agent$agentStatus", "com.amazonaws.bedrockagent", "Agent"),
     ::aws_smithy_schema::ShapeType::String,
@@ -171,7 +172,8 @@ static AGENT_MEMBER_PROMPT_OVERRIDE_CONFIGURATION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Structure,
     "promptOverrideConfiguration",
     19,
-);
+)
+.with_sensitive();
 static AGENT_MEMBER_GUARDRAIL_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#Agent$guardrailConfiguration",

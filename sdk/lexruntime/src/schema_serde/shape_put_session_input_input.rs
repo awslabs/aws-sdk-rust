@@ -62,6 +62,7 @@ static PUTSESSIONINPUT_MEMBER_SESSION_ATTRIBUTES: ::aws_smithy_schema::Schema<'s
     "sessionAttributes",
     3,
 )
+.with_sensitive()
 .with_map_members(
     &PUTSESSIONINPUT_MEMBER_SESSION_ATTRIBUTES_KEY,
     &PUTSESSIONINPUT_MEMBER_SESSION_ATTRIBUTES_VALUE,
@@ -128,6 +129,7 @@ static PUTSESSIONINPUT_MEMBER_ACTIVE_CONTEXTS: ::aws_smithy_schema::Schema<'stat
     "activeContexts",
     7,
 )
+.with_sensitive()
 .with_list_member(&PUTSESSIONINPUT_MEMBER_ACTIVE_CONTEXTS_MEMBER);
 static PUTSESSIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

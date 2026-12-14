@@ -59,6 +59,14 @@ pub(crate) mod shape_create_test_input_input;
 
 pub(crate) mod shape_create_test_output_output;
 
+pub(crate) mod shape_create_test_template_input_input;
+
+pub(crate) mod shape_create_test_template_output_output;
+
+pub(crate) mod shape_create_test_template_version_input_input;
+
+pub(crate) mod shape_create_test_template_version_output_output;
+
 pub(crate) mod shape_create_user_journey_input_input;
 
 pub(crate) mod shape_create_user_journey_output_output;
@@ -102,6 +110,10 @@ pub(crate) mod shape_delete_test_output_output;
 pub(crate) mod shape_delete_test_sources_input_input;
 
 pub(crate) mod shape_delete_test_sources_output_output;
+
+pub(crate) mod shape_delete_test_template_input_input;
+
+pub(crate) mod shape_delete_test_template_output_output;
 
 pub(crate) mod shape_delete_user_journey_input_input;
 
@@ -308,6 +320,10 @@ pub(crate) mod shape_list_test_runs_output_output;
 pub(crate) mod shape_list_test_sources_input_input;
 
 pub(crate) mod shape_list_test_sources_output_output;
+
+pub(crate) mod shape_list_test_template_versions_input_input;
+
+pub(crate) mod shape_list_test_template_versions_output_output;
 
 pub(crate) mod shape_list_test_templates_input_input;
 
@@ -567,9 +583,13 @@ pub(crate) mod shape_test_summary;
 
 pub(crate) mod shape_test_template;
 
+pub(crate) mod shape_test_template_action_input;
+
 pub(crate) mod shape_test_template_parameter;
 
 pub(crate) mod shape_test_template_summary;
+
+pub(crate) mod shape_test_template_version_summary;
 
 pub(crate) mod shape_testing_recommendation;
 
@@ -610,6 +630,10 @@ pub(crate) mod shape_update_system_output_output;
 pub(crate) mod shape_update_test_input_input;
 
 pub(crate) mod shape_update_test_output_output;
+
+pub(crate) mod shape_update_test_template_input_input;
+
+pub(crate) mod shape_update_test_template_output_output;
 
 pub(crate) mod shape_update_user_journey_input_input;
 

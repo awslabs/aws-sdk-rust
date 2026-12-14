@@ -29,6 +29,7 @@ static CONTEXTDEFINITION_MEMBER_CONTEXTMAP: ::aws_smithy_schema::Schema<'static>
     "contextMap",
     0,
 )
+.with_sensitive()
 .with_map_members(&CONTEXTDEFINITION_MEMBER_CONTEXTMAP_KEY, &CONTEXTDEFINITION_MEMBER_CONTEXTMAP_VALUE);
 static CONTEXTDEFINITION_MEMBER_CEDARJSON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +40,8 @@ static CONTEXTDEFINITION_MEMBER_CEDARJSON: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "cedarJson",
     1,
-);
+)
+.with_sensitive();
 static CONTEXTDEFINITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.verifiedpermissions#ContextDefinition",

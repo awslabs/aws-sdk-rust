@@ -8,13 +8,15 @@ static GROUPINGCONFIGURATION_MEMBER_CRITERIA: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "criteria",
     0,
-);
+)
+.with_sensitive();
 static GROUPINGCONFIGURATION_MEMBER_VALUES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.wisdom#GroupingValues$member", "com.amazonaws.wisdom", "GroupingValues"),
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GROUPINGCONFIGURATION_MEMBER_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wisdom#GroupingConfiguration$values",

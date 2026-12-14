@@ -8,7 +8,8 @@ static FILTEROPERATION_MEMBER_CONDITION_EXPRESSION: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "ConditionExpression",
     0,
-);
+)
+.with_sensitive();
 static FILTEROPERATION_MEMBER_STRING_FILTER_CONDITION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#FilterOperation$StringFilterCondition",

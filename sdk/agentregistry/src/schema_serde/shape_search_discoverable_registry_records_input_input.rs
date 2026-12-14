@@ -8,7 +8,8 @@ static SEARCHDISCOVERABLEREGISTRYRECORDSINPUT_MEMBER_SEARCH_QUERY: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "searchQuery",
     0,
-);
+)
+.with_sensitive();
 static SEARCHDISCOVERABLEREGISTRYRECORDSINPUT_MEMBER_REGISTRY_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -50,7 +51,8 @@ static SEARCHDISCOVERABLEREGISTRYRECORDSINPUT_MEMBER_FILTERS: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Document,
     "filters",
     3,
-);
+)
+.with_sensitive();
 static SEARCHDISCOVERABLEREGISTRYRECORDSINPUT_MEMBER_SEARCH_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistry.synthetic#SearchDiscoverableRegistryRecordsInput$searchType",

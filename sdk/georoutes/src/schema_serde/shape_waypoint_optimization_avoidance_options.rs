@@ -20,16 +20,18 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_AREAS: ::aws_smithy_schema::S
     0,
 )
 .with_list_member(&WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_AREAS_MEMBER);
-static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_CAR_SHUTTLE_TRAINS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions$CarShuttleTrains",
-        "com.amazonaws.georoutes",
-        "WaypointOptimizationAvoidanceOptions",
-    ),
-    ::aws_smithy_schema::ShapeType::Boolean,
-    "CarShuttleTrains",
-    1,
-);
+static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_CAR_SHUTTLE_TRAINS: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions$CarShuttleTrains",
+            "com.amazonaws.georoutes",
+            "WaypointOptimizationAvoidanceOptions",
+        ),
+        ::aws_smithy_schema::ShapeType::Boolean,
+        "CarShuttleTrains",
+        1,
+    )
+    .with_sensitive();
 static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_CONTROLLED_ACCESS_HIGHWAYS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -40,7 +42,8 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_CONTROLLED_ACCESS_HIGHWAYS: :
         ::aws_smithy_schema::ShapeType::Boolean,
         "ControlledAccessHighways",
         2,
-    );
+    )
+    .with_sensitive();
 static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_DIRT_ROADS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions$DirtRoads",
@@ -50,7 +53,8 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_DIRT_ROADS: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Boolean,
     "DirtRoads",
     3,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_FERRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions$Ferries",
@@ -60,7 +64,8 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_FERRIES: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Boolean,
     "Ferries",
     4,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_TOLL_ROADS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions$TollRoads",
@@ -70,7 +75,8 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_TOLL_ROADS: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Boolean,
     "TollRoads",
     5,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_TUNNELS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions$Tunnels",
@@ -80,7 +86,8 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_TUNNELS: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Boolean,
     "Tunnels",
     6,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_U_TURNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions$UTurns",
@@ -90,7 +97,8 @@ static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_MEMBER_U_TURNS: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Boolean,
     "UTurns",
     7,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONAVOIDANCEOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationAvoidanceOptions",

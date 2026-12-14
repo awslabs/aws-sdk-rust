@@ -129,6 +129,7 @@ static CREATEAPPLICATIONOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static>
     "Tags",
     10,
 )
+.with_sensitive()
 .with_map_members(&CREATEAPPLICATIONOUTPUT_MEMBER_TAGS_KEY, &CREATEAPPLICATIONOUTPUT_MEMBER_TAGS_VALUE);
 static CREATEAPPLICATIONOUTPUT_MEMBER_LAST_UPDATED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

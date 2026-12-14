@@ -8,7 +8,8 @@ static ROUTESPANSPEEDLIMITDETAILS_MEMBER_MAX_SPEED: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Double,
     "MaxSpeed",
     0,
-);
+)
+.with_sensitive();
 static ROUTESPANSPEEDLIMITDETAILS_MEMBER_UNLIMITED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanSpeedLimitDetails$Unlimited",
@@ -18,7 +19,8 @@ static ROUTESPANSPEEDLIMITDETAILS_MEMBER_UNLIMITED: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::Boolean,
     "Unlimited",
     1,
-);
+)
+.with_sensitive();
 static ROUTESPANSPEEDLIMITDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteSpanSpeedLimitDetails",

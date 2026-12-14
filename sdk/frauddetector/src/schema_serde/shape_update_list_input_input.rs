@@ -18,7 +18,8 @@ static UPDATELISTINPUT_MEMBER_ELEMENTS_MEMBER: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static UPDATELISTINPUT_MEMBER_ELEMENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.frauddetector.synthetic#UpdateListInput$elements",

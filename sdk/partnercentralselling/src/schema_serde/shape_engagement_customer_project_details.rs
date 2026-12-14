@@ -18,7 +18,8 @@ static ENGAGEMENTCUSTOMERPROJECTDETAILS_MEMBER_BUSINESS_PROBLEM: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "BusinessProblem",
     1,
-);
+)
+.with_sensitive();
 static ENGAGEMENTCUSTOMERPROJECTDETAILS_MEMBER_TARGET_COMPLETION_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.partnercentralselling#EngagementCustomerProjectDetails$TargetCompletionDate",

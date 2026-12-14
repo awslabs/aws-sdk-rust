@@ -172,6 +172,7 @@ static JOBUPDATE_MEMBER_CODE_GEN_CONFIGURATION_NODES: ::aws_smithy_schema::Schem
     "CodeGenConfigurationNodes",
     19,
 )
+.with_sensitive()
 .with_map_members(
     &JOBUPDATE_MEMBER_CODE_GEN_CONFIGURATION_NODES_KEY,
     &JOBUPDATE_MEMBER_CODE_GEN_CONFIGURATION_NODES_VALUE,

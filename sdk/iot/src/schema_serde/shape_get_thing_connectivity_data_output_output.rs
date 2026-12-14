@@ -8,7 +8,8 @@ static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_THING_NAME: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "thingName",
     0,
-);
+)
+.with_sensitive();
 static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_CONNECTED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#GetThingConnectivityDataOutput$connected",
@@ -48,7 +49,8 @@ static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_SOURCE_IP: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "sourceIp",
     4,
-);
+)
+.with_sensitive();
 static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_SOURCE_PORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#GetThingConnectivityDataOutput$sourcePort",
@@ -58,7 +60,8 @@ static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_SOURCE_PORT: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Integer,
     "sourcePort",
     5,
-);
+)
+.with_sensitive();
 static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_TARGET_IP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#GetThingConnectivityDataOutput$targetIp",
@@ -68,7 +71,8 @@ static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_TARGET_IP: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "targetIp",
     6,
-);
+)
+.with_sensitive();
 static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_TARGET_PORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#GetThingConnectivityDataOutput$targetPort",
@@ -78,7 +82,8 @@ static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_TARGET_PORT: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::Integer,
     "targetPort",
     7,
-);
+)
+.with_sensitive();
 static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_VPC_ENDPOINT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#GetThingConnectivityDataOutput$vpcEndpointId",
@@ -88,7 +93,8 @@ static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_VPC_ENDPOINT_ID: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::String,
     "vpcEndpointId",
     8,
-);
+)
+.with_sensitive();
 static GETTHINGCONNECTIVITYDATAOUTPUT_MEMBER_KEEP_ALIVE_DURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iot.synthetic#GetThingConnectivityDataOutput$keepAliveDuration",

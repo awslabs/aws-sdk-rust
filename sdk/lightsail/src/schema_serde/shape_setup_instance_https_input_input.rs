@@ -18,7 +18,8 @@ static SETUPINSTANCEHTTPSINPUT_MEMBER_EMAIL_ADDRESS: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "emailAddress",
     1,
-);
+)
+.with_sensitive();
 static SETUPINSTANCEHTTPSINPUT_MEMBER_DOMAIN_NAMES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail#SetupDomainNameList$member",

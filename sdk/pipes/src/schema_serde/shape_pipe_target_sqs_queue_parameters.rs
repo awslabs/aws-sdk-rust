@@ -8,7 +8,8 @@ static PIPETARGETSQSQUEUEPARAMETERS_MEMBER_MESSAGE_GROUP_ID: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::String,
     "MessageGroupId",
     0,
-);
+)
+.with_sensitive();
 static PIPETARGETSQSQUEUEPARAMETERS_MEMBER_MESSAGE_DEDUPLICATION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetSqsQueueParameters$MessageDeduplicationId",
@@ -18,7 +19,8 @@ static PIPETARGETSQSQUEUEPARAMETERS_MEMBER_MESSAGE_DEDUPLICATION_ID: ::aws_smith
     ::aws_smithy_schema::ShapeType::String,
     "MessageDeduplicationId",
     1,
-);
+)
+.with_sensitive();
 static PIPETARGETSQSQUEUEPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetSqsQueueParameters",

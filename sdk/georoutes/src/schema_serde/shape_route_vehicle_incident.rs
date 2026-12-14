@@ -8,7 +8,8 @@ static ROUTEVEHICLEINCIDENT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     0,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEINCIDENT_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleIncident$EndTime",
@@ -18,7 +19,8 @@ static ROUTEVEHICLEINCIDENT_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "EndTime",
     1,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEINCIDENT_MEMBER_SEVERITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleIncident$Severity",
@@ -28,7 +30,8 @@ static ROUTEVEHICLEINCIDENT_MEMBER_SEVERITY: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Severity",
     2,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEINCIDENT_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleIncident$StartTime",
@@ -38,7 +41,8 @@ static ROUTEVEHICLEINCIDENT_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "StartTime",
     3,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEINCIDENT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleIncident$Type",
@@ -48,7 +52,8 @@ static ROUTEVEHICLEINCIDENT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     4,
-);
+)
+.with_sensitive();
 static ROUTEVEHICLEINCIDENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteVehicleIncident",

@@ -211,6 +211,8 @@ pub use crate::types::_encryption_scope::EncryptionScope;
 
 pub use crate::types::_tag_conflict_resolution_strategy::TagConflictResolutionStrategy;
 
+pub use crate::types::_vpc_flow_log_tag_field_specification::VpcFlowLogTagFieldSpecification;
+
 pub use crate::types::_advanced_event_selector::AdvancedEventSelector;
 
 pub use crate::types::_field_to_match::FieldToMatch;
@@ -228,6 +230,8 @@ pub use crate::types::_azure_customer_managed_flow_logs::AzureCustomerManagedFlo
 pub use crate::types::_azure_aws_managed_flow_logs::AzureAwsManagedFlowLogs;
 
 pub use crate::types::_tag_filter::TagFilter;
+
+pub use crate::types::_vpc_flow_log_tag_field_resource_type::VpcFlowLogTagFieldResourceType;
 
 pub use crate::types::_single_header::SingleHeader;
 
@@ -510,6 +514,10 @@ mod _third_party_telemetry_source;
 mod _validation_error;
 
 mod _vpc_flow_log_parameters;
+
+mod _vpc_flow_log_tag_field_resource_type;
+
+mod _vpc_flow_log_tag_field_specification;
 
 mod _waf_log_type;
 

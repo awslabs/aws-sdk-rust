@@ -10,7 +10,8 @@ static PHONENUMBER_MEMBER_E164_PHONE_NUMBER: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "E164PhoneNumber",
     1,
-);
+)
+.with_sensitive();
 static PHONENUMBER_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#PhoneNumber$Country", "com.amazonaws.chime", "PhoneNumber"),
     ::aws_smithy_schema::ShapeType::String,
@@ -63,7 +64,8 @@ static PHONENUMBER_MEMBER_CALLING_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "CallingName",
     8,
-);
+)
+.with_sensitive();
 static PHONENUMBER_MEMBER_CALLING_NAME_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chime#PhoneNumber$CallingNameStatus", "com.amazonaws.chime", "PhoneNumber"),
     ::aws_smithy_schema::ShapeType::String,

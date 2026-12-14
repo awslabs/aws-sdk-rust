@@ -59,7 +59,8 @@ static INSTANCEACCESSDETAILS_MEMBER_PASSWORD: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "password",
     4,
-);
+)
+.with_sensitive();
 static INSTANCEACCESSDETAILS_MEMBER_PASSWORD_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail#InstanceAccessDetails$passwordData",
@@ -79,7 +80,8 @@ static INSTANCEACCESSDETAILS_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "privateKey",
     6,
-);
+)
+.with_sensitive();
 static INSTANCEACCESSDETAILS_MEMBER_PROTOCOL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lightsail#InstanceAccessDetails$protocol",

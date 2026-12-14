@@ -18,7 +18,8 @@ static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_COLOR: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Color",
     1,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_HEADSIGN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTransportModeDetails$Headsign",
@@ -28,7 +29,8 @@ static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_HEADSIGN: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "Headsign",
     2,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_LONG_ROUTE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTransportModeDetails$LongRouteName",
@@ -38,7 +40,8 @@ static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_LONG_ROUTE_NAME: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "LongRouteName",
     3,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTransportModeDetails$Mode",
@@ -48,7 +51,8 @@ static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_MODE: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "Mode",
     4,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_ROUTE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTransportModeDetails$RouteName",
@@ -58,7 +62,8 @@ static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_ROUTE_NAME: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "RouteName",
     5,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_SHORT_ROUTE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTransportModeDetails$ShortRouteName",
@@ -68,7 +73,8 @@ static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_SHORT_ROUTE_NAME: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "ShortRouteName",
     6,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_TEXT_COLOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTransportModeDetails$TextColor",
@@ -78,7 +84,8 @@ static ROUTETRANSITTRANSPORTMODEDETAILS_MEMBER_TEXT_COLOR: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "TextColor",
     7,
-);
+)
+.with_sensitive();
 static ROUTETRANSITTRANSPORTMODEDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteTransitTransportModeDetails",

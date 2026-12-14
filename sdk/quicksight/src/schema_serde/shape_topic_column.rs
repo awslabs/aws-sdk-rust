@@ -18,7 +18,8 @@ static TOPICCOLUMN_MEMBER_COLUMN_FRIENDLY_NAME: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "ColumnFriendlyName",
     1,
-);
+)
+.with_sensitive();
 static TOPICCOLUMN_MEMBER_COLUMN_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicColumn$ColumnDescription",
@@ -28,13 +29,15 @@ static TOPICCOLUMN_MEMBER_COLUMN_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "ColumnDescription",
     2,
-);
+)
+.with_sensitive();
 static TOPICCOLUMN_MEMBER_COLUMN_SYNONYMS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Synonyms$member", "com.amazonaws.quicksight", "Synonyms"),
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static TOPICCOLUMN_MEMBER_COLUMN_SYNONYMS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.quicksight#TopicColumn$ColumnSynonyms",

@@ -10,6 +10,18 @@ pub struct TestTemplateSummary {
     pub name: ::std::string::String,
     /// <p>A description of the test template.</p>
     pub description: ::std::string::String,
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub test_boundary: ::std::option::Option<crate::types::TestTemplateTestBoundary>,
+    /// <p>The latest version of the test template.</p>
+    pub latest_version: ::std::option::Option<::std::string::String>,
+    /// <p>Where the test template comes from, relative to you.</p>
+    pub source: ::std::option::Option<crate::types::TestTemplateSource>,
+    /// <p>The date and time that the test template was created.</p>
+    pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub sharing_enabled: ::std::option::Option<bool>,
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub organization_id: ::std::option::Option<::std::string::String>,
 }
 impl TestTemplateSummary {
     /// <p>The ARN of the test template.</p>
@@ -27,6 +39,30 @@ impl TestTemplateSummary {
         use std::ops::Deref;
         self.description.deref()
     }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn test_boundary(&self) -> ::std::option::Option<&crate::types::TestTemplateTestBoundary> {
+        self.test_boundary.as_ref()
+    }
+    /// <p>The latest version of the test template.</p>
+    pub fn latest_version(&self) -> ::std::option::Option<&str> {
+        self.latest_version.as_deref()
+    }
+    /// <p>Where the test template comes from, relative to you.</p>
+    pub fn source(&self) -> ::std::option::Option<&crate::types::TestTemplateSource> {
+        self.source.as_ref()
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.created_at.as_ref()
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn sharing_enabled(&self) -> ::std::option::Option<bool> {
+        self.sharing_enabled
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn organization_id(&self) -> ::std::option::Option<&str> {
+        self.organization_id.as_deref()
+    }
 }
 impl TestTemplateSummary {
     /// Creates a new builder-style object to manufacture [`TestTemplateSummary`](crate::types::TestTemplateSummary).
@@ -42,6 +78,12 @@ pub struct TestTemplateSummaryBuilder {
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) test_boundary: ::std::option::Option<crate::types::TestTemplateTestBoundary>,
+    pub(crate) latest_version: ::std::option::Option<::std::string::String>,
+    pub(crate) source: ::std::option::Option<crate::types::TestTemplateSource>,
+    pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) sharing_enabled: ::std::option::Option<bool>,
+    pub(crate) organization_id: ::std::option::Option<::std::string::String>,
 }
 impl TestTemplateSummaryBuilder {
     /// <p>The ARN of the test template.</p>
@@ -89,6 +131,90 @@ impl TestTemplateSummaryBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn test_boundary(mut self, input: crate::types::TestTemplateTestBoundary) -> Self {
+        self.test_boundary = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn set_test_boundary(mut self, input: ::std::option::Option<crate::types::TestTemplateTestBoundary>) -> Self {
+        self.test_boundary = input;
+        self
+    }
+    /// <p>The scope of the disruption that the test template simulates.</p>
+    pub fn get_test_boundary(&self) -> &::std::option::Option<crate::types::TestTemplateTestBoundary> {
+        &self.test_boundary
+    }
+    /// <p>The latest version of the test template.</p>
+    pub fn latest_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.latest_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The latest version of the test template.</p>
+    pub fn set_latest_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.latest_version = input;
+        self
+    }
+    /// <p>The latest version of the test template.</p>
+    pub fn get_latest_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.latest_version
+    }
+    /// <p>Where the test template comes from, relative to you.</p>
+    pub fn source(mut self, input: crate::types::TestTemplateSource) -> Self {
+        self.source = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Where the test template comes from, relative to you.</p>
+    pub fn set_source(mut self, input: ::std::option::Option<crate::types::TestTemplateSource>) -> Self {
+        self.source = input;
+        self
+    }
+    /// <p>Where the test template comes from, relative to you.</p>
+    pub fn get_source(&self) -> &::std::option::Option<crate::types::TestTemplateSource> {
+        &self.source
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.created_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.created_at = input;
+        self
+    }
+    /// <p>The date and time that the test template was created.</p>
+    pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.created_at
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn sharing_enabled(mut self, input: bool) -> Self {
+        self.sharing_enabled = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn set_sharing_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.sharing_enabled = input;
+        self
+    }
+    /// <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+    pub fn get_sharing_enabled(&self) -> &::std::option::Option<bool> {
+        &self.sharing_enabled
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn organization_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.organization_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn set_organization_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.organization_id = input;
+        self
+    }
+    /// <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+    pub fn get_organization_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.organization_id
+    }
     /// Consumes the builder and constructs a [`TestTemplateSummary`](crate::types::TestTemplateSummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`test_template_arn`](crate::types::builders::TestTemplateSummaryBuilder::test_template_arn)
@@ -114,6 +240,12 @@ impl TestTemplateSummaryBuilder {
                     "description was not specified but it is required when building TestTemplateSummary",
                 )
             })?,
+            test_boundary: self.test_boundary,
+            latest_version: self.latest_version,
+            source: self.source,
+            created_at: self.created_at,
+            sharing_enabled: self.sharing_enabled,
+            organization_id: self.organization_id,
         })
     }
 }

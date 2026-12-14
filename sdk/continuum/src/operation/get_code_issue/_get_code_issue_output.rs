@@ -4,119 +4,119 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCodeIssueOutput {
-    /// The unique identifier of the issue.
+    /// <p>The identifier of the issue.</p>
     pub issue_id: ::std::string::String,
-    /// The ARN of the issue.
+    /// <p>The Amazon Resource Name (ARN) of the issue.</p>
     pub issue_arn: ::std::string::String,
-    /// The name of the issue.
+    /// <p>The name of the resource.</p>
     pub name: ::std::string::String,
-    /// A free-form synopsis of the issue.
+    /// <p>The synopsis.</p>
     pub synopsis: ::std::string::String,
-    /// Current severity: the FindingSeverity seed at create, overwritten by the authoritative severity that prioritization assigns after validation.
+    /// <p>The severity.</p>
     pub severity: ::std::option::Option<crate::types::IssueSeverity>,
-    /// The likelihood that this issue is a true positive, expressed as a percentage (0-100).
+    /// <p>The confidence.</p>
     pub confidence: ::std::option::Option<i32>,
-    /// The justification for the current severity. Always leads with a customer-facing basis clause synthesized from how the severity was determined (e.g. "Severity from finding.", "Severity from Continuum system."); when prioritization has run, its own reasoning follows. Issues created before the basis clause was introduced return their original reasoning without it.
+    /// <p>The severity Reasoning.</p>
     pub severity_reasoning: ::std::option::Option<::std::string::String>,
-    /// The remediation completion summary, when the green stage has run.
+    /// <p>The summary.</p>
     pub summary: ::std::option::Option<::std::string::String>,
-    /// The findings that motivated this issue. Bare identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized to read finding detail; call GetCodeFinding for that. Every referenced finding is included regardless of origin (both CustomerUploaded and ContinuumScanner).
+    /// <p>The finding Ids.</p>
     pub finding_ids: ::std::vec::Vec<::std::string::String>,
-    /// The current lifecycle status of the issue.
+    /// <p>The current status of the resource.</p>
     pub status: crate::types::IssueStatus,
-    /// The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known.
+    /// <p>The phase.</p>
     pub phase: ::std::option::Option<crate::types::IssuePhase>,
-    /// Why the issue failed. Present only when status is FAILED.
+    /// <p>The status Reason.</p>
     pub status_reason: ::std::option::Option<crate::types::IssueStatusReason>,
-    /// Customer-facing explanation of statusReason. Present only when status is FAILED.
+    /// <p>The status Message.</p>
     pub status_message: ::std::option::Option<::std::string::String>,
-    /// The timestamp when the status or phase last changed.
+    /// <p>The status Updated At.</p>
     pub status_updated_at: ::aws_smithy_types::DateTime,
-    /// The timestamp when the issue was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
-    /// The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// Whether the issue has any attached evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time.
+    /// <p>The evidence Availability.</p>
     pub evidence_availability: ::std::option::Option<crate::types::IssueEvidenceAvailability>,
-    /// Customer delivery of the issue's patches, summarized from its PATCH artifacts at read time. Absent when no patch has a destination delivery.
+    /// <p>The patch Delivery.</p>
     pub patch_delivery: ::std::option::Option<crate::types::IssuePatchDelivery>,
     _request_id: Option<String>,
 }
 impl GetCodeIssueOutput {
-    /// The unique identifier of the issue.
+    /// <p>The identifier of the issue.</p>
     pub fn issue_id(&self) -> &str {
         use std::ops::Deref;
         self.issue_id.deref()
     }
-    /// The ARN of the issue.
+    /// <p>The Amazon Resource Name (ARN) of the issue.</p>
     pub fn issue_arn(&self) -> &str {
         use std::ops::Deref;
         self.issue_arn.deref()
     }
-    /// The name of the issue.
+    /// <p>The name of the resource.</p>
     pub fn name(&self) -> &str {
         use std::ops::Deref;
         self.name.deref()
     }
-    /// A free-form synopsis of the issue.
+    /// <p>The synopsis.</p>
     pub fn synopsis(&self) -> &str {
         use std::ops::Deref;
         self.synopsis.deref()
     }
-    /// Current severity: the FindingSeverity seed at create, overwritten by the authoritative severity that prioritization assigns after validation.
+    /// <p>The severity.</p>
     pub fn severity(&self) -> ::std::option::Option<&crate::types::IssueSeverity> {
         self.severity.as_ref()
     }
-    /// The likelihood that this issue is a true positive, expressed as a percentage (0-100).
+    /// <p>The confidence.</p>
     pub fn confidence(&self) -> ::std::option::Option<i32> {
         self.confidence
     }
-    /// The justification for the current severity. Always leads with a customer-facing basis clause synthesized from how the severity was determined (e.g. "Severity from finding.", "Severity from Continuum system."); when prioritization has run, its own reasoning follows. Issues created before the basis clause was introduced return their original reasoning without it.
+    /// <p>The severity Reasoning.</p>
     pub fn severity_reasoning(&self) -> ::std::option::Option<&str> {
         self.severity_reasoning.as_deref()
     }
-    /// The remediation completion summary, when the green stage has run.
+    /// <p>The summary.</p>
     pub fn summary(&self) -> ::std::option::Option<&str> {
         self.summary.as_deref()
     }
-    /// The findings that motivated this issue. Bare identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized to read finding detail; call GetCodeFinding for that. Every referenced finding is included regardless of origin (both CustomerUploaded and ContinuumScanner).
+    /// <p>The finding Ids.</p>
     pub fn finding_ids(&self) -> &[::std::string::String] {
         use std::ops::Deref;
         self.finding_ids.deref()
     }
-    /// The current lifecycle status of the issue.
+    /// <p>The current status of the resource.</p>
     pub fn status(&self) -> &crate::types::IssueStatus {
         &self.status
     }
-    /// The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known.
+    /// <p>The phase.</p>
     pub fn phase(&self) -> ::std::option::Option<&crate::types::IssuePhase> {
         self.phase.as_ref()
     }
-    /// Why the issue failed. Present only when status is FAILED.
+    /// <p>The status Reason.</p>
     pub fn status_reason(&self) -> ::std::option::Option<&crate::types::IssueStatusReason> {
         self.status_reason.as_ref()
     }
-    /// Customer-facing explanation of statusReason. Present only when status is FAILED.
+    /// <p>The status Message.</p>
     pub fn status_message(&self) -> ::std::option::Option<&str> {
         self.status_message.as_deref()
     }
-    /// The timestamp when the status or phase last changed.
+    /// <p>The status Updated At.</p>
     pub fn status_updated_at(&self) -> &::aws_smithy_types::DateTime {
         &self.status_updated_at
     }
-    /// The timestamp when the issue was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
-    /// The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.updated_at.as_ref()
     }
-    /// Whether the issue has any attached evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time.
+    /// <p>The evidence Availability.</p>
     pub fn evidence_availability(&self) -> ::std::option::Option<&crate::types::IssueEvidenceAvailability> {
         self.evidence_availability.as_ref()
     }
-    /// Customer delivery of the issue's patches, summarized from its PATCH artifacts at read time. Absent when no patch has a destination delivery.
+    /// <p>The patch Delivery.</p>
     pub fn patch_delivery(&self) -> ::std::option::Option<&crate::types::IssuePatchDelivery> {
         self.patch_delivery.as_ref()
     }
@@ -158,119 +158,119 @@ pub struct GetCodeIssueOutputBuilder {
     _request_id: Option<String>,
 }
 impl GetCodeIssueOutputBuilder {
-    /// The unique identifier of the issue.
+    /// <p>The identifier of the issue.</p>
     /// This field is required.
     pub fn issue_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.issue_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The unique identifier of the issue.
+    /// <p>The identifier of the issue.</p>
     pub fn set_issue_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.issue_id = input;
         self
     }
-    /// The unique identifier of the issue.
+    /// <p>The identifier of the issue.</p>
     pub fn get_issue_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.issue_id
     }
-    /// The ARN of the issue.
+    /// <p>The Amazon Resource Name (ARN) of the issue.</p>
     /// This field is required.
     pub fn issue_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.issue_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The ARN of the issue.
+    /// <p>The Amazon Resource Name (ARN) of the issue.</p>
     pub fn set_issue_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.issue_arn = input;
         self
     }
-    /// The ARN of the issue.
+    /// <p>The Amazon Resource Name (ARN) of the issue.</p>
     pub fn get_issue_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.issue_arn
     }
-    /// The name of the issue.
+    /// <p>The name of the resource.</p>
     /// This field is required.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// The name of the issue.
+    /// <p>The name of the resource.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// The name of the issue.
+    /// <p>The name of the resource.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// A free-form synopsis of the issue.
+    /// <p>The synopsis.</p>
     /// This field is required.
     pub fn synopsis(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.synopsis = ::std::option::Option::Some(input.into());
         self
     }
-    /// A free-form synopsis of the issue.
+    /// <p>The synopsis.</p>
     pub fn set_synopsis(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.synopsis = input;
         self
     }
-    /// A free-form synopsis of the issue.
+    /// <p>The synopsis.</p>
     pub fn get_synopsis(&self) -> &::std::option::Option<::std::string::String> {
         &self.synopsis
     }
-    /// Current severity: the FindingSeverity seed at create, overwritten by the authoritative severity that prioritization assigns after validation.
+    /// <p>The severity.</p>
     pub fn severity(mut self, input: crate::types::IssueSeverity) -> Self {
         self.severity = ::std::option::Option::Some(input);
         self
     }
-    /// Current severity: the FindingSeverity seed at create, overwritten by the authoritative severity that prioritization assigns after validation.
+    /// <p>The severity.</p>
     pub fn set_severity(mut self, input: ::std::option::Option<crate::types::IssueSeverity>) -> Self {
         self.severity = input;
         self
     }
-    /// Current severity: the FindingSeverity seed at create, overwritten by the authoritative severity that prioritization assigns after validation.
+    /// <p>The severity.</p>
     pub fn get_severity(&self) -> &::std::option::Option<crate::types::IssueSeverity> {
         &self.severity
     }
-    /// The likelihood that this issue is a true positive, expressed as a percentage (0-100).
+    /// <p>The confidence.</p>
     pub fn confidence(mut self, input: i32) -> Self {
         self.confidence = ::std::option::Option::Some(input);
         self
     }
-    /// The likelihood that this issue is a true positive, expressed as a percentage (0-100).
+    /// <p>The confidence.</p>
     pub fn set_confidence(mut self, input: ::std::option::Option<i32>) -> Self {
         self.confidence = input;
         self
     }
-    /// The likelihood that this issue is a true positive, expressed as a percentage (0-100).
+    /// <p>The confidence.</p>
     pub fn get_confidence(&self) -> &::std::option::Option<i32> {
         &self.confidence
     }
-    /// The justification for the current severity. Always leads with a customer-facing basis clause synthesized from how the severity was determined (e.g. "Severity from finding.", "Severity from Continuum system."); when prioritization has run, its own reasoning follows. Issues created before the basis clause was introduced return their original reasoning without it.
+    /// <p>The severity Reasoning.</p>
     pub fn severity_reasoning(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.severity_reasoning = ::std::option::Option::Some(input.into());
         self
     }
-    /// The justification for the current severity. Always leads with a customer-facing basis clause synthesized from how the severity was determined (e.g. "Severity from finding.", "Severity from Continuum system."); when prioritization has run, its own reasoning follows. Issues created before the basis clause was introduced return their original reasoning without it.
+    /// <p>The severity Reasoning.</p>
     pub fn set_severity_reasoning(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.severity_reasoning = input;
         self
     }
-    /// The justification for the current severity. Always leads with a customer-facing basis clause synthesized from how the severity was determined (e.g. "Severity from finding.", "Severity from Continuum system."); when prioritization has run, its own reasoning follows. Issues created before the basis clause was introduced return their original reasoning without it.
+    /// <p>The severity Reasoning.</p>
     pub fn get_severity_reasoning(&self) -> &::std::option::Option<::std::string::String> {
         &self.severity_reasoning
     }
-    /// The remediation completion summary, when the green stage has run.
+    /// <p>The summary.</p>
     pub fn summary(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.summary = ::std::option::Option::Some(input.into());
         self
     }
-    /// The remediation completion summary, when the green stage has run.
+    /// <p>The summary.</p>
     pub fn set_summary(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.summary = input;
         self
     }
-    /// The remediation completion summary, when the green stage has run.
+    /// <p>The summary.</p>
     pub fn get_summary(&self) -> &::std::option::Option<::std::string::String> {
         &self.summary
     }
@@ -278,148 +278,148 @@ impl GetCodeIssueOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_finding_ids`](Self::set_finding_ids).
     ///
-    /// The findings that motivated this issue. Bare identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized to read finding detail; call GetCodeFinding for that. Every referenced finding is included regardless of origin (both CustomerUploaded and ContinuumScanner).
+    /// <p>The finding Ids.</p>
     pub fn finding_ids(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut v = self.finding_ids.unwrap_or_default();
         v.push(input.into());
         self.finding_ids = ::std::option::Option::Some(v);
         self
     }
-    /// The findings that motivated this issue. Bare identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized to read finding detail; call GetCodeFinding for that. Every referenced finding is included regardless of origin (both CustomerUploaded and ContinuumScanner).
+    /// <p>The finding Ids.</p>
     pub fn set_finding_ids(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.finding_ids = input;
         self
     }
-    /// The findings that motivated this issue. Bare identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized to read finding detail; call GetCodeFinding for that. Every referenced finding is included regardless of origin (both CustomerUploaded and ContinuumScanner).
+    /// <p>The finding Ids.</p>
     pub fn get_finding_ids(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.finding_ids
     }
-    /// The current lifecycle status of the issue.
+    /// <p>The current status of the resource.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::IssueStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// The current lifecycle status of the issue.
+    /// <p>The current status of the resource.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::IssueStatus>) -> Self {
         self.status = input;
         self
     }
-    /// The current lifecycle status of the issue.
+    /// <p>The current status of the resource.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::IssueStatus> {
         &self.status
     }
-    /// The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known.
+    /// <p>The phase.</p>
     pub fn phase(mut self, input: crate::types::IssuePhase) -> Self {
         self.phase = ::std::option::Option::Some(input);
         self
     }
-    /// The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known.
+    /// <p>The phase.</p>
     pub fn set_phase(mut self, input: ::std::option::Option<crate::types::IssuePhase>) -> Self {
         self.phase = input;
         self
     }
-    /// The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known.
+    /// <p>The phase.</p>
     pub fn get_phase(&self) -> &::std::option::Option<crate::types::IssuePhase> {
         &self.phase
     }
-    /// Why the issue failed. Present only when status is FAILED.
+    /// <p>The status Reason.</p>
     pub fn status_reason(mut self, input: crate::types::IssueStatusReason) -> Self {
         self.status_reason = ::std::option::Option::Some(input);
         self
     }
-    /// Why the issue failed. Present only when status is FAILED.
+    /// <p>The status Reason.</p>
     pub fn set_status_reason(mut self, input: ::std::option::Option<crate::types::IssueStatusReason>) -> Self {
         self.status_reason = input;
         self
     }
-    /// Why the issue failed. Present only when status is FAILED.
+    /// <p>The status Reason.</p>
     pub fn get_status_reason(&self) -> &::std::option::Option<crate::types::IssueStatusReason> {
         &self.status_reason
     }
-    /// Customer-facing explanation of statusReason. Present only when status is FAILED.
+    /// <p>The status Message.</p>
     pub fn status_message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.status_message = ::std::option::Option::Some(input.into());
         self
     }
-    /// Customer-facing explanation of statusReason. Present only when status is FAILED.
+    /// <p>The status Message.</p>
     pub fn set_status_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.status_message = input;
         self
     }
-    /// Customer-facing explanation of statusReason. Present only when status is FAILED.
+    /// <p>The status Message.</p>
     pub fn get_status_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.status_message
     }
-    /// The timestamp when the status or phase last changed.
+    /// <p>The status Updated At.</p>
     /// This field is required.
     pub fn status_updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.status_updated_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the status or phase last changed.
+    /// <p>The status Updated At.</p>
     pub fn set_status_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.status_updated_at = input;
         self
     }
-    /// The timestamp when the status or phase last changed.
+    /// <p>The status Updated At.</p>
     pub fn get_status_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.status_updated_at
     }
-    /// The timestamp when the issue was created.
+    /// <p>The timestamp when the resource was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when the issue was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.created_at = input;
         self
     }
-    /// The timestamp when the issue was created.
+    /// <p>The timestamp when the resource was created.</p>
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
-    /// The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.updated_at = ::std::option::Option::Some(input);
         self
     }
-    /// The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.updated_at = input;
         self
     }
-    /// The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt.
+    /// <p>The timestamp when the resource was last updated.</p>
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }
-    /// Whether the issue has any attached evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time.
+    /// <p>The evidence Availability.</p>
     pub fn evidence_availability(mut self, input: crate::types::IssueEvidenceAvailability) -> Self {
         self.evidence_availability = ::std::option::Option::Some(input);
         self
     }
-    /// Whether the issue has any attached evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time.
+    /// <p>The evidence Availability.</p>
     pub fn set_evidence_availability(mut self, input: ::std::option::Option<crate::types::IssueEvidenceAvailability>) -> Self {
         self.evidence_availability = input;
         self
     }
-    /// Whether the issue has any attached evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time.
+    /// <p>The evidence Availability.</p>
     pub fn get_evidence_availability(&self) -> &::std::option::Option<crate::types::IssueEvidenceAvailability> {
         &self.evidence_availability
     }
-    /// Customer delivery of the issue's patches, summarized from its PATCH artifacts at read time. Absent when no patch has a destination delivery.
+    /// <p>The patch Delivery.</p>
     pub fn patch_delivery(mut self, input: crate::types::IssuePatchDelivery) -> Self {
         self.patch_delivery = ::std::option::Option::Some(input);
         self
     }
-    /// Customer delivery of the issue's patches, summarized from its PATCH artifacts at read time. Absent when no patch has a destination delivery.
+    /// <p>The patch Delivery.</p>
     pub fn set_patch_delivery(mut self, input: ::std::option::Option<crate::types::IssuePatchDelivery>) -> Self {
         self.patch_delivery = input;
         self
     }
-    /// Customer delivery of the issue's patches, summarized from its PATCH artifacts at read time. Absent when no patch has a destination delivery.
+    /// <p>The patch Delivery.</p>
     pub fn get_patch_delivery(&self) -> &::std::option::Option<crate::types::IssuePatchDelivery> {
         &self.patch_delivery
     }

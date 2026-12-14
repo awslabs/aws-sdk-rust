@@ -172,9 +172,8 @@ fn parse_cached_token(cached_token_file_contents: &[u8]) -> Result<LoginToken, L
 
     let mut tokens = json_token_iter(cached_token_file_contents).peekable();
     if !matches!(tokens.next().transpose()?, Some(Token::StartObject { .. })) {
-        return Err(Error::other(
-            "expected a JSON document starting with `{`",
-            None,
+        return Err(Error::JsonError(
+            "expected a JSON document starting with `{`".into(),
         ));
     }
 
@@ -287,9 +286,8 @@ fn parse_cached_token(cached_token_file_contents: &[u8]) -> Result<LoginToken, L
                 skip_value(&mut tokens)?;
             }
             other => {
-                return Err(Error::other(
-                    format!("expected object key, found: {other:?}"),
-                    None,
+                return Err(Error::JsonError(
+                    format!("expected object key, found: {other:?}").into(),
                 ));
             }
         }
@@ -628,6 +626,31 @@ mod tests {
             "incorrect error: {:?}",
             err
         );
+    }
+
+    // A malformed cache file is a JSON error. That covers invalid JSON, a document that is not an
+    // object, and an `expiresAt` that is not a timestamp.
+    #[test]
+    fn parse_malformed_token() {
+        let invalid_expiry = br#"{
+            "accessToken": {
+                "accessKeyId": "AKID",
+                "secretAccessKey": "SECRET",
+                "sessionToken": "TOKEN",
+                "accountId": "123456789012",
+                "expiresAt": "not a timestamp"
+            },
+            "tokenType": "aws_sigv4",
+            "clientId": "client",
+            "dpopKey": "key"
+        }"#;
+        for token in [&b"{not json"[..], &b"[]"[..], &invalid_expiry[..]] {
+            let err = parse_cached_token(token).expect_err("malformed token");
+            assert!(
+                matches!(err, LoginTokenError::JsonError(_)),
+                "incorrect error: {err:?}"
+            );
+        }
     }
 
     #[tokio::test]

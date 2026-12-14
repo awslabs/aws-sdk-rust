@@ -8,7 +8,8 @@ static INSPECTIONERRORDETAILS_MEMBER_CATCH_INDEX: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Integer,
     "catchIndex",
     0,
-);
+)
+.with_sensitive();
 static INSPECTIONERRORDETAILS_MEMBER_RETRY_INDEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#InspectionErrorDetails$retryIndex",
@@ -18,7 +19,8 @@ static INSPECTIONERRORDETAILS_MEMBER_RETRY_INDEX: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::Integer,
     "retryIndex",
     1,
-);
+)
+.with_sensitive();
 static INSPECTIONERRORDETAILS_MEMBER_RETRY_BACKOFF_INTERVAL_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn#InspectionErrorDetails$retryBackoffIntervalSeconds",
@@ -28,7 +30,8 @@ static INSPECTIONERRORDETAILS_MEMBER_RETRY_BACKOFF_INTERVAL_SECONDS: ::aws_smith
     ::aws_smithy_schema::ShapeType::Integer,
     "retryBackoffIntervalSeconds",
     2,
-);
+)
+.with_sensitive();
 static INSPECTIONERRORDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#InspectionErrorDetails", "com.amazonaws.sfn", "InspectionErrorDetails"),
     ::aws_smithy_schema::ShapeType::Structure,

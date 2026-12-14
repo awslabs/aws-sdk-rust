@@ -4,13 +4,15 @@ static BUSINESSCHAIN_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     0,
-);
+)
+.with_sensitive();
 static BUSINESSCHAIN_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BusinessChain$Id", "com.amazonaws.geoplaces", "BusinessChain"),
     ::aws_smithy_schema::ShapeType::String,
     "Id",
     1,
-);
+)
+.with_sensitive();
 static BUSINESSCHAIN_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.geoplaces#BusinessChain", "com.amazonaws.geoplaces", "BusinessChain"),
     ::aws_smithy_schema::ShapeType::Structure,

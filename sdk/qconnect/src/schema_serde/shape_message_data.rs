@@ -20,7 +20,8 @@ static MESSAGEDATA_MEMBER_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::Document,
     "data",
     2,
-);
+)
+.with_sensitive();
 static MESSAGEDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.qconnect#MessageData", "com.amazonaws.qconnect", "MessageData"),
     ::aws_smithy_schema::ShapeType::Union,

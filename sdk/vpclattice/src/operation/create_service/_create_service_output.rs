@@ -19,6 +19,8 @@ pub struct CreateServiceOutput {
     pub auth_type: ::std::option::Option<crate::types::AuthType>,
     /// <p>The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.</p>
     pub idle_timeout_seconds: ::std::option::Option<i32>,
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub max_request_duration_seconds: ::std::option::Option<i32>,
     /// <p>The public DNS name of the service.</p>
     pub dns_entry: ::std::option::Option<crate::types::DnsEntry>,
     _request_id: Option<String>,
@@ -56,6 +58,10 @@ impl CreateServiceOutput {
     pub fn idle_timeout_seconds(&self) -> ::std::option::Option<i32> {
         self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn max_request_duration_seconds(&self) -> ::std::option::Option<i32> {
+        self.max_request_duration_seconds
+    }
     /// <p>The public DNS name of the service.</p>
     pub fn dns_entry(&self) -> ::std::option::Option<&crate::types::DnsEntry> {
         self.dns_entry.as_ref()
@@ -85,6 +91,7 @@ pub struct CreateServiceOutputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::ServiceStatus>,
     pub(crate) auth_type: ::std::option::Option<crate::types::AuthType>,
     pub(crate) idle_timeout_seconds: ::std::option::Option<i32>,
+    pub(crate) max_request_duration_seconds: ::std::option::Option<i32>,
     pub(crate) dns_entry: ::std::option::Option<crate::types::DnsEntry>,
     _request_id: Option<String>,
 }
@@ -201,6 +208,20 @@ impl CreateServiceOutputBuilder {
     pub fn get_idle_timeout_seconds(&self) -> &::std::option::Option<i32> {
         &self.idle_timeout_seconds
     }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn max_request_duration_seconds(mut self, input: i32) -> Self {
+        self.max_request_duration_seconds = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn set_max_request_duration_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_request_duration_seconds = input;
+        self
+    }
+    /// <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+    pub fn get_max_request_duration_seconds(&self) -> &::std::option::Option<i32> {
+        &self.max_request_duration_seconds
+    }
     /// <p>The public DNS name of the service.</p>
     pub fn dns_entry(mut self, input: crate::types::DnsEntry) -> Self {
         self.dns_entry = ::std::option::Option::Some(input);
@@ -235,6 +256,7 @@ impl CreateServiceOutputBuilder {
             status: self.status,
             auth_type: self.auth_type,
             idle_timeout_seconds: self.idle_timeout_seconds,
+            max_request_duration_seconds: self.max_request_duration_seconds,
             dns_entry: self.dns_entry,
             _request_id: self._request_id,
         }

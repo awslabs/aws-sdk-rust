@@ -28,7 +28,8 @@ static LISTCASESITEM_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "title",
     2,
-);
+)
+.with_sensitive();
 static LISTCASESITEM_MEMBER_CASE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir#ListCasesItem$caseArn",

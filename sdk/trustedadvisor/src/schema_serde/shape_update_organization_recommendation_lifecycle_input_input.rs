@@ -20,7 +20,8 @@ static UPDATEORGANIZATIONRECOMMENDATIONLIFECYCLEINPUT_MEMBER_UPDATE_REASON: ::aw
         ::aws_smithy_schema::ShapeType::String,
         "updateReason",
         1,
-    );
+    )
+    .with_sensitive();
 static UPDATEORGANIZATIONRECOMMENDATIONLIFECYCLEINPUT_MEMBER_UPDATE_REASON_CODE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

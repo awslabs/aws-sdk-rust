@@ -28,7 +28,8 @@ static APPLICATIONCONFIG_MEMBER_ABSOLUTE_APP_PATH: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "AbsoluteAppPath",
     2,
-);
+)
+.with_sensitive();
 static APPLICATIONCONFIG_MEMBER_ABSOLUTE_ICON_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ApplicationConfig$AbsoluteIconPath",
@@ -38,7 +39,8 @@ static APPLICATIONCONFIG_MEMBER_ABSOLUTE_ICON_PATH: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "AbsoluteIconPath",
     3,
-);
+)
+.with_sensitive();
 static APPLICATIONCONFIG_MEMBER_ABSOLUTE_MANIFEST_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ApplicationConfig$AbsoluteManifestPath",
@@ -48,7 +50,8 @@ static APPLICATIONCONFIG_MEMBER_ABSOLUTE_MANIFEST_PATH: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "AbsoluteManifestPath",
     4,
-);
+)
+.with_sensitive();
 static APPLICATIONCONFIG_MEMBER_WORKING_DIRECTORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ApplicationConfig$WorkingDirectory",
@@ -58,7 +61,8 @@ static APPLICATIONCONFIG_MEMBER_WORKING_DIRECTORY: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "WorkingDirectory",
     5,
-);
+)
+.with_sensitive();
 static APPLICATIONCONFIG_MEMBER_LAUNCH_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ApplicationConfig$LaunchParameters",
@@ -68,7 +72,8 @@ static APPLICATIONCONFIG_MEMBER_LAUNCH_PARAMETERS: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "LaunchParameters",
     6,
-);
+)
+.with_sensitive();
 static APPLICATIONCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ApplicationConfig",

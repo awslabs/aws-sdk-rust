@@ -8,7 +8,8 @@ static WAYPOINTOPTIMIZATIONOPTIMIZEDWAYPOINT_MEMBER_ARRIVAL_TIME: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "ArrivalTime",
     0,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONOPTIMIZEDWAYPOINT_MEMBER_CLUSTER_INDEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationOptimizedWaypoint$ClusterIndex",
@@ -28,7 +29,8 @@ static WAYPOINTOPTIMIZATIONOPTIMIZEDWAYPOINT_MEMBER_DEPARTURE_TIME: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "DepartureTime",
     2,
-);
+)
+.with_sensitive();
 static WAYPOINTOPTIMIZATIONOPTIMIZEDWAYPOINT_MEMBER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#WaypointOptimizationOptimizedWaypoint$Id",
@@ -55,6 +57,7 @@ static WAYPOINTOPTIMIZATIONOPTIMIZEDWAYPOINT_MEMBER_POSITION: ::aws_smithy_schem
     "Position",
     4,
 )
+.with_sensitive()
 .with_list_member(&WAYPOINTOPTIMIZATIONOPTIMIZEDWAYPOINT_MEMBER_POSITION_MEMBER);
 static WAYPOINTOPTIMIZATIONOPTIMIZEDWAYPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

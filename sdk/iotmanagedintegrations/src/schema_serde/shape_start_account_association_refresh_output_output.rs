@@ -9,7 +9,8 @@ static STARTACCOUNTASSOCIATIONREFRESHOUTPUT_MEMBER_O_AUTH_AUTHORIZATION_URL: ::a
         ::aws_smithy_schema::ShapeType::String,
         "OAuthAuthorizationUrl",
         0,
-    );
+    )
+    .with_sensitive();
 static STARTACCOUNTASSOCIATIONREFRESHOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations.synthetic#StartAccountAssociationRefreshOutput",

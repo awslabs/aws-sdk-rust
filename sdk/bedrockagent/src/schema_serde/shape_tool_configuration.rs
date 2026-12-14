@@ -15,6 +15,7 @@ static TOOLCONFIGURATION_MEMBER_TOOLS: ::aws_smithy_schema::Schema<'static> = ::
     "tools",
     0,
 )
+.with_sensitive()
 .with_list_member(&TOOLCONFIGURATION_MEMBER_TOOLS_MEMBER);
 static TOOLCONFIGURATION_MEMBER_TOOL_CHOICE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -25,7 +26,8 @@ static TOOLCONFIGURATION_MEMBER_TOOL_CHOICE: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Union,
     "toolChoice",
     1,
-);
+)
+.with_sensitive();
 static TOOLCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent#ToolConfiguration",

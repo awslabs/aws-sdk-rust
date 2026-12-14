@@ -38,7 +38,8 @@ static REDSHIFTDATAPARAMETERS_MEMBER_SQL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "Sql",
     3,
-);
+)
+.with_sensitive();
 static REDSHIFTDATAPARAMETERS_MEMBER_STATEMENT_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.eventbridge#RedshiftDataParameters$StatementName",
@@ -64,7 +65,8 @@ static REDSHIFTDATAPARAMETERS_MEMBER_SQLS_MEMBER: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static REDSHIFTDATAPARAMETERS_MEMBER_SQLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.eventbridge#RedshiftDataParameters$Sqls",
@@ -75,6 +77,7 @@ static REDSHIFTDATAPARAMETERS_MEMBER_SQLS: ::aws_smithy_schema::Schema<'static> 
     "Sqls",
     6,
 )
+.with_sensitive()
 .with_list_member(&REDSHIFTDATAPARAMETERS_MEMBER_SQLS_MEMBER);
 static REDSHIFTDATAPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

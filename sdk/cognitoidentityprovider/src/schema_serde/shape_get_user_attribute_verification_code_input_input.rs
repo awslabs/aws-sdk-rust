@@ -8,7 +8,8 @@ static GETUSERATTRIBUTEVERIFICATIONCODEINPUT_MEMBER_ACCESS_TOKEN: ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "AccessToken",
     0,
-);
+)
+.with_sensitive();
 static GETUSERATTRIBUTEVERIFICATIONCODEINPUT_MEMBER_ATTRIBUTE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#GetUserAttributeVerificationCodeInput$AttributeName",

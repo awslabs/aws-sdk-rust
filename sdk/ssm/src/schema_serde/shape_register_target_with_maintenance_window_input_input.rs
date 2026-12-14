@@ -46,7 +46,8 @@ static REGISTERTARGETWITHMAINTENANCEWINDOWINPUT_MEMBER_OWNER_INFORMATION: ::aws_
         ::aws_smithy_schema::ShapeType::String,
         "OwnerInformation",
         3,
-    );
+    )
+    .with_sensitive();
 static REGISTERTARGETWITHMAINTENANCEWINDOWINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#RegisterTargetWithMaintenanceWindowInput$Name",
@@ -66,7 +67,8 @@ static REGISTERTARGETWITHMAINTENANCEWINDOWINPUT_MEMBER_DESCRIPTION: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     5,
-);
+)
+.with_sensitive();
 static REGISTERTARGETWITHMAINTENANCEWINDOWINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm.synthetic#RegisterTargetWithMaintenanceWindowInput$ClientToken",

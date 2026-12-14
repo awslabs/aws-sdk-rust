@@ -39,6 +39,7 @@ static COSTOUTCOME_MEMBER_COVER_PRICES: ::aws_smithy_schema::Schema<'static> = :
     "coverPrices",
     2,
 )
+.with_sensitive()
 .with_list_member(&COSTOUTCOME_MEMBER_COVER_PRICES_MEMBER);
 static COSTOUTCOME_MEMBER_BREAK_EVEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -49,7 +50,8 @@ static COSTOUTCOME_MEMBER_BREAK_EVEN: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::Structure,
     "breakEven",
     3,
-);
+)
+.with_sensitive();
 static COSTOUTCOME_MEMBER_IMPLIED_MARGIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#CostOutcome$impliedMargin",

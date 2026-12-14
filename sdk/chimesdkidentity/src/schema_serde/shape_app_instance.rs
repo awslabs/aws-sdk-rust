@@ -18,7 +18,8 @@ static APPINSTANCE_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "Name",
     1,
-);
+)
+.with_sensitive();
 static APPINSTANCE_MEMBER_CREATED_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity#AppInstance$CreatedTimestamp",
@@ -48,7 +49,8 @@ static APPINSTANCE_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws
     ::aws_smithy_schema::ShapeType::String,
     "Metadata",
     4,
-);
+)
+.with_sensitive();
 static APPINSTANCE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkidentity#AppInstance",

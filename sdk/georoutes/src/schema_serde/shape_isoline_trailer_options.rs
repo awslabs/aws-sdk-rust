@@ -8,7 +8,8 @@ static ISOLINETRAILEROPTIONS_MEMBER_AXLE_COUNT: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::Integer,
     "AxleCount",
     0,
-);
+)
+.with_sensitive();
 static ISOLINETRAILEROPTIONS_MEMBER_TRAILER_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTrailerOptions$TrailerCount",
@@ -18,7 +19,8 @@ static ISOLINETRAILEROPTIONS_MEMBER_TRAILER_COUNT: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Integer,
     "TrailerCount",
     1,
-);
+)
+.with_sensitive();
 static ISOLINETRAILEROPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#IsolineTrailerOptions",

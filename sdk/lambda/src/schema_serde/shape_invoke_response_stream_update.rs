@@ -9,7 +9,8 @@ static INVOKERESPONSESTREAMUPDATE_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema<'s
     "Payload",
     0,
 )
-.with_event_payload();
+.with_event_payload()
+.with_sensitive();
 static INVOKERESPONSESTREAMUPDATE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#InvokeResponseStreamUpdate",

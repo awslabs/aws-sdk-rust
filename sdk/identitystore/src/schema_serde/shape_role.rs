@@ -4,13 +4,15 @@ static ROLE_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     0,
-);
+)
+.with_sensitive();
 static ROLE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Role$Type", "com.amazonaws.identitystore", "Role"),
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     1,
-);
+)
+.with_sensitive();
 static ROLE_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Role$Primary", "com.amazonaws.identitystore", "Role"),
     ::aws_smithy_schema::ShapeType::Boolean,

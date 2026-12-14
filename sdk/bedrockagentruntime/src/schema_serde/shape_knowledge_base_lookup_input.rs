@@ -8,7 +8,8 @@ static KNOWLEDGEBASELOOKUPINPUT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "text",
     0,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASELOOKUPINPUT_MEMBER_KNOWLEDGE_BASE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#KnowledgeBaseLookupInput$knowledgeBaseId",
@@ -18,7 +19,8 @@ static KNOWLEDGEBASELOOKUPINPUT_MEMBER_KNOWLEDGE_BASE_ID: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "knowledgeBaseId",
     1,
-);
+)
+.with_sensitive();
 static KNOWLEDGEBASELOOKUPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#KnowledgeBaseLookupInput",

@@ -79,6 +79,16 @@ static CREATESERVICEOUTPUT_MEMBER_IDLE_TIMEOUT_SECONDS: ::aws_smithy_schema::Sch
     "idleTimeoutSeconds",
     7,
 );
+static CREATESERVICEOUTPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.vpclattice.synthetic#CreateServiceOutput$maxRequestDurationSeconds",
+        "com.amazonaws.vpclattice.synthetic",
+        "CreateServiceOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "maxRequestDurationSeconds",
+    8,
+);
 static CREATESERVICEOUTPUT_MEMBER_DNS_ENTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.vpclattice.synthetic#CreateServiceOutput$dnsEntry",
@@ -87,7 +97,7 @@ static CREATESERVICEOUTPUT_MEMBER_DNS_ENTRY: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "dnsEntry",
-    8,
+    9,
 );
 static CREATESERVICEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -105,6 +115,7 @@ static CREATESERVICEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &CREATESERVICEOUTPUT_MEMBER_STATUS,
         &CREATESERVICEOUTPUT_MEMBER_AUTH_TYPE,
         &CREATESERVICEOUTPUT_MEMBER_IDLE_TIMEOUT_SECONDS,
+        &CREATESERVICEOUTPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS,
         &CREATESERVICEOUTPUT_MEMBER_DNS_ENTRY,
     ],
 )
@@ -146,6 +157,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.idle_timeout_seconds {
             ser.write_integer(&CREATESERVICEOUTPUT_MEMBER_IDLE_TIMEOUT_SECONDS, *val)?;
+        }
+        if let Some(ref val) = self.max_request_duration_seconds {
+            ser.write_integer(&CREATESERVICEOUTPUT_MEMBER_MAX_REQUEST_DURATION_SECONDS, *val)?;
         }
         if let Some(ref val) = self.dns_entry {
             ser.write_struct(&CREATESERVICEOUTPUT_MEMBER_DNS_ENTRY, val)?;
@@ -224,6 +238,13 @@ impl crate::operation::create_service::builders::CreateServiceOutputBuilder {
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.max_request_duration_seconds = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

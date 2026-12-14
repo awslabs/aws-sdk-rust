@@ -28,7 +28,8 @@ static PARSEDQUERYSECONDARYADDRESSCOMPONENT_MEMBER_VALUE: ::aws_smithy_schema::S
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     2,
-);
+)
+.with_sensitive();
 static PARSEDQUERYSECONDARYADDRESSCOMPONENT_MEMBER_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ParsedQuerySecondaryAddressComponent$Number",
@@ -38,7 +39,8 @@ static PARSEDQUERYSECONDARYADDRESSCOMPONENT_MEMBER_NUMBER: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "Number",
     3,
-);
+)
+.with_sensitive();
 static PARSEDQUERYSECONDARYADDRESSCOMPONENT_MEMBER_DESIGNATOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ParsedQuerySecondaryAddressComponent$Designator",
@@ -48,7 +50,8 @@ static PARSEDQUERYSECONDARYADDRESSCOMPONENT_MEMBER_DESIGNATOR: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "Designator",
     4,
-);
+)
+.with_sensitive();
 static PARSEDQUERYSECONDARYADDRESSCOMPONENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#ParsedQuerySecondaryAddressComponent",

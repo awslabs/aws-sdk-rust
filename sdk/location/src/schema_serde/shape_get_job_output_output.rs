@@ -29,7 +29,8 @@ static GETJOBOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::
     "CreatedAt",
     2,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static GETJOBOUTPUT_MEMBER_ENDED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetJobOutput$EndedAt",
@@ -40,7 +41,8 @@ static GETJOBOUTPUT_MEMBER_ENDED_AT: ::aws_smithy_schema::Schema<'static> = ::aw
     "EndedAt",
     3,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static GETJOBOUTPUT_MEMBER_ERROR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location.synthetic#GetJobOutput$Error",
@@ -131,7 +133,8 @@ static GETJOBOUTPUT_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::
     "UpdatedAt",
     12,
 )
-.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+.with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime)
+.with_sensitive();
 static GETJOBOUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.location#TagMap$key", "com.amazonaws.location", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

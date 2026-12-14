@@ -83,7 +83,8 @@ static BRANDINGCONFIGURATION_MEMBER_TERMS_OF_SERVICE: ::aws_smithy_schema::Schem
     "termsOfService",
     5,
 )
-.with_media_type("text/markdown");
+.with_media_type("text/markdown")
+.with_sensitive();
 static BRANDINGCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#BrandingConfiguration",

@@ -8,7 +8,8 @@ static SEARCHFORSUGGESTIONSRESULT_MEMBER_TEXT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Text",
     0,
-);
+)
+.with_sensitive();
 static SEARCHFORSUGGESTIONSRESULT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForSuggestionsResult$PlaceId",
@@ -18,7 +19,8 @@ static SEARCHFORSUGGESTIONSRESULT_MEMBER_PLACE_ID: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "PlaceId",
     1,
-);
+)
+.with_sensitive();
 static SEARCHFORSUGGESTIONSRESULT_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#PlaceCategoryList$member",
@@ -28,7 +30,8 @@ static SEARCHFORSUGGESTIONSRESULT_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static SEARCHFORSUGGESTIONSRESULT_MEMBER_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForSuggestionsResult$Categories",
@@ -50,7 +53,8 @@ static SEARCHFORSUGGESTIONSRESULT_MEMBER_SUPPLEMENTAL_CATEGORIES_MEMBER: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static SEARCHFORSUGGESTIONSRESULT_MEMBER_SUPPLEMENTAL_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.location#SearchForSuggestionsResult$SupplementalCategories",

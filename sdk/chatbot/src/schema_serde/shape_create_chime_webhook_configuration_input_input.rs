@@ -9,7 +9,8 @@ static CREATECHIMEWEBHOOKCONFIGURATIONINPUT_MEMBER_WEBHOOK_DESCRIPTION: ::aws_sm
         ::aws_smithy_schema::ShapeType::String,
         "WebhookDescription",
         0,
-    );
+    )
+    .with_sensitive();
 static CREATECHIMEWEBHOOKCONFIGURATIONINPUT_MEMBER_WEBHOOK_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chatbot.synthetic#CreateChimeWebhookConfigurationInput$WebhookUrl",
@@ -19,7 +20,8 @@ static CREATECHIMEWEBHOOKCONFIGURATIONINPUT_MEMBER_WEBHOOK_URL: ::aws_smithy_sch
     ::aws_smithy_schema::ShapeType::String,
     "WebhookUrl",
     1,
-);
+)
+.with_sensitive();
 static CREATECHIMEWEBHOOKCONFIGURATIONINPUT_MEMBER_SNS_TOPIC_ARNS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.chatbot#SnsTopicArnList$member", "com.amazonaws.chatbot", "SnsTopicArnList"),

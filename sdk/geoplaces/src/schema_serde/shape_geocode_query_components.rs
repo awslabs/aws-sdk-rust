@@ -8,7 +8,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_COUNTRY: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Country",
     0,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_MEMBER_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents$Region",
@@ -18,7 +19,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_REGION: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Region",
     1,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_MEMBER_SUB_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents$SubRegion",
@@ -28,7 +30,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_SUB_REGION: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "SubRegion",
     2,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_MEMBER_LOCALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents$Locality",
@@ -38,7 +41,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_LOCALITY: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "Locality",
     3,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_MEMBER_DISTRICT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents$District",
@@ -48,7 +52,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_DISTRICT: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "District",
     4,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_MEMBER_STREET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents$Street",
@@ -58,7 +63,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_STREET: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "Street",
     5,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_MEMBER_ADDRESS_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents$AddressNumber",
@@ -68,7 +74,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_ADDRESS_NUMBER: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "AddressNumber",
     6,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents$PostalCode",
@@ -78,7 +85,8 @@ static GEOCODEQUERYCOMPONENTS_MEMBER_POSTAL_CODE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "PostalCode",
     7,
-);
+)
+.with_sensitive();
 static GEOCODEQUERYCOMPONENTS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.geoplaces#GeocodeQueryComponents",

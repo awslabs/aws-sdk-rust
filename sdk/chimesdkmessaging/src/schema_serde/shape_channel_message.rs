@@ -28,7 +28,8 @@ static CHANNELMESSAGE_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "Content",
     2,
-);
+)
+.with_sensitive();
 static CHANNELMESSAGE_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#ChannelMessage$Metadata",
@@ -38,7 +39,8 @@ static CHANNELMESSAGE_MEMBER_METADATA: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::String,
     "Metadata",
     3,
-);
+)
+.with_sensitive();
 static CHANNELMESSAGE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#ChannelMessage$Type",
@@ -128,7 +130,8 @@ static CHANNELMESSAGE_MEMBER_MESSAGE_ATTRIBUTES_KEY: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "key",
     0,
-);
+)
+.with_sensitive();
 static CHANNELMESSAGE_MEMBER_MESSAGE_ATTRIBUTES_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#MessageAttributeMap$value",
@@ -172,7 +175,8 @@ static CHANNELMESSAGE_MEMBER_CONTENT_TYPE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "ContentType",
     14,
-);
+)
+.with_sensitive();
 static CHANNELMESSAGE_MEMBER_TARGET_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.chimesdkmessaging#TargetList$member",

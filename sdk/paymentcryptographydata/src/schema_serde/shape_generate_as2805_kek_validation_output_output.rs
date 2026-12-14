@@ -28,7 +28,8 @@ static GENERATEAS2805KEKVALIDATIONOUTPUT_MEMBER_RANDOM_KEY_SEND: ::aws_smithy_sc
     ::aws_smithy_schema::ShapeType::String,
     "RandomKeySend",
     2,
-);
+)
+.with_sensitive();
 static GENERATEAS2805KEKVALIDATIONOUTPUT_MEMBER_RANDOM_KEY_RECEIVE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GenerateAs2805KekValidationOutput$RandomKeyReceive",
@@ -38,7 +39,8 @@ static GENERATEAS2805KEKVALIDATIONOUTPUT_MEMBER_RANDOM_KEY_RECEIVE: ::aws_smithy
     ::aws_smithy_schema::ShapeType::String,
     "RandomKeyReceive",
     3,
-);
+)
+.with_sensitive();
 static GENERATEAS2805KEKVALIDATIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata.synthetic#GenerateAs2805KekValidationOutput",

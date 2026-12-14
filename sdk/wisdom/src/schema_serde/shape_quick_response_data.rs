@@ -152,7 +152,8 @@ static QUICKRESPONSEDATA_MEMBER_CHANNELS_MEMBER: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static QUICKRESPONSEDATA_MEMBER_CHANNELS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.wisdom#QuickResponseData$channels",

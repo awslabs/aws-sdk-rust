@@ -32,7 +32,8 @@ static UPDATEAUTOMATEDREASONINGPOLICYTESTCASEINPUT_MEMBER_GUARD_CONTENT: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "guardContent",
         2,
-    );
+    )
+    .with_sensitive();
 static UPDATEAUTOMATEDREASONINGPOLICYTESTCASEINPUT_MEMBER_QUERY_CONTENT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -43,7 +44,8 @@ static UPDATEAUTOMATEDREASONINGPOLICYTESTCASEINPUT_MEMBER_QUERY_CONTENT: ::aws_s
         ::aws_smithy_schema::ShapeType::String,
         "queryContent",
         3,
-    );
+    )
+    .with_sensitive();
 static UPDATEAUTOMATEDREASONINGPOLICYTESTCASEINPUT_MEMBER_LAST_UPDATED_AT: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(

@@ -8,7 +8,8 @@ static VISAPINVERIFICATIONVALUE_MEMBER_ENCRYPTED_PIN_BLOCK: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "EncryptedPinBlock",
     0,
-);
+)
+.with_sensitive();
 static VISAPINVERIFICATIONVALUE_MEMBER_PIN_VERIFICATION_KEY_INDEX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#VisaPinVerificationValue$PinVerificationKeyIndex",

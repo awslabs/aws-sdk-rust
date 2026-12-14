@@ -18,7 +18,8 @@ static CREATEREGISTRYINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ::aws_smithy_schema::ShapeType::String,
     "description",
     1,
-);
+)
+.with_sensitive();
 static CREATEREGISTRYINPUT_MEMBER_ENCRYPTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#CreateRegistryInput$encryptionConfiguration",
@@ -100,7 +101,8 @@ static CREATEREGISTRYINPUT_MEMBER_CUSTOM_METADATA_SCHEMA_CONFIGURATION: ::aws_sm
         ::aws_smithy_schema::ShapeType::Structure,
         "customMetadataSchemaConfiguration",
         7,
-    );
+    )
+    .with_sensitive();
 static CREATEREGISTRYINPUT_MEMBER_AUTO_DETECTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#CreateRegistryInput$autoDetectionConfiguration",
@@ -120,7 +122,8 @@ static CREATEREGISTRYINPUT_MEMBER_RECORD_VISIBILITY_CONFIGURATION: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "recordVisibilityConfiguration",
     9,
-);
+)
+.with_sensitive();
 static CREATEREGISTRYINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.agentregistrycontrol.synthetic#CreateRegistryInput",

@@ -28,7 +28,8 @@ static BILLABLEACTION_MEMBER_UNIT_COST: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Double,
     "unitCost",
     2,
-);
+)
+.with_sensitive();
 static BILLABLEACTION_MEMBER_TYPICAL_MONTHLY_USAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#BillableAction$typicalMonthlyUsage",
@@ -58,7 +59,8 @@ static BILLABLEACTION_MEMBER_MONEY_SAVED: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::Double,
     "moneySaved",
     5,
-);
+)
+.with_sensitive();
 static BILLABLEACTION_MEMBER_VALUE_PER_USE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#BillableAction$valuePerUse",
@@ -68,7 +70,8 @@ static BILLABLEACTION_MEMBER_VALUE_PER_USE: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::Double,
     "valuePerUse",
     6,
-);
+)
+.with_sensitive();
 static BILLABLEACTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appmonetization#BillableAction",

@@ -8,7 +8,8 @@ static DEVICE_MEMBER_CONNECTOR_DEVICE_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "ConnectorDeviceId",
     0,
-);
+)
+.with_sensitive();
 static DEVICE_MEMBER_CONNECTOR_DEVICE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotmanagedintegrations#Device$ConnectorDeviceName",

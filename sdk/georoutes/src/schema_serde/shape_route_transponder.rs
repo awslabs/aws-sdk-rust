@@ -8,7 +8,8 @@ static ROUTETRANSPONDER_MEMBER_SYSTEM_NAME: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "SystemName",
     0,
-);
+)
+.with_sensitive();
 static ROUTETRANSPONDER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.georoutes#RouteTransponder", "com.amazonaws.georoutes", "RouteTransponder"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -18,7 +18,8 @@ static IPACCESSSETTINGSSUMMARY_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "displayName",
     1,
-);
+)
+.with_sensitive();
 static IPACCESSSETTINGSSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#IpAccessSettingsSummary$description",
@@ -28,7 +29,8 @@ static IPACCESSSETTINGSSUMMARY_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static IPACCESSSETTINGSSUMMARY_MEMBER_CREATION_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#IpAccessSettingsSummary$creationDate",

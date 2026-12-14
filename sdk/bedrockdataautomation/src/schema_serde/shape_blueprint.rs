@@ -18,7 +18,8 @@ static BLUEPRINT_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "schema",
     1,
-);
+)
+.with_sensitive();
 static BLUEPRINT_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation#Blueprint$type",
@@ -60,7 +61,8 @@ static BLUEPRINT_MEMBER_BLUEPRINT_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "blueprintName",
     5,
-);
+)
+.with_sensitive();
 static BLUEPRINT_MEMBER_BLUEPRINT_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockdataautomation#Blueprint$blueprintVersion",

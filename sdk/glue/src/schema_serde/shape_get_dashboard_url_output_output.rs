@@ -8,7 +8,8 @@ static GETDASHBOARDURLOUTPUT_MEMBER_URL: ::aws_smithy_schema::Schema<'static> = 
     ::aws_smithy_schema::ShapeType::String,
     "Url",
     0,
-);
+)
+.with_sensitive();
 static GETDASHBOARDURLOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue.synthetic#GetDashboardUrlOutput",

@@ -18,7 +18,8 @@ static PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     1,
-);
+)
+.with_sensitive();
 static PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_TEMPLATE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#PutProfileObjectTypeOutput$TemplateId",
@@ -131,6 +132,7 @@ static PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_FIELDS: ::aws_smithy_schema::Schema<'st
     "Fields",
     10,
 )
+.with_sensitive()
 .with_map_members(
     &PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_FIELDS_KEY,
     &PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_FIELDS_VALUE,
@@ -168,6 +170,7 @@ static PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_KEYS: ::aws_smithy_schema::Schema<'stat
     "Keys",
     11,
 )
+.with_sensitive()
 .with_map_members(&PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_KEYS_KEY, &PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_KEYS_VALUE);
 static PUTPROFILEOBJECTTYPEOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

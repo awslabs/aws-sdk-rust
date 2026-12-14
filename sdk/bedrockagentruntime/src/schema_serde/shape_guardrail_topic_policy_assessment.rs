@@ -8,7 +8,8 @@ static GUARDRAILTOPICPOLICYASSESSMENT_MEMBER_TOPICS_MEMBER: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::Structure,
     "member",
     0,
-);
+)
+.with_sensitive();
 static GUARDRAILTOPICPOLICYASSESSMENT_MEMBER_TOPICS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentruntime#GuardrailTopicPolicyAssessment$topics",
@@ -19,6 +20,7 @@ static GUARDRAILTOPICPOLICYASSESSMENT_MEMBER_TOPICS: ::aws_smithy_schema::Schema
     "topics",
     0,
 )
+.with_sensitive()
 .with_list_member(&GUARDRAILTOPICPOLICYASSESSMENT_MEMBER_TOPICS_MEMBER);
 static GUARDRAILTOPICPOLICYASSESSMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

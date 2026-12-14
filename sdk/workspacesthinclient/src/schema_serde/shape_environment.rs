@@ -18,7 +18,8 @@ static ENVIRONMENT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static ENVIRONMENT_MEMBER_DESKTOP_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesthinclient#Environment$desktopArn",
@@ -38,7 +39,8 @@ static ENVIRONMENT_MEMBER_DESKTOP_ENDPOINT: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "desktopEndpoint",
     3,
-);
+)
+.with_sensitive();
 static ENVIRONMENT_MEMBER_DESKTOP_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesthinclient#Environment$desktopType",
@@ -58,7 +60,8 @@ static ENVIRONMENT_MEMBER_ACTIVATION_CODE: ::aws_smithy_schema::Schema<'static> 
     ::aws_smithy_schema::ShapeType::String,
     "activationCode",
     5,
-);
+)
+.with_sensitive();
 static ENVIRONMENT_MEMBER_REGISTERED_DEVICES_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesthinclient#Environment$registeredDevicesCount",
@@ -209,6 +212,7 @@ static ENVIRONMENT_MEMBER_DEVICE_CREATION_TAGS: ::aws_smithy_schema::Schema<'sta
     "deviceCreationTags",
     18,
 )
+.with_sensitive()
 .with_map_members(
     &ENVIRONMENT_MEMBER_DEVICE_CREATION_TAGS_KEY,
     &ENVIRONMENT_MEMBER_DEVICE_CREATION_TAGS_VALUE,

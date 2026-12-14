@@ -55,7 +55,8 @@ static MAINTENANCEWINDOWTARGET_MEMBER_OWNER_INFORMATION: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "OwnerInformation",
     4,
-);
+)
+.with_sensitive();
 static MAINTENANCEWINDOWTARGET_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm#MaintenanceWindowTarget$Name",
@@ -75,7 +76,8 @@ static MAINTENANCEWINDOWTARGET_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     6,
-);
+)
+.with_sensitive();
 static MAINTENANCEWINDOWTARGET_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssm#MaintenanceWindowTarget",

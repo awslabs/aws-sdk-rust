@@ -81,7 +81,8 @@ static CREATEGATEWAYTARGETOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "name",
     6,
-);
+)
+.with_sensitive();
 static CREATEGATEWAYTARGETOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#CreateGatewayTargetOutput$description",
@@ -91,7 +92,8 @@ static CREATEGATEWAYTARGETOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "description",
     7,
-);
+)
+.with_sensitive();
 static CREATEGATEWAYTARGETOUTPUT_MEMBER_TARGET_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#CreateGatewayTargetOutput$targetConfiguration",

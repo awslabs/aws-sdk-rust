@@ -29,7 +29,8 @@ static UPDATECONTROLINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "description",
     2,
-);
+)
+.with_sensitive();
 static UPDATECONTROLINPUT_MEMBER_TESTING_INFORMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#UpdateControlInput$testingInformation",
@@ -39,7 +40,8 @@ static UPDATECONTROLINPUT_MEMBER_TESTING_INFORMATION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "testingInformation",
     3,
-);
+)
+.with_sensitive();
 static UPDATECONTROLINPUT_MEMBER_ACTION_PLAN_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#UpdateControlInput$actionPlanTitle",
@@ -49,7 +51,8 @@ static UPDATECONTROLINPUT_MEMBER_ACTION_PLAN_TITLE: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "actionPlanTitle",
     4,
-);
+)
+.with_sensitive();
 static UPDATECONTROLINPUT_MEMBER_ACTION_PLAN_INSTRUCTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager.synthetic#UpdateControlInput$actionPlanInstructions",
@@ -59,7 +62,8 @@ static UPDATECONTROLINPUT_MEMBER_ACTION_PLAN_INSTRUCTIONS: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "actionPlanInstructions",
     5,
-);
+)
+.with_sensitive();
 static UPDATECONTROLINPUT_MEMBER_CONTROL_MAPPING_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#ControlMappingSources$member",

@@ -4,13 +4,15 @@ static EMAIL_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::String,
     "Value",
     0,
-);
+)
+.with_sensitive();
 static EMAIL_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Email$Type", "com.amazonaws.identitystore", "Email"),
     ::aws_smithy_schema::ShapeType::String,
     "Type",
     1,
-);
+)
+.with_sensitive();
 static EMAIL_MEMBER_PRIMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.identitystore#Email$Primary", "com.amazonaws.identitystore", "Email"),
     ::aws_smithy_schema::ShapeType::Boolean,

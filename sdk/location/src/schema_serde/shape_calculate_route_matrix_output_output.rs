@@ -37,6 +37,7 @@ static CALCULATEROUTEMATRIXOUTPUT_MEMBER_SNAPPED_DEPARTURE_POSITIONS_MEMBER: ::a
         "member",
         0,
     )
+    .with_sensitive()
     .with_list_member(&CALCULATEROUTEMATRIXOUTPUT_MEMBER_SNAPPED_DEPARTURE_POSITIONS_MEMBER_MEMBER);
 static CALCULATEROUTEMATRIXOUTPUT_MEMBER_SNAPPED_DEPARTURE_POSITIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -63,6 +64,7 @@ static CALCULATEROUTEMATRIXOUTPUT_MEMBER_SNAPPED_DESTINATION_POSITIONS_MEMBER: :
         "member",
         0,
     )
+    .with_sensitive()
     .with_list_member(&CALCULATEROUTEMATRIXOUTPUT_MEMBER_SNAPPED_DESTINATION_POSITIONS_MEMBER_MEMBER);
 static CALCULATEROUTEMATRIXOUTPUT_MEMBER_SNAPPED_DESTINATION_POSITIONS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(

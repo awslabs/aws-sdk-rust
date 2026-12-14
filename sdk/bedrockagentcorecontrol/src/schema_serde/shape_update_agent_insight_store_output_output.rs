@@ -58,7 +58,8 @@ static UPDATEAGENTINSIGHTSTOREOUTPUT_MEMBER_FAILURE_REASON: ::aws_smithy_schema:
     ::aws_smithy_schema::ShapeType::String,
     "failureReason",
     5,
-);
+)
+.with_sensitive();
 static UPDATEAGENTINSIGHTSTOREOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol.synthetic#UpdateAgentInsightStoreOutput",

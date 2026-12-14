@@ -29,6 +29,17 @@ static STARTBULKPUTITEMSINPUT_MEMBER_OUTPUT_S3_CONFIGURATION: ::aws_smithy_schem
     "OutputS3Configuration",
     2,
 );
+static STARTBULKPUTITEMSINPUT_MEMBER_TABLE_NAME_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
+    let mut map = ::aws_smithy_schema::TraitMap::new();
+    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+        ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
+        ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
+            "name".to_string(),
+            ::aws_smithy_types::Document::String("ResourceArn".to_string()),
+        )])),
+    )));
+    map
+});
 static STARTBULKPUTITEMSINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dynamodb.synthetic#StartBulkPutItemsInput$TableName",
@@ -38,7 +49,8 @@ static STARTBULKPUTITEMSINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'st
     ::aws_smithy_schema::ShapeType::String,
     "TableName",
     3,
-);
+)
+.with_traits(&STARTBULKPUTITEMSINPUT_MEMBER_TABLE_NAME_TRAITS);
 static STARTBULKPUTITEMSINPUT_MEMBER_MAX_WRITE_REQUEST_UNITS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dynamodb.synthetic#StartBulkPutItemsInput$MaxWriteRequestUnits",

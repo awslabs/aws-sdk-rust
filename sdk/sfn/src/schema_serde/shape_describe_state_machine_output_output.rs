@@ -38,7 +38,8 @@ static DESCRIBESTATEMACHINEOUTPUT_MEMBER_DEFINITION: ::aws_smithy_schema::Schema
     ::aws_smithy_schema::ShapeType::String,
     "definition",
     3,
-);
+)
+.with_sensitive();
 static DESCRIBESTATEMACHINEOUTPUT_MEMBER_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#DescribeStateMachineOutput$roleArn",
@@ -118,7 +119,8 @@ static DESCRIBESTATEMACHINEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::String,
     "description",
     11,
-);
+)
+.with_sensitive();
 static DESCRIBESTATEMACHINEOUTPUT_MEMBER_ENCRYPTION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sfn.synthetic#DescribeStateMachineOutput$encryptionConfiguration",
@@ -135,7 +137,8 @@ static DESCRIBESTATEMACHINEOUTPUT_MEMBER_VARIABLE_REFERENCES_VALUE_MEMBER: ::aws
         ::aws_smithy_schema::ShapeType::String,
         "member",
         0,
-    );
+    )
+    .with_sensitive();
 static DESCRIBESTATEMACHINEOUTPUT_MEMBER_VARIABLE_REFERENCES_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sfn#VariableReferences$key", "com.amazonaws.sfn", "VariableReferences"),
     ::aws_smithy_schema::ShapeType::String,
@@ -159,6 +162,7 @@ static DESCRIBESTATEMACHINEOUTPUT_MEMBER_VARIABLE_REFERENCES: ::aws_smithy_schem
     "variableReferences",
     13,
 )
+.with_sensitive()
 .with_map_members(
     &DESCRIBESTATEMACHINEOUTPUT_MEMBER_VARIABLE_REFERENCES_KEY,
     &DESCRIBESTATEMACHINEOUTPUT_MEMBER_VARIABLE_REFERENCES_VALUE,

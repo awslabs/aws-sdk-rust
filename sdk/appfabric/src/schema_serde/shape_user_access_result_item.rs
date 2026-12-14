@@ -58,7 +58,8 @@ static USERACCESSRESULTITEM_MEMBER_EMAIL: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "email",
     5,
-);
+)
+.with_sensitive();
 static USERACCESSRESULTITEM_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appfabric#UserAccessResultItem$userId",
@@ -68,7 +69,8 @@ static USERACCESSRESULTITEM_MEMBER_USER_ID: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "userId",
     6,
-);
+)
+.with_sensitive();
 static USERACCESSRESULTITEM_MEMBER_USER_FULL_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appfabric#UserAccessResultItem$userFullName",
@@ -78,7 +80,8 @@ static USERACCESSRESULTITEM_MEMBER_USER_FULL_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "userFullName",
     7,
-);
+)
+.with_sensitive();
 static USERACCESSRESULTITEM_MEMBER_USER_FIRST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appfabric#UserAccessResultItem$userFirstName",
@@ -88,7 +91,8 @@ static USERACCESSRESULTITEM_MEMBER_USER_FIRST_NAME: ::aws_smithy_schema::Schema<
     ::aws_smithy_schema::ShapeType::String,
     "userFirstName",
     8,
-);
+)
+.with_sensitive();
 static USERACCESSRESULTITEM_MEMBER_USER_LAST_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appfabric#UserAccessResultItem$userLastName",
@@ -98,7 +102,8 @@ static USERACCESSRESULTITEM_MEMBER_USER_LAST_NAME: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "userLastName",
     9,
-);
+)
+.with_sensitive();
 static USERACCESSRESULTITEM_MEMBER_USER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appfabric#UserAccessResultItem$userStatus",

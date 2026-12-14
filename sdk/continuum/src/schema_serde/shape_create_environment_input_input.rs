@@ -19,6 +19,29 @@ static CREATEENVIRONMENTINPUT_MEMBER_CONFIGURATION: ::aws_smithy_schema::Schema<
     "configuration",
     1,
 );
+static CREATEENVIRONMENTINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$key", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static CREATEENVIRONMENTINPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#TagMap$value", "com.amazonaws.continuum", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static CREATEENVIRONMENTINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum.synthetic#CreateEnvironmentInput$tags",
+        "com.amazonaws.continuum.synthetic",
+        "CreateEnvironmentInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "tags",
+    2,
+)
+.with_map_members(&CREATEENVIRONMENTINPUT_MEMBER_TAGS_KEY, &CREATEENVIRONMENTINPUT_MEMBER_TAGS_VALUE);
 static CREATEENVIRONMENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum.synthetic#CreateEnvironmentInput",
@@ -26,7 +49,11 @@ static CREATEENVIRONMENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         "CreateEnvironmentInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&CREATEENVIRONMENTINPUT_MEMBER_NAME, &CREATEENVIRONMENTINPUT_MEMBER_CONFIGURATION],
+    &[
+        &CREATEENVIRONMENTINPUT_MEMBER_NAME,
+        &CREATEENVIRONMENTINPUT_MEMBER_CONFIGURATION,
+        &CREATEENVIRONMENTINPUT_MEMBER_TAGS,
+    ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/environments", Some(201)))
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -50,6 +77,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.configuration {
             ser.write_struct(&CREATEENVIRONMENTINPUT_MEMBER_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.tags {
+            ser.write_map(
+                &CREATEENVIRONMENTINPUT_MEMBER_TAGS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -80,6 +119,13 @@ impl crate::operation::create_environment::builders::CreateEnvironmentInputBuild
                         deser.read_null()?;
                     } else {
                         self.configuration = Some(crate::types::CreateEnvironmentConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
                 _ => {}

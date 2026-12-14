@@ -30,7 +30,8 @@ static CREATEDOMAINLAYOUTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::String,
     "Description",
     2,
-);
+)
+.with_sensitive();
 static CREATEDOMAINLAYOUTINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.customerprofiles.synthetic#CreateDomainLayoutInput$DisplayName",
@@ -70,7 +71,8 @@ static CREATEDOMAINLAYOUTINPUT_MEMBER_LAYOUT: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::String,
     "Layout",
     6,
-);
+)
+.with_sensitive();
 static CREATEDOMAINLAYOUTINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.customerprofiles#TagMap$key", "com.amazonaws.customerprofiles", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,

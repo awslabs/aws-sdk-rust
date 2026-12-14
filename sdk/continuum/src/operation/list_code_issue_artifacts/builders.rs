@@ -22,7 +22,7 @@ impl crate::operation::list_code_issue_artifacts::builders::ListCodeIssueArtifac
 }
 /// Fluent builder constructing a request to `ListCodeIssueArtifacts`.
 ///
-/// Lists the artifacts attached to an issue in descending artifactId order. Content is returned by GetCodeIssueArtifact.
+/// <p>Lists the artifacts attached to an issue in descending artifactId order. Content is returned by GetCodeIssueArtifact.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListCodeIssueArtifactsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -115,45 +115,45 @@ impl ListCodeIssueArtifactsFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_code_issue_artifacts::paginator::ListCodeIssueArtifactsPaginator {
         crate::operation::list_code_issue_artifacts::paginator::ListCodeIssueArtifactsPaginator::new(self.handle, self.inner)
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn environment_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.environment_id(input.into());
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn set_environment_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_environment_id(input);
         self
     }
-    /// The environment that owns the issue.
+    /// <p>The identifier of the environment.</p>
     pub fn get_environment_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_environment_id()
     }
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     pub fn issue_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.issue_id(input.into());
         self
     }
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     pub fn set_issue_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_issue_id(input);
         self
     }
-    /// The issue whose artifacts to list.
+    /// <p>The identifier of the issue.</p>
     pub fn get_issue_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_issue_id()
     }
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub fn artifact_type(mut self, input: crate::types::IssueArtifactType) -> Self {
         self.inner = self.inner.artifact_type(input);
         self
     }
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub fn set_artifact_type(mut self, input: ::std::option::Option<crate::types::IssueArtifactType>) -> Self {
         self.inner = self.inner.set_artifact_type(input);
         self
     }
-    /// Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+    /// <p>The artifact Type.</p>
     pub fn get_artifact_type(&self) -> &::std::option::Option<crate::types::IssueArtifactType> {
         self.inner.get_artifact_type()
     }

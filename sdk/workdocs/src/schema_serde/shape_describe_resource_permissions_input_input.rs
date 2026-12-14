@@ -9,7 +9,8 @@ static DESCRIBERESOURCEPERMISSIONSINPUT_MEMBER_AUTHENTICATION_TOKEN: ::aws_smith
     "AuthenticationToken",
     0,
 )
-.with_http_header("Authentication");
+.with_http_header("Authentication")
+.with_sensitive();
 static DESCRIBERESOURCEPERMISSIONSINPUT_MEMBER_RESOURCE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workdocs.synthetic#DescribeResourcePermissionsInput$ResourceId",

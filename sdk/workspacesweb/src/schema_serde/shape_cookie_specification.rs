@@ -8,7 +8,8 @@ static COOKIESPECIFICATION_MEMBER_DOMAIN: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "domain",
     0,
-);
+)
+.with_sensitive();
 static COOKIESPECIFICATION_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#CookieSpecification$name",
@@ -18,7 +19,8 @@ static COOKIESPECIFICATION_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static COOKIESPECIFICATION_MEMBER_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#CookieSpecification$path",
@@ -28,7 +30,8 @@ static COOKIESPECIFICATION_MEMBER_PATH: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::String,
     "path",
     2,
-);
+)
+.with_sensitive();
 static COOKIESPECIFICATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.workspacesweb#CookieSpecification",

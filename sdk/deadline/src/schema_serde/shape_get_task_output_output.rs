@@ -124,7 +124,8 @@ static GETTASKOUTPUT_MEMBER_PARAMETERS_VALUE: ::aws_smithy_schema::Schema<'stati
     ::aws_smithy_schema::ShapeType::Union,
     "value",
     1,
-);
+)
+.with_sensitive();
 static GETTASKOUTPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.deadline.synthetic#GetTaskOutput$parameters",
@@ -135,6 +136,7 @@ static GETTASKOUTPUT_MEMBER_PARAMETERS: ::aws_smithy_schema::Schema<'static> = :
     "parameters",
     11,
 )
+.with_sensitive()
 .with_map_members(&GETTASKOUTPUT_MEMBER_PARAMETERS_KEY, &GETTASKOUTPUT_MEMBER_PARAMETERS_VALUE);
 static GETTASKOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

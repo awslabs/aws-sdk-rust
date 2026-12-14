@@ -287,6 +287,8 @@ pub use crate::types::_mlflow_config::MlflowConfigBuilder;
 
 pub use crate::types::_model_package_config::ModelPackageConfigBuilder;
 
+pub use crate::types::_detailed_observability_config::DetailedObservabilityConfigBuilder;
+
 pub use crate::types::_lora_config::LoraConfigBuilder;
 
 pub use crate::types::_training_session_model_config::TrainingSessionModelConfigBuilder;
@@ -764,6 +766,14 @@ pub use crate::types::_instance_placement_config::InstancePlacementConfigBuilder
 pub use crate::types::_debug_rule_configuration::DebugRuleConfigurationBuilder;
 
 pub use crate::types::_profiler_rule_configuration::ProfilerRuleConfigurationBuilder;
+
+pub use crate::types::_dcgm_metrics::DcgmMetricsBuilder;
+
+pub use crate::types::_host_metrics::HostMetricsBuilder;
+
+pub use crate::types::_nccl_metrics::NcclMetricsBuilder;
+
+pub use crate::types::_network_metrics::NetworkMetricsBuilder;
 
 pub use crate::types::_training_session_s3_location::TrainingSessionS3LocationBuilder;
 

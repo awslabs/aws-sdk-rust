@@ -18,7 +18,8 @@ static IMPORTCERTIFICATEINPUT_MEMBER_CERTIFICATE: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "Certificate",
     1,
-);
+)
+.with_sensitive();
 static IMPORTCERTIFICATEINPUT_MEMBER_CERTIFICATE_CHAIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#ImportCertificateInput$CertificateChain",
@@ -28,7 +29,8 @@ static IMPORTCERTIFICATEINPUT_MEMBER_CERTIFICATE_CHAIN: ::aws_smithy_schema::Sch
     ::aws_smithy_schema::ShapeType::String,
     "CertificateChain",
     2,
-);
+)
+.with_sensitive();
 static IMPORTCERTIFICATEINPUT_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#ImportCertificateInput$PrivateKey",
@@ -38,7 +40,8 @@ static IMPORTCERTIFICATEINPUT_MEMBER_PRIVATE_KEY: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "PrivateKey",
     3,
-);
+)
+.with_sensitive();
 static IMPORTCERTIFICATEINPUT_MEMBER_ACTIVE_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.transfer.synthetic#ImportCertificateInput$ActiveDate",

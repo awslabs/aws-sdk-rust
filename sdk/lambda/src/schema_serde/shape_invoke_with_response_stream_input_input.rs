@@ -53,7 +53,8 @@ static INVOKEWITHRESPONSESTREAMINPUT_MEMBER_PAYLOAD: ::aws_smithy_schema::Schema
     "Payload",
     4,
 )
-.with_http_payload();
+.with_http_payload()
+.with_sensitive();
 static INVOKEWITHRESPONSESTREAMINPUT_MEMBER_TENANT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#InvokeWithResponseStreamInput$TenantId",

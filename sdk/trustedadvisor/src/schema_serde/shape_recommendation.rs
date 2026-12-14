@@ -222,7 +222,8 @@ static RECOMMENDATION_MEMBER_UPDATE_REASON: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeType::String,
     "updateReason",
     19,
-);
+)
+.with_sensitive();
 static RECOMMENDATION_MEMBER_UPDATE_REASON_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.trustedadvisor#Recommendation$updateReasonCode",

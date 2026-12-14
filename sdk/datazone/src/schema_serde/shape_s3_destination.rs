@@ -4,7 +4,8 @@ static S3DESTINATION_MEMBER_URI: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     ::aws_smithy_schema::ShapeType::String,
     "uri",
     0,
-);
+)
+.with_sensitive();
 static S3DESTINATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#S3Destination", "com.amazonaws.datazone", "S3Destination"),
     ::aws_smithy_schema::ShapeType::Structure,

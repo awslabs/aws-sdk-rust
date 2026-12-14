@@ -43,6 +43,10 @@ pub use crate::types::_dukpt_derivation_attributes::DukptDerivationAttributes;
 
 pub use crate::types::_as2805_pek_derivation_attributes::As2805PekDerivationAttributes;
 
+pub use crate::types::_incoming_zka_pek_derivation_attributes::IncomingZkaPekDerivationAttributes;
+
+pub use crate::types::_outgoing_zka_pek_derivation_attributes::OutgoingZkaPekDerivationAttributes;
+
 pub use crate::types::_cryptogram_auth_response::CryptogramAuthResponse;
 
 pub use crate::types::_verification_failed_reason::VerificationFailedReason;
@@ -60,6 +64,10 @@ pub use crate::types::_asymmetric_encryption_attributes::AsymmetricEncryptionAtt
 pub use crate::types::_dukpt_encryption_attributes::DukptEncryptionAttributes;
 
 pub use crate::types::_emv_encryption_attributes::EmvEncryptionAttributes;
+
+pub use crate::types::_zka_encrypt_attributes::ZkaEncryptAttributes;
+
+pub use crate::types::_zka_decrypt_attributes::ZkaDecryptAttributes;
 
 pub use crate::types::_wrapped_key_material::WrappedKeyMaterial;
 
@@ -100,6 +108,10 @@ pub use crate::types::_mac_algorithm::MacAlgorithm;
 pub use crate::types::_mac_algorithm_emv::MacAlgorithmEmv;
 
 pub use crate::types::_mac_algorithm_dukpt::MacAlgorithmDukpt;
+
+pub use crate::types::_mac_algorithm_zka_generate::MacAlgorithmZkaGenerate;
+
+pub use crate::types::_mac_algorithm_zka_verify::MacAlgorithmZkaVerify;
 
 pub use crate::types::_emv_common_attributes::EmvCommonAttributes;
 
@@ -159,6 +171,8 @@ pub use crate::types::_emv_major_key_derivation_mode::EmvMajorKeyDerivationMode;
 
 pub use crate::types::_emv_encryption_mode::EmvEncryptionMode;
 
+pub use crate::types::_zka_encryption_mode::ZkaEncryptionMode;
+
 pub use crate::types::_ecdh_derivation_attributes::EcdhDerivationAttributes;
 
 pub use crate::types::_symmetric_key_algorithm::SymmetricKeyAlgorithm;
@@ -168,6 +182,8 @@ pub use crate::types::_random_key_max_length::RandomKeyMaxLength;
 pub use crate::types::_session_key_derivation_mode::SessionKeyDerivationMode;
 
 pub use crate::types::_session_key_derivation_value::SessionKeyDerivationValue;
+
+pub use crate::types::_zka_mac_algorithm::ZkaMacAlgorithm;
 
 pub use crate::types::_pin_block_padding_type::PinBlockPaddingType;
 
@@ -263,6 +279,8 @@ mod _incoming_diffie_hellman_tr31_key_block;
 
 mod _incoming_key_material;
 
+mod _incoming_zka_pek_derivation_attributes;
+
 mod _kek_validation_request;
 
 mod _kek_validation_response;
@@ -279,6 +297,10 @@ mod _mac_algorithm_dukpt;
 
 mod _mac_algorithm_emv;
 
+mod _mac_algorithm_zka_generate;
+
+mod _mac_algorithm_zka_verify;
+
 mod _mac_attributes;
 
 mod _major_key_derivation_mode;
@@ -288,6 +310,8 @@ mod _master_card_attributes;
 mod _outgoing_key_material;
 
 mod _outgoing_tr31_key_block;
+
+mod _outgoing_zka_pek_derivation_attributes;
 
 mod _padding_type;
 
@@ -362,6 +386,14 @@ mod _wrapped_key_material;
 mod _wrapped_key_material_format;
 
 mod _wrapped_working_key;
+
+mod _zka_decrypt_attributes;
+
+mod _zka_encrypt_attributes;
+
+mod _zka_encryption_mode;
+
+mod _zka_mac_algorithm;
 
 /// Builders
 pub mod builders;

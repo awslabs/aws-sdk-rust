@@ -8,7 +8,8 @@ static PIPETARGETKINESISSTREAMPARAMETERS_MEMBER_PARTITION_KEY: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "PartitionKey",
     0,
-);
+)
+.with_sensitive();
 static PIPETARGETKINESISSTREAMPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.pipes#PipeTargetKinesisStreamParameters",

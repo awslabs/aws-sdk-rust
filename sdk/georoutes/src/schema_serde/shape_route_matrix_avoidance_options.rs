@@ -29,7 +29,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_CAR_SHUTTLE_TRAINS: ::aws_smithy_schem
     ::aws_smithy_schema::ShapeType::Boolean,
     "CarShuttleTrains",
     1,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_CONTROLLED_ACCESS_HIGHWAYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceOptions$ControlledAccessHighways",
@@ -39,7 +40,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_CONTROLLED_ACCESS_HIGHWAYS: ::aws_smit
     ::aws_smithy_schema::ShapeType::Boolean,
     "ControlledAccessHighways",
     2,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_DIRT_ROADS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceOptions$DirtRoads",
@@ -49,7 +51,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_DIRT_ROADS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Boolean,
     "DirtRoads",
     3,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_FERRIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceOptions$Ferries",
@@ -59,7 +62,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_FERRIES: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Boolean,
     "Ferries",
     4,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TOLL_ROADS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceOptions$TollRoads",
@@ -69,7 +73,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TOLL_ROADS: ::aws_smithy_schema::Schem
     ::aws_smithy_schema::ShapeType::Boolean,
     "TollRoads",
     5,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TOLL_TRANSPONDERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceOptions$TollTransponders",
@@ -79,7 +84,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TOLL_TRANSPONDERS: ::aws_smithy_schema
     ::aws_smithy_schema::ShapeType::Boolean,
     "TollTransponders",
     6,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TRUCK_ROAD_TYPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#TruckRoadTypeList$member",
@@ -89,7 +95,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TRUCK_ROAD_TYPES_MEMBER: ::aws_smithy_
     ::aws_smithy_schema::ShapeType::String,
     "member",
     0,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TRUCK_ROAD_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceOptions$TruckRoadTypes",
@@ -110,7 +117,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_TUNNELS: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Boolean,
     "Tunnels",
     8,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_U_TURNS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceOptions$UTurns",
@@ -120,7 +128,8 @@ static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_U_TURNS: ::aws_smithy_schema::Schema<'
     ::aws_smithy_schema::ShapeType::Boolean,
     "UTurns",
     9,
-);
+)
+.with_sensitive();
 static ROUTEMATRIXAVOIDANCEOPTIONS_MEMBER_ZONE_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.georoutes#RouteMatrixAvoidanceZoneCategoryList$member",

@@ -18,7 +18,8 @@ static SELFSERVICECONVERSATIONHISTORY_MEMBER_INPUT_TRANSCRIPT: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::String,
     "inputTranscript",
     1,
-);
+)
+.with_sensitive();
 static SELFSERVICECONVERSATIONHISTORY_MEMBER_BOT_RESPONSE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#SelfServiceConversationHistory$botResponse",
@@ -28,7 +29,8 @@ static SELFSERVICECONVERSATIONHISTORY_MEMBER_BOT_RESPONSE: ::aws_smithy_schema::
     ::aws_smithy_schema::ShapeType::String,
     "botResponse",
     2,
-);
+)
+.with_sensitive();
 static SELFSERVICECONVERSATIONHISTORY_MEMBER_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.qconnect#SelfServiceConversationHistory$timestamp",

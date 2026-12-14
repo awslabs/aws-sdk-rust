@@ -18,7 +18,8 @@ static GETFORMTYPEOUTPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeType::String,
     "name",
     1,
-);
+)
+.with_sensitive();
 static GETFORMTYPEOUTPUT_MEMBER_REVISION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetFormTypeOutput$revision",
@@ -38,7 +39,8 @@ static GETFORMTYPEOUTPUT_MEMBER_MODEL: ::aws_smithy_schema::Schema<'static> = ::
     ::aws_smithy_schema::ShapeType::Union,
     "model",
     3,
-);
+)
+.with_sensitive();
 static GETFORMTYPEOUTPUT_MEMBER_OWNING_PROJECT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#GetFormTypeOutput$owningProjectId",
@@ -108,7 +110,8 @@ static GETFORMTYPEOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::String,
     "description",
     10,
-);
+)
+.with_sensitive();
 static GETFORMTYPEOUTPUT_MEMBER_IMPORTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.datazone#ImportList$member", "com.amazonaws.datazone", "ImportList"),
     ::aws_smithy_schema::ShapeType::Structure,

@@ -14,7 +14,8 @@ static SETTINGS_MEMBER_SNS_TOPIC: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeType::String,
     "snsTopic",
     1,
-);
+)
+.with_sensitive();
 static SETTINGS_MEMBER_DEFAULT_ASSESSMENT_REPORTS_DESTINATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.auditmanager#Settings$defaultAssessmentReportsDestination",
@@ -24,7 +25,8 @@ static SETTINGS_MEMBER_DEFAULT_ASSESSMENT_REPORTS_DESTINATION: ::aws_smithy_sche
     ::aws_smithy_schema::ShapeType::Structure,
     "defaultAssessmentReportsDestination",
     2,
-);
+)
+.with_sensitive();
 static SETTINGS_MEMBER_DEFAULT_PROCESS_OWNERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#Roles$member", "com.amazonaws.auditmanager", "Roles"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -41,6 +43,7 @@ static SETTINGS_MEMBER_DEFAULT_PROCESS_OWNERS: ::aws_smithy_schema::Schema<'stat
     "defaultProcessOwners",
     3,
 )
+.with_sensitive()
 .with_list_member(&SETTINGS_MEMBER_DEFAULT_PROCESS_OWNERS_MEMBER);
 static SETTINGS_MEMBER_KMS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.auditmanager#Settings$kmsKey", "com.amazonaws.auditmanager", "Settings"),
