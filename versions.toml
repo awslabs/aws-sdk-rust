@@ -1,7 +1,7 @@
 smithy_rs_revision = '96ea2797103bb9538d20b0bec9cf688c5dddbf64'
 
 [manual_interventions]
-crates_to_remove = []
+crates_to_remove = ["aws-sdk-proton", "aws-sdk-lookoutequipment"]
 [crates.aws-config]
 category = 'AwsRuntime'
 version = '1.15.0'
