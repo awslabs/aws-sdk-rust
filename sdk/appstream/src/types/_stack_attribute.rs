@@ -19,6 +19,7 @@
 ///     StackAttribute::EmbedHostDomains => { /* ... */ },
 ///     StackAttribute::FeedbackUrl => { /* ... */ },
 ///     StackAttribute::IamRoleArn => { /* ... */ },
+///     StackAttribute::NetworkOptimizerConfiguration => { /* ... */ },
 ///     StackAttribute::RedirectUrl => { /* ... */ },
 ///     StackAttribute::StorageConnectors => { /* ... */ },
 ///     StackAttribute::StorageConnectorAuthentication => { /* ... */ },
@@ -101,6 +102,9 @@
 /// <li>
 /// <p>WEB_AUTHN_REDIRECTION</p>
 /// </li>
+/// <li>
+/// <p>NETWORK_OPTIMIZER_CONFIGURATION</p>
+/// </li>
 /// </ul>
 #[non_exhaustive]
 #[derive(
@@ -121,6 +125,8 @@ pub enum StackAttribute {
     FeedbackUrl,
     #[allow(missing_docs)] // documentation missing in model
     IamRoleArn,
+    #[allow(missing_docs)] // documentation missing in model
+    NetworkOptimizerConfiguration,
     #[allow(missing_docs)] // documentation missing in model
     RedirectUrl,
     #[allow(missing_docs)] // documentation missing in model
@@ -155,6 +161,7 @@ impl ::std::convert::From<&str> for StackAttribute {
             "EMBED_HOST_DOMAINS" => StackAttribute::EmbedHostDomains,
             "FEEDBACK_URL" => StackAttribute::FeedbackUrl,
             "IAM_ROLE_ARN" => StackAttribute::IamRoleArn,
+            "NETWORK_OPTIMIZER_CONFIGURATION" => StackAttribute::NetworkOptimizerConfiguration,
             "REDIRECT_URL" => StackAttribute::RedirectUrl,
             "STORAGE_CONNECTORS" => StackAttribute::StorageConnectors,
             "STORAGE_CONNECTOR_AUTHENTICATION" => StackAttribute::StorageConnectorAuthentication,
@@ -187,6 +194,7 @@ impl StackAttribute {
             StackAttribute::EmbedHostDomains => "EMBED_HOST_DOMAINS",
             StackAttribute::FeedbackUrl => "FEEDBACK_URL",
             StackAttribute::IamRoleArn => "IAM_ROLE_ARN",
+            StackAttribute::NetworkOptimizerConfiguration => "NETWORK_OPTIMIZER_CONFIGURATION",
             StackAttribute::RedirectUrl => "REDIRECT_URL",
             StackAttribute::StorageConnectors => "STORAGE_CONNECTORS",
             StackAttribute::StorageConnectorAuthentication => "STORAGE_CONNECTOR_AUTHENTICATION",
@@ -210,6 +218,7 @@ impl StackAttribute {
             "EMBED_HOST_DOMAINS",
             "FEEDBACK_URL",
             "IAM_ROLE_ARN",
+            "NETWORK_OPTIMIZER_CONFIGURATION",
             "REDIRECT_URL",
             "STORAGE_CONNECTORS",
             "STORAGE_CONNECTOR_AUTHENTICATION",
@@ -250,6 +259,7 @@ impl ::std::fmt::Display for StackAttribute {
             StackAttribute::EmbedHostDomains => write!(f, "EMBED_HOST_DOMAINS"),
             StackAttribute::FeedbackUrl => write!(f, "FEEDBACK_URL"),
             StackAttribute::IamRoleArn => write!(f, "IAM_ROLE_ARN"),
+            StackAttribute::NetworkOptimizerConfiguration => write!(f, "NETWORK_OPTIMIZER_CONFIGURATION"),
             StackAttribute::RedirectUrl => write!(f, "REDIRECT_URL"),
             StackAttribute::StorageConnectors => write!(f, "STORAGE_CONNECTORS"),
             StackAttribute::StorageConnectorAuthentication => write!(f, "STORAGE_CONNECTOR_AUTHENTICATION"),

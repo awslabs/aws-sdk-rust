@@ -13,7 +13,9 @@
 /// # let termtype = unimplemented!();
 /// match termtype {
 ///     TermType::ByolPricingTerm => { /* ... */ },
+///     TermType::CommitmentTerm => { /* ... */ },
 ///     TermType::ConfigurableUpfrontPricingTerm => { /* ... */ },
+///     TermType::DiscountPricingTerm => { /* ... */ },
 ///     TermType::FixedUpfrontPricingTerm => { /* ... */ },
 ///     TermType::FreeTrialPricingTerm => { /* ... */ },
 ///     TermType::LegalTerm => { /* ... */ },
@@ -56,7 +58,11 @@ pub enum TermType {
     #[allow(missing_docs)] // documentation missing in model
     ByolPricingTerm,
     #[allow(missing_docs)] // documentation missing in model
+    CommitmentTerm,
+    #[allow(missing_docs)] // documentation missing in model
     ConfigurableUpfrontPricingTerm,
+    #[allow(missing_docs)] // documentation missing in model
+    DiscountPricingTerm,
     #[allow(missing_docs)] // documentation missing in model
     FixedUpfrontPricingTerm,
     #[allow(missing_docs)] // documentation missing in model
@@ -87,7 +93,9 @@ impl ::std::convert::From<&str> for TermType {
     fn from(s: &str) -> Self {
         match s {
             "ByolPricingTerm" => TermType::ByolPricingTerm,
+            "CommitmentTerm" => TermType::CommitmentTerm,
             "ConfigurableUpfrontPricingTerm" => TermType::ConfigurableUpfrontPricingTerm,
+            "DiscountPricingTerm" => TermType::DiscountPricingTerm,
             "FixedUpfrontPricingTerm" => TermType::FixedUpfrontPricingTerm,
             "FreeTrialPricingTerm" => TermType::FreeTrialPricingTerm,
             "LegalTerm" => TermType::LegalTerm,
@@ -115,7 +123,9 @@ impl TermType {
     pub fn as_str(&self) -> &str {
         match self {
             TermType::ByolPricingTerm => "ByolPricingTerm",
+            TermType::CommitmentTerm => "CommitmentTerm",
             TermType::ConfigurableUpfrontPricingTerm => "ConfigurableUpfrontPricingTerm",
+            TermType::DiscountPricingTerm => "DiscountPricingTerm",
             TermType::FixedUpfrontPricingTerm => "FixedUpfrontPricingTerm",
             TermType::FreeTrialPricingTerm => "FreeTrialPricingTerm",
             TermType::LegalTerm => "LegalTerm",
@@ -134,7 +144,9 @@ impl TermType {
     pub const fn values() -> &'static [&'static str] {
         &[
             "ByolPricingTerm",
+            "CommitmentTerm",
             "ConfigurableUpfrontPricingTerm",
+            "DiscountPricingTerm",
             "FixedUpfrontPricingTerm",
             "FreeTrialPricingTerm",
             "LegalTerm",
@@ -170,7 +182,9 @@ impl ::std::fmt::Display for TermType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             TermType::ByolPricingTerm => write!(f, "ByolPricingTerm"),
+            TermType::CommitmentTerm => write!(f, "CommitmentTerm"),
             TermType::ConfigurableUpfrontPricingTerm => write!(f, "ConfigurableUpfrontPricingTerm"),
+            TermType::DiscountPricingTerm => write!(f, "DiscountPricingTerm"),
             TermType::FixedUpfrontPricingTerm => write!(f, "FixedUpfrontPricingTerm"),
             TermType::FreeTrialPricingTerm => write!(f, "FreeTrialPricingTerm"),
             TermType::LegalTerm => write!(f, "LegalTerm"),

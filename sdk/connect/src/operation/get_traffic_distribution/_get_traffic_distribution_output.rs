@@ -13,6 +13,8 @@ pub struct GetTrafficDistributionOutput {
     pub sign_in_config: ::std::option::Option<crate::types::SignInConfig>,
     /// <p>The distribution of agents between the instance and its replica(s).</p>
     pub agent_config: ::std::option::Option<crate::types::AgentConfig>,
+    /// <p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>
+    pub channels_config: ::std::option::Option<crate::types::ChannelsConfig>,
     /// <p>The timestamp of the most recent failover for the traffic distribution group. This value is updated each time <code>UpdateTrafficDistribution</code> is called to change the traffic distribution.</p>
     pub last_failover_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
@@ -37,6 +39,10 @@ impl GetTrafficDistributionOutput {
     /// <p>The distribution of agents between the instance and its replica(s).</p>
     pub fn agent_config(&self) -> ::std::option::Option<&crate::types::AgentConfig> {
         self.agent_config.as_ref()
+    }
+    /// <p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>
+    pub fn channels_config(&self) -> ::std::option::Option<&crate::types::ChannelsConfig> {
+        self.channels_config.as_ref()
     }
     /// <p>The timestamp of the most recent failover for the traffic distribution group. This value is updated each time <code>UpdateTrafficDistribution</code> is called to change the traffic distribution.</p>
     pub fn last_failover_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
@@ -64,6 +70,7 @@ pub struct GetTrafficDistributionOutputBuilder {
     pub(crate) arn: ::std::option::Option<::std::string::String>,
     pub(crate) sign_in_config: ::std::option::Option<crate::types::SignInConfig>,
     pub(crate) agent_config: ::std::option::Option<crate::types::AgentConfig>,
+    pub(crate) channels_config: ::std::option::Option<crate::types::ChannelsConfig>,
     pub(crate) last_failover_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
 }
@@ -138,6 +145,20 @@ impl GetTrafficDistributionOutputBuilder {
     pub fn get_agent_config(&self) -> &::std::option::Option<crate::types::AgentConfig> {
         &self.agent_config
     }
+    /// <p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>
+    pub fn channels_config(mut self, input: crate::types::ChannelsConfig) -> Self {
+        self.channels_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>
+    pub fn set_channels_config(mut self, input: ::std::option::Option<crate::types::ChannelsConfig>) -> Self {
+        self.channels_config = input;
+        self
+    }
+    /// <p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>
+    pub fn get_channels_config(&self) -> &::std::option::Option<crate::types::ChannelsConfig> {
+        &self.channels_config
+    }
     /// <p>The timestamp of the most recent failover for the traffic distribution group. This value is updated each time <code>UpdateTrafficDistribution</code> is called to change the traffic distribution.</p>
     pub fn last_failover_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.last_failover_time = ::std::option::Option::Some(input);
@@ -169,6 +190,7 @@ impl GetTrafficDistributionOutputBuilder {
             arn: self.arn,
             sign_in_config: self.sign_in_config,
             agent_config: self.agent_config,
+            channels_config: self.channels_config,
             last_failover_time: self.last_failover_time,
             _request_id: self._request_id,
         }

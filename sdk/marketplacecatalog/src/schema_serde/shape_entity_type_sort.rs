@@ -39,6 +39,16 @@ static ENTITYTYPESORT_MEMBER_OFFERSORT: ::aws_smithy_schema::Schema<'static> = :
     "OfferSort",
     3,
 );
+static ENTITYTYPESORT_MEMBER_PRINCIPALOFFERSORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacecatalog#EntityTypeSort$PrincipalOfferSort",
+        "com.amazonaws.marketplacecatalog",
+        "EntityTypeSort",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "PrincipalOfferSort",
+    4,
+);
 static ENTITYTYPESORT_MEMBER_CONTAINERPRODUCTSORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacecatalog#EntityTypeSort$ContainerProductSort",
@@ -47,7 +57,7 @@ static ENTITYTYPESORT_MEMBER_CONTAINERPRODUCTSORT: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ContainerProductSort",
-    4,
+    5,
 );
 static ENTITYTYPESORT_MEMBER_RESALEAUTHORIZATIONSORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static ENTITYTYPESORT_MEMBER_RESALEAUTHORIZATIONSORT: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ResaleAuthorizationSort",
-    5,
+    6,
 );
 static ENTITYTYPESORT_MEMBER_MACHINELEARNINGPRODUCTSORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -67,7 +77,7 @@ static ENTITYTYPESORT_MEMBER_MACHINELEARNINGPRODUCTSORT: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "MachineLearningProductSort",
-    6,
+    7,
 );
 static ENTITYTYPESORT_MEMBER_OFFERSETSORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -77,7 +87,7 @@ static ENTITYTYPESORT_MEMBER_OFFERSETSORT: ::aws_smithy_schema::Schema<'static> 
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "OfferSetSort",
-    7,
+    8,
 );
 static ENTITYTYPESORT_MEMBER_EXPRESSPRIVATEOFFERCONFIGURATIONSORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +97,7 @@ static ENTITYTYPESORT_MEMBER_EXPRESSPRIVATEOFFERCONFIGURATIONSORT: ::aws_smithy_
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ExpressPrivateOfferConfigurationSort",
-    8,
+    9,
 );
 static ENTITYTYPESORT_MEMBER_SUBSIDIARYAUTHORIZATIONSORT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -97,7 +107,7 @@ static ENTITYTYPESORT_MEMBER_SUBSIDIARYAUTHORIZATIONSORT: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "SubsidiaryAuthorizationSort",
-    9,
+    10,
 );
 static ENTITYTYPESORT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -111,6 +121,7 @@ static ENTITYTYPESORT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &ENTITYTYPESORT_MEMBER_SAASPRODUCTSORT,
         &ENTITYTYPESORT_MEMBER_AMIPRODUCTSORT,
         &ENTITYTYPESORT_MEMBER_OFFERSORT,
+        &ENTITYTYPESORT_MEMBER_PRINCIPALOFFERSORT,
         &ENTITYTYPESORT_MEMBER_CONTAINERPRODUCTSORT,
         &ENTITYTYPESORT_MEMBER_RESALEAUTHORIZATIONSORT,
         &ENTITYTYPESORT_MEMBER_MACHINELEARNINGPRODUCTSORT,
@@ -145,6 +156,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::EntityType
             }
             Self::OfferSort(val) => {
                 ser.write_struct(&ENTITYTYPESORT_MEMBER_OFFERSORT, val)?;
+            }
+            Self::PrincipalOfferSort(val) => {
+                ser.write_struct(&ENTITYTYPESORT_MEMBER_PRINCIPALOFFERSORT, val)?;
             }
             Self::ContainerProductSort(val) => {
                 ser.write_struct(&ENTITYTYPESORT_MEMBER_CONTAINERPRODUCTSORT, val)?;
@@ -189,12 +203,13 @@ impl crate::types::EntityTypeSort {
                 Some(1) => Self::SaaSProductSort(crate::types::SaaSProductSort::deserialize(deser)?),
                 Some(2) => Self::AmiProductSort(crate::types::AmiProductSort::deserialize(deser)?),
                 Some(3) => Self::OfferSort(crate::types::OfferSort::deserialize(deser)?),
-                Some(4) => Self::ContainerProductSort(crate::types::ContainerProductSort::deserialize(deser)?),
-                Some(5) => Self::ResaleAuthorizationSort(crate::types::ResaleAuthorizationSort::deserialize(deser)?),
-                Some(6) => Self::MachineLearningProductSort(crate::types::MachineLearningProductSort::deserialize(deser)?),
-                Some(7) => Self::OfferSetSort(crate::types::OfferSetSort::deserialize(deser)?),
-                Some(8) => Self::ExpressPrivateOfferConfigurationSort(crate::types::ExpressPrivateOfferConfigurationSort::deserialize(deser)?),
-                Some(9) => Self::SubsidiaryAuthorizationSort(crate::types::SubsidiaryAuthorizationSort::deserialize(deser)?),
+                Some(4) => Self::PrincipalOfferSort(crate::types::PrincipalOfferSort::deserialize(deser)?),
+                Some(5) => Self::ContainerProductSort(crate::types::ContainerProductSort::deserialize(deser)?),
+                Some(6) => Self::ResaleAuthorizationSort(crate::types::ResaleAuthorizationSort::deserialize(deser)?),
+                Some(7) => Self::MachineLearningProductSort(crate::types::MachineLearningProductSort::deserialize(deser)?),
+                Some(8) => Self::OfferSetSort(crate::types::OfferSetSort::deserialize(deser)?),
+                Some(9) => Self::ExpressPrivateOfferConfigurationSort(crate::types::ExpressPrivateOfferConfigurationSort::deserialize(deser)?),
+                Some(10) => Self::SubsidiaryAuthorizationSort(crate::types::SubsidiaryAuthorizationSort::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

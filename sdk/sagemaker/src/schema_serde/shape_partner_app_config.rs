@@ -93,6 +93,16 @@ static PARTNERAPPCONFIG_MEMBER_ROLE_GROUP_ASSIGNMENTS: ::aws_smithy_schema::Sche
     3,
 )
 .with_list_member(&PARTNERAPPCONFIG_MEMBER_ROLE_GROUP_ASSIGNMENTS_MEMBER);
+static PARTNERAPPCONFIG_MEMBER_EVENT_BRIDGE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#PartnerAppConfig$EventBridgeConfiguration",
+        "com.amazonaws.sagemaker",
+        "PartnerAppConfig",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "EventBridgeConfiguration",
+    4,
+);
 static PARTNERAPPCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#PartnerAppConfig", "com.amazonaws.sagemaker", "PartnerAppConfig"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -101,6 +111,7 @@ static PARTNERAPPCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &PARTNERAPPCONFIG_MEMBER_ARGUMENTS,
         &PARTNERAPPCONFIG_MEMBER_ASSIGNED_GROUP_PATTERNS,
         &PARTNERAPPCONFIG_MEMBER_ROLE_GROUP_ASSIGNMENTS,
+        &PARTNERAPPCONFIG_MEMBER_EVENT_BRIDGE_CONFIGURATION,
     ],
 );
 impl crate::types::PartnerAppConfig {
@@ -162,6 +173,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::PartnerApp
                 },
             )?;
         }
+        if let Some(ref val) = self.event_bridge_configuration {
+            ser.write_struct(&PARTNERAPPCONFIG_MEMBER_EVENT_BRIDGE_CONFIGURATION, val)?;
+        }
         Ok(())
     }
 }
@@ -212,6 +226,13 @@ impl crate::types::builders::PartnerAppConfigBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.event_bridge_configuration = Some(crate::types::PartnerAppEventBridgeConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

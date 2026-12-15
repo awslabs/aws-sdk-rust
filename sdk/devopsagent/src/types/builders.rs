@@ -85,6 +85,8 @@ pub use crate::types::_goal_content::GoalContentBuilder;
 
 pub use crate::types::_goal_schedule::GoalScheduleBuilder;
 
+pub use crate::types::_notification_policy::NotificationPolicyBuilder;
+
 pub use crate::types::_association::AssociationBuilder;
 
 pub use crate::types::_generic_webhook::GenericWebhookBuilder;
@@ -176,6 +178,8 @@ pub use crate::types::_agent_space_configuration::AgentSpaceConfigurationBuilder
 pub use crate::types::_release_management_configuration::ReleaseManagementConfigurationBuilder;
 
 pub use crate::types::_capability_configuration::CapabilityConfigurationBuilder;
+
+pub use crate::types::_notification_filter::NotificationFilterBuilder;
 
 pub use crate::types::_webhook::WebhookBuilder;
 

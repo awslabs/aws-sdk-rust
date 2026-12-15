@@ -14,6 +14,8 @@ pub struct OAuthCredentialProvider {
     pub grant_type: crate::types::OAuthGrantType,
     /// <p>The default return URL for the OAuth 2.0 authorization flow.</p>
     pub default_return_url: ::std::option::Option<::std::string::String>,
+    /// <p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
+    pub enable_scope_discovery: ::std::option::Option<bool>,
 }
 impl OAuthCredentialProvider {
     /// <p>The ARN of the OAuth 2.0 credential provider in AgentCore Identity.</p>
@@ -38,6 +40,10 @@ impl OAuthCredentialProvider {
     pub fn default_return_url(&self) -> ::std::option::Option<&str> {
         self.default_return_url.as_deref()
     }
+    /// <p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
+    pub fn enable_scope_discovery(&self) -> ::std::option::Option<bool> {
+        self.enable_scope_discovery
+    }
 }
 impl ::std::fmt::Debug for OAuthCredentialProvider {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -47,6 +53,7 @@ impl ::std::fmt::Debug for OAuthCredentialProvider {
         formatter.field("custom_parameters", &"*** Sensitive Data Redacted ***");
         formatter.field("grant_type", &self.grant_type);
         formatter.field("default_return_url", &self.default_return_url);
+        formatter.field("enable_scope_discovery", &self.enable_scope_discovery);
         formatter.finish()
     }
 }
@@ -66,6 +73,7 @@ pub struct OAuthCredentialProviderBuilder {
     pub(crate) custom_parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) grant_type: ::std::option::Option<crate::types::OAuthGrantType>,
     pub(crate) default_return_url: ::std::option::Option<::std::string::String>,
+    pub(crate) enable_scope_discovery: ::std::option::Option<bool>,
 }
 impl OAuthCredentialProviderBuilder {
     /// <p>The ARN of the OAuth 2.0 credential provider in AgentCore Identity.</p>
@@ -158,6 +166,20 @@ impl OAuthCredentialProviderBuilder {
     pub fn get_default_return_url(&self) -> &::std::option::Option<::std::string::String> {
         &self.default_return_url
     }
+    /// <p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
+    pub fn enable_scope_discovery(mut self, input: bool) -> Self {
+        self.enable_scope_discovery = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
+    pub fn set_enable_scope_discovery(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.enable_scope_discovery = input;
+        self
+    }
+    /// <p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
+    pub fn get_enable_scope_discovery(&self) -> &::std::option::Option<bool> {
+        &self.enable_scope_discovery
+    }
     /// Consumes the builder and constructs a [`OAuthCredentialProvider`](crate::types::OAuthCredentialProvider).
     /// This method will fail if any of the following fields are not set:
     /// - [`provider_arn`](crate::types::builders::OAuthCredentialProviderBuilder::provider_arn)
@@ -183,6 +205,7 @@ impl OAuthCredentialProviderBuilder {
                     .expect("static value validated to member"),
             ),
             default_return_url: self.default_return_url,
+            enable_scope_discovery: self.enable_scope_discovery,
         })
     }
 }
@@ -194,6 +217,7 @@ impl ::std::fmt::Debug for OAuthCredentialProviderBuilder {
         formatter.field("custom_parameters", &"*** Sensitive Data Redacted ***");
         formatter.field("grant_type", &self.grant_type);
         formatter.field("default_return_url", &self.default_return_url);
+        formatter.field("enable_scope_discovery", &self.enable_scope_discovery);
         formatter.finish()
     }
 }

@@ -38,6 +38,8 @@ pub struct UpdateStackInput {
     pub agent_access_config: ::std::option::Option<crate::types::AgentAccessConfigForUpdate>,
     /// <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.</p>
     pub storage_connector_authentication: ::std::option::Option<crate::types::StorageConnectorAuthentication>,
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
+    pub network_optimizer_configuration: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>,
 }
 impl UpdateStackInput {
     /// <p>The stack name to display.</p>
@@ -119,6 +121,10 @@ impl UpdateStackInput {
     pub fn storage_connector_authentication(&self) -> ::std::option::Option<&crate::types::StorageConnectorAuthentication> {
         self.storage_connector_authentication.as_ref()
     }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
+    pub fn network_optimizer_configuration(&self) -> ::std::option::Option<&crate::types::NetworkOptimizerConfiguration> {
+        self.network_optimizer_configuration.as_ref()
+    }
 }
 impl UpdateStackInput {
     /// Creates a new builder-style object to manufacture [`UpdateStackInput`](crate::operation::update_stack::UpdateStackInput).
@@ -148,6 +154,7 @@ pub struct UpdateStackInputBuilder {
     pub(crate) web_authn_redirection: ::std::option::Option<crate::types::WebAuthnRedirection>,
     pub(crate) agent_access_config: ::std::option::Option<crate::types::AgentAccessConfigForUpdate>,
     pub(crate) storage_connector_authentication: ::std::option::Option<crate::types::StorageConnectorAuthentication>,
+    pub(crate) network_optimizer_configuration: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>,
 }
 impl UpdateStackInputBuilder {
     /// <p>The stack name to display.</p>
@@ -422,6 +429,20 @@ impl UpdateStackInputBuilder {
     pub fn get_storage_connector_authentication(&self) -> &::std::option::Option<crate::types::StorageConnectorAuthentication> {
         &self.storage_connector_authentication
     }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
+    pub fn network_optimizer_configuration(mut self, input: crate::types::NetworkOptimizerConfiguration) -> Self {
+        self.network_optimizer_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
+    pub fn set_network_optimizer_configuration(mut self, input: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>) -> Self {
+        self.network_optimizer_configuration = input;
+        self
+    }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
+    pub fn get_network_optimizer_configuration(&self) -> &::std::option::Option<crate::types::NetworkOptimizerConfiguration> {
+        &self.network_optimizer_configuration
+    }
     /// Consumes the builder and constructs a [`UpdateStackInput`](crate::operation::update_stack::UpdateStackInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::update_stack::UpdateStackInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::update_stack::UpdateStackInput {
@@ -442,6 +463,7 @@ impl UpdateStackInputBuilder {
             web_authn_redirection: self.web_authn_redirection,
             agent_access_config: self.agent_access_config,
             storage_connector_authentication: self.storage_connector_authentication,
+            network_optimizer_configuration: self.network_optimizer_configuration,
         })
     }
 }

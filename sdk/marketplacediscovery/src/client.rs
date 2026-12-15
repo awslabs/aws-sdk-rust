@@ -177,6 +177,10 @@ impl Client {
     }
 }
 
+mod batch_get_offer;
+
+mod batch_get_product;
+
 /// Operation customization and supporting types.
 ///
 /// The underlying HTTP requests made during an operation can be customized
@@ -188,7 +192,7 @@ impl Client {
 /// # let client: aws_sdk_marketplacediscovery::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.get_listing()
+/// let result = client.batch_get_offer()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -211,6 +215,10 @@ mod get_offer;
 mod get_offer_set;
 
 mod get_offer_terms;
+
+mod get_principal_offer;
+
+mod get_principal_offer_terms;
 
 mod get_product;
 

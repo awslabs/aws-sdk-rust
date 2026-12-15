@@ -145,6 +145,18 @@ pub(crate) mod error_registry {
                             ).with_serializable::<crate::types::error::InvalidAccountStatusException>(),
                 )
 .insert(
+                    crate::types::error::InvalidParameterCombinationException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidParameterCombinationException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidParameterCombinationException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidParameterCombinationException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidParameterCombinationException>(),
+                )
+.insert(
                     crate::types::error::InvalidRoleException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new_error(
                                 crate::types::error::InvalidRoleException::SCHEMA,
@@ -179,6 +191,18 @@ pub(crate) mod error_registry {
                                     ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OperationNotPermittedException::deserialize(d)?))
                                 },
                             ).with_serializable::<crate::types::error::OperationNotPermittedException>(),
+                )
+.insert(
+                    crate::types::error::RequestLimitExceededException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::RequestLimitExceededException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::RequestLimitExceededException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::RequestLimitExceededException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::RequestLimitExceededException>(),
                 )
 .insert(
                     crate::types::error::ResourceNotAvailableException::SCHEMA.shape_id().clone(),
@@ -430,6 +454,26 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for CreateExp
                         tmp.build()
                     })
                 }
+                "InvalidParameterCombinationException" => {
+                    crate::operation::create_export_image_task::CreateExportImageTaskError::InvalidParameterCombinationException({
+                        let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        let mut tmp = <crate::types::error::builders::InvalidParameterCombinationExceptionBuilder>::default();
+                        tmp.deserialize_members(&mut *deser).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        if tmp.message.is_none() {
+                            tmp.message = _error_message;
+                        }
+                        let tmp = tmp.meta(generic);
+                        tmp.build()
+                    })
+                }
                 "InvalidRoleException" => crate::operation::create_export_image_task::CreateExportImageTaskError::InvalidRoleException({
                     let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
                         ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
@@ -474,6 +518,26 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for CreateExp
                             )
                         })?;
                         let mut tmp = <crate::types::error::builders::OperationNotPermittedExceptionBuilder>::default();
+                        tmp.deserialize_members(&mut *deser).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        if tmp.message.is_none() {
+                            tmp.message = _error_message;
+                        }
+                        let tmp = tmp.meta(generic);
+                        tmp.build()
+                    })
+                }
+                "RequestLimitExceededException" => {
+                    crate::operation::create_export_image_task::CreateExportImageTaskError::RequestLimitExceededException({
+                        let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        let mut tmp = <crate::types::error::builders::RequestLimitExceededExceptionBuilder>::default();
                         tmp.deserialize_members(&mut *deser).map_err(|e| {
                             ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
                                 ::aws_smithy_runtime_api::box_error::BoxError::from(e),
@@ -651,12 +715,16 @@ pub enum CreateExportImageTaskError {
     ConcurrentModificationException(crate::types::error::ConcurrentModificationException),
     /// <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support.</p>
     InvalidAccountStatusException(crate::types::error::InvalidAccountStatusException),
+    /// <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
+    InvalidParameterCombinationException(crate::types::error::InvalidParameterCombinationException),
     /// <p>The specified role is invalid.</p>
     InvalidRoleException(crate::types::error::InvalidRoleException),
     /// <p>The requested limit exceeds the permitted limit for an account.</p>
     LimitExceededException(crate::types::error::LimitExceededException),
     /// <p>The attempted operation is not permitted.</p>
     OperationNotPermittedException(crate::types::error::OperationNotPermittedException),
+    /// <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
+    RequestLimitExceededException(crate::types::error::RequestLimitExceededException),
     /// <p>The specified resource exists and is not in use, but isn't available.</p>
     ResourceNotAvailableException(crate::types::error::ResourceNotAvailableException),
     /// <p>The specified resource was not found.</p>
@@ -696,9 +764,11 @@ impl CreateExportImageTaskError {
         match self {
             Self::ConcurrentModificationException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidAccountStatusException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::InvalidParameterCombinationException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidRoleException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::LimitExceededException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::OperationNotPermittedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::RequestLimitExceededException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ResourceNotAvailableException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ResourceNotFoundException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
@@ -712,6 +782,10 @@ impl CreateExportImageTaskError {
     pub fn is_invalid_account_status_exception(&self) -> bool {
         matches!(self, Self::InvalidAccountStatusException(_))
     }
+    /// Returns `true` if the error kind is `CreateExportImageTaskError::InvalidParameterCombinationException`.
+    pub fn is_invalid_parameter_combination_exception(&self) -> bool {
+        matches!(self, Self::InvalidParameterCombinationException(_))
+    }
     /// Returns `true` if the error kind is `CreateExportImageTaskError::InvalidRoleException`.
     pub fn is_invalid_role_exception(&self) -> bool {
         matches!(self, Self::InvalidRoleException(_))
@@ -723,6 +797,10 @@ impl CreateExportImageTaskError {
     /// Returns `true` if the error kind is `CreateExportImageTaskError::OperationNotPermittedException`.
     pub fn is_operation_not_permitted_exception(&self) -> bool {
         matches!(self, Self::OperationNotPermittedException(_))
+    }
+    /// Returns `true` if the error kind is `CreateExportImageTaskError::RequestLimitExceededException`.
+    pub fn is_request_limit_exceeded_exception(&self) -> bool {
+        matches!(self, Self::RequestLimitExceededException(_))
     }
     /// Returns `true` if the error kind is `CreateExportImageTaskError::ResourceNotAvailableException`.
     pub fn is_resource_not_available_exception(&self) -> bool {
@@ -738,9 +816,11 @@ impl ::std::error::Error for CreateExportImageTaskError {
         match self {
             Self::ConcurrentModificationException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidAccountStatusException(_inner) => ::std::option::Option::Some(_inner),
+            Self::InvalidParameterCombinationException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidRoleException(_inner) => ::std::option::Option::Some(_inner),
             Self::LimitExceededException(_inner) => ::std::option::Option::Some(_inner),
             Self::OperationNotPermittedException(_inner) => ::std::option::Option::Some(_inner),
+            Self::RequestLimitExceededException(_inner) => ::std::option::Option::Some(_inner),
             Self::ResourceNotAvailableException(_inner) => ::std::option::Option::Some(_inner),
             Self::ResourceNotFoundException(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
@@ -752,9 +832,11 @@ impl ::std::fmt::Display for CreateExportImageTaskError {
         match self {
             Self::ConcurrentModificationException(_inner) => _inner.fmt(f),
             Self::InvalidAccountStatusException(_inner) => _inner.fmt(f),
+            Self::InvalidParameterCombinationException(_inner) => _inner.fmt(f),
             Self::InvalidRoleException(_inner) => _inner.fmt(f),
             Self::LimitExceededException(_inner) => _inner.fmt(f),
             Self::OperationNotPermittedException(_inner) => _inner.fmt(f),
+            Self::RequestLimitExceededException(_inner) => _inner.fmt(f),
             Self::ResourceNotAvailableException(_inner) => _inner.fmt(f),
             Self::ResourceNotFoundException(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
@@ -780,9 +862,11 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for CreateExportI
         match self {
             Self::ConcurrentModificationException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidAccountStatusException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::InvalidParameterCombinationException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidRoleException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::LimitExceededException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::OperationNotPermittedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::RequestLimitExceededException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ResourceNotAvailableException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ResourceNotFoundException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,

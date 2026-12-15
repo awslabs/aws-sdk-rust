@@ -24,6 +24,7 @@
 ///     ResourceType::AwsCloudtrail => { /* ... */ },
 ///     ResourceType::AwsOtelEnrichment => { /* ... */ },
 ///     ResourceType::AwsCloudwatchOmni => { /* ... */ },
+///     ResourceType::AwsConfigConfigurationRecorder => { /* ... */ },
 ///     ResourceType::AwsEc2Instance => { /* ... */ },
 ///     ResourceType::AwsEc2Vpc => { /* ... */ },
 ///     ResourceType::AwsEksCluster => { /* ... */ },
@@ -90,6 +91,8 @@ pub enum ResourceType {
     #[allow(missing_docs)] // documentation missing in model
     AwsCloudwatchOmni,
     #[allow(missing_docs)] // documentation missing in model
+    AwsConfigConfigurationRecorder,
+    #[allow(missing_docs)] // documentation missing in model
     AwsEc2Instance,
     #[allow(missing_docs)] // documentation missing in model
     AwsEc2Vpc,
@@ -134,6 +137,7 @@ impl ::std::convert::From<&str> for ResourceType {
             "AWS::CloudTrail" => ResourceType::AwsCloudtrail,
             "AWS::CloudWatch::OTelEnrichment" => ResourceType::AwsOtelEnrichment,
             "AWS::CloudWatchOmni" => ResourceType::AwsCloudwatchOmni,
+            "AWS::Config::ConfigurationRecorder" => ResourceType::AwsConfigConfigurationRecorder,
             "AWS::EC2::Instance" => ResourceType::AwsEc2Instance,
             "AWS::EC2::VPC" => ResourceType::AwsEc2Vpc,
             "AWS::EKS::Cluster" => ResourceType::AwsEksCluster,
@@ -174,6 +178,7 @@ impl ResourceType {
             ResourceType::AwsCloudtrail => "AWS::CloudTrail",
             ResourceType::AwsOtelEnrichment => "AWS::CloudWatch::OTelEnrichment",
             ResourceType::AwsCloudwatchOmni => "AWS::CloudWatchOmni",
+            ResourceType::AwsConfigConfigurationRecorder => "AWS::Config::ConfigurationRecorder",
             ResourceType::AwsEc2Instance => "AWS::EC2::Instance",
             ResourceType::AwsEc2Vpc => "AWS::EC2::VPC",
             ResourceType::AwsEksCluster => "AWS::EKS::Cluster",
@@ -205,6 +210,7 @@ impl ResourceType {
             "AWS::CloudTrail",
             "AWS::CloudWatch::OTelEnrichment",
             "AWS::CloudWatchOmni",
+            "AWS::Config::ConfigurationRecorder",
             "AWS::EC2::Instance",
             "AWS::EC2::VPC",
             "AWS::EKS::Cluster",
@@ -253,6 +259,7 @@ impl ::std::fmt::Display for ResourceType {
             ResourceType::AwsCloudtrail => write!(f, "AWS::CloudTrail"),
             ResourceType::AwsOtelEnrichment => write!(f, "AWS::CloudWatch::OTelEnrichment"),
             ResourceType::AwsCloudwatchOmni => write!(f, "AWS::CloudWatchOmni"),
+            ResourceType::AwsConfigConfigurationRecorder => write!(f, "AWS::Config::ConfigurationRecorder"),
             ResourceType::AwsEc2Instance => write!(f, "AWS::EC2::Instance"),
             ResourceType::AwsEc2Vpc => write!(f, "AWS::EC2::VPC"),
             ResourceType::AwsEksCluster => write!(f, "AWS::EKS::Cluster"),

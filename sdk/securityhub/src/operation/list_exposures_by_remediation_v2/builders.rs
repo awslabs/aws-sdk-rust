@@ -23,6 +23,7 @@ impl crate::operation::list_exposures_by_remediation_v2::builders::ListExposures
 /// Fluent builder constructing a request to `ListExposuresByRemediationV2`.
 ///
 /// <p>Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated.</p>
+/// <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the remediation target, this operation returns an <code>AccessDeniedException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListExposuresByRemediationV2FluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

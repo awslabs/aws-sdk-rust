@@ -39,6 +39,16 @@ static ENTITYTYPEFILTERS_MEMBER_OFFERFILTERS: ::aws_smithy_schema::Schema<'stati
     "OfferFilters",
     3,
 );
+static ENTITYTYPEFILTERS_MEMBER_PRINCIPALOFFERFILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacecatalog#EntityTypeFilters$PrincipalOfferFilters",
+        "com.amazonaws.marketplacecatalog",
+        "EntityTypeFilters",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "PrincipalOfferFilters",
+    4,
+);
 static ENTITYTYPEFILTERS_MEMBER_CONTAINERPRODUCTFILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacecatalog#EntityTypeFilters$ContainerProductFilters",
@@ -47,7 +57,7 @@ static ENTITYTYPEFILTERS_MEMBER_CONTAINERPRODUCTFILTERS: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ContainerProductFilters",
-    4,
+    5,
 );
 static ENTITYTYPEFILTERS_MEMBER_RESALEAUTHORIZATIONFILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static ENTITYTYPEFILTERS_MEMBER_RESALEAUTHORIZATIONFILTERS: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ResaleAuthorizationFilters",
-    5,
+    6,
 );
 static ENTITYTYPEFILTERS_MEMBER_MACHINELEARNINGPRODUCTFILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -67,7 +77,7 @@ static ENTITYTYPEFILTERS_MEMBER_MACHINELEARNINGPRODUCTFILTERS: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "MachineLearningProductFilters",
-    6,
+    7,
 );
 static ENTITYTYPEFILTERS_MEMBER_OFFERSETFILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -77,7 +87,7 @@ static ENTITYTYPEFILTERS_MEMBER_OFFERSETFILTERS: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "OfferSetFilters",
-    7,
+    8,
 );
 static ENTITYTYPEFILTERS_MEMBER_EXPRESSPRIVATEOFFERCONFIGURATIONFILTERS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -88,7 +98,7 @@ static ENTITYTYPEFILTERS_MEMBER_EXPRESSPRIVATEOFFERCONFIGURATIONFILTERS: ::aws_s
         ),
         ::aws_smithy_schema::ShapeType::Structure,
         "ExpressPrivateOfferConfigurationFilters",
-        8,
+        9,
     );
 static ENTITYTYPEFILTERS_MEMBER_SUBSIDIARYAUTHORIZATIONFILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -98,7 +108,7 @@ static ENTITYTYPEFILTERS_MEMBER_SUBSIDIARYAUTHORIZATIONFILTERS: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "SubsidiaryAuthorizationFilters",
-    9,
+    10,
 );
 static ENTITYTYPEFILTERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -112,6 +122,7 @@ static ENTITYTYPEFILTERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &ENTITYTYPEFILTERS_MEMBER_SAASPRODUCTFILTERS,
         &ENTITYTYPEFILTERS_MEMBER_AMIPRODUCTFILTERS,
         &ENTITYTYPEFILTERS_MEMBER_OFFERFILTERS,
+        &ENTITYTYPEFILTERS_MEMBER_PRINCIPALOFFERFILTERS,
         &ENTITYTYPEFILTERS_MEMBER_CONTAINERPRODUCTFILTERS,
         &ENTITYTYPEFILTERS_MEMBER_RESALEAUTHORIZATIONFILTERS,
         &ENTITYTYPEFILTERS_MEMBER_MACHINELEARNINGPRODUCTFILTERS,
@@ -146,6 +157,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::EntityType
             }
             Self::OfferFilters(val) => {
                 ser.write_struct(&ENTITYTYPEFILTERS_MEMBER_OFFERFILTERS, val)?;
+            }
+            Self::PrincipalOfferFilters(val) => {
+                ser.write_struct(&ENTITYTYPEFILTERS_MEMBER_PRINCIPALOFFERFILTERS, val)?;
             }
             Self::ContainerProductFilters(val) => {
                 ser.write_struct(&ENTITYTYPEFILTERS_MEMBER_CONTAINERPRODUCTFILTERS, val)?;
@@ -190,12 +204,13 @@ impl crate::types::EntityTypeFilters {
                 Some(1) => Self::SaaSProductFilters(crate::types::SaaSProductFilters::deserialize(deser)?),
                 Some(2) => Self::AmiProductFilters(crate::types::AmiProductFilters::deserialize(deser)?),
                 Some(3) => Self::OfferFilters(crate::types::OfferFilters::deserialize(deser)?),
-                Some(4) => Self::ContainerProductFilters(crate::types::ContainerProductFilters::deserialize(deser)?),
-                Some(5) => Self::ResaleAuthorizationFilters(crate::types::ResaleAuthorizationFilters::deserialize(deser)?),
-                Some(6) => Self::MachineLearningProductFilters(crate::types::MachineLearningProductFilters::deserialize(deser)?),
-                Some(7) => Self::OfferSetFilters(crate::types::OfferSetFilters::deserialize(deser)?),
-                Some(8) => Self::ExpressPrivateOfferConfigurationFilters(crate::types::ExpressPrivateOfferConfigurationFilters::deserialize(deser)?),
-                Some(9) => Self::SubsidiaryAuthorizationFilters(crate::types::SubsidiaryAuthorizationFilters::deserialize(deser)?),
+                Some(4) => Self::PrincipalOfferFilters(crate::types::PrincipalOfferFilters::deserialize(deser)?),
+                Some(5) => Self::ContainerProductFilters(crate::types::ContainerProductFilters::deserialize(deser)?),
+                Some(6) => Self::ResaleAuthorizationFilters(crate::types::ResaleAuthorizationFilters::deserialize(deser)?),
+                Some(7) => Self::MachineLearningProductFilters(crate::types::MachineLearningProductFilters::deserialize(deser)?),
+                Some(8) => Self::OfferSetFilters(crate::types::OfferSetFilters::deserialize(deser)?),
+                Some(9) => Self::ExpressPrivateOfferConfigurationFilters(crate::types::ExpressPrivateOfferConfigurationFilters::deserialize(deser)?),
+                Some(10) => Self::SubsidiaryAuthorizationFilters(crate::types::SubsidiaryAuthorizationFilters::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

@@ -15,7 +15,7 @@ impl super::Client {
     ///   - [`app_block_arn(impl Into<String>)`](crate::operation::create_application::builders::CreateApplicationFluentBuilder::app_block_arn) / [`set_app_block_arn(Option<String>)`](crate::operation::create_application::builders::CreateApplicationFluentBuilder::set_app_block_arn):<br>required: **true**<br><p>The app block ARN to which the application should be associated</p><br>
     ///   - [`tags(impl Into<String>, impl Into<String>)`](crate::operation::create_application::builders::CreateApplicationFluentBuilder::tags) / [`set_tags(Option<HashMap::<String, String>>)`](crate::operation::create_application::builders::CreateApplicationFluentBuilder::set_tags):<br>required: **false**<br><p>The tags assigned to the application.</p><br>
     /// - On success, responds with [`CreateApplicationOutput`](crate::operation::create_application::CreateApplicationOutput) with field(s):
-    ///   - [`application(Option<Application>)`](crate::operation::create_application::CreateApplicationOutput::application): <p>Describes an application in the application catalog.</p>
+    ///   - [`application(Option<Application>)`](crate::operation::create_application::CreateApplicationOutput::application): <p>The application.</p>
     /// - On failure, responds with [`SdkError<CreateApplicationError>`](crate::operation::create_application::CreateApplicationError)
     pub fn create_application(&self) -> crate::operation::create_application::builders::CreateApplicationFluentBuilder {
         crate::operation::create_application::builders::CreateApplicationFluentBuilder::new(self.handle.clone())

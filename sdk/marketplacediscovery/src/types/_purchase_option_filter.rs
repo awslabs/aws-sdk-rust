@@ -22,7 +22,7 @@ pub struct PurchaseOptionFilter {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>Filters by offer or offer set.</p>
+    /// <p>Filters by offer, offer set, or principal offer.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -57,7 +57,7 @@ pub struct PurchaseOptionFilter {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>One or more purchase option types to filter by: <code>OFFER</code> or <code>OFFERSET</code>.</p>
+    /// <p>One or more purchase option types to filter by: <code>OFFER</code>, <code>OFFERSET</code>, or <code>PRINCIPAL_OFFER</code>.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -94,7 +94,7 @@ impl PurchaseOptionFilter {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>Filters by offer or offer set.</p>
+    /// <p>Filters by offer, offer set, or principal offer.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -131,7 +131,7 @@ impl PurchaseOptionFilter {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>One or more purchase option types to filter by: <code>OFFER</code> or <code>OFFERSET</code>.</p>
+    /// <p>One or more purchase option types to filter by: <code>OFFER</code>, <code>OFFERSET</code>, or <code>PRINCIPAL_OFFER</code>.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -185,7 +185,7 @@ impl PurchaseOptionFilterBuilder {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>Filters by offer or offer set.</p>
+    /// <p>Filters by offer, offer set, or principal offer.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -224,7 +224,7 @@ impl PurchaseOptionFilterBuilder {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>Filters by offer or offer set.</p>
+    /// <p>Filters by offer, offer set, or principal offer.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -262,7 +262,7 @@ impl PurchaseOptionFilterBuilder {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>Filters by offer or offer set.</p>
+    /// <p>Filters by offer, offer set, or principal offer.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -303,7 +303,7 @@ impl PurchaseOptionFilterBuilder {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>One or more purchase option types to filter by: <code>OFFER</code> or <code>OFFERSET</code>.</p>
+    /// <p>One or more purchase option types to filter by: <code>OFFER</code>, <code>OFFERSET</code>, or <code>PRINCIPAL_OFFER</code>.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -343,7 +343,7 @@ impl PurchaseOptionFilterBuilder {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>One or more purchase option types to filter by: <code>OFFER</code> or <code>OFFERSET</code>.</p>
+    /// <p>One or more purchase option types to filter by: <code>OFFER</code>, <code>OFFERSET</code>, or <code>PRINCIPAL_OFFER</code>.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID
@@ -381,7 +381,7 @@ impl PurchaseOptionFilterBuilder {
     /// PURCHASE_OPTION_TYPE
     /// </dt>
     /// <dd>
-    /// <p>One or more purchase option types to filter by: <code>OFFER</code> or <code>OFFERSET</code>.</p>
+    /// <p>One or more purchase option types to filter by: <code>OFFER</code>, <code>OFFERSET</code>, or <code>PRINCIPAL_OFFER</code>.</p>
     /// </dd>
     /// <dt>
     /// SELLER_OF_RECORD_PROFILE_ID

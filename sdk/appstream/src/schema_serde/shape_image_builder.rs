@@ -191,16 +191,6 @@ static IMAGEBUILDER_MEMBER_ROOT_VOLUME_CONFIG: ::aws_smithy_schema::Schema<'stat
     "RootVolumeConfig",
     18,
 );
-static IMAGEBUILDER_MEMBER_LATEST_APPSTREAM_AGENT_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.appstream#ImageBuilder$LatestAppstreamAgentVersion",
-        "com.amazonaws.appstream",
-        "ImageBuilder",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "LatestAppstreamAgentVersion",
-    19,
-);
 static IMAGEBUILDER_MEMBER_DISABLE_IMDSV1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ImageBuilder$DisableIMDSV1",
@@ -209,6 +199,16 @@ static IMAGEBUILDER_MEMBER_DISABLE_IMDSV1: ::aws_smithy_schema::Schema<'static> 
     ),
     ::aws_smithy_schema::ShapeType::Boolean,
     "DisableIMDSV1",
+    19,
+);
+static IMAGEBUILDER_MEMBER_LATEST_APPSTREAM_AGENT_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.appstream#ImageBuilder$LatestAppstreamAgentVersion",
+        "com.amazonaws.appstream",
+        "ImageBuilder",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "LatestAppstreamAgentVersion",
     20,
 );
 static IMAGEBUILDER_MEMBER_AGENT_ACCESS_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -244,8 +244,8 @@ static IMAGEBUILDER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &IMAGEBUILDER_MEMBER_APPSTREAM_AGENT_VERSION,
         &IMAGEBUILDER_MEMBER_ACCESS_ENDPOINTS,
         &IMAGEBUILDER_MEMBER_ROOT_VOLUME_CONFIG,
-        &IMAGEBUILDER_MEMBER_LATEST_APPSTREAM_AGENT_VERSION,
         &IMAGEBUILDER_MEMBER_DISABLE_IMDSV1,
+        &IMAGEBUILDER_MEMBER_LATEST_APPSTREAM_AGENT_VERSION,
         &IMAGEBUILDER_MEMBER_AGENT_ACCESS_CONFIG,
     ],
 );
@@ -336,11 +336,11 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ImageBuild
         if let Some(ref val) = self.root_volume_config {
             ser.write_struct(&IMAGEBUILDER_MEMBER_ROOT_VOLUME_CONFIG, val)?;
         }
-        if let Some(ref val) = self.latest_appstream_agent_version {
-            ser.write_string(&IMAGEBUILDER_MEMBER_LATEST_APPSTREAM_AGENT_VERSION, val.as_str())?;
-        }
         if let Some(ref val) = self.disable_imdsv1 {
             ser.write_boolean(&IMAGEBUILDER_MEMBER_DISABLE_IMDSV1, *val)?;
+        }
+        if let Some(ref val) = self.latest_appstream_agent_version {
+            ser.write_string(&IMAGEBUILDER_MEMBER_LATEST_APPSTREAM_AGENT_VERSION, val.as_str())?;
         }
         if let Some(ref val) = self.agent_access_config {
             ser.write_struct(&IMAGEBUILDER_MEMBER_AGENT_ACCESS_CONFIG, val)?;
@@ -513,15 +513,15 @@ impl crate::types::builders::ImageBuilderBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.latest_appstream_agent_version =
-                            Some(crate::types::LatestAppstreamAgentVersion::from(deser.read_string(member)?.as_str()));
+                        self.disable_imdsv1 = Some(deser.read_boolean(member)?);
                     }
                 }
                 Some(20) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.disable_imdsv1 = Some(deser.read_boolean(member)?);
+                        self.latest_appstream_agent_version =
+                            Some(crate::types::LatestAppstreamAgentVersion::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(21) => {

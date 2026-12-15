@@ -98,6 +98,16 @@ static ASSOCIATION_MEMBER_CAPABILITIES: ::aws_smithy_schema::Schema<'static> = :
     7,
 )
 .with_map_members(&ASSOCIATION_MEMBER_CAPABILITIES_KEY, &ASSOCIATION_MEMBER_CAPABILITIES_VALUE);
+static ASSOCIATION_MEMBER_NOTIFICATION_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.devopsagent#Association$notificationPolicy",
+        "com.amazonaws.devopsagent",
+        "Association",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "notificationPolicy",
+    8,
+);
 static ASSOCIATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.devopsagent#Association", "com.amazonaws.devopsagent", "Association"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -110,6 +120,7 @@ static ASSOCIATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
         &ASSOCIATION_MEMBER_SERVICE_ID,
         &ASSOCIATION_MEMBER_CONFIGURATION,
         &ASSOCIATION_MEMBER_CAPABILITIES,
+        &ASSOCIATION_MEMBER_NOTIFICATION_POLICY,
     ],
 );
 impl crate::types::Association {
@@ -163,6 +174,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Associatio
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.notification_policy {
+            ser.write_struct(&ASSOCIATION_MEMBER_NOTIFICATION_POLICY, val)?;
         }
         Ok(())
     }
@@ -225,6 +239,13 @@ impl crate::types::builders::AssociationBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.notification_policy = Some(crate::types::NotificationPolicy::deserialize(deser)?);
                     }
                 }
                 _ => {}

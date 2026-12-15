@@ -175,4 +175,21 @@ impl UpdateTrafficDistributionFluentBuilder {
     pub fn get_agent_config(&self) -> &::std::option::Option<crate::types::AgentConfig> {
         self.inner.get_agent_config()
     }
+    /// <p>Specifies the distribution of every channel, including queued callbacks, in one request. If you also include <code>TelephonyConfig</code>, <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that distribution for its channel and applies <code>ChannelsConfig</code> to the remaining channels.</p>
+    /// <p>Use <code>ChannelsConfig</code> to shift customer first callbacks between Regions. It doesn't affect agent first callbacks. You can use it only on a default <code>TrafficDistributionGroup</code>. If you call <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a non-default <code>TrafficDistributionGroup</code>, you get an <code>InvalidRequestException</code>.</p>
+    pub fn channels_config(mut self, input: crate::types::ChannelsConfig) -> Self {
+        self.inner = self.inner.channels_config(input);
+        self
+    }
+    /// <p>Specifies the distribution of every channel, including queued callbacks, in one request. If you also include <code>TelephonyConfig</code>, <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that distribution for its channel and applies <code>ChannelsConfig</code> to the remaining channels.</p>
+    /// <p>Use <code>ChannelsConfig</code> to shift customer first callbacks between Regions. It doesn't affect agent first callbacks. You can use it only on a default <code>TrafficDistributionGroup</code>. If you call <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a non-default <code>TrafficDistributionGroup</code>, you get an <code>InvalidRequestException</code>.</p>
+    pub fn set_channels_config(mut self, input: ::std::option::Option<crate::types::ChannelsConfig>) -> Self {
+        self.inner = self.inner.set_channels_config(input);
+        self
+    }
+    /// <p>Specifies the distribution of every channel, including queued callbacks, in one request. If you also include <code>TelephonyConfig</code>, <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that distribution for its channel and applies <code>ChannelsConfig</code> to the remaining channels.</p>
+    /// <p>Use <code>ChannelsConfig</code> to shift customer first callbacks between Regions. It doesn't affect agent first callbacks. You can use it only on a default <code>TrafficDistributionGroup</code>. If you call <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a non-default <code>TrafficDistributionGroup</code>, you get an <code>InvalidRequestException</code>.</p>
+    pub fn get_channels_config(&self) -> &::std::option::Option<crate::types::ChannelsConfig> {
+        self.inner.get_channels_config()
+    }
 }

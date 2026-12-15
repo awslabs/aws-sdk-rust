@@ -6,11 +6,11 @@
 pub enum PaymentTokenRequestInput {
     /// <p>The Coinbase CDP token request.</p>
     CoinbaseCdpTokenRequest(crate::types::CoinbaseCdpTokenRequestInput),
-    /// Request for a short-lived PayPal OAuth2 access token.
+    /// <p>The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access token.</p>
     PayPalTokenRequest(crate::types::PayPalTokenRequestInput),
     /// <p>The Stripe Privy token request.</p>
     StripePrivyTokenRequest(crate::types::StripePrivyTokenRequestInput),
-    /// Request for the Stripe restricted key that the credential provider stores.
+    /// <p>The Stripe token request. Returns the Stripe restricted key that the payment credential provider stores.</p>
     StripeTokenRequest(crate::types::StripeTokenRequestInput),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant

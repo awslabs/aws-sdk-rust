@@ -6,11 +6,11 @@
 pub enum PaymentTokenResponseOutput {
     /// <p>The Coinbase CDP token response.</p>
     CoinbaseCdpTokenResponse(crate::types::CoinbaseCdpTokenResponseOutput),
-    /// The short-lived PayPal OAuth2 access token and the environment it is valid in.
+    /// <p>The PayPal token response, containing a short-lived OAuth 2.0 access token and its PayPal environment.</p>
     PayPalTokenResponse(crate::types::PayPalTokenResponseOutput),
     /// <p>The Stripe Privy token response.</p>
     StripePrivyTokenResponse(crate::types::StripePrivyTokenResponseOutput),
-    /// The Stripe restricted key that the credential provider stores.
+    /// <p>The Stripe token response, containing the Stripe restricted key.</p>
     StripeTokenResponse(crate::types::StripeTokenResponseOutput),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant

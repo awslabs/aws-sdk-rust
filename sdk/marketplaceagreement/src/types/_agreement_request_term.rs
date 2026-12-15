@@ -6,8 +6,12 @@
 pub enum AgreementRequestTerm {
     /// <p>Enables you and your customers to move your existing agreements to AWS Marketplace. The customer won't be charged for product usage in AWS Marketplace because they already paid for the product outside of AWS Marketplace.</p>
     ByolPricingTerm(crate::types::ByolPricingTerm),
+    /// <p>Defines the total pre-tax amount that the acceptor commits to spend over the duration of the agreement. Charges under the other accepted terms count toward the commitment. If those charges' total is less than the commitment by the end of the agreement, the acceptor is billed for the difference.</p>
+    CommitmentTerm(crate::types::CommitmentTerm),
     /// <p>Defines a prepaid payment model that allows buyers to configure the entitlements they want to purchase and the duration.</p>
     ConfigurableUpfrontPricingTerm(crate::types::ConfigurableUpfrontPricingTerm),
+    /// <p>The percentage discounts that a <code>PrincipalPurchaseAgreement</code> applies to the buyer's base-offer prices for the covered products and dimensions.</p>
+    DiscountPricingTerm(crate::types::DiscountPricingTerm),
     /// <p>Defines a pre-paid pricing model where the customers are charged a fixed upfront amount.</p>
     FixedUpfrontPricingTerm(crate::types::FixedUpfrontPricingTerm),
     /// <p>Defines a short-term free pricing model where the buyers aren't charged anything within a specified limit.</p>
@@ -54,6 +58,19 @@ impl AgreementRequestTerm {
     pub fn is_byol_pricing_term(&self) -> bool {
         self.as_byol_pricing_term().is_ok()
     }
+    /// Tries to convert the enum instance into [`CommitmentTerm`](crate::types::AgreementRequestTerm::CommitmentTerm), extracting the inner [`CommitmentTerm`](crate::types::CommitmentTerm).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_commitment_term(&self) -> ::std::result::Result<&crate::types::CommitmentTerm, &Self> {
+        if let AgreementRequestTerm::CommitmentTerm(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`CommitmentTerm`](crate::types::AgreementRequestTerm::CommitmentTerm).
+    pub fn is_commitment_term(&self) -> bool {
+        self.as_commitment_term().is_ok()
+    }
     /// Tries to convert the enum instance into [`ConfigurableUpfrontPricingTerm`](crate::types::AgreementRequestTerm::ConfigurableUpfrontPricingTerm), extracting the inner [`ConfigurableUpfrontPricingTerm`](crate::types::ConfigurableUpfrontPricingTerm).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_configurable_upfront_pricing_term(&self) -> ::std::result::Result<&crate::types::ConfigurableUpfrontPricingTerm, &Self> {
@@ -66,6 +83,19 @@ impl AgreementRequestTerm {
     /// Returns true if this is a [`ConfigurableUpfrontPricingTerm`](crate::types::AgreementRequestTerm::ConfigurableUpfrontPricingTerm).
     pub fn is_configurable_upfront_pricing_term(&self) -> bool {
         self.as_configurable_upfront_pricing_term().is_ok()
+    }
+    /// Tries to convert the enum instance into [`DiscountPricingTerm`](crate::types::AgreementRequestTerm::DiscountPricingTerm), extracting the inner [`DiscountPricingTerm`](crate::types::DiscountPricingTerm).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_discount_pricing_term(&self) -> ::std::result::Result<&crate::types::DiscountPricingTerm, &Self> {
+        if let AgreementRequestTerm::DiscountPricingTerm(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`DiscountPricingTerm`](crate::types::AgreementRequestTerm::DiscountPricingTerm).
+    pub fn is_discount_pricing_term(&self) -> bool {
+        self.as_discount_pricing_term().is_ok()
     }
     /// Tries to convert the enum instance into [`FixedUpfrontPricingTerm`](crate::types::AgreementRequestTerm::FixedUpfrontPricingTerm), extracting the inner [`FixedUpfrontPricingTerm`](crate::types::FixedUpfrontPricingTerm).
     /// Returns `Err(&Self)` if it can't be converted.

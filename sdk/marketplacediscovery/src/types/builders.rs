@@ -5,6 +5,16 @@ pub use crate::types::_review_summary::ReviewSummaryBuilder;
 
 pub use crate::types::_pricing_model::PricingModelBuilder;
 
+pub use crate::types::_batch_get_offer_request_entry::BatchGetOfferRequestEntryBuilder;
+
+pub use crate::types::_get_offer_result::GetOfferResultBuilder;
+
+pub use crate::types::_batch_get_error::BatchGetErrorBuilder;
+
+pub use crate::types::_batch_get_product_request_entry::BatchGetProductRequestEntryBuilder;
+
+pub use crate::types::_get_product_result::GetProductResultBuilder;
+
 pub use crate::types::_listing_associated_entity::ListingAssociatedEntityBuilder;
 
 pub use crate::types::_listing_badge::ListingBadgeBuilder;
@@ -79,6 +89,10 @@ pub use crate::types::_variable_payment_term::VariablePaymentTermBuilder;
 
 pub use crate::types::_net_payment_term::NetPaymentTermBuilder;
 
+pub use crate::types::_commitment_term::CommitmentTermBuilder;
+
+pub use crate::types::_discount_pricing_term::DiscountPricingTermBuilder;
+
 pub use crate::types::_amazon_machine_image_fulfillment_option::AmazonMachineImageFulfillmentOptionBuilder;
 
 pub use crate::types::_api_fulfillment_option::ApiFulfillmentOptionBuilder;
@@ -151,6 +165,8 @@ pub use crate::types::_purchase_option_associated_entity::PurchaseOptionAssociat
 
 pub use crate::types::_listing_summary_associated_entity::ListingSummaryAssociatedEntityBuilder;
 
+pub use crate::types::_payment_protocol::PaymentProtocolBuilder;
+
 pub use crate::types::_configurable_upfront_rate_card_item::ConfigurableUpfrontRateCardItemBuilder;
 
 pub use crate::types::_grant_item::GrantItemBuilder;
@@ -165,9 +181,13 @@ pub use crate::types::_percentage_range::PercentageRangeBuilder;
 
 pub use crate::types::_usage_based_rate_card_item::UsageBasedRateCardItemBuilder;
 
+pub use crate::types::_discount_rule::DiscountRuleBuilder;
+
 pub use crate::types::_amazon_machine_image_operating_system::AmazonMachineImageOperatingSystemBuilder;
 
 pub use crate::types::_aws_supported_service::AwsSupportedServiceBuilder;
+
+pub use crate::types::_api_endpoint::ApiEndpointBuilder;
 
 pub use crate::types::_container_operating_system::ContainerOperatingSystemBuilder;
 
@@ -191,7 +211,13 @@ pub use crate::types::_constraints::ConstraintsBuilder;
 
 pub use crate::types::_payment_schedule_term_template::PaymentScheduleTermTemplateBuilder;
 
+pub use crate::types::_discount_applies_to::DiscountAppliesToBuilder;
+
 pub use crate::types::_amazon_machine_image_security_group::AmazonMachineImageSecurityGroupBuilder;
+
+pub use crate::types::_api_registration_with_seller_configuration::ApiRegistrationWithSellerConfigurationBuilder;
+
+pub use crate::types::_api_agentic_commerce_configuration::ApiAgenticCommerceConfigurationBuilder;
 
 pub use crate::types::_saas_cloud_formation_deployment_template::SaasCloudFormationDeploymentTemplateBuilder;
 
@@ -203,6 +229,20 @@ pub use crate::types::_rate_card_item::RateCardItemBuilder;
 
 pub use crate::types::_dimension_label::DimensionLabelBuilder;
 
+pub use crate::types::_dimension_discount::DimensionDiscountBuilder;
+
+pub use crate::types::_api_integration_protocol::ApiIntegrationProtocolBuilder;
+
+pub use crate::types::_api_endpoint_schema::ApiEndpointSchemaBuilder;
+
+pub use crate::types::_api_endpoint_url_parameter::ApiEndpointUrlParameterBuilder;
+
 pub use crate::types::_payment_schedule_entry::PaymentScheduleEntryBuilder;
+
+pub use crate::types::_discount_product::DiscountProductBuilder;
+
+pub use crate::types::_api_jwks_key_source::ApiJwksKeySourceBuilder;
+
+pub use crate::types::_api_kms_key_source::ApiKmsKeySourceBuilder;
 
 pub use crate::types::_regional_price::RegionalPriceBuilder;

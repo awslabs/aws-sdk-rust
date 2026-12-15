@@ -23,6 +23,7 @@ impl crate::operation::get_remediations_v2::builders::GetRemediationsV2InputBuil
 /// Fluent builder constructing a request to `GetRemediationsV2`.
 ///
 /// <p>Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use <code>TargetUid</code> or <code>MetadataUid</code> to scope the request to a single target or finding.</p>
+/// <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>. It also returns an <code>AccessDeniedException</code> if you specify a <code>TargetUid</code> that belongs to an account without the Essentials plan. If you're the delegated administrator, the results don't include member accounts that don't have the Essentials plan enabled.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetRemediationsV2FluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

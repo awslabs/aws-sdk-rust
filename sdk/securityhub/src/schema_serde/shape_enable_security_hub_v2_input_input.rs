@@ -22,6 +22,16 @@ static ENABLESECURITYHUBV2INPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static
     0,
 )
 .with_map_members(&ENABLESECURITYHUBV2INPUT_MEMBER_TAGS_KEY, &ENABLESECURITYHUBV2INPUT_MEMBER_TAGS_VALUE);
+static ENABLESECURITYHUBV2INPUT_MEMBER_SECURITY_HUB_PLAN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.securityhub.synthetic#EnableSecurityHubV2Input$SecurityHubPlan",
+        "com.amazonaws.securityhub.synthetic",
+        "EnableSecurityHubV2Input",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "SecurityHubPlan",
+    1,
+);
 static ENABLESECURITYHUBV2INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityhub.synthetic#EnableSecurityHubV2Input",
@@ -29,7 +39,7 @@ static ENABLESECURITYHUBV2INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         "EnableSecurityHubV2Input",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&ENABLESECURITYHUBV2INPUT_MEMBER_TAGS],
+    &[&ENABLESECURITYHUBV2INPUT_MEMBER_TAGS, &ENABLESECURITYHUBV2INPUT_MEMBER_SECURITY_HUB_PLAN],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/hubv2", None))
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -60,6 +70,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::enable
                 },
             )?;
         }
+        if let Some(ref val) = self.security_hub_plan {
+            ser.write_string(&ENABLESECURITYHUBV2INPUT_MEMBER_SECURITY_HUB_PLAN, val.as_str())?;
+        }
         Ok(())
     }
 }
@@ -82,6 +95,13 @@ impl crate::operation::enable_security_hub_v2::builders::EnableSecurityHubV2Inpu
                         deser.read_null()?;
                     } else {
                         self.tags = Some(deser.read_string_string_map(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.security_hub_plan = Some(crate::types::SecurityHubPlan::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

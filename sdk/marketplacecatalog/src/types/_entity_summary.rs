@@ -26,6 +26,8 @@ pub struct EntitySummary {
     pub saa_s_product_summary: ::std::option::Option<crate::types::SaaSProductSummary>,
     /// <p>An object that contains summary information about the offer.</p>
     pub offer_summary: ::std::option::Option<crate::types::OfferSummary>,
+    /// <p>An object that contains summary information about the principal offer.</p>
+    pub principal_offer_summary: ::std::option::Option<crate::types::PrincipalOfferSummary>,
     /// <p>An object that contains summary information about the Resale Authorization.</p>
     pub resale_authorization_summary: ::std::option::Option<crate::types::ResaleAuthorizationSummary>,
     /// <p>A summary of a machine learning product.</p>
@@ -82,6 +84,10 @@ impl EntitySummary {
     pub fn offer_summary(&self) -> ::std::option::Option<&crate::types::OfferSummary> {
         self.offer_summary.as_ref()
     }
+    /// <p>An object that contains summary information about the principal offer.</p>
+    pub fn principal_offer_summary(&self) -> ::std::option::Option<&crate::types::PrincipalOfferSummary> {
+        self.principal_offer_summary.as_ref()
+    }
     /// <p>An object that contains summary information about the Resale Authorization.</p>
     pub fn resale_authorization_summary(&self) -> ::std::option::Option<&crate::types::ResaleAuthorizationSummary> {
         self.resale_authorization_summary.as_ref()
@@ -125,6 +131,7 @@ pub struct EntitySummaryBuilder {
     pub(crate) data_product_summary: ::std::option::Option<crate::types::DataProductSummary>,
     pub(crate) saa_s_product_summary: ::std::option::Option<crate::types::SaaSProductSummary>,
     pub(crate) offer_summary: ::std::option::Option<crate::types::OfferSummary>,
+    pub(crate) principal_offer_summary: ::std::option::Option<crate::types::PrincipalOfferSummary>,
     pub(crate) resale_authorization_summary: ::std::option::Option<crate::types::ResaleAuthorizationSummary>,
     pub(crate) machine_learning_product_summary: ::std::option::Option<crate::types::MachineLearningProductSummary>,
     pub(crate) offer_set_summary: ::std::option::Option<crate::types::OfferSetSummary>,
@@ -286,6 +293,20 @@ impl EntitySummaryBuilder {
     pub fn get_offer_summary(&self) -> &::std::option::Option<crate::types::OfferSummary> {
         &self.offer_summary
     }
+    /// <p>An object that contains summary information about the principal offer.</p>
+    pub fn principal_offer_summary(mut self, input: crate::types::PrincipalOfferSummary) -> Self {
+        self.principal_offer_summary = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>An object that contains summary information about the principal offer.</p>
+    pub fn set_principal_offer_summary(mut self, input: ::std::option::Option<crate::types::PrincipalOfferSummary>) -> Self {
+        self.principal_offer_summary = input;
+        self
+    }
+    /// <p>An object that contains summary information about the principal offer.</p>
+    pub fn get_principal_offer_summary(&self) -> &::std::option::Option<crate::types::PrincipalOfferSummary> {
+        &self.principal_offer_summary
+    }
     /// <p>An object that contains summary information about the Resale Authorization.</p>
     pub fn resale_authorization_summary(mut self, input: crate::types::ResaleAuthorizationSummary) -> Self {
         self.resale_authorization_summary = ::std::option::Option::Some(input);
@@ -373,6 +394,7 @@ impl EntitySummaryBuilder {
             data_product_summary: self.data_product_summary,
             saa_s_product_summary: self.saa_s_product_summary,
             offer_summary: self.offer_summary,
+            principal_offer_summary: self.principal_offer_summary,
             resale_authorization_summary: self.resale_authorization_summary,
             machine_learning_product_summary: self.machine_learning_product_summary,
             offer_set_summary: self.offer_set_summary,

@@ -257,6 +257,8 @@ pub use crate::types::_sign_in_config::SignInConfig;
 
 pub use crate::types::_agent_config::AgentConfig;
 
+pub use crate::types::_channels_config::ChannelsConfig;
+
 pub use crate::types::_lex_version::LexVersion;
 
 pub use crate::types::_contact_flow_module_state::ContactFlowModuleState;
@@ -1199,6 +1201,8 @@ pub use crate::types::_distribution::Distribution;
 
 pub use crate::types::_sign_in_distribution::SignInDistribution;
 
+pub use crate::types::_channels_distribution::ChannelsDistribution;
+
 pub use crate::types::_auto_evaluation_status::AutoEvaluationStatus;
 
 pub use crate::types::_evaluation_acknowledgement_summary::EvaluationAcknowledgementSummary;
@@ -1886,6 +1890,10 @@ mod _categories_attribute_filter;
 mod _channel;
 
 mod _channel_workload_behavior_type;
+
+mod _channels_config;
+
+mod _channels_distribution;
 
 mod _chat_contact_metrics;
 

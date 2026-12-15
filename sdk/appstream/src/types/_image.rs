@@ -36,6 +36,8 @@ pub struct Image {
     pub appstream_agent_version: ::std::option::Option<::std::string::String>,
     /// <p>The permissions to provide to the destination AWS account for the specified image.</p>
     pub image_permissions: ::std::option::Option<crate::types::ImagePermissions>,
+    /// <p>The configuration of the root volume for the image, including the storage size in GB.</p>
+    pub root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
     /// <p>Describes the errors that are returned when a new image can't be created.</p>
     pub image_errors: ::std::option::Option<::std::vec::Vec<crate::types::ResourceError>>,
     /// <p>Indicates whether the image is using the latest WorkSpaces Applications agent version or not.</p>
@@ -60,12 +62,12 @@ pub struct Image {
     pub dynamic_app_providers_enabled: ::std::option::Option<crate::types::DynamicAppProvidersEnabled>,
     /// <p>Indicates whether the image is shared with another account ID.</p>
     pub image_shared_with_others: ::std::option::Option<crate::types::ImageSharedWithOthers>,
-    /// <p>Indicates whether the image includes license-included applications.</p>
-    pub managed_software_included: ::std::option::Option<bool>,
     /// <p>The type of the image. Images created through AMI import have type "custom", while WorkSpaces Applications provided images have type "native". Custom images support additional instance types including GeneralPurpose, MemoryOptimized, ComputeOptimized, and Accelerated instance families.</p>
     pub image_type: ::std::option::Option<crate::types::ImageType>,
     /// <p>The software metadata associated with the image.</p>
     pub image_software_metadata: ::std::option::Option<crate::types::ImageSoftwareMetadata>,
+    /// <p>Indicates whether the image includes license-included applications.</p>
+    pub managed_software_included: ::std::option::Option<bool>,
 }
 impl Image {
     /// <p>The name of the image.</p>
@@ -134,6 +136,10 @@ impl Image {
     pub fn image_permissions(&self) -> ::std::option::Option<&crate::types::ImagePermissions> {
         self.image_permissions.as_ref()
     }
+    /// <p>The configuration of the root volume for the image, including the storage size in GB.</p>
+    pub fn root_volume_config(&self) -> ::std::option::Option<&crate::types::VolumeConfig> {
+        self.root_volume_config.as_ref()
+    }
     /// <p>Describes the errors that are returned when a new image can't be created.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.image_errors.is_none()`.
@@ -172,10 +178,6 @@ impl Image {
     pub fn image_shared_with_others(&self) -> ::std::option::Option<&crate::types::ImageSharedWithOthers> {
         self.image_shared_with_others.as_ref()
     }
-    /// <p>Indicates whether the image includes license-included applications.</p>
-    pub fn managed_software_included(&self) -> ::std::option::Option<bool> {
-        self.managed_software_included
-    }
     /// <p>The type of the image. Images created through AMI import have type "custom", while WorkSpaces Applications provided images have type "native". Custom images support additional instance types including GeneralPurpose, MemoryOptimized, ComputeOptimized, and Accelerated instance families.</p>
     pub fn image_type(&self) -> ::std::option::Option<&crate::types::ImageType> {
         self.image_type.as_ref()
@@ -183,6 +185,10 @@ impl Image {
     /// <p>The software metadata associated with the image.</p>
     pub fn image_software_metadata(&self) -> ::std::option::Option<&crate::types::ImageSoftwareMetadata> {
         self.image_software_metadata.as_ref()
+    }
+    /// <p>Indicates whether the image includes license-included applications.</p>
+    pub fn managed_software_included(&self) -> ::std::option::Option<bool> {
+        self.managed_software_included
     }
 }
 impl Image {
@@ -212,14 +218,15 @@ pub struct ImageBuilder {
     pub(crate) public_base_image_released_date: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) appstream_agent_version: ::std::option::Option<::std::string::String>,
     pub(crate) image_permissions: ::std::option::Option<crate::types::ImagePermissions>,
+    pub(crate) root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
     pub(crate) image_errors: ::std::option::Option<::std::vec::Vec<crate::types::ResourceError>>,
     pub(crate) latest_appstream_agent_version: ::std::option::Option<crate::types::LatestAppstreamAgentVersion>,
     pub(crate) supported_instance_families: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) dynamic_app_providers_enabled: ::std::option::Option<crate::types::DynamicAppProvidersEnabled>,
     pub(crate) image_shared_with_others: ::std::option::Option<crate::types::ImageSharedWithOthers>,
-    pub(crate) managed_software_included: ::std::option::Option<bool>,
     pub(crate) image_type: ::std::option::Option<crate::types::ImageType>,
     pub(crate) image_software_metadata: ::std::option::Option<crate::types::ImageSoftwareMetadata>,
+    pub(crate) managed_software_included: ::std::option::Option<bool>,
 }
 impl ImageBuilder {
     /// <p>The name of the image.</p>
@@ -453,6 +460,20 @@ impl ImageBuilder {
     pub fn get_image_permissions(&self) -> &::std::option::Option<crate::types::ImagePermissions> {
         &self.image_permissions
     }
+    /// <p>The configuration of the root volume for the image, including the storage size in GB.</p>
+    pub fn root_volume_config(mut self, input: crate::types::VolumeConfig) -> Self {
+        self.root_volume_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration of the root volume for the image, including the storage size in GB.</p>
+    pub fn set_root_volume_config(mut self, input: ::std::option::Option<crate::types::VolumeConfig>) -> Self {
+        self.root_volume_config = input;
+        self
+    }
+    /// <p>The configuration of the root volume for the image, including the storage size in GB.</p>
+    pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
+        &self.root_volume_config
+    }
     /// Appends an item to `image_errors`.
     ///
     /// To override the contents of this collection use [`set_image_errors`](Self::set_image_errors).
@@ -577,20 +598,6 @@ impl ImageBuilder {
     pub fn get_image_shared_with_others(&self) -> &::std::option::Option<crate::types::ImageSharedWithOthers> {
         &self.image_shared_with_others
     }
-    /// <p>Indicates whether the image includes license-included applications.</p>
-    pub fn managed_software_included(mut self, input: bool) -> Self {
-        self.managed_software_included = ::std::option::Option::Some(input);
-        self
-    }
-    /// <p>Indicates whether the image includes license-included applications.</p>
-    pub fn set_managed_software_included(mut self, input: ::std::option::Option<bool>) -> Self {
-        self.managed_software_included = input;
-        self
-    }
-    /// <p>Indicates whether the image includes license-included applications.</p>
-    pub fn get_managed_software_included(&self) -> &::std::option::Option<bool> {
-        &self.managed_software_included
-    }
     /// <p>The type of the image. Images created through AMI import have type "custom", while WorkSpaces Applications provided images have type "native". Custom images support additional instance types including GeneralPurpose, MemoryOptimized, ComputeOptimized, and Accelerated instance families.</p>
     pub fn image_type(mut self, input: crate::types::ImageType) -> Self {
         self.image_type = ::std::option::Option::Some(input);
@@ -619,6 +626,20 @@ impl ImageBuilder {
     pub fn get_image_software_metadata(&self) -> &::std::option::Option<crate::types::ImageSoftwareMetadata> {
         &self.image_software_metadata
     }
+    /// <p>Indicates whether the image includes license-included applications.</p>
+    pub fn managed_software_included(mut self, input: bool) -> Self {
+        self.managed_software_included = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Indicates whether the image includes license-included applications.</p>
+    pub fn set_managed_software_included(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.managed_software_included = input;
+        self
+    }
+    /// <p>Indicates whether the image includes license-included applications.</p>
+    pub fn get_managed_software_included(&self) -> &::std::option::Option<bool> {
+        &self.managed_software_included
+    }
     /// Consumes the builder and constructs a [`Image`](crate::types::Image).
     pub fn build(self) -> crate::types::Image {
         crate::types::Image {
@@ -638,14 +659,15 @@ impl ImageBuilder {
             public_base_image_released_date: self.public_base_image_released_date,
             appstream_agent_version: self.appstream_agent_version,
             image_permissions: self.image_permissions,
+            root_volume_config: self.root_volume_config,
             image_errors: self.image_errors,
             latest_appstream_agent_version: self.latest_appstream_agent_version,
             supported_instance_families: self.supported_instance_families,
             dynamic_app_providers_enabled: self.dynamic_app_providers_enabled,
             image_shared_with_others: self.image_shared_with_others,
-            managed_software_included: self.managed_software_included,
             image_type: self.image_type,
             image_software_metadata: self.image_software_metadata,
+            managed_software_included: self.managed_software_included,
         }
     }
 }

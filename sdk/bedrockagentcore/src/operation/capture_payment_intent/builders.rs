@@ -22,7 +22,9 @@ impl crate::operation::capture_payment_intent::builders::CapturePaymentIntentInp
 }
 /// Fluent builder constructing a request to `CapturePaymentIntent`.
 ///
-/// Capture previously-authorized funds for a payment intent (FUTURE capture strategy). Settles funds held at Authorize using the intent's partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal. If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent lists them. Authentication: IAM or OAuth
+/// <p>Captures funds for a payment intent. For the <code>FUTURE</code> capture strategy, this operation captures funds that were held at authorization. For the <code>SETUP</code> capture strategy, it charges the saved payment method off-session. You don't call this operation for the <code>INSTANT</code> capture strategy, which captures the funds at authorization.</p>
+/// <p>The payment intent moves to <code>CAPTURED</code> when the full amount is captured, or to <code>PARTIALLY_CAPTURED</code> when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization.</p>
+/// <p>If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status <code>PENDING</code>, the capture is returned with the status <code>CAPTURE_PENDING</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code>, and the payment intent status doesn't change. Don't retry with a new <code>clientToken</code>, because the capture already exists with the payment provider. Later <code>CapturePaymentIntent</code> calls refresh pending captures, and <code>GetPaymentIntent</code> lists them.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CapturePaymentIntentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,87 +111,90 @@ impl CapturePaymentIntentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn user_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.user_id(input.into());
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn set_user_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_user_id(input);
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn get_user_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_id()
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn agent_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.agent_name(input.into());
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn set_agent_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_agent_name(input);
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn get_agent_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_agent_name()
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn payment_manager_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_manager_arn(input.into());
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn set_payment_manager_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_manager_arn(input);
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn get_payment_manager_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_manager_arn()
     }
-    /// The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+    /// <p>The ID of the payment intent to capture. The payment intent must be in the <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>
     pub fn payment_intent_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_intent_id(input.into());
         self
     }
-    /// The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+    /// <p>The ID of the payment intent to capture. The payment intent must be in the <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>
     pub fn set_payment_intent_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_intent_id(input);
         self
     }
-    /// The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+    /// <p>The ID of the payment intent to capture. The payment intent must be in the <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>
     pub fn get_payment_intent_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_intent_id()
     }
-    /// The amount to capture. Omit to capture the remaining authorized amount.
+    /// <p>The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the <code>SETUP</code> capture strategy, charges the rest of the total amount.</p>
     pub fn capture_amount(mut self, input: crate::types::PaymentIntentAmount) -> Self {
         self.inner = self.inner.capture_amount(input);
         self
     }
-    /// The amount to capture. Omit to capture the remaining authorized amount.
+    /// <p>The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the <code>SETUP</code> capture strategy, charges the rest of the total amount.</p>
     pub fn set_capture_amount(mut self, input: ::std::option::Option<crate::types::PaymentIntentAmount>) -> Self {
         self.inner = self.inner.set_capture_amount(input);
         self
     }
-    /// The amount to capture. Omit to capture the remaining authorized amount.
+    /// <p>The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the <code>SETUP</code> capture strategy, charges the rest of the total amount.</p>
     pub fn get_capture_amount(&self) -> &::std::option::Option<crate::types::PaymentIntentAmount> {
         self.inner.get_capture_amount()
     }
-    /// Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically. An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture.
+    /// <p>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.</p>
+    /// <p>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same <code>clientToken</code>: the original result is returned, and the payment provider doesn't charge the buyer again. A new <code>clientToken</code> always requests a new capture.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically. An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture.
+    /// <p>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.</p>
+    /// <p>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same <code>clientToken</code>: the original result is returned, and the payment provider doesn't charge the buyer again. A new <code>clientToken</code> always requests a new capture.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically. An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture.
+    /// <p>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.</p>
+    /// <p>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same <code>clientToken</code>: the original result is returned, and the payment provider doesn't charge the buyer again. A new <code>clientToken</code> always requests a new capture.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

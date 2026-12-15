@@ -38,10 +38,58 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::AmazonMachineImageSecurityGroup>(),
                 )
 .insert(
+                    crate::types::ApiAgenticCommerceConfiguration::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiAgenticCommerceConfiguration::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiAgenticCommerceConfiguration::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiAgenticCommerceConfiguration>(),
+                )
+.insert(
+                    crate::types::ApiEndpoint::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiEndpoint::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiEndpoint::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiEndpoint>(),
+                )
+.insert(
+                    crate::types::ApiEndpointSchema::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiEndpointSchema::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiEndpointSchema::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiEndpointSchema>(),
+                )
+.insert(
+                    crate::types::ApiEndpointUrlParameter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiEndpointUrlParameter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiEndpointUrlParameter::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiEndpointUrlParameter>(),
+                )
+.insert(
                     crate::types::ApiFulfillmentOption::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiFulfillmentOption::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiFulfillmentOption::deserialize(d)?))
                         },).with_serializable::<crate::types::ApiFulfillmentOption>(),
+                )
+.insert(
+                    crate::types::ApiIntegrationProtocol::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiIntegrationProtocol::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiIntegrationProtocol::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiIntegrationProtocol>(),
+                )
+.insert(
+                    crate::types::ApiJwksKeySource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiJwksKeySource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiJwksKeySource::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiJwksKeySource>(),
+                )
+.insert(
+                    crate::types::ApiKmsKeySource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiKmsKeySource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiKmsKeySource::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiKmsKeySource>(),
+                )
+.insert(
+                    crate::types::ApiRegistrationWithSellerConfiguration::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ApiRegistrationWithSellerConfiguration::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ApiRegistrationWithSellerConfiguration::deserialize(d)?))
+                        },).with_serializable::<crate::types::ApiRegistrationWithSellerConfiguration>(),
                 )
 .insert(
                     crate::types::AwsSupportedService::SCHEMA.shape_id().clone(),
@@ -54,6 +102,24 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AwsVpcSseConnectFulfillmentOption::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AwsVpcSseConnectFulfillmentOption::deserialize(d)?))
                         },).with_serializable::<crate::types::AwsVpcSseConnectFulfillmentOption>(),
+                )
+.insert(
+                    crate::types::BatchGetError::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::BatchGetError::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::BatchGetError::deserialize(d)?))
+                        },).with_serializable::<crate::types::BatchGetError>(),
+                )
+.insert(
+                    crate::types::BatchGetOfferRequestEntry::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::BatchGetOfferRequestEntry::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::BatchGetOfferRequestEntry::deserialize(d)?))
+                        },).with_serializable::<crate::types::BatchGetOfferRequestEntry>(),
+                )
+.insert(
+                    crate::types::BatchGetProductRequestEntry::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::BatchGetProductRequestEntry::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::BatchGetProductRequestEntry::deserialize(d)?))
+                        },).with_serializable::<crate::types::BatchGetProductRequestEntry>(),
                 )
 .insert(
                     crate::types::ByolPricingTerm::SCHEMA.shape_id().clone(),
@@ -90,6 +156,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::CloudFormationFulfillmentOption::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::CloudFormationFulfillmentOption::deserialize(d)?))
                         },).with_serializable::<crate::types::CloudFormationFulfillmentOption>(),
+                )
+.insert(
+                    crate::types::CommitmentTerm::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::CommitmentTerm::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::CommitmentTerm::deserialize(d)?))
+                        },).with_serializable::<crate::types::CommitmentTerm>(),
                 )
 .insert(
                     crate::types::ConfigurableUpfrontPricingTerm::SCHEMA.shape_id().clone(),
@@ -140,10 +212,40 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::DataExchangeFulfillmentOption>(),
                 )
 .insert(
+                    crate::types::DimensionDiscount::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DimensionDiscount::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DimensionDiscount::deserialize(d)?))
+                        },).with_serializable::<crate::types::DimensionDiscount>(),
+                )
+.insert(
                     crate::types::DimensionLabel::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DimensionLabel::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DimensionLabel::deserialize(d)?))
                         },).with_serializable::<crate::types::DimensionLabel>(),
+                )
+.insert(
+                    crate::types::DiscountAppliesTo::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DiscountAppliesTo::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DiscountAppliesTo::deserialize(d)?))
+                        },).with_serializable::<crate::types::DiscountAppliesTo>(),
+                )
+.insert(
+                    crate::types::DiscountPricingTerm::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DiscountPricingTerm::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DiscountPricingTerm::deserialize(d)?))
+                        },).with_serializable::<crate::types::DiscountPricingTerm>(),
+                )
+.insert(
+                    crate::types::DiscountProduct::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DiscountProduct::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DiscountProduct::deserialize(d)?))
+                        },).with_serializable::<crate::types::DiscountProduct>(),
+                )
+.insert(
+                    crate::types::DiscountRule::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DiscountRule::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DiscountRule::deserialize(d)?))
+                        },).with_serializable::<crate::types::DiscountRule>(),
                 )
 .insert(
                     crate::types::DocumentItem::SCHEMA.shape_id().clone(),
@@ -204,6 +306,18 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::FulfillmentOptionSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::FulfillmentOptionSummary::deserialize(d)?))
                         },).with_serializable::<crate::types::FulfillmentOptionSummary>(),
+                )
+.insert(
+                    crate::types::GetOfferResult::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::GetOfferResult::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::GetOfferResult::deserialize(d)?))
+                        },).with_serializable::<crate::types::GetOfferResult>(),
+                )
+.insert(
+                    crate::types::GetProductResult::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::GetProductResult::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::GetProductResult::deserialize(d)?))
+                        },).with_serializable::<crate::types::GetProductResult>(),
                 )
 .insert(
                     crate::types::GrantItem::SCHEMA.shape_id().clone(),
@@ -294,6 +408,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::OfferSetInformation::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::OfferSetInformation::deserialize(d)?))
                         },).with_serializable::<crate::types::OfferSetInformation>(),
+                )
+.insert(
+                    crate::types::PaymentProtocol::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PaymentProtocol::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PaymentProtocol::deserialize(d)?))
+                        },).with_serializable::<crate::types::PaymentProtocol>(),
                 )
 .insert(
                     crate::types::PaymentScheduleEntry::SCHEMA.shape_id().clone(),

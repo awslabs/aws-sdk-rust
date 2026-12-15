@@ -13,6 +13,16 @@ pub use crate::types::_search_listings_sort_by::SearchListingsSortBy;
 
 pub use crate::types::_search_listings_sort_order::SearchListingsSortOrder;
 
+pub use crate::types::_batch_get_offer_request_entry::BatchGetOfferRequestEntry;
+
+pub use crate::types::_get_offer_result::GetOfferResult;
+
+pub use crate::types::_batch_get_error::BatchGetError;
+
+pub use crate::types::_batch_get_product_request_entry::BatchGetProductRequestEntry;
+
+pub use crate::types::_get_product_result::GetProductResult;
+
 pub use crate::types::_listing_associated_entity::ListingAssociatedEntity;
 
 pub use crate::types::_listing_badge::ListingBadge;
@@ -43,6 +53,8 @@ pub use crate::types::_offer_set_associated_entity::OfferSetAssociatedEntity;
 
 pub use crate::types::_offer_term::OfferTerm;
 
+pub use crate::types::_principal_offer_term::PrincipalOfferTerm;
+
 pub use crate::types::_fulfillment_option::FulfillmentOption;
 
 pub use crate::types::_listing_attribute_type::ListingAttributeType;
@@ -58,6 +70,8 @@ pub use crate::types::_search_filter::SearchFilter;
 pub use crate::types::_search_facet_type::SearchFacetType;
 
 pub use crate::types::_listing_summary::ListingSummary;
+
+pub use crate::types::_batch_get_error_code::BatchGetErrorCode;
 
 pub use crate::types::_product_information::ProductInformation;
 
@@ -118,6 +132,10 @@ pub use crate::types::_validity_term::ValidityTerm;
 pub use crate::types::_variable_payment_term::VariablePaymentTerm;
 
 pub use crate::types::_net_payment_term::NetPaymentTerm;
+
+pub use crate::types::_commitment_term::CommitmentTerm;
+
+pub use crate::types::_discount_pricing_term::DiscountPricingTerm;
 
 pub use crate::types::_amazon_machine_image_fulfillment_option::AmazonMachineImageFulfillmentOption;
 
@@ -195,6 +213,10 @@ pub use crate::types::_amazon_machine_image_recommendation::AmazonMachineImageRe
 
 pub use crate::types::_amazon_machine_image_ebs_volume::AmazonMachineImageEbsVolume;
 
+pub use crate::types::_api_type::ApiType;
+
+pub use crate::types::_api_quick_launch_status::ApiQuickLaunchStatus;
+
 pub use crate::types::_saas_quick_launch_status::SaasQuickLaunchStatus;
 
 pub use crate::types::_sage_maker_algorithm_recommendation::SageMakerAlgorithmRecommendation;
@@ -215,6 +237,8 @@ pub use crate::types::_purchase_option_associated_entity::PurchaseOptionAssociat
 
 pub use crate::types::_listing_summary_associated_entity::ListingSummaryAssociatedEntity;
 
+pub use crate::types::_payment_protocol::PaymentProtocol;
+
 pub use crate::types::_configurable_upfront_rate_card_item::ConfigurableUpfrontRateCardItem;
 
 pub use crate::types::_grant_item::GrantItem;
@@ -233,9 +257,15 @@ pub use crate::types::_usage_based_rate_card_item::UsageBasedRateCardItem;
 
 pub use crate::types::_variable_payment_request_approval_strategy::VariablePaymentRequestApprovalStrategy;
 
+pub use crate::types::_discount_rule::DiscountRule;
+
 pub use crate::types::_amazon_machine_image_operating_system::AmazonMachineImageOperatingSystem;
 
 pub use crate::types::_aws_supported_service::AwsSupportedService;
+
+pub use crate::types::_api_endpoint::ApiEndpoint;
+
+pub use crate::types::_api_access_configuration::ApiAccessConfiguration;
 
 pub use crate::types::_container_operating_system::ContainerOperatingSystem;
 
@@ -257,6 +287,8 @@ pub use crate::types::_trust_center_certification_summary::TrustCenterCertificat
 
 pub use crate::types::_use_case_summary_entry::UseCaseSummaryEntry;
 
+pub use crate::types::_payment_protocol_type::PaymentProtocolType;
+
 pub use crate::types::_selector::Selector;
 
 pub use crate::types::_constraints::Constraints;
@@ -265,7 +297,17 @@ pub use crate::types::_legal_document_type::LegalDocumentType;
 
 pub use crate::types::_payment_schedule_term_template::PaymentScheduleTermTemplate;
 
+pub use crate::types::_discount_applies_to::DiscountAppliesTo;
+
+pub use crate::types::_price_protection::PriceProtection;
+
 pub use crate::types::_amazon_machine_image_security_group::AmazonMachineImageSecurityGroup;
+
+pub use crate::types::_api_endpoint_type::ApiEndpointType;
+
+pub use crate::types::_api_registration_with_seller_configuration::ApiRegistrationWithSellerConfiguration;
+
+pub use crate::types::_api_agentic_commerce_configuration::ApiAgenticCommerceConfiguration;
 
 pub use crate::types::_saas_cloud_formation_deployment_template::SaasCloudFormationDeploymentTemplate;
 
@@ -283,11 +325,35 @@ pub use crate::types::_rate_card_item::RateCardItem;
 
 pub use crate::types::_dimension_label::DimensionLabel;
 
+pub use crate::types::_dimension_discount::DimensionDiscount;
+
+pub use crate::types::_api_authorization_type::ApiAuthorizationType;
+
+pub use crate::types::_api_integration_protocol::ApiIntegrationProtocol;
+
+pub use crate::types::_api_endpoint_schema::ApiEndpointSchema;
+
+pub use crate::types::_api_endpoint_url_parameter::ApiEndpointUrlParameter;
+
+pub use crate::types::_api_public_key_source::ApiPublicKeySource;
+
 pub use crate::types::_specialization_type::SpecializationType;
 
 pub use crate::types::_dimension_label_type::DimensionLabelType;
 
 pub use crate::types::_payment_schedule_entry::PaymentScheduleEntry;
+
+pub use crate::types::_discount_product::DiscountProduct;
+
+pub use crate::types::_api_integration_protocol_type::ApiIntegrationProtocolType;
+
+pub use crate::types::_api_endpoint_schema_type::ApiEndpointSchemaType;
+
+pub use crate::types::_api_payment_protocol::ApiPaymentProtocol;
+
+pub use crate::types::_api_jwks_key_source::ApiJwksKeySource;
+
+pub use crate::types::_api_kms_key_source::ApiKmsKeySource;
 
 pub use crate::types::_regional_price::RegionalPrice;
 
@@ -301,11 +367,53 @@ mod _amazon_machine_image_recommendation;
 
 mod _amazon_machine_image_security_group;
 
+mod _api_access_configuration;
+
+mod _api_agentic_commerce_configuration;
+
+mod _api_authorization_type;
+
+mod _api_endpoint;
+
+mod _api_endpoint_schema;
+
+mod _api_endpoint_schema_type;
+
+mod _api_endpoint_type;
+
+mod _api_endpoint_url_parameter;
+
 mod _api_fulfillment_option;
+
+mod _api_integration_protocol;
+
+mod _api_integration_protocol_type;
+
+mod _api_jwks_key_source;
+
+mod _api_kms_key_source;
+
+mod _api_payment_protocol;
+
+mod _api_public_key_source;
+
+mod _api_quick_launch_status;
+
+mod _api_registration_with_seller_configuration;
+
+mod _api_type;
 
 mod _aws_supported_service;
 
 mod _aws_vpc_sse_connect_fulfillment_option;
+
+mod _batch_get_error;
+
+mod _batch_get_error_code;
+
+mod _batch_get_offer_request_entry;
+
+mod _batch_get_product_request_entry;
 
 mod _billing_period_type;
 
@@ -322,6 +430,8 @@ mod _case_study_resource_type;
 mod _category;
 
 mod _cloud_formation_fulfillment_option;
+
+mod _commitment_term;
 
 mod _configurable_upfront_pricing_term;
 
@@ -341,9 +451,19 @@ mod _data_exchange_fulfillment_option;
 
 mod _deployed_on_aws_status;
 
+mod _dimension_discount;
+
 mod _dimension_label;
 
 mod _dimension_label_type;
+
+mod _discount_applies_to;
+
+mod _discount_pricing_term;
+
+mod _discount_product;
+
+mod _discount_rule;
 
 mod _document_item;
 
@@ -368,6 +488,10 @@ mod _fulfillment_option;
 mod _fulfillment_option_summary;
 
 mod _fulfillment_option_type;
+
+mod _get_offer_result;
+
+mod _get_product_result;
 
 mod _grant_item;
 
@@ -407,6 +531,10 @@ mod _offer_set_information;
 
 mod _offer_term;
 
+mod _payment_protocol;
+
+mod _payment_protocol_type;
+
 mod _payment_schedule_entry;
 
 mod _payment_schedule_term;
@@ -417,6 +545,8 @@ mod _percentage_range;
 
 mod _price_increase;
 
+mod _price_protection;
+
 mod _pricing_model;
 
 mod _pricing_model_type;
@@ -424,6 +554,8 @@ mod _pricing_model_type;
 mod _pricing_unit;
 
 mod _pricing_unit_type;
+
+mod _principal_offer_term;
 
 mod _product_information;
 

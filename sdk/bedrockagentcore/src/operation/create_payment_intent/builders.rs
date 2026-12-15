@@ -22,7 +22,8 @@ impl crate::operation::create_payment_intent::builders::CreatePaymentIntentInput
 }
 /// Fluent builder constructing a request to `CreatePaymentIntent`.
 ///
-/// Create a new payment intent. A payment intent represents a customer's intention to make a payment. It captures the checkout details (line items, total amount, return URL) and serves as the entry point for the traditional payment flow before a specific connector is selected. Authentication: IAM or OAuth
+/// <p>Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. <code>CreatePaymentIntent</code> creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment.</p>
+/// <p>Before the payment can proceed, the buyer approves the payment intent through the URL that <code>CreateBuyerApprovalUrl</code> returns.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreatePaymentIntentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,101 +110,125 @@ impl CreatePaymentIntentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn user_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.user_id(input.into());
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn set_user_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_user_id(input);
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn get_user_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_id()
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn agent_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.agent_name(input.into());
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn set_agent_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_agent_name(input);
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn get_agent_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_agent_name()
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn payment_manager_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_manager_arn(input.into());
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn set_payment_manager_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_manager_arn(input);
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn get_payment_manager_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_manager_arn()
     }
-    /// The connector used for this payment intent.
+    /// <p>The ID of the payment connector that processes this payment intent.</p>
     pub fn payment_connector_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_connector_id(input.into());
         self
     }
-    /// The connector used for this payment intent.
+    /// <p>The ID of the payment connector that processes this payment intent.</p>
     pub fn set_payment_connector_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_connector_id(input);
         self
     }
-    /// The connector used for this payment intent.
+    /// <p>The ID of the payment connector that processes this payment intent.</p>
     pub fn get_payment_connector_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_connector_id()
     }
-    /// The checkout details for this payment intent including line items and total amount.
+    /// <p>The checkout details for this payment intent, including the line items and the total amount.</p>
     pub fn checkout_details(mut self, input: crate::types::PaymentIntentCheckoutDetails) -> Self {
         self.inner = self.inner.checkout_details(input);
         self
     }
-    /// The checkout details for this payment intent including line items and total amount.
+    /// <p>The checkout details for this payment intent, including the line items and the total amount.</p>
     pub fn set_checkout_details(mut self, input: ::std::option::Option<crate::types::PaymentIntentCheckoutDetails>) -> Self {
         self.inner = self.inner.set_checkout_details(input);
         self
     }
-    /// The checkout details for this payment intent including line items and total amount.
+    /// <p>The checkout details for this payment intent, including the line items and the total amount.</p>
     pub fn get_checkout_details(&self) -> &::std::option::Option<crate::types::PaymentIntentCheckoutDetails> {
         self.inner.get_checkout_details()
     }
-    /// The capture timing strategy (INSTANT | FUTURE).
+    /// <p>When the funds are captured. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p></li>
+    /// <li>
+    /// <p><code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p></li>
+    /// <li>
+    /// <p><code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p></li>
+    /// </ul>
     pub fn capture_strategy(mut self, input: crate::types::CaptureStrategy) -> Self {
         self.inner = self.inner.capture_strategy(input);
         self
     }
-    /// The capture timing strategy (INSTANT | FUTURE).
+    /// <p>When the funds are captured. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p></li>
+    /// <li>
+    /// <p><code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p></li>
+    /// <li>
+    /// <p><code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p></li>
+    /// </ul>
     pub fn set_capture_strategy(mut self, input: ::std::option::Option<crate::types::CaptureStrategy>) -> Self {
         self.inner = self.inner.set_capture_strategy(input);
         self
     }
-    /// The capture timing strategy (INSTANT | FUTURE).
+    /// <p>When the funds are captured. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p></li>
+    /// <li>
+    /// <p><code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p></li>
+    /// <li>
+    /// <p><code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p></li>
+    /// </ul>
     pub fn get_capture_strategy(&self) -> &::std::option::Option<crate::types::CaptureStrategy> {
         self.inner.get_capture_strategy()
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

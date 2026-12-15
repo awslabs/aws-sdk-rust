@@ -63,6 +63,8 @@ pub use crate::types::_ami_product_filters::AmiProductFilters;
 
 pub use crate::types::_offer_filters::OfferFilters;
 
+pub use crate::types::_principal_offer_filters::PrincipalOfferFilters;
+
 pub use crate::types::_container_product_filters::ContainerProductFilters;
 
 pub use crate::types::_resale_authorization_filters::ResaleAuthorizationFilters;
@@ -82,6 +84,8 @@ pub use crate::types::_saa_s_product_sort::SaaSProductSort;
 pub use crate::types::_ami_product_sort::AmiProductSort;
 
 pub use crate::types::_offer_sort::OfferSort;
+
+pub use crate::types::_principal_offer_sort::PrincipalOfferSort;
 
 pub use crate::types::_container_product_sort::ContainerProductSort;
 
@@ -168,6 +172,26 @@ pub use crate::types::_offer_target_agreement_id_filter::OfferTargetAgreementIdF
 pub use crate::types::_offer_target_agreement_intent_filter::OfferTargetAgreementIntentFilter;
 
 pub use crate::types::_offer_created_by_source_filter::OfferCreatedBySourceFilter;
+
+pub use crate::types::_principal_offer_entity_id_filter::PrincipalOfferEntityIdFilter;
+
+pub use crate::types::_principal_offer_name_filter::PrincipalOfferNameFilter;
+
+pub use crate::types::_principal_offer_release_date_filter::PrincipalOfferReleaseDateFilter;
+
+pub use crate::types::_principal_offer_availability_end_date_filter::PrincipalOfferAvailabilityEndDateFilter;
+
+pub use crate::types::_principal_offer_buyer_accounts_filter::PrincipalOfferBuyerAccountsFilter;
+
+pub use crate::types::_principal_offer_state_filter::PrincipalOfferStateFilter;
+
+pub use crate::types::_principal_offer_last_modified_date_filter::PrincipalOfferLastModifiedDateFilter;
+
+pub use crate::types::_principal_offer_target_agreement_id_filter::PrincipalOfferTargetAgreementIdFilter;
+
+pub use crate::types::_principal_offer_target_agreement_intent_filter::PrincipalOfferTargetAgreementIntentFilter;
+
+pub use crate::types::_principal_offer_acceptance_strategy_filter::PrincipalOfferAcceptanceStrategyFilter;
 
 pub use crate::types::_container_product_entity_id_filter::ContainerProductEntityIdFilter;
 
@@ -261,6 +285,8 @@ pub use crate::types::_ami_product_sort_by::AmiProductSortBy;
 
 pub use crate::types::_offer_sort_by::OfferSortBy;
 
+pub use crate::types::_principal_offer_sort_by::PrincipalOfferSortBy;
+
 pub use crate::types::_container_product_sort_by::ContainerProductSortBy;
 
 pub use crate::types::_resale_authorization_sort_by::ResaleAuthorizationSortBy;
@@ -282,6 +308,8 @@ pub use crate::types::_data_product_summary::DataProductSummary;
 pub use crate::types::_saa_s_product_summary::SaaSProductSummary;
 
 pub use crate::types::_offer_summary::OfferSummary;
+
+pub use crate::types::_principal_offer_summary::PrincipalOfferSummary;
 
 pub use crate::types::_resale_authorization_summary::ResaleAuthorizationSummary;
 
@@ -310,6 +338,12 @@ pub use crate::types::_offer_release_date_filter_date_range::OfferReleaseDateFil
 pub use crate::types::_offer_availability_end_date_filter_date_range::OfferAvailabilityEndDateFilterDateRange;
 
 pub use crate::types::_offer_last_modified_date_filter_date_range::OfferLastModifiedDateFilterDateRange;
+
+pub use crate::types::_principal_offer_release_date_filter_date_range::PrincipalOfferReleaseDateFilterDateRange;
+
+pub use crate::types::_principal_offer_availability_end_date_filter_date_range::PrincipalOfferAvailabilityEndDateFilterDateRange;
+
+pub use crate::types::_principal_offer_last_modified_date_filter_date_range::PrincipalOfferLastModifiedDateFilterDateRange;
 
 pub use crate::types::_container_product_last_modified_date_filter_date_range::ContainerProductLastModifiedDateFilterDateRange;
 
@@ -342,6 +376,12 @@ pub use crate::types::_offer_state_string::OfferStateString;
 pub use crate::types::_offer_target_agreement_intent_string::OfferTargetAgreementIntentString;
 
 pub use crate::types::_offer_created_by_source_string::OfferCreatedBySourceString;
+
+pub use crate::types::_principal_offer_state_string::PrincipalOfferStateString;
+
+pub use crate::types::_principal_offer_target_agreement_intent_string::PrincipalOfferTargetAgreementIntentString;
+
+pub use crate::types::_principal_offer_acceptance_strategy_string::PrincipalOfferAcceptanceStrategyString;
 
 pub use crate::types::_resale_authorization_status_string::ResaleAuthorizationStatusString;
 
@@ -676,6 +716,46 @@ mod _offer_targeting_filter;
 mod _offer_targeting_string;
 
 mod _ownership_type;
+
+mod _principal_offer_acceptance_strategy_filter;
+
+mod _principal_offer_acceptance_strategy_string;
+
+mod _principal_offer_availability_end_date_filter;
+
+mod _principal_offer_availability_end_date_filter_date_range;
+
+mod _principal_offer_buyer_accounts_filter;
+
+mod _principal_offer_entity_id_filter;
+
+mod _principal_offer_filters;
+
+mod _principal_offer_last_modified_date_filter;
+
+mod _principal_offer_last_modified_date_filter_date_range;
+
+mod _principal_offer_name_filter;
+
+mod _principal_offer_release_date_filter;
+
+mod _principal_offer_release_date_filter_date_range;
+
+mod _principal_offer_sort;
+
+mod _principal_offer_sort_by;
+
+mod _principal_offer_state_filter;
+
+mod _principal_offer_state_string;
+
+mod _principal_offer_summary;
+
+mod _principal_offer_target_agreement_id_filter;
+
+mod _principal_offer_target_agreement_intent_filter;
+
+mod _principal_offer_target_agreement_intent_string;
 
 mod _product_content_recommendations;
 

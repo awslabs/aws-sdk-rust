@@ -175,4 +175,18 @@ impl AssociateServiceFluentBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>> {
         self.inner.get_capabilities()
     }
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub fn notification_policy(mut self, input: crate::types::NotificationPolicy) -> Self {
+        self.inner = self.inner.notification_policy(input);
+        self
+    }
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub fn set_notification_policy(mut self, input: ::std::option::Option<crate::types::NotificationPolicy>) -> Self {
+        self.inner = self.inner.set_notification_policy(input);
+        self
+    }
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub fn get_notification_policy(&self) -> &::std::option::Option<crate::types::NotificationPolicy> {
+        self.inner.get_notification_policy()
+    }
 }

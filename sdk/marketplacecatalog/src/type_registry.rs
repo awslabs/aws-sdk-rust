@@ -638,6 +638,102 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::OfferTargetingFilter>(),
                 )
 .insert(
+                    crate::types::PrincipalOfferAcceptanceStrategyFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferAcceptanceStrategyFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferAcceptanceStrategyFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferAcceptanceStrategyFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferAvailabilityEndDateFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferAvailabilityEndDateFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferAvailabilityEndDateFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferAvailabilityEndDateFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferAvailabilityEndDateFilterDateRange::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferAvailabilityEndDateFilterDateRange::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferAvailabilityEndDateFilterDateRange::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferAvailabilityEndDateFilterDateRange>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferBuyerAccountsFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferBuyerAccountsFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferBuyerAccountsFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferBuyerAccountsFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferEntityIdFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferEntityIdFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferEntityIdFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferEntityIdFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferFilters::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferFilters::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferFilters::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferFilters>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferLastModifiedDateFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferLastModifiedDateFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferLastModifiedDateFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferLastModifiedDateFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferLastModifiedDateFilterDateRange::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferLastModifiedDateFilterDateRange::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferLastModifiedDateFilterDateRange::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferLastModifiedDateFilterDateRange>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferNameFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferNameFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferNameFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferNameFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferReleaseDateFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferReleaseDateFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferReleaseDateFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferReleaseDateFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferReleaseDateFilterDateRange::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferReleaseDateFilterDateRange::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferReleaseDateFilterDateRange::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferReleaseDateFilterDateRange>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferSort::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferSort::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferSort::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferSort>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferStateFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferStateFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferStateFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferStateFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferSummary>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferTargetAgreementIdFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferTargetAgreementIdFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferTargetAgreementIdFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferTargetAgreementIdFilter>(),
+                )
+.insert(
+                    crate::types::PrincipalOfferTargetAgreementIntentFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PrincipalOfferTargetAgreementIntentFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PrincipalOfferTargetAgreementIntentFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::PrincipalOfferTargetAgreementIntentFilter>(),
+                )
+.insert(
                     crate::types::ProductContentRecommendations::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ProductContentRecommendations::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ProductContentRecommendations::deserialize(d)?))

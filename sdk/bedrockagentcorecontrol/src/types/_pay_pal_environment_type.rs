@@ -43,9 +43,9 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum PayPalEnvironmentType {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The PayPal production environment.</p>
     Live,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The PayPal sandbox environment, for testing.</p>
     Sandbox,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

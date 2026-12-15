@@ -31,6 +31,18 @@ static DISTRIBUTIONDATA_MEMBER_DATA_TYPE: ::aws_smithy_schema::Schema<'static> =
     "DataType",
     2,
 );
+static DISTRIBUTIONDATA_MEMBER_NULL_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#DistributionData$NullCount", "com.amazonaws.glue", "DistributionData"),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "NullCount",
+    3,
+);
+static DISTRIBUTIONDATA_MEMBER_TAIL_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#DistributionData$TailCount", "com.amazonaws.glue", "DistributionData"),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "TailCount",
+    4,
+);
 static DISTRIBUTIONDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#DistributionData", "com.amazonaws.glue", "DistributionData"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -38,6 +50,8 @@ static DISTRIBUTIONDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &DISTRIBUTIONDATA_MEMBER_BIN_EDGES,
         &DISTRIBUTIONDATA_MEMBER_COUNT,
         &DISTRIBUTIONDATA_MEMBER_DATA_TYPE,
+        &DISTRIBUTIONDATA_MEMBER_NULL_COUNT,
+        &DISTRIBUTIONDATA_MEMBER_TAIL_COUNT,
     ],
 );
 impl crate::types::DistributionData {
@@ -79,6 +93,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Distributi
         if let Some(ref val) = self.data_type {
             ser.write_string(&DISTRIBUTIONDATA_MEMBER_DATA_TYPE, val)?;
         }
+        if let Some(ref val) = self.null_count {
+            ser.write_integer(&DISTRIBUTIONDATA_MEMBER_NULL_COUNT, *val)?;
+        }
+        if let Some(ref val) = self.tail_count {
+            ser.write_integer(&DISTRIBUTIONDATA_MEMBER_TAIL_COUNT, *val)?;
+        }
         Ok(())
     }
 }
@@ -115,6 +135,20 @@ impl crate::types::builders::DistributionDataBuilder {
                         deser.read_null()?;
                     } else {
                         self.data_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.null_count = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tail_count = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

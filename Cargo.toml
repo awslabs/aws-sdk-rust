@@ -1,11 +1,11 @@
 [workspace]
 resolver = "2"
 exclude = [
-    "tests/telemetry",
-    "tests/webassembly-no-os",
+    "tests/no-default-features",
     "tests/webassembly-wstd",
     "tests/no-http-02x",
-    "tests/no-default-features"
+    "tests/webassembly-no-os",
+    "tests/telemetry"
 ]
 members = [
     "sdk/abusesignal",
@@ -130,6 +130,8 @@ members = [
     "sdk/cloudwatchevents",
     "sdk/cloudwatchlogs",
     "sdk/cloudwatchomni",
+    "sdk/coda",
+    "sdk/codaaccess",
     "sdk/codeartifact",
     "sdk/codebuild",
     "sdk/codecatalyst",
@@ -292,7 +294,6 @@ members = [
     "sdk/licensemanagerusersubscriptions",
     "sdk/lightsail",
     "sdk/location",
-    "sdk/lookoutequipment",
     "sdk/m2",
     "sdk/machinelearning",
     "sdk/macie2",
@@ -375,7 +376,6 @@ members = [
     "sdk/polly",
     "sdk/pricing",
     "sdk/pricingplanmanager",
-    "sdk/proton",
     "sdk/qapps",
     "sdk/qbusiness",
     "sdk/qconnect",

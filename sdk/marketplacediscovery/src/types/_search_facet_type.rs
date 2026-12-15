@@ -18,6 +18,7 @@
 ///     SearchFacetType::DeployedOnAws => { /* ... */ },
 ///     SearchFacetType::FulfillmentOptionType => { /* ... */ },
 ///     SearchFacetType::NumberOfProducts => { /* ... */ },
+///     SearchFacetType::PaymentProtocol => { /* ... */ },
 ///     SearchFacetType::PricingModel => { /* ... */ },
 ///     SearchFacetType::PricingUnit => { /* ... */ },
 ///     SearchFacetType::Publisher => { /* ... */ },
@@ -66,6 +67,8 @@ pub enum SearchFacetType {
     #[allow(missing_docs)] // documentation missing in model
     NumberOfProducts,
     #[allow(missing_docs)] // documentation missing in model
+    PaymentProtocol,
+    #[allow(missing_docs)] // documentation missing in model
     PricingModel,
     #[allow(missing_docs)] // documentation missing in model
     PricingUnit,
@@ -92,6 +95,7 @@ impl ::std::convert::From<&str> for SearchFacetType {
             "DEPLOYED_ON_AWS" => SearchFacetType::DeployedOnAws,
             "FULFILLMENT_OPTION_TYPE" => SearchFacetType::FulfillmentOptionType,
             "NUMBER_OF_PRODUCTS" => SearchFacetType::NumberOfProducts,
+            "PAYMENT_PROTOCOL" => SearchFacetType::PaymentProtocol,
             "PRICING_MODEL" => SearchFacetType::PricingModel,
             "PRICING_UNIT" => SearchFacetType::PricingUnit,
             "PUBLISHER" => SearchFacetType::Publisher,
@@ -120,6 +124,7 @@ impl SearchFacetType {
             SearchFacetType::DeployedOnAws => "DEPLOYED_ON_AWS",
             SearchFacetType::FulfillmentOptionType => "FULFILLMENT_OPTION_TYPE",
             SearchFacetType::NumberOfProducts => "NUMBER_OF_PRODUCTS",
+            SearchFacetType::PaymentProtocol => "PAYMENT_PROTOCOL",
             SearchFacetType::PricingModel => "PRICING_MODEL",
             SearchFacetType::PricingUnit => "PRICING_UNIT",
             SearchFacetType::Publisher => "PUBLISHER",
@@ -139,6 +144,7 @@ impl SearchFacetType {
             "DEPLOYED_ON_AWS",
             "FULFILLMENT_OPTION_TYPE",
             "NUMBER_OF_PRODUCTS",
+            "PAYMENT_PROTOCOL",
             "PRICING_MODEL",
             "PRICING_UNIT",
             "PUBLISHER",
@@ -175,6 +181,7 @@ impl ::std::fmt::Display for SearchFacetType {
             SearchFacetType::DeployedOnAws => write!(f, "DEPLOYED_ON_AWS"),
             SearchFacetType::FulfillmentOptionType => write!(f, "FULFILLMENT_OPTION_TYPE"),
             SearchFacetType::NumberOfProducts => write!(f, "NUMBER_OF_PRODUCTS"),
+            SearchFacetType::PaymentProtocol => write!(f, "PAYMENT_PROTOCOL"),
             SearchFacetType::PricingModel => write!(f, "PRICING_MODEL"),
             SearchFacetType::PricingUnit => write!(f, "PRICING_UNIT"),
             SearchFacetType::Publisher => write!(f, "PUBLISHER"),

@@ -26,6 +26,7 @@ impl crate::operation::get_software_statistics_v2::builders::GetSoftwareStatisti
 /// <p>Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count.</p>
 /// <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p>
 /// <p>This operation doesn't paginate. Use <code>MaxStatisticResults</code> to control how many grouping values are returned.</p>
+/// <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetSoftwareStatisticsV2FluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

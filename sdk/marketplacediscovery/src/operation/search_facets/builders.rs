@@ -206,6 +206,12 @@ impl SearchFacetsFluentBuilder {
     /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
     /// </dd>
     /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p><code>PaymentProtocolType</code> values, such as <code>X402</code>.</p>
+    /// </dd>
+    /// <dt>
     /// PRICING_MODEL
     /// </dt>
     /// <dd>
@@ -291,6 +297,12 @@ impl SearchFacetsFluentBuilder {
     /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
     /// </dd>
     /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p><code>PaymentProtocolType</code> values, such as <code>X402</code>.</p>
+    /// </dd>
+    /// <dt>
     /// PRICING_MODEL
     /// </dt>
     /// <dd>
@@ -374,6 +386,12 @@ impl SearchFacetsFluentBuilder {
     /// </dt>
     /// <dd>
     /// <p><code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p><code>PaymentProtocolType</code> values, such as <code>X402</code>.</p>
     /// </dd>
     /// <dt>
     /// PRICING_MODEL

@@ -23,6 +23,7 @@ impl crate::operation::update_connector_v2::builders::UpdateConnectorV2InputBuil
 /// Fluent builder constructing a request to `UpdateConnectorV2`.
 ///
 /// <p>Grants permission to update a connectorV2 based on its id and input parameters.</p>
+/// <p>To update an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an <code>AccessDeniedException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateConnectorV2FluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

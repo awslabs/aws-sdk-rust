@@ -353,6 +353,25 @@ pub struct RestoreDbInstanceFromDbSnapshotInput {
     /// <p><code>auto-backup</code> - The DB instance's automated backup.</p></li>
     /// </ul>
     pub tag_specifications: ::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>>,
+    /// <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p>
+    /// <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p>
+    /// <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p></li>
+    /// <li>
+    /// <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p>
+    /// <ul>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p></li>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p></li>
+    /// </ul><note>
+    /// <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p>
+    /// </note>
+    pub kms_key_id: ::std::option::Option<::std::string::String>,
     /// <p>Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.</p>
     /// <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html">Password management with Amazon Web Services Secrets Manager</a> in the <i>Amazon RDS User Guide</i>.</p>
     /// <p>Constraints:</p>
@@ -826,6 +845,27 @@ impl RestoreDbInstanceFromDbSnapshotInput {
     pub fn tag_specifications(&self) -> &[crate::types::TagSpecification] {
         self.tag_specifications.as_deref().unwrap_or_default()
     }
+    /// <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p>
+    /// <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p>
+    /// <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p></li>
+    /// <li>
+    /// <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p>
+    /// <ul>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p></li>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p></li>
+    /// </ul><note>
+    /// <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p>
+    /// </note>
+    pub fn kms_key_id(&self) -> ::std::option::Option<&str> {
+        self.kms_key_id.as_deref()
+    }
     /// <p>Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.</p>
     /// <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html">Password management with Amazon Web Services Secrets Manager</a> in the <i>Amazon RDS User Guide</i>.</p>
     /// <p>Constraints:</p>
@@ -895,6 +935,7 @@ impl ::std::fmt::Debug for RestoreDbInstanceFromDbSnapshotInput {
         formatter.field("engine_lifecycle_support", &self.engine_lifecycle_support);
         formatter.field("additional_storage_volumes", &self.additional_storage_volumes);
         formatter.field("tag_specifications", &self.tag_specifications);
+        formatter.field("kms_key_id", &self.kms_key_id);
         formatter.field("manage_master_user_password", &self.manage_master_user_password);
         formatter.field("master_user_secret_kms_key_id", &self.master_user_secret_kms_key_id);
         formatter.finish()
@@ -958,6 +999,7 @@ pub struct RestoreDbInstanceFromDbSnapshotInputBuilder {
     pub(crate) engine_lifecycle_support: ::std::option::Option<::std::string::String>,
     pub(crate) additional_storage_volumes: ::std::option::Option<::std::vec::Vec<crate::types::AdditionalStorageVolume>>,
     pub(crate) tag_specifications: ::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>>,
+    pub(crate) kms_key_id: ::std::option::Option<::std::string::String>,
     pub(crate) manage_master_user_password: ::std::option::Option<bool>,
     pub(crate) master_user_secret_kms_key_id: ::std::option::Option<::std::string::String>,
 }
@@ -2428,6 +2470,71 @@ impl RestoreDbInstanceFromDbSnapshotInputBuilder {
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {
         &self.tag_specifications
     }
+    /// <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p>
+    /// <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p>
+    /// <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p></li>
+    /// <li>
+    /// <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p>
+    /// <ul>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p></li>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p></li>
+    /// </ul><note>
+    /// <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p>
+    /// </note>
+    pub fn kms_key_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.kms_key_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p>
+    /// <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p>
+    /// <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p></li>
+    /// <li>
+    /// <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p>
+    /// <ul>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p></li>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p></li>
+    /// </ul><note>
+    /// <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p>
+    /// </note>
+    pub fn set_kms_key_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.kms_key_id = input;
+        self
+    }
+    /// <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p>
+    /// <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p>
+    /// <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p></li>
+    /// <li>
+    /// <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p>
+    /// <ul>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p></li>
+    /// <li>
+    /// <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p></li>
+    /// </ul><note>
+    /// <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p>
+    /// </note>
+    pub fn get_kms_key_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.kms_key_id
+    }
     /// <p>Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.</p>
     /// <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html">Password management with Amazon Web Services Secrets Manager</a> in the <i>Amazon RDS User Guide</i>.</p>
     /// <p>Constraints:</p>
@@ -2542,6 +2649,7 @@ impl RestoreDbInstanceFromDbSnapshotInputBuilder {
                 engine_lifecycle_support: self.engine_lifecycle_support,
                 additional_storage_volumes: self.additional_storage_volumes,
                 tag_specifications: self.tag_specifications,
+                kms_key_id: self.kms_key_id,
                 manage_master_user_password: self.manage_master_user_password,
                 master_user_secret_kms_key_id: self.master_user_secret_kms_key_id,
             },
@@ -2598,6 +2706,7 @@ impl ::std::fmt::Debug for RestoreDbInstanceFromDbSnapshotInputBuilder {
         formatter.field("engine_lifecycle_support", &self.engine_lifecycle_support);
         formatter.field("additional_storage_volumes", &self.additional_storage_volumes);
         formatter.field("tag_specifications", &self.tag_specifications);
+        formatter.field("kms_key_id", &self.kms_key_id);
         formatter.field("manage_master_user_password", &self.manage_master_user_password);
         formatter.field("master_user_secret_kms_key_id", &self.master_user_secret_kms_key_id);
         formatter.finish()

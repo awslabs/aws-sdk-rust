@@ -263,6 +263,10 @@ pub(crate) mod shape_categories_attribute_and_condition;
 
 pub(crate) mod shape_categories_attribute_filter;
 
+pub(crate) mod shape_channels_config;
+
+pub(crate) mod shape_channels_distribution;
+
 pub(crate) mod shape_chat_contact_metrics;
 
 pub(crate) mod shape_chat_entry_point_parameters;

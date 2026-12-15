@@ -106,6 +106,12 @@ static IMAGE_MEMBER_IMAGE_PERMISSIONS: ::aws_smithy_schema::Schema<'static> = ::
     "ImagePermissions",
     15,
 );
+static IMAGE_MEMBER_ROOT_VOLUME_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#Image$RootVolumeConfig", "com.amazonaws.appstream", "Image"),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "RootVolumeConfig",
+    16,
+);
 static IMAGE_MEMBER_IMAGE_ERRORS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream#ResourceErrors$member",
@@ -120,7 +126,7 @@ static IMAGE_MEMBER_IMAGE_ERRORS: ::aws_smithy_schema::Schema<'static> = ::aws_s
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#Image$ImageErrors", "com.amazonaws.appstream", "Image"),
     ::aws_smithy_schema::ShapeType::List,
     "ImageErrors",
-    16,
+    17,
 )
 .with_list_member(&IMAGE_MEMBER_IMAGE_ERRORS_MEMBER);
 static IMAGE_MEMBER_LATEST_APPSTREAM_AGENT_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -131,7 +137,7 @@ static IMAGE_MEMBER_LATEST_APPSTREAM_AGENT_VERSION: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "LatestAppstreamAgentVersion",
-    17,
+    18,
 );
 static IMAGE_MEMBER_SUPPORTED_INSTANCE_FAMILIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#StringList$member", "com.amazonaws.appstream", "StringList"),
@@ -147,7 +153,7 @@ static IMAGE_MEMBER_SUPPORTED_INSTANCE_FAMILIES: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::List,
     "SupportedInstanceFamilies",
-    18,
+    19,
 )
 .with_list_member(&IMAGE_MEMBER_SUPPORTED_INSTANCE_FAMILIES_MEMBER);
 static IMAGE_MEMBER_DYNAMIC_APP_PROVIDERS_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -158,22 +164,12 @@ static IMAGE_MEMBER_DYNAMIC_APP_PROVIDERS_ENABLED: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "DynamicAppProvidersEnabled",
-    19,
+    20,
 );
 static IMAGE_MEMBER_IMAGE_SHARED_WITH_OTHERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#Image$ImageSharedWithOthers", "com.amazonaws.appstream", "Image"),
     ::aws_smithy_schema::ShapeType::String,
     "ImageSharedWithOthers",
-    20,
-);
-static IMAGE_MEMBER_MANAGED_SOFTWARE_INCLUDED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.appstream#Image$ManagedSoftwareIncluded",
-        "com.amazonaws.appstream",
-        "Image",
-    ),
-    ::aws_smithy_schema::ShapeType::Boolean,
-    "ManagedSoftwareIncluded",
     21,
 );
 static IMAGE_MEMBER_IMAGE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -187,6 +183,16 @@ static IMAGE_MEMBER_IMAGE_SOFTWARE_METADATA: ::aws_smithy_schema::Schema<'static
     ::aws_smithy_schema::ShapeType::Structure,
     "ImageSoftwareMetadata",
     23,
+);
+static IMAGE_MEMBER_MANAGED_SOFTWARE_INCLUDED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.appstream#Image$ManagedSoftwareIncluded",
+        "com.amazonaws.appstream",
+        "Image",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "ManagedSoftwareIncluded",
+    24,
 );
 static IMAGE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#Image", "com.amazonaws.appstream", "Image"),
@@ -208,14 +214,15 @@ static IMAGE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema:
         &IMAGE_MEMBER_PUBLIC_BASE_IMAGE_RELEASED_DATE,
         &IMAGE_MEMBER_APPSTREAM_AGENT_VERSION,
         &IMAGE_MEMBER_IMAGE_PERMISSIONS,
+        &IMAGE_MEMBER_ROOT_VOLUME_CONFIG,
         &IMAGE_MEMBER_IMAGE_ERRORS,
         &IMAGE_MEMBER_LATEST_APPSTREAM_AGENT_VERSION,
         &IMAGE_MEMBER_SUPPORTED_INSTANCE_FAMILIES,
         &IMAGE_MEMBER_DYNAMIC_APP_PROVIDERS_ENABLED,
         &IMAGE_MEMBER_IMAGE_SHARED_WITH_OTHERS,
-        &IMAGE_MEMBER_MANAGED_SOFTWARE_INCLUDED,
         &IMAGE_MEMBER_IMAGE_TYPE,
         &IMAGE_MEMBER_IMAGE_SOFTWARE_METADATA,
+        &IMAGE_MEMBER_MANAGED_SOFTWARE_INCLUDED,
     ],
 );
 impl crate::types::Image {
@@ -288,6 +295,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Image {
         if let Some(ref val) = self.image_permissions {
             ser.write_struct(&IMAGE_MEMBER_IMAGE_PERMISSIONS, val)?;
         }
+        if let Some(ref val) = self.root_volume_config {
+            ser.write_struct(&IMAGE_MEMBER_ROOT_VOLUME_CONFIG, val)?;
+        }
         if let Some(ref val) = self.image_errors {
             ser.write_list(
                 &IMAGE_MEMBER_IMAGE_ERRORS,
@@ -319,14 +329,14 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Image {
         if let Some(ref val) = self.image_shared_with_others {
             ser.write_string(&IMAGE_MEMBER_IMAGE_SHARED_WITH_OTHERS, val.as_str())?;
         }
-        if let Some(ref val) = self.managed_software_included {
-            ser.write_boolean(&IMAGE_MEMBER_MANAGED_SOFTWARE_INCLUDED, *val)?;
-        }
         if let Some(ref val) = self.image_type {
             ser.write_string(&IMAGE_MEMBER_IMAGE_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.image_software_metadata {
             ser.write_struct(&IMAGE_MEMBER_IMAGE_SOFTWARE_METADATA, val)?;
+        }
+        if let Some(ref val) = self.managed_software_included {
+            ser.write_boolean(&IMAGE_MEMBER_MANAGED_SOFTWARE_INCLUDED, *val)?;
         }
         Ok(())
     }
@@ -468,6 +478,13 @@ impl crate::types::builders::ImageBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.root_volume_config = Some(crate::types::VolumeConfig::deserialize(deser)?);
+                    }
+                }
+                Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.image_errors = Some({
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
@@ -478,7 +495,7 @@ impl crate::types::builders::ImageBuilder {
                         });
                     }
                 }
-                Some(17) => {
+                Some(18) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -486,14 +503,14 @@ impl crate::types::builders::ImageBuilder {
                             Some(crate::types::LatestAppstreamAgentVersion::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(18) => {
+                Some(19) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.supported_instance_families = Some(deser.read_string_list(member)?);
                     }
                 }
-                Some(19) => {
+                Some(20) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -501,18 +518,11 @@ impl crate::types::builders::ImageBuilder {
                             Some(crate::types::DynamicAppProvidersEnabled::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(20) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.image_shared_with_others = Some(crate::types::ImageSharedWithOthers::from(deser.read_string(member)?.as_str()));
-                    }
-                }
                 Some(21) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.managed_software_included = Some(deser.read_boolean(member)?);
+                        self.image_shared_with_others = Some(crate::types::ImageSharedWithOthers::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(22) => {
@@ -527,6 +537,13 @@ impl crate::types::builders::ImageBuilder {
                         deser.read_null()?;
                     } else {
                         self.image_software_metadata = Some(crate::types::ImageSoftwareMetadata::deserialize(deser)?);
+                    }
+                }
+                Some(24) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.managed_software_included = Some(deser.read_boolean(member)?);
                     }
                 }
                 _ => {}

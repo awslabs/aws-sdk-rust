@@ -143,10 +143,10 @@ pub struct Fleet {
     /// <p>The capacity status for the fleet.</p>
     pub compute_capacity_status: ::std::option::Option<crate::types::ComputeCapacityStatus>,
     /// <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p>
-    /// <p>Specify a value between 600 and 360000.</p>
+    /// <p>Specify a value between 600 and 432000.</p>
     pub max_user_duration_in_seconds: ::std::option::Option<i32>,
     /// <p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub disconnect_timeout_in_seconds: ::std::option::Option<i32>,
     /// <p>The current state for the fleet.</p>
     pub state: ::std::option::Option<crate::types::FleetState>,
@@ -181,10 +181,10 @@ pub struct Fleet {
     pub session_script_s3_location: ::std::option::Option<crate::types::S3Location>,
     /// <p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>
     pub max_sessions_per_instance: ::std::option::Option<i32>,
-    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
-    pub root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.</p>
     pub disable_imdsv1: ::std::option::Option<bool>,
+    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
+    pub root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
 }
 impl Fleet {
     /// <p>The Amazon Resource Name (ARN) for the fleet.</p>
@@ -344,12 +344,12 @@ impl Fleet {
         self.compute_capacity_status.as_ref()
     }
     /// <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p>
-    /// <p>Specify a value between 600 and 360000.</p>
+    /// <p>Specify a value between 600 and 432000.</p>
     pub fn max_user_duration_in_seconds(&self) -> ::std::option::Option<i32> {
         self.max_user_duration_in_seconds
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn disconnect_timeout_in_seconds(&self) -> ::std::option::Option<i32> {
         self.disconnect_timeout_in_seconds
     }
@@ -418,13 +418,13 @@ impl Fleet {
     pub fn max_sessions_per_instance(&self) -> ::std::option::Option<i32> {
         self.max_sessions_per_instance
     }
-    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
-    pub fn root_volume_config(&self) -> ::std::option::Option<&crate::types::VolumeConfig> {
-        self.root_volume_config.as_ref()
-    }
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.</p>
     pub fn disable_imdsv1(&self) -> ::std::option::Option<bool> {
         self.disable_imdsv1
+    }
+    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
+    pub fn root_volume_config(&self) -> ::std::option::Option<&crate::types::VolumeConfig> {
+        self.root_volume_config.as_ref()
     }
 }
 impl Fleet {
@@ -463,8 +463,8 @@ pub struct FleetBuilder {
     pub(crate) usb_device_filter_strings: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) session_script_s3_location: ::std::option::Option<crate::types::S3Location>,
     pub(crate) max_sessions_per_instance: ::std::option::Option<i32>,
-    pub(crate) root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
     pub(crate) disable_imdsv1: ::std::option::Option<bool>,
+    pub(crate) root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
 }
 impl FleetBuilder {
     /// <p>The Amazon Resource Name (ARN) for the fleet.</p>
@@ -958,36 +958,36 @@ impl FleetBuilder {
         &self.compute_capacity_status
     }
     /// <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p>
-    /// <p>Specify a value between 600 and 360000.</p>
+    /// <p>Specify a value between 600 and 432000.</p>
     pub fn max_user_duration_in_seconds(mut self, input: i32) -> Self {
         self.max_user_duration_in_seconds = ::std::option::Option::Some(input);
         self
     }
     /// <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p>
-    /// <p>Specify a value between 600 and 360000.</p>
+    /// <p>Specify a value between 600 and 432000.</p>
     pub fn set_max_user_duration_in_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_user_duration_in_seconds = input;
         self
     }
     /// <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p>
-    /// <p>Specify a value between 600 and 360000.</p>
+    /// <p>Specify a value between 600 and 432000.</p>
     pub fn get_max_user_duration_in_seconds(&self) -> &::std::option::Option<i32> {
         &self.max_user_duration_in_seconds
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn disconnect_timeout_in_seconds(mut self, input: i32) -> Self {
         self.disconnect_timeout_in_seconds = ::std::option::Option::Some(input);
         self
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn set_disconnect_timeout_in_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
         self.disconnect_timeout_in_seconds = input;
         self
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn get_disconnect_timeout_in_seconds(&self) -> &::std::option::Option<i32> {
         &self.disconnect_timeout_in_seconds
     }
@@ -1215,20 +1215,6 @@ impl FleetBuilder {
     pub fn get_max_sessions_per_instance(&self) -> &::std::option::Option<i32> {
         &self.max_sessions_per_instance
     }
-    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
-    pub fn root_volume_config(mut self, input: crate::types::VolumeConfig) -> Self {
-        self.root_volume_config = ::std::option::Option::Some(input);
-        self
-    }
-    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
-    pub fn set_root_volume_config(mut self, input: ::std::option::Option<crate::types::VolumeConfig>) -> Self {
-        self.root_volume_config = input;
-        self
-    }
-    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
-    pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
-        &self.root_volume_config
-    }
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.</p>
     pub fn disable_imdsv1(mut self, input: bool) -> Self {
         self.disable_imdsv1 = ::std::option::Option::Some(input);
@@ -1242,6 +1228,20 @@ impl FleetBuilder {
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.</p>
     pub fn get_disable_imdsv1(&self) -> &::std::option::Option<bool> {
         &self.disable_imdsv1
+    }
+    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
+    pub fn root_volume_config(mut self, input: crate::types::VolumeConfig) -> Self {
+        self.root_volume_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
+    pub fn set_root_volume_config(mut self, input: ::std::option::Option<crate::types::VolumeConfig>) -> Self {
+        self.root_volume_config = input;
+        self
+    }
+    /// <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
+    pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
+        &self.root_volume_config
     }
     /// Consumes the builder and constructs a [`Fleet`](crate::types::Fleet).
     pub fn build(self) -> crate::types::Fleet {
@@ -1271,8 +1271,8 @@ impl FleetBuilder {
             usb_device_filter_strings: self.usb_device_filter_strings,
             session_script_s3_location: self.session_script_s3_location,
             max_sessions_per_instance: self.max_sessions_per_instance,
-            root_volume_config: self.root_volume_config,
             disable_imdsv1: self.disable_imdsv1,
+            root_volume_config: self.root_volume_config,
         }
     }
 }

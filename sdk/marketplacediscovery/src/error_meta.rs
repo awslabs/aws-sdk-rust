@@ -60,6 +60,56 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_offer::BatchGetOfferError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_offer::BatchGetOfferError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_offer::BatchGetOfferError> for Error {
+    fn from(err: crate::operation::batch_get_offer::BatchGetOfferError) -> Self {
+        match err {
+            crate::operation::batch_get_offer::BatchGetOfferError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::batch_get_offer::BatchGetOfferError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::batch_get_offer::BatchGetOfferError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_offer::BatchGetOfferError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_offer::BatchGetOfferError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_product::BatchGetProductError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_product::BatchGetProductError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_product::BatchGetProductError> for Error {
+    fn from(err: crate::operation::batch_get_product::BatchGetProductError) -> Self {
+        match err {
+            crate::operation::batch_get_product::BatchGetProductError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::batch_get_product::BatchGetProductError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::batch_get_product::BatchGetProductError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_product::BatchGetProductError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_product::BatchGetProductError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_listing::GetListingError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -161,6 +211,69 @@ impl From<crate::operation::get_offer_terms::GetOfferTermsError> for Error {
             crate::operation::get_offer_terms::GetOfferTermsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::get_offer_terms::GetOfferTermsError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::get_offer_terms::GetOfferTermsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_principal_offer::GetPrincipalOfferError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_principal_offer::GetPrincipalOfferError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_principal_offer::GetPrincipalOfferError> for Error {
+    fn from(err: crate::operation::get_principal_offer::GetPrincipalOfferError) -> Self {
+        match err {
+            crate::operation::get_principal_offer::GetPrincipalOfferError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_principal_offer::GetPrincipalOfferError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_principal_offer::GetPrincipalOfferError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_principal_offer::GetPrincipalOfferError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_principal_offer::GetPrincipalOfferError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_principal_offer::GetPrincipalOfferError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError> for Error {
+    fn from(err: crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError) -> Self {
+        match err {
+            crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_principal_offer_terms::GetPrincipalOfferTermsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

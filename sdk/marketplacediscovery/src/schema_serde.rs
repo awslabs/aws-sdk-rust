@@ -11,11 +11,45 @@ pub(crate) mod shape_amazon_machine_image_recommendation;
 
 pub(crate) mod shape_amazon_machine_image_security_group;
 
+pub(crate) mod shape_api_access_configuration;
+
+pub(crate) mod shape_api_agentic_commerce_configuration;
+
+pub(crate) mod shape_api_endpoint;
+
+pub(crate) mod shape_api_endpoint_schema;
+
+pub(crate) mod shape_api_endpoint_url_parameter;
+
 pub(crate) mod shape_api_fulfillment_option;
+
+pub(crate) mod shape_api_integration_protocol;
+
+pub(crate) mod shape_api_jwks_key_source;
+
+pub(crate) mod shape_api_kms_key_source;
+
+pub(crate) mod shape_api_public_key_source;
+
+pub(crate) mod shape_api_registration_with_seller_configuration;
 
 pub(crate) mod shape_aws_supported_service;
 
 pub(crate) mod shape_aws_vpc_sse_connect_fulfillment_option;
+
+pub(crate) mod shape_batch_get_error;
+
+pub(crate) mod shape_batch_get_offer_input_input;
+
+pub(crate) mod shape_batch_get_offer_output_output;
+
+pub(crate) mod shape_batch_get_offer_request_entry;
+
+pub(crate) mod shape_batch_get_product_input_input;
+
+pub(crate) mod shape_batch_get_product_output_output;
+
+pub(crate) mod shape_batch_get_product_request_entry;
 
 pub(crate) mod shape_byol_pricing_term;
 
@@ -28,6 +62,8 @@ pub(crate) mod shape_case_study_resource;
 pub(crate) mod shape_category;
 
 pub(crate) mod shape_cloud_formation_fulfillment_option;
+
+pub(crate) mod shape_commitment_term;
 
 pub(crate) mod shape_configurable_upfront_pricing_term;
 
@@ -45,7 +81,17 @@ pub(crate) mod shape_data_as_a_service_fulfillment_option;
 
 pub(crate) mod shape_data_exchange_fulfillment_option;
 
+pub(crate) mod shape_dimension_discount;
+
 pub(crate) mod shape_dimension_label;
+
+pub(crate) mod shape_discount_applies_to;
+
+pub(crate) mod shape_discount_pricing_term;
+
+pub(crate) mod shape_discount_product;
+
+pub(crate) mod shape_discount_rule;
 
 pub(crate) mod shape_document_item;
 
@@ -77,6 +123,8 @@ pub(crate) mod shape_get_offer_input_input;
 
 pub(crate) mod shape_get_offer_output_output;
 
+pub(crate) mod shape_get_offer_result;
+
 pub(crate) mod shape_get_offer_set_input_input;
 
 pub(crate) mod shape_get_offer_set_output_output;
@@ -85,9 +133,19 @@ pub(crate) mod shape_get_offer_terms_input_input;
 
 pub(crate) mod shape_get_offer_terms_output_output;
 
+pub(crate) mod shape_get_principal_offer_input_input;
+
+pub(crate) mod shape_get_principal_offer_output_output;
+
+pub(crate) mod shape_get_principal_offer_terms_input_input;
+
+pub(crate) mod shape_get_principal_offer_terms_output_output;
+
 pub(crate) mod shape_get_product_input_input;
 
 pub(crate) mod shape_get_product_output_output;
+
+pub(crate) mod shape_get_product_result;
 
 pub(crate) mod shape_grant_item;
 
@@ -135,6 +193,8 @@ pub(crate) mod shape_offer_set_information;
 
 pub(crate) mod shape_offer_term;
 
+pub(crate) mod shape_payment_protocol;
+
 pub(crate) mod shape_payment_schedule_entry;
 
 pub(crate) mod shape_payment_schedule_term;
@@ -148,6 +208,8 @@ pub(crate) mod shape_price_increase;
 pub(crate) mod shape_pricing_model;
 
 pub(crate) mod shape_pricing_unit;
+
+pub(crate) mod shape_principal_offer_term;
 
 pub(crate) mod shape_product_information;
 

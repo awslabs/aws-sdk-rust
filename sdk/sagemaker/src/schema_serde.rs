@@ -2757,6 +2757,8 @@ pub(crate) mod shape_parent_hyper_parameter_tuning_job;
 
 pub(crate) mod shape_partner_app_config;
 
+pub(crate) mod shape_partner_app_event_bridge_configuration;
+
 pub(crate) mod shape_partner_app_maintenance_config;
 
 pub(crate) mod shape_partner_app_summary;

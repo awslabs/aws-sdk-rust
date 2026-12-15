@@ -23,7 +23,7 @@ pub enum Error {
     LimitExceededException(crate::types::error::LimitExceededException),
     /// <p>The attempted operation is not permitted.</p>
     OperationNotPermittedException(crate::types::error::OperationNotPermittedException),
-    /// <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+    /// <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
     RequestLimitExceededException(crate::types::error::RequestLimitExceededException),
     /// <p>The specified resource already exists.</p>
     ResourceAlreadyExistsException(crate::types::error::ResourceAlreadyExistsException),
@@ -393,7 +393,12 @@ impl From<crate::operation::copy_image::CopyImageError> for Error {
         match err {
             crate::operation::copy_image::CopyImageError::IncompatibleImageException(inner) => Error::IncompatibleImageException(inner),
             crate::operation::copy_image::CopyImageError::InvalidAccountStatusException(inner) => Error::InvalidAccountStatusException(inner),
+            crate::operation::copy_image::CopyImageError::InvalidParameterCombinationException(inner) => {
+                Error::InvalidParameterCombinationException(inner)
+            }
             crate::operation::copy_image::CopyImageError::LimitExceededException(inner) => Error::LimitExceededException(inner),
+            crate::operation::copy_image::CopyImageError::OperationNotPermittedException(inner) => Error::OperationNotPermittedException(inner),
+            crate::operation::copy_image::CopyImageError::RequestLimitExceededException(inner) => Error::RequestLimitExceededException(inner),
             crate::operation::copy_image::CopyImageError::ResourceAlreadyExistsException(inner) => Error::ResourceAlreadyExistsException(inner),
             crate::operation::copy_image::CopyImageError::ResourceNotAvailableException(inner) => Error::ResourceNotAvailableException(inner),
             crate::operation::copy_image::CopyImageError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
@@ -577,6 +582,9 @@ impl From<crate::operation::create_directory_config::CreateDirectoryConfigError>
             crate::operation::create_directory_config::CreateDirectoryConfigError::InvalidAccountStatusException(inner) => {
                 Error::InvalidAccountStatusException(inner)
             }
+            crate::operation::create_directory_config::CreateDirectoryConfigError::InvalidParameterCombinationException(inner) => {
+                Error::InvalidParameterCombinationException(inner)
+            }
             crate::operation::create_directory_config::CreateDirectoryConfigError::InvalidRoleException(inner) => Error::InvalidRoleException(inner),
             crate::operation::create_directory_config::CreateDirectoryConfigError::LimitExceededException(inner) => {
                 Error::LimitExceededException(inner)
@@ -648,12 +656,18 @@ impl From<crate::operation::create_export_image_task::CreateExportImageTaskError
             crate::operation::create_export_image_task::CreateExportImageTaskError::InvalidAccountStatusException(inner) => {
                 Error::InvalidAccountStatusException(inner)
             }
+            crate::operation::create_export_image_task::CreateExportImageTaskError::InvalidParameterCombinationException(inner) => {
+                Error::InvalidParameterCombinationException(inner)
+            }
             crate::operation::create_export_image_task::CreateExportImageTaskError::InvalidRoleException(inner) => Error::InvalidRoleException(inner),
             crate::operation::create_export_image_task::CreateExportImageTaskError::LimitExceededException(inner) => {
                 Error::LimitExceededException(inner)
             }
             crate::operation::create_export_image_task::CreateExportImageTaskError::OperationNotPermittedException(inner) => {
                 Error::OperationNotPermittedException(inner)
+            }
+            crate::operation::create_export_image_task::CreateExportImageTaskError::RequestLimitExceededException(inner) => {
+                Error::RequestLimitExceededException(inner)
             }
             crate::operation::create_export_image_task::CreateExportImageTaskError::ResourceNotAvailableException(inner) => {
                 Error::ResourceNotAvailableException(inner)
@@ -780,6 +794,9 @@ impl From<crate::operation::create_image_builder_streaming_url::CreateImageBuild
             crate::operation::create_image_builder_streaming_url::CreateImageBuilderStreamingURLError::OperationNotPermittedException(inner) => {
                 Error::OperationNotPermittedException(inner)
             }
+            crate::operation::create_image_builder_streaming_url::CreateImageBuilderStreamingURLError::ResourceNotAvailableException(inner) => {
+                Error::ResourceNotAvailableException(inner)
+            }
             crate::operation::create_image_builder_streaming_url::CreateImageBuilderStreamingURLError::ResourceNotFoundException(inner) => {
                 Error::ResourceNotFoundException(inner)
             }
@@ -821,8 +838,14 @@ impl From<crate::operation::create_imported_image::CreateImportedImageError> for
             crate::operation::create_imported_image::CreateImportedImageError::OperationNotPermittedException(inner) => {
                 Error::OperationNotPermittedException(inner)
             }
+            crate::operation::create_imported_image::CreateImportedImageError::RequestLimitExceededException(inner) => {
+                Error::RequestLimitExceededException(inner)
+            }
             crate::operation::create_imported_image::CreateImportedImageError::ResourceAlreadyExistsException(inner) => {
                 Error::ResourceAlreadyExistsException(inner)
+            }
+            crate::operation::create_imported_image::CreateImportedImageError::ResourceNotAvailableException(inner) => {
+                Error::ResourceNotAvailableException(inner)
             }
             crate::operation::create_imported_image::CreateImportedImageError::ResourceNotFoundException(inner) => {
                 Error::ResourceNotFoundException(inner)
@@ -958,12 +981,21 @@ impl From<crate::operation::create_updated_image::CreateUpdatedImageError> for E
             crate::operation::create_updated_image::CreateUpdatedImageError::InvalidAccountStatusException(inner) => {
                 Error::InvalidAccountStatusException(inner)
             }
+            crate::operation::create_updated_image::CreateUpdatedImageError::InvalidParameterCombinationException(inner) => {
+                Error::InvalidParameterCombinationException(inner)
+            }
             crate::operation::create_updated_image::CreateUpdatedImageError::LimitExceededException(inner) => Error::LimitExceededException(inner),
             crate::operation::create_updated_image::CreateUpdatedImageError::OperationNotPermittedException(inner) => {
                 Error::OperationNotPermittedException(inner)
             }
+            crate::operation::create_updated_image::CreateUpdatedImageError::RequestLimitExceededException(inner) => {
+                Error::RequestLimitExceededException(inner)
+            }
             crate::operation::create_updated_image::CreateUpdatedImageError::ResourceAlreadyExistsException(inner) => {
                 Error::ResourceAlreadyExistsException(inner)
+            }
+            crate::operation::create_updated_image::CreateUpdatedImageError::ResourceNotAvailableException(inner) => {
+                Error::ResourceNotAvailableException(inner)
             }
             crate::operation::create_updated_image::CreateUpdatedImageError::ResourceNotFoundException(inner) => {
                 Error::ResourceNotFoundException(inner)
@@ -2480,6 +2512,13 @@ impl From<crate::operation::start_image_builder::StartImageBuilderError> for Err
             crate::operation::start_image_builder::StartImageBuilderError::InvalidAccountStatusException(inner) => {
                 Error::InvalidAccountStatusException(inner)
             }
+            crate::operation::start_image_builder::StartImageBuilderError::LimitExceededException(inner) => Error::LimitExceededException(inner),
+            crate::operation::start_image_builder::StartImageBuilderError::OperationNotPermittedException(inner) => {
+                Error::OperationNotPermittedException(inner)
+            }
+            crate::operation::start_image_builder::StartImageBuilderError::RequestLimitExceededException(inner) => {
+                Error::RequestLimitExceededException(inner)
+            }
             crate::operation::start_image_builder::StartImageBuilderError::ResourceNotAvailableException(inner) => {
                 Error::ResourceNotAvailableException(inner)
             }
@@ -2755,6 +2794,9 @@ impl From<crate::operation::update_directory_config::UpdateDirectoryConfigError>
             }
             crate::operation::update_directory_config::UpdateDirectoryConfigError::IncompatibleImageException(inner) => {
                 Error::IncompatibleImageException(inner)
+            }
+            crate::operation::update_directory_config::UpdateDirectoryConfigError::InvalidParameterCombinationException(inner) => {
+                Error::InvalidParameterCombinationException(inner)
             }
             crate::operation::update_directory_config::UpdateDirectoryConfigError::InvalidRoleException(inner) => Error::InvalidRoleException(inner),
             crate::operation::update_directory_config::UpdateDirectoryConfigError::OperationNotPermittedException(inner) => {

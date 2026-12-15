@@ -18,6 +18,7 @@
 ///     RegistrationVersionStatus::Denied => { /* ... */ },
 ///     RegistrationVersionStatus::Discarded => { /* ... */ },
 ///     RegistrationVersionStatus::Draft => { /* ... */ },
+///     RegistrationVersionStatus::PartiallyApproved => { /* ... */ },
 ///     RegistrationVersionStatus::RequiresAuthentication => { /* ... */ },
 ///     RegistrationVersionStatus::RequiresOfflineReview => { /* ... */ },
 ///     RegistrationVersionStatus::Reviewing => { /* ... */ },
@@ -64,6 +65,8 @@ pub enum RegistrationVersionStatus {
     #[allow(missing_docs)] // documentation missing in model
     Draft,
     #[allow(missing_docs)] // documentation missing in model
+    PartiallyApproved,
+    #[allow(missing_docs)] // documentation missing in model
     RequiresAuthentication,
     #[allow(missing_docs)] // documentation missing in model
     RequiresOfflineReview,
@@ -86,6 +89,7 @@ impl ::std::convert::From<&str> for RegistrationVersionStatus {
             "DENIED" => RegistrationVersionStatus::Denied,
             "DISCARDED" => RegistrationVersionStatus::Discarded,
             "DRAFT" => RegistrationVersionStatus::Draft,
+            "PARTIALLY_APPROVED" => RegistrationVersionStatus::PartiallyApproved,
             "REQUIRES_AUTHENTICATION" => RegistrationVersionStatus::RequiresAuthentication,
             "REQUIRES_OFFLINE_REVIEW" => RegistrationVersionStatus::RequiresOfflineReview,
             "REVIEWING" => RegistrationVersionStatus::Reviewing,
@@ -112,6 +116,7 @@ impl RegistrationVersionStatus {
             RegistrationVersionStatus::Denied => "DENIED",
             RegistrationVersionStatus::Discarded => "DISCARDED",
             RegistrationVersionStatus::Draft => "DRAFT",
+            RegistrationVersionStatus::PartiallyApproved => "PARTIALLY_APPROVED",
             RegistrationVersionStatus::RequiresAuthentication => "REQUIRES_AUTHENTICATION",
             RegistrationVersionStatus::RequiresOfflineReview => "REQUIRES_OFFLINE_REVIEW",
             RegistrationVersionStatus::Reviewing => "REVIEWING",
@@ -129,6 +134,7 @@ impl RegistrationVersionStatus {
             "DENIED",
             "DISCARDED",
             "DRAFT",
+            "PARTIALLY_APPROVED",
             "REQUIRES_AUTHENTICATION",
             "REQUIRES_OFFLINE_REVIEW",
             "REVIEWING",
@@ -163,6 +169,7 @@ impl ::std::fmt::Display for RegistrationVersionStatus {
             RegistrationVersionStatus::Denied => write!(f, "DENIED"),
             RegistrationVersionStatus::Discarded => write!(f, "DISCARDED"),
             RegistrationVersionStatus::Draft => write!(f, "DRAFT"),
+            RegistrationVersionStatus::PartiallyApproved => write!(f, "PARTIALLY_APPROVED"),
             RegistrationVersionStatus::RequiresAuthentication => write!(f, "REQUIRES_AUTHENTICATION"),
             RegistrationVersionStatus::RequiresOfflineReview => write!(f, "REQUIRES_OFFLINE_REVIEW"),
             RegistrationVersionStatus::Reviewing => write!(f, "REVIEWING"),

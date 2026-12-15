@@ -85,6 +85,16 @@ static OAUTHCREDENTIALPROVIDER_MEMBER_DEFAULT_RETURN_URL: ::aws_smithy_schema::S
     "defaultReturnUrl",
     4,
 );
+static OAUTHCREDENTIALPROVIDER_MEMBER_ENABLE_SCOPE_DISCOVERY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagentcorecontrol#OAuthCredentialProvider$enableScopeDiscovery",
+        "com.amazonaws.bedrockagentcorecontrol",
+        "OAuthCredentialProvider",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "enableScopeDiscovery",
+    5,
+);
 static OAUTHCREDENTIALPROVIDER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#OAuthCredentialProvider",
@@ -98,6 +108,7 @@ static OAUTHCREDENTIALPROVIDER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &OAUTHCREDENTIALPROVIDER_MEMBER_CUSTOM_PARAMETERS,
         &OAUTHCREDENTIALPROVIDER_MEMBER_GRANT_TYPE,
         &OAUTHCREDENTIALPROVIDER_MEMBER_DEFAULT_RETURN_URL,
+        &OAUTHCREDENTIALPROVIDER_MEMBER_ENABLE_SCOPE_DISCOVERY,
     ],
 );
 impl crate::types::OAuthCredentialProvider {
@@ -150,6 +161,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::OAuthCrede
         if let Some(ref val) = self.default_return_url {
             ser.write_string(&OAUTHCREDENTIALPROVIDER_MEMBER_DEFAULT_RETURN_URL, val)?;
         }
+        if let Some(ref val) = self.enable_scope_discovery {
+            ser.write_boolean(&OAUTHCREDENTIALPROVIDER_MEMBER_ENABLE_SCOPE_DISCOVERY, *val)?;
+        }
         Ok(())
     }
 }
@@ -188,6 +202,13 @@ impl crate::types::builders::OAuthCredentialProviderBuilder {
                         deser.read_null()?;
                     } else {
                         self.default_return_url = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.enable_scope_discovery = Some(deser.read_boolean(member)?);
                     }
                 }
                 _ => {}

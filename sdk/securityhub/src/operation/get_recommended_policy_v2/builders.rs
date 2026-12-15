@@ -23,6 +23,7 @@ impl crate::operation::get_recommended_policy_v2::builders::GetRecommendedPolicy
 /// Fluent builder constructing a request to `GetRecommendedPolicyV2`.
 ///
 /// <p>Retrieves the recommended policy to remediate a Security Hub finding. <code>GetRecommendedPolicyV2</code> only supports findings for unused permissions.</p>
+/// <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an <code>AccessDeniedException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetRecommendedPolicyV2FluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

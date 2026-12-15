@@ -15,6 +15,7 @@
 ///     AgreementEntitlementStatusReasonCode::AccountSuspended => { /* ... */ },
 ///     AgreementEntitlementStatusReasonCode::AgreementActive => { /* ... */ },
 ///     AgreementEntitlementStatusReasonCode::AgreementInactive => { /* ... */ },
+///     AgreementEntitlementStatusReasonCode::DeprovisioningInProgress => { /* ... */ },
 ///     AgreementEntitlementStatusReasonCode::FutureStartDate => { /* ... */ },
 ///     AgreementEntitlementStatusReasonCode::IncompatibleCurrency => { /* ... */ },
 ///     AgreementEntitlementStatusReasonCode::InvalidPaymentInstrument => { /* ... */ },
@@ -56,6 +57,8 @@ pub enum AgreementEntitlementStatusReasonCode {
     #[allow(missing_docs)] // documentation missing in model
     AgreementInactive,
     #[allow(missing_docs)] // documentation missing in model
+    DeprovisioningInProgress,
+    #[allow(missing_docs)] // documentation missing in model
     FutureStartDate,
     #[allow(missing_docs)] // documentation missing in model
     IncompatibleCurrency,
@@ -77,6 +80,7 @@ impl ::std::convert::From<&str> for AgreementEntitlementStatusReasonCode {
             "ACCOUNT_SUSPENDED" => AgreementEntitlementStatusReasonCode::AccountSuspended,
             "AGREEMENT_ACTIVE" => AgreementEntitlementStatusReasonCode::AgreementActive,
             "AGREEMENT_INACTIVE" => AgreementEntitlementStatusReasonCode::AgreementInactive,
+            "DEPROVISIONING_IN_PROGRESS" => AgreementEntitlementStatusReasonCode::DeprovisioningInProgress,
             "FUTURE_START_DATE" => AgreementEntitlementStatusReasonCode::FutureStartDate,
             "INCOMPATIBLE_CURRENCY" => AgreementEntitlementStatusReasonCode::IncompatibleCurrency,
             "INVALID_PAYMENT_INSTRUMENT" => AgreementEntitlementStatusReasonCode::InvalidPaymentInstrument,
@@ -101,6 +105,7 @@ impl AgreementEntitlementStatusReasonCode {
             AgreementEntitlementStatusReasonCode::AccountSuspended => "ACCOUNT_SUSPENDED",
             AgreementEntitlementStatusReasonCode::AgreementActive => "AGREEMENT_ACTIVE",
             AgreementEntitlementStatusReasonCode::AgreementInactive => "AGREEMENT_INACTIVE",
+            AgreementEntitlementStatusReasonCode::DeprovisioningInProgress => "DEPROVISIONING_IN_PROGRESS",
             AgreementEntitlementStatusReasonCode::FutureStartDate => "FUTURE_START_DATE",
             AgreementEntitlementStatusReasonCode::IncompatibleCurrency => "INCOMPATIBLE_CURRENCY",
             AgreementEntitlementStatusReasonCode::InvalidPaymentInstrument => "INVALID_PAYMENT_INSTRUMENT",
@@ -116,6 +121,7 @@ impl AgreementEntitlementStatusReasonCode {
             "ACCOUNT_SUSPENDED",
             "AGREEMENT_ACTIVE",
             "AGREEMENT_INACTIVE",
+            "DEPROVISIONING_IN_PROGRESS",
             "FUTURE_START_DATE",
             "INCOMPATIBLE_CURRENCY",
             "INVALID_PAYMENT_INSTRUMENT",
@@ -148,6 +154,7 @@ impl ::std::fmt::Display for AgreementEntitlementStatusReasonCode {
             AgreementEntitlementStatusReasonCode::AccountSuspended => write!(f, "ACCOUNT_SUSPENDED"),
             AgreementEntitlementStatusReasonCode::AgreementActive => write!(f, "AGREEMENT_ACTIVE"),
             AgreementEntitlementStatusReasonCode::AgreementInactive => write!(f, "AGREEMENT_INACTIVE"),
+            AgreementEntitlementStatusReasonCode::DeprovisioningInProgress => write!(f, "DEPROVISIONING_IN_PROGRESS"),
             AgreementEntitlementStatusReasonCode::FutureStartDate => write!(f, "FUTURE_START_DATE"),
             AgreementEntitlementStatusReasonCode::IncompatibleCurrency => write!(f, "INCOMPATIBLE_CURRENCY"),
             AgreementEntitlementStatusReasonCode::InvalidPaymentInstrument => write!(f, "INVALID_PAYMENT_INSTRUMENT"),

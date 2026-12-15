@@ -22,7 +22,7 @@ impl crate::operation::list_purchase_options::builders::ListPurchaseOptionsInput
 }
 /// Fluent builder constructing a request to `ListPurchaseOptions`.
 ///
-/// <p>Retrieves the purchase options (offers and offer sets) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p><note>
+/// <p>Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p><note>
 /// <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p>
 /// </note>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]

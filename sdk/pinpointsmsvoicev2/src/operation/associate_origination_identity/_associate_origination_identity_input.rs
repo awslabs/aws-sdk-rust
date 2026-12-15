@@ -7,7 +7,7 @@ pub struct AssociateOriginationIdentityInput {
     /// <p>If you are using a shared End User Messaging SMS; resource then you must use the full Amazon Resource Name(ARN).</p>
     /// </important>
     pub pool_id: ::std::option::Option<::std::string::String>,
-    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, while <code>DescribeSenderIds</code> can be used to get the values for SenderId and SenderIdArn.</p><important>
+    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, <code>DescribeSenderIds</code> to get the values for SenderId and SenderIdArn, and <code>DescribeRcsAgents</code> to get the Amazon Web Services RCS Agent ARN.</p><important>
     /// <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p>
     /// </important>
     pub origination_identity: ::std::option::Option<::std::string::String>,
@@ -23,7 +23,7 @@ impl AssociateOriginationIdentityInput {
     pub fn pool_id(&self) -> ::std::option::Option<&str> {
         self.pool_id.as_deref()
     }
-    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, while <code>DescribeSenderIds</code> can be used to get the values for SenderId and SenderIdArn.</p><important>
+    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, <code>DescribeSenderIds</code> to get the values for SenderId and SenderIdArn, and <code>DescribeRcsAgents</code> to get the Amazon Web Services RCS Agent ARN.</p><important>
     /// <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p>
     /// </important>
     pub fn origination_identity(&self) -> ::std::option::Option<&str> {
@@ -76,7 +76,7 @@ impl AssociateOriginationIdentityInputBuilder {
     pub fn get_pool_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.pool_id
     }
-    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, while <code>DescribeSenderIds</code> can be used to get the values for SenderId and SenderIdArn.</p><important>
+    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, <code>DescribeSenderIds</code> to get the values for SenderId and SenderIdArn, and <code>DescribeRcsAgents</code> to get the Amazon Web Services RCS Agent ARN.</p><important>
     /// <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p>
     /// </important>
     /// This field is required.
@@ -84,14 +84,14 @@ impl AssociateOriginationIdentityInputBuilder {
         self.origination_identity = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, while <code>DescribeSenderIds</code> can be used to get the values for SenderId and SenderIdArn.</p><important>
+    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, <code>DescribeSenderIds</code> to get the values for SenderId and SenderIdArn, and <code>DescribeRcsAgents</code> to get the Amazon Web Services RCS Agent ARN.</p><important>
     /// <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p>
     /// </important>
     pub fn set_origination_identity(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.origination_identity = input;
         self
     }
-    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, while <code>DescribeSenderIds</code> can be used to get the values for SenderId and SenderIdArn.</p><important>
+    /// <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <code>DescribePhoneNumbers</code> to find the values for PhoneNumberId and PhoneNumberArn, <code>DescribeSenderIds</code> to get the values for SenderId and SenderIdArn, and <code>DescribeRcsAgents</code> to get the Amazon Web Services RCS Agent ARN.</p><important>
     /// <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p>
     /// </important>
     pub fn get_origination_identity(&self) -> &::std::option::Option<::std::string::String> {

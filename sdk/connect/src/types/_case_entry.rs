@@ -8,6 +8,8 @@ pub struct CaseEntry {
     pub case_id: ::std::option::Option<::std::string::String>,
     /// <p>A friendly number for the case. Reference numbers are not guaranteed to be unique.</p>
     pub case_reference_number: ::std::option::Option<::std::string::String>,
+    /// <p>The unique identifier of the case. Use this field to reference the case; it is stable and unique.</p>
+    pub case_reference_id: ::std::option::Option<::std::string::String>,
 }
 impl CaseEntry {
     /// <p>Unique identifier of the case in UUID format.</p>
@@ -17,6 +19,10 @@ impl CaseEntry {
     /// <p>A friendly number for the case. Reference numbers are not guaranteed to be unique.</p>
     pub fn case_reference_number(&self) -> ::std::option::Option<&str> {
         self.case_reference_number.as_deref()
+    }
+    /// <p>The unique identifier of the case. Use this field to reference the case; it is stable and unique.</p>
+    pub fn case_reference_id(&self) -> ::std::option::Option<&str> {
+        self.case_reference_id.as_deref()
     }
 }
 impl CaseEntry {
@@ -32,6 +38,7 @@ impl CaseEntry {
 pub struct CaseEntryBuilder {
     pub(crate) case_id: ::std::option::Option<::std::string::String>,
     pub(crate) case_reference_number: ::std::option::Option<::std::string::String>,
+    pub(crate) case_reference_id: ::std::option::Option<::std::string::String>,
 }
 impl CaseEntryBuilder {
     /// <p>Unique identifier of the case in UUID format.</p>
@@ -62,11 +69,26 @@ impl CaseEntryBuilder {
     pub fn get_case_reference_number(&self) -> &::std::option::Option<::std::string::String> {
         &self.case_reference_number
     }
+    /// <p>The unique identifier of the case. Use this field to reference the case; it is stable and unique.</p>
+    pub fn case_reference_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.case_reference_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The unique identifier of the case. Use this field to reference the case; it is stable and unique.</p>
+    pub fn set_case_reference_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.case_reference_id = input;
+        self
+    }
+    /// <p>The unique identifier of the case. Use this field to reference the case; it is stable and unique.</p>
+    pub fn get_case_reference_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.case_reference_id
+    }
     /// Consumes the builder and constructs a [`CaseEntry`](crate::types::CaseEntry).
     pub fn build(self) -> crate::types::CaseEntry {
         crate::types::CaseEntry {
             case_id: self.case_id,
             case_reference_number: self.case_reference_number,
+            case_reference_id: self.case_reference_id,
         }
     }
 }

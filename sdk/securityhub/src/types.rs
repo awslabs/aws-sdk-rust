@@ -41,6 +41,8 @@ pub use crate::types::_auto_enable_standards::AutoEnableStandards;
 
 pub use crate::types::_organization_configuration::OrganizationConfiguration;
 
+pub use crate::types::_security_hub_plan::SecurityHubPlan;
+
 pub use crate::types::_security_hub_feature::SecurityHubFeature;
 
 pub use crate::types::_feature_name::FeatureName;
@@ -3476,6 +3478,8 @@ mod _security_controls_configuration;
 mod _security_controls_provider;
 
 mod _security_hub_feature;
+
+mod _security_hub_plan;
 
 mod _security_hub_policy;
 

@@ -1233,6 +1233,8 @@ pub use crate::types::_optimization_sage_maker_model::OptimizationSageMakerModel
 
 pub use crate::types::_optimization_config::OptimizationConfig;
 
+pub use crate::types::_partner_app_event_bridge_configuration::PartnerAppEventBridgeConfiguration;
+
 pub use crate::types::_processing_input::ProcessingInput;
 
 pub use crate::types::_processing_cluster_config::ProcessingClusterConfig;
@@ -4454,6 +4456,8 @@ mod _parent_hyper_parameter_tuning_job;
 mod _partner_app_auth_type;
 
 mod _partner_app_config;
+
+mod _partner_app_event_bridge_configuration;
 
 mod _partner_app_maintenance_config;
 

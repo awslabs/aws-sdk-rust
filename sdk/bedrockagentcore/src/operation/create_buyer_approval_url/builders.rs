@@ -22,7 +22,7 @@ impl crate::operation::create_buyer_approval_url::builders::CreateBuyerApprovalU
 }
 /// Fluent builder constructing a request to `CreateBuyerApprovalUrl`.
 ///
-/// Create an opaque URL for collecting buyer approval of the current PaymentIntent version. Authentication: IAM or OAuth
+/// <p>Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in <code>expiresAt</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateBuyerApprovalUrlFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,87 +109,87 @@ impl CreateBuyerApprovalUrlFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn user_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.user_id(input.into());
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn set_user_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_user_id(input);
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn get_user_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_id()
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn agent_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.agent_name(input.into());
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn set_agent_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_agent_name(input);
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn get_agent_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_agent_name()
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn payment_manager_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_manager_arn(input.into());
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn set_payment_manager_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_manager_arn(input);
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn get_payment_manager_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_manager_arn()
     }
-    /// The ID of the payment intent whose current version requires approval.
+    /// <p>The ID of the payment intent whose current version the buyer approves.</p>
     pub fn payment_intent_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_intent_id(input.into());
         self
     }
-    /// The ID of the payment intent whose current version requires approval.
+    /// <p>The ID of the payment intent whose current version the buyer approves.</p>
     pub fn set_payment_intent_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_intent_id(input);
         self
     }
-    /// The ID of the payment intent whose current version requires approval.
+    /// <p>The ID of the payment intent whose current version the buyer approves.</p>
     pub fn get_payment_intent_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_intent_id()
     }
-    /// The exact origin that is permitted to embed the Buyer Approval widget.
+    /// <p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>
     pub fn parent_origin(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.parent_origin(input.into());
         self
     }
-    /// The exact origin that is permitted to embed the Buyer Approval widget.
+    /// <p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>
     pub fn set_parent_origin(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_parent_origin(input);
         self
     }
-    /// The exact origin that is permitted to embed the Buyer Approval widget.
+    /// <p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>
     pub fn get_parent_origin(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_parent_origin()
     }
-    /// Idempotency token used to replay the original created URL response.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Idempotency token used to replay the original created URL response.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Idempotency token used to replay the original created URL response.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

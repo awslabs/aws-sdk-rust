@@ -46,15 +46,15 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum PaymentConnectorType {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>An Amazon Pay payment connector.</p>
     AmazonPay,
     #[allow(missing_docs)] // documentation missing in model
     AwsBilling,
     #[allow(missing_docs)] // documentation missing in model
     CoinbaseCdp,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>A PayPal payment connector.</p>
     Paypal,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>A Stripe payment connector.</p>
     Stripe,
     #[allow(missing_docs)] // documentation missing in model
     StripePrivy,

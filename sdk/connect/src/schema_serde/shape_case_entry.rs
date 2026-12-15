@@ -15,10 +15,20 @@ static CASEENTRY_MEMBER_CASE_REFERENCE_NUMBER: ::aws_smithy_schema::Schema<'stat
     "CaseReferenceNumber",
     1,
 );
+static CASEENTRY_MEMBER_CASE_REFERENCE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#CaseEntry$CaseReferenceId", "com.amazonaws.connect", "CaseEntry"),
+    ::aws_smithy_schema::ShapeType::String,
+    "CaseReferenceId",
+    2,
+);
 static CASEENTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#CaseEntry", "com.amazonaws.connect", "CaseEntry"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&CASEENTRY_MEMBER_CASE_ID, &CASEENTRY_MEMBER_CASE_REFERENCE_NUMBER],
+    &[
+        &CASEENTRY_MEMBER_CASE_ID,
+        &CASEENTRY_MEMBER_CASE_REFERENCE_NUMBER,
+        &CASEENTRY_MEMBER_CASE_REFERENCE_ID,
+    ],
 );
 impl crate::types::CaseEntry {
     /// The schema for this shape.
@@ -39,6 +49,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CaseEntry 
         }
         if let Some(ref val) = self.case_reference_number {
             ser.write_string(&CASEENTRY_MEMBER_CASE_REFERENCE_NUMBER, val)?;
+        }
+        if let Some(ref val) = self.case_reference_id {
+            ser.write_string(&CASEENTRY_MEMBER_CASE_REFERENCE_ID, val)?;
         }
         Ok(())
     }
@@ -69,6 +82,13 @@ impl crate::types::builders::CaseEntryBuilder {
                         deser.read_null()?;
                     } else {
                         self.case_reference_number = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.case_reference_id = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

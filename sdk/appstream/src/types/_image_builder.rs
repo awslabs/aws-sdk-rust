@@ -139,7 +139,7 @@ pub struct ImageBuilder {
     pub enable_default_internet_access: ::std::option::Option<bool>,
     /// <p>The name of the directory and organizational unit (OU) to use to join the image builder to a Microsoft Active Directory domain.</p>
     pub domain_join_info: ::std::option::Option<crate::types::DomainJoinInfo>,
-    /// <p>Describes the network details of the fleet or image builder instance.</p>
+    /// <p>The network details for the image builder.</p>
     pub network_access_configuration: ::std::option::Option<crate::types::NetworkAccessConfiguration>,
     /// <p>The image builder errors.</p>
     pub image_builder_errors: ::std::option::Option<::std::vec::Vec<crate::types::ResourceError>>,
@@ -149,10 +149,10 @@ pub struct ImageBuilder {
     pub access_endpoints: ::std::option::Option<::std::vec::Vec<crate::types::AccessEndpoint>>,
     /// <p>The current configuration of the root volume for the image builder, including the storage size in GB.</p>
     pub root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
-    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
-    pub latest_appstream_agent_version: ::std::option::Option<crate::types::LatestAppstreamAgentVersion>,
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>
     pub disable_imdsv1: ::std::option::Option<bool>,
+    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
+    pub latest_appstream_agent_version: ::std::option::Option<crate::types::LatestAppstreamAgentVersion>,
     /// <p>The agent access configuration of the image builder, if agent access is enabled.</p>
     pub agent_access_config: ::std::option::Option<crate::types::ImageBuilderAgentAccessConfig>,
 }
@@ -320,7 +320,7 @@ impl ImageBuilder {
     pub fn domain_join_info(&self) -> ::std::option::Option<&crate::types::DomainJoinInfo> {
         self.domain_join_info.as_ref()
     }
-    /// <p>Describes the network details of the fleet or image builder instance.</p>
+    /// <p>The network details for the image builder.</p>
     pub fn network_access_configuration(&self) -> ::std::option::Option<&crate::types::NetworkAccessConfiguration> {
         self.network_access_configuration.as_ref()
     }
@@ -344,13 +344,13 @@ impl ImageBuilder {
     pub fn root_volume_config(&self) -> ::std::option::Option<&crate::types::VolumeConfig> {
         self.root_volume_config.as_ref()
     }
-    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
-    pub fn latest_appstream_agent_version(&self) -> ::std::option::Option<&crate::types::LatestAppstreamAgentVersion> {
-        self.latest_appstream_agent_version.as_ref()
-    }
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>
     pub fn disable_imdsv1(&self) -> ::std::option::Option<bool> {
         self.disable_imdsv1
+    }
+    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
+    pub fn latest_appstream_agent_version(&self) -> ::std::option::Option<&crate::types::LatestAppstreamAgentVersion> {
+        self.latest_appstream_agent_version.as_ref()
     }
     /// <p>The agent access configuration of the image builder, if agent access is enabled.</p>
     pub fn agent_access_config(&self) -> ::std::option::Option<&crate::types::ImageBuilderAgentAccessConfig> {
@@ -387,8 +387,8 @@ pub struct ImageBuilderBuilder {
     pub(crate) appstream_agent_version: ::std::option::Option<::std::string::String>,
     pub(crate) access_endpoints: ::std::option::Option<::std::vec::Vec<crate::types::AccessEndpoint>>,
     pub(crate) root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
-    pub(crate) latest_appstream_agent_version: ::std::option::Option<crate::types::LatestAppstreamAgentVersion>,
     pub(crate) disable_imdsv1: ::std::option::Option<bool>,
+    pub(crate) latest_appstream_agent_version: ::std::option::Option<crate::types::LatestAppstreamAgentVersion>,
     pub(crate) agent_access_config: ::std::option::Option<crate::types::ImageBuilderAgentAccessConfig>,
 }
 impl ImageBuilderBuilder {
@@ -910,17 +910,17 @@ impl ImageBuilderBuilder {
     pub fn get_domain_join_info(&self) -> &::std::option::Option<crate::types::DomainJoinInfo> {
         &self.domain_join_info
     }
-    /// <p>Describes the network details of the fleet or image builder instance.</p>
+    /// <p>The network details for the image builder.</p>
     pub fn network_access_configuration(mut self, input: crate::types::NetworkAccessConfiguration) -> Self {
         self.network_access_configuration = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Describes the network details of the fleet or image builder instance.</p>
+    /// <p>The network details for the image builder.</p>
     pub fn set_network_access_configuration(mut self, input: ::std::option::Option<crate::types::NetworkAccessConfiguration>) -> Self {
         self.network_access_configuration = input;
         self
     }
-    /// <p>Describes the network details of the fleet or image builder instance.</p>
+    /// <p>The network details for the image builder.</p>
     pub fn get_network_access_configuration(&self) -> &::std::option::Option<crate::types::NetworkAccessConfiguration> {
         &self.network_access_configuration
     }
@@ -992,20 +992,6 @@ impl ImageBuilderBuilder {
     pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
         &self.root_volume_config
     }
-    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
-    pub fn latest_appstream_agent_version(mut self, input: crate::types::LatestAppstreamAgentVersion) -> Self {
-        self.latest_appstream_agent_version = ::std::option::Option::Some(input);
-        self
-    }
-    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
-    pub fn set_latest_appstream_agent_version(mut self, input: ::std::option::Option<crate::types::LatestAppstreamAgentVersion>) -> Self {
-        self.latest_appstream_agent_version = input;
-        self
-    }
-    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
-    pub fn get_latest_appstream_agent_version(&self) -> &::std::option::Option<crate::types::LatestAppstreamAgentVersion> {
-        &self.latest_appstream_agent_version
-    }
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>
     pub fn disable_imdsv1(mut self, input: bool) -> Self {
         self.disable_imdsv1 = ::std::option::Option::Some(input);
@@ -1019,6 +1005,20 @@ impl ImageBuilderBuilder {
     /// <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>
     pub fn get_disable_imdsv1(&self) -> &::std::option::Option<bool> {
         &self.disable_imdsv1
+    }
+    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
+    pub fn latest_appstream_agent_version(mut self, input: crate::types::LatestAppstreamAgentVersion) -> Self {
+        self.latest_appstream_agent_version = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
+    pub fn set_latest_appstream_agent_version(mut self, input: ::std::option::Option<crate::types::LatestAppstreamAgentVersion>) -> Self {
+        self.latest_appstream_agent_version = input;
+        self
+    }
+    /// <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
+    pub fn get_latest_appstream_agent_version(&self) -> &::std::option::Option<crate::types::LatestAppstreamAgentVersion> {
+        &self.latest_appstream_agent_version
     }
     /// <p>The agent access configuration of the image builder, if agent access is enabled.</p>
     pub fn agent_access_config(mut self, input: crate::types::ImageBuilderAgentAccessConfig) -> Self {
@@ -1056,8 +1056,8 @@ impl ImageBuilderBuilder {
             appstream_agent_version: self.appstream_agent_version,
             access_endpoints: self.access_endpoints,
             root_volume_config: self.root_volume_config,
-            latest_appstream_agent_version: self.latest_appstream_agent_version,
             disable_imdsv1: self.disable_imdsv1,
+            latest_appstream_agent_version: self.latest_appstream_agent_version,
             agent_access_config: self.agent_access_config,
         }
     }

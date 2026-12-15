@@ -647,6 +647,8 @@ pub use crate::types::_session_configuration::SessionConfiguration;
 
 pub use crate::types::_streaming_configuration::StreamingConfiguration;
 
+pub use crate::types::_listing_failure_mode::ListingFailureMode;
+
 pub use crate::types::_interceptor_configuration::InterceptorConfiguration;
 
 pub use crate::types::_interceptor_input_configuration::InterceptorInputConfiguration;
@@ -1810,6 +1812,8 @@ mod _list_dataset_examples_filter;
 mod _list_dataset_versions_filter;
 
 mod _list_datasets_filter;
+
+mod _listing_failure_mode;
 
 mod _listing_mode;
 

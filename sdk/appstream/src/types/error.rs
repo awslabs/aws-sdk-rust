@@ -15,13 +15,13 @@ pub use crate::types::error::_incompatible_image_exception::IncompatibleImageExc
 
 pub use crate::types::error::_invalid_account_status_exception::InvalidAccountStatusException;
 
+pub use crate::types::error::_request_limit_exceeded_exception::RequestLimitExceededException;
+
 pub use crate::types::error::_resource_already_exists_exception::ResourceAlreadyExistsException;
 
 pub use crate::types::error::_resource_not_available_exception::ResourceNotAvailableException;
 
 pub use crate::types::error::_invalid_role_exception::InvalidRoleException;
-
-pub use crate::types::error::_request_limit_exceeded_exception::RequestLimitExceededException;
 
 pub use crate::types::error::_entitlement_already_exists_exception::EntitlementAlreadyExistsException;
 

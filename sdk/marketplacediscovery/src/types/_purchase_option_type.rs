@@ -14,6 +14,7 @@
 /// match purchaseoptiontype {
 ///     PurchaseOptionType::Offer => { /* ... */ },
 ///     PurchaseOptionType::Offerset => { /* ... */ },
+///     PurchaseOptionType::PrincipalOffer => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -46,6 +47,8 @@ pub enum PurchaseOptionType {
     Offer,
     #[allow(missing_docs)] // documentation missing in model
     Offerset,
+    #[allow(missing_docs)] // documentation missing in model
+    PrincipalOffer,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -55,6 +58,7 @@ impl ::std::convert::From<&str> for PurchaseOptionType {
         match s {
             "OFFER" => PurchaseOptionType::Offer,
             "OFFERSET" => PurchaseOptionType::Offerset,
+            "PRINCIPAL_OFFER" => PurchaseOptionType::PrincipalOffer,
             other => PurchaseOptionType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -72,12 +76,13 @@ impl PurchaseOptionType {
         match self {
             PurchaseOptionType::Offer => "OFFER",
             PurchaseOptionType::Offerset => "OFFERSET",
+            PurchaseOptionType::PrincipalOffer => "PRINCIPAL_OFFER",
             PurchaseOptionType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["OFFER", "OFFERSET"]
+        &["OFFER", "OFFERSET", "PRINCIPAL_OFFER"]
     }
 }
 impl ::std::convert::AsRef<str> for PurchaseOptionType {
@@ -102,6 +107,7 @@ impl ::std::fmt::Display for PurchaseOptionType {
         match self {
             PurchaseOptionType::Offer => write!(f, "OFFER"),
             PurchaseOptionType::Offerset => write!(f, "OFFERSET"),
+            PurchaseOptionType::PrincipalOffer => write!(f, "PRINCIPAL_OFFER"),
             PurchaseOptionType::Unknown(value) => write!(f, "{value}"),
         }
     }

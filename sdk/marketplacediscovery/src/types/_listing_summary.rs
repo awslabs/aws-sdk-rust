@@ -38,6 +38,8 @@ pub struct ListingSummary {
     pub use_case_summary: ::std::option::Option<crate::types::UseCaseSummary>,
     /// <p>The seller engagement options available for this listing, such as buying now, requesting a private offer, or requesting a demo.</p>
     pub seller_engagements: ::std::option::Option<::std::vec::Vec<crate::types::SellerEngagement>>,
+    /// <p>The payment protocols that the listing supports.</p>
+    pub payment_protocols: ::std::option::Option<::std::vec::Vec<crate::types::PaymentProtocol>>,
 }
 impl ListingSummary {
     /// <p>The unique identifier of the listing.</p>
@@ -121,6 +123,12 @@ impl ListingSummary {
     pub fn seller_engagements(&self) -> &[crate::types::SellerEngagement] {
         self.seller_engagements.as_deref().unwrap_or_default()
     }
+    /// <p>The payment protocols that the listing supports.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.payment_protocols.is_none()`.
+    pub fn payment_protocols(&self) -> &[crate::types::PaymentProtocol] {
+        self.payment_protocols.as_deref().unwrap_or_default()
+    }
 }
 impl ListingSummary {
     /// Creates a new builder-style object to manufacture [`ListingSummary`](crate::types::ListingSummary).
@@ -150,6 +158,7 @@ pub struct ListingSummaryBuilder {
     pub(crate) case_studies_summary: ::std::option::Option<crate::types::CaseStudiesSummary>,
     pub(crate) use_case_summary: ::std::option::Option<crate::types::UseCaseSummary>,
     pub(crate) seller_engagements: ::std::option::Option<::std::vec::Vec<crate::types::SellerEngagement>>,
+    pub(crate) payment_protocols: ::std::option::Option<::std::vec::Vec<crate::types::PaymentProtocol>>,
 }
 impl ListingSummaryBuilder {
     /// <p>The unique identifier of the listing.</p>
@@ -439,6 +448,26 @@ impl ListingSummaryBuilder {
     pub fn get_seller_engagements(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SellerEngagement>> {
         &self.seller_engagements
     }
+    /// Appends an item to `payment_protocols`.
+    ///
+    /// To override the contents of this collection use [`set_payment_protocols`](Self::set_payment_protocols).
+    ///
+    /// <p>The payment protocols that the listing supports.</p>
+    pub fn payment_protocols(mut self, input: crate::types::PaymentProtocol) -> Self {
+        let mut v = self.payment_protocols.unwrap_or_default();
+        v.push(input);
+        self.payment_protocols = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The payment protocols that the listing supports.</p>
+    pub fn set_payment_protocols(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::PaymentProtocol>>) -> Self {
+        self.payment_protocols = input;
+        self
+    }
+    /// <p>The payment protocols that the listing supports.</p>
+    pub fn get_payment_protocols(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::PaymentProtocol>> {
+        &self.payment_protocols
+    }
     /// Consumes the builder and constructs a [`ListingSummary`](crate::types::ListingSummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`listing_id`](crate::types::builders::ListingSummaryBuilder::listing_id)
@@ -526,6 +555,7 @@ impl ListingSummaryBuilder {
             case_studies_summary: self.case_studies_summary,
             use_case_summary: self.use_case_summary,
             seller_engagements: self.seller_engagements,
+            payment_protocols: self.payment_protocols,
         })
     }
 }

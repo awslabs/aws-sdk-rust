@@ -72,6 +72,16 @@ static MCPGATEWAYCONFIGURATION_MEMBER_DISABLE_MCP_LIST_TOOLS_PAGINATION: ::aws_s
         "disableMcpListToolsPagination",
         5,
     );
+static MCPGATEWAYCONFIGURATION_MEMBER_LISTING_FAILURE_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagentcorecontrol#MCPGatewayConfiguration$listingFailureMode",
+        "com.amazonaws.bedrockagentcorecontrol",
+        "MCPGatewayConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "listingFailureMode",
+    6,
+);
 static MCPGATEWAYCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#MCPGatewayConfiguration",
@@ -86,6 +96,7 @@ static MCPGATEWAYCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &MCPGATEWAYCONFIGURATION_MEMBER_SESSION_CONFIGURATION,
         &MCPGATEWAYCONFIGURATION_MEMBER_STREAMING_CONFIGURATION,
         &MCPGATEWAYCONFIGURATION_MEMBER_DISABLE_MCP_LIST_TOOLS_PAGINATION,
+        &MCPGATEWAYCONFIGURATION_MEMBER_LISTING_FAILURE_MODE,
     ],
 );
 impl crate::types::McpGatewayConfiguration {
@@ -127,6 +138,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::McpGateway
         }
         if let Some(ref val) = self.disable_mcp_list_tools_pagination {
             ser.write_boolean(&MCPGATEWAYCONFIGURATION_MEMBER_DISABLE_MCP_LIST_TOOLS_PAGINATION, *val)?;
+        }
+        if let Some(ref val) = self.listing_failure_mode {
+            ser.write_string(&MCPGATEWAYCONFIGURATION_MEMBER_LISTING_FAILURE_MODE, val.as_str())?;
         }
         Ok(())
     }
@@ -185,6 +199,13 @@ impl crate::types::builders::McpGatewayConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.disable_mcp_list_tools_pagination = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.listing_failure_mode = Some(crate::types::ListingFailureMode::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

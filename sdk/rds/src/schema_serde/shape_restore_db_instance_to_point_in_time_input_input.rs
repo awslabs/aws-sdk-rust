@@ -611,6 +611,16 @@ static RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_TAG_SPECIFICATIONS: ::aws_smit
     50,
 )
 .with_list_member(&RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_TAG_SPECIFICATIONS_MEMBER);
+static RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_KMS_KEY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.rds.synthetic#RestoreDBInstanceToPointInTimeInput$KmsKeyId",
+        "com.amazonaws.rds.synthetic",
+        "RestoreDBInstanceToPointInTimeInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "KmsKeyId",
+    51,
+);
 static RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -620,7 +630,7 @@ static RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD: :
         ),
         ::aws_smithy_schema::ShapeType::Boolean,
         "ManageMasterUserPassword",
-        51,
+        52,
     );
 static RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_MASTER_USER_SECRET_KMS_KEY_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -631,7 +641,7 @@ static RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_MASTER_USER_SECRET_KMS_KEY_ID:
         ),
         ::aws_smithy_schema::ShapeType::String,
         "MasterUserSecretKmsKeyId",
-        52,
+        53,
     );
 static RESTOREDBINSTANCETOPOINTINTIMEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -692,6 +702,7 @@ static RESTOREDBINSTANCETOPOINTINTIMEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'
         &RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_ENGINE_LIFECYCLE_SUPPORT,
         &RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_ADDITIONAL_STORAGE_VOLUMES,
         &RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_TAG_SPECIFICATIONS,
+        &RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_KMS_KEY_ID,
         &RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD,
         &RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_MASTER_USER_SECRET_KMS_KEY_ID,
     ],
@@ -920,6 +931,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::restor
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.kms_key_id {
+            ser.write_string(&RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_KMS_KEY_ID, val)?;
         }
         if let Some(ref val) = self.manage_master_user_password {
             ser.write_boolean(&RESTOREDBINSTANCETOPOINTINTIMEINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD, *val)?;
@@ -1333,10 +1347,17 @@ impl crate::operation::restore_db_instance_to_point_in_time::builders::RestoreDb
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.manage_master_user_password = Some(deser.read_boolean(member)?);
+                        self.kms_key_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(52) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.manage_master_user_password = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(53) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

@@ -40,6 +40,8 @@ pub struct Stack {
     pub agent_access_config: ::std::option::Option<crate::types::AgentAccessConfig>,
     /// <p>Indicates whether users' cloud storage authentication persists across streaming sessions. When this attribute is FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>
     pub storage_connector_authentication: ::std::option::Option<crate::types::StorageConnectorAuthentication>,
+    /// <p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>
+    pub network_optimizer_configuration: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>,
 }
 impl Stack {
     /// <p>The ARN of the stack.</p>
@@ -124,6 +126,10 @@ impl Stack {
     pub fn storage_connector_authentication(&self) -> ::std::option::Option<&crate::types::StorageConnectorAuthentication> {
         self.storage_connector_authentication.as_ref()
     }
+    /// <p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>
+    pub fn network_optimizer_configuration(&self) -> ::std::option::Option<&crate::types::NetworkOptimizerConfiguration> {
+        self.network_optimizer_configuration.as_ref()
+    }
 }
 impl Stack {
     /// Creates a new builder-style object to manufacture [`Stack`](crate::types::Stack).
@@ -154,6 +160,7 @@ pub struct StackBuilder {
     pub(crate) web_authn_redirection: ::std::option::Option<crate::types::WebAuthnRedirection>,
     pub(crate) agent_access_config: ::std::option::Option<crate::types::AgentAccessConfig>,
     pub(crate) storage_connector_authentication: ::std::option::Option<crate::types::StorageConnectorAuthentication>,
+    pub(crate) network_optimizer_configuration: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>,
 }
 impl StackBuilder {
     /// <p>The ARN of the stack.</p>
@@ -439,6 +446,20 @@ impl StackBuilder {
     pub fn get_storage_connector_authentication(&self) -> &::std::option::Option<crate::types::StorageConnectorAuthentication> {
         &self.storage_connector_authentication
     }
+    /// <p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>
+    pub fn network_optimizer_configuration(mut self, input: crate::types::NetworkOptimizerConfiguration) -> Self {
+        self.network_optimizer_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>
+    pub fn set_network_optimizer_configuration(mut self, input: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>) -> Self {
+        self.network_optimizer_configuration = input;
+        self
+    }
+    /// <p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>
+    pub fn get_network_optimizer_configuration(&self) -> &::std::option::Option<crate::types::NetworkOptimizerConfiguration> {
+        &self.network_optimizer_configuration
+    }
     /// Consumes the builder and constructs a [`Stack`](crate::types::Stack).
     pub fn build(self) -> crate::types::Stack {
         crate::types::Stack {
@@ -460,6 +481,7 @@ impl StackBuilder {
             web_authn_redirection: self.web_authn_redirection,
             agent_access_config: self.agent_access_config,
             storage_connector_authentication: self.storage_connector_authentication,
+            network_optimizer_configuration: self.network_optimizer_configuration,
         }
     }
 }

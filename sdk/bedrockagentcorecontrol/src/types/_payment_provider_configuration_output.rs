@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum PaymentProviderConfigurationOutput {
-    /// Configuration of an Amazon Pay payment credential provider.
+    /// <p>The Amazon Pay configuration.</p>
     AmazonPayConfiguration(crate::types::AmazonPayConfigurationOutput),
     /// <p>The Coinbase CDP configuration.</p>
     CoinbaseCdpConfiguration(crate::types::CoinbaseCdpConfigurationOutput),
-    /// Configuration of a PayPal payment credential provider.
+    /// <p>The PayPal configuration.</p>
     PayPalConfiguration(crate::types::PayPalConfigurationOutput),
-    /// Configuration of a Stripe payment credential provider.
+    /// <p>The Stripe configuration.</p>
     StripeConfiguration(crate::types::StripeConfigurationOutput),
     /// <p>The Stripe Privy configuration.</p>
     StripePrivyConfiguration(crate::types::StripePrivyConfigurationOutput),

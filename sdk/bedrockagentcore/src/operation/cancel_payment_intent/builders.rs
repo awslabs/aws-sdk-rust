@@ -22,7 +22,8 @@ impl crate::operation::cancel_payment_intent::builders::CancelPaymentIntentInput
 }
 /// Fluent builder constructing a request to `CancelPaymentIntent`.
 ///
-/// Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled. Authentication: IAM or OAuth
+/// <p>Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the <code>CREATED</code>, <code>INITIATED</code>, or <code>AUTHORIZED</code> status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to <code>CANCELLED</code>.</p>
+/// <p>Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the <code>SETUP</code> capture strategy, cancellation is supported for Stripe only.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CancelPaymentIntentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,73 +110,73 @@ impl CancelPaymentIntentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn user_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.user_id(input.into());
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn set_user_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_user_id(input);
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn get_user_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_id()
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn agent_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.agent_name(input.into());
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn set_agent_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_agent_name(input);
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn get_agent_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_agent_name()
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn payment_manager_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_manager_arn(input.into());
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn set_payment_manager_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_manager_arn(input);
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn get_payment_manager_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_manager_arn()
     }
-    /// The ID of the payment intent to cancel.
+    /// <p>The ID of the payment intent to cancel.</p>
     pub fn payment_intent_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_intent_id(input.into());
         self
     }
-    /// The ID of the payment intent to cancel.
+    /// <p>The ID of the payment intent to cancel.</p>
     pub fn set_payment_intent_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_intent_id(input);
         self
     }
-    /// The ID of the payment intent to cancel.
+    /// <p>The ID of the payment intent to cancel.</p>
     pub fn get_payment_intent_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_intent_id()
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

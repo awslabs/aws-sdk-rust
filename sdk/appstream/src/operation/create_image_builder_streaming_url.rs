@@ -139,6 +139,18 @@ pub(crate) mod error_registry {
                             ).with_serializable::<crate::types::error::OperationNotPermittedException>(),
                 )
 .insert(
+                    crate::types::error::ResourceNotAvailableException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ResourceNotAvailableException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ResourceNotAvailableException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ResourceNotAvailableException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ResourceNotAvailableException>(),
+                )
+.insert(
                     crate::types::error::ResourceNotFoundException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new_error(
                                 crate::types::error::ResourceNotFoundException::SCHEMA,
@@ -342,6 +354,26 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for CreateIma
                         tmp.build()
                     })
                 }
+                "ResourceNotAvailableException" => {
+                    crate::operation::create_image_builder_streaming_url::CreateImageBuilderStreamingURLError::ResourceNotAvailableException({
+                        let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        let mut tmp = <crate::types::error::builders::ResourceNotAvailableExceptionBuilder>::default();
+                        tmp.deserialize_members(&mut *deser).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        if tmp.message.is_none() {
+                            tmp.message = _error_message;
+                        }
+                        let tmp = tmp.meta(generic);
+                        tmp.build()
+                    })
+                }
                 "ResourceNotFoundException" => {
                     crate::operation::create_image_builder_streaming_url::CreateImageBuilderStreamingURLError::ResourceNotFoundException({
                         let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
@@ -487,6 +519,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateImageBu
 pub enum CreateImageBuilderStreamingURLError {
     /// <p>The attempted operation is not permitted.</p>
     OperationNotPermittedException(crate::types::error::OperationNotPermittedException),
+    /// <p>The specified resource exists and is not in use, but isn't available.</p>
+    ResourceNotAvailableException(crate::types::error::ResourceNotAvailableException),
     /// <p>The specified resource was not found.</p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
@@ -523,6 +557,7 @@ impl CreateImageBuilderStreamingURLError {
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::OperationNotPermittedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::ResourceNotAvailableException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ResourceNotFoundException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
@@ -530,6 +565,10 @@ impl CreateImageBuilderStreamingURLError {
     /// Returns `true` if the error kind is `CreateImageBuilderStreamingURLError::OperationNotPermittedException`.
     pub fn is_operation_not_permitted_exception(&self) -> bool {
         matches!(self, Self::OperationNotPermittedException(_))
+    }
+    /// Returns `true` if the error kind is `CreateImageBuilderStreamingURLError::ResourceNotAvailableException`.
+    pub fn is_resource_not_available_exception(&self) -> bool {
+        matches!(self, Self::ResourceNotAvailableException(_))
     }
     /// Returns `true` if the error kind is `CreateImageBuilderStreamingURLError::ResourceNotFoundException`.
     pub fn is_resource_not_found_exception(&self) -> bool {
@@ -540,6 +579,7 @@ impl ::std::error::Error for CreateImageBuilderStreamingURLError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
             Self::OperationNotPermittedException(_inner) => ::std::option::Option::Some(_inner),
+            Self::ResourceNotAvailableException(_inner) => ::std::option::Option::Some(_inner),
             Self::ResourceNotFoundException(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
         }
@@ -549,6 +589,7 @@ impl ::std::fmt::Display for CreateImageBuilderStreamingURLError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
             Self::OperationNotPermittedException(_inner) => _inner.fmt(f),
+            Self::ResourceNotAvailableException(_inner) => _inner.fmt(f),
             Self::ResourceNotFoundException(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
@@ -572,6 +613,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for CreateImageBu
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::OperationNotPermittedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::ResourceNotAvailableException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ResourceNotFoundException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,
         }

@@ -370,4 +370,18 @@ impl CreateStackFluentBuilder {
     pub fn get_storage_connector_authentication(&self) -> &::std::option::Option<crate::types::StorageConnectorAuthentication> {
         self.inner.get_storage_connector_authentication()
     }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub fn network_optimizer_configuration(mut self, input: crate::types::NetworkOptimizerConfiguration) -> Self {
+        self.inner = self.inner.network_optimizer_configuration(input);
+        self
+    }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub fn set_network_optimizer_configuration(mut self, input: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>) -> Self {
+        self.inner = self.inner.set_network_optimizer_configuration(input);
+        self
+    }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub fn get_network_optimizer_configuration(&self) -> &::std::option::Option<crate::types::NetworkOptimizerConfiguration> {
+        self.inner.get_network_optimizer_configuration()
+    }
 }

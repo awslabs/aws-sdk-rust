@@ -246,6 +246,27 @@ static LISTINGSUMMARY_MEMBER_SELLER_ENGAGEMENTS: ::aws_smithy_schema::Schema<'st
     16,
 )
 .with_list_member(&LISTINGSUMMARY_MEMBER_SELLER_ENGAGEMENTS_MEMBER);
+static LISTINGSUMMARY_MEMBER_PAYMENT_PROTOCOLS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#PaymentProtocolList$member",
+        "com.amazonaws.marketplacediscovery",
+        "PaymentProtocolList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static LISTINGSUMMARY_MEMBER_PAYMENT_PROTOCOLS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ListingSummary$paymentProtocols",
+        "com.amazonaws.marketplacediscovery",
+        "ListingSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "paymentProtocols",
+    17,
+)
+.with_list_member(&LISTINGSUMMARY_MEMBER_PAYMENT_PROTOCOLS_MEMBER);
 static LISTINGSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacediscovery#ListingSummary",
@@ -271,6 +292,7 @@ static LISTINGSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &LISTINGSUMMARY_MEMBER_CASE_STUDIES_SUMMARY,
         &LISTINGSUMMARY_MEMBER_USE_CASE_SUMMARY,
         &LISTINGSUMMARY_MEMBER_SELLER_ENGAGEMENTS,
+        &LISTINGSUMMARY_MEMBER_PAYMENT_PROTOCOLS,
     ],
 );
 impl crate::types::ListingSummary {
@@ -411,6 +433,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ListingSum
                 },
             )?;
         }
+        if let Some(ref val) = self.payment_protocols {
+            ser.write_list(
+                &LISTINGSUMMARY_MEMBER_PAYMENT_PROTOCOLS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::PaymentProtocol::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
         Ok(())
     }
 }
@@ -546,6 +579,20 @@ impl crate::types::builders::ListingSummaryBuilder {
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
                                 container.push(crate::types::SellerEngagement::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.payment_protocols = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::PaymentProtocol::deserialize(deser)?);
                                 Ok(())
                             })?;
                             container

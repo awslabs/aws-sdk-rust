@@ -216,6 +216,16 @@ static CREATESTACKINPUT_MEMBER_STORAGE_CONNECTOR_AUTHENTICATION: ::aws_smithy_sc
     "StorageConnectorAuthentication",
     15,
 );
+static CREATESTACKINPUT_MEMBER_NETWORK_OPTIMIZER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.appstream.synthetic#CreateStackInput$NetworkOptimizerConfiguration",
+        "com.amazonaws.appstream.synthetic",
+        "CreateStackInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "NetworkOptimizerConfiguration",
+    16,
+);
 static CREATESTACKINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateStackInput",
@@ -240,6 +250,7 @@ static CREATESTACKINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &CREATESTACKINPUT_MEMBER_WEB_AUTHN_REDIRECTION,
         &CREATESTACKINPUT_MEMBER_AGENT_ACCESS_CONFIG,
         &CREATESTACKINPUT_MEMBER_STORAGE_CONNECTOR_AUTHENTICATION,
+        &CREATESTACKINPUT_MEMBER_NETWORK_OPTIMIZER_CONFIGURATION,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -346,6 +357,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.storage_connector_authentication {
             ser.write_string(&CREATESTACKINPUT_MEMBER_STORAGE_CONNECTOR_AUTHENTICATION, val.as_str())?;
+        }
+        if let Some(ref val) = self.network_optimizer_configuration {
+            ser.write_struct(&CREATESTACKINPUT_MEMBER_NETWORK_OPTIMIZER_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -496,6 +510,13 @@ impl crate::operation::create_stack::builders::CreateStackInputBuilder {
                     } else {
                         self.storage_connector_authentication =
                             Some(crate::types::StorageConnectorAuthentication::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(16) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.network_optimizer_configuration = Some(crate::types::NetworkOptimizerConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

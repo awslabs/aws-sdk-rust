@@ -725,6 +725,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for RestoreDBInst
                 captured.insert("EngineLifecycleSupport", value);
             }
         }
+        if requested.should_capture("KmsKeyId") {
+            if let ::std::option::Option::Some(value) = input.kms_key_id.as_deref() {
+                captured.insert("KmsKeyId", value);
+            }
+        }
         if requested.should_capture("MasterUserSecretKmsKeyId") {
             if let ::std::option::Option::Some(value) = input.master_user_secret_kms_key_id.as_deref() {
                 captured.insert("MasterUserSecretKmsKeyId", value);

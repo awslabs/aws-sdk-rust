@@ -454,4 +454,6 @@ mod update_security_control;
 
 mod update_security_hub_configuration;
 
+mod update_security_hub_v2;
+
 mod update_standards_control;

@@ -13,7 +13,7 @@ impl super::Client {
     ///   - [`app_block_arn(impl Into<String>)`](crate::operation::update_application::builders::UpdateApplicationFluentBuilder::app_block_arn) / [`set_app_block_arn(Option<String>)`](crate::operation::update_application::builders::UpdateApplicationFluentBuilder::set_app_block_arn):<br>required: **false**<br><p>The ARN of the app block.</p><br>
     ///   - [`attributes_to_delete(ApplicationAttribute)`](crate::operation::update_application::builders::UpdateApplicationFluentBuilder::attributes_to_delete) / [`set_attributes_to_delete(Option<Vec::<ApplicationAttribute>>)`](crate::operation::update_application::builders::UpdateApplicationFluentBuilder::set_attributes_to_delete):<br>required: **false**<br><p>The attributes to delete for an application.</p><br>
     /// - On success, responds with [`UpdateApplicationOutput`](crate::operation::update_application::UpdateApplicationOutput) with field(s):
-    ///   - [`application(Option<Application>)`](crate::operation::update_application::UpdateApplicationOutput::application): <p>Describes an application in the application catalog.</p>
+    ///   - [`application(Option<Application>)`](crate::operation::update_application::UpdateApplicationOutput::application): <p>The application.</p>
     /// - On failure, responds with [`SdkError<UpdateApplicationError>`](crate::operation::update_application::UpdateApplicationError)
     pub fn update_application(&self) -> crate::operation::update_application::builders::UpdateApplicationFluentBuilder {
         crate::operation::update_application::builders::UpdateApplicationFluentBuilder::new(self.handle.clone())

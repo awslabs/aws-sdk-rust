@@ -97,6 +97,8 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Ground Station | [aws-sdk-groundstation](https://crates.io/crates/aws-sdk-groundstation) ([docs](https://docs.rs/aws-sdk-groundstation)) |
 | AWS Health APIs and Notifications | [aws-sdk-health](https://crates.io/crates/aws-sdk-health) ([docs](https://docs.rs/aws-sdk-health)) |
 | AWS Health Imaging | [aws-sdk-medicalimaging](https://crates.io/crates/aws-sdk-medicalimaging) ([docs](https://docs.rs/aws-sdk-medicalimaging)) |
+| AWS IAM CODA | [aws-sdk-coda](https://crates.io/crates/aws-sdk-coda) ([docs](https://docs.rs/aws-sdk-coda)) |
+| AWS IAM CODA Access | [aws-sdk-codaaccess](https://crates.io/crates/aws-sdk-codaaccess) ([docs](https://docs.rs/aws-sdk-codaaccess)) |
 | AWS IAM CredentialBroker | [aws-sdk-credentialbroker](https://crates.io/crates/aws-sdk-credentialbroker) ([docs](https://docs.rs/aws-sdk-credentialbroker)) |
 | AWS IAM CredentialBroker Control | [aws-sdk-credentialbrokercontrol](https://crates.io/crates/aws-sdk-credentialbrokercontrol) ([docs](https://docs.rs/aws-sdk-credentialbrokercontrol)) |
 | AWS Identity and Access Management | [aws-sdk-iam](https://crates.io/crates/aws-sdk-iam) ([docs](https://docs.rs/aws-sdk-iam)) |
@@ -143,7 +145,6 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Payments | [aws-sdk-payments](https://crates.io/crates/aws-sdk-payments) ([docs](https://docs.rs/aws-sdk-payments)) |
 | AWS Performance Insights | [aws-sdk-pi](https://crates.io/crates/aws-sdk-pi) ([docs](https://docs.rs/aws-sdk-pi)) |
 | AWS Price List Service | [aws-sdk-pricing](https://crates.io/crates/aws-sdk-pricing) ([docs](https://docs.rs/aws-sdk-pricing)) |
-| AWS Proton | [aws-sdk-proton](https://crates.io/crates/aws-sdk-proton) ([docs](https://docs.rs/aws-sdk-proton)) |
 | AWS RDS DataService | [aws-sdk-rdsdata](https://crates.io/crates/aws-sdk-rdsdata) ([docs](https://docs.rs/aws-sdk-rdsdata)) |
 | AWS Resilience Hub | [aws-sdk-resiliencehub](https://crates.io/crates/aws-sdk-resiliencehub) ([docs](https://docs.rs/aws-sdk-resiliencehub)) |
 | AWS Resilience Hub V2 | [aws-sdk-resiliencehubv2](https://crates.io/crates/aws-sdk-resiliencehubv2) ([docs](https://docs.rs/aws-sdk-resiliencehubv2)) |
@@ -314,7 +315,6 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | Amazon Location Service Maps V2 | [aws-sdk-geomaps](https://crates.io/crates/aws-sdk-geomaps) ([docs](https://docs.rs/aws-sdk-geomaps)) |
 | Amazon Location Service Places V2 | [aws-sdk-geoplaces](https://crates.io/crates/aws-sdk-geoplaces) ([docs](https://docs.rs/aws-sdk-geoplaces)) |
 | Amazon Location Service Routes V2 | [aws-sdk-georoutes](https://crates.io/crates/aws-sdk-georoutes) ([docs](https://docs.rs/aws-sdk-georoutes)) |
-| Amazon Lookout for Equipment | [aws-sdk-lookoutequipment](https://crates.io/crates/aws-sdk-lookoutequipment) ([docs](https://docs.rs/aws-sdk-lookoutequipment)) |
 | Amazon Machine Learning | [aws-sdk-machinelearning](https://crates.io/crates/aws-sdk-machinelearning) ([docs](https://docs.rs/aws-sdk-machinelearning)) |
 | Amazon Macie 2 | [aws-sdk-macie2](https://crates.io/crates/aws-sdk-macie2) ([docs](https://docs.rs/aws-sdk-macie2)) |
 | Amazon Managed Blockchain | [aws-sdk-managedblockchain](https://crates.io/crates/aws-sdk-managedblockchain) ([docs](https://docs.rs/aws-sdk-managedblockchain)) |

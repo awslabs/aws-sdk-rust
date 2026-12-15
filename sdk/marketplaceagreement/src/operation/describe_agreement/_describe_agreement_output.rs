@@ -17,7 +17,7 @@ pub struct DescribeAgreementOutput {
     /// <p><code>AcceptanceTime</code> and <code>StartTime</code> can differ for future dated agreements (FDAs).</p>
     /// </note>
     pub acceptance_time: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>VendorInsightsAgreement</code>.</p>
+    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>PrincipalPurchaseAgreement</code>.</p>
     pub agreement_type: ::std::option::Option<::std::string::String>,
     /// <p>The estimated cost of the agreement.</p>
     pub estimated_charges: ::std::option::Option<crate::types::EstimatedCharges>,
@@ -76,7 +76,7 @@ impl DescribeAgreementOutput {
     pub fn acceptance_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.acceptance_time.as_ref()
     }
-    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>VendorInsightsAgreement</code>.</p>
+    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>PrincipalPurchaseAgreement</code>.</p>
     pub fn agreement_type(&self) -> ::std::option::Option<&str> {
         self.agreement_type.as_deref()
     }
@@ -243,17 +243,17 @@ impl DescribeAgreementOutputBuilder {
     pub fn get_acceptance_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.acceptance_time
     }
-    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>VendorInsightsAgreement</code>.</p>
+    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>PrincipalPurchaseAgreement</code>.</p>
     pub fn agreement_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.agreement_type = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>VendorInsightsAgreement</code>.</p>
+    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>PrincipalPurchaseAgreement</code>.</p>
     pub fn set_agreement_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.agreement_type = input;
         self
     }
-    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>VendorInsightsAgreement</code>.</p>
+    /// <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>PrincipalPurchaseAgreement</code>.</p>
     pub fn get_agreement_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.agreement_type
     }

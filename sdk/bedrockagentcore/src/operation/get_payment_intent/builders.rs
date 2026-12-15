@@ -22,7 +22,7 @@ impl crate::operation::get_payment_intent::builders::GetPaymentIntentInputBuilde
 }
 /// Fluent builder constructing a request to `GetPaymentIntent`.
 ///
-/// Get a payment intent by ID. Returns the full payment intent record from the database. Authentication: IAM or OAuth
+/// <p>Gets a payment intent, including its checkout details, status, and captures.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetPaymentIntentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,59 +109,59 @@ impl GetPaymentIntentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn user_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.user_id(input.into());
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn set_user_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_user_id(input);
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn get_user_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_id()
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn agent_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.agent_name(input.into());
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn set_agent_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_agent_name(input);
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn get_agent_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_agent_name()
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn payment_manager_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_manager_arn(input.into());
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn set_payment_manager_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_manager_arn(input);
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn get_payment_manager_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_manager_arn()
     }
-    /// The ID of the payment intent to retrieve.
+    /// <p>The ID of the payment intent to get.</p>
     pub fn payment_intent_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_intent_id(input.into());
         self
     }
-    /// The ID of the payment intent to retrieve.
+    /// <p>The ID of the payment intent to get.</p>
     pub fn set_payment_intent_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_intent_id(input);
         self
     }
-    /// The ID of the payment intent to retrieve.
+    /// <p>The ID of the payment intent to get.</p>
     pub fn get_payment_intent_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_intent_id()
     }

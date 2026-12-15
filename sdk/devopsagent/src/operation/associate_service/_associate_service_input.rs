@@ -12,6 +12,8 @@ pub struct AssociateServiceInput {
     pub configuration: ::std::option::Option<crate::types::ServiceConfiguration>,
     /// <p>Enabled capabilities for this association.</p>
     pub capabilities: ::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>>,
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub notification_policy: ::std::option::Option<crate::types::NotificationPolicy>,
 }
 impl AssociateServiceInput {
     /// <p>The unique identifier of the AgentSpace</p>
@@ -32,6 +34,10 @@ impl AssociateServiceInput {
     ) -> ::std::option::Option<&::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>> {
         self.capabilities.as_ref()
     }
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub fn notification_policy(&self) -> ::std::option::Option<&crate::types::NotificationPolicy> {
+        self.notification_policy.as_ref()
+    }
 }
 impl AssociateServiceInput {
     /// Creates a new builder-style object to manufacture [`AssociateServiceInput`](crate::operation::associate_service::AssociateServiceInput).
@@ -48,6 +54,7 @@ pub struct AssociateServiceInputBuilder {
     pub(crate) service_id: ::std::option::Option<::std::string::String>,
     pub(crate) configuration: ::std::option::Option<crate::types::ServiceConfiguration>,
     pub(crate) capabilities: ::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>>,
+    pub(crate) notification_policy: ::std::option::Option<crate::types::NotificationPolicy>,
 }
 impl AssociateServiceInputBuilder {
     /// <p>The unique identifier of the AgentSpace</p>
@@ -120,6 +127,20 @@ impl AssociateServiceInputBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>> {
         &self.capabilities
     }
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub fn notification_policy(mut self, input: crate::types::NotificationPolicy) -> Self {
+        self.notification_policy = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub fn set_notification_policy(mut self, input: ::std::option::Option<crate::types::NotificationPolicy>) -> Self {
+        self.notification_policy = input;
+        self
+    }
+    /// <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+    pub fn get_notification_policy(&self) -> &::std::option::Option<crate::types::NotificationPolicy> {
+        &self.notification_policy
+    }
     /// Consumes the builder and constructs a [`AssociateServiceInput`](crate::operation::associate_service::AssociateServiceInput).
     pub fn build(
         self,
@@ -129,6 +150,7 @@ impl AssociateServiceInputBuilder {
             service_id: self.service_id,
             configuration: self.configuration,
             capabilities: self.capabilities,
+            notification_policy: self.notification_policy,
         })
     }
 }

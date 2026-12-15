@@ -163,6 +163,16 @@ static CREATEIMAGEBUILDERINPUT_MEMBER_ROOT_VOLUME_CONFIG: ::aws_smithy_schema::S
     "RootVolumeConfig",
     13,
 );
+static CREATEIMAGEBUILDERINPUT_MEMBER_DISABLE_IMDSV1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.appstream.synthetic#CreateImageBuilderInput$DisableIMDSV1",
+        "com.amazonaws.appstream.synthetic",
+        "CreateImageBuilderInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "DisableIMDSV1",
+    14,
+);
 static CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_INSTALL_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.appstream#StringList$member", "com.amazonaws.appstream", "StringList"),
     ::aws_smithy_schema::ShapeType::String,
@@ -177,7 +187,7 @@ static CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_INSTALL: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::List,
     "SoftwaresToInstall",
-    14,
+    15,
 )
 .with_list_member(&CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_INSTALL_MEMBER);
 static CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_UNINSTALL_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -194,19 +204,9 @@ static CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_UNINSTALL: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::List,
     "SoftwaresToUninstall",
-    15,
+    16,
 )
 .with_list_member(&CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_UNINSTALL_MEMBER);
-static CREATEIMAGEBUILDERINPUT_MEMBER_DISABLE_IMDSV1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.appstream.synthetic#CreateImageBuilderInput$DisableIMDSV1",
-        "com.amazonaws.appstream.synthetic",
-        "CreateImageBuilderInput",
-    ),
-    ::aws_smithy_schema::ShapeType::Boolean,
-    "DisableIMDSV1",
-    16,
-);
 static CREATEIMAGEBUILDERINPUT_MEMBER_AGENT_ACCESS_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateImageBuilderInput$AgentAccessConfig",
@@ -239,9 +239,9 @@ static CREATEIMAGEBUILDERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &CREATEIMAGEBUILDERINPUT_MEMBER_TAGS,
         &CREATEIMAGEBUILDERINPUT_MEMBER_ACCESS_ENDPOINTS,
         &CREATEIMAGEBUILDERINPUT_MEMBER_ROOT_VOLUME_CONFIG,
+        &CREATEIMAGEBUILDERINPUT_MEMBER_DISABLE_IMDSV1,
         &CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_INSTALL,
         &CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_UNINSTALL,
-        &CREATEIMAGEBUILDERINPUT_MEMBER_DISABLE_IMDSV1,
         &CREATEIMAGEBUILDERINPUT_MEMBER_AGENT_ACCESS_CONFIG,
     ],
 )
@@ -320,6 +320,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         if let Some(ref val) = self.root_volume_config {
             ser.write_struct(&CREATEIMAGEBUILDERINPUT_MEMBER_ROOT_VOLUME_CONFIG, val)?;
         }
+        if let Some(ref val) = self.disable_imdsv1 {
+            ser.write_boolean(&CREATEIMAGEBUILDERINPUT_MEMBER_DISABLE_IMDSV1, *val)?;
+        }
         if let Some(ref val) = self.softwares_to_install {
             ser.write_list(
                 &CREATEIMAGEBUILDERINPUT_MEMBER_SOFTWARES_TO_INSTALL,
@@ -341,9 +344,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
                     Ok(())
                 },
             )?;
-        }
-        if let Some(ref val) = self.disable_imdsv1 {
-            ser.write_boolean(&CREATEIMAGEBUILDERINPUT_MEMBER_DISABLE_IMDSV1, *val)?;
         }
         if let Some(ref val) = self.agent_access_config {
             ser.write_struct(&CREATEIMAGEBUILDERINPUT_MEMBER_AGENT_ACCESS_CONFIG, val)?;
@@ -474,21 +474,21 @@ impl crate::operation::create_image_builder::builders::CreateImageBuilderInputBu
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.softwares_to_install = Some(deser.read_string_list(member)?);
+                        self.disable_imdsv1 = Some(deser.read_boolean(member)?);
                     }
                 }
                 Some(15) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.softwares_to_uninstall = Some(deser.read_string_list(member)?);
+                        self.softwares_to_install = Some(deser.read_string_list(member)?);
                     }
                 }
                 Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.disable_imdsv1 = Some(deser.read_boolean(member)?);
+                        self.softwares_to_uninstall = Some(deser.read_string_list(member)?);
                     }
                 }
                 Some(17) => {

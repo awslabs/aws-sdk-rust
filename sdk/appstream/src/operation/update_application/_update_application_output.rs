@@ -3,12 +3,12 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UpdateApplicationOutput {
-    /// <p>Describes an application in the application catalog.</p>
+    /// <p>The application.</p>
     pub application: ::std::option::Option<crate::types::Application>,
     _request_id: Option<String>,
 }
 impl UpdateApplicationOutput {
-    /// <p>Describes an application in the application catalog.</p>
+    /// <p>The application.</p>
     pub fn application(&self) -> ::std::option::Option<&crate::types::Application> {
         self.application.as_ref()
     }
@@ -33,17 +33,17 @@ pub struct UpdateApplicationOutputBuilder {
     _request_id: Option<String>,
 }
 impl UpdateApplicationOutputBuilder {
-    /// <p>Describes an application in the application catalog.</p>
+    /// <p>The application.</p>
     pub fn application(mut self, input: crate::types::Application) -> Self {
         self.application = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Describes an application in the application catalog.</p>
+    /// <p>The application.</p>
     pub fn set_application(mut self, input: ::std::option::Option<crate::types::Application>) -> Self {
         self.application = input;
         self
     }
-    /// <p>Describes an application in the application catalog.</p>
+    /// <p>The application.</p>
     pub fn get_application(&self) -> &::std::option::Option<crate::types::Application> {
         &self.application
     }

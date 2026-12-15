@@ -39,21 +39,21 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Buyer Approval state for the current PaymentIntent version.
+/// <p>The buyer approval status of the current version of a payment intent.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum BuyerApprovalStatus {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The buyer approved the current version of the payment intent.</p>
     BuyerApprovalConfirmed,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The buyer approval expired before the buyer decided.</p>
     BuyerApprovalExpired,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The buyer opened the buyer approval URL and hasn't decided yet.</p>
     BuyerApprovalInProgress,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The buyer declined the current version of the payment intent.</p>
     BuyerApprovalRejected,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The buyer hasn't started approving the current version of the payment intent.</p>
     BuyerApprovalRequired,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

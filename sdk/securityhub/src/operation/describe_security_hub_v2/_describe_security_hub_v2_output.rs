@@ -9,6 +9,15 @@ pub struct DescribeSecurityHubV2Output {
     pub subscribed_at: ::std::option::Option<::std::string::String>,
     /// <p>A map of opt-in features and their current status and metadata for the account in the current Region.</p>
     pub features: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::FeatureDetail>>,
+    /// <p>The Security Hub plan for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>After a call to <code>UpdateSecurityHubV2</code>, this value can take a short time to show the new plan.</p>
+    pub security_hub_plan: ::std::option::Option<crate::types::SecurityHubPlan>,
     _request_id: Option<String>,
 }
 impl DescribeSecurityHubV2Output {
@@ -23,6 +32,17 @@ impl DescribeSecurityHubV2Output {
     /// <p>A map of opt-in features and their current status and metadata for the account in the current Region.</p>
     pub fn features(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, crate::types::FeatureDetail>> {
         self.features.as_ref()
+    }
+    /// <p>The Security Hub plan for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>After a call to <code>UpdateSecurityHubV2</code>, this value can take a short time to show the new plan.</p>
+    pub fn security_hub_plan(&self) -> ::std::option::Option<&crate::types::SecurityHubPlan> {
+        self.security_hub_plan.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for DescribeSecurityHubV2Output {
@@ -44,6 +64,7 @@ pub struct DescribeSecurityHubV2OutputBuilder {
     pub(crate) hub_v2_arn: ::std::option::Option<::std::string::String>,
     pub(crate) subscribed_at: ::std::option::Option<::std::string::String>,
     pub(crate) features: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::FeatureDetail>>,
+    pub(crate) security_hub_plan: ::std::option::Option<crate::types::SecurityHubPlan>,
     _request_id: Option<String>,
 }
 impl DescribeSecurityHubV2OutputBuilder {
@@ -98,6 +119,41 @@ impl DescribeSecurityHubV2OutputBuilder {
     pub fn get_features(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::FeatureDetail>> {
         &self.features
     }
+    /// <p>The Security Hub plan for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>After a call to <code>UpdateSecurityHubV2</code>, this value can take a short time to show the new plan.</p>
+    pub fn security_hub_plan(mut self, input: crate::types::SecurityHubPlan) -> Self {
+        self.security_hub_plan = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Security Hub plan for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>After a call to <code>UpdateSecurityHubV2</code>, this value can take a short time to show the new plan.</p>
+    pub fn set_security_hub_plan(mut self, input: ::std::option::Option<crate::types::SecurityHubPlan>) -> Self {
+        self.security_hub_plan = input;
+        self
+    }
+    /// <p>The Security Hub plan for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>After a call to <code>UpdateSecurityHubV2</code>, this value can take a short time to show the new plan.</p>
+    pub fn get_security_hub_plan(&self) -> &::std::option::Option<crate::types::SecurityHubPlan> {
+        &self.security_hub_plan
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -113,6 +169,7 @@ impl DescribeSecurityHubV2OutputBuilder {
             hub_v2_arn: self.hub_v2_arn,
             subscribed_at: self.subscribed_at,
             features: self.features,
+            security_hub_plan: self.security_hub_plan,
             _request_id: self._request_id,
         }
     }

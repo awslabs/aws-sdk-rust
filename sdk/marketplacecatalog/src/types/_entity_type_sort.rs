@@ -18,6 +18,8 @@ pub enum EntityTypeSort {
     OfferSetSort(crate::types::OfferSetSort),
     /// <p>A sort for offers.</p>
     OfferSort(crate::types::OfferSort),
+    /// <p>A sort for principal offers.</p>
+    PrincipalOfferSort(crate::types::PrincipalOfferSort),
     /// <p>A sort for Resale Authorizations.</p>
     ResaleAuthorizationSort(crate::types::ResaleAuthorizationSort),
     /// <p>A sort for SaaS products.</p>
@@ -125,6 +127,19 @@ impl EntityTypeSort {
     /// Returns true if this is a [`OfferSort`](crate::types::EntityTypeSort::OfferSort).
     pub fn is_offer_sort(&self) -> bool {
         self.as_offer_sort().is_ok()
+    }
+    /// Tries to convert the enum instance into [`PrincipalOfferSort`](crate::types::EntityTypeSort::PrincipalOfferSort), extracting the inner [`PrincipalOfferSort`](crate::types::PrincipalOfferSort).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_principal_offer_sort(&self) -> ::std::result::Result<&crate::types::PrincipalOfferSort, &Self> {
+        if let EntityTypeSort::PrincipalOfferSort(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`PrincipalOfferSort`](crate::types::EntityTypeSort::PrincipalOfferSort).
+    pub fn is_principal_offer_sort(&self) -> bool {
+        self.as_principal_offer_sort().is_ok()
     }
     /// Tries to convert the enum instance into [`ResaleAuthorizationSort`](crate::types::EntityTypeSort::ResaleAuthorizationSort), extracting the inner [`ResaleAuthorizationSort`](crate::types::ResaleAuthorizationSort).
     /// Returns `Err(&Self)` if it can't be converted.

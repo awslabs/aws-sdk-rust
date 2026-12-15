@@ -2060,6 +2060,7 @@ impl From<crate::operation::enable_security_hub_v2::EnableSecurityHubV2Error> fo
     fn from(err: crate::operation::enable_security_hub_v2::EnableSecurityHubV2Error) -> Self {
         match err {
             crate::operation::enable_security_hub_v2::EnableSecurityHubV2Error::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::enable_security_hub_v2::EnableSecurityHubV2Error::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::enable_security_hub_v2::EnableSecurityHubV2Error::InternalServerException(inner) => {
                 Error::InternalServerException(inner)
             }
@@ -4344,6 +4345,37 @@ impl From<crate::operation::update_security_hub_configuration::UpdateSecurityHub
                 Error::ResourceNotFoundException(inner)
             }
             crate::operation::update_security_hub_configuration::UpdateSecurityHubConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error> for Error {
+    fn from(err: crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error) -> Self {
+        match err {
+            crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_security_hub_v2::UpdateSecurityHubV2Error::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

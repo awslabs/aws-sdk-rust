@@ -14,6 +14,16 @@ pub struct ApiFulfillmentOption {
     pub usage_instructions: ::std::option::Option<::std::string::String>,
     /// <p>The AWS services supported by this API integration.</p>
     pub aws_supported_services: ::std::vec::Vec<crate::types::AwsSupportedService>,
+    /// <p>The date and time when the fulfillment option became available.</p>
+    pub available_from_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>
+    pub api_type: ::std::option::Option<crate::types::ApiType>,
+    /// <p>Specifies whether the fulfillment option supports Quick Launch.</p>
+    pub quick_launch: ::std::option::Option<crate::types::ApiQuickLaunchStatus>,
+    /// <p>The endpoints for this API fulfillment option.</p>
+    pub endpoints: ::std::vec::Vec<crate::types::ApiEndpoint>,
+    /// <p>The ways that you can access this fulfillment option.</p>
+    pub access_models: ::std::vec::Vec<crate::types::ApiAccessConfiguration>,
 }
 impl ApiFulfillmentOption {
     /// <p>The unique identifier of the fulfillment option.</p>
@@ -39,6 +49,28 @@ impl ApiFulfillmentOption {
         use std::ops::Deref;
         self.aws_supported_services.deref()
     }
+    /// <p>The date and time when the fulfillment option became available.</p>
+    pub fn available_from_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.available_from_time.as_ref()
+    }
+    /// <p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>
+    pub fn api_type(&self) -> ::std::option::Option<&crate::types::ApiType> {
+        self.api_type.as_ref()
+    }
+    /// <p>Specifies whether the fulfillment option supports Quick Launch.</p>
+    pub fn quick_launch(&self) -> ::std::option::Option<&crate::types::ApiQuickLaunchStatus> {
+        self.quick_launch.as_ref()
+    }
+    /// <p>The endpoints for this API fulfillment option.</p>
+    pub fn endpoints(&self) -> &[crate::types::ApiEndpoint] {
+        use std::ops::Deref;
+        self.endpoints.deref()
+    }
+    /// <p>The ways that you can access this fulfillment option.</p>
+    pub fn access_models(&self) -> &[crate::types::ApiAccessConfiguration] {
+        use std::ops::Deref;
+        self.access_models.deref()
+    }
 }
 impl ApiFulfillmentOption {
     /// Creates a new builder-style object to manufacture [`ApiFulfillmentOption`](crate::types::ApiFulfillmentOption).
@@ -56,6 +88,11 @@ pub struct ApiFulfillmentOptionBuilder {
     pub(crate) fulfillment_option_display_name: ::std::option::Option<::std::string::String>,
     pub(crate) usage_instructions: ::std::option::Option<::std::string::String>,
     pub(crate) aws_supported_services: ::std::option::Option<::std::vec::Vec<crate::types::AwsSupportedService>>,
+    pub(crate) available_from_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) api_type: ::std::option::Option<crate::types::ApiType>,
+    pub(crate) quick_launch: ::std::option::Option<crate::types::ApiQuickLaunchStatus>,
+    pub(crate) endpoints: ::std::option::Option<::std::vec::Vec<crate::types::ApiEndpoint>>,
+    pub(crate) access_models: ::std::option::Option<::std::vec::Vec<crate::types::ApiAccessConfiguration>>,
 }
 impl ApiFulfillmentOptionBuilder {
     /// <p>The unique identifier of the fulfillment option.</p>
@@ -137,6 +174,88 @@ impl ApiFulfillmentOptionBuilder {
     pub fn get_aws_supported_services(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AwsSupportedService>> {
         &self.aws_supported_services
     }
+    /// <p>The date and time when the fulfillment option became available.</p>
+    pub fn available_from_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.available_from_time = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The date and time when the fulfillment option became available.</p>
+    pub fn set_available_from_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.available_from_time = input;
+        self
+    }
+    /// <p>The date and time when the fulfillment option became available.</p>
+    pub fn get_available_from_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.available_from_time
+    }
+    /// <p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>
+    pub fn api_type(mut self, input: crate::types::ApiType) -> Self {
+        self.api_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>
+    pub fn set_api_type(mut self, input: ::std::option::Option<crate::types::ApiType>) -> Self {
+        self.api_type = input;
+        self
+    }
+    /// <p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>
+    pub fn get_api_type(&self) -> &::std::option::Option<crate::types::ApiType> {
+        &self.api_type
+    }
+    /// <p>Specifies whether the fulfillment option supports Quick Launch.</p>
+    pub fn quick_launch(mut self, input: crate::types::ApiQuickLaunchStatus) -> Self {
+        self.quick_launch = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the fulfillment option supports Quick Launch.</p>
+    pub fn set_quick_launch(mut self, input: ::std::option::Option<crate::types::ApiQuickLaunchStatus>) -> Self {
+        self.quick_launch = input;
+        self
+    }
+    /// <p>Specifies whether the fulfillment option supports Quick Launch.</p>
+    pub fn get_quick_launch(&self) -> &::std::option::Option<crate::types::ApiQuickLaunchStatus> {
+        &self.quick_launch
+    }
+    /// Appends an item to `endpoints`.
+    ///
+    /// To override the contents of this collection use [`set_endpoints`](Self::set_endpoints).
+    ///
+    /// <p>The endpoints for this API fulfillment option.</p>
+    pub fn endpoints(mut self, input: crate::types::ApiEndpoint) -> Self {
+        let mut v = self.endpoints.unwrap_or_default();
+        v.push(input);
+        self.endpoints = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The endpoints for this API fulfillment option.</p>
+    pub fn set_endpoints(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ApiEndpoint>>) -> Self {
+        self.endpoints = input;
+        self
+    }
+    /// <p>The endpoints for this API fulfillment option.</p>
+    pub fn get_endpoints(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ApiEndpoint>> {
+        &self.endpoints
+    }
+    /// Appends an item to `access_models`.
+    ///
+    /// To override the contents of this collection use [`set_access_models`](Self::set_access_models).
+    ///
+    /// <p>The ways that you can access this fulfillment option.</p>
+    pub fn access_models(mut self, input: crate::types::ApiAccessConfiguration) -> Self {
+        let mut v = self.access_models.unwrap_or_default();
+        v.push(input);
+        self.access_models = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The ways that you can access this fulfillment option.</p>
+    pub fn set_access_models(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ApiAccessConfiguration>>) -> Self {
+        self.access_models = input;
+        self
+    }
+    /// <p>The ways that you can access this fulfillment option.</p>
+    pub fn get_access_models(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ApiAccessConfiguration>> {
+        &self.access_models
+    }
     /// Consumes the builder and constructs a [`ApiFulfillmentOption`](crate::types::ApiFulfillmentOption).
     /// This method will fail if any of the following fields are not set:
     /// - [`fulfillment_option_id`](crate::types::builders::ApiFulfillmentOptionBuilder::fulfillment_option_id)
@@ -170,6 +289,11 @@ impl ApiFulfillmentOptionBuilder {
                     "aws_supported_services was not specified but it is required when building ApiFulfillmentOption",
                 )
             })?,
+            available_from_time: self.available_from_time,
+            api_type: self.api_type,
+            quick_launch: self.quick_launch,
+            endpoints: self.endpoints.unwrap_or_default(),
+            access_models: self.access_models.unwrap_or_default(),
         })
     }
 }

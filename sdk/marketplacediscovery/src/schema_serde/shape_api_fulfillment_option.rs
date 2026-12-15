@@ -60,6 +60,78 @@ static APIFULFILLMENTOPTION_MEMBER_AWS_SUPPORTED_SERVICES: ::aws_smithy_schema::
     4,
 )
 .with_list_member(&APIFULFILLMENTOPTION_MEMBER_AWS_SUPPORTED_SERVICES_MEMBER);
+static APIFULFILLMENTOPTION_MEMBER_AVAILABLE_FROM_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ApiFulfillmentOption$availableFromTime",
+        "com.amazonaws.marketplacediscovery",
+        "ApiFulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "availableFromTime",
+    5,
+);
+static APIFULFILLMENTOPTION_MEMBER_API_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ApiFulfillmentOption$apiType",
+        "com.amazonaws.marketplacediscovery",
+        "ApiFulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "apiType",
+    6,
+);
+static APIFULFILLMENTOPTION_MEMBER_QUICK_LAUNCH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ApiFulfillmentOption$quickLaunch",
+        "com.amazonaws.marketplacediscovery",
+        "ApiFulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "quickLaunch",
+    7,
+);
+static APIFULFILLMENTOPTION_MEMBER_ENDPOINTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ApiEndpointList$member",
+        "com.amazonaws.marketplacediscovery",
+        "ApiEndpointList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static APIFULFILLMENTOPTION_MEMBER_ENDPOINTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ApiFulfillmentOption$endpoints",
+        "com.amazonaws.marketplacediscovery",
+        "ApiFulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "endpoints",
+    8,
+)
+.with_list_member(&APIFULFILLMENTOPTION_MEMBER_ENDPOINTS_MEMBER);
+static APIFULFILLMENTOPTION_MEMBER_ACCESS_MODELS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ApiAccessConfigurationList$member",
+        "com.amazonaws.marketplacediscovery",
+        "ApiAccessConfigurationList",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "member",
+    0,
+);
+static APIFULFILLMENTOPTION_MEMBER_ACCESS_MODELS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#ApiFulfillmentOption$accessModels",
+        "com.amazonaws.marketplacediscovery",
+        "ApiFulfillmentOption",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "accessModels",
+    9,
+)
+.with_list_member(&APIFULFILLMENTOPTION_MEMBER_ACCESS_MODELS_MEMBER);
 static APIFULFILLMENTOPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacediscovery#ApiFulfillmentOption",
@@ -73,6 +145,11 @@ static APIFULFILLMENTOPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &APIFULFILLMENTOPTION_MEMBER_FULFILLMENT_OPTION_DISPLAY_NAME,
         &APIFULFILLMENTOPTION_MEMBER_USAGE_INSTRUCTIONS,
         &APIFULFILLMENTOPTION_MEMBER_AWS_SUPPORTED_SERVICES,
+        &APIFULFILLMENTOPTION_MEMBER_AVAILABLE_FROM_TIME,
+        &APIFULFILLMENTOPTION_MEMBER_API_TYPE,
+        &APIFULFILLMENTOPTION_MEMBER_QUICK_LAUNCH,
+        &APIFULFILLMENTOPTION_MEMBER_ENDPOINTS,
+        &APIFULFILLMENTOPTION_MEMBER_ACCESS_MODELS,
     ],
 );
 impl crate::types::ApiFulfillmentOption {
@@ -112,6 +189,41 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ApiFulfill
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::AwsSupportedService::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.available_from_time {
+            ser.write_timestamp(&APIFULFILLMENTOPTION_MEMBER_AVAILABLE_FROM_TIME, val)?;
+        }
+        if let Some(ref val) = self.api_type {
+            ser.write_string(&APIFULFILLMENTOPTION_MEMBER_API_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.quick_launch {
+            ser.write_string(&APIFULFILLMENTOPTION_MEMBER_QUICK_LAUNCH, val.as_str())?;
+        }
+        {
+            let val = &self.endpoints;
+
+            ser.write_list(
+                &APIFULFILLMENTOPTION_MEMBER_ENDPOINTS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::ApiEndpoint::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        {
+            let val = &self.access_models;
+
+            ser.write_list(
+                &APIFULFILLMENTOPTION_MEMBER_ACCESS_MODELS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::ApiAccessConfiguration::SCHEMA, item)?;
                     }
                     Ok(())
                 },
@@ -160,6 +272,47 @@ impl crate::types::builders::ApiFulfillmentOptionBuilder {
                         container
                     });
                 }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.available_from_time = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.api_type = Some(crate::types::ApiType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.quick_launch = Some(crate::types::ApiQuickLaunchStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(8) => {
+                    self.endpoints = Some({
+                        let mut container = Vec::new();
+                        deser.read_list(member, &mut |deser| {
+                            container.push(crate::types::ApiEndpoint::deserialize(deser)?);
+                            Ok(())
+                        })?;
+                        container
+                    });
+                }
+                Some(9) => {
+                    self.access_models = Some({
+                        let mut container = Vec::new();
+                        deser.read_list(member, &mut |deser| {
+                            container.push(crate::types::ApiAccessConfiguration::deserialize(deser)?);
+                            Ok(())
+                        })?;
+                        container
+                    });
+                }
                 _ => {}
             }
             Ok(())
@@ -177,6 +330,8 @@ impl crate::types::ApiFulfillmentOption {
         builder.fulfillment_option_id = builder.fulfillment_option_id.or(Some(String::new()));
         builder.fulfillment_option_display_name = builder.fulfillment_option_display_name.or(Some(String::new()));
         builder.aws_supported_services = builder.aws_supported_services.or(Some(Vec::new()));
+        builder.endpoints = builder.endpoints.or(Some(Vec::new()));
+        builder.access_models = builder.access_models.or(Some(Vec::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }
 }

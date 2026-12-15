@@ -4,27 +4,33 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ProposalSummary {
-    /// <p>The list of resources involved in the agreement.</p>
+    /// <p>The list of resources involved in the agreement. The list is empty for a <code>PrincipalPurchaseAgreement</code>, which covers no resources.</p>
     pub resources: ::std::option::Option<::std::vec::Vec<crate::types::Resource>>,
-    /// <p>The unique identifier of the offer in AWS Marketplace.</p>
+    /// <p>The unique identifier of the offer in AWS Marketplace. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub offer_id: ::std::option::Option<::std::string::String>,
-    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p>
+    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub offer_set_id: ::std::option::Option<::std::string::String>,
+    /// <p>The unique identifier of the principal offer that the agreement comes from. This field is present only for a <code>PrincipalPurchaseAgreement</code>.</p>
+    pub principal_offer_id: ::std::option::Option<::std::string::String>,
 }
 impl ProposalSummary {
-    /// <p>The list of resources involved in the agreement.</p>
+    /// <p>The list of resources involved in the agreement. The list is empty for a <code>PrincipalPurchaseAgreement</code>, which covers no resources.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.resources.is_none()`.
     pub fn resources(&self) -> &[crate::types::Resource] {
         self.resources.as_deref().unwrap_or_default()
     }
-    /// <p>The unique identifier of the offer in AWS Marketplace.</p>
+    /// <p>The unique identifier of the offer in AWS Marketplace. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn offer_id(&self) -> ::std::option::Option<&str> {
         self.offer_id.as_deref()
     }
-    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p>
+    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn offer_set_id(&self) -> ::std::option::Option<&str> {
         self.offer_set_id.as_deref()
+    }
+    /// <p>The unique identifier of the principal offer that the agreement comes from. This field is present only for a <code>PrincipalPurchaseAgreement</code>.</p>
+    pub fn principal_offer_id(&self) -> ::std::option::Option<&str> {
+        self.principal_offer_id.as_deref()
     }
 }
 impl ProposalSummary {
@@ -41,55 +47,70 @@ pub struct ProposalSummaryBuilder {
     pub(crate) resources: ::std::option::Option<::std::vec::Vec<crate::types::Resource>>,
     pub(crate) offer_id: ::std::option::Option<::std::string::String>,
     pub(crate) offer_set_id: ::std::option::Option<::std::string::String>,
+    pub(crate) principal_offer_id: ::std::option::Option<::std::string::String>,
 }
 impl ProposalSummaryBuilder {
     /// Appends an item to `resources`.
     ///
     /// To override the contents of this collection use [`set_resources`](Self::set_resources).
     ///
-    /// <p>The list of resources involved in the agreement.</p>
+    /// <p>The list of resources involved in the agreement. The list is empty for a <code>PrincipalPurchaseAgreement</code>, which covers no resources.</p>
     pub fn resources(mut self, input: crate::types::Resource) -> Self {
         let mut v = self.resources.unwrap_or_default();
         v.push(input);
         self.resources = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The list of resources involved in the agreement.</p>
+    /// <p>The list of resources involved in the agreement. The list is empty for a <code>PrincipalPurchaseAgreement</code>, which covers no resources.</p>
     pub fn set_resources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Resource>>) -> Self {
         self.resources = input;
         self
     }
-    /// <p>The list of resources involved in the agreement.</p>
+    /// <p>The list of resources involved in the agreement. The list is empty for a <code>PrincipalPurchaseAgreement</code>, which covers no resources.</p>
     pub fn get_resources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Resource>> {
         &self.resources
     }
-    /// <p>The unique identifier of the offer in AWS Marketplace.</p>
+    /// <p>The unique identifier of the offer in AWS Marketplace. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn offer_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.offer_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier of the offer in AWS Marketplace.</p>
+    /// <p>The unique identifier of the offer in AWS Marketplace. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn set_offer_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.offer_id = input;
         self
     }
-    /// <p>The unique identifier of the offer in AWS Marketplace.</p>
+    /// <p>The unique identifier of the offer in AWS Marketplace. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn get_offer_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.offer_id
     }
-    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p>
+    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn offer_set_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.offer_set_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p>
+    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn set_offer_set_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.offer_set_id = input;
         self
     }
-    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p>
+    /// <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context. This field is present only for a <code>PurchaseAgreement</code>.</p>
     pub fn get_offer_set_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.offer_set_id
+    }
+    /// <p>The unique identifier of the principal offer that the agreement comes from. This field is present only for a <code>PrincipalPurchaseAgreement</code>.</p>
+    pub fn principal_offer_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.principal_offer_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The unique identifier of the principal offer that the agreement comes from. This field is present only for a <code>PrincipalPurchaseAgreement</code>.</p>
+    pub fn set_principal_offer_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.principal_offer_id = input;
+        self
+    }
+    /// <p>The unique identifier of the principal offer that the agreement comes from. This field is present only for a <code>PrincipalPurchaseAgreement</code>.</p>
+    pub fn get_principal_offer_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.principal_offer_id
     }
     /// Consumes the builder and constructs a [`ProposalSummary`](crate::types::ProposalSummary).
     pub fn build(self) -> crate::types::ProposalSummary {
@@ -97,6 +118,7 @@ impl ProposalSummaryBuilder {
             resources: self.resources,
             offer_id: self.offer_id,
             offer_set_id: self.offer_set_id,
+            principal_offer_id: self.principal_offer_id,
         }
     }
 }

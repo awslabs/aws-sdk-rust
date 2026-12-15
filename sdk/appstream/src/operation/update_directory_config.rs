@@ -145,6 +145,18 @@ pub(crate) mod error_registry {
                             ).with_serializable::<crate::types::error::IncompatibleImageException>(),
                 )
 .insert(
+                    crate::types::error::InvalidParameterCombinationException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidParameterCombinationException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidParameterCombinationException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidParameterCombinationException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidParameterCombinationException>(),
+                )
+.insert(
                     crate::types::error::InvalidRoleException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new_error(
                                 crate::types::error::InvalidRoleException::SCHEMA,
@@ -402,6 +414,26 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for UpdateDir
                     let tmp = tmp.meta(generic);
                     tmp.build()
                 }),
+                "InvalidParameterCombinationException" => {
+                    crate::operation::update_directory_config::UpdateDirectoryConfigError::InvalidParameterCombinationException({
+                        let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        let mut tmp = <crate::types::error::builders::InvalidParameterCombinationExceptionBuilder>::default();
+                        tmp.deserialize_members(&mut *deser).map_err(|e| {
+                            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
+                                ::aws_smithy_runtime_api::box_error::BoxError::from(e),
+                            )
+                        })?;
+                        if tmp.message.is_none() {
+                            tmp.message = _error_message;
+                        }
+                        let tmp = tmp.meta(generic);
+                        tmp.build()
+                    })
+                }
                 "InvalidRoleException" => crate::operation::update_directory_config::UpdateDirectoryConfigError::InvalidRoleException({
                     let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
                         ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
@@ -603,6 +635,8 @@ pub enum UpdateDirectoryConfigError {
     ConcurrentModificationException(crate::types::error::ConcurrentModificationException),
     /// <p>The image can't be updated because it's not compatible for updates.</p>
     IncompatibleImageException(crate::types::error::IncompatibleImageException),
+    /// <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
+    InvalidParameterCombinationException(crate::types::error::InvalidParameterCombinationException),
     /// <p>The specified role is invalid.</p>
     InvalidRoleException(crate::types::error::InvalidRoleException),
     /// <p>The attempted operation is not permitted.</p>
@@ -646,6 +680,7 @@ impl UpdateDirectoryConfigError {
         match self {
             Self::ConcurrentModificationException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::IncompatibleImageException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::InvalidParameterCombinationException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidRoleException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::OperationNotPermittedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ResourceInUseException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
@@ -660,6 +695,10 @@ impl UpdateDirectoryConfigError {
     /// Returns `true` if the error kind is `UpdateDirectoryConfigError::IncompatibleImageException`.
     pub fn is_incompatible_image_exception(&self) -> bool {
         matches!(self, Self::IncompatibleImageException(_))
+    }
+    /// Returns `true` if the error kind is `UpdateDirectoryConfigError::InvalidParameterCombinationException`.
+    pub fn is_invalid_parameter_combination_exception(&self) -> bool {
+        matches!(self, Self::InvalidParameterCombinationException(_))
     }
     /// Returns `true` if the error kind is `UpdateDirectoryConfigError::InvalidRoleException`.
     pub fn is_invalid_role_exception(&self) -> bool {
@@ -683,6 +722,7 @@ impl ::std::error::Error for UpdateDirectoryConfigError {
         match self {
             Self::ConcurrentModificationException(_inner) => ::std::option::Option::Some(_inner),
             Self::IncompatibleImageException(_inner) => ::std::option::Option::Some(_inner),
+            Self::InvalidParameterCombinationException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidRoleException(_inner) => ::std::option::Option::Some(_inner),
             Self::OperationNotPermittedException(_inner) => ::std::option::Option::Some(_inner),
             Self::ResourceInUseException(_inner) => ::std::option::Option::Some(_inner),
@@ -696,6 +736,7 @@ impl ::std::fmt::Display for UpdateDirectoryConfigError {
         match self {
             Self::ConcurrentModificationException(_inner) => _inner.fmt(f),
             Self::IncompatibleImageException(_inner) => _inner.fmt(f),
+            Self::InvalidParameterCombinationException(_inner) => _inner.fmt(f),
             Self::InvalidRoleException(_inner) => _inner.fmt(f),
             Self::OperationNotPermittedException(_inner) => _inner.fmt(f),
             Self::ResourceInUseException(_inner) => _inner.fmt(f),
@@ -723,6 +764,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for UpdateDirecto
         match self {
             Self::ConcurrentModificationException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::IncompatibleImageException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::InvalidParameterCombinationException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidRoleException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::OperationNotPermittedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ResourceInUseException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

@@ -137,17 +137,20 @@ impl GetApplicationFluentBuilder {
     pub fn get_application_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_application_arn()
     }
-    /// <p>The Amazon Resource Name (ARN) of the application registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>
+    #[deprecated(note = "Use ApplicationId or ApplicationArn instead.", since = "2026-12-09")]
     pub fn app_registry_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.app_registry_arn(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the application registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>
+    #[deprecated(note = "Use ApplicationId or ApplicationArn instead.", since = "2026-12-09")]
     pub fn set_app_registry_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_app_registry_arn(input);
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the application registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>
+    #[deprecated(note = "Use ApplicationId or ApplicationArn instead.", since = "2026-12-09")]
     pub fn get_app_registry_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_app_registry_arn()
     }

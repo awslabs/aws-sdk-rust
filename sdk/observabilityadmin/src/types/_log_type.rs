@@ -18,6 +18,7 @@
 ///     LogType::AlbHealthCheck => { /* ... */ },
 ///     LogType::Alert => { /* ... */ },
 ///     LogType::Application => { /* ... */ },
+///     LogType::AwsConfigConfigurationItem => { /* ... */ },
 ///     LogType::Connection => { /* ... */ },
 ///     LogType::Flow => { /* ... */ },
 ///     LogType::S3ServerAccess => { /* ... */ },
@@ -46,7 +47,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// <p>The following log types are supported for log delivery configuration:</p> <ul> <li> <p>APPLICATION_LOGS – Application-level logs.</p> </li> <li> <p>USAGE_LOGS – Resource usage logs.</p> </li> <li> <p>SECURITY_FINDING_LOGS – Security finding logs.</p> </li> <li> <p>ACCESS_LOGS – Access logs (such as Elastic Load Balancing access logs).</p> </li> <li> <p>CONNECTION_LOGS – Connection logs.</p> </li> <li> <p>S3_SERVER_ACCESS_LOGS – Amazon S3 server access logs.</p> </li> <li> <p>FLOW_LOGS – Amazon Web Services Network Firewall flow logs.</p> </li> <li> <p>ALERT_LOGS – Amazon Web Services Network Firewall alert logs.</p> </li> <li> <p>TLS_LOGS – Amazon Web Services Network Firewall TLS logs.</p> </li> </ul>
+/// <p>The following log types are supported for log delivery configuration:</p> <ul> <li> <p>APPLICATION_LOGS – Application-level logs.</p> </li> <li> <p>USAGE_LOGS – Resource usage logs.</p> </li> <li> <p>SECURITY_FINDING_LOGS – Security finding logs.</p> </li> <li> <p>ACCESS_LOGS – Access logs (such as Elastic Load Balancing access logs).</p> </li> <li> <p>CONNECTION_LOGS – Connection logs.</p> </li> <li> <p>S3_SERVER_ACCESS_LOGS – Amazon S3 server access logs.</p> </li> <li> <p>FLOW_LOGS – Amazon Web Services Network Firewall flow logs.</p> </li> <li> <p>ALERT_LOGS – Amazon Web Services Network Firewall alert logs.</p> </li> <li> <p>TLS_LOGS – Amazon Web Services Network Firewall TLS logs.</p> </li> <li> <p>AWS_CONFIG_CONFIGURATION_ITEM_LOGS – Amazon Web Services Config configuration item logs from customer-managed configuration recorders.</p> </li> </ul>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
@@ -64,6 +65,8 @@ pub enum LogType {
     Alert,
     #[allow(missing_docs)] // documentation missing in model
     Application,
+    #[allow(missing_docs)] // documentation missing in model
+    AwsConfigConfigurationItem,
     #[allow(missing_docs)] // documentation missing in model
     Connection,
     #[allow(missing_docs)] // documentation missing in model
@@ -89,6 +92,7 @@ impl ::std::convert::From<&str> for LogType {
             "ALB_HEALTH_CHECK_LOGS" => LogType::AlbHealthCheck,
             "ALERT_LOGS" => LogType::Alert,
             "APPLICATION_LOGS" => LogType::Application,
+            "AWS_CONFIG_CONFIGURATION_ITEM_LOGS" => LogType::AwsConfigConfigurationItem,
             "CONNECTION_LOGS" => LogType::Connection,
             "FLOW_LOGS" => LogType::Flow,
             "S3_SERVER_ACCESS_LOGS" => LogType::S3ServerAccess,
@@ -116,6 +120,7 @@ impl LogType {
             LogType::AlbHealthCheck => "ALB_HEALTH_CHECK_LOGS",
             LogType::Alert => "ALERT_LOGS",
             LogType::Application => "APPLICATION_LOGS",
+            LogType::AwsConfigConfigurationItem => "AWS_CONFIG_CONFIGURATION_ITEM_LOGS",
             LogType::Connection => "CONNECTION_LOGS",
             LogType::Flow => "FLOW_LOGS",
             LogType::S3ServerAccess => "S3_SERVER_ACCESS_LOGS",
@@ -134,6 +139,7 @@ impl LogType {
             "ALB_HEALTH_CHECK_LOGS",
             "ALERT_LOGS",
             "APPLICATION_LOGS",
+            "AWS_CONFIG_CONFIGURATION_ITEM_LOGS",
             "CONNECTION_LOGS",
             "FLOW_LOGS",
             "S3_SERVER_ACCESS_LOGS",
@@ -169,6 +175,7 @@ impl ::std::fmt::Display for LogType {
             LogType::AlbHealthCheck => write!(f, "ALB_HEALTH_CHECK_LOGS"),
             LogType::Alert => write!(f, "ALERT_LOGS"),
             LogType::Application => write!(f, "APPLICATION_LOGS"),
+            LogType::AwsConfigConfigurationItem => write!(f, "AWS_CONFIG_CONFIGURATION_ITEM_LOGS"),
             LogType::Connection => write!(f, "CONNECTION_LOGS"),
             LogType::Flow => write!(f, "FLOW_LOGS"),
             LogType::S3ServerAccess => write!(f, "S3_SERVER_ACCESS_LOGS"),

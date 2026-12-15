@@ -64,6 +64,16 @@ static ASSOCIATESERVICEINPUT_MEMBER_CAPABILITIES: ::aws_smithy_schema::Schema<'s
     &ASSOCIATESERVICEINPUT_MEMBER_CAPABILITIES_KEY,
     &ASSOCIATESERVICEINPUT_MEMBER_CAPABILITIES_VALUE,
 );
+static ASSOCIATESERVICEINPUT_MEMBER_NOTIFICATION_POLICY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.devopsagent.synthetic#AssociateServiceInput$notificationPolicy",
+        "com.amazonaws.devopsagent.synthetic",
+        "AssociateServiceInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "notificationPolicy",
+    4,
+);
 static ASSOCIATESERVICEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.devopsagent.synthetic#AssociateServiceInput",
@@ -76,6 +86,7 @@ static ASSOCIATESERVICEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &ASSOCIATESERVICEINPUT_MEMBER_SERVICE_ID,
         &ASSOCIATESERVICEINPUT_MEMBER_CONFIGURATION,
         &ASSOCIATESERVICEINPUT_MEMBER_CAPABILITIES,
+        &ASSOCIATESERVICEINPUT_MEMBER_NOTIFICATION_POLICY,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -119,6 +130,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::associ
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.notification_policy {
+            ser.write_struct(&ASSOCIATESERVICEINPUT_MEMBER_NOTIFICATION_POLICY, val)?;
         }
         Ok(())
     }
@@ -173,6 +187,13 @@ impl crate::operation::associate_service::builders::AssociateServiceInputBuilder
                             })?;
                             container
                         });
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.notification_policy = Some(crate::types::NotificationPolicy::deserialize(deser)?);
                     }
                 }
                 _ => {}

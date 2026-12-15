@@ -743,6 +743,8 @@ pub use crate::types::_optimization_job_model_source_s3::OptimizationJobModelSou
 
 pub use crate::types::_optimization_sage_maker_model::OptimizationSageMakerModelBuilder;
 
+pub use crate::types::_partner_app_event_bridge_configuration::PartnerAppEventBridgeConfigurationBuilder;
+
 pub use crate::types::_processing_input::ProcessingInputBuilder;
 
 pub use crate::types::_processing_cluster_config::ProcessingClusterConfigBuilder;

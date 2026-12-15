@@ -305,11 +305,15 @@ pub(crate) mod shape_buyer_agreement_approval_plan;
 
 pub(crate) mod shape_byol_pricing_term;
 
+pub(crate) mod shape_commitment_term;
+
 pub(crate) mod shape_configurable_upfront_pricing_term;
 
 pub(crate) mod shape_configurable_upfront_pricing_term_configuration;
 
 pub(crate) mod shape_contact_type_list;
+
+pub(crate) mod shape_discount_pricing_term;
 
 pub(crate) mod shape_entitlement_list;
 
@@ -361,6 +365,8 @@ pub(crate) mod shape_configurable_upfront_rate_card_list;
 
 pub(crate) mod shape_dimension;
 
+pub(crate) mod shape_discount_rule_list;
+
 pub(crate) mod shape_document_list;
 
 pub(crate) mod shape_entitlement;
@@ -389,6 +395,8 @@ pub(crate) mod shape_configurable_upfront_rate_card_item;
 
 pub(crate) mod shape_dimension_list;
 
+pub(crate) mod shape_discount_rule;
+
 pub(crate) mod shape_document_item;
 
 pub(crate) mod shape_fixed_percentage;
@@ -413,6 +421,10 @@ pub(crate) mod shape_buyer_approver_outcomes;
 
 pub(crate) mod shape_constraints;
 
+pub(crate) mod shape_dimension_discount_list;
+
+pub(crate) mod shape_discount_applies_to;
+
 pub(crate) mod shape_payment_schedule_term_template;
 
 pub(crate) mod shape_rate_card_list;
@@ -423,13 +435,19 @@ pub(crate) mod shape_approver_outcome;
 
 pub(crate) mod shape_buyer_agreement_approval_plan_group;
 
+pub(crate) mod shape_dimension_discount;
+
 pub(crate) mod shape_payment_schedule_entry_list;
+
+pub(crate) mod shape_product_list;
 
 pub(crate) mod shape_rate_card_item;
 
 pub(crate) mod shape_aws_organization_approver_outcome;
 
 pub(crate) mod shape_buyer_approvers;
+
+pub(crate) mod shape_discount_product;
 
 pub(crate) mod shape_email_approver_outcome;
 

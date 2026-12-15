@@ -111,6 +111,10 @@ pub use crate::types::_variable_payment_term::VariablePaymentTermBuilder;
 
 pub use crate::types::_net_payment_term::NetPaymentTermBuilder;
 
+pub use crate::types::_discount_pricing_term::DiscountPricingTermBuilder;
+
+pub use crate::types::_commitment_term::CommitmentTermBuilder;
+
 pub use crate::types::_pricing_currency_amount::PricingCurrencyAmountBuilder;
 
 pub use crate::types::_configurable_upfront_pricing_term_configuration::ConfigurableUpfrontPricingTermConfigurationBuilder;
@@ -145,6 +149,8 @@ pub use crate::types::_schedule_item::ScheduleItemBuilder;
 
 pub use crate::types::_grant_item::GrantItemBuilder;
 
+pub use crate::types::_discount_rule::DiscountRuleBuilder;
+
 pub use crate::types::_dimension::DimensionBuilder;
 
 pub use crate::types::_buyer_agreement_approval_criteria::BuyerAgreementApprovalCriteriaBuilder;
@@ -157,9 +163,13 @@ pub use crate::types::_selector::SelectorBuilder;
 
 pub use crate::types::_constraints::ConstraintsBuilder;
 
+pub use crate::types::_discount_applies_to::DiscountAppliesToBuilder;
+
 pub use crate::types::_buyer_agreement_approval_plan_group::BuyerAgreementApprovalPlanGroupBuilder;
 
 pub use crate::types::_rate_card_item::RateCardItemBuilder;
+
+pub use crate::types::_dimension_discount::DimensionDiscountBuilder;
 
 pub use crate::types::_email_approver_outcome::EmailApproverOutcomeBuilder;
 
@@ -168,6 +178,8 @@ pub use crate::types::_procurement_tool_approver_outcome::ProcurementToolApprove
 pub use crate::types::_aws_organization_approver_outcome::AwsOrganizationApproverOutcomeBuilder;
 
 pub use crate::types::_payment_schedule_entry::PaymentScheduleEntryBuilder;
+
+pub use crate::types::_discount_product::DiscountProductBuilder;
 
 pub use crate::types::_caller_identity::CallerIdentityBuilder;
 

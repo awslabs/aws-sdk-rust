@@ -40,6 +40,16 @@ static UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_AGENT_CONFIG: ::aws_smithy_schema::
     "AgentConfig",
     3,
 );
+static UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_CHANNELS_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#UpdateTrafficDistributionInput$ChannelsConfig",
+        "com.amazonaws.connect.synthetic",
+        "UpdateTrafficDistributionInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ChannelsConfig",
+    4,
+);
 static UPDATETRAFFICDISTRIBUTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateTrafficDistributionInput",
@@ -52,6 +62,7 @@ static UPDATETRAFFICDISTRIBUTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'stati
         &UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_TELEPHONY_CONFIG,
         &UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_SIGN_IN_CONFIG,
         &UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_AGENT_CONFIG,
+        &UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_CHANNELS_CONFIG,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("PUT", "/traffic-distribution/{Id}", None))
@@ -82,6 +93,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.agent_config {
             ser.write_struct(&UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_AGENT_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.channels_config {
+            ser.write_struct(&UPDATETRAFFICDISTRIBUTIONINPUT_MEMBER_CHANNELS_CONFIG, val)?;
         }
         Ok(())
     }
@@ -126,6 +140,13 @@ impl crate::operation::update_traffic_distribution::builders::UpdateTrafficDistr
                         deser.read_null()?;
                     } else {
                         self.agent_config = Some(crate::types::AgentConfig::deserialize(deser)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.channels_config = Some(crate::types::ChannelsConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

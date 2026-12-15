@@ -353,6 +353,10 @@ pub(crate) mod shape_new_relic_service_authorization_config;
 
 pub(crate) mod shape_new_relic_service_details;
 
+pub(crate) mod shape_notification_filter;
+
+pub(crate) mod shape_notification_policy;
+
 pub(crate) mod shape_o_auth_additional_step_details;
 
 pub(crate) mod shape_org_source_deployment_state;

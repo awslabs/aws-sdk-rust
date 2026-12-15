@@ -3,12 +3,12 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct StopAppBlockBuilderOutput {
-    /// <p>Describes an app block builder.</p>
+    /// <p>The app block builder.</p>
     pub app_block_builder: ::std::option::Option<crate::types::AppBlockBuilder>,
     _request_id: Option<String>,
 }
 impl StopAppBlockBuilderOutput {
-    /// <p>Describes an app block builder.</p>
+    /// <p>The app block builder.</p>
     pub fn app_block_builder(&self) -> ::std::option::Option<&crate::types::AppBlockBuilder> {
         self.app_block_builder.as_ref()
     }
@@ -33,17 +33,17 @@ pub struct StopAppBlockBuilderOutputBuilder {
     _request_id: Option<String>,
 }
 impl StopAppBlockBuilderOutputBuilder {
-    /// <p>Describes an app block builder.</p>
+    /// <p>The app block builder.</p>
     pub fn app_block_builder(mut self, input: crate::types::AppBlockBuilder) -> Self {
         self.app_block_builder = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Describes an app block builder.</p>
+    /// <p>The app block builder.</p>
     pub fn set_app_block_builder(mut self, input: ::std::option::Option<crate::types::AppBlockBuilder>) -> Self {
         self.app_block_builder = input;
         self
     }
-    /// <p>Describes an app block builder.</p>
+    /// <p>The app block builder.</p>
     pub fn get_app_block_builder(&self) -> &::std::option::Option<crate::types::AppBlockBuilder> {
         &self.app_block_builder
     }

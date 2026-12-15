@@ -37,23 +37,17 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Capture timing strategy for a payment intent.
-/// INSTANT captures funds at authorization
-/// FUTURE holds funds for a later CapturePaymentIntent.
-/// SETUP saves a payment method with no charge (save-and-reuse). The service starts a
-/// Stripe-hosted Checkout Session in setup mode; later CapturePaymentIntent calls charge the saved
-/// method off-session, one or more times, until the charges total the UPTO ceiling.
-/// SETUP is supported for Stripe connectors only.
+/// <p>Specifies when the funds for a payment intent are captured.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum CaptureStrategy {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p>
     Future,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>Captures the funds when the payment intent is authorized.</p>
     Instant,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p>
     Setup,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

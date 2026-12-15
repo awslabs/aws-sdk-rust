@@ -171,6 +171,10 @@ pub use crate::types::_variable_payment_term::VariablePaymentTerm;
 
 pub use crate::types::_net_payment_term::NetPaymentTerm;
 
+pub use crate::types::_discount_pricing_term::DiscountPricingTerm;
+
+pub use crate::types::_commitment_term::CommitmentTerm;
+
 pub use crate::types::_pricing_currency_amount::PricingCurrencyAmount;
 
 pub use crate::types::_configurable_upfront_pricing_term_configuration::ConfigurableUpfrontPricingTermConfiguration;
@@ -215,6 +219,8 @@ pub use crate::types::_schedule_item::ScheduleItem;
 
 pub use crate::types::_grant_item::GrantItem;
 
+pub use crate::types::_discount_rule::DiscountRule;
+
 pub use crate::types::_dimension::Dimension;
 
 pub use crate::types::_buyer_agreement_approval_criteria::BuyerAgreementApprovalCriteria;
@@ -227,11 +233,17 @@ pub use crate::types::_selector::Selector;
 
 pub use crate::types::_constraints::Constraints;
 
+pub use crate::types::_discount_applies_to::DiscountAppliesTo;
+
+pub use crate::types::_price_protection::PriceProtection;
+
 pub use crate::types::_approver_outcome::ApproverOutcome;
 
 pub use crate::types::_buyer_agreement_approval_plan_group::BuyerAgreementApprovalPlanGroup;
 
 pub use crate::types::_rate_card_item::RateCardItem;
+
+pub use crate::types::_dimension_discount::DimensionDiscount;
 
 pub use crate::types::_email_approver_outcome::EmailApproverOutcome;
 
@@ -240,6 +252,8 @@ pub use crate::types::_procurement_tool_approver_outcome::ProcurementToolApprove
 pub use crate::types::_aws_organization_approver_outcome::AwsOrganizationApproverOutcome;
 
 pub use crate::types::_payment_schedule_entry::PaymentScheduleEntry;
+
+pub use crate::types::_discount_product::DiscountProduct;
 
 pub use crate::types::_approver_outcome_status::ApproverOutcomeStatus;
 
@@ -367,6 +381,8 @@ mod _charge;
 
 mod _charge_summary;
 
+mod _commitment_term;
+
 mod _configurable_upfront_pricing_term;
 
 mod _configurable_upfront_pricing_term_configuration;
@@ -378,6 +394,16 @@ mod _constraints;
 mod _contact_type;
 
 mod _dimension;
+
+mod _dimension_discount;
+
+mod _discount_applies_to;
+
+mod _discount_pricing_term;
+
+mod _discount_product;
+
+mod _discount_rule;
 
 mod _document_item;
 
@@ -444,6 +470,8 @@ mod _payment_schedule_term_template;
 mod _percentage_range;
 
 mod _price_increase;
+
+mod _price_protection;
 
 mod _pricing_currency_amount;
 

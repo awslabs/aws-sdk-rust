@@ -51,6 +51,8 @@ pub use crate::types::_web_authn_redirection::WebAuthnRedirectionBuilder;
 
 pub use crate::types::_agent_access_config::AgentAccessConfigBuilder;
 
+pub use crate::types::_network_optimizer_configuration::NetworkOptimizerConfigurationBuilder;
+
 pub use crate::types::_stack::StackBuilder;
 
 pub use crate::types::_theme::ThemeBuilder;

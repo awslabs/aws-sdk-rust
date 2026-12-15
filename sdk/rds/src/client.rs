@@ -140,6 +140,14 @@ impl Client {
 /// Import this trait to get `wait_until` methods on the client.
 ///
 pub trait Waiters {
+    /// Wait for `branch_available`
+    fn wait_until_branch_available(&self) -> crate::waiters::branch_available::BranchAvailableFluentBuilder;
+    /// Wait for `branch_deleted`
+    fn wait_until_branch_deleted(&self) -> crate::waiters::branch_deleted::BranchDeletedFluentBuilder;
+    /// Wait for `data_group_active`
+    fn wait_until_data_group_active(&self) -> crate::waiters::data_group_active::DataGroupActiveFluentBuilder;
+    /// Wait for `data_group_deleted`
+    fn wait_until_data_group_deleted(&self) -> crate::waiters::data_group_deleted::DataGroupDeletedFluentBuilder;
     /// Wait for `db_cluster_available`
     fn wait_until_db_cluster_available(&self) -> crate::waiters::db_cluster_available::DbClusterAvailableFluentBuilder;
     /// Wait for `db_cluster_deleted`
@@ -162,6 +170,18 @@ pub trait Waiters {
     fn wait_until_tenant_database_deleted(&self) -> crate::waiters::tenant_database_deleted::TenantDatabaseDeletedFluentBuilder;
 }
 impl Waiters for Client {
+    fn wait_until_branch_available(&self) -> crate::waiters::branch_available::BranchAvailableFluentBuilder {
+        crate::waiters::branch_available::BranchAvailableFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_branch_deleted(&self) -> crate::waiters::branch_deleted::BranchDeletedFluentBuilder {
+        crate::waiters::branch_deleted::BranchDeletedFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_data_group_active(&self) -> crate::waiters::data_group_active::DataGroupActiveFluentBuilder {
+        crate::waiters::data_group_active::DataGroupActiveFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_data_group_deleted(&self) -> crate::waiters::data_group_deleted::DataGroupDeletedFluentBuilder {
+        crate::waiters::data_group_deleted::DataGroupDeletedFluentBuilder::new(self.handle.clone())
+    }
     fn wait_until_db_cluster_available(&self) -> crate::waiters::db_cluster_available::DbClusterAvailableFluentBuilder {
         crate::waiters::db_cluster_available::DbClusterAvailableFluentBuilder::new(self.handle.clone())
     }

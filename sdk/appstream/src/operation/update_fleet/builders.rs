@@ -28,7 +28,7 @@ impl crate::operation::update_fleet::builders::UpdateFleetInputBuilder {
 /// <ul>
 /// <li>
 /// <p>Always-On and On-Demand fleet types</p>
-/// <p>You can update the <code>DisplayName</code>, <code>ComputeCapacity</code>, <code>ImageARN</code>, <code>ImageName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, and <code>DisconnectTimeoutInSeconds</code> attributes.</p></li>
+/// <p>You can update the <code>DisplayName</code>, <code>ComputeCapacity</code>, <code>ImageARN</code>, <code>ImageName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, and <code>RootVolumeConfig</code>, and <code>DisconnectTimeoutInSeconds</code> attributes.</p></li>
 /// <li>
 /// <p>Elastic fleet type</p>
 /// <p>You can update the <code>DisplayName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code> and <code>UsbDeviceFilterStrings</code> attributes.</p></li>
@@ -591,19 +591,19 @@ impl UpdateFleetFluentBuilder {
         self.inner.get_max_user_duration_in_seconds()
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn disconnect_timeout_in_seconds(mut self, input: i32) -> Self {
         self.inner = self.inner.disconnect_timeout_in_seconds(input);
         self
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn set_disconnect_timeout_in_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_disconnect_timeout_in_seconds(input);
         self
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn get_disconnect_timeout_in_seconds(&self) -> &::std::option::Option<i32> {
         self.inner.get_disconnect_timeout_in_seconds()
     }
@@ -831,20 +831,6 @@ impl UpdateFleetFluentBuilder {
     pub fn get_max_sessions_per_instance(&self) -> &::std::option::Option<i32> {
         self.inner.get_max_sessions_per_instance()
     }
-    /// <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
-    pub fn root_volume_config(mut self, input: crate::types::VolumeConfig) -> Self {
-        self.inner = self.inner.root_volume_config(input);
-        self
-    }
-    /// <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
-    pub fn set_root_volume_config(mut self, input: ::std::option::Option<crate::types::VolumeConfig>) -> Self {
-        self.inner = self.inner.set_root_volume_config(input);
-        self
-    }
-    /// <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
-    pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
-        self.inner.get_root_volume_config()
-    }
     /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
     /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
     /// </note>
@@ -864,5 +850,19 @@ impl UpdateFleetFluentBuilder {
     /// </note>
     pub fn get_disable_imdsv1(&self) -> &::std::option::Option<bool> {
         self.inner.get_disable_imdsv1()
+    }
+    /// <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
+    pub fn root_volume_config(mut self, input: crate::types::VolumeConfig) -> Self {
+        self.inner = self.inner.root_volume_config(input);
+        self
+    }
+    /// <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
+    pub fn set_root_volume_config(mut self, input: ::std::option::Option<crate::types::VolumeConfig>) -> Self {
+        self.inner = self.inner.set_root_volume_config(input);
+        self
+    }
+    /// <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
+    pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
+        self.inner.get_root_volume_config()
     }
 }

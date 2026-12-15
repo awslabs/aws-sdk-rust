@@ -67,6 +67,8 @@ pub use crate::types::_agent_access_config::AgentAccessConfig;
 
 pub use crate::types::_storage_connector_authentication::StorageConnectorAuthentication;
 
+pub use crate::types::_network_optimizer_configuration::NetworkOptimizerConfiguration;
+
 pub use crate::types::_stack::Stack;
 
 pub use crate::types::_theme_styling::ThemeStyling;
@@ -146,6 +148,8 @@ pub use crate::types::_user_setting::UserSetting;
 pub use crate::types::_preferred_protocol::PreferredProtocol;
 
 pub use crate::types::_url_redirection_config::UrlRedirectionConfig;
+
+pub use crate::types::_network_optimizer_status::NetworkOptimizerStatus;
 
 pub use crate::types::_application_settings_response::ApplicationSettingsResponse;
 
@@ -356,6 +360,10 @@ mod _latest_appstream_agent_version;
 mod _message_action;
 
 mod _network_access_configuration;
+
+mod _network_optimizer_configuration;
+
+mod _network_optimizer_status;
 
 mod _packaging_type;
 

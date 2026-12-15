@@ -175,4 +175,18 @@ impl UpdateAssociationFluentBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>> {
         self.inner.get_capabilities()
     }
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub fn notification_policy(mut self, input: crate::types::NotificationPolicy) -> Self {
+        self.inner = self.inner.notification_policy(input);
+        self
+    }
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub fn set_notification_policy(mut self, input: ::std::option::Option<crate::types::NotificationPolicy>) -> Self {
+        self.inner = self.inner.set_notification_policy(input);
+        self
+    }
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub fn get_notification_policy(&self) -> &::std::option::Option<crate::types::NotificationPolicy> {
+        self.inner.get_notification_policy()
+    }
 }

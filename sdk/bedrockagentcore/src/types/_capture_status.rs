@@ -37,17 +37,17 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// The status of a capture.
+/// <p>The status of a capture.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum CaptureStatus {
-    /// Funds captured.
+    /// <p>The funds were captured.</p>
     Captured,
-    /// Capture acknowledged by the provider but not yet confirmed (PayPal "PENDING", Amazon Pay "Pending"). Not counted in the intent's capturedAmount until it settles.
+    /// <p>The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status <code>PENDING</code> or an Amazon Pay capture with the status <code>Pending</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code> until it settles.</p>
     CapturePending,
-    /// Capture failed.
+    /// <p>The capture failed.</p>
     Failed,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

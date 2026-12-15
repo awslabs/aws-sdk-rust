@@ -46,41 +46,35 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// The status of a payment intent
+/// <p>The status of a payment intent.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum PaymentIntentStatus {
-    /// Funds have been authorized (held) but not yet captured (FUTURE capture strategy).
+    /// <p>The funds are authorized (held) but not yet captured. Applies to the <code>FUTURE</code> capture strategy.</p>
     Authorized,
-    /// Payment intent has been cancelled (abandoned before authorization, or authorization voided).
+    /// <p>The payment intent was cancelled before authorization, or its authorization was voided.</p>
     Cancelled,
-    /// Funds have been captured.
+    /// <p>The funds were captured.</p>
     Captured,
-    /// Payment intent has been created.
+    /// <p>The payment intent was created.</p>
     Created,
-    /// The payment failed (decline, authorization expiry, or terminal error).
+    /// <p>The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred.</p>
     Failed,
-    /// Payment intent has been initiated with a partner.
+    /// <p>The payment intent was initiated with the payment provider.</p>
     Initiated,
-    /// Part of the authorized funds has been captured; further captures may follow. For SETUP
-    /// (save-and-reuse), part of the UPTO ceiling has been charged off-session; further charges may
-    /// follow until the ceiling is reached.
+    /// <p>Part of the authorized funds was captured, and more captures can follow. For the <code>SETUP</code> capture strategy, part of the total amount was charged off-session, and more charges can follow until the total amount is reached.</p>
     PartiallyCaptured,
-    /// SETUP (save-and-reuse): the first off-session charge against the saved method was declined.
-    /// Terminal. A later declined charge fails without changing a PARTIALLY_CAPTURED intent.
+    /// <p>For the <code>SETUP</code> capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal. A later declined charge fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p>
     PaymentDeclined,
-    /// SETUP (save-and-reuse): the first off-session charge needs the buyer to authenticate again.
-    /// Terminal. A later charge that needs authentication fails without changing a PARTIALLY_CAPTURED
-    /// intent.
+    /// <p>For the <code>SETUP</code> capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A later charge that requires authentication fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p>
     ReauthRequired,
-    /// SETUP (save-and-reuse): a payment method was saved and can be charged off-session later.
+    /// <p>For the <code>SETUP</code> capture strategy, a payment method was saved and can be charged off-session.</p>
     Saved,
-    /// SETUP (save-and-reuse): the buyer abandoned or failed the hosted save. Terminal.
+    /// <p>For the <code>SETUP</code> capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal.</p>
     SaveFailed,
-    /// SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was created at
-    /// InitiatePaymentIntent and is waiting for the buyer to save a payment method.
+    /// <p>For the <code>SETUP</code> capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment method.</p>
     SavePending,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

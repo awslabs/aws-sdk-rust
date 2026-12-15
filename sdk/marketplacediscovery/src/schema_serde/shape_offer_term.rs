@@ -129,6 +129,16 @@ static OFFERTERM_MEMBER_NETPAYMENTTERM: ::aws_smithy_schema::Schema<'static> = :
     "netPaymentTerm",
     12,
 );
+static OFFERTERM_MEMBER_COMMITMENTTERM: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacediscovery#OfferTerm$commitmentTerm",
+        "com.amazonaws.marketplacediscovery",
+        "OfferTerm",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "commitmentTerm",
+    13,
+);
 static OFFERTERM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacediscovery#OfferTerm",
@@ -150,6 +160,7 @@ static OFFERTERM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sch
         &OFFERTERM_MEMBER_VALIDITYTERM,
         &OFFERTERM_MEMBER_VARIABLEPAYMENTTERM,
         &OFFERTERM_MEMBER_NETPAYMENTTERM,
+        &OFFERTERM_MEMBER_COMMITMENTTERM,
     ],
 );
 impl crate::types::OfferTerm {
@@ -206,6 +217,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::OfferTerm 
             Self::NetPaymentTerm(val) => {
                 ser.write_struct(&OFFERTERM_MEMBER_NETPAYMENTTERM, val)?;
             }
+            Self::CommitmentTerm(val) => {
+                ser.write_struct(&OFFERTERM_MEMBER_COMMITMENTTERM, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -240,6 +254,7 @@ impl crate::types::OfferTerm {
                 Some(10) => Self::ValidityTerm(crate::types::ValidityTerm::deserialize(deser)?),
                 Some(11) => Self::VariablePaymentTerm(crate::types::VariablePaymentTerm::deserialize(deser)?),
                 Some(12) => Self::NetPaymentTerm(crate::types::NetPaymentTerm::deserialize(deser)?),
+                Some(13) => Self::CommitmentTerm(crate::types::CommitmentTerm::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

@@ -109,6 +109,16 @@ static ENTITYSUMMARY_MEMBER_OFFER_SUMMARY: ::aws_smithy_schema::Schema<'static> 
     "OfferSummary",
     10,
 );
+static ENTITYSUMMARY_MEMBER_PRINCIPAL_OFFER_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.marketplacecatalog#EntitySummary$PrincipalOfferSummary",
+        "com.amazonaws.marketplacecatalog",
+        "EntitySummary",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "PrincipalOfferSummary",
+    11,
+);
 static ENTITYSUMMARY_MEMBER_RESALE_AUTHORIZATION_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.marketplacecatalog#EntitySummary$ResaleAuthorizationSummary",
@@ -117,7 +127,7 @@ static ENTITYSUMMARY_MEMBER_RESALE_AUTHORIZATION_SUMMARY: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ResaleAuthorizationSummary",
-    11,
+    12,
 );
 static ENTITYSUMMARY_MEMBER_MACHINE_LEARNING_PRODUCT_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -127,7 +137,7 @@ static ENTITYSUMMARY_MEMBER_MACHINE_LEARNING_PRODUCT_SUMMARY: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "MachineLearningProductSummary",
-    12,
+    13,
 );
 static ENTITYSUMMARY_MEMBER_OFFER_SET_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -137,7 +147,7 @@ static ENTITYSUMMARY_MEMBER_OFFER_SET_SUMMARY: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "OfferSetSummary",
-    13,
+    14,
 );
 static ENTITYSUMMARY_MEMBER_EXPRESS_PRIVATE_OFFER_CONFIGURATION_SUMMARY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -148,7 +158,7 @@ static ENTITYSUMMARY_MEMBER_EXPRESS_PRIVATE_OFFER_CONFIGURATION_SUMMARY: ::aws_s
         ),
         ::aws_smithy_schema::ShapeType::Structure,
         "ExpressPrivateOfferConfigurationSummary",
-        14,
+        15,
     );
 static ENTITYSUMMARY_MEMBER_SUBSIDIARY_AUTHORIZATION_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -158,7 +168,7 @@ static ENTITYSUMMARY_MEMBER_SUBSIDIARY_AUTHORIZATION_SUMMARY: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "SubsidiaryAuthorizationSummary",
-    15,
+    16,
 );
 static ENTITYSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -179,6 +189,7 @@ static ENTITYSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
         &ENTITYSUMMARY_MEMBER_DATA_PRODUCT_SUMMARY,
         &ENTITYSUMMARY_MEMBER_SAA_S_PRODUCT_SUMMARY,
         &ENTITYSUMMARY_MEMBER_OFFER_SUMMARY,
+        &ENTITYSUMMARY_MEMBER_PRINCIPAL_OFFER_SUMMARY,
         &ENTITYSUMMARY_MEMBER_RESALE_AUTHORIZATION_SUMMARY,
         &ENTITYSUMMARY_MEMBER_MACHINE_LEARNING_PRODUCT_SUMMARY,
         &ENTITYSUMMARY_MEMBER_OFFER_SET_SUMMARY,
@@ -232,6 +243,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::EntitySumm
         }
         if let Some(ref val) = self.offer_summary {
             ser.write_struct(&ENTITYSUMMARY_MEMBER_OFFER_SUMMARY, val)?;
+        }
+        if let Some(ref val) = self.principal_offer_summary {
+            ser.write_struct(&ENTITYSUMMARY_MEMBER_PRINCIPAL_OFFER_SUMMARY, val)?;
         }
         if let Some(ref val) = self.resale_authorization_summary {
             ser.write_struct(&ENTITYSUMMARY_MEMBER_RESALE_AUTHORIZATION_SUMMARY, val)?;
@@ -346,24 +360,31 @@ impl crate::types::builders::EntitySummaryBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.resale_authorization_summary = Some(crate::types::ResaleAuthorizationSummary::deserialize(deser)?);
+                        self.principal_offer_summary = Some(crate::types::PrincipalOfferSummary::deserialize(deser)?);
                     }
                 }
                 Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.machine_learning_product_summary = Some(crate::types::MachineLearningProductSummary::deserialize(deser)?);
+                        self.resale_authorization_summary = Some(crate::types::ResaleAuthorizationSummary::deserialize(deser)?);
                     }
                 }
                 Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.offer_set_summary = Some(crate::types::OfferSetSummary::deserialize(deser)?);
+                        self.machine_learning_product_summary = Some(crate::types::MachineLearningProductSummary::deserialize(deser)?);
                     }
                 }
                 Some(14) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.offer_set_summary = Some(crate::types::OfferSetSummary::deserialize(deser)?);
+                    }
+                }
+                Some(15) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -371,7 +392,7 @@ impl crate::types::builders::EntitySummaryBuilder {
                             Some(crate::types::ExpressPrivateOfferConfigurationSummary::deserialize(deser)?);
                     }
                 }
-                Some(15) => {
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

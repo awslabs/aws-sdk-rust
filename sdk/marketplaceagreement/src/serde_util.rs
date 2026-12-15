@@ -357,6 +357,24 @@ pub(crate) fn buyer_agreement_approval_plan_correct_errors(
     builder
 }
 
+pub(crate) fn commitment_term_correct_errors(
+    mut builder: crate::types::builders::CommitmentTermBuilder,
+) -> crate::types::builders::CommitmentTermBuilder {
+    if builder.r#type.is_none() {
+        builder.r#type = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn discount_pricing_term_correct_errors(
+    mut builder: crate::types::builders::DiscountPricingTermBuilder,
+) -> crate::types::builders::DiscountPricingTermBuilder {
+    if builder.r#type.is_none() {
+        builder.r#type = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn invoice_billing_period_correct_errors(
     mut builder: crate::types::builders::InvoiceBillingPeriodBuilder,
 ) -> crate::types::builders::InvoiceBillingPeriodBuilder {
@@ -446,6 +464,22 @@ pub(crate) fn buyer_agreement_approval_plan_level_correct_errors(
 ) -> crate::types::builders::BuyerAgreementApprovalPlanLevelBuilder {
     if builder.groups.is_none() {
         builder.groups = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn discount_rule_correct_errors(mut builder: crate::types::builders::DiscountRuleBuilder) -> crate::types::builders::DiscountRuleBuilder {
+    if builder.applies_to.is_none() {
+        builder.applies_to = {
+            let builder = crate::types::builders::DiscountAppliesToBuilder::default();
+            Some(builder.build())
+        }
+    }
+    if builder.dimension_discounts.is_none() {
+        builder.dimension_discounts = Some(Default::default())
+    }
+    if builder.price_protection.is_none() {
+        builder.price_protection = "no value was set".parse::<crate::types::PriceProtection>().ok()
     }
     builder
 }

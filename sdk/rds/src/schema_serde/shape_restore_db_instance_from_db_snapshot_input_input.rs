@@ -572,6 +572,16 @@ static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_TAG_SPECIFICATIONS: ::aws_smi
         46,
     )
     .with_list_member(&RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_TAG_SPECIFICATIONS_MEMBER);
+static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_KMS_KEY_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.rds.synthetic#RestoreDBInstanceFromDBSnapshotInput$KmsKeyId",
+        "com.amazonaws.rds.synthetic",
+        "RestoreDBInstanceFromDBSnapshotInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "KmsKeyId",
+    47,
+);
 static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -581,7 +591,7 @@ static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD: 
         ),
         ::aws_smithy_schema::ShapeType::Boolean,
         "ManageMasterUserPassword",
-        47,
+        48,
     );
 static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_MASTER_USER_SECRET_KMS_KEY_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -592,7 +602,7 @@ static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_MASTER_USER_SECRET_KMS_KEY_ID
         ),
         ::aws_smithy_schema::ShapeType::String,
         "MasterUserSecretKmsKeyId",
-        48,
+        49,
     );
 static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -649,6 +659,7 @@ static RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_SCHEMA: ::aws_smithy_schema::Schema<
         &RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_ENGINE_LIFECYCLE_SUPPORT,
         &RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_ADDITIONAL_STORAGE_VOLUMES,
         &RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_TAG_SPECIFICATIONS,
+        &RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_KMS_KEY_ID,
         &RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD,
         &RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_MASTER_USER_SECRET_KMS_KEY_ID,
     ],
@@ -865,6 +876,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::restor
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.kms_key_id {
+            ser.write_string(&RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_KMS_KEY_ID, val)?;
         }
         if let Some(ref val) = self.manage_master_user_password {
             ser.write_boolean(&RESTOREDBINSTANCEFROMDBSNAPSHOTINPUT_MEMBER_MANAGE_MASTER_USER_PASSWORD, *val)?;
@@ -1250,10 +1264,17 @@ impl crate::operation::restore_db_instance_from_db_snapshot::builders::RestoreDb
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.manage_master_user_password = Some(deser.read_boolean(member)?);
+                        self.kms_key_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(48) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.manage_master_user_password = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(49) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

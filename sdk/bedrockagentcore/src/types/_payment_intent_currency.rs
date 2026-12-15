@@ -36,16 +36,15 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Currency codes supported for payment intents. The charge currency must be one the merchant's
-/// payment partner account accepts.
+/// <p>The currencies that payment intents support. The currency must be one that the merchant's payment provider account accepts.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum PaymentIntentCurrency {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>Euro.</p>
     Eur,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>US dollar.</p>
     Usd,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

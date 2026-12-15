@@ -51,6 +51,12 @@ pub struct SearchFilter {
     /// <p><code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p>
     /// </dd>
     /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p>One or more <code>PaymentProtocolType</code> values, such as <code>X402</code>. Matches listings that support those payment protocols.</p>
+    /// </dd>
+    /// <dt>
     /// PRICING_MODEL
     /// </dt>
     /// <dd>
@@ -149,6 +155,12 @@ impl SearchFilter {
     /// </dt>
     /// <dd>
     /// <p><code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p>One or more <code>PaymentProtocolType</code> values, such as <code>X402</code>. Matches listings that support those payment protocols.</p>
     /// </dd>
     /// <dt>
     /// PRICING_MODEL
@@ -283,6 +295,12 @@ impl SearchFilterBuilder {
     /// <p><code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p>
     /// </dd>
     /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p>One or more <code>PaymentProtocolType</code> values, such as <code>X402</code>. Matches listings that support those payment protocols.</p>
+    /// </dd>
+    /// <dt>
     /// PRICING_MODEL
     /// </dt>
     /// <dd>
@@ -382,6 +400,12 @@ impl SearchFilterBuilder {
     /// <p><code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p>
     /// </dd>
     /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p>One or more <code>PaymentProtocolType</code> values, such as <code>X402</code>. Matches listings that support those payment protocols.</p>
+    /// </dd>
+    /// <dt>
     /// PRICING_MODEL
     /// </dt>
     /// <dd>
@@ -477,6 +501,12 @@ impl SearchFilterBuilder {
     /// </dt>
     /// <dd>
     /// <p><code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p>
+    /// </dd>
+    /// <dt>
+    /// PAYMENT_PROTOCOL
+    /// </dt>
+    /// <dd>
+    /// <p>One or more <code>PaymentProtocolType</code> values, such as <code>X402</code>. Matches listings that support those payment protocols.</p>
     /// </dd>
     /// <dt>
     /// PRICING_MODEL

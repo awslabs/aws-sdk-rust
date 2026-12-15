@@ -36,19 +36,15 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// How to interpret the checkout amount for a payment intent.
-/// EXACT charges the exact totalAmount (default, immediate buyer-present purchase).
-/// UPTO treats totalAmount as a ceiling: off-session charges accumulate up to it, and the service
-/// rejects any charge that would take the total above it. Used by the save-and-reuse
-/// standing-instruction flow.
+/// <p>Specifies how the service interprets the total amount of a payment intent.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum AmountMode {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.</p>
     Exact,
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the <code>SETUP</code> capture strategy.</p>
     Upto,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

@@ -21,6 +21,8 @@ pub struct DbClusterGroup {
     /// <li>
     /// <p><code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p></li>
     /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the DB cluster group.</p></li>
+    /// <li>
     /// <p><code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p></li>
     /// <li>
     /// <p><code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p></li>
@@ -83,6 +85,8 @@ impl DbClusterGroup {
     /// <p><code>available</code> - The DB cluster group is ready to use.</p></li>
     /// <li>
     /// <p><code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p></li>
+    /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the DB cluster group.</p></li>
     /// <li>
     /// <p><code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p></li>
     /// <li>
@@ -250,6 +254,8 @@ impl DbClusterGroupBuilder {
     /// <li>
     /// <p><code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p></li>
     /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the DB cluster group.</p></li>
+    /// <li>
     /// <p><code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p></li>
     /// <li>
     /// <p><code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p></li>
@@ -268,6 +274,8 @@ impl DbClusterGroupBuilder {
     /// <li>
     /// <p><code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p></li>
     /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the DB cluster group.</p></li>
+    /// <li>
     /// <p><code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p></li>
     /// <li>
     /// <p><code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p></li>
@@ -285,6 +293,8 @@ impl DbClusterGroupBuilder {
     /// <p><code>available</code> - The DB cluster group is ready to use.</p></li>
     /// <li>
     /// <p><code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p></li>
+    /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the DB cluster group.</p></li>
     /// <li>
     /// <p><code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p></li>
     /// <li>

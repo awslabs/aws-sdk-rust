@@ -5,7 +5,7 @@ impl super::Client {
     /// - The fluent builder is configurable:
     ///   - [`name(impl Into<String>)`](crate::operation::start_app_block_builder::builders::StartAppBlockBuilderFluentBuilder::name) / [`set_name(Option<String>)`](crate::operation::start_app_block_builder::builders::StartAppBlockBuilderFluentBuilder::set_name):<br>required: **true**<br><p>The name of the app block builder.</p><br>
     /// - On success, responds with [`StartAppBlockBuilderOutput`](crate::operation::start_app_block_builder::StartAppBlockBuilderOutput) with field(s):
-    ///   - [`app_block_builder(Option<AppBlockBuilder>)`](crate::operation::start_app_block_builder::StartAppBlockBuilderOutput::app_block_builder): <p>Describes an app block builder.</p>
+    ///   - [`app_block_builder(Option<AppBlockBuilder>)`](crate::operation::start_app_block_builder::StartAppBlockBuilderOutput::app_block_builder): <p>The app block builder.</p>
     /// - On failure, responds with [`SdkError<StartAppBlockBuilderError>`](crate::operation::start_app_block_builder::StartAppBlockBuilderError)
     pub fn start_app_block_builder(&self) -> crate::operation::start_app_block_builder::builders::StartAppBlockBuilderFluentBuilder {
         crate::operation::start_app_block_builder::builders::StartAppBlockBuilderFluentBuilder::new(self.handle.clone())

@@ -269,6 +269,38 @@ pub(crate) mod shape_offer_target_agreement_intent_filter;
 
 pub(crate) mod shape_offer_targeting_filter;
 
+pub(crate) mod shape_principal_offer_acceptance_strategy_filter;
+
+pub(crate) mod shape_principal_offer_availability_end_date_filter;
+
+pub(crate) mod shape_principal_offer_availability_end_date_filter_date_range;
+
+pub(crate) mod shape_principal_offer_buyer_accounts_filter;
+
+pub(crate) mod shape_principal_offer_entity_id_filter;
+
+pub(crate) mod shape_principal_offer_filters;
+
+pub(crate) mod shape_principal_offer_last_modified_date_filter;
+
+pub(crate) mod shape_principal_offer_last_modified_date_filter_date_range;
+
+pub(crate) mod shape_principal_offer_name_filter;
+
+pub(crate) mod shape_principal_offer_release_date_filter;
+
+pub(crate) mod shape_principal_offer_release_date_filter_date_range;
+
+pub(crate) mod shape_principal_offer_sort;
+
+pub(crate) mod shape_principal_offer_state_filter;
+
+pub(crate) mod shape_principal_offer_summary;
+
+pub(crate) mod shape_principal_offer_target_agreement_id_filter;
+
+pub(crate) mod shape_principal_offer_target_agreement_intent_filter;
+
 pub(crate) mod shape_product_content_recommendations;
 
 pub(crate) mod shape_put_resource_policy_input_input;

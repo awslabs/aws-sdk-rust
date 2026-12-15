@@ -3,14 +3,14 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreateUpdatedImageOutput {
-    /// <p>Describes an image.</p>
+    /// <p>Information about the image.</p>
     pub image: ::std::option::Option<crate::types::Image>,
     /// <p>Indicates whether a new image can be created.</p>
     pub can_update_image: ::std::option::Option<bool>,
     _request_id: Option<String>,
 }
 impl CreateUpdatedImageOutput {
-    /// <p>Describes an image.</p>
+    /// <p>Information about the image.</p>
     pub fn image(&self) -> ::std::option::Option<&crate::types::Image> {
         self.image.as_ref()
     }
@@ -40,17 +40,17 @@ pub struct CreateUpdatedImageOutputBuilder {
     _request_id: Option<String>,
 }
 impl CreateUpdatedImageOutputBuilder {
-    /// <p>Describes an image.</p>
+    /// <p>Information about the image.</p>
     pub fn image(mut self, input: crate::types::Image) -> Self {
         self.image = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Describes an image.</p>
+    /// <p>Information about the image.</p>
     pub fn set_image(mut self, input: ::std::option::Option<crate::types::Image>) -> Self {
         self.image = input;
         self
     }
-    /// <p>Describes an image.</p>
+    /// <p>Information about the image.</p>
     pub fn get_image(&self) -> &::std::option::Option<crate::types::Image> {
         &self.image
     }

@@ -9,9 +9,9 @@ pub struct SearchAgreementsInput {
     /// <p>The following filters are supported:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource.</p></li>
+    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
-    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>).</p></li>
+    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p></li>
     /// <li>
@@ -33,7 +33,7 @@ pub struct SearchAgreementsInput {
     /// <li>
     /// <p><code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p></li>
     /// <li>
-    /// <p><code>AgreementType</code> – The type of agreement. Supported value includes <code>PurchaseAgreement</code>.</p></li>
+    /// <p><code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p></li>
     /// <li>
@@ -47,8 +47,9 @@ pub struct SearchAgreementsInput {
     /// <li>
     /// <p><code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p></li>
     /// </ul>
-    /// <p>A proposer can use any combination of the preceding filters along with <code>AgreementType</code>, which is required.</p>
-    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code>:</p>
+    /// <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p>
+    /// <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p>
     /// <ul>
     /// <li>
     /// <p><code>AgreementType</code></p></li>
@@ -86,6 +87,17 @@ pub struct SearchAgreementsInput {
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code></p></li>
     /// <li>
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code></p></li>
+    /// </ul>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AgreementType</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>EndTime</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code> + <code>EndTime</code></p></li>
     /// </ul><note>
     /// <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p>
     /// </note>
@@ -106,9 +118,9 @@ impl SearchAgreementsInput {
     /// <p>The following filters are supported:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource.</p></li>
+    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
-    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>).</p></li>
+    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p></li>
     /// <li>
@@ -130,7 +142,7 @@ impl SearchAgreementsInput {
     /// <li>
     /// <p><code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p></li>
     /// <li>
-    /// <p><code>AgreementType</code> – The type of agreement. Supported value includes <code>PurchaseAgreement</code>.</p></li>
+    /// <p><code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p></li>
     /// <li>
@@ -144,8 +156,9 @@ impl SearchAgreementsInput {
     /// <li>
     /// <p><code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p></li>
     /// </ul>
-    /// <p>A proposer can use any combination of the preceding filters along with <code>AgreementType</code>, which is required.</p>
-    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code>:</p>
+    /// <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p>
+    /// <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p>
     /// <ul>
     /// <li>
     /// <p><code>AgreementType</code></p></li>
@@ -183,6 +196,17 @@ impl SearchAgreementsInput {
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code></p></li>
     /// <li>
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code></p></li>
+    /// </ul>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AgreementType</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>EndTime</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code> + <code>EndTime</code></p></li>
     /// </ul><note>
     /// <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p>
     /// </note>
@@ -244,9 +268,9 @@ impl SearchAgreementsInputBuilder {
     /// <p>The following filters are supported:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource.</p></li>
+    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
-    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>).</p></li>
+    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p></li>
     /// <li>
@@ -268,7 +292,7 @@ impl SearchAgreementsInputBuilder {
     /// <li>
     /// <p><code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p></li>
     /// <li>
-    /// <p><code>AgreementType</code> – The type of agreement. Supported value includes <code>PurchaseAgreement</code>.</p></li>
+    /// <p><code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p></li>
     /// <li>
@@ -282,8 +306,9 @@ impl SearchAgreementsInputBuilder {
     /// <li>
     /// <p><code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p></li>
     /// </ul>
-    /// <p>A proposer can use any combination of the preceding filters along with <code>AgreementType</code>, which is required.</p>
-    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code>:</p>
+    /// <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p>
+    /// <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p>
     /// <ul>
     /// <li>
     /// <p><code>AgreementType</code></p></li>
@@ -321,6 +346,17 @@ impl SearchAgreementsInputBuilder {
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code></p></li>
     /// <li>
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code></p></li>
+    /// </ul>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AgreementType</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>EndTime</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code> + <code>EndTime</code></p></li>
     /// </ul><note>
     /// <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p>
     /// </note>
@@ -334,9 +370,9 @@ impl SearchAgreementsInputBuilder {
     /// <p>The following filters are supported:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource.</p></li>
+    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
-    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>).</p></li>
+    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p></li>
     /// <li>
@@ -358,7 +394,7 @@ impl SearchAgreementsInputBuilder {
     /// <li>
     /// <p><code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p></li>
     /// <li>
-    /// <p><code>AgreementType</code> – The type of agreement. Supported value includes <code>PurchaseAgreement</code>.</p></li>
+    /// <p><code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p></li>
     /// <li>
@@ -372,8 +408,9 @@ impl SearchAgreementsInputBuilder {
     /// <li>
     /// <p><code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p></li>
     /// </ul>
-    /// <p>A proposer can use any combination of the preceding filters along with <code>AgreementType</code>, which is required.</p>
-    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code>:</p>
+    /// <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p>
+    /// <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p>
     /// <ul>
     /// <li>
     /// <p><code>AgreementType</code></p></li>
@@ -411,6 +448,17 @@ impl SearchAgreementsInputBuilder {
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code></p></li>
     /// <li>
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code></p></li>
+    /// </ul>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AgreementType</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>EndTime</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code> + <code>EndTime</code></p></li>
     /// </ul><note>
     /// <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p>
     /// </note>
@@ -422,9 +470,9 @@ impl SearchAgreementsInputBuilder {
     /// <p>The following filters are supported:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource.</p></li>
+    /// <p><code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
-    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>).</p></li>
+    /// <p><code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p></li>
     /// <li>
@@ -446,7 +494,7 @@ impl SearchAgreementsInputBuilder {
     /// <li>
     /// <p><code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p></li>
     /// <li>
-    /// <p><code>AgreementType</code> – The type of agreement. Supported value includes <code>PurchaseAgreement</code>.</p></li>
+    /// <p><code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p></li>
     /// <li>
     /// <p><code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p></li>
     /// <li>
@@ -460,8 +508,9 @@ impl SearchAgreementsInputBuilder {
     /// <li>
     /// <p><code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p></li>
     /// </ul>
-    /// <p>A proposer can use any combination of the preceding filters along with <code>AgreementType</code>, which is required.</p>
-    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code>:</p>
+    /// <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p>
+    /// <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p>
     /// <ul>
     /// <li>
     /// <p><code>AgreementType</code></p></li>
@@ -499,6 +548,17 @@ impl SearchAgreementsInputBuilder {
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code></p></li>
     /// <li>
     /// <p><code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code></p></li>
+    /// </ul>
+    /// <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AgreementType</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>EndTime</code></p></li>
+    /// <li>
+    /// <p><code>AgreementType</code> + <code>Status</code> + <code>EndTime</code></p></li>
     /// </ul><note>
     /// <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p>
     /// </note>

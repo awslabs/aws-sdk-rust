@@ -10,6 +10,10 @@ pub struct DistributionData {
     pub count: ::std::option::Option<::std::vec::Vec<i32>>,
     /// <p>The data type of the column for the distribution.</p>
     pub data_type: ::std::option::Option<::std::string::String>,
+    /// <p>The number of rows with a null value in the column. Null values are not included in any bin.</p>
+    pub null_count: ::std::option::Option<i32>,
+    /// <p>The number of rows in values that are not included in the bins because they are less frequent than the values returned. Applies only to value distributions.</p>
+    pub tail_count: ::std::option::Option<i32>,
 }
 impl DistributionData {
     /// <p>The bin edge values for the distribution.</p>
@@ -28,6 +32,14 @@ impl DistributionData {
     pub fn data_type(&self) -> ::std::option::Option<&str> {
         self.data_type.as_deref()
     }
+    /// <p>The number of rows with a null value in the column. Null values are not included in any bin.</p>
+    pub fn null_count(&self) -> ::std::option::Option<i32> {
+        self.null_count
+    }
+    /// <p>The number of rows in values that are not included in the bins because they are less frequent than the values returned. Applies only to value distributions.</p>
+    pub fn tail_count(&self) -> ::std::option::Option<i32> {
+        self.tail_count
+    }
 }
 impl DistributionData {
     /// Creates a new builder-style object to manufacture [`DistributionData`](crate::types::DistributionData).
@@ -43,6 +55,8 @@ pub struct DistributionDataBuilder {
     pub(crate) bin_edges: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) count: ::std::option::Option<::std::vec::Vec<i32>>,
     pub(crate) data_type: ::std::option::Option<::std::string::String>,
+    pub(crate) null_count: ::std::option::Option<i32>,
+    pub(crate) tail_count: ::std::option::Option<i32>,
 }
 impl DistributionDataBuilder {
     /// Appends an item to `bin_edges`.
@@ -99,12 +113,42 @@ impl DistributionDataBuilder {
     pub fn get_data_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.data_type
     }
+    /// <p>The number of rows with a null value in the column. Null values are not included in any bin.</p>
+    pub fn null_count(mut self, input: i32) -> Self {
+        self.null_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of rows with a null value in the column. Null values are not included in any bin.</p>
+    pub fn set_null_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.null_count = input;
+        self
+    }
+    /// <p>The number of rows with a null value in the column. Null values are not included in any bin.</p>
+    pub fn get_null_count(&self) -> &::std::option::Option<i32> {
+        &self.null_count
+    }
+    /// <p>The number of rows in values that are not included in the bins because they are less frequent than the values returned. Applies only to value distributions.</p>
+    pub fn tail_count(mut self, input: i32) -> Self {
+        self.tail_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of rows in values that are not included in the bins because they are less frequent than the values returned. Applies only to value distributions.</p>
+    pub fn set_tail_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.tail_count = input;
+        self
+    }
+    /// <p>The number of rows in values that are not included in the bins because they are less frequent than the values returned. Applies only to value distributions.</p>
+    pub fn get_tail_count(&self) -> &::std::option::Option<i32> {
+        &self.tail_count
+    }
     /// Consumes the builder and constructs a [`DistributionData`](crate::types::DistributionData).
     pub fn build(self) -> crate::types::DistributionData {
         crate::types::DistributionData {
             bin_edges: self.bin_edges,
             count: self.count,
             data_type: self.data_type,
+            null_count: self.null_count,
+            tail_count: self.tail_count,
         }
     }
 }

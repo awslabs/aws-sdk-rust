@@ -49,6 +49,12 @@ pub(crate) fn de_accepted_term(
             "netPaymentTerm" => {
                 crate::types::AcceptedTerm::NetPaymentTerm(crate::protocol_serde::shape_net_payment_term::de_net_payment_term(decoder, depth + 1)?)
             }
+            "discountPricingTerm" => crate::types::AcceptedTerm::DiscountPricingTerm(
+                crate::protocol_serde::shape_discount_pricing_term::de_discount_pricing_term(decoder, depth + 1)?,
+            ),
+            "commitmentTerm" => {
+                crate::types::AcceptedTerm::CommitmentTerm(crate::protocol_serde::shape_commitment_term::de_commitment_term(decoder, depth + 1)?)
+            }
             _ => {
                 decoder.skip()?;
                 crate::types::AcceptedTerm::Unknown

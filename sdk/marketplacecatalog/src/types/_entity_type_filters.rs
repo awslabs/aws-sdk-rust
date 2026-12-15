@@ -18,6 +18,8 @@ pub enum EntityTypeFilters {
     OfferFilters(crate::types::OfferFilters),
     /// <p>A filter for offer sets.</p>
     OfferSetFilters(crate::types::OfferSetFilters),
+    /// <p>A filter for principal offers.</p>
+    PrincipalOfferFilters(crate::types::PrincipalOfferFilters),
     /// <p>A filter for Resale Authorizations.</p>
     ResaleAuthorizationFilters(crate::types::ResaleAuthorizationFilters),
     /// <p>A filter for SaaS products.</p>
@@ -127,6 +129,19 @@ impl EntityTypeFilters {
     /// Returns true if this is a [`OfferSetFilters`](crate::types::EntityTypeFilters::OfferSetFilters).
     pub fn is_offer_set_filters(&self) -> bool {
         self.as_offer_set_filters().is_ok()
+    }
+    /// Tries to convert the enum instance into [`PrincipalOfferFilters`](crate::types::EntityTypeFilters::PrincipalOfferFilters), extracting the inner [`PrincipalOfferFilters`](crate::types::PrincipalOfferFilters).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_principal_offer_filters(&self) -> ::std::result::Result<&crate::types::PrincipalOfferFilters, &Self> {
+        if let EntityTypeFilters::PrincipalOfferFilters(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`PrincipalOfferFilters`](crate::types::EntityTypeFilters::PrincipalOfferFilters).
+    pub fn is_principal_offer_filters(&self) -> bool {
+        self.as_principal_offer_filters().is_ok()
     }
     /// Tries to convert the enum instance into [`ResaleAuthorizationFilters`](crate::types::EntityTypeFilters::ResaleAuthorizationFilters), extracting the inner [`ResaleAuthorizationFilters`](crate::types::ResaleAuthorizationFilters).
     /// Returns `Err(&Self)` if it can't be converted.

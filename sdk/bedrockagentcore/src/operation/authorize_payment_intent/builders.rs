@@ -22,7 +22,8 @@ impl crate::operation::authorize_payment_intent::builders::AuthorizePaymentInten
 }
 /// Fluent builder constructing a request to `AuthorizePaymentIntent`.
 ///
-/// Authorize a payment intent with its stored payment connector. Completes provider authorization and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission. The partnerCallbackResult varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+/// <p>Authorizes a payment intent with its payment connector. For the <code>FUTURE</code> capture strategy, the funds are held and the payment intent moves to <code>AUTHORIZED</code>. For the <code>INSTANT</code> capture strategy, the funds are captured and the payment intent moves to <code>CAPTURED</code>.</p>
+/// <p>For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct AuthorizePaymentIntentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,87 +110,111 @@ impl AuthorizePaymentIntentFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn user_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.user_id(input.into());
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn set_user_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_user_id(input);
         self
     }
-    /// The user ID associated with this payment intent.
+    /// <p>The user ID associated with this payment intent.</p>
     pub fn get_user_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_id()
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn agent_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.agent_name(input.into());
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn set_agent_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_agent_name(input);
         self
     }
-    /// The agent name associated with this request, used for observability.
+    /// <p>The agent name associated with this request, used for observability.</p>
     pub fn get_agent_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_agent_name()
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn payment_manager_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_manager_arn(input.into());
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn set_payment_manager_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_manager_arn(input);
         self
     }
-    /// The ARN of the payment manager that owns this payment intent.
+    /// <p>The ARN of the payment manager that owns this payment intent.</p>
     pub fn get_payment_manager_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_manager_arn()
     }
-    /// The ID of the payment intent to authorize (must be in INITIATED status).
+    /// <p>The ID of the payment intent to authorize. The payment intent must be in the <code>INITIATED</code> status.</p>
     pub fn payment_intent_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.payment_intent_id(input.into());
         self
     }
-    /// The ID of the payment intent to authorize (must be in INITIATED status).
+    /// <p>The ID of the payment intent to authorize. The payment intent must be in the <code>INITIATED</code> status.</p>
     pub fn set_payment_intent_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_payment_intent_id(input);
         self
     }
-    /// The ID of the payment intent to authorize (must be in INITIATED status).
+    /// <p>The ID of the payment intent to authorize. The payment intent must be in the <code>INITIATED</code> status.</p>
     pub fn get_payment_intent_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_payment_intent_id()
     }
-    /// Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+    /// <p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p></li>
+    /// <li>
+    /// <p>PayPal - Not required.</p></li>
+    /// <li>
+    /// <p>Stripe - Not required. The buyer confirms the payment in the browser.</p></li>
+    /// </ul>
     pub fn partner_callback_result(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.partner_callback_result(input.into());
         self
     }
-    /// Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+    /// <p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p></li>
+    /// <li>
+    /// <p>PayPal - Not required.</p></li>
+    /// <li>
+    /// <p>Stripe - Not required. The buyer confirms the payment in the browser.</p></li>
+    /// </ul>
     pub fn set_partner_callback_result(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_partner_callback_result(input);
         self
     }
-    /// Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+    /// <p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p></li>
+    /// <li>
+    /// <p>PayPal - Not required.</p></li>
+    /// <li>
+    /// <p>Stripe - Not required. The buyer confirms the payment in the browser.</p></li>
+    /// </ul>
     pub fn get_partner_callback_result(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_partner_callback_result()
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Idempotency token to ensure request uniqueness.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

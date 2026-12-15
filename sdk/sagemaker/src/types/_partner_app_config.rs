@@ -12,6 +12,8 @@ pub struct PartnerAppConfig {
     pub assigned_group_patterns: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>A map of in-app roles to Amazon Web Services IAM Identity Center group patterns. Groups assigned to specific roles receive those permissions, while groups in <code>AssignedGroupPatterns</code> but not in this map receive default in-app role depending on app type. Group patterns support wildcard matching using <code>*</code>. Currently supported by Fiddler version 1.3 and later with roles: <code>ORG_MEMBER</code> (default) and <code>ORG_ADMIN</code>.</p>
     pub role_group_assignments: ::std::option::Option<::std::vec::Vec<crate::types::RoleGroupAssignment>>,
+    /// <p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>
+    pub event_bridge_configuration: ::std::option::Option<crate::types::PartnerAppEventBridgeConfiguration>,
 }
 impl PartnerAppConfig {
     /// <p>The list of users that are given admin access to the SageMaker Partner AI App.</p>
@@ -36,6 +38,10 @@ impl PartnerAppConfig {
     pub fn role_group_assignments(&self) -> &[crate::types::RoleGroupAssignment] {
         self.role_group_assignments.as_deref().unwrap_or_default()
     }
+    /// <p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>
+    pub fn event_bridge_configuration(&self) -> ::std::option::Option<&crate::types::PartnerAppEventBridgeConfiguration> {
+        self.event_bridge_configuration.as_ref()
+    }
 }
 impl PartnerAppConfig {
     /// Creates a new builder-style object to manufacture [`PartnerAppConfig`](crate::types::PartnerAppConfig).
@@ -52,6 +58,7 @@ pub struct PartnerAppConfigBuilder {
     pub(crate) arguments: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) assigned_group_patterns: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) role_group_assignments: ::std::option::Option<::std::vec::Vec<crate::types::RoleGroupAssignment>>,
+    pub(crate) event_bridge_configuration: ::std::option::Option<crate::types::PartnerAppEventBridgeConfiguration>,
 }
 impl PartnerAppConfigBuilder {
     /// Appends an item to `admin_users`.
@@ -134,6 +141,20 @@ impl PartnerAppConfigBuilder {
     pub fn get_role_group_assignments(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RoleGroupAssignment>> {
         &self.role_group_assignments
     }
+    /// <p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>
+    pub fn event_bridge_configuration(mut self, input: crate::types::PartnerAppEventBridgeConfiguration) -> Self {
+        self.event_bridge_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>
+    pub fn set_event_bridge_configuration(mut self, input: ::std::option::Option<crate::types::PartnerAppEventBridgeConfiguration>) -> Self {
+        self.event_bridge_configuration = input;
+        self
+    }
+    /// <p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>
+    pub fn get_event_bridge_configuration(&self) -> &::std::option::Option<crate::types::PartnerAppEventBridgeConfiguration> {
+        &self.event_bridge_configuration
+    }
     /// Consumes the builder and constructs a [`PartnerAppConfig`](crate::types::PartnerAppConfig).
     pub fn build(self) -> crate::types::PartnerAppConfig {
         crate::types::PartnerAppConfig {
@@ -141,6 +162,7 @@ impl PartnerAppConfigBuilder {
             arguments: self.arguments,
             assigned_group_patterns: self.assigned_group_patterns,
             role_group_assignments: self.role_group_assignments,
+            event_bridge_configuration: self.event_bridge_configuration,
         }
     }
 }

@@ -49,6 +49,16 @@ static GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_AGENT_CONFIG: ::aws_smithy_schema::Sc
     "AgentConfig",
     4,
 );
+static GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_CHANNELS_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#GetTrafficDistributionOutput$ChannelsConfig",
+        "com.amazonaws.connect.synthetic",
+        "GetTrafficDistributionOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ChannelsConfig",
+    5,
+);
 static GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_LAST_FAILOVER_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#GetTrafficDistributionOutput$LastFailoverTime",
@@ -57,7 +67,7 @@ static GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_LAST_FAILOVER_TIME: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastFailoverTime",
-    5,
+    6,
 );
 static GETTRAFFICDISTRIBUTIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -72,6 +82,7 @@ static GETTRAFFICDISTRIBUTIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static>
         &GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_ARN,
         &GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_SIGN_IN_CONFIG,
         &GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_AGENT_CONFIG,
+        &GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_CHANNELS_CONFIG,
         &GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_LAST_FAILOVER_TIME,
     ],
 )
@@ -104,6 +115,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_tr
         }
         if let Some(ref val) = self.agent_config {
             ser.write_struct(&GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_AGENT_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.channels_config {
+            ser.write_struct(&GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_CHANNELS_CONFIG, val)?;
         }
         if let Some(ref val) = self.last_failover_time {
             ser.write_timestamp(&GETTRAFFICDISTRIBUTIONOUTPUT_MEMBER_LAST_FAILOVER_TIME, val)?;
@@ -161,6 +175,13 @@ impl crate::operation::get_traffic_distribution::builders::GetTrafficDistributio
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.channels_config = Some(crate::types::ChannelsConfig::deserialize(deser)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

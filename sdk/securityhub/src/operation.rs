@@ -376,5 +376,8 @@ pub mod update_security_control;
 /// Types for the `UpdateSecurityHubConfiguration` operation.
 pub mod update_security_hub_configuration;
 
+/// Types for the `UpdateSecurityHubV2` operation.
+pub mod update_security_hub_v2;
+
 /// Types for the `UpdateStandardsControl` operation.
 pub mod update_standards_control;

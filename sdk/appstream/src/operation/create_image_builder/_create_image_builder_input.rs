@@ -142,6 +142,10 @@ pub struct CreateImageBuilderInput {
     pub access_endpoints: ::std::option::Option<::std::vec::Vec<crate::types::AccessEndpoint>>,
     /// <p>The configuration for the root volume of the image builder. Use this to customize storage capacity from 200 GB up to 500 GB based on your application installation requirements.</p>
     pub root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub disable_imdsv1: ::std::option::Option<bool>,
     /// <p>The list of license included applications to install on the image builder during creation.</p>
     /// <p>Possible values include the following:</p>
     /// <ul>
@@ -248,10 +252,6 @@ pub struct CreateImageBuilderInput {
     /// <p>Microsoft_Project_2024_Standard_64Bit</p></li>
     /// </ul>
     pub softwares_to_uninstall: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub disable_imdsv1: ::std::option::Option<bool>,
     /// <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
     pub agent_access_config: ::std::option::Option<crate::types::ImageBuilderAgentAccessConfig>,
 }
@@ -425,6 +425,12 @@ impl CreateImageBuilderInput {
     pub fn root_volume_config(&self) -> ::std::option::Option<&crate::types::VolumeConfig> {
         self.root_volume_config.as_ref()
     }
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub fn disable_imdsv1(&self) -> ::std::option::Option<bool> {
+        self.disable_imdsv1
+    }
     /// <p>The list of license included applications to install on the image builder during creation.</p>
     /// <p>Possible values include the following:</p>
     /// <ul>
@@ -539,12 +545,6 @@ impl CreateImageBuilderInput {
     pub fn softwares_to_uninstall(&self) -> &[::std::string::String] {
         self.softwares_to_uninstall.as_deref().unwrap_or_default()
     }
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub fn disable_imdsv1(&self) -> ::std::option::Option<bool> {
-        self.disable_imdsv1
-    }
     /// <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
     pub fn agent_access_config(&self) -> ::std::option::Option<&crate::types::ImageBuilderAgentAccessConfig> {
         self.agent_access_config.as_ref()
@@ -575,9 +575,9 @@ pub struct CreateImageBuilderInputBuilder {
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) access_endpoints: ::std::option::Option<::std::vec::Vec<crate::types::AccessEndpoint>>,
     pub(crate) root_volume_config: ::std::option::Option<crate::types::VolumeConfig>,
+    pub(crate) disable_imdsv1: ::std::option::Option<bool>,
     pub(crate) softwares_to_install: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) softwares_to_uninstall: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
-    pub(crate) disable_imdsv1: ::std::option::Option<bool>,
     pub(crate) agent_access_config: ::std::option::Option<crate::types::ImageBuilderAgentAccessConfig>,
 }
 impl CreateImageBuilderInputBuilder {
@@ -1124,6 +1124,26 @@ impl CreateImageBuilderInputBuilder {
     pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
         &self.root_volume_config
     }
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub fn disable_imdsv1(mut self, input: bool) -> Self {
+        self.disable_imdsv1 = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub fn set_disable_imdsv1(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.disable_imdsv1 = input;
+        self
+    }
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub fn get_disable_imdsv1(&self) -> &::std::option::Option<bool> {
+        &self.disable_imdsv1
+    }
     /// Appends an item to `softwares_to_install`.
     ///
     /// To override the contents of this collection use [`set_softwares_to_install`](Self::set_softwares_to_install).
@@ -1470,26 +1490,6 @@ impl CreateImageBuilderInputBuilder {
     pub fn get_softwares_to_uninstall(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.softwares_to_uninstall
     }
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub fn disable_imdsv1(mut self, input: bool) -> Self {
-        self.disable_imdsv1 = ::std::option::Option::Some(input);
-        self
-    }
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub fn set_disable_imdsv1(mut self, input: ::std::option::Option<bool>) -> Self {
-        self.disable_imdsv1 = input;
-        self
-    }
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub fn get_disable_imdsv1(&self) -> &::std::option::Option<bool> {
-        &self.disable_imdsv1
-    }
     /// <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
     pub fn agent_access_config(mut self, input: crate::types::ImageBuilderAgentAccessConfig) -> Self {
         self.agent_access_config = ::std::option::Option::Some(input);
@@ -1524,9 +1524,9 @@ impl CreateImageBuilderInputBuilder {
             tags: self.tags,
             access_endpoints: self.access_endpoints,
             root_volume_config: self.root_volume_config,
+            disable_imdsv1: self.disable_imdsv1,
             softwares_to_install: self.softwares_to_install,
             softwares_to_uninstall: self.softwares_to_uninstall,
-            disable_imdsv1: self.disable_imdsv1,
             agent_access_config: self.agent_access_config,
         })
     }

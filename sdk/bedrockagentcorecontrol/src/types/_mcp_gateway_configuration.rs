@@ -16,6 +16,8 @@ pub struct McpGatewayConfiguration {
     pub streaming_configuration: ::std::option::Option<crate::types::StreamingConfiguration>,
     /// <p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html">UpdateGateway</a>.</p>
     pub disable_mcp_list_tools_pagination: ::std::option::Option<bool>,
+    /// <p>Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (<code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, or <code>resources/templates/list</code>). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses <code>FAIL_FAST</code>.</p>
+    pub listing_failure_mode: ::std::option::Option<crate::types::ListingFailureMode>,
 }
 impl McpGatewayConfiguration {
     /// <p>The supported versions of the Model Context Protocol. This field specifies which versions of the protocol the gateway can use.</p>
@@ -44,6 +46,10 @@ impl McpGatewayConfiguration {
     pub fn disable_mcp_list_tools_pagination(&self) -> ::std::option::Option<bool> {
         self.disable_mcp_list_tools_pagination
     }
+    /// <p>Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (<code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, or <code>resources/templates/list</code>). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses <code>FAIL_FAST</code>.</p>
+    pub fn listing_failure_mode(&self) -> ::std::option::Option<&crate::types::ListingFailureMode> {
+        self.listing_failure_mode.as_ref()
+    }
 }
 impl ::std::fmt::Debug for McpGatewayConfiguration {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -54,6 +60,7 @@ impl ::std::fmt::Debug for McpGatewayConfiguration {
         formatter.field("session_configuration", &self.session_configuration);
         formatter.field("streaming_configuration", &self.streaming_configuration);
         formatter.field("disable_mcp_list_tools_pagination", &self.disable_mcp_list_tools_pagination);
+        formatter.field("listing_failure_mode", &self.listing_failure_mode);
         formatter.finish()
     }
 }
@@ -74,6 +81,7 @@ pub struct McpGatewayConfigurationBuilder {
     pub(crate) session_configuration: ::std::option::Option<crate::types::SessionConfiguration>,
     pub(crate) streaming_configuration: ::std::option::Option<crate::types::StreamingConfiguration>,
     pub(crate) disable_mcp_list_tools_pagination: ::std::option::Option<bool>,
+    pub(crate) listing_failure_mode: ::std::option::Option<crate::types::ListingFailureMode>,
 }
 impl McpGatewayConfigurationBuilder {
     /// Appends an item to `supported_versions`.
@@ -166,6 +174,20 @@ impl McpGatewayConfigurationBuilder {
     pub fn get_disable_mcp_list_tools_pagination(&self) -> &::std::option::Option<bool> {
         &self.disable_mcp_list_tools_pagination
     }
+    /// <p>Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (<code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, or <code>resources/templates/list</code>). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses <code>FAIL_FAST</code>.</p>
+    pub fn listing_failure_mode(mut self, input: crate::types::ListingFailureMode) -> Self {
+        self.listing_failure_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (<code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, or <code>resources/templates/list</code>). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses <code>FAIL_FAST</code>.</p>
+    pub fn set_listing_failure_mode(mut self, input: ::std::option::Option<crate::types::ListingFailureMode>) -> Self {
+        self.listing_failure_mode = input;
+        self
+    }
+    /// <p>Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (<code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, or <code>resources/templates/list</code>). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses <code>FAIL_FAST</code>.</p>
+    pub fn get_listing_failure_mode(&self) -> &::std::option::Option<crate::types::ListingFailureMode> {
+        &self.listing_failure_mode
+    }
     /// Consumes the builder and constructs a [`McpGatewayConfiguration`](crate::types::McpGatewayConfiguration).
     pub fn build(self) -> crate::types::McpGatewayConfiguration {
         crate::types::McpGatewayConfiguration {
@@ -175,6 +197,7 @@ impl McpGatewayConfigurationBuilder {
             session_configuration: self.session_configuration,
             streaming_configuration: self.streaming_configuration,
             disable_mcp_list_tools_pagination: self.disable_mcp_list_tools_pagination,
+            listing_failure_mode: self.listing_failure_mode,
         }
     }
 }
@@ -187,6 +210,7 @@ impl ::std::fmt::Debug for McpGatewayConfigurationBuilder {
         formatter.field("session_configuration", &self.session_configuration);
         formatter.field("streaming_configuration", &self.streaming_configuration);
         formatter.field("disable_mcp_list_tools_pagination", &self.disable_mcp_list_tools_pagination);
+        formatter.field("listing_failure_mode", &self.listing_failure_mode);
         formatter.finish()
     }
 }

@@ -12,6 +12,8 @@ pub struct UpdateAssociationInput {
     pub configuration: ::std::option::Option<crate::types::ServiceConfiguration>,
     /// <p>Enabled capabilities for this association.</p>
     pub capabilities: ::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>>,
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub notification_policy: ::std::option::Option<crate::types::NotificationPolicy>,
 }
 impl UpdateAssociationInput {
     /// <p>The unique identifier of the AgentSpace</p>
@@ -32,6 +34,10 @@ impl UpdateAssociationInput {
     ) -> ::std::option::Option<&::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>> {
         self.capabilities.as_ref()
     }
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub fn notification_policy(&self) -> ::std::option::Option<&crate::types::NotificationPolicy> {
+        self.notification_policy.as_ref()
+    }
 }
 impl UpdateAssociationInput {
     /// Creates a new builder-style object to manufacture [`UpdateAssociationInput`](crate::operation::update_association::UpdateAssociationInput).
@@ -48,6 +54,7 @@ pub struct UpdateAssociationInputBuilder {
     pub(crate) association_id: ::std::option::Option<::std::string::String>,
     pub(crate) configuration: ::std::option::Option<crate::types::ServiceConfiguration>,
     pub(crate) capabilities: ::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>>,
+    pub(crate) notification_policy: ::std::option::Option<crate::types::NotificationPolicy>,
 }
 impl UpdateAssociationInputBuilder {
     /// <p>The unique identifier of the AgentSpace</p>
@@ -120,6 +127,20 @@ impl UpdateAssociationInputBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<crate::types::CapabilityType, crate::types::CapabilityConfiguration>> {
         &self.capabilities
     }
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub fn notification_policy(mut self, input: crate::types::NotificationPolicy) -> Self {
+        self.notification_policy = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub fn set_notification_policy(mut self, input: ::std::option::Option<crate::types::NotificationPolicy>) -> Self {
+        self.notification_policy = input;
+        self
+    }
+    /// <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+    pub fn get_notification_policy(&self) -> &::std::option::Option<crate::types::NotificationPolicy> {
+        &self.notification_policy
+    }
     /// Consumes the builder and constructs a [`UpdateAssociationInput`](crate::operation::update_association::UpdateAssociationInput).
     pub fn build(
         self,
@@ -129,6 +150,7 @@ impl UpdateAssociationInputBuilder {
             association_id: self.association_id,
             configuration: self.configuration,
             capabilities: self.capabilities,
+            notification_policy: self.notification_policy,
         })
     }
 }

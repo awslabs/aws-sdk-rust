@@ -636,19 +636,19 @@ impl CreateFleetFluentBuilder {
         self.inner.get_max_user_duration_in_seconds()
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn disconnect_timeout_in_seconds(mut self, input: i32) -> Self {
         self.inner = self.inner.disconnect_timeout_in_seconds(input);
         self
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn set_disconnect_timeout_in_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_disconnect_timeout_in_seconds(input);
         self
     }
     /// <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-    /// <p>Specify a value between 60 and 36000.</p>
+    /// <p>Specify a value between 60 and 432000.</p>
     pub fn get_disconnect_timeout_in_seconds(&self) -> &::std::option::Option<i32> {
         self.inner.get_disconnect_timeout_in_seconds()
     }
@@ -871,6 +871,26 @@ impl CreateFleetFluentBuilder {
     pub fn get_max_sessions_per_instance(&self) -> &::std::option::Option<i32> {
         self.inner.get_max_sessions_per_instance()
     }
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub fn disable_imdsv1(mut self, input: bool) -> Self {
+        self.inner = self.inner.disable_imdsv1(input);
+        self
+    }
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub fn set_disable_imdsv1(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_disable_imdsv1(input);
+        self
+    }
+    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
+    /// <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+    /// </note>
+    pub fn get_disable_imdsv1(&self) -> &::std::option::Option<bool> {
+        self.inner.get_disable_imdsv1()
+    }
     /// <p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>
     pub fn root_volume_config(mut self, input: crate::types::VolumeConfig) -> Self {
         self.inner = self.inner.root_volume_config(input);
@@ -884,25 +904,5 @@ impl CreateFleetFluentBuilder {
     /// <p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>
     pub fn get_root_volume_config(&self) -> &::std::option::Option<crate::types::VolumeConfig> {
         self.inner.get_root_volume_config()
-    }
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub fn disable_imdsv1(mut self, input: bool) -> Self {
-        self.inner = self.inner.disable_imdsv1(input);
-        self
-    }
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub fn set_disable_imdsv1(mut self, input: ::std::option::Option<bool>) -> Self {
-        self.inner = self.inner.set_disable_imdsv1(input);
-        self
-    }
-    /// <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p><note>
-    /// <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-    /// </note>
-    pub fn get_disable_imdsv1(&self) -> &::std::option::Option<bool> {
-        self.inner.get_disable_imdsv1()
     }
 }

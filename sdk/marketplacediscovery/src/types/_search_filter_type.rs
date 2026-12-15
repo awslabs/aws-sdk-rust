@@ -19,6 +19,7 @@
 ///     SearchFilterType::MaxAverageCustomerRating => { /* ... */ },
 ///     SearchFilterType::MinAverageCustomerRating => { /* ... */ },
 ///     SearchFilterType::NumberOfProducts => { /* ... */ },
+///     SearchFilterType::PaymentProtocol => { /* ... */ },
 ///     SearchFilterType::PricingModel => { /* ... */ },
 ///     SearchFilterType::PricingUnit => { /* ... */ },
 ///     SearchFilterType::ProductId => { /* ... */ },
@@ -70,6 +71,8 @@ pub enum SearchFilterType {
     #[allow(missing_docs)] // documentation missing in model
     NumberOfProducts,
     #[allow(missing_docs)] // documentation missing in model
+    PaymentProtocol,
+    #[allow(missing_docs)] // documentation missing in model
     PricingModel,
     #[allow(missing_docs)] // documentation missing in model
     PricingUnit,
@@ -99,6 +102,7 @@ impl ::std::convert::From<&str> for SearchFilterType {
             "MAX_AVERAGE_CUSTOMER_RATING" => SearchFilterType::MaxAverageCustomerRating,
             "MIN_AVERAGE_CUSTOMER_RATING" => SearchFilterType::MinAverageCustomerRating,
             "NUMBER_OF_PRODUCTS" => SearchFilterType::NumberOfProducts,
+            "PAYMENT_PROTOCOL" => SearchFilterType::PaymentProtocol,
             "PRICING_MODEL" => SearchFilterType::PricingModel,
             "PRICING_UNIT" => SearchFilterType::PricingUnit,
             "PRODUCT_ID" => SearchFilterType::ProductId,
@@ -129,6 +133,7 @@ impl SearchFilterType {
             SearchFilterType::MaxAverageCustomerRating => "MAX_AVERAGE_CUSTOMER_RATING",
             SearchFilterType::MinAverageCustomerRating => "MIN_AVERAGE_CUSTOMER_RATING",
             SearchFilterType::NumberOfProducts => "NUMBER_OF_PRODUCTS",
+            SearchFilterType::PaymentProtocol => "PAYMENT_PROTOCOL",
             SearchFilterType::PricingModel => "PRICING_MODEL",
             SearchFilterType::PricingUnit => "PRICING_UNIT",
             SearchFilterType::ProductId => "PRODUCT_ID",
@@ -150,6 +155,7 @@ impl SearchFilterType {
             "MAX_AVERAGE_CUSTOMER_RATING",
             "MIN_AVERAGE_CUSTOMER_RATING",
             "NUMBER_OF_PRODUCTS",
+            "PAYMENT_PROTOCOL",
             "PRICING_MODEL",
             "PRICING_UNIT",
             "PRODUCT_ID",
@@ -188,6 +194,7 @@ impl ::std::fmt::Display for SearchFilterType {
             SearchFilterType::MaxAverageCustomerRating => write!(f, "MAX_AVERAGE_CUSTOMER_RATING"),
             SearchFilterType::MinAverageCustomerRating => write!(f, "MIN_AVERAGE_CUSTOMER_RATING"),
             SearchFilterType::NumberOfProducts => write!(f, "NUMBER_OF_PRODUCTS"),
+            SearchFilterType::PaymentProtocol => write!(f, "PAYMENT_PROTOCOL"),
             SearchFilterType::PricingModel => write!(f, "PRICING_MODEL"),
             SearchFilterType::PricingUnit => write!(f, "PRICING_UNIT"),
             SearchFilterType::ProductId => write!(f, "PRODUCT_ID"),

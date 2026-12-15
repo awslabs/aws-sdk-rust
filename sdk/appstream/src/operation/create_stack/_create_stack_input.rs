@@ -39,6 +39,8 @@ pub struct CreateStackInput {
     pub agent_access_config: ::std::option::Option<crate::types::AgentAccessConfig>,
     /// <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>
     pub storage_connector_authentication: ::std::option::Option<crate::types::StorageConnectorAuthentication>,
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub network_optimizer_configuration: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>,
 }
 impl CreateStackInput {
     /// <p>The name of the stack.</p>
@@ -117,6 +119,10 @@ impl CreateStackInput {
     pub fn storage_connector_authentication(&self) -> ::std::option::Option<&crate::types::StorageConnectorAuthentication> {
         self.storage_connector_authentication.as_ref()
     }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub fn network_optimizer_configuration(&self) -> ::std::option::Option<&crate::types::NetworkOptimizerConfiguration> {
+        self.network_optimizer_configuration.as_ref()
+    }
 }
 impl CreateStackInput {
     /// Creates a new builder-style object to manufacture [`CreateStackInput`](crate::operation::create_stack::CreateStackInput).
@@ -145,6 +151,7 @@ pub struct CreateStackInputBuilder {
     pub(crate) web_authn_redirection: ::std::option::Option<crate::types::WebAuthnRedirection>,
     pub(crate) agent_access_config: ::std::option::Option<crate::types::AgentAccessConfig>,
     pub(crate) storage_connector_authentication: ::std::option::Option<crate::types::StorageConnectorAuthentication>,
+    pub(crate) network_optimizer_configuration: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>,
 }
 impl CreateStackInputBuilder {
     /// <p>The name of the stack.</p>
@@ -414,6 +421,20 @@ impl CreateStackInputBuilder {
     pub fn get_storage_connector_authentication(&self) -> &::std::option::Option<crate::types::StorageConnectorAuthentication> {
         &self.storage_connector_authentication
     }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub fn network_optimizer_configuration(mut self, input: crate::types::NetworkOptimizerConfiguration) -> Self {
+        self.network_optimizer_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub fn set_network_optimizer_configuration(mut self, input: ::std::option::Option<crate::types::NetworkOptimizerConfiguration>) -> Self {
+        self.network_optimizer_configuration = input;
+        self
+    }
+    /// <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+    pub fn get_network_optimizer_configuration(&self) -> &::std::option::Option<crate::types::NetworkOptimizerConfiguration> {
+        &self.network_optimizer_configuration
+    }
     /// Consumes the builder and constructs a [`CreateStackInput`](crate::operation::create_stack::CreateStackInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::create_stack::CreateStackInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::create_stack::CreateStackInput {
@@ -433,6 +454,7 @@ impl CreateStackInputBuilder {
             web_authn_redirection: self.web_authn_redirection,
             agent_access_config: self.agent_access_config,
             storage_connector_authentication: self.storage_connector_authentication,
+            network_optimizer_configuration: self.network_optimizer_configuration,
         })
     }
 }

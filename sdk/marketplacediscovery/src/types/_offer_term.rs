@@ -6,6 +6,8 @@
 pub enum OfferTerm {
     /// <p>Describes a Bring Your Own License (BYOL) pricing term. With this term, you use your existing license for the product.</p>
     ByolPricingTerm(crate::types::ByolPricingTerm),
+    /// <p>Describes a commitment term that provides the total pre-tax amount that the buyer commits to spend over the duration of the agreement.</p>
+    CommitmentTerm(crate::types::CommitmentTerm),
     /// <p>Describes a configurable upfront pricing term with selectable rate cards. You choose from predefined pricing configurations.</p>
     ConfigurableUpfrontPricingTerm(crate::types::ConfigurableUpfrontPricingTerm),
     /// <p>Describes a fixed upfront pricing term with a pre-paid amount and granted entitlements.</p>
@@ -53,6 +55,19 @@ impl OfferTerm {
     /// Returns true if this is a [`ByolPricingTerm`](crate::types::OfferTerm::ByolPricingTerm).
     pub fn is_byol_pricing_term(&self) -> bool {
         self.as_byol_pricing_term().is_ok()
+    }
+    /// Tries to convert the enum instance into [`CommitmentTerm`](crate::types::OfferTerm::CommitmentTerm), extracting the inner [`CommitmentTerm`](crate::types::CommitmentTerm).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_commitment_term(&self) -> ::std::result::Result<&crate::types::CommitmentTerm, &Self> {
+        if let OfferTerm::CommitmentTerm(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`CommitmentTerm`](crate::types::OfferTerm::CommitmentTerm).
+    pub fn is_commitment_term(&self) -> bool {
+        self.as_commitment_term().is_ok()
     }
     /// Tries to convert the enum instance into [`ConfigurableUpfrontPricingTerm`](crate::types::OfferTerm::ConfigurableUpfrontPricingTerm), extracting the inner [`ConfigurableUpfrontPricingTerm`](crate::types::ConfigurableUpfrontPricingTerm).
     /// Returns `Err(&Self)` if it can't be converted.

@@ -2113,6 +2113,10 @@ pub(crate) mod shape_update_security_hub_configuration_input_input;
 
 pub(crate) mod shape_update_security_hub_configuration_output_output;
 
+pub(crate) mod shape_update_security_hub_v2_input_input;
+
+pub(crate) mod shape_update_security_hub_v2_output_output;
+
 pub(crate) mod shape_update_standards_control_input_input;
 
 pub(crate) mod shape_update_standards_control_output_output;

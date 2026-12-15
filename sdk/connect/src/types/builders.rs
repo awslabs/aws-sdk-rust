@@ -165,6 +165,8 @@ pub use crate::types::_sign_in_config::SignInConfigBuilder;
 
 pub use crate::types::_agent_config::AgentConfigBuilder;
 
+pub use crate::types::_channels_config::ChannelsConfigBuilder;
+
 pub use crate::types::_real_time_contact_analysis_segments_filter::RealTimeContactAnalysisSegmentsFilterBuilder;
 
 pub use crate::types::_agent_status_search_filter::AgentStatusSearchFilterBuilder;
@@ -904,6 +906,8 @@ pub use crate::types::_metric_interval::MetricIntervalBuilder;
 pub use crate::types::_distribution::DistributionBuilder;
 
 pub use crate::types::_sign_in_distribution::SignInDistributionBuilder;
+
+pub use crate::types::_channels_distribution::ChannelsDistributionBuilder;
 
 pub use crate::types::_evaluation_acknowledgement_summary::EvaluationAcknowledgementSummaryBuilder;
 

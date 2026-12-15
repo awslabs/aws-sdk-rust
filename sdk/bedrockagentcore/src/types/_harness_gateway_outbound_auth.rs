@@ -10,6 +10,7 @@ pub enum HarnessGatewayOutboundAuth {
     None,
     /// <p>OAuth 2.0 authentication via AgentCore Identity.</p>
     /// <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p>
+    /// <p>Scope discovery (<code>enableScopeDiscovery</code>) is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
     Oauth(crate::types::OAuthCredentialProvider),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant

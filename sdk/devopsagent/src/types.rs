@@ -149,6 +149,8 @@ pub use crate::types::_goal_schedule::GoalSchedule;
 
 pub use crate::types::_service_configuration::ServiceConfiguration;
 
+pub use crate::types::_notification_policy::NotificationPolicy;
+
 pub use crate::types::_association::Association;
 
 pub use crate::types::_generic_webhook::GenericWebhook;
@@ -254,6 +256,10 @@ pub use crate::types::_release_management_configuration::ReleaseManagementConfig
 pub use crate::types::_capability_type::CapabilityType;
 
 pub use crate::types::_capability_configuration::CapabilityConfiguration;
+
+pub use crate::types::_notification_delivery_status::NotificationDeliveryStatus;
+
+pub use crate::types::_notification_filter::NotificationFilter;
 
 pub use crate::types::_validation_status::ValidationStatus;
 
@@ -388,6 +394,10 @@ pub use crate::types::_ms_teams_channel::MsTeamsChannel;
 pub use crate::types::_private_network_access::PrivateNetworkAccess;
 
 pub use crate::types::_trigger_filter_group::TriggerFilterGroup;
+
+pub use crate::types::_notification_filter_priority::NotificationFilterPriority;
+
+pub use crate::types::_notification_filter_triage_outcome::NotificationFilterTriageOutcome;
 
 pub use crate::types::_daily_recurrence::DailyRecurrence;
 
@@ -598,6 +608,16 @@ mod _new_relic_region;
 mod _new_relic_service_authorization_config;
 
 mod _new_relic_service_details;
+
+mod _notification_delivery_status;
+
+mod _notification_filter;
+
+mod _notification_filter_priority;
+
+mod _notification_filter_triage_outcome;
+
+mod _notification_policy;
 
 mod _o_auth_additional_step_details;
 

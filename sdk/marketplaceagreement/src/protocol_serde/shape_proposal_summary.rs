@@ -25,6 +25,9 @@ pub(crate) fn de_proposal_summary(
             "offerSetId" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_offer_set_id(Some(decoder.string()?))))?
             }
+            "principalOfferId" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_principal_offer_id(Some(decoder.string()?)))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

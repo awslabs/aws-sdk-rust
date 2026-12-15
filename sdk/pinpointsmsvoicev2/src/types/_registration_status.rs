@@ -12,6 +12,7 @@
 /// ```text
 /// # let registrationstatus = unimplemented!();
 /// match registrationstatus {
+///     RegistrationStatus::Archived => { /* ... */ },
 ///     RegistrationStatus::AwsReviewing => { /* ... */ },
 ///     RegistrationStatus::Closed => { /* ... */ },
 ///     RegistrationStatus::Complete => { /* ... */ },
@@ -51,6 +52,8 @@
 )]
 pub enum RegistrationStatus {
     #[allow(missing_docs)] // documentation missing in model
+    Archived,
+    #[allow(missing_docs)] // documentation missing in model
     AwsReviewing,
     #[allow(missing_docs)] // documentation missing in model
     Closed,
@@ -77,6 +80,7 @@ pub enum RegistrationStatus {
 impl ::std::convert::From<&str> for RegistrationStatus {
     fn from(s: &str) -> Self {
         match s {
+            "ARCHIVED" => RegistrationStatus::Archived,
             "AWS_REVIEWING" => RegistrationStatus::AwsReviewing,
             "CLOSED" => RegistrationStatus::Closed,
             "COMPLETE" => RegistrationStatus::Complete,
@@ -102,6 +106,7 @@ impl RegistrationStatus {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            RegistrationStatus::Archived => "ARCHIVED",
             RegistrationStatus::AwsReviewing => "AWS_REVIEWING",
             RegistrationStatus::Closed => "CLOSED",
             RegistrationStatus::Complete => "COMPLETE",
@@ -118,6 +123,7 @@ impl RegistrationStatus {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "ARCHIVED",
             "AWS_REVIEWING",
             "CLOSED",
             "COMPLETE",
@@ -151,6 +157,7 @@ impl RegistrationStatus {
 impl ::std::fmt::Display for RegistrationStatus {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            RegistrationStatus::Archived => write!(f, "ARCHIVED"),
             RegistrationStatus::AwsReviewing => write!(f, "AWS_REVIEWING"),
             RegistrationStatus::Closed => write!(f, "CLOSED"),
             RegistrationStatus::Complete => write!(f, "COMPLETE"),

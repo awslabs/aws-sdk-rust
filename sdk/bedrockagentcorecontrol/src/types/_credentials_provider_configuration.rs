@@ -4,15 +4,15 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum CredentialsProviderConfiguration {
-    /// <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+    /// <p>The credential provider configuration for an Amazon Pay payment connector.</p>
     AmazonPay(crate::types::PaymentCredentialProviderConfiguration),
     /// <p>The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector.</p>
     AwsBilling(crate::types::AwsBillingConnectorConfiguration),
     /// <p>The credential provider configuration for a Coinbase CDP payment connector.</p>
     CoinbaseCdp(crate::types::PaymentCredentialProviderConfiguration),
-    /// <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+    /// <p>The credential provider configuration for a PayPal payment connector.</p>
     PayPal(crate::types::PaymentCredentialProviderConfiguration),
-    /// <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+    /// <p>The credential provider configuration for a Stripe payment connector.</p>
     Stripe(crate::types::PaymentCredentialProviderConfiguration),
     /// <p>The credential provider configuration for a Stripe Privy payment connector.</p>
     StripePrivy(crate::types::PaymentCredentialProviderConfiguration),

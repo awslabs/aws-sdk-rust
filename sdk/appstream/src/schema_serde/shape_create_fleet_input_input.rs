@@ -243,16 +243,6 @@ static CREATEFLEETINPUT_MEMBER_MAX_SESSIONS_PER_INSTANCE: ::aws_smithy_schema::S
     "MaxSessionsPerInstance",
     21,
 );
-static CREATEFLEETINPUT_MEMBER_ROOT_VOLUME_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.appstream.synthetic#CreateFleetInput$RootVolumeConfig",
-        "com.amazonaws.appstream.synthetic",
-        "CreateFleetInput",
-    ),
-    ::aws_smithy_schema::ShapeType::Structure,
-    "RootVolumeConfig",
-    22,
-);
 static CREATEFLEETINPUT_MEMBER_DISABLE_IMDSV1: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.appstream.synthetic#CreateFleetInput$DisableIMDSV1",
@@ -261,6 +251,16 @@ static CREATEFLEETINPUT_MEMBER_DISABLE_IMDSV1: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Boolean,
     "DisableIMDSV1",
+    22,
+);
+static CREATEFLEETINPUT_MEMBER_ROOT_VOLUME_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.appstream.synthetic#CreateFleetInput$RootVolumeConfig",
+        "com.amazonaws.appstream.synthetic",
+        "CreateFleetInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "RootVolumeConfig",
     23,
 );
 static CREATEFLEETINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -293,8 +293,8 @@ static CREATEFLEETINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &CREATEFLEETINPUT_MEMBER_USB_DEVICE_FILTER_STRINGS,
         &CREATEFLEETINPUT_MEMBER_SESSION_SCRIPT_S3_LOCATION,
         &CREATEFLEETINPUT_MEMBER_MAX_SESSIONS_PER_INSTANCE,
-        &CREATEFLEETINPUT_MEMBER_ROOT_VOLUME_CONFIG,
         &CREATEFLEETINPUT_MEMBER_DISABLE_IMDSV1,
+        &CREATEFLEETINPUT_MEMBER_ROOT_VOLUME_CONFIG,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -396,11 +396,11 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         if let Some(ref val) = self.max_sessions_per_instance {
             ser.write_integer(&CREATEFLEETINPUT_MEMBER_MAX_SESSIONS_PER_INSTANCE, *val)?;
         }
-        if let Some(ref val) = self.root_volume_config {
-            ser.write_struct(&CREATEFLEETINPUT_MEMBER_ROOT_VOLUME_CONFIG, val)?;
-        }
         if let Some(ref val) = self.disable_imdsv1 {
             ser.write_boolean(&CREATEFLEETINPUT_MEMBER_DISABLE_IMDSV1, *val)?;
+        }
+        if let Some(ref val) = self.root_volume_config {
+            ser.write_struct(&CREATEFLEETINPUT_MEMBER_ROOT_VOLUME_CONFIG, val)?;
         }
         Ok(())
     }
@@ -577,14 +577,14 @@ impl crate::operation::create_fleet::builders::CreateFleetInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.root_volume_config = Some(crate::types::VolumeConfig::deserialize(deser)?);
+                        self.disable_imdsv1 = Some(deser.read_boolean(member)?);
                     }
                 }
                 Some(23) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.disable_imdsv1 = Some(deser.read_boolean(member)?);
+                        self.root_volume_config = Some(crate::types::VolumeConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

@@ -128,4 +128,42 @@ impl EnableSecurityHubV2FluentBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.inner.get_tags()
     }
+    /// <p>The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>If you omit this parameter, the default is <code>SECURITYHUB_ESSENTIALS</code>.</p>
+    /// <p>If Security Hub is already enabled with a different plan, the request fails with a <code>ConflictException</code>. To change the plan of an enabled account, use <code>UpdateSecurityHubV2</code>. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it.</p>
+    pub fn security_hub_plan(mut self, input: crate::types::SecurityHubPlan) -> Self {
+        self.inner = self.inner.security_hub_plan(input);
+        self
+    }
+    /// <p>The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>If you omit this parameter, the default is <code>SECURITYHUB_ESSENTIALS</code>.</p>
+    /// <p>If Security Hub is already enabled with a different plan, the request fails with a <code>ConflictException</code>. To change the plan of an enabled account, use <code>UpdateSecurityHubV2</code>. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it.</p>
+    pub fn set_security_hub_plan(mut self, input: ::std::option::Option<crate::types::SecurityHubPlan>) -> Self {
+        self.inner = self.inner.set_security_hub_plan(input);
+        self
+    }
+    /// <p>The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECURITYHUB</code> - The standard Security Hub plan.</p></li>
+    /// <li>
+    /// <p><code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p></li>
+    /// </ul>
+    /// <p>If you omit this parameter, the default is <code>SECURITYHUB_ESSENTIALS</code>.</p>
+    /// <p>If Security Hub is already enabled with a different plan, the request fails with a <code>ConflictException</code>. To change the plan of an enabled account, use <code>UpdateSecurityHubV2</code>. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it.</p>
+    pub fn get_security_hub_plan(&self) -> &::std::option::Option<crate::types::SecurityHubPlan> {
+        self.inner.get_security_hub_plan()
+    }
 }

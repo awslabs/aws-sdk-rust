@@ -381,6 +381,8 @@ pub(crate) mod shape_list_tags_for_resource_output_output;
 
 pub(crate) mod shape_network_access_configuration;
 
+pub(crate) mod shape_network_optimizer_configuration;
+
 pub(crate) mod shape_operation_not_permitted_exception;
 
 pub(crate) mod shape_request_limit_exceeded_exception;
