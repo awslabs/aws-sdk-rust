@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AiRecommendationPerformanceTarget {
-    /// <p>An array of performance constraints that define the optimization objectives.</p>
+    /// <p>An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a <code>Target</code> they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your capacity reservations. With <code>AdapterSource</code>, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     pub constraints: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationConstraint>>,
 }
 impl AiRecommendationPerformanceTarget {
-    /// <p>An array of performance constraints that define the optimization objectives.</p>
+    /// <p>An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a <code>Target</code> they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your capacity reservations. With <code>AdapterSource</code>, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.constraints.is_none()`.
     pub fn constraints(&self) -> &[crate::types::AiRecommendationConstraint] {
@@ -33,19 +33,19 @@ impl AiRecommendationPerformanceTargetBuilder {
     ///
     /// To override the contents of this collection use [`set_constraints`](Self::set_constraints).
     ///
-    /// <p>An array of performance constraints that define the optimization objectives.</p>
+    /// <p>An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a <code>Target</code> they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your capacity reservations. With <code>AdapterSource</code>, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     pub fn constraints(mut self, input: crate::types::AiRecommendationConstraint) -> Self {
         let mut v = self.constraints.unwrap_or_default();
         v.push(input);
         self.constraints = ::std::option::Option::Some(v);
         self
     }
-    /// <p>An array of performance constraints that define the optimization objectives.</p>
+    /// <p>An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a <code>Target</code> they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your capacity reservations. With <code>AdapterSource</code>, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     pub fn set_constraints(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationConstraint>>) -> Self {
         self.constraints = input;
         self
     }
-    /// <p>An array of performance constraints that define the optimization objectives.</p>
+    /// <p>An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a <code>Target</code> they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your capacity reservations. With <code>AdapterSource</code>, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     pub fn get_constraints(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationConstraint>> {
         &self.constraints
     }

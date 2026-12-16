@@ -12,6 +12,7 @@ pub struct GeneratePinDataInput {
     /// <p>The length of PIN under generation.</p>
     pub pin_data_length: ::std::option::Option<i32>,
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
     pub primary_account_number: ::std::option::Option<::std::string::String>,
     /// <p>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports <code>ISO_Format_0</code>, <code>ISO_Format_3</code> and <code>ISO_Format_4</code>.</p>
     /// <p>The <code>ISO_Format_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
@@ -39,6 +40,7 @@ impl GeneratePinDataInput {
         self.pin_data_length
     }
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
     pub fn primary_account_number(&self) -> ::std::option::Option<&str> {
         self.primary_account_number.as_deref()
     }
@@ -147,16 +149,19 @@ impl GeneratePinDataInputBuilder {
         &self.pin_data_length
     }
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
     pub fn primary_account_number(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.primary_account_number = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
     pub fn set_primary_account_number(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.primary_account_number = input;
         self
     }
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
     pub fn get_primary_account_number(&self) -> &::std::option::Option<::std::string::String> {
         &self.primary_account_number
     }

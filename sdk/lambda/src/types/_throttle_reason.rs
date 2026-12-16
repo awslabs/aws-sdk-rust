@@ -14,6 +14,7 @@
 /// match throttlereason {
 ///     ThrottleReason::CallerRateLimitExceeded => { /* ... */ },
 ///     ThrottleReason::ConcurrentInvocationLimitExceeded => { /* ... */ },
+///     ThrottleReason::ConcurrentJobLimitExceeded => { /* ... */ },
 ///     ThrottleReason::ConcurrentSnapshotCreateLimitExceeded => { /* ... */ },
 ///     ThrottleReason::FunctionInvocationRateLimitExceeded => { /* ... */ },
 ///     ThrottleReason::ReservedFunctionConcurrentInvocationLimitExceeded => { /* ... */ },
@@ -51,6 +52,8 @@ pub enum ThrottleReason {
     #[allow(missing_docs)] // documentation missing in model
     ConcurrentInvocationLimitExceeded,
     #[allow(missing_docs)] // documentation missing in model
+    ConcurrentJobLimitExceeded,
+    #[allow(missing_docs)] // documentation missing in model
     ConcurrentSnapshotCreateLimitExceeded,
     #[allow(missing_docs)] // documentation missing in model
     FunctionInvocationRateLimitExceeded,
@@ -67,6 +70,7 @@ impl ::std::convert::From<&str> for ThrottleReason {
         match s {
             "CallerRateLimitExceeded" => ThrottleReason::CallerRateLimitExceeded,
             "ConcurrentInvocationLimitExceeded" => ThrottleReason::ConcurrentInvocationLimitExceeded,
+            "ConcurrentJobLimitExceeded" => ThrottleReason::ConcurrentJobLimitExceeded,
             "ConcurrentSnapshotCreateLimitExceeded" => ThrottleReason::ConcurrentSnapshotCreateLimitExceeded,
             "FunctionInvocationRateLimitExceeded" => ThrottleReason::FunctionInvocationRateLimitExceeded,
             "ReservedFunctionConcurrentInvocationLimitExceeded" => ThrottleReason::ReservedFunctionConcurrentInvocationLimitExceeded,
@@ -88,6 +92,7 @@ impl ThrottleReason {
         match self {
             ThrottleReason::CallerRateLimitExceeded => "CallerRateLimitExceeded",
             ThrottleReason::ConcurrentInvocationLimitExceeded => "ConcurrentInvocationLimitExceeded",
+            ThrottleReason::ConcurrentJobLimitExceeded => "ConcurrentJobLimitExceeded",
             ThrottleReason::ConcurrentSnapshotCreateLimitExceeded => "ConcurrentSnapshotCreateLimitExceeded",
             ThrottleReason::FunctionInvocationRateLimitExceeded => "FunctionInvocationRateLimitExceeded",
             ThrottleReason::ReservedFunctionConcurrentInvocationLimitExceeded => "ReservedFunctionConcurrentInvocationLimitExceeded",
@@ -100,6 +105,7 @@ impl ThrottleReason {
         &[
             "CallerRateLimitExceeded",
             "ConcurrentInvocationLimitExceeded",
+            "ConcurrentJobLimitExceeded",
             "ConcurrentSnapshotCreateLimitExceeded",
             "FunctionInvocationRateLimitExceeded",
             "ReservedFunctionConcurrentInvocationLimitExceeded",
@@ -129,6 +135,7 @@ impl ::std::fmt::Display for ThrottleReason {
         match self {
             ThrottleReason::CallerRateLimitExceeded => write!(f, "CallerRateLimitExceeded"),
             ThrottleReason::ConcurrentInvocationLimitExceeded => write!(f, "ConcurrentInvocationLimitExceeded"),
+            ThrottleReason::ConcurrentJobLimitExceeded => write!(f, "ConcurrentJobLimitExceeded"),
             ThrottleReason::ConcurrentSnapshotCreateLimitExceeded => write!(f, "ConcurrentSnapshotCreateLimitExceeded"),
             ThrottleReason::FunctionInvocationRateLimitExceeded => write!(f, "FunctionInvocationRateLimitExceeded"),
             ThrottleReason::ReservedFunctionConcurrentInvocationLimitExceeded => write!(f, "ReservedFunctionConcurrentInvocationLimitExceeded"),

@@ -27,6 +27,8 @@ pub use crate::types::error::_kms_not_found_exception::KmsNotFoundExceptionBuild
 
 pub use crate::types::error::_capacity_provider_limit_exceeded_exception::CapacityProviderLimitExceededExceptionBuilder;
 
+pub use crate::types::error::_service_quota_exceeded_exception::ServiceQuotaExceededExceptionBuilder;
+
 pub use crate::types::error::_resource_in_use_exception::ResourceInUseExceptionBuilder;
 
 pub use crate::types::error::_code_signing_config_not_found_exception::CodeSigningConfigNotFoundExceptionBuilder;
@@ -96,8 +98,6 @@ pub use crate::types::error::_s3_files_mount_failure_exception::S3FilesMountFail
 pub use crate::types::error::_s3_files_mount_timeout_exception::S3FilesMountTimeoutExceptionBuilder;
 
 pub use crate::types::error::_serialized_request_entity_too_large_exception::SerializedRequestEntityTooLargeExceptionBuilder;
-
-pub use crate::types::error::_service_quota_exceeded_exception::ServiceQuotaExceededExceptionBuilder;
 
 pub use crate::types::error::_snap_start_exception::SnapStartExceptionBuilder;
 

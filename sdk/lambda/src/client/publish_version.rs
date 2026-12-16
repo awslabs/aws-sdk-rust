@@ -50,7 +50,7 @@ impl super::Client {
     ///   - [`config_sha256(Option<String>)`](crate::operation::publish_version::PublishVersionOutput::config_sha256): <p>The SHA256 hash of the function configuration.</p>
     ///   - [`durable_config(Option<DurableConfig>)`](crate::operation::publish_version::PublishVersionOutput::durable_config): <p>The function's durable execution configuration settings, if the function is configured for durability.</p>
     ///   - [`runtime_config(Option<FunctionRuntimeConfig>)`](crate::operation::publish_version::PublishVersionOutput::runtime_config): <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
-    ///   - [`accelerator_config(Option<AcceleratorConfig>)`](crate::operation::publish_version::PublishVersionOutput::accelerator_config): <p>The accelerator resource settings for a Lambda execution environment.</p>
+    ///   - [`accelerator_config(Option<AcceleratorConfig>)`](crate::operation::publish_version::PublishVersionOutput::accelerator_config): <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     /// - On failure, responds with [`SdkError<PublishVersionError>`](crate::operation::publish_version::PublishVersionError)
     pub fn publish_version(&self) -> crate::operation::publish_version::builders::PublishVersionFluentBuilder {
         crate::operation::publish_version::builders::PublishVersionFluentBuilder::new(self.handle.clone())

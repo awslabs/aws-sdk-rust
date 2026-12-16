@@ -61,6 +61,17 @@ static UPDATECONTACTINPUT_MEMBER_ATTRIBUTES_DATA: ::aws_smithy_schema::Schema<'s
     ::aws_smithy_schema::ShapeType::String,
     "AttributesData",
     4,
+)
+.with_sensitive();
+static UPDATECONTACTINPUT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#UpdateContactInput$DefaultSubscriptionStatus",
+        "com.amazonaws.sesv2.synthetic",
+        "UpdateContactInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "DefaultSubscriptionStatus",
+    5,
 );
 static UPDATECONTACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -75,6 +86,7 @@ static UPDATECONTACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &UPDATECONTACTINPUT_MEMBER_TOPIC_PREFERENCES,
         &UPDATECONTACTINPUT_MEMBER_UNSUBSCRIBE_ALL,
         &UPDATECONTACTINPUT_MEMBER_ATTRIBUTES_DATA,
+        &UPDATECONTACTINPUT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -120,6 +132,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.attributes_data {
             ser.write_string(&UPDATECONTACTINPUT_MEMBER_ATTRIBUTES_DATA, val)?;
+        }
+        if let Some(ref val) = self.default_subscription_status {
+            ser.write_string(&UPDATECONTACTINPUT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS, val.as_str())?;
         }
         Ok(())
     }
@@ -178,6 +193,14 @@ impl crate::operation::update_contact::builders::UpdateContactInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.attributes_data = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.default_subscription_status =
+                            Some(crate::types::DefaultContactSubscriptionStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

@@ -799,6 +799,8 @@ pub use crate::types::_hostname_type::HostnameType;
 
 pub use crate::types::_public_ip_dns_option::PublicIpDnsOption;
 
+pub use crate::types::_max_rules_update::MaxRulesUpdate;
+
 pub use crate::types::_create_volume_permission_modifications::CreateVolumePermissionModifications;
 
 pub use crate::types::_target_storage_tier::TargetStorageTier;
@@ -900,6 +902,8 @@ pub use crate::types::_spot_instance_type::SpotInstanceType;
 pub use crate::types::_reset_fpga_image_attribute_name::ResetFpgaImageAttributeName;
 
 pub use crate::types::_reset_image_attribute_name::ResetImageAttributeName;
+
+pub use crate::types::_security_group_attribute_name::SecurityGroupAttributeName;
 
 pub use crate::types::_run_instances_monitoring_enabled::RunInstancesMonitoringEnabled;
 
@@ -1934,6 +1938,8 @@ pub use crate::types::_remove_ipam_organizational_unit_exclusion::RemoveIpamOrga
 pub use crate::types::_remove_prefix_list_entry::RemovePrefixListEntry;
 
 pub use crate::types::_reserved_instances_configuration::ReservedInstancesConfiguration;
+
+pub use crate::types::_max_rules_update_status_code::MaxRulesUpdateStatusCode;
 
 pub use crate::types::_security_group_rule_update::SecurityGroupRuleUpdate;
 
@@ -4911,6 +4917,10 @@ mod _managed_resource_visibility_settings;
 
 mod _market_type;
 
+mod _max_rules_update;
+
+mod _max_rules_update_status_code;
+
 mod _media_accelerator_info;
 
 mod _media_device_info;
@@ -5576,6 +5586,8 @@ mod _secondary_subnet_state;
 mod _secure_blob_attribute_value;
 
 mod _security_group;
+
+mod _security_group_attribute_name;
 
 mod _security_group_for_vpc;
 

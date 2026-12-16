@@ -21,6 +21,8 @@ pub use crate::types::error::_message_rejected::MessageRejectedBuilder;
 
 pub use crate::types::error::_sending_paused_exception::SendingPausedExceptionBuilder;
 
+pub use crate::types::error::_dns_setup_not_supported_exception::DnsSetupNotSupportedExceptionBuilder;
+
 pub use crate::types::error::_invalid_next_token_exception::InvalidNextTokenExceptionBuilder;
 
 pub use crate::types::error::_conflict_exception::ConflictExceptionBuilder;

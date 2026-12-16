@@ -6,6 +6,8 @@
 pub enum PinVerificationAttributes {
     /// <p>Parameters that are required to generate or verify Ibm3624 PIN.</p>
     Ibm3624Pin(crate::types::Ibm3624PinVerification),
+    /// <p>Parameters that are required to verify a PIN by comparing two encrypted PIN blocks. To use this method, you must also specify a <code>PrimaryAccountNumber</code> of 12 to 19 digits.</p>
+    StoredPinBlock(crate::types::StoredPinBlockVerification),
     /// <p>Parameters that are required to generate or verify Visa PIN.</p>
     VisaPin(crate::types::VisaPinVerification),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
@@ -31,6 +33,19 @@ impl PinVerificationAttributes {
     /// Returns true if this is a [`Ibm3624Pin`](crate::types::PinVerificationAttributes::Ibm3624Pin).
     pub fn is_ibm3624_pin(&self) -> bool {
         self.as_ibm3624_pin().is_ok()
+    }
+    /// Tries to convert the enum instance into [`StoredPinBlock`](crate::types::PinVerificationAttributes::StoredPinBlock), extracting the inner [`StoredPinBlockVerification`](crate::types::StoredPinBlockVerification).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_stored_pin_block(&self) -> ::std::result::Result<&crate::types::StoredPinBlockVerification, &Self> {
+        if let PinVerificationAttributes::StoredPinBlock(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`StoredPinBlock`](crate::types::PinVerificationAttributes::StoredPinBlock).
+    pub fn is_stored_pin_block(&self) -> bool {
+        self.as_stored_pin_block().is_ok()
     }
     /// Tries to convert the enum instance into [`VisaPin`](crate::types::PinVerificationAttributes::VisaPin), extracting the inner [`VisaPinVerification`](crate::types::VisaPinVerification).
     /// Returns `Err(&Self)` if it can't be converted.

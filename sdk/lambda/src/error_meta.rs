@@ -352,6 +352,43 @@ impl From<crate::operation::add_permission::AddPermissionError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError> for Error {
+    fn from(err: crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError) -> Self {
+        match err {
+            crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError::InvalidParameterValueException(inner) => {
+                Error::InvalidParameterValueException(inner)
+            }
+            crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError::ResourceConflictException(inner) => {
+                Error::ResourceConflictException(inner)
+            }
+            crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::cancel_durable_execution_job::CancelDurableExecutionJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::checkpoint_durable_execution::CheckpointDurableExecutionError, R>>
     for Error
 where
@@ -1343,6 +1380,40 @@ impl From<crate::operation::get_durable_execution_history::GetDurableExecutionHi
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_durable_execution_job::GetDurableExecutionJobError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_durable_execution_job::GetDurableExecutionJobError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_durable_execution_job::GetDurableExecutionJobError> for Error {
+    fn from(err: crate::operation::get_durable_execution_job::GetDurableExecutionJobError) -> Self {
+        match err {
+            crate::operation::get_durable_execution_job::GetDurableExecutionJobError::InvalidParameterValueException(inner) => {
+                Error::InvalidParameterValueException(inner)
+            }
+            crate::operation::get_durable_execution_job::GetDurableExecutionJobError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_durable_execution_job::GetDurableExecutionJobError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::get_durable_execution_job::GetDurableExecutionJobError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::get_durable_execution_job::GetDurableExecutionJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_durable_execution_state::GetDurableExecutionStateError, R>>
     for Error
 where
@@ -2299,6 +2370,40 @@ impl From<crate::operation::list_code_signing_configs::ListCodeSigningConfigsErr
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError> for Error {
+    fn from(err: crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError) -> Self {
+        match err {
+            crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError::InvalidParameterValueException(inner) => {
+                Error::InvalidParameterValueException(inner)
+            }
+            crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
@@ -2755,6 +2860,9 @@ impl From<crate::operation::pause_durable_execution::PauseDurableExecutionError>
                 Error::ResourceNotFoundException(inner)
             }
             crate::operation::pause_durable_execution::PauseDurableExecutionError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::pause_durable_execution::PauseDurableExecutionError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
             crate::operation::pause_durable_execution::PauseDurableExecutionError::TooManyRequestsException(inner) => {
                 Error::TooManyRequestsException(inner)
             }
@@ -3476,6 +3584,53 @@ impl From<crate::operation::stop_durable_execution::StopDurableExecutionError> f
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::stop_durable_execution::StopDurableExecutionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError> for Error {
+    fn from(err: crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError) -> Self {
+        match err {
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError::InvalidParameterValueException(inner) => {
+                Error::InvalidParameterValueException(inner)
+            }
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError::ResourceConflictException(inner) => {
+                Error::ResourceConflictException(inner)
+            }
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError::ServiceException(inner) => {
+                Error::ServiceException(inner)
+            }
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::stop_durable_executions_by_function::StopDurableExecutionsByFunctionError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

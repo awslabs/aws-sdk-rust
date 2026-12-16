@@ -161,6 +161,8 @@ pub use crate::types::_visa_pin_verification::VisaPinVerification;
 
 pub use crate::types::_ibm3624_pin_verification::Ibm3624PinVerification;
 
+pub use crate::types::_stored_pin_block_verification::StoredPinBlockVerification;
+
 pub use crate::types::_encryption_mode::EncryptionMode;
 
 pub use crate::types::_padding_type::PaddingType;
@@ -352,6 +354,8 @@ mod _session_key_mastercard;
 mod _session_key_union_pay;
 
 mod _session_key_visa;
+
+mod _stored_pin_block_verification;
 
 mod _symmetric_encryption_attributes;
 

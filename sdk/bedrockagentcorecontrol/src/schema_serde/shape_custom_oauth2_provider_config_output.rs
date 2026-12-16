@@ -30,6 +30,16 @@ static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_ON_BEHALF_OF_TOKEN_EXCHANGE_CONFI
         "onBehalfOfTokenExchangeConfig",
         2,
     );
+static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_TOKEN_REFRESH_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagentcorecontrol#CustomOauth2ProviderConfigOutput$tokenRefreshConfig",
+        "com.amazonaws.bedrockagentcorecontrol",
+        "CustomOauth2ProviderConfigOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "tokenRefreshConfig",
+    3,
+);
 static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CLIENT_AUTHENTICATION_METHOD: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +49,7 @@ static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CLIENT_AUTHENTICATION_METHOD: ::a
         ),
         ::aws_smithy_schema::ShapeType::String,
         "clientAuthenticationMethod",
-        3,
+        4,
     );
 static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_ENDPOINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -49,7 +59,7 @@ static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_ENDPOINT: ::aws_smithy_sc
     ),
     ::aws_smithy_schema::ShapeType::Union,
     "privateEndpoint",
-    4,
+    5,
 );
 static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_ENDPOINT_OVERRIDES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -71,7 +81,7 @@ static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_ENDPOINT_OVERRIDES: ::aws
         ),
         ::aws_smithy_schema::ShapeType::List,
         "privateEndpointOverrides",
-        5,
+        6,
     )
     .with_list_member(&CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_ENDPOINT_OVERRIDES_MEMBER);
 static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CERTIFICATE_CONFIGURATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> =
@@ -94,7 +104,7 @@ static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CERTIFICATE_CONFIGURATIONS: ::aws
         ),
         ::aws_smithy_schema::ShapeType::List,
         "certificateConfigurations",
-        6,
+        7,
     )
     .with_list_member(&CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CERTIFICATE_CONFIGURATIONS_MEMBER);
 static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_KEY_JWT_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -105,7 +115,7 @@ static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_KEY_JWT_CONFIG: ::aws_smi
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "privateKeyJwtConfig",
-    7,
+    8,
 );
 static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -118,6 +128,7 @@ static CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'sta
         &CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_OAUTH_DISCOVERY,
         &CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CLIENT_ID,
         &CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG,
+        &CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_TOKEN_REFRESH_CONFIG,
         &CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CLIENT_AUTHENTICATION_METHOD,
         &CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_ENDPOINT,
         &CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_PRIVATE_ENDPOINT_OVERRIDES,
@@ -147,6 +158,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CustomOaut
         }
         if let Some(ref val) = self.on_behalf_of_token_exchange_config {
             ser.write_struct(&CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.token_refresh_config {
+            ser.write_struct(&CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_TOKEN_REFRESH_CONFIG, val)?;
         }
         if let Some(ref val) = self.client_authentication_method {
             ser.write_string(&CUSTOMOAUTH2PROVIDERCONFIGOUTPUT_MEMBER_CLIENT_AUTHENTICATION_METHOD, val.as_str())?;
@@ -221,18 +235,25 @@ impl crate::types::builders::CustomOauth2ProviderConfigOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.client_authentication_method =
-                            Some(crate::types::ClientAuthenticationMethodType::from(deser.read_string(member)?.as_str()));
+                        self.token_refresh_config = Some(crate::types::TokenRefreshConfigType::deserialize(deser)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.private_endpoint = Some(crate::types::PrivateEndpoint::deserialize(deser)?);
+                        self.client_authentication_method =
+                            Some(crate::types::ClientAuthenticationMethodType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.private_endpoint = Some(crate::types::PrivateEndpoint::deserialize(deser)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -246,7 +267,7 @@ impl crate::types::builders::CustomOauth2ProviderConfigOutputBuilder {
                         });
                     }
                 }
-                Some(6) => {
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -260,7 +281,7 @@ impl crate::types::builders::CustomOauth2ProviderConfigOutputBuilder {
                         });
                     }
                 }
-                Some(7) => {
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

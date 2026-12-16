@@ -2995,6 +2995,10 @@ pub(crate) mod shape_modify_route_server;
 
 pub(crate) mod shape_modify_route_server_input;
 
+pub(crate) mod shape_modify_security_group_attribute;
+
+pub(crate) mod shape_modify_security_group_attribute_input;
+
 pub(crate) mod shape_modify_security_group_rules;
 
 pub(crate) mod shape_modify_security_group_rules_input;
@@ -3346,6 +3350,10 @@ pub(crate) mod shape_reset_instance_attribute_input;
 pub(crate) mod shape_reset_network_interface_attribute;
 
 pub(crate) mod shape_reset_network_interface_attribute_input;
+
+pub(crate) mod shape_reset_security_group_attribute;
+
+pub(crate) mod shape_reset_security_group_attribute_input;
 
 pub(crate) mod shape_reset_snapshot_attribute;
 
@@ -4440,6 +4448,8 @@ pub(crate) mod shape_managed_prefix_list;
 pub(crate) mod shape_managed_prefix_list_set;
 
 pub(crate) mod shape_managed_resource_visibility_settings;
+
+pub(crate) mod shape_max_rules_update;
 
 pub(crate) mod shape_memory_gib_per_v_cpu_request;
 

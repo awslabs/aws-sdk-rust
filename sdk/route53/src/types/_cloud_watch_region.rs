@@ -46,6 +46,7 @@
 ///     CloudWatchRegion::MeSouth1 => { /* ... */ },
 ///     CloudWatchRegion::MxCentral1 => { /* ... */ },
 ///     CloudWatchRegion::SaEast1 => { /* ... */ },
+///     CloudWatchRegion::SaWest1 => { /* ... */ },
 ///     CloudWatchRegion::UsEast1 => { /* ... */ },
 ///     CloudWatchRegion::UsEast2 => { /* ... */ },
 ///     CloudWatchRegion::UsGovEast1 => { /* ... */ },
@@ -155,6 +156,8 @@ pub enum CloudWatchRegion {
     #[allow(missing_docs)] // documentation missing in model
     SaEast1,
     #[allow(missing_docs)] // documentation missing in model
+    SaWest1,
+    #[allow(missing_docs)] // documentation missing in model
     UsEast1,
     #[allow(missing_docs)] // documentation missing in model
     UsEast2,
@@ -219,6 +222,7 @@ impl ::std::convert::From<&str> for CloudWatchRegion {
             "me-south-1" => CloudWatchRegion::MeSouth1,
             "mx-central-1" => CloudWatchRegion::MxCentral1,
             "sa-east-1" => CloudWatchRegion::SaEast1,
+            "sa-west-1" => CloudWatchRegion::SaWest1,
             "us-east-1" => CloudWatchRegion::UsEast1,
             "us-east-2" => CloudWatchRegion::UsEast2,
             "us-gov-east-1" => CloudWatchRegion::UsGovEast1,
@@ -280,6 +284,7 @@ impl CloudWatchRegion {
             CloudWatchRegion::MeSouth1 => "me-south-1",
             CloudWatchRegion::MxCentral1 => "mx-central-1",
             CloudWatchRegion::SaEast1 => "sa-east-1",
+            CloudWatchRegion::SaWest1 => "sa-west-1",
             CloudWatchRegion::UsEast1 => "us-east-1",
             CloudWatchRegion::UsEast2 => "us-east-2",
             CloudWatchRegion::UsGovEast1 => "us-gov-east-1",
@@ -332,6 +337,7 @@ impl CloudWatchRegion {
             "me-south-1",
             "mx-central-1",
             "sa-east-1",
+            "sa-west-1",
             "us-east-1",
             "us-east-2",
             "us-gov-east-1",
@@ -401,6 +407,7 @@ impl ::std::fmt::Display for CloudWatchRegion {
             CloudWatchRegion::MeSouth1 => write!(f, "me-south-1"),
             CloudWatchRegion::MxCentral1 => write!(f, "mx-central-1"),
             CloudWatchRegion::SaEast1 => write!(f, "sa-east-1"),
+            CloudWatchRegion::SaWest1 => write!(f, "sa-west-1"),
             CloudWatchRegion::UsEast1 => write!(f, "us-east-1"),
             CloudWatchRegion::UsEast2 => write!(f, "us-east-2"),
             CloudWatchRegion::UsGovEast1 => write!(f, "us-gov-east-1"),

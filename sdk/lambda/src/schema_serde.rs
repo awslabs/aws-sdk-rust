@@ -37,6 +37,10 @@ pub(crate) mod shape_callback_timed_out_details;
 
 pub(crate) mod shape_callback_timeout_exception;
 
+pub(crate) mod shape_cancel_durable_execution_job_input_input;
+
+pub(crate) mod shape_cancel_durable_execution_job_output_output;
+
 pub(crate) mod shape_capacity_provider;
 
 pub(crate) mod shape_capacity_provider_config;
@@ -197,6 +201,8 @@ pub(crate) mod shape_durable_config;
 
 pub(crate) mod shape_durable_execution_already_started_exception;
 
+pub(crate) mod shape_durable_execution_job;
+
 pub(crate) mod shape_ec2_access_denied_exception;
 
 pub(crate) mod shape_ec2_throttled_exception;
@@ -310,6 +316,10 @@ pub(crate) mod shape_get_durable_execution_history_input_input;
 pub(crate) mod shape_get_durable_execution_history_output_output;
 
 pub(crate) mod shape_get_durable_execution_input_input;
+
+pub(crate) mod shape_get_durable_execution_job_input_input;
+
+pub(crate) mod shape_get_durable_execution_job_output_output;
 
 pub(crate) mod shape_get_durable_execution_output_output;
 
@@ -464,6 +474,10 @@ pub(crate) mod shape_list_capacity_providers_output_output;
 pub(crate) mod shape_list_code_signing_configs_input_input;
 
 pub(crate) mod shape_list_code_signing_configs_output_output;
+
+pub(crate) mod shape_list_durable_execution_jobs_input_input;
+
+pub(crate) mod shape_list_durable_execution_jobs_output_output;
 
 pub(crate) mod shape_list_durable_executions_by_function_input_input;
 
@@ -682,6 +696,12 @@ pub(crate) mod shape_step_succeeded_details;
 pub(crate) mod shape_stop_durable_execution_input_input;
 
 pub(crate) mod shape_stop_durable_execution_output_output;
+
+pub(crate) mod shape_stop_durable_executions_by_function_details;
+
+pub(crate) mod shape_stop_durable_executions_by_function_input_input;
+
+pub(crate) mod shape_stop_durable_executions_by_function_output_output;
 
 pub(crate) mod shape_subnet_ip_address_limit_reached_exception;
 

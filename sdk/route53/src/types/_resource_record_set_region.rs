@@ -45,6 +45,7 @@
 ///     ResourceRecordSetRegion::MeSouth1 => { /* ... */ },
 ///     ResourceRecordSetRegion::MxCentral1 => { /* ... */ },
 ///     ResourceRecordSetRegion::SaEast1 => { /* ... */ },
+///     ResourceRecordSetRegion::SaWest1 => { /* ... */ },
 ///     ResourceRecordSetRegion::UsEast1 => { /* ... */ },
 ///     ResourceRecordSetRegion::UsEast2 => { /* ... */ },
 ///     ResourceRecordSetRegion::UsGovEast1 => { /* ... */ },
@@ -146,6 +147,8 @@ pub enum ResourceRecordSetRegion {
     #[allow(missing_docs)] // documentation missing in model
     SaEast1,
     #[allow(missing_docs)] // documentation missing in model
+    SaWest1,
+    #[allow(missing_docs)] // documentation missing in model
     UsEast1,
     #[allow(missing_docs)] // documentation missing in model
     UsEast2,
@@ -197,6 +200,7 @@ impl ::std::convert::From<&str> for ResourceRecordSetRegion {
             "me-south-1" => ResourceRecordSetRegion::MeSouth1,
             "mx-central-1" => ResourceRecordSetRegion::MxCentral1,
             "sa-east-1" => ResourceRecordSetRegion::SaEast1,
+            "sa-west-1" => ResourceRecordSetRegion::SaWest1,
             "us-east-1" => ResourceRecordSetRegion::UsEast1,
             "us-east-2" => ResourceRecordSetRegion::UsEast2,
             "us-gov-east-1" => ResourceRecordSetRegion::UsGovEast1,
@@ -251,6 +255,7 @@ impl ResourceRecordSetRegion {
             ResourceRecordSetRegion::MeSouth1 => "me-south-1",
             ResourceRecordSetRegion::MxCentral1 => "mx-central-1",
             ResourceRecordSetRegion::SaEast1 => "sa-east-1",
+            ResourceRecordSetRegion::SaWest1 => "sa-west-1",
             ResourceRecordSetRegion::UsEast1 => "us-east-1",
             ResourceRecordSetRegion::UsEast2 => "us-east-2",
             ResourceRecordSetRegion::UsGovEast1 => "us-gov-east-1",
@@ -296,6 +301,7 @@ impl ResourceRecordSetRegion {
             "me-south-1",
             "mx-central-1",
             "sa-east-1",
+            "sa-west-1",
             "us-east-1",
             "us-east-2",
             "us-gov-east-1",
@@ -358,6 +364,7 @@ impl ::std::fmt::Display for ResourceRecordSetRegion {
             ResourceRecordSetRegion::MeSouth1 => write!(f, "me-south-1"),
             ResourceRecordSetRegion::MxCentral1 => write!(f, "mx-central-1"),
             ResourceRecordSetRegion::SaEast1 => write!(f, "sa-east-1"),
+            ResourceRecordSetRegion::SaWest1 => write!(f, "sa-west-1"),
             ResourceRecordSetRegion::UsEast1 => write!(f, "us-east-1"),
             ResourceRecordSetRegion::UsEast2 => write!(f, "us-east-2"),
             ResourceRecordSetRegion::UsGovEast1 => write!(f, "us-gov-east-1"),

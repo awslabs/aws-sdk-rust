@@ -18,6 +18,8 @@ pub struct AiRecommendationDeploymentConfiguration {
     pub environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>The minimum host (CPU) memory, in MiB, to reserve for each model copy when deploying the recommendation as an Inference Component. This value maps to the Inference Component's <code>ComputeResourceRequirements$MinMemoryRequiredInMb</code> field.</p>
     pub min_cpu_memory_required_in_mb: ::std::option::Option<i32>,
+    /// <p>How to route requests across the deployment's model copies. On a SageMaker AI endpoint, set it as the production variant's <code>RoutingConfig</code> when you create the endpoint configuration. The service recommends <code>LEAST_OUTSTANDING_REQUESTS</code>. <code>ExpectedPerformance</code> is measured on one model copy, and least-outstanding-requests routing keeps the load on each copy even, so each copy runs at about the load measured. With random routing, SageMaker AI's default, some copies get more requests than others, and a deployment of several copies can have a tail latency many times the measured one. Absent on recommendations from jobs that finished before the service returned it.</p>
+    pub routing_config: ::std::option::Option<crate::types::AiRecommendationRoutingConfig>,
 }
 impl AiRecommendationDeploymentConfiguration {
     /// <p>The Amazon S3 data channels for the deployment.</p>
@@ -50,6 +52,10 @@ impl AiRecommendationDeploymentConfiguration {
     pub fn min_cpu_memory_required_in_mb(&self) -> ::std::option::Option<i32> {
         self.min_cpu_memory_required_in_mb
     }
+    /// <p>How to route requests across the deployment's model copies. On a SageMaker AI endpoint, set it as the production variant's <code>RoutingConfig</code> when you create the endpoint configuration. The service recommends <code>LEAST_OUTSTANDING_REQUESTS</code>. <code>ExpectedPerformance</code> is measured on one model copy, and least-outstanding-requests routing keeps the load on each copy even, so each copy runs at about the load measured. With random routing, SageMaker AI's default, some copies get more requests than others, and a deployment of several copies can have a tail latency many times the measured one. Absent on recommendations from jobs that finished before the service returned it.</p>
+    pub fn routing_config(&self) -> ::std::option::Option<&crate::types::AiRecommendationRoutingConfig> {
+        self.routing_config.as_ref()
+    }
 }
 impl AiRecommendationDeploymentConfiguration {
     /// Creates a new builder-style object to manufacture [`AiRecommendationDeploymentConfiguration`](crate::types::AiRecommendationDeploymentConfiguration).
@@ -69,6 +75,7 @@ pub struct AiRecommendationDeploymentConfigurationBuilder {
     pub(crate) copy_count_per_instance: ::std::option::Option<i32>,
     pub(crate) environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) min_cpu_memory_required_in_mb: ::std::option::Option<i32>,
+    pub(crate) routing_config: ::std::option::Option<crate::types::AiRecommendationRoutingConfig>,
 }
 impl AiRecommendationDeploymentConfigurationBuilder {
     /// Appends an item to `s3`.
@@ -188,6 +195,20 @@ impl AiRecommendationDeploymentConfigurationBuilder {
     pub fn get_min_cpu_memory_required_in_mb(&self) -> &::std::option::Option<i32> {
         &self.min_cpu_memory_required_in_mb
     }
+    /// <p>How to route requests across the deployment's model copies. On a SageMaker AI endpoint, set it as the production variant's <code>RoutingConfig</code> when you create the endpoint configuration. The service recommends <code>LEAST_OUTSTANDING_REQUESTS</code>. <code>ExpectedPerformance</code> is measured on one model copy, and least-outstanding-requests routing keeps the load on each copy even, so each copy runs at about the load measured. With random routing, SageMaker AI's default, some copies get more requests than others, and a deployment of several copies can have a tail latency many times the measured one. Absent on recommendations from jobs that finished before the service returned it.</p>
+    pub fn routing_config(mut self, input: crate::types::AiRecommendationRoutingConfig) -> Self {
+        self.routing_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>How to route requests across the deployment's model copies. On a SageMaker AI endpoint, set it as the production variant's <code>RoutingConfig</code> when you create the endpoint configuration. The service recommends <code>LEAST_OUTSTANDING_REQUESTS</code>. <code>ExpectedPerformance</code> is measured on one model copy, and least-outstanding-requests routing keeps the load on each copy even, so each copy runs at about the load measured. With random routing, SageMaker AI's default, some copies get more requests than others, and a deployment of several copies can have a tail latency many times the measured one. Absent on recommendations from jobs that finished before the service returned it.</p>
+    pub fn set_routing_config(mut self, input: ::std::option::Option<crate::types::AiRecommendationRoutingConfig>) -> Self {
+        self.routing_config = input;
+        self
+    }
+    /// <p>How to route requests across the deployment's model copies. On a SageMaker AI endpoint, set it as the production variant's <code>RoutingConfig</code> when you create the endpoint configuration. The service recommends <code>LEAST_OUTSTANDING_REQUESTS</code>. <code>ExpectedPerformance</code> is measured on one model copy, and least-outstanding-requests routing keeps the load on each copy even, so each copy runs at about the load measured. With random routing, SageMaker AI's default, some copies get more requests than others, and a deployment of several copies can have a tail latency many times the measured one. Absent on recommendations from jobs that finished before the service returned it.</p>
+    pub fn get_routing_config(&self) -> &::std::option::Option<crate::types::AiRecommendationRoutingConfig> {
+        &self.routing_config
+    }
     /// Consumes the builder and constructs a [`AiRecommendationDeploymentConfiguration`](crate::types::AiRecommendationDeploymentConfiguration).
     pub fn build(self) -> crate::types::AiRecommendationDeploymentConfiguration {
         crate::types::AiRecommendationDeploymentConfiguration {
@@ -198,6 +219,7 @@ impl AiRecommendationDeploymentConfigurationBuilder {
             copy_count_per_instance: self.copy_count_per_instance,
             environment_variables: self.environment_variables,
             min_cpu_memory_required_in_mb: self.min_cpu_memory_required_in_mb,
+            routing_config: self.routing_config,
         }
     }
 }

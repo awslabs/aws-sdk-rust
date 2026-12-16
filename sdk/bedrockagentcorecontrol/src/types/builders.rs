@@ -135,6 +135,8 @@ pub use crate::types::_validation_exception_field::ValidationExceptionFieldBuild
 
 pub use crate::types::_on_behalf_of_token_exchange_config_type::OnBehalfOfTokenExchangeConfigTypeBuilder;
 
+pub use crate::types::_token_refresh_config_type::TokenRefreshConfigTypeBuilder;
+
 pub use crate::types::_private_key_jwt_config::PrivateKeyJwtConfigBuilder;
 
 pub use crate::types::_agent_runtime_endpoint::AgentRuntimeEndpointBuilder;

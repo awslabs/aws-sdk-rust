@@ -37,6 +37,40 @@ static UPDATECONTACTLISTINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     "Description",
     2,
 );
+static UPDATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactAttributesSchema$key",
+        "com.amazonaws.sesv2",
+        "ContactAttributesSchema",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static UPDATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactAttributesSchema$value",
+        "com.amazonaws.sesv2",
+        "ContactAttributesSchema",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static UPDATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#UpdateContactListInput$AttributesSchema",
+        "com.amazonaws.sesv2.synthetic",
+        "UpdateContactListInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "AttributesSchema",
+    3,
+)
+.with_map_members(
+    &UPDATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_KEY,
+    &UPDATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_VALUE,
+);
 static UPDATECONTACTLISTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#UpdateContactListInput",
@@ -48,6 +82,7 @@ static UPDATECONTACTLISTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &UPDATECONTACTLISTINPUT_MEMBER_CONTACT_LIST_NAME,
         &UPDATECONTACTLISTINPUT_MEMBER_TOPICS,
         &UPDATECONTACTLISTINPUT_MEMBER_DESCRIPTION,
+        &UPDATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -87,6 +122,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.description {
             ser.write_string(&UPDATECONTACTLISTINPUT_MEMBER_DESCRIPTION, val)?;
+        }
+        if let Some(ref val) = self.attributes_schema {
+            ser.write_map(
+                &UPDATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -131,6 +178,23 @@ impl crate::operation::update_contact_list::builders::UpdateContactListInputBuil
                         deser.read_null()?;
                     } else {
                         self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attributes_schema = Some({
+                            let mut container = std::collections::HashMap::new();
+                            deser.read_map(member, &mut |key, deser| {
+                                container.insert(
+                                    key,
+                                    crate::types::ContactAttributeType::from(deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str()),
+                                );
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

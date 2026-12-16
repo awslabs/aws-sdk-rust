@@ -187,6 +187,20 @@ impl CreateSecurityGroupFluentBuilder {
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {
         self.inner.get_tag_specifications()
     }
+    /// <p>The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.</p>
+    pub fn max_rules(mut self, input: i32) -> Self {
+        self.inner = self.inner.max_rules(input);
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.</p>
+    pub fn set_max_rules(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.inner = self.inner.set_max_rules(input);
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.</p>
+    pub fn get_max_rules(&self) -> &::std::option::Option<i32> {
+        self.inner.get_max_rules()
+    }
     /// <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
     pub fn dry_run(mut self, input: bool) -> Self {
         self.inner = self.inner.dry_run(input);

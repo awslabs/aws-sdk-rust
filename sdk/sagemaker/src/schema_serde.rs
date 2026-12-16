@@ -71,6 +71,8 @@ pub(crate) mod shape_ai_model_source_s3;
 
 pub(crate) mod shape_ai_recommendation;
 
+pub(crate) mod shape_ai_recommendation_accelerator_limit;
+
 pub(crate) mod shape_ai_recommendation_adapter_details;
 
 pub(crate) mod shape_ai_recommendation_compute_spec;
@@ -81,6 +83,8 @@ pub(crate) mod shape_ai_recommendation_deployment_configuration;
 
 pub(crate) mod shape_ai_recommendation_deployment_s3_channel;
 
+pub(crate) mod shape_ai_recommendation_estimated_cost;
+
 pub(crate) mod shape_ai_recommendation_inference_specification;
 
 pub(crate) mod shape_ai_recommendation_instance_detail;
@@ -88,6 +92,8 @@ pub(crate) mod shape_ai_recommendation_instance_detail;
 pub(crate) mod shape_ai_recommendation_job_summary;
 
 pub(crate) mod shape_ai_recommendation_model_details;
+
+pub(crate) mod shape_ai_recommendation_node_selector;
 
 pub(crate) mod shape_ai_recommendation_optimization_detail;
 
@@ -98,6 +104,16 @@ pub(crate) mod shape_ai_recommendation_output_result;
 pub(crate) mod shape_ai_recommendation_performance_metric;
 
 pub(crate) mod shape_ai_recommendation_performance_target;
+
+pub(crate) mod shape_ai_recommendation_price_filter;
+
+pub(crate) mod shape_ai_recommendation_price_source;
+
+pub(crate) mod shape_ai_recommendation_resource_limits;
+
+pub(crate) mod shape_ai_recommendation_routing_config;
+
+pub(crate) mod shape_ai_recommendation_target_evaluation;
 
 pub(crate) mod shape_ai_workload_config_summary;
 

@@ -1009,7 +1009,7 @@ mod test {
         );
     }
 
-    /// ACM-ACME in cn-north-1 returns partition error
+    /// ACM-ACME standard endpoint for cn-north-1
     #[test]
     fn test_48() {
         let params = crate::config::endpoint::Params::builder()
@@ -1021,14 +1021,16 @@ mod test {
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let error = endpoint.expect_err("expected error: ACME operations are only available in the aws and aws-us-gov partitions [ACM-ACME in cn-north-1 returns partition error]");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-acme.cn-north-1.api.amazonwebservices.com.cn");
         assert_eq!(
-            format!("{}", error),
-            "ACME operations are only available in the aws and aws-us-gov partitions"
-        )
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-acme.cn-north-1.api.amazonwebservices.com.cn")
+                .build()
+        );
     }
 
-    /// ACM-ACME in cn-northwest-1 returns partition error
+    /// ACM-ACME standard endpoint for cn-northwest-1
     #[test]
     fn test_49() {
         let params = crate::config::endpoint::Params::builder()
@@ -1040,11 +1042,13 @@ mod test {
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let error = endpoint.expect_err("expected error: ACME operations are only available in the aws and aws-us-gov partitions [ACM-ACME in cn-northwest-1 returns partition error]");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn");
         assert_eq!(
-            format!("{}", error),
-            "ACME operations are only available in the aws and aws-us-gov partitions"
-        )
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn")
+                .build()
+        );
     }
 
     /// ACM-ACME with DualStack enabled for us-gov-west-1
@@ -1254,9 +1258,47 @@ mod test {
         );
     }
 
-    /// ACM-INVENTORY FIPS endpoint for us-gov-west-1
+    /// ACM-ACME FIPS in cn-north-1 returns error
     #[test]
     fn test_60() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .service_type("ACM-ACME".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error =
+            endpoint.expect_err("expected error: FIPS endpoints are not available for ACME operations [ACM-ACME FIPS in cn-north-1 returns error]");
+        assert_eq!(format!("{}", error), "FIPS endpoints are not available for ACME operations")
+    }
+
+    /// ACM-ACME with DualStack enabled for cn-north-1
+    #[test]
+    fn test_61() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .service_type("ACM-ACME".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-acme.cn-north-1.api.amazonwebservices.com.cn");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-acme.cn-north-1.api.amazonwebservices.com.cn")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY FIPS endpoint for us-gov-west-1
+    #[test]
+    fn test_62() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-gov-west-1".to_string())
             .use_fips(true)
@@ -1277,7 +1319,7 @@ mod test {
 
     /// ACM-INVENTORY standard endpoint for us-iso-east-1
     #[test]
-    fn test_61() {
+    fn test_63() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-iso-east-1".to_string())
             .use_fips(false)
@@ -1292,6 +1334,48 @@ mod test {
             endpoint,
             ::aws_smithy_types::endpoint::Endpoint::builder()
                 .url("https://acm-inventory.us-iso-east-1.api.aws.ic.gov")
+                .build()
+        );
+    }
+
+    /// ACM-ACME standard endpoint for eusc-de-east-1
+    #[test]
+    fn test_64() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("eusc-de-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-ACME".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu")
+                .build()
+        );
+    }
+
+    /// ACM-ACME standard endpoint for us-iso-east-1
+    #[test]
+    fn test_65() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-iso-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-ACME".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-acme.us-iso-east-1.api.aws.ic.gov");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-acme.us-iso-east-1.api.aws.ic.gov")
                 .build()
         );
     }
@@ -1414,10 +1498,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        4 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "ACME operations are only available in the aws and aws-us-gov partitions".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
-                        5 => {
+                        4 => {
                             let region = &params.region;
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
@@ -1435,7 +1516,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        6 => {
+                        5 => {
                             let region = &params.region;
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
@@ -1453,7 +1534,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        7 => {
+                        6 => {
                             let region = &params.region;
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
@@ -1471,7 +1552,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        8 => {
+                        7 => {
                             let region = &params.region;
                             ::std::result::Result::Ok(
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
@@ -1486,7 +1567,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        9 => {
+                        8 => {
                             let region = &params.region;
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
@@ -1499,6 +1580,24 @@ impl DefaultResolver {
                                         out.push_str(".");
                                         #[allow(clippy::needless_borrow)]
                                         out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .build(),
+                            )
+                        }
+                        9 => {
+                            let region = &params.region;
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://acm.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
                                         out
                                     })
                                     .build(),
@@ -1516,31 +1615,13 @@ impl DefaultResolver {
                                         out.push_str(&region.as_ref());
                                         out.push_str(".");
                                         #[allow(clippy::needless_borrow)]
-                                        out.push_str(&partition_result.dual_stack_dns_suffix());
-                                        out
-                                    })
-                                    .build(),
-                            )
-                        }
-                        11 => {
-                            let region = &params.region;
-                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
-                            ::std::result::Result::Ok(
-                                ::aws_smithy_types::endpoint::Endpoint::builder()
-                                    .url({
-                                        let mut out = String::new();
-                                        out.push_str("https://acm.");
-                                        #[allow(clippy::needless_borrow)]
-                                        out.push_str(&region.as_ref());
-                                        out.push_str(".");
-                                        #[allow(clippy::needless_borrow)]
                                         out.push_str(&partition_result.dns_suffix());
                                         out
                                     })
                                     .build(),
                             )
                         }
-                        12 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                        11 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
                             "Region must be set to resolve an endpoint.".to_string(),
                         )) as ::aws_smithy_runtime_api::box_error::BoxError),
                         _ => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
@@ -1578,17 +1659,8 @@ impl DefaultResolver {
                             (service_type) == ("ACM-INVENTORY")
                         })(&mut _diagnostic_collector),
                         4 => (use_fips) == (&true),
-                        5 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
-                            let partition_result = &context.partition_result;
-                            let partition_resolver = &self.partition_resolver;
-                            (if let Some(inner) = partition_result {
-                                inner.name()
-                            } else {
-                                return false;
-                            }) == ("aws")
-                        })(&mut _diagnostic_collector),
-                        6 => (use_dual_stack) == (&true),
-                        7 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                        5 => (use_dual_stack) == (&true),
+                        6 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             (if let Some(inner) = partition_result {
@@ -1623,7 +1695,7 @@ impl crate::config::endpoint::ResolveEndpoint for DefaultResolver {
         ::aws_smithy_runtime_api::client::endpoint::EndpointFuture::ready(result)
     }
 }
-const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 15] = [
+const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 11] = [
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: -1,
         high_ref: 1,
@@ -1637,7 +1709,7 @@ const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 15] = [
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 1,
         high_ref: 4,
-        low_ref: 100000012,
+        low_ref: 100000011,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 2,
@@ -1655,49 +1727,29 @@ const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 15] = [
         low_ref: 7,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 6,
-        high_ref: 100000010,
-        low_ref: 100000011,
+        condition_index: 5,
+        high_ref: 100000009,
+        low_ref: 100000010,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 5,
+        high_ref: 100000006,
+        low_ref: 9,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 6,
         high_ref: 100000007,
-        low_ref: 9,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 7,
-        high_ref: 100000008,
-        low_ref: 100000009,
+        low_ref: 100000008,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 4,
-        high_ref: 100000005,
-        low_ref: 100000006,
+        high_ref: 100000004,
+        low_ref: 100000005,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 4,
-        high_ref: 14,
-        low_ref: 12,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
-        high_ref: 100000003,
-        low_ref: 13,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 7,
-        high_ref: 100000003,
-        low_ref: 100000004,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
         high_ref: 100000002,
-        low_ref: 15,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 7,
-        high_ref: 100000002,
-        low_ref: 100000004,
+        low_ref: 100000003,
     },
 ];
 // These are all optional since they are set by conditions and will

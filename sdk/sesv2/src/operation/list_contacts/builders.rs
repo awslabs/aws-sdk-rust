@@ -171,4 +171,35 @@ impl ListContactsFluentBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
     }
+    ///
+    /// Appends an item to `AttributesToGet`.
+    ///
+    /// To override the contents of this collection use [`set_attributes_to_get`](Self::set_attributes_to_get).
+    ///
+    /// <p>The names of the contact attributes to return in the <code>AttributesData</code> of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, <code>ListContacts</code> doesn't return attribute data.</p>
+    /// <p>To return every attribute in the contact attributes schema of the contact list, specify <code>*</code> as the only name in the list. If the list contains <code>*</code> and any other name, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>If the contact list has a contact attributes schema, each name other than <code>*</code> must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>If the contact list has no schema, each name other than <code>*</code> must still be a valid attribute path, or Amazon SES API v2 rejects the request with a <code>BadRequestException</code>. A period (.) separates nesting levels, so <code>address.city</code> names the <code>city</code> value inside <code>address</code>, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain <code>\[</code>, <code>\]</code>, or <code>\</code>, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in <code>AttributesData</code>, and <code>*</code> returns every top-level key of each contact. A stored key that itself contains a period can be returned only with <code>*</code>.</p>
+    /// <p>A request that specifies one or more names also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn attributes_to_get(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.attributes_to_get(input.into());
+        self
+    }
+    /// <p>The names of the contact attributes to return in the <code>AttributesData</code> of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, <code>ListContacts</code> doesn't return attribute data.</p>
+    /// <p>To return every attribute in the contact attributes schema of the contact list, specify <code>*</code> as the only name in the list. If the list contains <code>*</code> and any other name, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>If the contact list has a contact attributes schema, each name other than <code>*</code> must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>If the contact list has no schema, each name other than <code>*</code> must still be a valid attribute path, or Amazon SES API v2 rejects the request with a <code>BadRequestException</code>. A period (.) separates nesting levels, so <code>address.city</code> names the <code>city</code> value inside <code>address</code>, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain <code>\[</code>, <code>\]</code>, or <code>\</code>, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in <code>AttributesData</code>, and <code>*</code> returns every top-level key of each contact. A stored key that itself contains a period can be returned only with <code>*</code>.</p>
+    /// <p>A request that specifies one or more names also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn set_attributes_to_get(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.inner = self.inner.set_attributes_to_get(input);
+        self
+    }
+    /// <p>The names of the contact attributes to return in the <code>AttributesData</code> of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, <code>ListContacts</code> doesn't return attribute data.</p>
+    /// <p>To return every attribute in the contact attributes schema of the contact list, specify <code>*</code> as the only name in the list. If the list contains <code>*</code> and any other name, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>If the contact list has a contact attributes schema, each name other than <code>*</code> must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>If the contact list has no schema, each name other than <code>*</code> must still be a valid attribute path, or Amazon SES API v2 rejects the request with a <code>BadRequestException</code>. A period (.) separates nesting levels, so <code>address.city</code> names the <code>city</code> value inside <code>address</code>, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain <code>\[</code>, <code>\]</code>, or <code>\</code>, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in <code>AttributesData</code>, and <code>*</code> returns every top-level key of each contact. A stored key that itself contains a period can be returned only with <code>*</code>.</p>
+    /// <p>A request that specifies one or more names also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn get_attributes_to_get(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        self.inner.get_attributes_to_get()
+    }
 }

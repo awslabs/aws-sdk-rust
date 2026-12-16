@@ -11,6 +11,18 @@ pub(crate) fn create_deliverability_test_report_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn create_dns_setup_url_output_output_correct_errors(
+    mut builder: crate::operation::create_dns_setup_url::builders::CreateDnsSetupUrlOutputBuilder,
+) -> crate::operation::create_dns_setup_url::builders::CreateDnsSetupUrlOutputBuilder {
+    if builder.setup_records.is_none() {
+        builder.setup_records = {
+            let builder = crate::types::builders::DnsSetupRecordsBuilder::default();
+            Some(builder.build())
+        }
+    }
+    builder
+}
+
 pub(crate) fn get_blacklist_reports_output_output_correct_errors(
     mut builder: crate::operation::get_blacklist_reports::builders::GetBlacklistReportsOutputBuilder,
 ) -> crate::operation::get_blacklist_reports::builders::GetBlacklistReportsOutputBuilder {
@@ -92,6 +104,30 @@ pub(crate) fn get_email_template_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_health_output_output_correct_errors(
+    mut builder: crate::operation::get_health::builders::GetHealthOutputBuilder,
+) -> crate::operation::get_health::builders::GetHealthOutputBuilder {
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::HealthStatus>().ok()
+    }
+    if builder.vitals.is_none() {
+        builder.vitals = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_recommendation_output_output_correct_errors(
+    mut builder: crate::operation::get_recommendation::builders::GetRecommendationOutputBuilder,
+) -> crate::operation::get_recommendation::builders::GetRecommendationOutputBuilder {
+    if builder.recommendation.is_none() {
+        builder.recommendation = {
+            let builder = crate::types::builders::RecommendationDetailsBuilder::default();
+            crate::serde_util::recommendation_details_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn get_suppressed_destination_output_output_correct_errors(
     mut builder: crate::operation::get_suppressed_destination::builders::GetSuppressedDestinationOutputBuilder,
 ) -> crate::operation::get_suppressed_destination::builders::GetSuppressedDestinationOutputBuilder {
@@ -122,6 +158,15 @@ pub(crate) fn list_domain_deliverability_campaigns_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_recommendation_events_output_output_correct_errors(
+    mut builder: crate::operation::list_recommendation_events::builders::ListRecommendationEventsOutputBuilder,
+) -> crate::operation::list_recommendation_events::builders::ListRecommendationEventsOutputBuilder {
+    if builder.events.is_none() {
+        builder.events = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_tags_for_resource_output_output_correct_errors(
     mut builder: crate::operation::list_tags_for_resource::builders::ListTagsForResourceOutputBuilder,
 ) -> crate::operation::list_tags_for_resource::builders::ListTagsForResourceOutputBuilder {
@@ -145,6 +190,18 @@ pub(crate) fn test_render_email_template_output_output_correct_errors(
 ) -> crate::operation::test_render_email_template::builders::TestRenderEmailTemplateOutputBuilder {
     if builder.rendered_template.is_none() {
         builder.rendered_template = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn recommendation_details_correct_errors(
+    mut builder: crate::types::builders::RecommendationDetailsBuilder,
+) -> crate::types::builders::RecommendationDetailsBuilder {
+    if builder.recommendation_id.is_none() {
+        builder.recommendation_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::RecommendationStatus>().ok()
     }
     builder
 }

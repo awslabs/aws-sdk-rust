@@ -23,6 +23,7 @@ impl crate::operation::create_layer::builders::CreateLayerInputBuilder {
 /// Fluent builder constructing a request to `CreateLayer`.
 ///
 /// <p>Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define permissions based on attributes with ABAC authorization</a>. To add a version to the layer, use <code>PublishLayerVersion</code>.</p>
+/// <p>If the layer name has versions but no layer resource, those versions become versions of the new layer. Lambda uses the layer's tags for ABAC on requests for those versions. The versions and their permissions don't change. If a layer with this name already exists, <code>CreateLayer</code> returns <code>ResourceConflictException</code>.</p>
 /// <p>The layer's <code>State</code> is <code>Pending</code> until the layer is ready. Use <code>GetLayer</code> to check when the <code>State</code> is <code>Active</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateLayerFluentBuilder {

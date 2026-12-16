@@ -9,6 +9,36 @@ static MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_STORAGE_SIZE_GIB: ::aws_smith
     "storageSizeGiB",
     0,
 );
+static MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_VOLUME_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecs#ManagedInstancesStorageConfiguration$volumeType",
+        "com.amazonaws.ecs",
+        "ManagedInstancesStorageConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "volumeType",
+    1,
+);
+static MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_IOPS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecs#ManagedInstancesStorageConfiguration$iops",
+        "com.amazonaws.ecs",
+        "ManagedInstancesStorageConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "iops",
+    2,
+);
+static MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_THROUGHPUT_MIBPS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecs#ManagedInstancesStorageConfiguration$throughputMiBps",
+        "com.amazonaws.ecs",
+        "ManagedInstancesStorageConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "throughputMiBps",
+    3,
+);
 static MANAGEDINSTANCESSTORAGECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecs#ManagedInstancesStorageConfiguration",
@@ -16,7 +46,12 @@ static MANAGEDINSTANCESSTORAGECONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<
         "ManagedInstancesStorageConfiguration",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_STORAGE_SIZE_GIB],
+    &[
+        &MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_STORAGE_SIZE_GIB,
+        &MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_VOLUME_TYPE,
+        &MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_IOPS,
+        &MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_THROUGHPUT_MIBPS,
+    ],
 );
 impl crate::types::ManagedInstancesStorageConfiguration {
     /// The schema for this shape.
@@ -34,6 +69,15 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ManagedIns
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.storage_size_gib {
             ser.write_integer(&MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_STORAGE_SIZE_GIB, *val)?;
+        }
+        if let Some(ref val) = self.volume_type {
+            ser.write_string(&MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_VOLUME_TYPE, val)?;
+        }
+        if let Some(ref val) = self.iops {
+            ser.write_integer(&MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_IOPS, *val)?;
+        }
+        if let Some(ref val) = self.throughput_mibps {
+            ser.write_integer(&MANAGEDINSTANCESSTORAGECONFIGURATION_MEMBER_THROUGHPUT_MIBPS, *val)?;
         }
         Ok(())
     }
@@ -57,6 +101,27 @@ impl crate::types::builders::ManagedInstancesStorageConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.storage_size_gib = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.volume_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.iops = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.throughput_mibps = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

@@ -49,6 +49,16 @@ pub(crate) fn reflens_list_code_signing_configs_output_output_next_marker(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_durable_execution_jobs_output_output_next_marker(
+    input: &crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_durable_executions_by_function_output_output_next_marker(
     input: &crate::operation::list_durable_executions_by_function::ListDurableExecutionsByFunctionOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -191,6 +201,13 @@ pub(crate) fn lens_list_code_signing_configs_output_output_code_signing_configs(
     input: crate::operation::list_code_signing_configs::ListCodeSigningConfigsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::CodeSigningConfig>> {
     let input = input.code_signing_configs?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_durable_execution_jobs_output_output_jobs(
+    input: crate::operation::list_durable_execution_jobs::ListDurableExecutionJobsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DurableExecutionJob>> {
+    let input = input.jobs;
     ::std::option::Option::Some(input)
 }
 

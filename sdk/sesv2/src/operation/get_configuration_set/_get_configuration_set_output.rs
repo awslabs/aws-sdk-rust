@@ -24,6 +24,8 @@ pub struct GetConfigurationSetOutput {
     pub archiving_options: ::std::option::Option<crate::types::ArchivingOptions>,
     /// <p>The message security options that are applied to the configuration set, such as the signing scheme used for messages that you send with the configuration set.</p>
     pub message_security_options: ::std::option::Option<crate::types::MessageSecurityOptions>,
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    pub contact_list_options: ::std::option::Option<crate::types::ContactListOptions>,
     _request_id: Option<String>,
 }
 impl GetConfigurationSetOutput {
@@ -69,6 +71,10 @@ impl GetConfigurationSetOutput {
     pub fn message_security_options(&self) -> ::std::option::Option<&crate::types::MessageSecurityOptions> {
         self.message_security_options.as_ref()
     }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    pub fn contact_list_options(&self) -> ::std::option::Option<&crate::types::ContactListOptions> {
+        self.contact_list_options.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetConfigurationSetOutput {
     fn request_id(&self) -> Option<&str> {
@@ -96,6 +102,7 @@ pub struct GetConfigurationSetOutputBuilder {
     pub(crate) vdm_options: ::std::option::Option<crate::types::VdmOptions>,
     pub(crate) archiving_options: ::std::option::Option<crate::types::ArchivingOptions>,
     pub(crate) message_security_options: ::std::option::Option<crate::types::MessageSecurityOptions>,
+    pub(crate) contact_list_options: ::std::option::Option<crate::types::ContactListOptions>,
     _request_id: Option<String>,
 }
 impl GetConfigurationSetOutputBuilder {
@@ -245,6 +252,20 @@ impl GetConfigurationSetOutputBuilder {
     pub fn get_message_security_options(&self) -> &::std::option::Option<crate::types::MessageSecurityOptions> {
         &self.message_security_options
     }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    pub fn contact_list_options(mut self, input: crate::types::ContactListOptions) -> Self {
+        self.contact_list_options = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    pub fn set_contact_list_options(mut self, input: ::std::option::Option<crate::types::ContactListOptions>) -> Self {
+        self.contact_list_options = input;
+        self
+    }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    pub fn get_contact_list_options(&self) -> &::std::option::Option<crate::types::ContactListOptions> {
+        &self.contact_list_options
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -267,6 +288,7 @@ impl GetConfigurationSetOutputBuilder {
             vdm_options: self.vdm_options,
             archiving_options: self.archiving_options,
             message_security_options: self.message_security_options,
+            contact_list_options: self.contact_list_options,
             _request_id: self._request_id,
         }
     }

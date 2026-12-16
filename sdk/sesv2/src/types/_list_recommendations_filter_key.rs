@@ -16,6 +16,7 @@
 ///     ListRecommendationsFilterKey::ResourceArn => { /* ... */ },
 ///     ListRecommendationsFilterKey::Status => { /* ... */ },
 ///     ListRecommendationsFilterKey::Type => { /* ... */ },
+///     ListRecommendationsFilterKey::Vital => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -47,18 +48,24 @@
 /// </li>
 /// <li>
 /// <p>
-/// <code>IMPACT</code> – The recommendation impact, with values like
-/// <code>HIGH</code> or <code>LOW</code>.</p>
+/// <code>IMPACT</code> – The impact of the recommendation on your sending,
+/// such as <code>HIGH</code> or <code>LOW</code>.</p>
 /// </li>
 /// <li>
 /// <p>
-/// <code>STATUS</code> – The recommendation status, with values like
+/// <code>STATUS</code> – The status of the recommendation, such as
 /// <code>OPEN</code> or <code>FIXED</code>.</p>
 /// </li>
 /// <li>
 /// <p>
 /// <code>RESOURCE_ARN</code> – The resource affected by the recommendation,
 /// with values like <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>
+/// </li>
+/// <li>
+/// <p>
+/// <code>VITAL</code> – The deliverability category that the recommendation concerns.
+/// The categories are <code>READINESS</code>, <code>DELIVERY</code>, and
+/// <code>ENGAGEMENT</code>.</p>
 /// </li>
 /// </ul>
 #[non_exhaustive]
@@ -74,6 +81,8 @@ pub enum ListRecommendationsFilterKey {
     Status,
     #[allow(missing_docs)] // documentation missing in model
     Type,
+    #[allow(missing_docs)] // documentation missing in model
+    Vital,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -85,6 +94,7 @@ impl ::std::convert::From<&str> for ListRecommendationsFilterKey {
             "RESOURCE_ARN" => ListRecommendationsFilterKey::ResourceArn,
             "STATUS" => ListRecommendationsFilterKey::Status,
             "TYPE" => ListRecommendationsFilterKey::Type,
+            "VITAL" => ListRecommendationsFilterKey::Vital,
             other => ListRecommendationsFilterKey::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -104,12 +114,13 @@ impl ListRecommendationsFilterKey {
             ListRecommendationsFilterKey::ResourceArn => "RESOURCE_ARN",
             ListRecommendationsFilterKey::Status => "STATUS",
             ListRecommendationsFilterKey::Type => "TYPE",
+            ListRecommendationsFilterKey::Vital => "VITAL",
             ListRecommendationsFilterKey::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["IMPACT", "RESOURCE_ARN", "STATUS", "TYPE"]
+        &["IMPACT", "RESOURCE_ARN", "STATUS", "TYPE", "VITAL"]
     }
 }
 impl ::std::convert::AsRef<str> for ListRecommendationsFilterKey {
@@ -136,6 +147,7 @@ impl ::std::fmt::Display for ListRecommendationsFilterKey {
             ListRecommendationsFilterKey::ResourceArn => write!(f, "RESOURCE_ARN"),
             ListRecommendationsFilterKey::Status => write!(f, "STATUS"),
             ListRecommendationsFilterKey::Type => write!(f, "TYPE"),
+            ListRecommendationsFilterKey::Vital => write!(f, "VITAL"),
             ListRecommendationsFilterKey::Unknown(value) => write!(f, "{value}"),
         }
     }

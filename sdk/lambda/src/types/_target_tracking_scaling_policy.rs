@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct TargetTrackingScalingPolicy {
-    /// <p>The predefined metric type to track for scaling decisions.</p>
+    /// <p>The predefined metric type to track for scaling decisions. Use <code>LambdaCapacityProviderAverageCPUUtilization</code> to scale on the average CPU utilization of compute instances, or <code>LambdaCapacityProviderAverageGPUUtilization</code> to scale on the average GPU utilization of GPU instances.</p>
     pub predefined_metric_type: crate::types::CapacityProviderPredefinedMetricType,
     /// <p>The target value for the metric that the scaling policy attempts to maintain through scaling actions.</p>
     pub target_value: f64,
 }
 impl TargetTrackingScalingPolicy {
-    /// <p>The predefined metric type to track for scaling decisions.</p>
+    /// <p>The predefined metric type to track for scaling decisions. Use <code>LambdaCapacityProviderAverageCPUUtilization</code> to scale on the average CPU utilization of compute instances, or <code>LambdaCapacityProviderAverageGPUUtilization</code> to scale on the average GPU utilization of GPU instances.</p>
     pub fn predefined_metric_type(&self) -> &crate::types::CapacityProviderPredefinedMetricType {
         &self.predefined_metric_type
     }
@@ -34,18 +34,18 @@ pub struct TargetTrackingScalingPolicyBuilder {
     pub(crate) target_value: ::std::option::Option<f64>,
 }
 impl TargetTrackingScalingPolicyBuilder {
-    /// <p>The predefined metric type to track for scaling decisions.</p>
+    /// <p>The predefined metric type to track for scaling decisions. Use <code>LambdaCapacityProviderAverageCPUUtilization</code> to scale on the average CPU utilization of compute instances, or <code>LambdaCapacityProviderAverageGPUUtilization</code> to scale on the average GPU utilization of GPU instances.</p>
     /// This field is required.
     pub fn predefined_metric_type(mut self, input: crate::types::CapacityProviderPredefinedMetricType) -> Self {
         self.predefined_metric_type = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The predefined metric type to track for scaling decisions.</p>
+    /// <p>The predefined metric type to track for scaling decisions. Use <code>LambdaCapacityProviderAverageCPUUtilization</code> to scale on the average CPU utilization of compute instances, or <code>LambdaCapacityProviderAverageGPUUtilization</code> to scale on the average GPU utilization of GPU instances.</p>
     pub fn set_predefined_metric_type(mut self, input: ::std::option::Option<crate::types::CapacityProviderPredefinedMetricType>) -> Self {
         self.predefined_metric_type = input;
         self
     }
-    /// <p>The predefined metric type to track for scaling decisions.</p>
+    /// <p>The predefined metric type to track for scaling decisions. Use <code>LambdaCapacityProviderAverageCPUUtilization</code> to scale on the average CPU utilization of compute instances, or <code>LambdaCapacityProviderAverageGPUUtilization</code> to scale on the average GPU utilization of GPU instances.</p>
     pub fn get_predefined_metric_type(&self) -> &::std::option::Option<crate::types::CapacityProviderPredefinedMetricType> {
         &self.predefined_metric_type
     }

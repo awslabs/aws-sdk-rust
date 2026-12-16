@@ -31,6 +31,9 @@ pub mod create_dedicated_ip_pool;
 /// Types for the `CreateDeliverabilityTestReport` operation.
 pub mod create_deliverability_test_report;
 
+/// Types for the `CreateDnsSetupUrl` operation.
+pub mod create_dns_setup_url;
+
 /// Types for the `CreateEmailIdentity` operation.
 pub mod create_email_identity;
 
@@ -154,6 +157,9 @@ pub mod get_email_template;
 /// Types for the `GetExportJob` operation.
 pub mod get_export_job;
 
+/// Types for the `GetHealth` operation.
+pub mod get_health;
+
 /// Types for the `GetImportJob` operation.
 pub mod get_import_job;
 
@@ -162,6 +168,9 @@ pub mod get_message_insights;
 
 /// Types for the `GetMultiRegionEndpoint` operation.
 pub mod get_multi_region_endpoint;
+
+/// Types for the `GetRecommendation` operation.
+pub mod get_recommendation;
 
 /// Types for the `GetReputationEntity` operation.
 pub mod get_reputation_entity;
@@ -210,6 +219,9 @@ pub mod list_import_jobs;
 
 /// Types for the `ListMultiRegionEndpoints` operation.
 pub mod list_multi_region_endpoints;
+
+/// Types for the `ListRecommendationEvents` operation.
+pub mod list_recommendation_events;
 
 /// Types for the `ListRecommendations` operation.
 pub mod list_recommendations;
@@ -345,6 +357,9 @@ pub mod update_email_identity_policy;
 
 /// Types for the `UpdateEmailTemplate` operation.
 pub mod update_email_template;
+
+/// Types for the `UpdateRecommendation` operation.
+pub mod update_recommendation;
 
 /// Types for the `UpdateReputationEntityCustomerManagedStatus` operation.
 pub mod update_reputation_entity_customer_managed_status;

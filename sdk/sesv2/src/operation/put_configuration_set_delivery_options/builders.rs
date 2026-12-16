@@ -22,7 +22,7 @@ impl crate::operation::put_configuration_set_delivery_options::builders::PutConf
 }
 /// Fluent builder constructing a request to `PutConfigurationSetDeliveryOptions`.
 ///
-/// <p>Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for sending specific types of email.</p>
+/// <p>Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct PutConfigurationSetDeliveryOptionsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,17 +109,17 @@ impl PutConfigurationSetDeliveryOptionsFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>The name of the configuration set to associate with a dedicated IP pool.</p>
+    /// <p>The name of the configuration set to change the delivery options for.</p>
     pub fn configuration_set_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.configuration_set_name(input.into());
         self
     }
-    /// <p>The name of the configuration set to associate with a dedicated IP pool.</p>
+    /// <p>The name of the configuration set to change the delivery options for.</p>
     pub fn set_configuration_set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_configuration_set_name(input);
         self
     }
-    /// <p>The name of the configuration set to associate with a dedicated IP pool.</p>
+    /// <p>The name of the configuration set to change the delivery options for.</p>
     pub fn get_configuration_set_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_configuration_set_name()
     }

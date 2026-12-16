@@ -30,6 +30,16 @@ static AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CAPACITY_RESERVATION_CONFIG: ::aws_smi
     "CapacityReservationConfig",
     1,
 );
+static AIRECOMMENDATIONCOMPUTESPEC_MEMBER_RESOURCE_LIMITS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendationComputeSpec$ResourceLimits",
+        "com.amazonaws.sagemaker",
+        "AIRecommendationComputeSpec",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ResourceLimits",
+    2,
+);
 static AIRECOMMENDATIONCOMPUTESPEC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker#AIRecommendationComputeSpec",
@@ -40,6 +50,7 @@ static AIRECOMMENDATIONCOMPUTESPEC_SCHEMA: ::aws_smithy_schema::Schema<'static> 
     &[
         &AIRECOMMENDATIONCOMPUTESPEC_MEMBER_INSTANCE_TYPES,
         &AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CAPACITY_RESERVATION_CONFIG,
+        &AIRECOMMENDATIONCOMPUTESPEC_MEMBER_RESOURCE_LIMITS,
     ],
 );
 impl crate::types::AiRecommendationComputeSpec {
@@ -69,6 +80,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AiRecommen
         }
         if let Some(ref val) = self.capacity_reservation_config {
             ser.write_struct(&AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CAPACITY_RESERVATION_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.resource_limits {
+            ser.write_struct(&AIRECOMMENDATIONCOMPUTESPEC_MEMBER_RESOURCE_LIMITS, val)?;
         }
         Ok(())
     }
@@ -108,6 +122,13 @@ impl crate::types::builders::AiRecommendationComputeSpecBuilder {
                         deser.read_null()?;
                     } else {
                         self.capacity_reservation_config = Some(crate::types::AiCapacityReservationConfig::deserialize(deser)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.resource_limits = Some(crate::types::AiRecommendationResourceLimits::deserialize(deser)?);
                     }
                 }
                 _ => {}

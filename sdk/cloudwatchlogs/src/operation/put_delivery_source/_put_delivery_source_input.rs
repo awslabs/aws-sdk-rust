@@ -32,11 +32,15 @@ pub struct PutDeliverySourceInput {
     /// <li>
     /// <p>For Amazon Bedrock Knowledge Bases, the valid values are <code>APPLICATION_LOGS</code> and <code>TRACES</code>.</p></li>
     /// <li>
+    /// <p>For Claude Managed Agents for Amazon Bedrock, the valid value is <code>TRACES</code>.</p></li>
+    /// <li>
     /// <p>For CloudFront, the valid value is <code>ACCESS_LOGS</code>.</p></li>
     /// <li>
     /// <p>For query execution logs from CloudWatch Logs Insights, the valid value is <code>INSIGHTS_QUERY_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon CodeWhisperer, the valid value is <code>EVENT_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Config, the valid value is <code>AWS_CONFIG_CONFIGURATION_ITEM_LOGS</code>.</p></li>
     /// <li>
     /// <p>For DevOps Agent, the valid value is <code>APPLICATION_LOGS</code>.</p></li>
     /// <li>
@@ -56,6 +60,8 @@ pub struct PutDeliverySourceInput {
     /// <li>
     /// <p>For Amazon EventBridge Event Bus (Custom), the valid values are <code>INFO_LOGS</code> and <code>ERROR_LOGS</code>.</p></li>
     /// <li>
+    /// <p>For Amazon GameLift Servers, the valid value is <code>QUEUE_PLACEMENT_LOGS</code>.</p></li>
+    /// <li>
     /// <p>For IAM Identity Center, the valid value is <code>ERROR_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Network Firewall Proxy, the valid values are <code>ALERT_LOGS</code>, <code>ALLOW_LOGS</code>, and <code>DENY_LOGS</code>.</p></li>
@@ -68,7 +74,7 @@ pub struct PutDeliverySourceInput {
     /// <li>
     /// <p>For Amazon Q in Connect AI agents, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
-    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
+    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>APPS_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Route&nbsp;53 Global Resolver, the valid value is <code>GLOBAL_RESOLVER_LOGS</code>.</p></li>
     /// <li>
@@ -87,6 +93,8 @@ pub struct PutDeliverySourceInput {
     /// <p>For Amazon VPC Route Server, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon WorkMail, the valid values are <code>ACCESS_CONTROL_LOGS</code>, <code>AUTHENTICATION_LOGS</code>, <code>WORKMAIL_AVAILABILITY_PROVIDER_LOGS</code>, <code>WORKMAIL_MAILBOX_ACCESS_LOGS</code>, and <code>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Amazon WorkSpaces, the valid value is <code>AGENTIC_WS_USAGE_LOGS</code>.</p></li>
     /// </ul>
     pub log_type: ::std::option::Option<::std::string::String>,
     /// <p>An optional list of key-value pairs to associate with the resource.</p>
@@ -129,11 +137,15 @@ impl PutDeliverySourceInput {
     /// <li>
     /// <p>For Amazon Bedrock Knowledge Bases, the valid values are <code>APPLICATION_LOGS</code> and <code>TRACES</code>.</p></li>
     /// <li>
+    /// <p>For Claude Managed Agents for Amazon Bedrock, the valid value is <code>TRACES</code>.</p></li>
+    /// <li>
     /// <p>For CloudFront, the valid value is <code>ACCESS_LOGS</code>.</p></li>
     /// <li>
     /// <p>For query execution logs from CloudWatch Logs Insights, the valid value is <code>INSIGHTS_QUERY_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon CodeWhisperer, the valid value is <code>EVENT_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Config, the valid value is <code>AWS_CONFIG_CONFIGURATION_ITEM_LOGS</code>.</p></li>
     /// <li>
     /// <p>For DevOps Agent, the valid value is <code>APPLICATION_LOGS</code>.</p></li>
     /// <li>
@@ -153,6 +165,8 @@ impl PutDeliverySourceInput {
     /// <li>
     /// <p>For Amazon EventBridge Event Bus (Custom), the valid values are <code>INFO_LOGS</code> and <code>ERROR_LOGS</code>.</p></li>
     /// <li>
+    /// <p>For Amazon GameLift Servers, the valid value is <code>QUEUE_PLACEMENT_LOGS</code>.</p></li>
+    /// <li>
     /// <p>For IAM Identity Center, the valid value is <code>ERROR_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Network Firewall Proxy, the valid values are <code>ALERT_LOGS</code>, <code>ALLOW_LOGS</code>, and <code>DENY_LOGS</code>.</p></li>
@@ -165,7 +179,7 @@ impl PutDeliverySourceInput {
     /// <li>
     /// <p>For Amazon Q in Connect AI agents, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
-    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
+    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>APPS_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Route&nbsp;53 Global Resolver, the valid value is <code>GLOBAL_RESOLVER_LOGS</code>.</p></li>
     /// <li>
@@ -184,6 +198,8 @@ impl PutDeliverySourceInput {
     /// <p>For Amazon VPC Route Server, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon WorkMail, the valid values are <code>ACCESS_CONTROL_LOGS</code>, <code>AUTHENTICATION_LOGS</code>, <code>WORKMAIL_AVAILABILITY_PROVIDER_LOGS</code>, <code>WORKMAIL_MAILBOX_ACCESS_LOGS</code>, and <code>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Amazon WorkSpaces, the valid value is <code>AGENTIC_WS_USAGE_LOGS</code>.</p></li>
     /// </ul>
     pub fn log_type(&self) -> ::std::option::Option<&str> {
         self.log_type.as_deref()
@@ -275,11 +291,15 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon Bedrock Knowledge Bases, the valid values are <code>APPLICATION_LOGS</code> and <code>TRACES</code>.</p></li>
     /// <li>
+    /// <p>For Claude Managed Agents for Amazon Bedrock, the valid value is <code>TRACES</code>.</p></li>
+    /// <li>
     /// <p>For CloudFront, the valid value is <code>ACCESS_LOGS</code>.</p></li>
     /// <li>
     /// <p>For query execution logs from CloudWatch Logs Insights, the valid value is <code>INSIGHTS_QUERY_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon CodeWhisperer, the valid value is <code>EVENT_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Config, the valid value is <code>AWS_CONFIG_CONFIGURATION_ITEM_LOGS</code>.</p></li>
     /// <li>
     /// <p>For DevOps Agent, the valid value is <code>APPLICATION_LOGS</code>.</p></li>
     /// <li>
@@ -299,6 +319,8 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon EventBridge Event Bus (Custom), the valid values are <code>INFO_LOGS</code> and <code>ERROR_LOGS</code>.</p></li>
     /// <li>
+    /// <p>For Amazon GameLift Servers, the valid value is <code>QUEUE_PLACEMENT_LOGS</code>.</p></li>
+    /// <li>
     /// <p>For IAM Identity Center, the valid value is <code>ERROR_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Network Firewall Proxy, the valid values are <code>ALERT_LOGS</code>, <code>ALLOW_LOGS</code>, and <code>DENY_LOGS</code>.</p></li>
@@ -311,7 +333,7 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon Q in Connect AI agents, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
-    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
+    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>APPS_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Route&nbsp;53 Global Resolver, the valid value is <code>GLOBAL_RESOLVER_LOGS</code>.</p></li>
     /// <li>
@@ -330,6 +352,8 @@ impl PutDeliverySourceInputBuilder {
     /// <p>For Amazon VPC Route Server, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon WorkMail, the valid values are <code>ACCESS_CONTROL_LOGS</code>, <code>AUTHENTICATION_LOGS</code>, <code>WORKMAIL_AVAILABILITY_PROVIDER_LOGS</code>, <code>WORKMAIL_MAILBOX_ACCESS_LOGS</code>, and <code>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Amazon WorkSpaces, the valid value is <code>AGENTIC_WS_USAGE_LOGS</code>.</p></li>
     /// </ul>
     /// This field is required.
     pub fn log_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -359,11 +383,15 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon Bedrock Knowledge Bases, the valid values are <code>APPLICATION_LOGS</code> and <code>TRACES</code>.</p></li>
     /// <li>
+    /// <p>For Claude Managed Agents for Amazon Bedrock, the valid value is <code>TRACES</code>.</p></li>
+    /// <li>
     /// <p>For CloudFront, the valid value is <code>ACCESS_LOGS</code>.</p></li>
     /// <li>
     /// <p>For query execution logs from CloudWatch Logs Insights, the valid value is <code>INSIGHTS_QUERY_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon CodeWhisperer, the valid value is <code>EVENT_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Config, the valid value is <code>AWS_CONFIG_CONFIGURATION_ITEM_LOGS</code>.</p></li>
     /// <li>
     /// <p>For DevOps Agent, the valid value is <code>APPLICATION_LOGS</code>.</p></li>
     /// <li>
@@ -383,6 +411,8 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon EventBridge Event Bus (Custom), the valid values are <code>INFO_LOGS</code> and <code>ERROR_LOGS</code>.</p></li>
     /// <li>
+    /// <p>For Amazon GameLift Servers, the valid value is <code>QUEUE_PLACEMENT_LOGS</code>.</p></li>
+    /// <li>
     /// <p>For IAM Identity Center, the valid value is <code>ERROR_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Network Firewall Proxy, the valid values are <code>ALERT_LOGS</code>, <code>ALLOW_LOGS</code>, and <code>DENY_LOGS</code>.</p></li>
@@ -395,7 +425,7 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon Q in Connect AI agents, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
-    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
+    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>APPS_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Route&nbsp;53 Global Resolver, the valid value is <code>GLOBAL_RESOLVER_LOGS</code>.</p></li>
     /// <li>
@@ -414,6 +444,8 @@ impl PutDeliverySourceInputBuilder {
     /// <p>For Amazon VPC Route Server, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon WorkMail, the valid values are <code>ACCESS_CONTROL_LOGS</code>, <code>AUTHENTICATION_LOGS</code>, <code>WORKMAIL_AVAILABILITY_PROVIDER_LOGS</code>, <code>WORKMAIL_MAILBOX_ACCESS_LOGS</code>, and <code>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Amazon WorkSpaces, the valid value is <code>AGENTIC_WS_USAGE_LOGS</code>.</p></li>
     /// </ul>
     pub fn set_log_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.log_type = input;
@@ -442,11 +474,15 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon Bedrock Knowledge Bases, the valid values are <code>APPLICATION_LOGS</code> and <code>TRACES</code>.</p></li>
     /// <li>
+    /// <p>For Claude Managed Agents for Amazon Bedrock, the valid value is <code>TRACES</code>.</p></li>
+    /// <li>
     /// <p>For CloudFront, the valid value is <code>ACCESS_LOGS</code>.</p></li>
     /// <li>
     /// <p>For query execution logs from CloudWatch Logs Insights, the valid value is <code>INSIGHTS_QUERY_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon CodeWhisperer, the valid value is <code>EVENT_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Config, the valid value is <code>AWS_CONFIG_CONFIGURATION_ITEM_LOGS</code>.</p></li>
     /// <li>
     /// <p>For DevOps Agent, the valid value is <code>APPLICATION_LOGS</code>.</p></li>
     /// <li>
@@ -466,6 +502,8 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon EventBridge Event Bus (Custom), the valid values are <code>INFO_LOGS</code> and <code>ERROR_LOGS</code>.</p></li>
     /// <li>
+    /// <p>For Amazon GameLift Servers, the valid value is <code>QUEUE_PLACEMENT_LOGS</code>.</p></li>
+    /// <li>
     /// <p>For IAM Identity Center, the valid value is <code>ERROR_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Network Firewall Proxy, the valid values are <code>ALERT_LOGS</code>, <code>ALLOW_LOGS</code>, and <code>DENY_LOGS</code>.</p></li>
@@ -478,7 +516,7 @@ impl PutDeliverySourceInputBuilder {
     /// <li>
     /// <p>For Amazon Q in Connect AI agents, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
-    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
+    /// <p>For Quick, the valid values are <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>, <code>APPS_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>, <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and <code>KB_FILE_SYNC_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Route&nbsp;53 Global Resolver, the valid value is <code>GLOBAL_RESOLVER_LOGS</code>.</p></li>
     /// <li>
@@ -497,6 +535,8 @@ impl PutDeliverySourceInputBuilder {
     /// <p>For Amazon VPC Route Server, the valid value is <code>EVENT_LOGS</code>.</p></li>
     /// <li>
     /// <p>For Amazon WorkMail, the valid values are <code>ACCESS_CONTROL_LOGS</code>, <code>AUTHENTICATION_LOGS</code>, <code>WORKMAIL_AVAILABILITY_PROVIDER_LOGS</code>, <code>WORKMAIL_MAILBOX_ACCESS_LOGS</code>, and <code>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</code>.</p></li>
+    /// <li>
+    /// <p>For Amazon WorkSpaces, the valid value is <code>AGENTIC_WS_USAGE_LOGS</code>.</p></li>
     /// </ul>
     pub fn get_log_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.log_type

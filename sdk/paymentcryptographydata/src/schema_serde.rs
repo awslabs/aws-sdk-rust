@@ -159,6 +159,8 @@ pub(crate) mod shape_session_key_union_pay;
 
 pub(crate) mod shape_session_key_visa;
 
+pub(crate) mod shape_stored_pin_block_verification;
+
 pub(crate) mod shape_symmetric_encryption_attributes;
 
 pub(crate) mod shape_throttling_exception;

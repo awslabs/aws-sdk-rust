@@ -296,17 +296,17 @@ impl SendEmailFluentBuilder {
     pub fn get_tenant_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_tenant_name()
     }
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub fn list_management_options(mut self, input: crate::types::ListManagementOptions) -> Self {
         self.inner = self.inner.list_management_options(input);
         self
     }
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub fn set_list_management_options(mut self, input: ::std::option::Option<crate::types::ListManagementOptions>) -> Self {
         self.inner = self.inner.set_list_management_options(input);
         self
     }
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub fn get_list_management_options(&self) -> &::std::option::Option<crate::types::ListManagementOptions> {
         self.inner.get_list_management_options()
     }

@@ -612,17 +612,17 @@ impl CreateFunctionFluentBuilder {
     pub fn get_runtime_config(&self) -> &::std::option::Option<crate::types::FunctionRuntimeConfig> {
         self.inner.get_runtime_config()
     }
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub fn accelerator_config(mut self, input: crate::types::AcceleratorConfig) -> Self {
         self.inner = self.inner.accelerator_config(input);
         self
     }
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub fn set_accelerator_config(mut self, input: ::std::option::Option<crate::types::AcceleratorConfig>) -> Self {
         self.inner = self.inner.set_accelerator_config(input);
         self
     }
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub fn get_accelerator_config(&self) -> &::std::option::Option<crate::types::AcceleratorConfig> {
         self.inner.get_accelerator_config()
     }

@@ -172,18 +172,68 @@ impl UpdateContactFluentBuilder {
     pub fn get_unsubscribe_all(&self) -> &::std::option::Option<bool> {
         self.inner.get_unsubscribe_all()
     }
-    /// <p>The attribute data attached to a contact.</p>
+    /// <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p>
+    /// <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't change the contact in any of the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p></li>
+    /// <li>
+    /// <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p></li>
+    /// <li>
+    /// <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p></li>
+    /// <li>
+    /// <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p></li>
+    /// </ul>
+    /// <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
     pub fn attributes_data(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.attributes_data(input.into());
         self
     }
-    /// <p>The attribute data attached to a contact.</p>
+    /// <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p>
+    /// <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't change the contact in any of the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p></li>
+    /// <li>
+    /// <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p></li>
+    /// <li>
+    /// <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p></li>
+    /// <li>
+    /// <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p></li>
+    /// </ul>
+    /// <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
     pub fn set_attributes_data(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_attributes_data(input);
         self
     }
-    /// <p>The attribute data attached to a contact.</p>
+    /// <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p>
+    /// <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't change the contact in any of the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p></li>
+    /// <li>
+    /// <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p></li>
+    /// <li>
+    /// <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p></li>
+    /// <li>
+    /// <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p></li>
+    /// </ul>
+    /// <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
     pub fn get_attributes_data(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_attributes_data()
+    }
+    /// <p>The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.</p>
+    pub fn default_subscription_status(mut self, input: crate::types::DefaultContactSubscriptionStatus) -> Self {
+        self.inner = self.inner.default_subscription_status(input);
+        self
+    }
+    /// <p>The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.</p>
+    pub fn set_default_subscription_status(mut self, input: ::std::option::Option<crate::types::DefaultContactSubscriptionStatus>) -> Self {
+        self.inner = self.inner.set_default_subscription_status(input);
+        self
+    }
+    /// <p>The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.</p>
+    pub fn get_default_subscription_status(&self) -> &::std::option::Option<crate::types::DefaultContactSubscriptionStatus> {
+        self.inner.get_default_subscription_status()
     }
 }

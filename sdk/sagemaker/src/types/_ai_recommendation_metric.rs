@@ -13,6 +13,9 @@
 /// # let airecommendationmetric = unimplemented!();
 /// match airecommendationmetric {
 ///     AiRecommendationMetric::Cost => { /* ... */ },
+///     AiRecommendationMetric::CostPerMillionTokens => { /* ... */ },
+///     AiRecommendationMetric::RequestLatencyMs => { /* ... */ },
+///     AiRecommendationMetric::RequestsPerSecond => { /* ... */ },
 ///     AiRecommendationMetric::Throughput => { /* ... */ },
 ///     AiRecommendationMetric::TtftMs => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -45,6 +48,12 @@
 pub enum AiRecommendationMetric {
     #[allow(missing_docs)] // documentation missing in model
     Cost,
+    /// <p> <code>USD</code> per one million output tokens for the whole deployment, at the public on-demand price when the job runs. As a <code>Target</code>, a ceiling. Available where numeric performance targets are enabled.</p>
+    CostPerMillionTokens,
+    /// <p>End-to-end request latency, in milliseconds: from sending a request to receiving its last output token. As a <code>Target</code>, a ceiling. It bounds generation speed at the workload's output length, so set that length to your production <code>p90</code>. Available where numeric performance targets are enabled.</p>
+    RequestLatencyMs,
+    /// <p>Requests per second across the deployment. As a <code>Target</code>, a floor. Available where numeric performance targets are enabled.</p>
+    RequestsPerSecond,
     #[allow(missing_docs)] // documentation missing in model
     Throughput,
     #[allow(missing_docs)] // documentation missing in model
@@ -57,6 +66,9 @@ impl ::std::convert::From<&str> for AiRecommendationMetric {
     fn from(s: &str) -> Self {
         match s {
             "cost" => AiRecommendationMetric::Cost,
+            "cost-per-million-tokens" => AiRecommendationMetric::CostPerMillionTokens,
+            "request-latency-ms" => AiRecommendationMetric::RequestLatencyMs,
+            "requests-per-second" => AiRecommendationMetric::RequestsPerSecond,
             "throughput" => AiRecommendationMetric::Throughput,
             "ttft-ms" => AiRecommendationMetric::TtftMs,
             other => AiRecommendationMetric::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -75,6 +87,9 @@ impl AiRecommendationMetric {
     pub fn as_str(&self) -> &str {
         match self {
             AiRecommendationMetric::Cost => "cost",
+            AiRecommendationMetric::CostPerMillionTokens => "cost-per-million-tokens",
+            AiRecommendationMetric::RequestLatencyMs => "request-latency-ms",
+            AiRecommendationMetric::RequestsPerSecond => "requests-per-second",
             AiRecommendationMetric::Throughput => "throughput",
             AiRecommendationMetric::TtftMs => "ttft-ms",
             AiRecommendationMetric::Unknown(value) => value.as_str(),
@@ -82,7 +97,14 @@ impl AiRecommendationMetric {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["cost", "throughput", "ttft-ms"]
+        &[
+            "cost",
+            "cost-per-million-tokens",
+            "request-latency-ms",
+            "requests-per-second",
+            "throughput",
+            "ttft-ms",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for AiRecommendationMetric {
@@ -106,6 +128,9 @@ impl ::std::fmt::Display for AiRecommendationMetric {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             AiRecommendationMetric::Cost => write!(f, "cost"),
+            AiRecommendationMetric::CostPerMillionTokens => write!(f, "cost-per-million-tokens"),
+            AiRecommendationMetric::RequestLatencyMs => write!(f, "request-latency-ms"),
+            AiRecommendationMetric::RequestsPerSecond => write!(f, "requests-per-second"),
             AiRecommendationMetric::Throughput => write!(f, "throughput"),
             AiRecommendationMetric::TtftMs => write!(f, "ttft-ms"),
             AiRecommendationMetric::Unknown(value) => write!(f, "{value}"),

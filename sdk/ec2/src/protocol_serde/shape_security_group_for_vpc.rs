@@ -86,6 +86,21 @@ pub fn de_security_group_for_vpc(
                 builder = builder.set_primary_vpc_id(var_6);
             }
             ,
+            s if s.matches("maxRules") /* MaxRules com.amazonaws.ec2#SecurityGroupForVpc$MaxRules */ =>  {
+                let var_7 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_max_rules(var_7);
+            }
+            ,
             _ => {}
         }
     }

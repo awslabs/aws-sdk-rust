@@ -49,6 +49,28 @@ static RECOMMENDATION_MEMBER_IMPACT: ::aws_smithy_schema::Schema<'static> = ::aw
     "Impact",
     6,
 );
+static RECOMMENDATION_MEMBER_RECOMMENDATION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#Recommendation$RecommendationId",
+        "com.amazonaws.sesv2",
+        "Recommendation",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RecommendationId",
+    7,
+);
+static RECOMMENDATION_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Recommendation$Title", "com.amazonaws.sesv2", "Recommendation"),
+    ::aws_smithy_schema::ShapeType::String,
+    "Title",
+    8,
+);
+static RECOMMENDATION_MEMBER_VITAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Recommendation$Vital", "com.amazonaws.sesv2", "Recommendation"),
+    ::aws_smithy_schema::ShapeType::String,
+    "Vital",
+    9,
+);
 static RECOMMENDATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Recommendation", "com.amazonaws.sesv2", "Recommendation"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -60,6 +82,9 @@ static RECOMMENDATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &RECOMMENDATION_MEMBER_CREATED_TIMESTAMP,
         &RECOMMENDATION_MEMBER_LAST_UPDATED_TIMESTAMP,
         &RECOMMENDATION_MEMBER_IMPACT,
+        &RECOMMENDATION_MEMBER_RECOMMENDATION_ID,
+        &RECOMMENDATION_MEMBER_TITLE,
+        &RECOMMENDATION_MEMBER_VITAL,
     ],
 );
 impl crate::types::Recommendation {
@@ -96,6 +121,15 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Recommenda
         }
         if let Some(ref val) = self.impact {
             ser.write_string(&RECOMMENDATION_MEMBER_IMPACT, val.as_str())?;
+        }
+        if let Some(ref val) = self.recommendation_id {
+            ser.write_string(&RECOMMENDATION_MEMBER_RECOMMENDATION_ID, val)?;
+        }
+        if let Some(ref val) = self.title {
+            ser.write_string(&RECOMMENDATION_MEMBER_TITLE, val)?;
+        }
+        if let Some(ref val) = self.vital {
+            ser.write_string(&RECOMMENDATION_MEMBER_VITAL, val.as_str())?;
         }
         Ok(())
     }
@@ -161,6 +195,27 @@ impl crate::types::builders::RecommendationBuilder {
                         deser.read_null()?;
                     } else {
                         self.impact = Some(crate::types::RecommendationImpact::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.recommendation_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.title = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.vital = Some(crate::types::HealthVitalName::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

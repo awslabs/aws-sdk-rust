@@ -13,6 +13,7 @@
 /// # let platformtype = unimplemented!();
 /// match platformtype {
 ///     PlatformType::AmazonLinux => { /* ... */ },
+///     PlatformType::ArmLambdaMicrovm => { /* ... */ },
 ///     PlatformType::Debian => { /* ... */ },
 ///     PlatformType::Ubuntu => { /* ... */ },
 ///     PlatformType::WindowsServer => { /* ... */ },
@@ -47,6 +48,8 @@ pub enum PlatformType {
     #[allow(missing_docs)] // documentation missing in model
     AmazonLinux,
     #[allow(missing_docs)] // documentation missing in model
+    ArmLambdaMicrovm,
+    #[allow(missing_docs)] // documentation missing in model
     Debian,
     #[allow(missing_docs)] // documentation missing in model
     Ubuntu,
@@ -60,6 +63,7 @@ impl ::std::convert::From<&str> for PlatformType {
     fn from(s: &str) -> Self {
         match s {
             "AMAZON_LINUX" => PlatformType::AmazonLinux,
+            "ARM_LAMBDA_MICROVM" => PlatformType::ArmLambdaMicrovm,
             "DEBIAN" => PlatformType::Debian,
             "UBUNTU" => PlatformType::Ubuntu,
             "WINDOWS_SERVER" => PlatformType::WindowsServer,
@@ -79,6 +83,7 @@ impl PlatformType {
     pub fn as_str(&self) -> &str {
         match self {
             PlatformType::AmazonLinux => "AMAZON_LINUX",
+            PlatformType::ArmLambdaMicrovm => "ARM_LAMBDA_MICROVM",
             PlatformType::Debian => "DEBIAN",
             PlatformType::Ubuntu => "UBUNTU",
             PlatformType::WindowsServer => "WINDOWS_SERVER",
@@ -87,7 +92,7 @@ impl PlatformType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AMAZON_LINUX", "DEBIAN", "UBUNTU", "WINDOWS_SERVER"]
+        &["AMAZON_LINUX", "ARM_LAMBDA_MICROVM", "DEBIAN", "UBUNTU", "WINDOWS_SERVER"]
     }
 }
 impl ::std::convert::AsRef<str> for PlatformType {
@@ -111,6 +116,7 @@ impl ::std::fmt::Display for PlatformType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             PlatformType::AmazonLinux => write!(f, "AMAZON_LINUX"),
+            PlatformType::ArmLambdaMicrovm => write!(f, "ARM_LAMBDA_MICROVM"),
             PlatformType::Debian => write!(f, "DEBIAN"),
             PlatformType::Ubuntu => write!(f, "UBUNTU"),
             PlatformType::WindowsServer => write!(f, "WINDOWS_SERVER"),

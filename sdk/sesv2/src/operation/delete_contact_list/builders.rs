@@ -23,6 +23,7 @@ impl crate::operation::delete_contact_list::builders::DeleteContactListInputBuil
 /// Fluent builder constructing a request to `DeleteContactList`.
 ///
 /// <p>Deletes a contact list and all of the contacts on that list.</p>
+/// <p>While a configuration set uses the contact list in its <code>ContactListOptions</code>, the request fails.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteContactListFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

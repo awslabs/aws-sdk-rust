@@ -8,6 +8,8 @@ pub struct ChainedInvokeOptions {
     pub function_name: ::std::string::String,
     /// <p>The tenant identifier for the chained invocation.</p>
     pub tenant_id: ::std::option::Option<::std::string::String>,
+    /// <p>Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to the invoked function in the context object.</p>
+    pub client_context: ::std::option::Option<::std::string::String>,
     /// <p>The X-Ray trace header to use when starting the chained invocation. This parameter is optional. If you omit this value, the child invocation inherits the parent durable execution's trace header.</p>
     /// <p>Specify this value on the <code>START</code> update for the chained invocation operation. For more information about the header format, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader">Tracing header</a> in the <i>X-Ray Developer Guide</i>.</p>
     pub x_amzn_trace_id: ::std::option::Option<::std::string::String>,
@@ -21,6 +23,10 @@ impl ChainedInvokeOptions {
     /// <p>The tenant identifier for the chained invocation.</p>
     pub fn tenant_id(&self) -> ::std::option::Option<&str> {
         self.tenant_id.as_deref()
+    }
+    /// <p>Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to the invoked function in the context object.</p>
+    pub fn client_context(&self) -> ::std::option::Option<&str> {
+        self.client_context.as_deref()
     }
     /// <p>The X-Ray trace header to use when starting the chained invocation. This parameter is optional. If you omit this value, the child invocation inherits the parent durable execution's trace header.</p>
     /// <p>Specify this value on the <code>START</code> update for the chained invocation operation. For more information about the header format, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader">Tracing header</a> in the <i>X-Ray Developer Guide</i>.</p>
@@ -41,6 +47,7 @@ impl ChainedInvokeOptions {
 pub struct ChainedInvokeOptionsBuilder {
     pub(crate) function_name: ::std::option::Option<::std::string::String>,
     pub(crate) tenant_id: ::std::option::Option<::std::string::String>,
+    pub(crate) client_context: ::std::option::Option<::std::string::String>,
     pub(crate) x_amzn_trace_id: ::std::option::Option<::std::string::String>,
 }
 impl ChainedInvokeOptionsBuilder {
@@ -73,6 +80,20 @@ impl ChainedInvokeOptionsBuilder {
     pub fn get_tenant_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.tenant_id
     }
+    /// <p>Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to the invoked function in the context object.</p>
+    pub fn client_context(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.client_context = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to the invoked function in the context object.</p>
+    pub fn set_client_context(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.client_context = input;
+        self
+    }
+    /// <p>Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to the invoked function in the context object.</p>
+    pub fn get_client_context(&self) -> &::std::option::Option<::std::string::String> {
+        &self.client_context
+    }
     /// <p>The X-Ray trace header to use when starting the chained invocation. This parameter is optional. If you omit this value, the child invocation inherits the parent durable execution's trace header.</p>
     /// <p>Specify this value on the <code>START</code> update for the chained invocation operation. For more information about the header format, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader">Tracing header</a> in the <i>X-Ray Developer Guide</i>.</p>
     pub fn x_amzn_trace_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -102,6 +123,7 @@ impl ChainedInvokeOptionsBuilder {
                 )
             })?,
             tenant_id: self.tenant_id,
+            client_context: self.client_context,
             x_amzn_trace_id: self.x_amzn_trace_id,
         })
     }

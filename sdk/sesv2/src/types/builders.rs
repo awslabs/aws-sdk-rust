@@ -19,6 +19,18 @@ pub use crate::types::_event_destination_definition::EventDestinationDefinitionB
 
 pub use crate::types::_email_content::EmailContentBuilder;
 
+pub use crate::types::_dns_setup_dkim::DnsSetupDkimBuilder;
+
+pub use crate::types::_dns_setup_mail_from::DnsSetupMailFromBuilder;
+
+pub use crate::types::_dns_setup_dmarc::DnsSetupDmarcBuilder;
+
+pub use crate::types::_dns_setup_tracking::DnsSetupTrackingBuilder;
+
+pub use crate::types::_dns_setup_bimi::DnsSetupBimiBuilder;
+
+pub use crate::types::_dns_setup_records::DnsSetupRecordsBuilder;
+
 pub use crate::types::_dkim_signing_attributes::DkimSigningAttributesBuilder;
 
 pub use crate::types::_dkim_attributes::DkimAttributesBuilder;
@@ -71,6 +83,8 @@ pub use crate::types::_failure_info::FailureInfoBuilder;
 
 pub use crate::types::_export_statistics::ExportStatisticsBuilder;
 
+pub use crate::types::_recommendation_details::RecommendationDetailsBuilder;
+
 pub use crate::types::_reputation_entity::ReputationEntityBuilder;
 
 pub use crate::types::_suppressed_destination::SuppressedDestinationBuilder;
@@ -105,6 +119,10 @@ pub use crate::types::_dashboard_options::DashboardOptionsBuilder;
 
 pub use crate::types::_guardian_options::GuardianOptionsBuilder;
 
+pub use crate::types::_no_contact_list_options::NoContactListOptionsBuilder;
+
+pub use crate::types::_configuration_set_list_management_options::ConfigurationSetListManagementOptionsBuilder;
+
 pub use crate::types::_kinesis_firehose_destination::KinesisFirehoseDestinationBuilder;
 
 pub use crate::types::_cloud_watch_destination::CloudWatchDestinationBuilder;
@@ -125,6 +143,8 @@ pub use crate::types::_raw_message::RawMessageBuilder;
 
 pub use crate::types::_template::TemplateBuilder;
 
+pub use crate::types::_dns_setup_records_result::DnsSetupRecordsResultBuilder;
+
 pub use crate::types::_metrics_data_source::MetricsDataSourceBuilder;
 
 pub use crate::types::_message_insights_data_source::MessageInsightsDataSourceBuilder;
@@ -141,6 +161,8 @@ pub use crate::types::_guardian_attributes::GuardianAttributesBuilder;
 
 pub use crate::types::_event_destination::EventDestinationBuilder;
 
+pub use crate::types::_contact_attributes_schema_detail::ContactAttributesSchemaDetailBuilder;
+
 pub use crate::types::_domain_deliverability_tracking_option::DomainDeliverabilityTrackingOptionBuilder;
 
 pub use crate::types::_isp_placement::IspPlacementBuilder;
@@ -155,11 +177,15 @@ pub use crate::types::_email_address_insights_mailbox_evaluations::EmailAddressI
 
 pub use crate::types::_soa_record::SoaRecordBuilder;
 
+pub use crate::types::_health_vital::HealthVitalBuilder;
+
 pub use crate::types::_message_tag::MessageTagBuilder;
 
 pub use crate::types::_email_insights::EmailInsightsBuilder;
 
 pub use crate::types::_route::RouteBuilder;
+
+pub use crate::types::_recommendation_action::RecommendationActionBuilder;
 
 pub use crate::types::_status_record::StatusRecordBuilder;
 
@@ -168,6 +194,8 @@ pub use crate::types::_suppressed_destination_attributes::SuppressedDestinationA
 pub use crate::types::_contact_list::ContactListBuilder;
 
 pub use crate::types::_topic_filter::TopicFilterBuilder;
+
+pub use crate::types::_contact_attribute_filter::ContactAttributeFilterBuilder;
 
 pub use crate::types::_contact::ContactBuilder;
 
@@ -184,6 +212,8 @@ pub use crate::types::_export_job_summary::ExportJobSummaryBuilder;
 pub use crate::types::_import_job_summary::ImportJobSummaryBuilder;
 
 pub use crate::types::_multi_region_endpoint::MultiRegionEndpointBuilder;
+
+pub use crate::types::_recommendation_event::RecommendationEventBuilder;
 
 pub use crate::types::_recommendation::RecommendationBuilder;
 
@@ -213,6 +243,8 @@ pub use crate::types::_body::BodyBuilder;
 
 pub use crate::types::_message_insights_filters::MessageInsightsFiltersBuilder;
 
+pub use crate::types::_email_address_validation::EmailAddressValidationBuilder;
+
 pub use crate::types::_route_details::RouteDetailsBuilder;
 
 pub use crate::types::_blacklist_entry::BlacklistEntryBuilder;
@@ -233,7 +265,11 @@ pub use crate::types::_attachment::AttachmentBuilder;
 
 pub use crate::types::_export_metric::ExportMetricBuilder;
 
+pub use crate::types::_health_issue::HealthIssueBuilder;
+
 pub use crate::types::_insights_event::InsightsEventBuilder;
+
+pub use crate::types::_contact_attribute_filter_group::ContactAttributeFilterGroupBuilder;
 
 pub use crate::types::_replacement_template::ReplacementTemplateBuilder;
 
@@ -242,3 +278,13 @@ pub use crate::types::_event_details::EventDetailsBuilder;
 pub use crate::types::_bounce::BounceBuilder;
 
 pub use crate::types::_complaint::ComplaintBuilder;
+
+pub use crate::types::_contact_attribute_string_expression::ContactAttributeStringExpressionBuilder;
+
+pub use crate::types::_contact_attribute_number_expression::ContactAttributeNumberExpressionBuilder;
+
+pub use crate::types::_contact_attribute_boolean_expression::ContactAttributeBooleanExpressionBuilder;
+
+pub use crate::types::_contact_attribute_date_expression::ContactAttributeDateExpressionBuilder;
+
+pub use crate::types::_contact_attribute_existence_expression::ContactAttributeExistenceExpressionBuilder;

@@ -53,6 +53,40 @@ static CREATECONTACTLISTINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> 
     3,
 )
 .with_list_member(&CREATECONTACTLISTINPUT_MEMBER_TAGS_MEMBER);
+static CREATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactAttributesSchema$key",
+        "com.amazonaws.sesv2",
+        "ContactAttributesSchema",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static CREATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactAttributesSchema$value",
+        "com.amazonaws.sesv2",
+        "ContactAttributesSchema",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static CREATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#CreateContactListInput$AttributesSchema",
+        "com.amazonaws.sesv2.synthetic",
+        "CreateContactListInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "AttributesSchema",
+    4,
+)
+.with_map_members(
+    &CREATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_KEY,
+    &CREATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA_VALUE,
+);
 static CREATECONTACTLISTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#CreateContactListInput",
@@ -65,6 +99,7 @@ static CREATECONTACTLISTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &CREATECONTACTLISTINPUT_MEMBER_TOPICS,
         &CREATECONTACTLISTINPUT_MEMBER_DESCRIPTION,
         &CREATECONTACTLISTINPUT_MEMBER_TAGS,
+        &CREATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/v2/email/contact-lists", None))
@@ -107,6 +142,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::Tag::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.attributes_schema {
+            ser.write_map(
+                &CREATECONTACTLISTINPUT_MEMBER_ATTRIBUTES_SCHEMA,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value.as_str())?;
                     }
                     Ok(())
                 },
@@ -165,6 +212,23 @@ impl crate::operation::create_contact_list::builders::CreateContactListInputBuil
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
                                 container.push(crate::types::Tag::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attributes_schema = Some({
+                            let mut container = std::collections::HashMap::new();
+                            deser.read_map(member, &mut |key, deser| {
+                                container.insert(
+                                    key,
+                                    crate::types::ContactAttributeType::from(deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str()),
+                                );
                                 Ok(())
                             })?;
                             container

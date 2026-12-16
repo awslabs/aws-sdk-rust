@@ -2230,6 +2230,9 @@ pub mod modify_reserved_instances;
 /// Types for the `ModifyRouteServer` operation.
 pub mod modify_route_server;
 
+/// Types for the `ModifySecurityGroupAttribute` operation.
+pub mod modify_security_group_attribute;
+
 /// Types for the `ModifySecurityGroupRules` operation.
 pub mod modify_security_group_rules;
 
@@ -2493,6 +2496,9 @@ pub mod reset_instance_attribute;
 
 /// Types for the `ResetNetworkInterfaceAttribute` operation.
 pub mod reset_network_interface_attribute;
+
+/// Types for the `ResetSecurityGroupAttribute` operation.
+pub mod reset_security_group_attribute;
 
 /// Types for the `ResetSnapshotAttribute` operation.
 pub mod reset_snapshot_attribute;

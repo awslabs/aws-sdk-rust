@@ -19,6 +19,16 @@ static PINVERIFICATIONATTRIBUTES_MEMBER_IBM3624PIN: ::aws_smithy_schema::Schema<
     "Ibm3624Pin",
     1,
 );
+static PINVERIFICATIONATTRIBUTES_MEMBER_STOREDPINBLOCK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.paymentcryptographydata#PinVerificationAttributes$StoredPinBlock",
+        "com.amazonaws.paymentcryptographydata",
+        "PinVerificationAttributes",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "StoredPinBlock",
+    2,
+);
 static PINVERIFICATIONATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.paymentcryptographydata#PinVerificationAttributes",
@@ -26,7 +36,11 @@ static PINVERIFICATIONATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = 
         "PinVerificationAttributes",
     ),
     ::aws_smithy_schema::ShapeType::Union,
-    &[&PINVERIFICATIONATTRIBUTES_MEMBER_VISAPIN, &PINVERIFICATIONATTRIBUTES_MEMBER_IBM3624PIN],
+    &[
+        &PINVERIFICATIONATTRIBUTES_MEMBER_VISAPIN,
+        &PINVERIFICATIONATTRIBUTES_MEMBER_IBM3624PIN,
+        &PINVERIFICATIONATTRIBUTES_MEMBER_STOREDPINBLOCK,
+    ],
 );
 impl crate::types::PinVerificationAttributes {
     /// The schema for this shape.
@@ -48,6 +62,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::PinVerific
             }
             Self::Ibm3624Pin(val) => {
                 ser.write_struct(&PINVERIFICATIONATTRIBUTES_MEMBER_IBM3624PIN, val)?;
+            }
+            Self::StoredPinBlock(val) => {
+                ser.write_struct(&PINVERIFICATIONATTRIBUTES_MEMBER_STOREDPINBLOCK, val)?;
             }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
@@ -72,6 +89,7 @@ impl crate::types::PinVerificationAttributes {
             result = ::std::option::Option::Some(match member.member_index() {
                 Some(0) => Self::VisaPin(crate::types::VisaPinVerification::deserialize(deser)?),
                 Some(1) => Self::Ibm3624Pin(crate::types::Ibm3624PinVerification::deserialize(deser)?),
+                Some(2) => Self::StoredPinBlock(crate::types::StoredPinBlockVerification::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

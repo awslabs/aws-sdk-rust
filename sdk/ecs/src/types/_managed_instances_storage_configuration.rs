@@ -4,13 +4,37 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ManagedInstancesStorageConfiguration {
-    /// <p>The size of the data volume.</p>
+    /// <p>The size of the data volume, in GiB. If you don't specify a size, Amazon ECS uses 80 GiB.</p>
     pub storage_size_gib: ::std::option::Option<i32>,
+    /// <p>The EBS volume type of the data volume. This parameter maps 1:1 with the <code>VolumeType</code> parameter of the CreateVolume API. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    /// <p>If you don't specify a volume type, Amazon ECS uses <code>gp3</code>.</p>
+    pub volume_type: ::std::option::Option<::std::string::String>,
+    /// <p>The number of I/O operations per second (IOPS) to provision for the data volume. This parameter maps 1:1 with the <code>Iops</code> parameter of the CreateVolume API. The supported range depends on the volume type and size. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify IOPS, Amazon EC2 uses the default for the volume type.</p>
+    pub iops: ::std::option::Option<i32>,
+    /// <p>The throughput to provision for the data volume, in MiB/s. This parameter maps 1:1 with the <code>Throughput</code> parameter of the CreateVolume API. The supported range depends on the volume type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify throughput, Amazon EC2 uses the default for the volume type.</p>
+    pub throughput_mibps: ::std::option::Option<i32>,
 }
 impl ManagedInstancesStorageConfiguration {
-    /// <p>The size of the data volume.</p>
+    /// <p>The size of the data volume, in GiB. If you don't specify a size, Amazon ECS uses 80 GiB.</p>
     pub fn storage_size_gib(&self) -> ::std::option::Option<i32> {
         self.storage_size_gib
+    }
+    /// <p>The EBS volume type of the data volume. This parameter maps 1:1 with the <code>VolumeType</code> parameter of the CreateVolume API. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    /// <p>If you don't specify a volume type, Amazon ECS uses <code>gp3</code>.</p>
+    pub fn volume_type(&self) -> ::std::option::Option<&str> {
+        self.volume_type.as_deref()
+    }
+    /// <p>The number of I/O operations per second (IOPS) to provision for the data volume. This parameter maps 1:1 with the <code>Iops</code> parameter of the CreateVolume API. The supported range depends on the volume type and size. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify IOPS, Amazon EC2 uses the default for the volume type.</p>
+    pub fn iops(&self) -> ::std::option::Option<i32> {
+        self.iops
+    }
+    /// <p>The throughput to provision for the data volume, in MiB/s. This parameter maps 1:1 with the <code>Throughput</code> parameter of the CreateVolume API. The supported range depends on the volume type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify throughput, Amazon EC2 uses the default for the volume type.</p>
+    pub fn throughput_mibps(&self) -> ::std::option::Option<i32> {
+        self.throughput_mibps
     }
 }
 impl ManagedInstancesStorageConfiguration {
@@ -25,26 +49,83 @@ impl ManagedInstancesStorageConfiguration {
 #[non_exhaustive]
 pub struct ManagedInstancesStorageConfigurationBuilder {
     pub(crate) storage_size_gib: ::std::option::Option<i32>,
+    pub(crate) volume_type: ::std::option::Option<::std::string::String>,
+    pub(crate) iops: ::std::option::Option<i32>,
+    pub(crate) throughput_mibps: ::std::option::Option<i32>,
 }
 impl ManagedInstancesStorageConfigurationBuilder {
-    /// <p>The size of the data volume.</p>
+    /// <p>The size of the data volume, in GiB. If you don't specify a size, Amazon ECS uses 80 GiB.</p>
     pub fn storage_size_gib(mut self, input: i32) -> Self {
         self.storage_size_gib = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The size of the data volume.</p>
+    /// <p>The size of the data volume, in GiB. If you don't specify a size, Amazon ECS uses 80 GiB.</p>
     pub fn set_storage_size_gib(mut self, input: ::std::option::Option<i32>) -> Self {
         self.storage_size_gib = input;
         self
     }
-    /// <p>The size of the data volume.</p>
+    /// <p>The size of the data volume, in GiB. If you don't specify a size, Amazon ECS uses 80 GiB.</p>
     pub fn get_storage_size_gib(&self) -> &::std::option::Option<i32> {
         &self.storage_size_gib
+    }
+    /// <p>The EBS volume type of the data volume. This parameter maps 1:1 with the <code>VolumeType</code> parameter of the CreateVolume API. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    /// <p>If you don't specify a volume type, Amazon ECS uses <code>gp3</code>.</p>
+    pub fn volume_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.volume_type = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The EBS volume type of the data volume. This parameter maps 1:1 with the <code>VolumeType</code> parameter of the CreateVolume API. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    /// <p>If you don't specify a volume type, Amazon ECS uses <code>gp3</code>.</p>
+    pub fn set_volume_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.volume_type = input;
+        self
+    }
+    /// <p>The EBS volume type of the data volume. This parameter maps 1:1 with the <code>VolumeType</code> parameter of the CreateVolume API. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    /// <p>If you don't specify a volume type, Amazon ECS uses <code>gp3</code>.</p>
+    pub fn get_volume_type(&self) -> &::std::option::Option<::std::string::String> {
+        &self.volume_type
+    }
+    /// <p>The number of I/O operations per second (IOPS) to provision for the data volume. This parameter maps 1:1 with the <code>Iops</code> parameter of the CreateVolume API. The supported range depends on the volume type and size. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify IOPS, Amazon EC2 uses the default for the volume type.</p>
+    pub fn iops(mut self, input: i32) -> Self {
+        self.iops = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of I/O operations per second (IOPS) to provision for the data volume. This parameter maps 1:1 with the <code>Iops</code> parameter of the CreateVolume API. The supported range depends on the volume type and size. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify IOPS, Amazon EC2 uses the default for the volume type.</p>
+    pub fn set_iops(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.iops = input;
+        self
+    }
+    /// <p>The number of I/O operations per second (IOPS) to provision for the data volume. This parameter maps 1:1 with the <code>Iops</code> parameter of the CreateVolume API. The supported range depends on the volume type and size. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify IOPS, Amazon EC2 uses the default for the volume type.</p>
+    pub fn get_iops(&self) -> &::std::option::Option<i32> {
+        &self.iops
+    }
+    /// <p>The throughput to provision for the data volume, in MiB/s. This parameter maps 1:1 with the <code>Throughput</code> parameter of the CreateVolume API. The supported range depends on the volume type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify throughput, Amazon EC2 uses the default for the volume type.</p>
+    pub fn throughput_mibps(mut self, input: i32) -> Self {
+        self.throughput_mibps = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The throughput to provision for the data volume, in MiB/s. This parameter maps 1:1 with the <code>Throughput</code> parameter of the CreateVolume API. The supported range depends on the volume type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify throughput, Amazon EC2 uses the default for the volume type.</p>
+    pub fn set_throughput_mibps(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.throughput_mibps = input;
+        self
+    }
+    /// <p>The throughput to provision for the data volume, in MiB/s. This parameter maps 1:1 with the <code>Throughput</code> parameter of the CreateVolume API. The supported range depends on the volume type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html">CreateVolume</a> in the <i>Amazon EC2 API Reference</i>.</p>
+    /// <p>If you don't specify throughput, Amazon EC2 uses the default for the volume type.</p>
+    pub fn get_throughput_mibps(&self) -> &::std::option::Option<i32> {
+        &self.throughput_mibps
     }
     /// Consumes the builder and constructs a [`ManagedInstancesStorageConfiguration`](crate::types::ManagedInstancesStorageConfiguration).
     pub fn build(self) -> crate::types::ManagedInstancesStorageConfiguration {
         crate::types::ManagedInstancesStorageConfiguration {
             storage_size_gib: self.storage_size_gib,
+            volume_type: self.volume_type,
+            iops: self.iops,
+            throughput_mibps: self.throughput_mibps,
         }
     }
 }

@@ -47,13 +47,35 @@ pub(crate) mod shape_concurrent_modification_exception;
 
 pub(crate) mod shape_configuration_overrides;
 
+pub(crate) mod shape_configuration_set_list_management_options;
+
 pub(crate) mod shape_conflict_exception;
 
 pub(crate) mod shape_contact;
 
+pub(crate) mod shape_contact_attribute_boolean_expression;
+
+pub(crate) mod shape_contact_attribute_date_expression;
+
+pub(crate) mod shape_contact_attribute_existence_expression;
+
+pub(crate) mod shape_contact_attribute_expression;
+
+pub(crate) mod shape_contact_attribute_filter;
+
+pub(crate) mod shape_contact_attribute_filter_group;
+
+pub(crate) mod shape_contact_attribute_number_expression;
+
+pub(crate) mod shape_contact_attribute_string_expression;
+
+pub(crate) mod shape_contact_attributes_schema_detail;
+
 pub(crate) mod shape_contact_list;
 
 pub(crate) mod shape_contact_list_destination;
+
+pub(crate) mod shape_contact_list_options;
 
 pub(crate) mod shape_content;
 
@@ -84,6 +106,10 @@ pub(crate) mod shape_create_dedicated_ip_pool_output_output;
 pub(crate) mod shape_create_deliverability_test_report_input_input;
 
 pub(crate) mod shape_create_deliverability_test_report_output_output;
+
+pub(crate) mod shape_create_dns_setup_url_input_input;
+
+pub(crate) mod shape_create_dns_setup_url_output_output;
 
 pub(crate) mod shape_create_email_identity_input_input;
 
@@ -201,6 +227,22 @@ pub(crate) mod shape_dkim_attributes;
 
 pub(crate) mod shape_dkim_signing_attributes;
 
+pub(crate) mod shape_dns_setup_bimi;
+
+pub(crate) mod shape_dns_setup_dkim;
+
+pub(crate) mod shape_dns_setup_dmarc;
+
+pub(crate) mod shape_dns_setup_mail_from;
+
+pub(crate) mod shape_dns_setup_not_supported_exception;
+
+pub(crate) mod shape_dns_setup_records;
+
+pub(crate) mod shape_dns_setup_records_result;
+
+pub(crate) mod shape_dns_setup_tracking;
+
 pub(crate) mod shape_domain_deliverability_campaign;
 
 pub(crate) mod shape_domain_deliverability_tracking_option;
@@ -210,6 +252,8 @@ pub(crate) mod shape_domain_isp_placement;
 pub(crate) mod shape_email_address_insights_mailbox_evaluations;
 
 pub(crate) mod shape_email_address_insights_verdict;
+
+pub(crate) mod shape_email_address_validation;
 
 pub(crate) mod shape_email_content;
 
@@ -315,6 +359,10 @@ pub(crate) mod shape_get_export_job_input_input;
 
 pub(crate) mod shape_get_export_job_output_output;
 
+pub(crate) mod shape_get_health_input_input;
+
+pub(crate) mod shape_get_health_output_output;
+
 pub(crate) mod shape_get_import_job_input_input;
 
 pub(crate) mod shape_get_import_job_output_output;
@@ -326,6 +374,10 @@ pub(crate) mod shape_get_message_insights_output_output;
 pub(crate) mod shape_get_multi_region_endpoint_input_input;
 
 pub(crate) mod shape_get_multi_region_endpoint_output_output;
+
+pub(crate) mod shape_get_recommendation_input_input;
+
+pub(crate) mod shape_get_recommendation_output_output;
 
 pub(crate) mod shape_get_reputation_entity_input_input;
 
@@ -342,6 +394,10 @@ pub(crate) mod shape_get_tenant_output_output;
 pub(crate) mod shape_guardian_attributes;
 
 pub(crate) mod shape_guardian_options;
+
+pub(crate) mod shape_health_issue;
+
+pub(crate) mod shape_health_vital;
 
 pub(crate) mod shape_identity_certificate;
 
@@ -423,6 +479,10 @@ pub(crate) mod shape_list_multi_region_endpoints_input_input;
 
 pub(crate) mod shape_list_multi_region_endpoints_output_output;
 
+pub(crate) mod shape_list_recommendation_events_input_input;
+
+pub(crate) mod shape_list_recommendation_events_output_output;
+
 pub(crate) mod shape_list_recommendations_input_input;
 
 pub(crate) mod shape_list_recommendations_output_output;
@@ -480,6 +540,8 @@ pub(crate) mod shape_metric_data_result;
 pub(crate) mod shape_metrics_data_source;
 
 pub(crate) mod shape_multi_region_endpoint;
+
+pub(crate) mod shape_no_contact_list_options;
 
 pub(crate) mod shape_not_found_exception;
 
@@ -594,6 +656,12 @@ pub(crate) mod shape_put_tenant_suppression_attributes_output_output;
 pub(crate) mod shape_raw_message;
 
 pub(crate) mod shape_recommendation;
+
+pub(crate) mod shape_recommendation_action;
+
+pub(crate) mod shape_recommendation_details;
+
+pub(crate) mod shape_recommendation_event;
 
 pub(crate) mod shape_replacement_email_content;
 
@@ -722,6 +790,10 @@ pub(crate) mod shape_update_email_identity_policy_output_output;
 pub(crate) mod shape_update_email_template_input_input;
 
 pub(crate) mod shape_update_email_template_output_output;
+
+pub(crate) mod shape_update_recommendation_input_input;
+
+pub(crate) mod shape_update_recommendation_output_output;
 
 pub(crate) mod shape_update_reputation_entity_customer_managed_status_input_input;
 

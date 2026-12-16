@@ -11,6 +11,10 @@ pub struct UpdateConfigurationSetInput {
     /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
     /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
     pub tracking_options: ::std::option::Option<crate::types::TrackingOptions>,
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub contact_list_options: ::std::option::Option<crate::types::ContactListOptions>,
 }
 impl UpdateConfigurationSetInput {
     /// <p>The name of the configuration set to update.</p>
@@ -25,6 +29,12 @@ impl UpdateConfigurationSetInput {
     /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
     pub fn tracking_options(&self) -> ::std::option::Option<&crate::types::TrackingOptions> {
         self.tracking_options.as_ref()
+    }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn contact_list_options(&self) -> ::std::option::Option<&crate::types::ContactListOptions> {
+        self.contact_list_options.as_ref()
     }
 }
 impl UpdateConfigurationSetInput {
@@ -41,6 +51,7 @@ pub struct UpdateConfigurationSetInputBuilder {
     pub(crate) configuration_set_name: ::std::option::Option<::std::string::String>,
     pub(crate) message_security_options: ::std::option::Option<crate::types::MessageSecurityOptions>,
     pub(crate) tracking_options: ::std::option::Option<crate::types::TrackingOptions>,
+    pub(crate) contact_list_options: ::std::option::Option<crate::types::ContactListOptions>,
 }
 impl UpdateConfigurationSetInputBuilder {
     /// <p>The name of the configuration set to update.</p>
@@ -89,6 +100,26 @@ impl UpdateConfigurationSetInputBuilder {
     pub fn get_tracking_options(&self) -> &::std::option::Option<crate::types::TrackingOptions> {
         &self.tracking_options
     }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn contact_list_options(mut self, input: crate::types::ContactListOptions) -> Self {
+        self.contact_list_options = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn set_contact_list_options(mut self, input: ::std::option::Option<crate::types::ContactListOptions>) -> Self {
+        self.contact_list_options = input;
+        self
+    }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn get_contact_list_options(&self) -> &::std::option::Option<crate::types::ContactListOptions> {
+        &self.contact_list_options
+    }
     /// Consumes the builder and constructs a [`UpdateConfigurationSetInput`](crate::operation::update_configuration_set::UpdateConfigurationSetInput).
     pub fn build(
         self,
@@ -100,6 +131,7 @@ impl UpdateConfigurationSetInputBuilder {
             configuration_set_name: self.configuration_set_name,
             message_security_options: self.message_security_options,
             tracking_options: self.tracking_options,
+            contact_list_options: self.contact_list_options,
         })
     }
 }

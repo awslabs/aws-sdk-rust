@@ -9,6 +9,26 @@ static AIRECOMMENDATIONCONSTRAINT_MEMBER_METRIC: ::aws_smithy_schema::Schema<'st
     "Metric",
     0,
 );
+static AIRECOMMENDATIONCONSTRAINT_MEMBER_STAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendationConstraint$Stat",
+        "com.amazonaws.sagemaker",
+        "AIRecommendationConstraint",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "Stat",
+    1,
+);
+static AIRECOMMENDATIONCONSTRAINT_MEMBER_TARGET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendationConstraint$Target",
+        "com.amazonaws.sagemaker",
+        "AIRecommendationConstraint",
+    ),
+    ::aws_smithy_schema::ShapeType::Float,
+    "Target",
+    2,
+);
 static AIRECOMMENDATIONCONSTRAINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker#AIRecommendationConstraint",
@@ -16,7 +36,11 @@ static AIRECOMMENDATIONCONSTRAINT_SCHEMA: ::aws_smithy_schema::Schema<'static> =
         "AIRecommendationConstraint",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&AIRECOMMENDATIONCONSTRAINT_MEMBER_METRIC],
+    &[
+        &AIRECOMMENDATIONCONSTRAINT_MEMBER_METRIC,
+        &AIRECOMMENDATIONCONSTRAINT_MEMBER_STAT,
+        &AIRECOMMENDATIONCONSTRAINT_MEMBER_TARGET,
+    ],
 );
 impl crate::types::AiRecommendationConstraint {
     /// The schema for this shape.
@@ -34,6 +58,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AiRecommen
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.metric {
             ser.write_string(&AIRECOMMENDATIONCONSTRAINT_MEMBER_METRIC, val.as_str())?;
+        }
+        if let Some(ref val) = self.stat {
+            ser.write_string(&AIRECOMMENDATIONCONSTRAINT_MEMBER_STAT, val.as_str())?;
+        }
+        if let Some(ref val) = self.target {
+            ser.write_float(&AIRECOMMENDATIONCONSTRAINT_MEMBER_TARGET, *val)?;
         }
         Ok(())
     }
@@ -57,6 +87,20 @@ impl crate::types::builders::AiRecommendationConstraintBuilder {
                         deser.read_null()?;
                     } else {
                         self.metric = Some(crate::types::AiRecommendationMetric::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.stat = Some(crate::types::AiRecommendationStat::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.target = Some(deser.read_float(member)?);
                     }
                 }
                 _ => {}

@@ -94,6 +94,21 @@ pub fn de_create_security_group(
                 builder = builder.set_security_group_arn(var_3);
             }
             ,
+            s if s.matches("maxRules") /* MaxRules com.amazonaws.ec2.synthetic#CreateSecurityGroupOutput$MaxRules */ =>  {
+                let var_4 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#BoxedInteger`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_max_rules(var_4);
+            }
+            ,
             _ => {}
         }
     }

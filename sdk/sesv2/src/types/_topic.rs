@@ -12,6 +12,10 @@ pub struct Topic {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>The default subscription status to be applied to a contact if the contact has not noted their preference for subscribing to a topic.</p>
     pub default_subscription_status: crate::types::SubscriptionStatus,
+    /// <p>Specifies whether Amazon SES manages subscriptions for the topic. If the value is <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses <code>ENABLED</code>.</p>
+    /// <p>You set this value when you create the topic. An <code>UpdateContactList</code> request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.</p>
+    /// <p>A topic whose value is <code>DISABLED</code> isn't in <code>TopicDefaultPreferences</code>, and isn't in the <code>TopicPreferences</code> of a <code>GetContact</code> or <code>ListContacts</code> response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.</p>
+    pub subscription_management: ::std::option::Option<crate::types::FeatureStatus>,
 }
 impl Topic {
     /// <p>The name of the topic.</p>
@@ -32,6 +36,12 @@ impl Topic {
     pub fn default_subscription_status(&self) -> &crate::types::SubscriptionStatus {
         &self.default_subscription_status
     }
+    /// <p>Specifies whether Amazon SES manages subscriptions for the topic. If the value is <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses <code>ENABLED</code>.</p>
+    /// <p>You set this value when you create the topic. An <code>UpdateContactList</code> request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.</p>
+    /// <p>A topic whose value is <code>DISABLED</code> isn't in <code>TopicDefaultPreferences</code>, and isn't in the <code>TopicPreferences</code> of a <code>GetContact</code> or <code>ListContacts</code> response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.</p>
+    pub fn subscription_management(&self) -> ::std::option::Option<&crate::types::FeatureStatus> {
+        self.subscription_management.as_ref()
+    }
 }
 impl Topic {
     /// Creates a new builder-style object to manufacture [`Topic`](crate::types::Topic).
@@ -48,6 +58,7 @@ pub struct TopicBuilder {
     pub(crate) display_name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) default_subscription_status: ::std::option::Option<crate::types::SubscriptionStatus>,
+    pub(crate) subscription_management: ::std::option::Option<crate::types::FeatureStatus>,
 }
 impl TopicBuilder {
     /// <p>The name of the topic.</p>
@@ -109,6 +120,26 @@ impl TopicBuilder {
     pub fn get_default_subscription_status(&self) -> &::std::option::Option<crate::types::SubscriptionStatus> {
         &self.default_subscription_status
     }
+    /// <p>Specifies whether Amazon SES manages subscriptions for the topic. If the value is <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses <code>ENABLED</code>.</p>
+    /// <p>You set this value when you create the topic. An <code>UpdateContactList</code> request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.</p>
+    /// <p>A topic whose value is <code>DISABLED</code> isn't in <code>TopicDefaultPreferences</code>, and isn't in the <code>TopicPreferences</code> of a <code>GetContact</code> or <code>ListContacts</code> response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.</p>
+    pub fn subscription_management(mut self, input: crate::types::FeatureStatus) -> Self {
+        self.subscription_management = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether Amazon SES manages subscriptions for the topic. If the value is <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses <code>ENABLED</code>.</p>
+    /// <p>You set this value when you create the topic. An <code>UpdateContactList</code> request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.</p>
+    /// <p>A topic whose value is <code>DISABLED</code> isn't in <code>TopicDefaultPreferences</code>, and isn't in the <code>TopicPreferences</code> of a <code>GetContact</code> or <code>ListContacts</code> response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.</p>
+    pub fn set_subscription_management(mut self, input: ::std::option::Option<crate::types::FeatureStatus>) -> Self {
+        self.subscription_management = input;
+        self
+    }
+    /// <p>Specifies whether Amazon SES manages subscriptions for the topic. If the value is <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses <code>ENABLED</code>.</p>
+    /// <p>You set this value when you create the topic. An <code>UpdateContactList</code> request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.</p>
+    /// <p>A topic whose value is <code>DISABLED</code> isn't in <code>TopicDefaultPreferences</code>, and isn't in the <code>TopicPreferences</code> of a <code>GetContact</code> or <code>ListContacts</code> response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.</p>
+    pub fn get_subscription_management(&self) -> &::std::option::Option<crate::types::FeatureStatus> {
+        &self.subscription_management
+    }
     /// Consumes the builder and constructs a [`Topic`](crate::types::Topic).
     /// This method will fail if any of the following fields are not set:
     /// - [`topic_name`](crate::types::builders::TopicBuilder::topic_name)
@@ -135,6 +166,7 @@ impl TopicBuilder {
                     "default_subscription_status was not specified but it is required when building Topic",
                 )
             })?,
+            subscription_management: self.subscription_management,
         })
     }
 }

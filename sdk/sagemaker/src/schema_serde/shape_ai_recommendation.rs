@@ -91,6 +91,37 @@ static AIRECOMMENDATION_MEMBER_ADAPTER_DETAILS: ::aws_smithy_schema::Schema<'sta
     "AdapterDetails",
     6,
 );
+static AIRECOMMENDATION_MEMBER_TARGET_EVALUATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendationTargetEvaluationList$member",
+        "com.amazonaws.sagemaker",
+        "AIRecommendationTargetEvaluationList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static AIRECOMMENDATION_MEMBER_TARGET_EVALUATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendation$TargetEvaluations",
+        "com.amazonaws.sagemaker",
+        "AIRecommendation",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "TargetEvaluations",
+    7,
+)
+.with_list_member(&AIRECOMMENDATION_MEMBER_TARGET_EVALUATIONS_MEMBER);
+static AIRECOMMENDATION_MEMBER_ESTIMATED_COST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendation$EstimatedCost",
+        "com.amazonaws.sagemaker",
+        "AIRecommendation",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "EstimatedCost",
+    8,
+);
 static AIRECOMMENDATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#AIRecommendation", "com.amazonaws.sagemaker", "AIRecommendation"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -102,6 +133,8 @@ static AIRECOMMENDATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &AIRECOMMENDATION_MEMBER_AI_BENCHMARK_JOB_ARN,
         &AIRECOMMENDATION_MEMBER_EXPECTED_PERFORMANCE,
         &AIRECOMMENDATION_MEMBER_ADAPTER_DETAILS,
+        &AIRECOMMENDATION_MEMBER_TARGET_EVALUATIONS,
+        &AIRECOMMENDATION_MEMBER_ESTIMATED_COST,
     ],
 );
 impl crate::types::AiRecommendation {
@@ -154,6 +187,20 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AiRecommen
         }
         if let Some(ref val) = self.adapter_details {
             ser.write_struct(&AIRECOMMENDATION_MEMBER_ADAPTER_DETAILS, val)?;
+        }
+        if let Some(ref val) = self.target_evaluations {
+            ser.write_list(
+                &AIRECOMMENDATION_MEMBER_TARGET_EVALUATIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::AiRecommendationTargetEvaluation::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.estimated_cost {
+            ser.write_struct(&AIRECOMMENDATION_MEMBER_ESTIMATED_COST, val)?;
         }
         Ok(())
     }
@@ -233,6 +280,27 @@ impl crate::types::builders::AiRecommendationBuilder {
                         deser.read_null()?;
                     } else {
                         self.adapter_details = Some(crate::types::AiRecommendationAdapterDetails::deserialize(deser)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.target_evaluations = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::AiRecommendationTargetEvaluation::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.estimated_cost = Some(crate::types::AiRecommendationEstimatedCost::deserialize(deser)?);
                     }
                 }
                 _ => {}

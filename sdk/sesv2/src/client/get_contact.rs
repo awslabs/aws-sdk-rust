@@ -8,12 +8,14 @@ impl super::Client {
     /// - On success, responds with [`GetContactOutput`](crate::operation::get_contact::GetContactOutput) with field(s):
     ///   - [`contact_list_name(Option<String>)`](crate::operation::get_contact::GetContactOutput::contact_list_name): <p>The name of the contact list to which the contact belongs.</p>
     ///   - [`email_address(Option<String>)`](crate::operation::get_contact::GetContactOutput::email_address): <p>The contact's email address.</p>
-    ///   - [`topic_preferences(Option<Vec::<TopicPreference>>)`](crate::operation::get_contact::GetContactOutput::topic_preferences): <p>The contact's preference for being opted-in to or opted-out of a topic.&gt;</p>
-    ///   - [`topic_default_preferences(Option<Vec::<TopicPreference>>)`](crate::operation::get_contact::GetContactOutput::topic_default_preferences): <p>The default topic preferences applied to the contact.</p>
+    ///   - [`topic_preferences(Option<Vec::<TopicPreference>>)`](crate::operation::get_contact::GetContactOutput::topic_preferences): <p>The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
+    ///   - [`topic_default_preferences(Option<Vec::<TopicPreference>>)`](crate::operation::get_contact::GetContactOutput::topic_default_preferences): <p>The default topic preferences applied to the contact. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     ///   - [`unsubscribe_all(bool)`](crate::operation::get_contact::GetContactOutput::unsubscribe_all): <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
     ///   - [`attributes_data(Option<String>)`](crate::operation::get_contact::GetContactOutput::attributes_data): <p>The attribute data attached to a contact.</p>
     ///   - [`created_timestamp(Option<DateTime>)`](crate::operation::get_contact::GetContactOutput::created_timestamp): <p>A timestamp noting when the contact was created.</p>
     ///   - [`last_updated_timestamp(Option<DateTime>)`](crate::operation::get_contact::GetContactOutput::last_updated_timestamp): <p>A timestamp noting the last time the contact's information was updated.</p>
+    ///   - [`contact_expiry_time(Option<DateTime>)`](crate::operation::get_contact::GetContactOutput::contact_expiry_time): <p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>. If this value is absent, Amazon SES doesn't delete the contact.</p>
+    ///   - [`default_subscription_status(Option<DefaultContactSubscriptionStatus>)`](crate::operation::get_contact::GetContactOutput::default_subscription_status): <p>The default subscription status of the contact.</p>
     /// - On failure, responds with [`SdkError<GetContactError>`](crate::operation::get_contact::GetContactError)
     pub fn get_contact(&self) -> crate::operation::get_contact::builders::GetContactFluentBuilder {
         crate::operation::get_contact::builders::GetContactFluentBuilder::new(self.handle.clone())

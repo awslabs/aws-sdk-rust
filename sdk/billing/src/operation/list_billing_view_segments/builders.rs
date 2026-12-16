@@ -131,17 +131,53 @@ impl ListBillingViewSegmentsFluentBuilder {
     pub fn get_time_range(&self) -> &::std::option::Option<crate::types::BillingViewSegmentTimeRange> {
         self.inner.get_time_range()
     }
-    /// <p>The Amazon Resource Name (ARN) that uniquely identifies the billing view to query. If you don't provide an ARN, the caller's <code>PRIMARY</code> billing view is used. The ARN must reference a primary billing view. Custom billing views aren't supported.</p>
+    /// <p>The Amazon Resource Name (ARN) of the billing view to query. If you don't provide an ARN, the request uses your <code>PRIMARY</code> billing view. The billing view must be one of the following valid types:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p></li>
+    /// <li>
+    /// <p><code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p></li>
+    /// <li>
+    /// <p><code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p></li>
+    /// <li>
+    /// <p><code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p></li>
+    /// </ul>
+    /// <p><code>CUSTOM</code> billing views aren't supported.</p>
+    /// <p>In a billing transfer, the bill transfer account pays the bill of another organization, the bill source. The bill transfer account reads the bill source's segments from its own <code>BILLING_TRANSFER</code> and <code>BILLING_TRANSFER_SHOWBACK</code> views. It can't read the bill source's <code>PRIMARY</code> view.</p>
     pub fn arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.arn(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) that uniquely identifies the billing view to query. If you don't provide an ARN, the caller's <code>PRIMARY</code> billing view is used. The ARN must reference a primary billing view. Custom billing views aren't supported.</p>
+    /// <p>The Amazon Resource Name (ARN) of the billing view to query. If you don't provide an ARN, the request uses your <code>PRIMARY</code> billing view. The billing view must be one of the following valid types:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p></li>
+    /// <li>
+    /// <p><code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p></li>
+    /// <li>
+    /// <p><code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p></li>
+    /// <li>
+    /// <p><code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p></li>
+    /// </ul>
+    /// <p><code>CUSTOM</code> billing views aren't supported.</p>
+    /// <p>In a billing transfer, the bill transfer account pays the bill of another organization, the bill source. The bill transfer account reads the bill source's segments from its own <code>BILLING_TRANSFER</code> and <code>BILLING_TRANSFER_SHOWBACK</code> views. It can't read the bill source's <code>PRIMARY</code> view.</p>
     pub fn set_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_arn(input);
         self
     }
-    /// <p>The Amazon Resource Name (ARN) that uniquely identifies the billing view to query. If you don't provide an ARN, the caller's <code>PRIMARY</code> billing view is used. The ARN must reference a primary billing view. Custom billing views aren't supported.</p>
+    /// <p>The Amazon Resource Name (ARN) of the billing view to query. If you don't provide an ARN, the request uses your <code>PRIMARY</code> billing view. The billing view must be one of the following valid types:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p></li>
+    /// <li>
+    /// <p><code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p></li>
+    /// <li>
+    /// <p><code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p></li>
+    /// <li>
+    /// <p><code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p></li>
+    /// </ul>
+    /// <p><code>CUSTOM</code> billing views aren't supported.</p>
+    /// <p>In a billing transfer, the bill transfer account pays the bill of another organization, the bill source. The bill transfer account reads the bill source's segments from its own <code>BILLING_TRANSFER</code> and <code>BILLING_TRANSFER_SHOWBACK</code> views. It can't read the bill source's <code>PRIMARY</code> view.</p>
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_arn()
     }

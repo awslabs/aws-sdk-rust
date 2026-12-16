@@ -308,6 +308,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::error::DurableExecutionAlreadyStartedException>(),
                 )
 .insert(
+                    crate::types::DurableExecutionJob::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::DurableExecutionJob::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::DurableExecutionJob::deserialize(d)?))
+                        },).with_serializable::<crate::types::DurableExecutionJob>(),
+                )
+.insert(
                     crate::types::error::Ec2AccessDeniedException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::error::Ec2AccessDeniedException::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::Ec2AccessDeniedException::deserialize(d)?))
@@ -1038,6 +1044,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::StepSucceededDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::StepSucceededDetails::deserialize(d)?))
                         },).with_serializable::<crate::types::StepSucceededDetails>(),
+                )
+.insert(
+                    crate::types::StopDurableExecutionsByFunctionDetails::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::StopDurableExecutionsByFunctionDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::StopDurableExecutionsByFunctionDetails::deserialize(d)?))
+                        },).with_serializable::<crate::types::StopDurableExecutionsByFunctionDetails>(),
                 )
 .insert(
                     crate::types::error::SubnetIpAddressLimitReachedException::SCHEMA.shape_id().clone(),

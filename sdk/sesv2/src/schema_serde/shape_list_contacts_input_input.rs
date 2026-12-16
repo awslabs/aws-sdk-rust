@@ -40,6 +40,27 @@ static LISTCONTACTSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static>
     "NextToken",
     3,
 );
+static LISTCONTACTSINPUT_MEMBER_ATTRIBUTES_TO_GET_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactAttributesToGet$member",
+        "com.amazonaws.sesv2",
+        "ContactAttributesToGet",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static LISTCONTACTSINPUT_MEMBER_ATTRIBUTES_TO_GET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#ListContactsInput$AttributesToGet",
+        "com.amazonaws.sesv2.synthetic",
+        "ListContactsInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "AttributesToGet",
+    4,
+)
+.with_list_member(&LISTCONTACTSINPUT_MEMBER_ATTRIBUTES_TO_GET_MEMBER);
 static LISTCONTACTSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#ListContactsInput",
@@ -52,6 +73,7 @@ static LISTCONTACTSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &LISTCONTACTSINPUT_MEMBER_FILTER,
         &LISTCONTACTSINPUT_MEMBER_PAGE_SIZE,
         &LISTCONTACTSINPUT_MEMBER_NEXT_TOKEN,
+        &LISTCONTACTSINPUT_MEMBER_ATTRIBUTES_TO_GET,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -86,6 +108,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::list_c
         }
         if let Some(ref val) = self.next_token {
             ser.write_string(&LISTCONTACTSINPUT_MEMBER_NEXT_TOKEN, val)?;
+        }
+        if let Some(ref val) = self.attributes_to_get {
+            ser.write_list(
+                &LISTCONTACTSINPUT_MEMBER_ATTRIBUTES_TO_GET,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -130,6 +163,13 @@ impl crate::operation::list_contacts::builders::ListContactsInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.next_token = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attributes_to_get = Some(deser.read_string_list(member)?);
                     }
                 }
                 _ => {}

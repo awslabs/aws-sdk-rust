@@ -12,8 +12,13 @@
 /// ```text
 /// # let recommendationstatus = unimplemented!();
 /// match recommendationstatus {
+///     RecommendationStatus::Accepted => { /* ... */ },
 ///     RecommendationStatus::Fixed => { /* ... */ },
+///     RecommendationStatus::Monitoring => { /* ... */ },
 ///     RecommendationStatus::Open => { /* ... */ },
+///     RecommendationStatus::PendingReview => { /* ... */ },
+///     RecommendationStatus::Rejected => { /* ... */ },
+///     RecommendationStatus::Reverted => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -36,16 +41,30 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-#[allow(missing_docs)] // documentation missing in model
+/// <p>The status of a recommendation. <code>OPEN</code> means the issue is outstanding.
+/// <code>PENDING_REVIEW</code> means a proposed action awaits your decision.
+/// <code>ACCEPTED</code> and <code>REJECTED</code> record your decision.
+/// <code>MONITORING</code> means that Amazon SES is checking whether the change resolves the issue.
+/// <code>FIXED</code> means the issue is resolved. <code>REVERTED</code> is reserved.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum RecommendationStatus {
     #[allow(missing_docs)] // documentation missing in model
+    Accepted,
+    #[allow(missing_docs)] // documentation missing in model
     Fixed,
     #[allow(missing_docs)] // documentation missing in model
+    Monitoring,
+    #[allow(missing_docs)] // documentation missing in model
     Open,
+    #[allow(missing_docs)] // documentation missing in model
+    PendingReview,
+    #[allow(missing_docs)] // documentation missing in model
+    Rejected,
+    #[allow(missing_docs)] // documentation missing in model
+    Reverted,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -53,8 +72,13 @@ pub enum RecommendationStatus {
 impl ::std::convert::From<&str> for RecommendationStatus {
     fn from(s: &str) -> Self {
         match s {
+            "ACCEPTED" => RecommendationStatus::Accepted,
             "FIXED" => RecommendationStatus::Fixed,
+            "MONITORING" => RecommendationStatus::Monitoring,
             "OPEN" => RecommendationStatus::Open,
+            "PENDING_REVIEW" => RecommendationStatus::PendingReview,
+            "REJECTED" => RecommendationStatus::Rejected,
+            "REVERTED" => RecommendationStatus::Reverted,
             other => RecommendationStatus::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -70,14 +94,19 @@ impl RecommendationStatus {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            RecommendationStatus::Accepted => "ACCEPTED",
             RecommendationStatus::Fixed => "FIXED",
+            RecommendationStatus::Monitoring => "MONITORING",
             RecommendationStatus::Open => "OPEN",
+            RecommendationStatus::PendingReview => "PENDING_REVIEW",
+            RecommendationStatus::Rejected => "REJECTED",
+            RecommendationStatus::Reverted => "REVERTED",
             RecommendationStatus::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["FIXED", "OPEN"]
+        &["ACCEPTED", "FIXED", "MONITORING", "OPEN", "PENDING_REVIEW", "REJECTED", "REVERTED"]
     }
 }
 impl ::std::convert::AsRef<str> for RecommendationStatus {
@@ -100,8 +129,13 @@ impl RecommendationStatus {
 impl ::std::fmt::Display for RecommendationStatus {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            RecommendationStatus::Accepted => write!(f, "ACCEPTED"),
             RecommendationStatus::Fixed => write!(f, "FIXED"),
+            RecommendationStatus::Monitoring => write!(f, "MONITORING"),
             RecommendationStatus::Open => write!(f, "OPEN"),
+            RecommendationStatus::PendingReview => write!(f, "PENDING_REVIEW"),
+            RecommendationStatus::Rejected => write!(f, "REJECTED"),
+            RecommendationStatus::Reverted => write!(f, "REVERTED"),
             RecommendationStatus::Unknown(value) => write!(f, "{value}"),
         }
     }

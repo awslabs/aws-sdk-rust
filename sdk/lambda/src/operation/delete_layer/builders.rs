@@ -23,7 +23,7 @@ impl crate::operation::delete_layer::builders::DeleteLayerInputBuilder {
 /// Fluent builder constructing a request to `DeleteLayer`.
 ///
 /// <p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.</p>
-/// <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>
+/// <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. After you delete a layer, it can take several minutes before you can create a layer with the same name. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteLayerFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

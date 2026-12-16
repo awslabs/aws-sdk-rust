@@ -477,6 +477,8 @@ pub use crate::types::_ipam_resource_cidr::IpamResourceCidrBuilder;
 
 pub use crate::types::_network_interface_attachment_changes::NetworkInterfaceAttachmentChangesBuilder;
 
+pub use crate::types::_max_rules_update::MaxRulesUpdateBuilder;
+
 pub use crate::types::_create_volume_permission_modifications::CreateVolumePermissionModificationsBuilder;
 
 pub use crate::types::_modify_transit_gateway_options::ModifyTransitGatewayOptionsBuilder;

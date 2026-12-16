@@ -14,6 +14,7 @@
 /// match protectedjobworkercomputetype {
 ///     ProtectedJobWorkerComputeType::Cr1X => { /* ... */ },
 ///     ProtectedJobWorkerComputeType::Cr4X => { /* ... */ },
+///     ProtectedJobWorkerComputeType::Cr8X => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -46,6 +47,8 @@ pub enum ProtectedJobWorkerComputeType {
     Cr1X,
     #[allow(missing_docs)] // documentation missing in model
     Cr4X,
+    #[allow(missing_docs)] // documentation missing in model
+    Cr8X,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -55,6 +58,7 @@ impl ::std::convert::From<&str> for ProtectedJobWorkerComputeType {
         match s {
             "CR.1X" => ProtectedJobWorkerComputeType::Cr1X,
             "CR.4X" => ProtectedJobWorkerComputeType::Cr4X,
+            "CR.8X" => ProtectedJobWorkerComputeType::Cr8X,
             other => ProtectedJobWorkerComputeType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -72,12 +76,13 @@ impl ProtectedJobWorkerComputeType {
         match self {
             ProtectedJobWorkerComputeType::Cr1X => "CR.1X",
             ProtectedJobWorkerComputeType::Cr4X => "CR.4X",
+            ProtectedJobWorkerComputeType::Cr8X => "CR.8X",
             ProtectedJobWorkerComputeType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CR.1X", "CR.4X"]
+        &["CR.1X", "CR.4X", "CR.8X"]
     }
 }
 impl ::std::convert::AsRef<str> for ProtectedJobWorkerComputeType {
@@ -102,6 +107,7 @@ impl ::std::fmt::Display for ProtectedJobWorkerComputeType {
         match self {
             ProtectedJobWorkerComputeType::Cr1X => write!(f, "CR.1X"),
             ProtectedJobWorkerComputeType::Cr4X => write!(f, "CR.4X"),
+            ProtectedJobWorkerComputeType::Cr8X => write!(f, "CR.8X"),
             ProtectedJobWorkerComputeType::Unknown(value) => write!(f, "{value}"),
         }
     }

@@ -245,6 +245,8 @@ mod add_layer_version_permission;
 
 mod add_permission;
 
+mod cancel_durable_execution_job;
+
 mod checkpoint_durable_execution;
 
 mod create_alias;
@@ -328,6 +330,8 @@ mod get_durable_execution;
 
 mod get_durable_execution_history;
 
+mod get_durable_execution_job;
+
 mod get_durable_execution_state;
 
 mod get_event_source_mapping;
@@ -375,6 +379,8 @@ mod list_aliases;
 mod list_capacity_providers;
 
 mod list_code_signing_configs;
+
+mod list_durable_execution_jobs;
 
 mod list_durable_executions_by_function;
 
@@ -435,6 +441,8 @@ mod send_durable_execution_callback_heartbeat;
 mod send_durable_execution_callback_success;
 
 mod stop_durable_execution;
+
+mod stop_durable_executions_by_function;
 
 mod tag_resource;
 

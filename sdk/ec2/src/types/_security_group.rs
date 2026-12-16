@@ -14,6 +14,10 @@ pub struct SecurityGroup {
     pub vpc_id: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the security group.</p>
     pub security_group_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub max_rules: ::std::option::Option<i32>,
+    /// <p>The status of the most recent update to <code>MaxRules</code> for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting <code>MaxRules</code> when you create a security group also counts as an update. To find the current value, check <code>maxRules</code>.</p>
+    pub max_rules_update: ::std::option::Option<crate::types::MaxRulesUpdate>,
     /// <p>The Amazon Web Services account ID of the owner of the security group.</p>
     pub owner_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the security group.</p>
@@ -47,6 +51,14 @@ impl SecurityGroup {
     /// <p>The ARN of the security group.</p>
     pub fn security_group_arn(&self) -> ::std::option::Option<&str> {
         self.security_group_arn.as_deref()
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn max_rules(&self) -> ::std::option::Option<i32> {
+        self.max_rules
+    }
+    /// <p>The status of the most recent update to <code>MaxRules</code> for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting <code>MaxRules</code> when you create a security group also counts as an update. To find the current value, check <code>maxRules</code>.</p>
+    pub fn max_rules_update(&self) -> ::std::option::Option<&crate::types::MaxRulesUpdate> {
+        self.max_rules_update.as_ref()
     }
     /// <p>The Amazon Web Services account ID of the owner of the security group.</p>
     pub fn owner_id(&self) -> ::std::option::Option<&str> {
@@ -83,6 +95,8 @@ pub struct SecurityGroupBuilder {
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) vpc_id: ::std::option::Option<::std::string::String>,
     pub(crate) security_group_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) max_rules: ::std::option::Option<i32>,
+    pub(crate) max_rules_update: ::std::option::Option<crate::types::MaxRulesUpdate>,
     pub(crate) owner_id: ::std::option::Option<::std::string::String>,
     pub(crate) group_name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
@@ -171,6 +185,34 @@ impl SecurityGroupBuilder {
     pub fn get_security_group_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.security_group_arn
     }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn max_rules(mut self, input: i32) -> Self {
+        self.max_rules = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn set_max_rules(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_rules = input;
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn get_max_rules(&self) -> &::std::option::Option<i32> {
+        &self.max_rules
+    }
+    /// <p>The status of the most recent update to <code>MaxRules</code> for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting <code>MaxRules</code> when you create a security group also counts as an update. To find the current value, check <code>maxRules</code>.</p>
+    pub fn max_rules_update(mut self, input: crate::types::MaxRulesUpdate) -> Self {
+        self.max_rules_update = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The status of the most recent update to <code>MaxRules</code> for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting <code>MaxRules</code> when you create a security group also counts as an update. To find the current value, check <code>maxRules</code>.</p>
+    pub fn set_max_rules_update(mut self, input: ::std::option::Option<crate::types::MaxRulesUpdate>) -> Self {
+        self.max_rules_update = input;
+        self
+    }
+    /// <p>The status of the most recent update to <code>MaxRules</code> for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting <code>MaxRules</code> when you create a security group also counts as an update. To find the current value, check <code>maxRules</code>.</p>
+    pub fn get_max_rules_update(&self) -> &::std::option::Option<crate::types::MaxRulesUpdate> {
+        &self.max_rules_update
+    }
     /// <p>The Amazon Web Services account ID of the owner of the security group.</p>
     pub fn owner_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.owner_id = ::std::option::Option::Some(input.into());
@@ -241,6 +283,8 @@ impl SecurityGroupBuilder {
             tags: self.tags,
             vpc_id: self.vpc_id,
             security_group_arn: self.security_group_arn,
+            max_rules: self.max_rules,
+            max_rules_update: self.max_rules_update,
             owner_id: self.owner_id,
             group_name: self.group_name,
             description: self.description,

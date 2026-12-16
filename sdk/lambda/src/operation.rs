@@ -7,6 +7,9 @@ pub mod add_layer_version_permission;
 /// Types for the `AddPermission` operation.
 pub mod add_permission;
 
+/// Types for the `CancelDurableExecutionJob` operation.
+pub mod cancel_durable_execution_job;
+
 /// Types for the `CheckpointDurableExecution` operation.
 pub mod checkpoint_durable_execution;
 
@@ -91,6 +94,9 @@ pub mod get_durable_execution;
 /// Types for the `GetDurableExecutionHistory` operation.
 pub mod get_durable_execution_history;
 
+/// Types for the `GetDurableExecutionJob` operation.
+pub mod get_durable_execution_job;
+
 /// Types for the `GetDurableExecutionState` operation.
 pub mod get_durable_execution_state;
 
@@ -162,6 +168,9 @@ pub mod list_capacity_providers;
 
 /// Types for the `ListCodeSigningConfigs` operation.
 pub mod list_code_signing_configs;
+
+/// Types for the `ListDurableExecutionJobs` operation.
+pub mod list_durable_execution_jobs;
 
 /// Types for the `ListDurableExecutionsByFunction` operation.
 pub mod list_durable_executions_by_function;
@@ -252,6 +261,9 @@ pub mod send_durable_execution_callback_success;
 
 /// Types for the `StopDurableExecution` operation.
 pub mod stop_durable_execution;
+
+/// Types for the `StopDurableExecutionsByFunction` operation.
+pub mod stop_durable_executions_by_function;
 
 /// Types for the `TagResource` operation.
 pub mod tag_resource;

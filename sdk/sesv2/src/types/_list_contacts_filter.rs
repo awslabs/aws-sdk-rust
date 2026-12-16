@@ -8,6 +8,10 @@ pub struct ListContactsFilter {
     pub filtered_status: ::std::option::Option<crate::types::SubscriptionStatus>,
     /// <p>Used for filtering by a specific topic preference.</p>
     pub topic_filter: ::std::option::Option<crate::types::TopicFilter>,
+    /// <p>The filter that selects contacts by the values of their contact attributes. You can't use this filter together with <code>FilteredStatus</code> or <code>TopicFilter</code>. If you do, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A <code>ListContacts</code> request that contains this filter therefore also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>This filter doesn't return attribute data. To return attributes, use <code>AttributesToGet</code>.</p>
+    pub attribute_filter: ::std::option::Option<crate::types::ContactAttributeFilter>,
 }
 impl ListContactsFilter {
     /// <p>The status by which you are filtering: <code>OPT_IN</code> or <code>OPT_OUT</code>.</p>
@@ -17,6 +21,12 @@ impl ListContactsFilter {
     /// <p>Used for filtering by a specific topic preference.</p>
     pub fn topic_filter(&self) -> ::std::option::Option<&crate::types::TopicFilter> {
         self.topic_filter.as_ref()
+    }
+    /// <p>The filter that selects contacts by the values of their contact attributes. You can't use this filter together with <code>FilteredStatus</code> or <code>TopicFilter</code>. If you do, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A <code>ListContacts</code> request that contains this filter therefore also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>This filter doesn't return attribute data. To return attributes, use <code>AttributesToGet</code>.</p>
+    pub fn attribute_filter(&self) -> ::std::option::Option<&crate::types::ContactAttributeFilter> {
+        self.attribute_filter.as_ref()
     }
 }
 impl ListContactsFilter {
@@ -32,6 +42,7 @@ impl ListContactsFilter {
 pub struct ListContactsFilterBuilder {
     pub(crate) filtered_status: ::std::option::Option<crate::types::SubscriptionStatus>,
     pub(crate) topic_filter: ::std::option::Option<crate::types::TopicFilter>,
+    pub(crate) attribute_filter: ::std::option::Option<crate::types::ContactAttributeFilter>,
 }
 impl ListContactsFilterBuilder {
     /// <p>The status by which you are filtering: <code>OPT_IN</code> or <code>OPT_OUT</code>.</p>
@@ -62,11 +73,32 @@ impl ListContactsFilterBuilder {
     pub fn get_topic_filter(&self) -> &::std::option::Option<crate::types::TopicFilter> {
         &self.topic_filter
     }
+    /// <p>The filter that selects contacts by the values of their contact attributes. You can't use this filter together with <code>FilteredStatus</code> or <code>TopicFilter</code>. If you do, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A <code>ListContacts</code> request that contains this filter therefore also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>This filter doesn't return attribute data. To return attributes, use <code>AttributesToGet</code>.</p>
+    pub fn attribute_filter(mut self, input: crate::types::ContactAttributeFilter) -> Self {
+        self.attribute_filter = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The filter that selects contacts by the values of their contact attributes. You can't use this filter together with <code>FilteredStatus</code> or <code>TopicFilter</code>. If you do, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A <code>ListContacts</code> request that contains this filter therefore also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>This filter doesn't return attribute data. To return attributes, use <code>AttributesToGet</code>.</p>
+    pub fn set_attribute_filter(mut self, input: ::std::option::Option<crate::types::ContactAttributeFilter>) -> Self {
+        self.attribute_filter = input;
+        self
+    }
+    /// <p>The filter that selects contacts by the values of their contact attributes. You can't use this filter together with <code>FilteredStatus</code> or <code>TopicFilter</code>. If you do, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    /// <p>This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A <code>ListContacts</code> request that contains this filter therefore also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>This filter doesn't return attribute data. To return attributes, use <code>AttributesToGet</code>.</p>
+    pub fn get_attribute_filter(&self) -> &::std::option::Option<crate::types::ContactAttributeFilter> {
+        &self.attribute_filter
+    }
     /// Consumes the builder and constructs a [`ListContactsFilter`](crate::types::ListContactsFilter).
     pub fn build(self) -> crate::types::ListContactsFilter {
         crate::types::ListContactsFilter {
             filtered_status: self.filtered_status,
             topic_filter: self.topic_filter,
+            attribute_filter: self.attribute_filter,
         }
     }
 }

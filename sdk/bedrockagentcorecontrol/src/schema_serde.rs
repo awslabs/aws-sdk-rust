@@ -1445,6 +1445,8 @@ pub(crate) mod shape_token_based_trigger_input;
 
 pub(crate) mod shape_token_exchange_grant_type_config_type;
 
+pub(crate) mod shape_token_refresh_config_type;
+
 pub(crate) mod shape_tool_definition;
 
 pub(crate) mod shape_tool_schema;

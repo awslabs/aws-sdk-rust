@@ -4,13 +4,15 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AiRecommendationComputeSpec {
-    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types.</p>
+    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types, each at most once.</p>
     pub instance_types: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationInstanceType>>,
     /// <p>The capacity reservation configuration.</p>
     pub capacity_reservation_config: ::std::option::Option<crate::types::AiCapacityReservationConfig>,
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    pub resource_limits: ::std::option::Option<crate::types::AiRecommendationResourceLimits>,
 }
 impl AiRecommendationComputeSpec {
-    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types.</p>
+    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types, each at most once.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.instance_types.is_none()`.
     pub fn instance_types(&self) -> &[crate::types::AiRecommendationInstanceType] {
@@ -19,6 +21,10 @@ impl AiRecommendationComputeSpec {
     /// <p>The capacity reservation configuration.</p>
     pub fn capacity_reservation_config(&self) -> ::std::option::Option<&crate::types::AiCapacityReservationConfig> {
         self.capacity_reservation_config.as_ref()
+    }
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    pub fn resource_limits(&self) -> ::std::option::Option<&crate::types::AiRecommendationResourceLimits> {
+        self.resource_limits.as_ref()
     }
 }
 impl AiRecommendationComputeSpec {
@@ -34,25 +40,26 @@ impl AiRecommendationComputeSpec {
 pub struct AiRecommendationComputeSpecBuilder {
     pub(crate) instance_types: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationInstanceType>>,
     pub(crate) capacity_reservation_config: ::std::option::Option<crate::types::AiCapacityReservationConfig>,
+    pub(crate) resource_limits: ::std::option::Option<crate::types::AiRecommendationResourceLimits>,
 }
 impl AiRecommendationComputeSpecBuilder {
     /// Appends an item to `instance_types`.
     ///
     /// To override the contents of this collection use [`set_instance_types`](Self::set_instance_types).
     ///
-    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types.</p>
+    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types, each at most once.</p>
     pub fn instance_types(mut self, input: crate::types::AiRecommendationInstanceType) -> Self {
         let mut v = self.instance_types.unwrap_or_default();
         v.push(input);
         self.instance_types = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types.</p>
+    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types, each at most once.</p>
     pub fn set_instance_types(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationInstanceType>>) -> Self {
         self.instance_types = input;
         self
     }
-    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types.</p>
+    /// <p>The list of instance types to consider for recommendations. You can specify up to 3 instance types, each at most once.</p>
     pub fn get_instance_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationInstanceType>> {
         &self.instance_types
     }
@@ -70,11 +77,26 @@ impl AiRecommendationComputeSpecBuilder {
     pub fn get_capacity_reservation_config(&self) -> &::std::option::Option<crate::types::AiCapacityReservationConfig> {
         &self.capacity_reservation_config
     }
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    pub fn resource_limits(mut self, input: crate::types::AiRecommendationResourceLimits) -> Self {
+        self.resource_limits = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    pub fn set_resource_limits(mut self, input: ::std::option::Option<crate::types::AiRecommendationResourceLimits>) -> Self {
+        self.resource_limits = input;
+        self
+    }
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    pub fn get_resource_limits(&self) -> &::std::option::Option<crate::types::AiRecommendationResourceLimits> {
+        &self.resource_limits
+    }
     /// Consumes the builder and constructs a [`AiRecommendationComputeSpec`](crate::types::AiRecommendationComputeSpec).
     pub fn build(self) -> crate::types::AiRecommendationComputeSpec {
         crate::types::AiRecommendationComputeSpec {
             instance_types: self.instance_types,
             capacity_reservation_config: self.capacity_reservation_config,
+            resource_limits: self.resource_limits,
         }
     }
 }

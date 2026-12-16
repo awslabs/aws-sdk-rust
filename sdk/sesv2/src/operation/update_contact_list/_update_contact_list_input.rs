@@ -9,6 +9,20 @@ pub struct UpdateContactListInput {
     pub topics: ::std::option::Option<::std::vec::Vec<crate::types::Topic>>,
     /// <p>A description of what the contact list is about.</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p>
+    /// <ul>
+    /// <li>
+    /// <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p></li>
+    /// </ul>
+    /// <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p>
+    /// <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p>
+    /// <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p>
+    /// <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>\[</code>, <code>\]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
+    pub attributes_schema: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributeType>>,
 }
 impl UpdateContactListInput {
     /// <p>The name of the contact list.</p>
@@ -25,6 +39,24 @@ impl UpdateContactListInput {
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
+    /// <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p>
+    /// <ul>
+    /// <li>
+    /// <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p></li>
+    /// </ul>
+    /// <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p>
+    /// <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p>
+    /// <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p>
+    /// <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>\[</code>, <code>\]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
+    pub fn attributes_schema(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, crate::types::ContactAttributeType>> {
+        self.attributes_schema.as_ref()
+    }
 }
 impl UpdateContactListInput {
     /// Creates a new builder-style object to manufacture [`UpdateContactListInput`](crate::operation::update_contact_list::UpdateContactListInput).
@@ -40,6 +72,7 @@ pub struct UpdateContactListInputBuilder {
     pub(crate) contact_list_name: ::std::option::Option<::std::string::String>,
     pub(crate) topics: ::std::option::Option<::std::vec::Vec<crate::types::Topic>>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) attributes_schema: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributeType>>,
 }
 impl UpdateContactListInputBuilder {
     /// <p>The name of the contact list.</p>
@@ -91,6 +124,67 @@ impl UpdateContactListInputBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// Adds a key-value pair to `attributes_schema`.
+    ///
+    /// To override the contents of this collection use [`set_attributes_schema`](Self::set_attributes_schema).
+    ///
+    /// <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p>
+    /// <ul>
+    /// <li>
+    /// <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p></li>
+    /// </ul>
+    /// <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p>
+    /// <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p>
+    /// <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p>
+    /// <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>\[</code>, <code>\]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
+    pub fn attributes_schema(mut self, k: impl ::std::convert::Into<::std::string::String>, v: crate::types::ContactAttributeType) -> Self {
+        let mut hash_map = self.attributes_schema.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.attributes_schema = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p>
+    /// <ul>
+    /// <li>
+    /// <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p></li>
+    /// </ul>
+    /// <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p>
+    /// <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p>
+    /// <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p>
+    /// <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>\[</code>, <code>\]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
+    pub fn set_attributes_schema(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributeType>>,
+    ) -> Self {
+        self.attributes_schema = input;
+        self
+    }
+    /// <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p>
+    /// <ul>
+    /// <li>
+    /// <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p></li>
+    /// <li>
+    /// <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p></li>
+    /// </ul>
+    /// <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p>
+    /// <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p>
+    /// <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p>
+    /// <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>\[</code>, <code>\]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
+    pub fn get_attributes_schema(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributeType>> {
+        &self.attributes_schema
+    }
     /// Consumes the builder and constructs a [`UpdateContactListInput`](crate::operation::update_contact_list::UpdateContactListInput).
     pub fn build(
         self,
@@ -99,6 +193,7 @@ impl UpdateContactListInputBuilder {
             contact_list_name: self.contact_list_name,
             topics: self.topics,
             description: self.description,
+            attributes_schema: self.attributes_schema,
         })
     }
 }

@@ -119,11 +119,17 @@ pub use crate::types::_runtime_version_config::RuntimeVersionConfig;
 
 pub use crate::types::_s3_object_storage_mode::S3ObjectStorageMode;
 
+pub use crate::types::_durable_execution_job_status::DurableExecutionJobStatus;
+
+pub use crate::types::_durable_execution_job_type::DurableExecutionJobType;
+
 pub use crate::types::_function_url_auth_type::FunctionUrlAuthType;
 
 pub use crate::types::_cors::Cors;
 
 pub use crate::types::_invoke_mode::InvokeMode;
+
+pub use crate::types::_stop_durable_executions_by_function_details::StopDurableExecutionsByFunctionDetails;
 
 pub use crate::types::_function_configuration::FunctionConfiguration;
 
@@ -235,9 +241,13 @@ pub use crate::types::_invoke_response_stream_update::InvokeResponseStreamUpdate
 
 pub use crate::types::_invoke_with_response_stream_complete_event::InvokeWithResponseStreamCompleteEvent;
 
+pub use crate::types::_durable_execution_job::DurableExecutionJob;
+
 pub use crate::types::_execution::Execution;
 
 pub use crate::types::_function_url_config::FunctionUrlConfig;
+
+pub use crate::types::_stop_durable_executions_by_function_status_filter::StopDurableExecutionsByFunctionStatusFilter;
 
 pub use crate::types::_alias_configuration::AliasConfiguration;
 
@@ -462,6 +472,12 @@ mod _direct_s3_read;
 mod _document_db_event_source_config;
 
 mod _durable_config;
+
+mod _durable_execution_job;
+
+mod _durable_execution_job_status;
+
+mod _durable_execution_job_type;
 
 mod _end_point_type;
 
@@ -698,6 +714,10 @@ mod _step_options;
 mod _step_started_details;
 
 mod _step_succeeded_details;
+
+mod _stop_durable_executions_by_function_details;
+
+mod _stop_durable_executions_by_function_status_filter;
 
 mod _system_log_level;
 

@@ -87,6 +87,8 @@ pub use crate::types::_resource_policy::ResourcePolicy;
 
 pub use crate::types::_distribution::Distribution;
 
+pub use crate::types::_otlp_destination_configuration::OtlpDestinationConfiguration;
+
 pub use crate::types::_start_live_tail_response_stream::StartLiveTailResponseStream;
 
 pub use crate::types::_query_compile_error::QueryCompileError;
@@ -178,6 +180,8 @@ pub use crate::types::_entity_rejection_error_type::EntityRejectionErrorType;
 pub use crate::types::_metric_transformation::MetricTransformation;
 
 pub use crate::types::_query_parameter::QueryParameter;
+
+pub use crate::types::_http_authentication::HttpAuthentication;
 
 pub use crate::types::_live_tail_session_start::LiveTailSessionStart;
 
@@ -279,6 +283,12 @@ pub use crate::types::_syslog_source_type::SyslogSourceType;
 
 pub use crate::types::_standard_unit::StandardUnit;
 
+pub use crate::types::_api_key_authentication::ApiKeyAuthentication;
+
+pub use crate::types::_bearer_token_authentication::BearerTokenAuthentication;
+
+pub use crate::types::_http_basic_authentication::HttpBasicAuthentication;
+
 pub use crate::types::_live_tail_session_metadata::LiveTailSessionMetadata;
 
 pub use crate::types::_record_field::RecordField;
@@ -344,6 +354,10 @@ mod _anomaly;
 mod _anomaly_detector;
 
 mod _anomaly_detector_status;
+
+mod _api_key_authentication;
+
+mod _bearer_token_authentication;
 
 mod _configuration_template;
 
@@ -422,6 +436,10 @@ mod _get_log_object_response_stream;
 mod _grok;
 
 mod _grouping_identifier;
+
+mod _http_authentication;
+
+mod _http_basic_authentication;
 
 mod _import;
 
@@ -526,6 +544,8 @@ mod _open_search_resource_status_type;
 mod _open_search_workspace;
 
 mod _order_by;
+
+mod _otlp_destination_configuration;
 
 mod _output_format;
 

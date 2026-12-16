@@ -10,7 +10,7 @@ pub struct SubscriptionFilter {
     pub log_group_name: ::std::option::Option<::std::string::String>,
     /// <p>A symbolic description of how CloudWatch Logs should interpret the data in each log event. For example, a log event can contain timestamps, IP addresses, strings, and so on. You use the filter pattern to specify what to look for in the log event message.</p>
     pub filter_pattern: ::std::option::Option<::std::string::String>,
-    /// <p>The Amazon Resource Name (ARN) of the destination.</p>
+    /// <p>The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see <code>otlpDestination</code>.</p>
     pub destination_arn: ::std::option::Option<::std::string::String>,
     /// <p></p>
     pub role_arn: ::std::option::Option<::std::string::String>,
@@ -25,6 +25,8 @@ pub struct SubscriptionFilter {
     pub field_selection_criteria: ::std::option::Option<::std::string::String>,
     /// <p>The list of system fields that are included in the log events sent to the subscription destination. Returns the <code>emitSystemFields</code> value if it was specified when the subscription filter was created.</p>
     pub emit_system_fields: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    /// <p>The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription filters created with <code>otlpDestination</code>. For these filters, <code>destinationArn</code>, <code>roleArn</code>, and <code>distribution</code> are absent. Secret values are never returned, only the ARNs of the secrets.</p>
+    pub otlp_destination: ::std::option::Option<crate::types::OtlpDestinationConfiguration>,
 }
 impl SubscriptionFilter {
     /// <p>The name of the subscription filter.</p>
@@ -39,7 +41,7 @@ impl SubscriptionFilter {
     pub fn filter_pattern(&self) -> ::std::option::Option<&str> {
         self.filter_pattern.as_deref()
     }
-    /// <p>The Amazon Resource Name (ARN) of the destination.</p>
+    /// <p>The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see <code>otlpDestination</code>.</p>
     pub fn destination_arn(&self) -> ::std::option::Option<&str> {
         self.destination_arn.as_deref()
     }
@@ -70,6 +72,10 @@ impl SubscriptionFilter {
     pub fn emit_system_fields(&self) -> &[::std::string::String] {
         self.emit_system_fields.as_deref().unwrap_or_default()
     }
+    /// <p>The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription filters created with <code>otlpDestination</code>. For these filters, <code>destinationArn</code>, <code>roleArn</code>, and <code>distribution</code> are absent. Secret values are never returned, only the ARNs of the secrets.</p>
+    pub fn otlp_destination(&self) -> ::std::option::Option<&crate::types::OtlpDestinationConfiguration> {
+        self.otlp_destination.as_ref()
+    }
 }
 impl SubscriptionFilter {
     /// Creates a new builder-style object to manufacture [`SubscriptionFilter`](crate::types::SubscriptionFilter).
@@ -92,6 +98,7 @@ pub struct SubscriptionFilterBuilder {
     pub(crate) creation_time: ::std::option::Option<i64>,
     pub(crate) field_selection_criteria: ::std::option::Option<::std::string::String>,
     pub(crate) emit_system_fields: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) otlp_destination: ::std::option::Option<crate::types::OtlpDestinationConfiguration>,
 }
 impl SubscriptionFilterBuilder {
     /// <p>The name of the subscription filter.</p>
@@ -136,17 +143,17 @@ impl SubscriptionFilterBuilder {
     pub fn get_filter_pattern(&self) -> &::std::option::Option<::std::string::String> {
         &self.filter_pattern
     }
-    /// <p>The Amazon Resource Name (ARN) of the destination.</p>
+    /// <p>The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see <code>otlpDestination</code>.</p>
     pub fn destination_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.destination_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the destination.</p>
+    /// <p>The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see <code>otlpDestination</code>.</p>
     pub fn set_destination_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.destination_arn = input;
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the destination.</p>
+    /// <p>The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see <code>otlpDestination</code>.</p>
     pub fn get_destination_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.destination_arn
     }
@@ -243,6 +250,20 @@ impl SubscriptionFilterBuilder {
     pub fn get_emit_system_fields(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.emit_system_fields
     }
+    /// <p>The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription filters created with <code>otlpDestination</code>. For these filters, <code>destinationArn</code>, <code>roleArn</code>, and <code>distribution</code> are absent. Secret values are never returned, only the ARNs of the secrets.</p>
+    pub fn otlp_destination(mut self, input: crate::types::OtlpDestinationConfiguration) -> Self {
+        self.otlp_destination = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription filters created with <code>otlpDestination</code>. For these filters, <code>destinationArn</code>, <code>roleArn</code>, and <code>distribution</code> are absent. Secret values are never returned, only the ARNs of the secrets.</p>
+    pub fn set_otlp_destination(mut self, input: ::std::option::Option<crate::types::OtlpDestinationConfiguration>) -> Self {
+        self.otlp_destination = input;
+        self
+    }
+    /// <p>The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription filters created with <code>otlpDestination</code>. For these filters, <code>destinationArn</code>, <code>roleArn</code>, and <code>distribution</code> are absent. Secret values are never returned, only the ARNs of the secrets.</p>
+    pub fn get_otlp_destination(&self) -> &::std::option::Option<crate::types::OtlpDestinationConfiguration> {
+        &self.otlp_destination
+    }
     /// Consumes the builder and constructs a [`SubscriptionFilter`](crate::types::SubscriptionFilter).
     pub fn build(self) -> crate::types::SubscriptionFilter {
         crate::types::SubscriptionFilter {
@@ -256,6 +277,7 @@ impl SubscriptionFilterBuilder {
             creation_time: self.creation_time,
             field_selection_criteria: self.field_selection_criteria,
             emit_system_fields: self.emit_system_fields,
+            otlp_destination: self.otlp_destination,
         }
     }
 }

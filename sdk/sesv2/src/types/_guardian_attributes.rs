@@ -12,6 +12,15 @@ pub struct GuardianAttributes {
     /// <p><code>DISABLED</code> – Amazon SES disables optimized shared delivery for your account.</p></li>
     /// </ul>
     pub optimized_shared_delivery: ::std::option::Option<crate::types::FeatureStatus>,
+    /// <p>Eligible accounts can set the action mode for recommendations.</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MANUAL</code> – Every change waits for you to accept it.</p></li>
+    /// <li>
+    /// <p><code>AUTO</code> – Amazon SES applies eligible changes itself.</p></li>
+    /// </ul>
+    /// <p>The default for eligible accounts is <code>MANUAL</code>.</p>
+    pub action_mode: ::std::option::Option<crate::types::RecommendationActionMode>,
 }
 impl GuardianAttributes {
     /// <p>Specifies the status of your VDM optimized shared delivery. Can be one of the following:</p>
@@ -23,6 +32,17 @@ impl GuardianAttributes {
     /// </ul>
     pub fn optimized_shared_delivery(&self) -> ::std::option::Option<&crate::types::FeatureStatus> {
         self.optimized_shared_delivery.as_ref()
+    }
+    /// <p>Eligible accounts can set the action mode for recommendations.</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MANUAL</code> – Every change waits for you to accept it.</p></li>
+    /// <li>
+    /// <p><code>AUTO</code> – Amazon SES applies eligible changes itself.</p></li>
+    /// </ul>
+    /// <p>The default for eligible accounts is <code>MANUAL</code>.</p>
+    pub fn action_mode(&self) -> ::std::option::Option<&crate::types::RecommendationActionMode> {
+        self.action_mode.as_ref()
     }
 }
 impl GuardianAttributes {
@@ -37,6 +57,7 @@ impl GuardianAttributes {
 #[non_exhaustive]
 pub struct GuardianAttributesBuilder {
     pub(crate) optimized_shared_delivery: ::std::option::Option<crate::types::FeatureStatus>,
+    pub(crate) action_mode: ::std::option::Option<crate::types::RecommendationActionMode>,
 }
 impl GuardianAttributesBuilder {
     /// <p>Specifies the status of your VDM optimized shared delivery. Can be one of the following:</p>
@@ -71,10 +92,46 @@ impl GuardianAttributesBuilder {
     pub fn get_optimized_shared_delivery(&self) -> &::std::option::Option<crate::types::FeatureStatus> {
         &self.optimized_shared_delivery
     }
+    /// <p>Eligible accounts can set the action mode for recommendations.</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MANUAL</code> – Every change waits for you to accept it.</p></li>
+    /// <li>
+    /// <p><code>AUTO</code> – Amazon SES applies eligible changes itself.</p></li>
+    /// </ul>
+    /// <p>The default for eligible accounts is <code>MANUAL</code>.</p>
+    pub fn action_mode(mut self, input: crate::types::RecommendationActionMode) -> Self {
+        self.action_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Eligible accounts can set the action mode for recommendations.</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MANUAL</code> – Every change waits for you to accept it.</p></li>
+    /// <li>
+    /// <p><code>AUTO</code> – Amazon SES applies eligible changes itself.</p></li>
+    /// </ul>
+    /// <p>The default for eligible accounts is <code>MANUAL</code>.</p>
+    pub fn set_action_mode(mut self, input: ::std::option::Option<crate::types::RecommendationActionMode>) -> Self {
+        self.action_mode = input;
+        self
+    }
+    /// <p>Eligible accounts can set the action mode for recommendations.</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MANUAL</code> – Every change waits for you to accept it.</p></li>
+    /// <li>
+    /// <p><code>AUTO</code> – Amazon SES applies eligible changes itself.</p></li>
+    /// </ul>
+    /// <p>The default for eligible accounts is <code>MANUAL</code>.</p>
+    pub fn get_action_mode(&self) -> &::std::option::Option<crate::types::RecommendationActionMode> {
+        &self.action_mode
+    }
     /// Consumes the builder and constructs a [`GuardianAttributes`](crate::types::GuardianAttributes).
     pub fn build(self) -> crate::types::GuardianAttributes {
         crate::types::GuardianAttributes {
             optimized_shared_delivery: self.optimized_shared_delivery,
+            action_mode: self.action_mode,
         }
     }
 }

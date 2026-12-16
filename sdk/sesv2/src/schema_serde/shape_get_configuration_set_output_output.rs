@@ -106,6 +106,16 @@ static GETCONFIGURATIONSETOUTPUT_MEMBER_MESSAGE_SECURITY_OPTIONS: ::aws_smithy_s
     "MessageSecurityOptions",
     9,
 );
+static GETCONFIGURATIONSETOUTPUT_MEMBER_CONTACT_LIST_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#GetConfigurationSetOutput$ContactListOptions",
+        "com.amazonaws.sesv2.synthetic",
+        "GetConfigurationSetOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "ContactListOptions",
+    10,
+);
 static GETCONFIGURATIONSETOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#GetConfigurationSetOutput",
@@ -124,6 +134,7 @@ static GETCONFIGURATIONSETOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = 
         &GETCONFIGURATIONSETOUTPUT_MEMBER_VDM_OPTIONS,
         &GETCONFIGURATIONSETOUTPUT_MEMBER_ARCHIVING_OPTIONS,
         &GETCONFIGURATIONSETOUTPUT_MEMBER_MESSAGE_SECURITY_OPTIONS,
+        &GETCONFIGURATIONSETOUTPUT_MEMBER_CONTACT_LIST_OPTIONS,
     ],
 )
 .with_original_name("GetConfigurationSetResponse");
@@ -178,6 +189,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_co
         }
         if let Some(ref val) = self.message_security_options {
             ser.write_struct(&GETCONFIGURATIONSETOUTPUT_MEMBER_MESSAGE_SECURITY_OPTIONS, val)?;
+        }
+        if let Some(ref val) = self.contact_list_options {
+            ser.write_struct(&GETCONFIGURATIONSETOUTPUT_MEMBER_CONTACT_LIST_OPTIONS, val)?;
         }
         Ok(())
     }
@@ -271,6 +285,13 @@ impl crate::operation::get_configuration_set::builders::GetConfigurationSetOutpu
                         deser.read_null()?;
                     } else {
                         self.message_security_options = Some(crate::types::MessageSecurityOptions::deserialize(deser)?);
+                    }
+                }
+                Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.contact_list_options = Some(crate::types::ContactListOptions::deserialize(deser)?);
                     }
                 }
                 _ => {}

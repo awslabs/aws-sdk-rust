@@ -11,6 +11,7 @@ impl super::Client {
     ///   - [`created_timestamp(Option<DateTime>)`](crate::operation::get_contact_list::GetContactListOutput::created_timestamp): <p>A timestamp noting when the contact list was created.</p>
     ///   - [`last_updated_timestamp(Option<DateTime>)`](crate::operation::get_contact_list::GetContactListOutput::last_updated_timestamp): <p>A timestamp noting the last time the contact list was updated.</p>
     ///   - [`tags(Option<Vec::<Tag>>)`](crate::operation::get_contact_list::GetContactListOutput::tags): <p>The tags associated with a contact list.</p>
+    ///   - [`attributes_schema_details(Option<HashMap::<String, ContactAttributesSchemaDetail>>)`](crate::operation::get_contact_list::GetContactListOutput::attributes_schema_details): <p>The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.</p>
     /// - On failure, responds with [`SdkError<GetContactListError>`](crate::operation::get_contact_list::GetContactListError)
     pub fn get_contact_list(&self) -> crate::operation::get_contact_list::builders::GetContactListFluentBuilder {
         crate::operation::get_contact_list::builders::GetContactListFluentBuilder::new(self.handle.clone())

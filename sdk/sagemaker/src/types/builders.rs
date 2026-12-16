@@ -527,6 +527,8 @@ pub use crate::types::_ai_model_source_s3::AiModelSourceS3Builder;
 
 pub use crate::types::_ai_capacity_reservation_config::AiCapacityReservationConfigBuilder;
 
+pub use crate::types::_ai_recommendation_resource_limits::AiRecommendationResourceLimitsBuilder;
+
 pub use crate::types::_additional_s3_data_source::AdditionalS3DataSourceBuilder;
 
 pub use crate::types::_file_system_config::FileSystemConfigBuilder;
@@ -1319,6 +1321,8 @@ pub use crate::types::_ai_recommendation_deployment_configuration::AiRecommendat
 
 pub use crate::types::_ai_recommendation_adapter_details::AiRecommendationAdapterDetailsBuilder;
 
+pub use crate::types::_ai_recommendation_estimated_cost::AiRecommendationEstimatedCostBuilder;
+
 pub use crate::types::_algorithm_status_item::AlgorithmStatusItemBuilder;
 
 pub use crate::types::_auto_ml_candidate_step::AutoMlCandidateStepBuilder;
@@ -1455,6 +1459,8 @@ pub use crate::types::_leaderboard_candidate_dimension::LeaderboardCandidateDime
 
 pub use crate::types::_ai_benchmark_inference_component::AiBenchmarkInferenceComponentBuilder;
 
+pub use crate::types::_ai_recommendation_accelerator_limit::AiRecommendationAcceleratorLimitBuilder;
+
 pub use crate::types::_ai_workload_data_source::AiWorkloadDataSourceBuilder;
 
 pub use crate::types::_parameter_range::ParameterRangeBuilder;
@@ -1581,7 +1587,13 @@ pub use crate::types::_placement_specification::PlacementSpecificationBuilder;
 
 pub use crate::types::_ai_recommendation_optimization_detail::AiRecommendationOptimizationDetailBuilder;
 
+pub use crate::types::_ai_recommendation_routing_config::AiRecommendationRoutingConfigBuilder;
+
 pub use crate::types::_ai_recommendation_performance_metric::AiRecommendationPerformanceMetricBuilder;
+
+pub use crate::types::_ai_recommendation_target_evaluation::AiRecommendationTargetEvaluationBuilder;
+
+pub use crate::types::_ai_recommendation_price_source::AiRecommendationPriceSourceBuilder;
 
 pub use crate::types::_metric_datum::MetricDatumBuilder;
 
@@ -1691,6 +1703,8 @@ pub use crate::types::_model_dashboard_model_card::ModelDashboardModelCardBuilde
 
 pub use crate::types::_reserved_capacity_offering::ReservedCapacityOfferingBuilder;
 
+pub use crate::types::_ai_recommendation_node_selector::AiRecommendationNodeSelectorBuilder;
+
 pub use crate::types::_ai_workload_s3_data_source::AiWorkloadS3DataSourceBuilder;
 
 pub use crate::types::_integer_parameter_range_specification::IntegerParameterRangeSpecificationBuilder;
@@ -1736,6 +1750,8 @@ pub use crate::types::_model_dashboard_monitoring_schedule::ModelDashboardMonito
 pub use crate::types::_cfn_stack_update_parameter::CfnStackUpdateParameterBuilder;
 
 pub use crate::types::_categorical_parameter::CategoricalParameterBuilder;
+
+pub use crate::types::_ai_recommendation_price_filter::AiRecommendationPriceFilterBuilder;
 
 pub use crate::types::_instance_requirements_eni_configuration::InstanceRequirementsEniConfigurationBuilder;
 

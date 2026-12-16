@@ -197,6 +197,8 @@ mod create_dedicated_ip_pool;
 
 mod create_deliverability_test_report;
 
+mod create_dns_setup_url;
+
 mod create_email_identity;
 
 mod create_email_identity_policy;
@@ -306,11 +308,15 @@ mod get_email_template;
 
 mod get_export_job;
 
+mod get_health;
+
 mod get_import_job;
 
 mod get_message_insights;
 
 mod get_multi_region_endpoint;
+
+mod get_recommendation;
 
 mod get_reputation_entity;
 
@@ -343,6 +349,8 @@ mod list_export_jobs;
 mod list_import_jobs;
 
 mod list_multi_region_endpoints;
+
+mod list_recommendation_events;
 
 mod list_recommendations;
 
@@ -433,6 +441,8 @@ mod update_custom_verification_email_template;
 mod update_email_identity_policy;
 
 mod update_email_template;
+
+mod update_recommendation;
 
 mod update_reputation_entity_customer_managed_status;
 

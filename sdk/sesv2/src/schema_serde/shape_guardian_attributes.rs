@@ -9,10 +9,23 @@ static GUARDIANATTRIBUTES_MEMBER_OPTIMIZED_SHARED_DELIVERY: ::aws_smithy_schema:
     "OptimizedSharedDelivery",
     0,
 );
+static GUARDIANATTRIBUTES_MEMBER_ACTION_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#GuardianAttributes$ActionMode",
+        "com.amazonaws.sesv2",
+        "GuardianAttributes",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ActionMode",
+    1,
+);
 static GUARDIANATTRIBUTES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#GuardianAttributes", "com.amazonaws.sesv2", "GuardianAttributes"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&GUARDIANATTRIBUTES_MEMBER_OPTIMIZED_SHARED_DELIVERY],
+    &[
+        &GUARDIANATTRIBUTES_MEMBER_OPTIMIZED_SHARED_DELIVERY,
+        &GUARDIANATTRIBUTES_MEMBER_ACTION_MODE,
+    ],
 );
 impl crate::types::GuardianAttributes {
     /// The schema for this shape.
@@ -30,6 +43,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::GuardianAt
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.optimized_shared_delivery {
             ser.write_string(&GUARDIANATTRIBUTES_MEMBER_OPTIMIZED_SHARED_DELIVERY, val.as_str())?;
+        }
+        if let Some(ref val) = self.action_mode {
+            ser.write_string(&GUARDIANATTRIBUTES_MEMBER_ACTION_MODE, val.as_str())?;
         }
         Ok(())
     }
@@ -53,6 +69,13 @@ impl crate::types::builders::GuardianAttributesBuilder {
                         deser.read_null()?;
                     } else {
                         self.optimized_shared_delivery = Some(crate::types::FeatureStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.action_mode = Some(crate::types::RecommendationActionMode::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

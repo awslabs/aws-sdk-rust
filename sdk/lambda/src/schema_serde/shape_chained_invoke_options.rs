@@ -19,6 +19,16 @@ static CHAINEDINVOKEOPTIONS_MEMBER_TENANT_ID: ::aws_smithy_schema::Schema<'stati
     "TenantId",
     1,
 );
+static CHAINEDINVOKEOPTIONS_MEMBER_CLIENT_CONTEXT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.lambda#ChainedInvokeOptions$ClientContext",
+        "com.amazonaws.lambda",
+        "ChainedInvokeOptions",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ClientContext",
+    2,
+);
 static CHAINEDINVOKEOPTIONS_MEMBER_X_AMZN_TRACE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#ChainedInvokeOptions$XAmznTraceId",
@@ -27,7 +37,7 @@ static CHAINEDINVOKEOPTIONS_MEMBER_X_AMZN_TRACE_ID: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "XAmznTraceId",
-    2,
+    3,
 );
 static CHAINEDINVOKEOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,6 +49,7 @@ static CHAINEDINVOKEOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
     &[
         &CHAINEDINVOKEOPTIONS_MEMBER_FUNCTION_NAME,
         &CHAINEDINVOKEOPTIONS_MEMBER_TENANT_ID,
+        &CHAINEDINVOKEOPTIONS_MEMBER_CLIENT_CONTEXT,
         &CHAINEDINVOKEOPTIONS_MEMBER_X_AMZN_TRACE_ID,
     ],
 );
@@ -62,6 +73,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ChainedInv
         }
         if let Some(ref val) = self.tenant_id {
             ser.write_string(&CHAINEDINVOKEOPTIONS_MEMBER_TENANT_ID, val)?;
+        }
+        if let Some(ref val) = self.client_context {
+            ser.write_string(&CHAINEDINVOKEOPTIONS_MEMBER_CLIENT_CONTEXT, val)?;
         }
         if let Some(ref val) = self.x_amzn_trace_id {
             ser.write_string(&CHAINEDINVOKEOPTIONS_MEMBER_X_AMZN_TRACE_ID, val)?;
@@ -94,6 +108,13 @@ impl crate::types::builders::ChainedInvokeOptionsBuilder {
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.client_context = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

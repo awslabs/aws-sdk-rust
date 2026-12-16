@@ -22,8 +22,8 @@ impl crate::operation::verify_pin_data::builders::VerifyPinDataInputBuilder {
 }
 /// Fluent builder constructing a request to `VerifyPinData`.
 ///
-/// <p>Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify PIN data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p>
-/// <p>A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming <code>EncryptedPinBlock</code>.</p>
+/// <p>Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV, IBM3624, and stored PIN block comparison. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify PIN data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p>
+/// <p>A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. For VISA PVV and IBM3624 methods, this operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming <code>EncryptedPinBlock</code>. For the stored PIN block comparison method, both keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment Cryptography compares the PIN in the incoming <code>EncryptedPinBlock</code> with the PIN in the stored encrypted PIN block.</p>
 /// <p>For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p>
 /// <p><b>Cross-account use</b>: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p>
 /// <p><b>Related operations:</b></p>
@@ -119,31 +119,31 @@ impl VerifyPinDataFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>The <code>keyARN</code> of the PIN verification key.</p>
+    /// <p>The <code>keyARN</code> of the PIN verification key. For VISA PVV and IBM3624 methods, this is a PIN Verification Key (PVK). For the stored PIN block comparison method (<code>StoredPinBlock</code>), this is a PIN Encryption Key (PEK) that corresponds to the stored encrypted PIN block.</p>
     pub fn verification_key_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.verification_key_identifier(input.into());
         self
     }
-    /// <p>The <code>keyARN</code> of the PIN verification key.</p>
+    /// <p>The <code>keyARN</code> of the PIN verification key. For VISA PVV and IBM3624 methods, this is a PIN Verification Key (PVK). For the stored PIN block comparison method (<code>StoredPinBlock</code>), this is a PIN Encryption Key (PEK) that corresponds to the stored encrypted PIN block.</p>
     pub fn set_verification_key_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_verification_key_identifier(input);
         self
     }
-    /// <p>The <code>keyARN</code> of the PIN verification key.</p>
+    /// <p>The <code>keyARN</code> of the PIN verification key. For VISA PVV and IBM3624 methods, this is a PIN Verification Key (PVK). For the stored PIN block comparison method (<code>StoredPinBlock</code>), this is a PIN Encryption Key (PEK) that corresponds to the stored encrypted PIN block.</p>
     pub fn get_verification_key_identifier(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_verification_key_identifier()
     }
-    /// <p>The <code>keyARN</code> of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK. For the <code>StoredPinBlock</code> verification method, the key under which the PIN block is encrypted must be a PEK.</p>
     pub fn encryption_key_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.encryption_key_identifier(input.into());
         self
     }
-    /// <p>The <code>keyARN</code> of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK. For the <code>StoredPinBlock</code> verification method, the key under which the PIN block is encrypted must be a PEK.</p>
     pub fn set_encryption_key_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_encryption_key_identifier(input);
         self
     }
-    /// <p>The <code>keyARN</code> of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK.</p>
+    /// <p>The <code>keyARN</code> of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK. For the <code>StoredPinBlock</code> verification method, the key under which the PIN block is encrypted must be a PEK.</p>
     pub fn get_encryption_key_identifier(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_encryption_key_identifier()
     }
@@ -176,54 +176,66 @@ impl VerifyPinDataFluentBuilder {
         self.inner.get_encrypted_pin_block()
     }
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
+    /// <p>To use the <code>StoredPinBlock</code> verification method, you must specify the PAN. Specify the card's full PAN, without truncating or padding it. If the PAN is 12 digits, see the <code>PinBlockFormat</code> member of <code>StoredPinBlockVerification</code> for how to build the PIN blocks.</p>
     pub fn primary_account_number(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.primary_account_number(input.into());
         self
     }
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
+    /// <p>To use the <code>StoredPinBlock</code> verification method, you must specify the PAN. Specify the card's full PAN, without truncating or padding it. If the PAN is 12 digits, see the <code>PinBlockFormat</code> member of <code>StoredPinBlockVerification</code> for how to build the PIN blocks.</p>
     pub fn set_primary_account_number(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_primary_account_number(input);
         self
     }
     /// <p>The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.</p>
+    /// <p>For the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
+    /// <p>To use the <code>StoredPinBlock</code> verification method, you must specify the PAN. Specify the card's full PAN, without truncating or padding it. If the PAN is 12 digits, see the <code>PinBlockFormat</code> member of <code>StoredPinBlockVerification</code> for how to build the PIN blocks.</p>
     pub fn get_primary_account_number(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_primary_account_number()
     }
-    /// <p>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports <code>ISO_Format_0</code> and <code>ISO_Format_3</code>.</p>
-    /// <p>The <code>ISO_Format_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
-    /// <p>The <code>ISO_Format_3</code> PIN block format is the same as <code>ISO_Format_0</code> except that the fill digits are random values from 10 to 15.</p>
+    /// <p>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports <code>ISO_FORMAT_0</code>, <code>ISO_FORMAT_3</code>, and <code>ISO_FORMAT_4</code>.</p>
+    /// <p>The <code>ISO_FORMAT_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
+    /// <p>The <code>ISO_FORMAT_3</code> PIN block format is the same as <code>ISO_FORMAT_0</code> except that the fill digits are random values from 10 to 15.</p>
+    /// <p>The <code>ISO_FORMAT_4</code> PIN block format is the AES PIN block format, so the key that encrypts it must be an AES key.</p>
+    /// <p>For the <code>StoredPinBlock</code> verification method, this format can differ from the format of the stored PIN block.</p>
     pub fn pin_block_format(mut self, input: crate::types::PinBlockFormatForPinData) -> Self {
         self.inner = self.inner.pin_block_format(input);
         self
     }
-    /// <p>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports <code>ISO_Format_0</code> and <code>ISO_Format_3</code>.</p>
-    /// <p>The <code>ISO_Format_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
-    /// <p>The <code>ISO_Format_3</code> PIN block format is the same as <code>ISO_Format_0</code> except that the fill digits are random values from 10 to 15.</p>
+    /// <p>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports <code>ISO_FORMAT_0</code>, <code>ISO_FORMAT_3</code>, and <code>ISO_FORMAT_4</code>.</p>
+    /// <p>The <code>ISO_FORMAT_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
+    /// <p>The <code>ISO_FORMAT_3</code> PIN block format is the same as <code>ISO_FORMAT_0</code> except that the fill digits are random values from 10 to 15.</p>
+    /// <p>The <code>ISO_FORMAT_4</code> PIN block format is the AES PIN block format, so the key that encrypts it must be an AES key.</p>
+    /// <p>For the <code>StoredPinBlock</code> verification method, this format can differ from the format of the stored PIN block.</p>
     pub fn set_pin_block_format(mut self, input: ::std::option::Option<crate::types::PinBlockFormatForPinData>) -> Self {
         self.inner = self.inner.set_pin_block_format(input);
         self
     }
-    /// <p>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports <code>ISO_Format_0</code> and <code>ISO_Format_3</code>.</p>
-    /// <p>The <code>ISO_Format_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
-    /// <p>The <code>ISO_Format_3</code> PIN block format is the same as <code>ISO_Format_0</code> except that the fill digits are random values from 10 to 15.</p>
+    /// <p>The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports <code>ISO_FORMAT_0</code>, <code>ISO_FORMAT_3</code>, and <code>ISO_FORMAT_4</code>.</p>
+    /// <p>The <code>ISO_FORMAT_0</code> PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.</p>
+    /// <p>The <code>ISO_FORMAT_3</code> PIN block format is the same as <code>ISO_FORMAT_0</code> except that the fill digits are random values from 10 to 15.</p>
+    /// <p>The <code>ISO_FORMAT_4</code> PIN block format is the AES PIN block format, so the key that encrypts it must be an AES key.</p>
+    /// <p>For the <code>StoredPinBlock</code> verification method, this format can differ from the format of the stored PIN block.</p>
     pub fn get_pin_block_format(&self) -> &::std::option::Option<crate::types::PinBlockFormatForPinData> {
         self.inner.get_pin_block_format()
     }
-    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated. The <code>StoredPinBlock</code> verification method doesn't use this parameter and always compares the whole PIN.</p><important>
     /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
     /// </important>
     pub fn pin_data_length(mut self, input: i32) -> Self {
         self.inner = self.inner.pin_data_length(input);
         self
     }
-    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated. The <code>StoredPinBlock</code> verification method doesn't use this parameter and always compares the whole PIN.</p><important>
     /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
     /// </important>
     pub fn set_pin_data_length(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_pin_data_length(input);
         self
     }
-    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p><important>
+    /// <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated. The <code>StoredPinBlock</code> verification method doesn't use this parameter and always compares the whole PIN.</p><important>
     /// <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p>
     /// </important>
     pub fn get_pin_data_length(&self) -> &::std::option::Option<i32> {

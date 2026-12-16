@@ -45,11 +45,30 @@ static CONTACT_MEMBER_UNSUBSCRIBE_ALL: ::aws_smithy_schema::Schema<'static> = ::
     "UnsubscribeAll",
     3,
 );
+static CONTACT_MEMBER_ATTRIBUTES_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Contact$AttributesData", "com.amazonaws.sesv2", "Contact"),
+    ::aws_smithy_schema::ShapeType::String,
+    "AttributesData",
+    4,
+)
+.with_sensitive();
 static CONTACT_MEMBER_LAST_UPDATED_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Contact$LastUpdatedTimestamp", "com.amazonaws.sesv2", "Contact"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastUpdatedTimestamp",
-    4,
+    5,
+);
+static CONTACT_MEMBER_CONTACT_EXPIRY_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Contact$ContactExpiryTime", "com.amazonaws.sesv2", "Contact"),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "ContactExpiryTime",
+    6,
+);
+static CONTACT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Contact$DefaultSubscriptionStatus", "com.amazonaws.sesv2", "Contact"),
+    ::aws_smithy_schema::ShapeType::String,
+    "DefaultSubscriptionStatus",
+    7,
 );
 static CONTACT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Contact", "com.amazonaws.sesv2", "Contact"),
@@ -59,7 +78,10 @@ static CONTACT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schem
         &CONTACT_MEMBER_TOPIC_PREFERENCES,
         &CONTACT_MEMBER_TOPIC_DEFAULT_PREFERENCES,
         &CONTACT_MEMBER_UNSUBSCRIBE_ALL,
+        &CONTACT_MEMBER_ATTRIBUTES_DATA,
         &CONTACT_MEMBER_LAST_UPDATED_TIMESTAMP,
+        &CONTACT_MEMBER_CONTACT_EXPIRY_TIME,
+        &CONTACT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS,
     ],
 );
 impl crate::types::Contact {
@@ -105,8 +127,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Contact {
             let val = &self.unsubscribe_all;
             ser.write_boolean(&CONTACT_MEMBER_UNSUBSCRIBE_ALL, *val)?;
         }
+        if let Some(ref val) = self.attributes_data {
+            ser.write_string(&CONTACT_MEMBER_ATTRIBUTES_DATA, val)?;
+        }
         if let Some(ref val) = self.last_updated_timestamp {
             ser.write_timestamp(&CONTACT_MEMBER_LAST_UPDATED_TIMESTAMP, val)?;
+        }
+        if let Some(ref val) = self.contact_expiry_time {
+            ser.write_timestamp(&CONTACT_MEMBER_CONTACT_EXPIRY_TIME, val)?;
+        }
+        if let Some(ref val) = self.default_subscription_status {
+            ser.write_string(&CONTACT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS, val.as_str())?;
         }
         Ok(())
     }
@@ -167,7 +198,29 @@ impl crate::types::builders::ContactBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.attributes_data = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.last_updated_timestamp = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.contact_expiry_time = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.default_subscription_status =
+                            Some(crate::types::DefaultContactSubscriptionStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

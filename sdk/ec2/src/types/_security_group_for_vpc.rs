@@ -16,6 +16,8 @@ pub struct SecurityGroupForVpc {
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     /// <p>The VPC ID in which the security group was created.</p>
     pub primary_vpc_id: ::std::option::Option<::std::string::String>,
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub max_rules: ::std::option::Option<i32>,
 }
 impl SecurityGroupForVpc {
     /// <p>The security group's description.</p>
@@ -44,6 +46,10 @@ impl SecurityGroupForVpc {
     pub fn primary_vpc_id(&self) -> ::std::option::Option<&str> {
         self.primary_vpc_id.as_deref()
     }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn max_rules(&self) -> ::std::option::Option<i32> {
+        self.max_rules
+    }
 }
 impl SecurityGroupForVpc {
     /// Creates a new builder-style object to manufacture [`SecurityGroupForVpc`](crate::types::SecurityGroupForVpc).
@@ -62,6 +68,7 @@ pub struct SecurityGroupForVpcBuilder {
     pub(crate) group_id: ::std::option::Option<::std::string::String>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) primary_vpc_id: ::std::option::Option<::std::string::String>,
+    pub(crate) max_rules: ::std::option::Option<i32>,
 }
 impl SecurityGroupForVpcBuilder {
     /// <p>The security group's description.</p>
@@ -154,6 +161,20 @@ impl SecurityGroupForVpcBuilder {
     pub fn get_primary_vpc_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.primary_vpc_id
     }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn max_rules(mut self, input: i32) -> Self {
+        self.max_rules = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn set_max_rules(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_rules = input;
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn get_max_rules(&self) -> &::std::option::Option<i32> {
+        &self.max_rules
+    }
     /// Consumes the builder and constructs a [`SecurityGroupForVpc`](crate::types::SecurityGroupForVpc).
     pub fn build(self) -> crate::types::SecurityGroupForVpc {
         crate::types::SecurityGroupForVpc {
@@ -163,6 +184,7 @@ impl SecurityGroupForVpcBuilder {
             group_id: self.group_id,
             tags: self.tags,
             primary_vpc_id: self.primary_vpc_id,
+            max_rules: self.max_rules,
         }
     }
 }

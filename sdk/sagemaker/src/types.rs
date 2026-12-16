@@ -953,6 +953,8 @@ pub use crate::types::_ai_recommendation_inference_framework::AiRecommendationIn
 
 pub use crate::types::_ai_capacity_reservation_config::AiCapacityReservationConfig;
 
+pub use crate::types::_ai_recommendation_resource_limits::AiRecommendationResourceLimits;
+
 pub use crate::types::_workload_spec::WorkloadSpec;
 
 pub use crate::types::_additional_s3_data_source::AdditionalS3DataSource;
@@ -1969,6 +1971,8 @@ pub use crate::types::_ai_recommendation_deployment_configuration::AiRecommendat
 
 pub use crate::types::_ai_recommendation_adapter_details::AiRecommendationAdapterDetails;
 
+pub use crate::types::_ai_recommendation_estimated_cost::AiRecommendationEstimatedCost;
+
 pub use crate::types::_algorithm_status_item::AlgorithmStatusItem;
 
 pub use crate::types::_auto_ml_job_objective_type::AutoMlJobObjectiveType;
@@ -2148,6 +2152,10 @@ pub use crate::types::_leaderboard_candidate_dimension::LeaderboardCandidateDime
 pub use crate::types::_ai_benchmark_inference_component::AiBenchmarkInferenceComponent;
 
 pub use crate::types::_ai_recommendation_metric::AiRecommendationMetric;
+
+pub use crate::types::_ai_recommendation_stat::AiRecommendationStat;
+
+pub use crate::types::_ai_recommendation_accelerator_limit::AiRecommendationAcceleratorLimit;
 
 pub use crate::types::_ai_workload_data_source::AiWorkloadDataSource;
 
@@ -2331,7 +2339,15 @@ pub use crate::types::_enabled_or_disabled::EnabledOrDisabled;
 
 pub use crate::types::_ai_recommendation_optimization_detail::AiRecommendationOptimizationDetail;
 
+pub use crate::types::_ai_recommendation_routing_config::AiRecommendationRoutingConfig;
+
 pub use crate::types::_ai_recommendation_performance_metric::AiRecommendationPerformanceMetric;
+
+pub use crate::types::_ai_recommendation_target_evaluation::AiRecommendationTargetEvaluation;
+
+pub use crate::types::_ai_recommendation_currency::AiRecommendationCurrency;
+
+pub use crate::types::_ai_recommendation_price_source::AiRecommendationPriceSource;
 
 pub use crate::types::_detailed_algorithm_status::DetailedAlgorithmStatus;
 
@@ -2467,6 +2483,8 @@ pub use crate::types::_reserved_capacity_offering::ReservedCapacityOffering;
 
 pub use crate::types::_node_unavailability_type::NodeUnavailabilityType;
 
+pub use crate::types::_ai_recommendation_node_selector::AiRecommendationNodeSelector;
+
 pub use crate::types::_ai_workload_s3_data_source::AiWorkloadS3DataSource;
 
 pub use crate::types::_integer_parameter_range_specification::IntegerParameterRangeSpecification;
@@ -2533,6 +2551,12 @@ pub use crate::types::_ai_recommendation_instance_detail::AiRecommendationInstan
 
 pub use crate::types::_ai_recommendation_deployment_s3_channel::AiRecommendationDeploymentS3Channel;
 
+pub use crate::types::_ai_recommendation_routing_strategy::AiRecommendationRoutingStrategy;
+
+pub use crate::types::_ai_recommendation_target_evaluation_metric::AiRecommendationTargetEvaluationMetric;
+
+pub use crate::types::_ai_recommendation_target_result::AiRecommendationTargetResult;
+
 pub use crate::types::_auto_ml_metric_extended_enum::AutoMlMetricExtendedEnum;
 
 pub use crate::types::_metric_set_source::MetricSetSource;
@@ -2588,6 +2612,8 @@ pub use crate::types::_auto_ml_algorithm::AutoMlAlgorithm;
 pub use crate::types::_filling_type::FillingType;
 
 pub use crate::types::_categorical_parameter::CategoricalParameter;
+
+pub use crate::types::_ai_recommendation_price_filter::AiRecommendationPriceFilter;
 
 pub use crate::types::_capacity_reservation_type::CapacityReservationType;
 
@@ -2679,15 +2705,21 @@ mod _ai_model_source_s3;
 
 mod _ai_recommendation;
 
+mod _ai_recommendation_accelerator_limit;
+
 mod _ai_recommendation_adapter_details;
 
 mod _ai_recommendation_compute_spec;
 
 mod _ai_recommendation_constraint;
 
+mod _ai_recommendation_currency;
+
 mod _ai_recommendation_deployment_configuration;
 
 mod _ai_recommendation_deployment_s3_channel;
+
+mod _ai_recommendation_estimated_cost;
 
 mod _ai_recommendation_inference_framework;
 
@@ -2705,6 +2737,8 @@ mod _ai_recommendation_metric;
 
 mod _ai_recommendation_model_details;
 
+mod _ai_recommendation_node_selector;
+
 mod _ai_recommendation_optimization_detail;
 
 mod _ai_recommendation_optimization_type;
@@ -2716,6 +2750,24 @@ mod _ai_recommendation_output_result;
 mod _ai_recommendation_performance_metric;
 
 mod _ai_recommendation_performance_target;
+
+mod _ai_recommendation_price_filter;
+
+mod _ai_recommendation_price_source;
+
+mod _ai_recommendation_resource_limits;
+
+mod _ai_recommendation_routing_config;
+
+mod _ai_recommendation_routing_strategy;
+
+mod _ai_recommendation_stat;
+
+mod _ai_recommendation_target_evaluation;
+
+mod _ai_recommendation_target_evaluation_metric;
+
+mod _ai_recommendation_target_result;
 
 mod _ai_workload_config_summary;
 

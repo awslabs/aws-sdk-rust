@@ -2034,6 +2034,8 @@ mod modify_reserved_instances;
 
 mod modify_route_server;
 
+mod modify_security_group_attribute;
+
 mod modify_security_group_rules;
 
 mod modify_snapshot_attribute;
@@ -2209,6 +2211,8 @@ mod reset_image_attribute;
 mod reset_instance_attribute;
 
 mod reset_network_interface_attribute;
+
+mod reset_security_group_attribute;
 
 mod reset_snapshot_attribute;
 

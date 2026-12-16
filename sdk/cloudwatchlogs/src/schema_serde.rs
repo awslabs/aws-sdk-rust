@@ -13,6 +13,8 @@ pub(crate) mod shape_anomaly;
 
 pub(crate) mod shape_anomaly_detector;
 
+pub(crate) mod shape_api_key_authentication;
+
 pub(crate) mod shape_associate_kms_key_input_input;
 
 pub(crate) mod shape_associate_kms_key_output_output;
@@ -20,6 +22,8 @@ pub(crate) mod shape_associate_kms_key_output_output;
 pub(crate) mod shape_associate_source_to_s3_table_integration_input_input;
 
 pub(crate) mod shape_associate_source_to_s3_table_integration_output_output;
+
+pub(crate) mod shape_bearer_token_authentication;
 
 pub(crate) mod shape_cancel_export_task_input_input;
 
@@ -363,6 +367,10 @@ pub(crate) mod shape_grok;
 
 pub(crate) mod shape_grouping_identifier;
 
+pub(crate) mod shape_http_authentication;
+
+pub(crate) mod shape_http_basic_authentication;
+
 pub(crate) mod shape_import;
 
 pub(crate) mod shape_import_batch;
@@ -502,6 +510,8 @@ pub(crate) mod shape_open_search_resource_status;
 pub(crate) mod shape_open_search_workspace;
 
 pub(crate) mod shape_operation_aborted_exception;
+
+pub(crate) mod shape_otlp_destination_configuration;
 
 pub(crate) mod shape_output_log_event;
 

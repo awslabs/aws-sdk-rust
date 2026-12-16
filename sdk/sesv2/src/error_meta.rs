@@ -13,6 +13,8 @@ pub enum Error {
     ConcurrentModificationException(crate::types::error::ConcurrentModificationException),
     /// <p>If there is already an ongoing account details update under review.</p>
     ConflictException(crate::types::error::ConflictException),
+    /// <p>The DNS provider of the domain doesn't support automatic setup. This can happen because Amazon SES couldn't identify a provider that offers automatic setup for the domain, or the provider it found isn't one Amazon SES supports.</p>
+    DnsSetupNotSupportedException(crate::types::error::DnsSetupNotSupportedException),
     /// <p>The request couldn't be processed because an error occurred with the Amazon SES API v2.</p>
     InternalServiceErrorException(crate::types::error::InternalServiceErrorException),
     /// <p>The specified request includes an invalid or expired token.</p>
@@ -46,6 +48,7 @@ impl ::std::fmt::Display for Error {
             Error::BadRequestException(inner) => inner.fmt(f),
             Error::ConcurrentModificationException(inner) => inner.fmt(f),
             Error::ConflictException(inner) => inner.fmt(f),
+            Error::DnsSetupNotSupportedException(inner) => inner.fmt(f),
             Error::InternalServiceErrorException(inner) => inner.fmt(f),
             Error::InvalidNextTokenException(inner) => inner.fmt(f),
             Error::LimitExceededException(inner) => inner.fmt(f),
@@ -80,6 +83,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::BadRequestException(inner) => inner.meta(),
             Self::ConcurrentModificationException(inner) => inner.meta(),
             Self::ConflictException(inner) => inner.meta(),
+            Self::DnsSetupNotSupportedException(inner) => inner.meta(),
             Self::InternalServiceErrorException(inner) => inner.meta(),
             Self::InvalidNextTokenException(inner) => inner.meta(),
             Self::LimitExceededException(inner) => inner.meta(),
@@ -468,6 +472,36 @@ impl From<crate::operation::create_deliverability_test_report::CreateDeliverabil
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::create_deliverability_test_report::CreateDeliverabilityTestReportError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_dns_setup_url::CreateDnsSetupUrlError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_dns_setup_url::CreateDnsSetupUrlError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_dns_setup_url::CreateDnsSetupUrlError> for Error {
+    fn from(err: crate::operation::create_dns_setup_url::CreateDnsSetupUrlError) -> Self {
+        match err {
+            crate::operation::create_dns_setup_url::CreateDnsSetupUrlError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::create_dns_setup_url::CreateDnsSetupUrlError::DnsSetupNotSupportedException(inner) => {
+                Error::DnsSetupNotSupportedException(inner)
+            }
+            crate::operation::create_dns_setup_url::CreateDnsSetupUrlError::InternalServiceErrorException(inner) => {
+                Error::InternalServiceErrorException(inner)
+            }
+            crate::operation::create_dns_setup_url::CreateDnsSetupUrlError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::create_dns_setup_url::CreateDnsSetupUrlError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::create_dns_setup_url::CreateDnsSetupUrlError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1756,6 +1790,31 @@ impl From<crate::operation::get_export_job::GetExportJobError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_health::GetHealthError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_health::GetHealthError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_health::GetHealthError> for Error {
+    fn from(err: crate::operation::get_health::GetHealthError) -> Self {
+        match err {
+            crate::operation::get_health::GetHealthError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::get_health::GetHealthError::InternalServiceErrorException(inner) => Error::InternalServiceErrorException(inner),
+            crate::operation::get_health::GetHealthError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::get_health::GetHealthError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::get_health::GetHealthError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_import_job::GetImportJobError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1832,6 +1891,33 @@ impl From<crate::operation::get_multi_region_endpoint::GetMultiRegionEndpointErr
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::get_multi_region_endpoint::GetMultiRegionEndpointError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_recommendation::GetRecommendationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_recommendation::GetRecommendationError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_recommendation::GetRecommendationError> for Error {
+    fn from(err: crate::operation::get_recommendation::GetRecommendationError) -> Self {
+        match err {
+            crate::operation::get_recommendation::GetRecommendationError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::get_recommendation::GetRecommendationError::InternalServiceErrorException(inner) => {
+                Error::InternalServiceErrorException(inner)
+            }
+            crate::operation::get_recommendation::GetRecommendationError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::get_recommendation::GetRecommendationError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::get_recommendation::GetRecommendationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2299,6 +2385,40 @@ impl From<crate::operation::list_multi_region_endpoints::ListMultiRegionEndpoint
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::list_multi_region_endpoints::ListMultiRegionEndpointsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_recommendation_events::ListRecommendationEventsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_recommendation_events::ListRecommendationEventsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_recommendation_events::ListRecommendationEventsError> for Error {
+    fn from(err: crate::operation::list_recommendation_events::ListRecommendationEventsError) -> Self {
+        match err {
+            crate::operation::list_recommendation_events::ListRecommendationEventsError::BadRequestException(inner) => {
+                Error::BadRequestException(inner)
+            }
+            crate::operation::list_recommendation_events::ListRecommendationEventsError::InternalServiceErrorException(inner) => {
+                Error::InternalServiceErrorException(inner)
+            }
+            crate::operation::list_recommendation_events::ListRecommendationEventsError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::list_recommendation_events::ListRecommendationEventsError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::list_recommendation_events::ListRecommendationEventsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3888,6 +4008,36 @@ impl From<crate::operation::update_email_template::UpdateEmailTemplateError> for
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_recommendation::UpdateRecommendationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_recommendation::UpdateRecommendationError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_recommendation::UpdateRecommendationError> for Error {
+    fn from(err: crate::operation::update_recommendation::UpdateRecommendationError) -> Self {
+        match err {
+            crate::operation::update_recommendation::UpdateRecommendationError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::update_recommendation::UpdateRecommendationError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_recommendation::UpdateRecommendationError::InternalServiceErrorException(inner) => {
+                Error::InternalServiceErrorException(inner)
+            }
+            crate::operation::update_recommendation::UpdateRecommendationError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::update_recommendation::UpdateRecommendationError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::update_recommendation::UpdateRecommendationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
@@ -3968,6 +4118,7 @@ impl ::std::error::Error for Error {
             Error::BadRequestException(inner) => inner.source(),
             Error::ConcurrentModificationException(inner) => inner.source(),
             Error::ConflictException(inner) => inner.source(),
+            Error::DnsSetupNotSupportedException(inner) => inner.source(),
             Error::InternalServiceErrorException(inner) => inner.source(),
             Error::InvalidNextTokenException(inner) => inner.source(),
             Error::LimitExceededException(inner) => inner.source(),
@@ -3988,6 +4139,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::BadRequestException(e) => e.request_id(),
             Self::ConcurrentModificationException(e) => e.request_id(),
             Self::ConflictException(e) => e.request_id(),
+            Self::DnsSetupNotSupportedException(e) => e.request_id(),
             Self::InternalServiceErrorException(e) => e.request_id(),
             Self::InvalidNextTokenException(e) => e.request_id(),
             Self::LimitExceededException(e) => e.request_id(),

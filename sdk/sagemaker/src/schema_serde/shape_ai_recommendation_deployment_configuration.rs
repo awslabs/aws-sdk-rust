@@ -105,6 +105,16 @@ static AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_MIN_CPU_MEMORY_REQUIRED_IN
         "MinCpuMemoryRequiredInMb",
         6,
     );
+static AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_ROUTING_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendationDeploymentConfiguration$RoutingConfig",
+        "com.amazonaws.sagemaker",
+        "AIRecommendationDeploymentConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "RoutingConfig",
+    7,
+);
 static AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker#AIRecommendationDeploymentConfiguration",
@@ -120,6 +130,7 @@ static AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_SCHEMA: ::aws_smithy_schema::Sche
         &AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_COPY_COUNT_PER_INSTANCE,
         &AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_ENVIRONMENT_VARIABLES,
         &AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_MIN_CPU_MEMORY_REQUIRED_IN_MB,
+        &AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_ROUTING_CONFIG,
     ],
 );
 impl crate::types::AiRecommendationDeploymentConfiguration {
@@ -173,6 +184,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AiRecommen
         }
         if let Some(ref val) = self.min_cpu_memory_required_in_mb {
             ser.write_integer(&AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_MIN_CPU_MEMORY_REQUIRED_IN_MB, *val)?;
+        }
+        if let Some(ref val) = self.routing_config {
+            ser.write_struct(&AIRECOMMENDATIONDEPLOYMENTCONFIGURATION_MEMBER_ROUTING_CONFIG, val)?;
         }
         Ok(())
     }
@@ -245,6 +259,13 @@ impl crate::types::builders::AiRecommendationDeploymentConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.min_cpu_memory_required_in_mb = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.routing_config = Some(crate::types::AiRecommendationRoutingConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

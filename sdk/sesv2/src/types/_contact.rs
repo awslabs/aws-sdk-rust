@@ -2,31 +2,37 @@
 
 /// <p>A contact is the end-user who is receiving the email.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct Contact {
     /// <p>The contact's email address.</p>
     pub email_address: ::std::option::Option<::std::string::String>,
-    /// <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
+    /// <p>The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub topic_preferences: ::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>>,
-    /// <p>The default topic preferences applied to the contact.</p>
+    /// <p>The default topic preferences applied to the contact. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub topic_default_preferences: ::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>>,
     /// <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
     pub unsubscribe_all: bool,
+    /// <p>The attribute data attached to the contact. In a <code>ListContacts</code> response, this value contains only the attributes that the request names in <code>AttributesToGet</code>. Without <code>AttributesToGet</code>, <code>ListContacts</code> doesn't return attribute data, even if the request contains an <code>AttributeFilter</code>.</p>
+    pub attributes_data: ::std::option::Option<::std::string::String>,
     /// <p>A timestamp noting the last time the contact's information was updated.</p>
     pub last_updated_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>. <code>ListContacts</code> can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call <code>GetContact</code>.</p>
+    pub contact_expiry_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The default subscription status of the contact. <code>ListContacts</code> can omit this value. A missing value means that the value isn't known. It doesn't mean <code>INHERIT</code>.</p>
+    pub default_subscription_status: ::std::option::Option<crate::types::DefaultContactSubscriptionStatus>,
 }
 impl Contact {
     /// <p>The contact's email address.</p>
     pub fn email_address(&self) -> ::std::option::Option<&str> {
         self.email_address.as_deref()
     }
-    /// <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
+    /// <p>The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.topic_preferences.is_none()`.
     pub fn topic_preferences(&self) -> &[crate::types::TopicPreference] {
         self.topic_preferences.as_deref().unwrap_or_default()
     }
-    /// <p>The default topic preferences applied to the contact.</p>
+    /// <p>The default topic preferences applied to the contact. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.topic_default_preferences.is_none()`.
     pub fn topic_default_preferences(&self) -> &[crate::types::TopicPreference] {
@@ -36,9 +42,35 @@ impl Contact {
     pub fn unsubscribe_all(&self) -> bool {
         self.unsubscribe_all
     }
+    /// <p>The attribute data attached to the contact. In a <code>ListContacts</code> response, this value contains only the attributes that the request names in <code>AttributesToGet</code>. Without <code>AttributesToGet</code>, <code>ListContacts</code> doesn't return attribute data, even if the request contains an <code>AttributeFilter</code>.</p>
+    pub fn attributes_data(&self) -> ::std::option::Option<&str> {
+        self.attributes_data.as_deref()
+    }
     /// <p>A timestamp noting the last time the contact's information was updated.</p>
     pub fn last_updated_timestamp(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.last_updated_timestamp.as_ref()
+    }
+    /// <p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>. <code>ListContacts</code> can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call <code>GetContact</code>.</p>
+    pub fn contact_expiry_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.contact_expiry_time.as_ref()
+    }
+    /// <p>The default subscription status of the contact. <code>ListContacts</code> can omit this value. A missing value means that the value isn't known. It doesn't mean <code>INHERIT</code>.</p>
+    pub fn default_subscription_status(&self) -> ::std::option::Option<&crate::types::DefaultContactSubscriptionStatus> {
+        self.default_subscription_status.as_ref()
+    }
+}
+impl ::std::fmt::Debug for Contact {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("Contact");
+        formatter.field("email_address", &self.email_address);
+        formatter.field("topic_preferences", &self.topic_preferences);
+        formatter.field("topic_default_preferences", &self.topic_default_preferences);
+        formatter.field("unsubscribe_all", &self.unsubscribe_all);
+        formatter.field("attributes_data", &"*** Sensitive Data Redacted ***");
+        formatter.field("last_updated_timestamp", &self.last_updated_timestamp);
+        formatter.field("contact_expiry_time", &self.contact_expiry_time);
+        formatter.field("default_subscription_status", &self.default_subscription_status);
+        formatter.finish()
     }
 }
 impl Contact {
@@ -49,14 +81,17 @@ impl Contact {
 }
 
 /// A builder for [`Contact`](crate::types::Contact).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ContactBuilder {
     pub(crate) email_address: ::std::option::Option<::std::string::String>,
     pub(crate) topic_preferences: ::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>>,
     pub(crate) topic_default_preferences: ::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>>,
     pub(crate) unsubscribe_all: ::std::option::Option<bool>,
+    pub(crate) attributes_data: ::std::option::Option<::std::string::String>,
     pub(crate) last_updated_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) contact_expiry_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) default_subscription_status: ::std::option::Option<crate::types::DefaultContactSubscriptionStatus>,
 }
 impl ContactBuilder {
     /// <p>The contact's email address.</p>
@@ -77,19 +112,19 @@ impl ContactBuilder {
     ///
     /// To override the contents of this collection use [`set_topic_preferences`](Self::set_topic_preferences).
     ///
-    /// <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
+    /// <p>The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub fn topic_preferences(mut self, input: crate::types::TopicPreference) -> Self {
         let mut v = self.topic_preferences.unwrap_or_default();
         v.push(input);
         self.topic_preferences = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
+    /// <p>The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub fn set_topic_preferences(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>>) -> Self {
         self.topic_preferences = input;
         self
     }
-    /// <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
+    /// <p>The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub fn get_topic_preferences(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>> {
         &self.topic_preferences
     }
@@ -97,19 +132,19 @@ impl ContactBuilder {
     ///
     /// To override the contents of this collection use [`set_topic_default_preferences`](Self::set_topic_default_preferences).
     ///
-    /// <p>The default topic preferences applied to the contact.</p>
+    /// <p>The default topic preferences applied to the contact. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub fn topic_default_preferences(mut self, input: crate::types::TopicPreference) -> Self {
         let mut v = self.topic_default_preferences.unwrap_or_default();
         v.push(input);
         self.topic_default_preferences = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The default topic preferences applied to the contact.</p>
+    /// <p>The default topic preferences applied to the contact. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub fn set_topic_default_preferences(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>>) -> Self {
         self.topic_default_preferences = input;
         self
     }
-    /// <p>The default topic preferences applied to the contact.</p>
+    /// <p>The default topic preferences applied to the contact. This list doesn't include topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>
     pub fn get_topic_default_preferences(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TopicPreference>> {
         &self.topic_default_preferences
     }
@@ -127,6 +162,20 @@ impl ContactBuilder {
     pub fn get_unsubscribe_all(&self) -> &::std::option::Option<bool> {
         &self.unsubscribe_all
     }
+    /// <p>The attribute data attached to the contact. In a <code>ListContacts</code> response, this value contains only the attributes that the request names in <code>AttributesToGet</code>. Without <code>AttributesToGet</code>, <code>ListContacts</code> doesn't return attribute data, even if the request contains an <code>AttributeFilter</code>.</p>
+    pub fn attributes_data(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.attributes_data = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The attribute data attached to the contact. In a <code>ListContacts</code> response, this value contains only the attributes that the request names in <code>AttributesToGet</code>. Without <code>AttributesToGet</code>, <code>ListContacts</code> doesn't return attribute data, even if the request contains an <code>AttributeFilter</code>.</p>
+    pub fn set_attributes_data(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.attributes_data = input;
+        self
+    }
+    /// <p>The attribute data attached to the contact. In a <code>ListContacts</code> response, this value contains only the attributes that the request names in <code>AttributesToGet</code>. Without <code>AttributesToGet</code>, <code>ListContacts</code> doesn't return attribute data, even if the request contains an <code>AttributeFilter</code>.</p>
+    pub fn get_attributes_data(&self) -> &::std::option::Option<::std::string::String> {
+        &self.attributes_data
+    }
     /// <p>A timestamp noting the last time the contact's information was updated.</p>
     pub fn last_updated_timestamp(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.last_updated_timestamp = ::std::option::Option::Some(input);
@@ -141,6 +190,34 @@ impl ContactBuilder {
     pub fn get_last_updated_timestamp(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.last_updated_timestamp
     }
+    /// <p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>. <code>ListContacts</code> can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call <code>GetContact</code>.</p>
+    pub fn contact_expiry_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.contact_expiry_time = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>. <code>ListContacts</code> can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call <code>GetContact</code>.</p>
+    pub fn set_contact_expiry_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.contact_expiry_time = input;
+        self
+    }
+    /// <p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>. <code>ListContacts</code> can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call <code>GetContact</code>.</p>
+    pub fn get_contact_expiry_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.contact_expiry_time
+    }
+    /// <p>The default subscription status of the contact. <code>ListContacts</code> can omit this value. A missing value means that the value isn't known. It doesn't mean <code>INHERIT</code>.</p>
+    pub fn default_subscription_status(mut self, input: crate::types::DefaultContactSubscriptionStatus) -> Self {
+        self.default_subscription_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The default subscription status of the contact. <code>ListContacts</code> can omit this value. A missing value means that the value isn't known. It doesn't mean <code>INHERIT</code>.</p>
+    pub fn set_default_subscription_status(mut self, input: ::std::option::Option<crate::types::DefaultContactSubscriptionStatus>) -> Self {
+        self.default_subscription_status = input;
+        self
+    }
+    /// <p>The default subscription status of the contact. <code>ListContacts</code> can omit this value. A missing value means that the value isn't known. It doesn't mean <code>INHERIT</code>.</p>
+    pub fn get_default_subscription_status(&self) -> &::std::option::Option<crate::types::DefaultContactSubscriptionStatus> {
+        &self.default_subscription_status
+    }
     /// Consumes the builder and constructs a [`Contact`](crate::types::Contact).
     pub fn build(self) -> crate::types::Contact {
         crate::types::Contact {
@@ -148,7 +225,24 @@ impl ContactBuilder {
             topic_preferences: self.topic_preferences,
             topic_default_preferences: self.topic_default_preferences,
             unsubscribe_all: self.unsubscribe_all.unwrap_or_default(),
+            attributes_data: self.attributes_data,
             last_updated_timestamp: self.last_updated_timestamp,
+            contact_expiry_time: self.contact_expiry_time,
+            default_subscription_status: self.default_subscription_status,
         }
+    }
+}
+impl ::std::fmt::Debug for ContactBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ContactBuilder");
+        formatter.field("email_address", &self.email_address);
+        formatter.field("topic_preferences", &self.topic_preferences);
+        formatter.field("topic_default_preferences", &self.topic_default_preferences);
+        formatter.field("unsubscribe_all", &self.unsubscribe_all);
+        formatter.field("attributes_data", &"*** Sensitive Data Redacted ***");
+        formatter.field("last_updated_timestamp", &self.last_updated_timestamp);
+        formatter.field("contact_expiry_time", &self.contact_expiry_time);
+        formatter.field("default_subscription_status", &self.default_subscription_status);
+        formatter.finish()
     }
 }

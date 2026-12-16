@@ -10,6 +10,8 @@ pub struct CustomOauth2ProviderConfigOutput {
     pub client_id: ::std::option::Option<::std::string::String>,
     /// <p>The configuration for on-behalf-of token exchange.</p>
     pub on_behalf_of_token_exchange_config: ::std::option::Option<crate::types::OnBehalfOfTokenExchangeConfigType>,
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub token_refresh_config: ::std::option::Option<crate::types::TokenRefreshConfigType>,
     /// <p>The client authentication method used when authenticating with the token endpoint.</p>
     pub client_authentication_method: ::std::option::Option<crate::types::ClientAuthenticationMethodType>,
     /// <p>The default private endpoint for the custom OAuth2 provider, enabling secure connectivity through a VPC Lattice resource configuration.</p>
@@ -33,6 +35,10 @@ impl CustomOauth2ProviderConfigOutput {
     /// <p>The configuration for on-behalf-of token exchange.</p>
     pub fn on_behalf_of_token_exchange_config(&self) -> ::std::option::Option<&crate::types::OnBehalfOfTokenExchangeConfigType> {
         self.on_behalf_of_token_exchange_config.as_ref()
+    }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn token_refresh_config(&self) -> ::std::option::Option<&crate::types::TokenRefreshConfigType> {
+        self.token_refresh_config.as_ref()
     }
     /// <p>The client authentication method used when authenticating with the token endpoint.</p>
     pub fn client_authentication_method(&self) -> ::std::option::Option<&crate::types::ClientAuthenticationMethodType> {
@@ -73,6 +79,7 @@ pub struct CustomOauth2ProviderConfigOutputBuilder {
     pub(crate) oauth_discovery: ::std::option::Option<crate::types::Oauth2Discovery>,
     pub(crate) client_id: ::std::option::Option<::std::string::String>,
     pub(crate) on_behalf_of_token_exchange_config: ::std::option::Option<crate::types::OnBehalfOfTokenExchangeConfigType>,
+    pub(crate) token_refresh_config: ::std::option::Option<crate::types::TokenRefreshConfigType>,
     pub(crate) client_authentication_method: ::std::option::Option<crate::types::ClientAuthenticationMethodType>,
     pub(crate) private_endpoint: ::std::option::Option<crate::types::PrivateEndpoint>,
     pub(crate) private_endpoint_overrides: ::std::option::Option<::std::vec::Vec<crate::types::PrivateEndpointOverride>>,
@@ -122,6 +129,20 @@ impl CustomOauth2ProviderConfigOutputBuilder {
     /// <p>The configuration for on-behalf-of token exchange.</p>
     pub fn get_on_behalf_of_token_exchange_config(&self) -> &::std::option::Option<crate::types::OnBehalfOfTokenExchangeConfigType> {
         &self.on_behalf_of_token_exchange_config
+    }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn token_refresh_config(mut self, input: crate::types::TokenRefreshConfigType) -> Self {
+        self.token_refresh_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn set_token_refresh_config(mut self, input: ::std::option::Option<crate::types::TokenRefreshConfigType>) -> Self {
+        self.token_refresh_config = input;
+        self
+    }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn get_token_refresh_config(&self) -> &::std::option::Option<crate::types::TokenRefreshConfigType> {
+        &self.token_refresh_config
     }
     /// <p>The client authentication method used when authenticating with the token endpoint.</p>
     pub fn client_authentication_method(mut self, input: crate::types::ClientAuthenticationMethodType) -> Self {
@@ -211,6 +232,7 @@ impl CustomOauth2ProviderConfigOutputBuilder {
             oauth_discovery: self.oauth_discovery,
             client_id: self.client_id,
             on_behalf_of_token_exchange_config: self.on_behalf_of_token_exchange_config,
+            token_refresh_config: self.token_refresh_config,
             client_authentication_method: self.client_authentication_method,
             private_endpoint: self.private_endpoint,
             private_endpoint_overrides: self.private_endpoint_overrides,

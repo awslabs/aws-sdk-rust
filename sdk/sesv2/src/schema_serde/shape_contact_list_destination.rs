@@ -19,6 +19,16 @@ static CONTACTLISTDESTINATION_MEMBER_CONTACT_LIST_IMPORT_ACTION: ::aws_smithy_sc
     "ContactListImportAction",
     1,
 );
+static CONTACTLISTDESTINATION_MEMBER_EMAIL_ADDRESS_VALIDATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactListDestination$EmailAddressValidation",
+        "com.amazonaws.sesv2",
+        "ContactListDestination",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "EmailAddressValidation",
+    2,
+);
 static CONTACTLISTDESTINATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2#ContactListDestination",
@@ -29,6 +39,7 @@ static CONTACTLISTDESTINATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
     &[
         &CONTACTLISTDESTINATION_MEMBER_CONTACT_LIST_NAME,
         &CONTACTLISTDESTINATION_MEMBER_CONTACT_LIST_IMPORT_ACTION,
+        &CONTACTLISTDESTINATION_MEMBER_EMAIL_ADDRESS_VALIDATION,
     ],
 );
 impl crate::types::ContactListDestination {
@@ -53,6 +64,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ContactLis
             let val = &self.contact_list_import_action;
             ser.write_string(&CONTACTLISTDESTINATION_MEMBER_CONTACT_LIST_IMPORT_ACTION, val.as_str())?;
         }
+        if let Some(ref val) = self.email_address_validation {
+            ser.write_struct(&CONTACTLISTDESTINATION_MEMBER_EMAIL_ADDRESS_VALIDATION, val)?;
+        }
         Ok(())
     }
 }
@@ -75,6 +89,13 @@ impl crate::types::builders::ContactListDestinationBuilder {
                 }
                 Some(1) => {
                     self.contact_list_import_action = Some(crate::types::ContactListImportAction::from(deser.read_string(member)?.as_str()));
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.email_address_validation = Some(crate::types::EmailAddressValidation::deserialize(deser)?);
+                    }
                 }
                 _ => {}
             }

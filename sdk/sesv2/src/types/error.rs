@@ -21,6 +21,8 @@ pub use crate::types::error::_message_rejected::MessageRejected;
 
 pub use crate::types::error::_sending_paused_exception::SendingPausedException;
 
+pub use crate::types::error::_dns_setup_not_supported_exception::DnsSetupNotSupportedException;
+
 pub use crate::types::error::_invalid_next_token_exception::InvalidNextTokenException;
 
 pub use crate::types::error::_conflict_exception::ConflictException;
@@ -34,6 +36,8 @@ mod _bad_request_exception;
 mod _concurrent_modification_exception;
 
 mod _conflict_exception;
+
+mod _dns_setup_not_supported_exception;
 
 mod _internal_service_error_exception;
 

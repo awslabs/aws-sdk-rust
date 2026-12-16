@@ -15,6 +15,7 @@
 ///     EnvironmentType::ArmContainer => { /* ... */ },
 ///     EnvironmentType::ArmEc2 => { /* ... */ },
 ///     EnvironmentType::ArmLambdaContainer => { /* ... */ },
+///     EnvironmentType::ArmLambdaMicrovm => { /* ... */ },
 ///     EnvironmentType::LinuxContainer => { /* ... */ },
 ///     EnvironmentType::LinuxEc2 => { /* ... */ },
 ///     EnvironmentType::LinuxGpuContainer => { /* ... */ },
@@ -59,6 +60,8 @@ pub enum EnvironmentType {
     #[allow(missing_docs)] // documentation missing in model
     ArmLambdaContainer,
     #[allow(missing_docs)] // documentation missing in model
+    ArmLambdaMicrovm,
+    #[allow(missing_docs)] // documentation missing in model
     LinuxContainer,
     #[allow(missing_docs)] // documentation missing in model
     LinuxEc2,
@@ -86,6 +89,7 @@ impl ::std::convert::From<&str> for EnvironmentType {
             "ARM_CONTAINER" => EnvironmentType::ArmContainer,
             "ARM_EC2" => EnvironmentType::ArmEc2,
             "ARM_LAMBDA_CONTAINER" => EnvironmentType::ArmLambdaContainer,
+            "ARM_LAMBDA_MICROVM" => EnvironmentType::ArmLambdaMicrovm,
             "LINUX_CONTAINER" => EnvironmentType::LinuxContainer,
             "LINUX_EC2" => EnvironmentType::LinuxEc2,
             "LINUX_GPU_CONTAINER" => EnvironmentType::LinuxGpuContainer,
@@ -113,6 +117,7 @@ impl EnvironmentType {
             EnvironmentType::ArmContainer => "ARM_CONTAINER",
             EnvironmentType::ArmEc2 => "ARM_EC2",
             EnvironmentType::ArmLambdaContainer => "ARM_LAMBDA_CONTAINER",
+            EnvironmentType::ArmLambdaMicrovm => "ARM_LAMBDA_MICROVM",
             EnvironmentType::LinuxContainer => "LINUX_CONTAINER",
             EnvironmentType::LinuxEc2 => "LINUX_EC2",
             EnvironmentType::LinuxGpuContainer => "LINUX_GPU_CONTAINER",
@@ -131,6 +136,7 @@ impl EnvironmentType {
             "ARM_CONTAINER",
             "ARM_EC2",
             "ARM_LAMBDA_CONTAINER",
+            "ARM_LAMBDA_MICROVM",
             "LINUX_CONTAINER",
             "LINUX_EC2",
             "LINUX_GPU_CONTAINER",
@@ -166,6 +172,7 @@ impl ::std::fmt::Display for EnvironmentType {
             EnvironmentType::ArmContainer => write!(f, "ARM_CONTAINER"),
             EnvironmentType::ArmEc2 => write!(f, "ARM_EC2"),
             EnvironmentType::ArmLambdaContainer => write!(f, "ARM_LAMBDA_CONTAINER"),
+            EnvironmentType::ArmLambdaMicrovm => write!(f, "ARM_LAMBDA_MICROVM"),
             EnvironmentType::LinuxContainer => write!(f, "LINUX_CONTAINER"),
             EnvironmentType::LinuxEc2 => write!(f, "LINUX_EC2"),
             EnvironmentType::LinuxGpuContainer => write!(f, "LINUX_GPU_CONTAINER"),

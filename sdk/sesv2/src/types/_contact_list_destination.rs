@@ -14,6 +14,8 @@ pub struct ContactListDestination {
     /// <p>DELETE: remove the addresses from the contact list.</p></li>
     /// </ul>
     pub contact_list_import_action: crate::types::ContactListImportAction,
+    /// <p>The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when <code>ContactListImportAction</code> is <code>PUT</code>. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    pub email_address_validation: ::std::option::Option<crate::types::EmailAddressValidation>,
 }
 impl ContactListDestination {
     /// <p>The name of the contact list.</p>
@@ -31,6 +33,10 @@ impl ContactListDestination {
     pub fn contact_list_import_action(&self) -> &crate::types::ContactListImportAction {
         &self.contact_list_import_action
     }
+    /// <p>The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when <code>ContactListImportAction</code> is <code>PUT</code>. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    pub fn email_address_validation(&self) -> ::std::option::Option<&crate::types::EmailAddressValidation> {
+        self.email_address_validation.as_ref()
+    }
 }
 impl ContactListDestination {
     /// Creates a new builder-style object to manufacture [`ContactListDestination`](crate::types::ContactListDestination).
@@ -45,6 +51,7 @@ impl ContactListDestination {
 pub struct ContactListDestinationBuilder {
     pub(crate) contact_list_name: ::std::option::Option<::std::string::String>,
     pub(crate) contact_list_import_action: ::std::option::Option<crate::types::ContactListImportAction>,
+    pub(crate) email_address_validation: ::std::option::Option<crate::types::EmailAddressValidation>,
 }
 impl ContactListDestinationBuilder {
     /// <p>The name of the contact list.</p>
@@ -95,6 +102,20 @@ impl ContactListDestinationBuilder {
     pub fn get_contact_list_import_action(&self) -> &::std::option::Option<crate::types::ContactListImportAction> {
         &self.contact_list_import_action
     }
+    /// <p>The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when <code>ContactListImportAction</code> is <code>PUT</code>. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    pub fn email_address_validation(mut self, input: crate::types::EmailAddressValidation) -> Self {
+        self.email_address_validation = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when <code>ContactListImportAction</code> is <code>PUT</code>. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    pub fn set_email_address_validation(mut self, input: ::std::option::Option<crate::types::EmailAddressValidation>) -> Self {
+        self.email_address_validation = input;
+        self
+    }
+    /// <p>The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when <code>ContactListImportAction</code> is <code>PUT</code>. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>
+    pub fn get_email_address_validation(&self) -> &::std::option::Option<crate::types::EmailAddressValidation> {
+        &self.email_address_validation
+    }
     /// Consumes the builder and constructs a [`ContactListDestination`](crate::types::ContactListDestination).
     /// This method will fail if any of the following fields are not set:
     /// - [`contact_list_name`](crate::types::builders::ContactListDestinationBuilder::contact_list_name)
@@ -113,6 +134,7 @@ impl ContactListDestinationBuilder {
                     "contact_list_import_action was not specified but it is required when building ContactListDestination",
                 )
             })?,
+            email_address_validation: self.email_address_validation,
         })
     }
 }

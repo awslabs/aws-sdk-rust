@@ -73,6 +73,40 @@ static GETCONTACTLISTOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = 
     5,
 )
 .with_list_member(&GETCONTACTLISTOUTPUT_MEMBER_TAGS_MEMBER);
+static GETCONTACTLISTOUTPUT_MEMBER_ATTRIBUTES_SCHEMA_DETAILS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap$key",
+        "com.amazonaws.sesv2",
+        "ContactAttributesSchemaDetailsMap",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static GETCONTACTLISTOUTPUT_MEMBER_ATTRIBUTES_SCHEMA_DETAILS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap$value",
+        "com.amazonaws.sesv2",
+        "ContactAttributesSchemaDetailsMap",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "value",
+    1,
+);
+static GETCONTACTLISTOUTPUT_MEMBER_ATTRIBUTES_SCHEMA_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#GetContactListOutput$AttributesSchemaDetails",
+        "com.amazonaws.sesv2.synthetic",
+        "GetContactListOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "AttributesSchemaDetails",
+    6,
+)
+.with_map_members(
+    &GETCONTACTLISTOUTPUT_MEMBER_ATTRIBUTES_SCHEMA_DETAILS_KEY,
+    &GETCONTACTLISTOUTPUT_MEMBER_ATTRIBUTES_SCHEMA_DETAILS_VALUE,
+);
 static GETCONTACTLISTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#GetContactListOutput",
@@ -87,6 +121,7 @@ static GETCONTACTLISTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &GETCONTACTLISTOUTPUT_MEMBER_CREATED_TIMESTAMP,
         &GETCONTACTLISTOUTPUT_MEMBER_LAST_UPDATED_TIMESTAMP,
         &GETCONTACTLISTOUTPUT_MEMBER_TAGS,
+        &GETCONTACTLISTOUTPUT_MEMBER_ATTRIBUTES_SCHEMA_DETAILS,
     ],
 )
 .with_original_name("GetContactListResponse");
@@ -133,6 +168,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_co
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::Tag::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.attributes_schema_details {
+            ser.write_map(
+                &GETCONTACTLISTOUTPUT_MEMBER_ATTRIBUTES_SCHEMA_DETAILS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_struct(crate::types::ContactAttributesSchemaDetail::SCHEMA, value)?;
                     }
                     Ok(())
                 },
@@ -205,6 +252,20 @@ impl crate::operation::get_contact_list::builders::GetContactListOutputBuilder {
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
                                 container.push(crate::types::Tag::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attributes_schema_details = Some({
+                            let mut container = std::collections::HashMap::new();
+                            deser.read_map(member, &mut |key, deser| {
+                                container.insert(key, crate::types::ContactAttributesSchemaDetail::deserialize(deser)?);
                                 Ok(())
                             })?;
                             container

@@ -95,6 +95,8 @@ pub use crate::types::_runtime_version_config::RuntimeVersionConfigBuilder;
 
 pub use crate::types::_cors::CorsBuilder;
 
+pub use crate::types::_stop_durable_executions_by_function_details::StopDurableExecutionsByFunctionDetailsBuilder;
+
 pub use crate::types::_function_configuration::FunctionConfigurationBuilder;
 
 pub use crate::types::_function_code_location::FunctionCodeLocationBuilder;
@@ -154,6 +156,8 @@ pub use crate::types::_function_code_location_error::FunctionCodeLocationErrorBu
 pub use crate::types::_invoke_response_stream_update::InvokeResponseStreamUpdateBuilder;
 
 pub use crate::types::_invoke_with_response_stream_complete_event::InvokeWithResponseStreamCompleteEventBuilder;
+
+pub use crate::types::_durable_execution_job::DurableExecutionJobBuilder;
 
 pub use crate::types::_execution::ExecutionBuilder;
 

@@ -99,7 +99,7 @@ pub struct PublishVersionOutput {
     pub durable_config: ::std::option::Option<crate::types::DurableConfig>,
     /// <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
     pub runtime_config: ::std::option::Option<crate::types::FunctionRuntimeConfig>,
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub accelerator_config: ::std::option::Option<crate::types::AcceleratorConfig>,
     _request_id: Option<String>,
 }
@@ -287,7 +287,7 @@ impl PublishVersionOutput {
     pub fn runtime_config(&self) -> ::std::option::Option<&crate::types::FunctionRuntimeConfig> {
         self.runtime_config.as_ref()
     }
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub fn accelerator_config(&self) -> ::std::option::Option<&crate::types::AcceleratorConfig> {
         self.accelerator_config.as_ref()
     }
@@ -984,17 +984,17 @@ impl PublishVersionOutputBuilder {
     pub fn get_runtime_config(&self) -> &::std::option::Option<crate::types::FunctionRuntimeConfig> {
         &self.runtime_config
     }
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub fn accelerator_config(mut self, input: crate::types::AcceleratorConfig) -> Self {
         self.accelerator_config = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub fn set_accelerator_config(mut self, input: ::std::option::Option<crate::types::AcceleratorConfig>) -> Self {
         self.accelerator_config = input;
         self
     }
-    /// <p>The accelerator resource settings for a Lambda execution environment.</p>
+    /// <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
     pub fn get_accelerator_config(&self) -> &::std::option::Option<crate::types::AcceleratorConfig> {
         &self.accelerator_config
     }

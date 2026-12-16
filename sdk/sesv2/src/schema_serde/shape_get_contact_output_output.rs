@@ -80,7 +80,8 @@ static GETCONTACTOUTPUT_MEMBER_ATTRIBUTES_DATA: ::aws_smithy_schema::Schema<'sta
     ::aws_smithy_schema::ShapeType::String,
     "AttributesData",
     5,
-);
+)
+.with_sensitive();
 static GETCONTACTOUTPUT_MEMBER_CREATED_TIMESTAMP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#GetContactOutput$CreatedTimestamp",
@@ -101,6 +102,26 @@ static GETCONTACTOUTPUT_MEMBER_LAST_UPDATED_TIMESTAMP: ::aws_smithy_schema::Sche
     "LastUpdatedTimestamp",
     7,
 );
+static GETCONTACTOUTPUT_MEMBER_CONTACT_EXPIRY_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#GetContactOutput$ContactExpiryTime",
+        "com.amazonaws.sesv2.synthetic",
+        "GetContactOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "ContactExpiryTime",
+    8,
+);
+static GETCONTACTOUTPUT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#GetContactOutput$DefaultSubscriptionStatus",
+        "com.amazonaws.sesv2.synthetic",
+        "GetContactOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "DefaultSubscriptionStatus",
+    9,
+);
 static GETCONTACTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#GetContactOutput",
@@ -117,6 +138,8 @@ static GETCONTACTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &GETCONTACTOUTPUT_MEMBER_ATTRIBUTES_DATA,
         &GETCONTACTOUTPUT_MEMBER_CREATED_TIMESTAMP,
         &GETCONTACTOUTPUT_MEMBER_LAST_UPDATED_TIMESTAMP,
+        &GETCONTACTOUTPUT_MEMBER_CONTACT_EXPIRY_TIME,
+        &GETCONTACTOUTPUT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS,
     ],
 )
 .with_original_name("GetContactResponse");
@@ -174,6 +197,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_co
         }
         if let Some(ref val) = self.last_updated_timestamp {
             ser.write_timestamp(&GETCONTACTOUTPUT_MEMBER_LAST_UPDATED_TIMESTAMP, val)?;
+        }
+        if let Some(ref val) = self.contact_expiry_time {
+            ser.write_timestamp(&GETCONTACTOUTPUT_MEMBER_CONTACT_EXPIRY_TIME, val)?;
+        }
+        if let Some(ref val) = self.default_subscription_status {
+            ser.write_string(&GETCONTACTOUTPUT_MEMBER_DEFAULT_SUBSCRIPTION_STATUS, val.as_str())?;
         }
         Ok(())
     }
@@ -256,6 +285,21 @@ impl crate::operation::get_contact::builders::GetContactOutputBuilder {
                         deser.read_null()?;
                     } else {
                         self.last_updated_timestamp = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.contact_expiry_time = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.default_subscription_status =
+                            Some(crate::types::DefaultContactSubscriptionStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

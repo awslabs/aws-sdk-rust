@@ -33,7 +33,7 @@ pub struct SendEmailInput {
     /// <p>The email sending operation will only succeed if all referenced resources (identities, configuration sets, and templates) are associated with this tenant.</p>
     /// </note>
     pub tenant_name: ::std::option::Option<::std::string::String>,
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub list_management_options: ::std::option::Option<crate::types::ListManagementOptions>,
     /// <p>An object that overrides, for this message only, settings that would otherwise apply to it. Each setting that you don't override keeps the value that already applies.</p>
     pub configuration_overrides: ::std::option::Option<crate::types::ConfigurationOverrides>,
@@ -94,7 +94,7 @@ impl SendEmailInput {
     pub fn tenant_name(&self) -> ::std::option::Option<&str> {
         self.tenant_name.as_deref()
     }
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub fn list_management_options(&self) -> ::std::option::Option<&crate::types::ListManagementOptions> {
         self.list_management_options.as_ref()
     }
@@ -317,17 +317,17 @@ impl SendEmailInputBuilder {
     pub fn get_tenant_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.tenant_name
     }
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub fn list_management_options(mut self, input: crate::types::ListManagementOptions) -> Self {
         self.list_management_options = ::std::option::Option::Some(input);
         self
     }
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub fn set_list_management_options(mut self, input: ::std::option::Option<crate::types::ListManagementOptions>) -> Self {
         self.list_management_options = input;
         self
     }
-    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+    /// <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
     pub fn get_list_management_options(&self) -> &::std::option::Option<crate::types::ListManagementOptions> {
         &self.list_management_options
     }

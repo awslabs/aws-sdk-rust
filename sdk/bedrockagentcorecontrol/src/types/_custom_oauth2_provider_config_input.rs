@@ -16,6 +16,8 @@ pub struct CustomOauth2ProviderConfigInput {
     pub client_secret_source: ::std::option::Option<crate::types::SecretSourceType>,
     /// <p>The configuration for on-behalf-of token exchange. This enables authentication flows that use RFC 8693 token exchange or RFC 7523 JWT authorization grants.</p>
     pub on_behalf_of_token_exchange_config: ::std::option::Option<crate::types::OnBehalfOfTokenExchangeConfigType>,
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub token_refresh_config: ::std::option::Option<crate::types::TokenRefreshConfigType>,
     /// <p>The client authentication method to use when authenticating with the token endpoint.</p>
     pub client_authentication_method: ::std::option::Option<crate::types::ClientAuthenticationMethodType>,
     /// <p>The private_key_jwt client authentication configuration for this credential provider. When specified, the credential provider uses JWT client assertions to authenticate with the token endpoint.</p>
@@ -54,6 +56,10 @@ impl CustomOauth2ProviderConfigInput {
     pub fn on_behalf_of_token_exchange_config(&self) -> ::std::option::Option<&crate::types::OnBehalfOfTokenExchangeConfigType> {
         self.on_behalf_of_token_exchange_config.as_ref()
     }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn token_refresh_config(&self) -> ::std::option::Option<&crate::types::TokenRefreshConfigType> {
+        self.token_refresh_config.as_ref()
+    }
     /// <p>The client authentication method to use when authenticating with the token endpoint.</p>
     pub fn client_authentication_method(&self) -> ::std::option::Option<&crate::types::ClientAuthenticationMethodType> {
         self.client_authentication_method.as_ref()
@@ -88,6 +94,7 @@ impl ::std::fmt::Debug for CustomOauth2ProviderConfigInput {
         formatter.field("client_secret_config", &self.client_secret_config);
         formatter.field("client_secret_source", &self.client_secret_source);
         formatter.field("on_behalf_of_token_exchange_config", &self.on_behalf_of_token_exchange_config);
+        formatter.field("token_refresh_config", &self.token_refresh_config);
         formatter.field("client_authentication_method", &self.client_authentication_method);
         formatter.field("private_key_jwt_config", &self.private_key_jwt_config);
         formatter.field("private_endpoint", &self.private_endpoint);
@@ -113,6 +120,7 @@ pub struct CustomOauth2ProviderConfigInputBuilder {
     pub(crate) client_secret_config: ::std::option::Option<crate::types::SecretReference>,
     pub(crate) client_secret_source: ::std::option::Option<crate::types::SecretSourceType>,
     pub(crate) on_behalf_of_token_exchange_config: ::std::option::Option<crate::types::OnBehalfOfTokenExchangeConfigType>,
+    pub(crate) token_refresh_config: ::std::option::Option<crate::types::TokenRefreshConfigType>,
     pub(crate) client_authentication_method: ::std::option::Option<crate::types::ClientAuthenticationMethodType>,
     pub(crate) private_key_jwt_config: ::std::option::Option<crate::types::PrivateKeyJwtConfig>,
     pub(crate) private_endpoint: ::std::option::Option<crate::types::PrivateEndpoint>,
@@ -205,6 +213,20 @@ impl CustomOauth2ProviderConfigInputBuilder {
     pub fn get_on_behalf_of_token_exchange_config(&self) -> &::std::option::Option<crate::types::OnBehalfOfTokenExchangeConfigType> {
         &self.on_behalf_of_token_exchange_config
     }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn token_refresh_config(mut self, input: crate::types::TokenRefreshConfigType) -> Self {
+        self.token_refresh_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn set_token_refresh_config(mut self, input: ::std::option::Option<crate::types::TokenRefreshConfigType>) -> Self {
+        self.token_refresh_config = input;
+        self
+    }
+    /// <p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>
+    pub fn get_token_refresh_config(&self) -> &::std::option::Option<crate::types::TokenRefreshConfigType> {
+        &self.token_refresh_config
+    }
     /// <p>The client authentication method to use when authenticating with the token endpoint.</p>
     pub fn client_authentication_method(mut self, input: crate::types::ClientAuthenticationMethodType) -> Self {
         self.client_authentication_method = ::std::option::Option::Some(input);
@@ -296,6 +318,7 @@ impl CustomOauth2ProviderConfigInputBuilder {
             client_secret_config: self.client_secret_config,
             client_secret_source: self.client_secret_source,
             on_behalf_of_token_exchange_config: self.on_behalf_of_token_exchange_config,
+            token_refresh_config: self.token_refresh_config,
             client_authentication_method: self.client_authentication_method,
             private_key_jwt_config: self.private_key_jwt_config,
             private_endpoint: self.private_endpoint,
@@ -313,6 +336,7 @@ impl ::std::fmt::Debug for CustomOauth2ProviderConfigInputBuilder {
         formatter.field("client_secret_config", &self.client_secret_config);
         formatter.field("client_secret_source", &self.client_secret_source);
         formatter.field("on_behalf_of_token_exchange_config", &self.on_behalf_of_token_exchange_config);
+        formatter.field("token_refresh_config", &self.token_refresh_config);
         formatter.field("client_authentication_method", &self.client_authentication_method);
         formatter.field("private_key_jwt_config", &self.private_key_jwt_config);
         formatter.field("private_endpoint", &self.private_endpoint);

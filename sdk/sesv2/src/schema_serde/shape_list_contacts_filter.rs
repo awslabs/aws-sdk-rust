@@ -19,10 +19,24 @@ static LISTCONTACTSFILTER_MEMBER_TOPIC_FILTER: ::aws_smithy_schema::Schema<'stat
     "TopicFilter",
     1,
 );
+static LISTCONTACTSFILTER_MEMBER_ATTRIBUTE_FILTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#ListContactsFilter$AttributeFilter",
+        "com.amazonaws.sesv2",
+        "ListContactsFilter",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "AttributeFilter",
+    2,
+);
 static LISTCONTACTSFILTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#ListContactsFilter", "com.amazonaws.sesv2", "ListContactsFilter"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&LISTCONTACTSFILTER_MEMBER_FILTERED_STATUS, &LISTCONTACTSFILTER_MEMBER_TOPIC_FILTER],
+    &[
+        &LISTCONTACTSFILTER_MEMBER_FILTERED_STATUS,
+        &LISTCONTACTSFILTER_MEMBER_TOPIC_FILTER,
+        &LISTCONTACTSFILTER_MEMBER_ATTRIBUTE_FILTER,
+    ],
 );
 impl crate::types::ListContactsFilter {
     /// The schema for this shape.
@@ -43,6 +57,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ListContac
         }
         if let Some(ref val) = self.topic_filter {
             ser.write_struct(&LISTCONTACTSFILTER_MEMBER_TOPIC_FILTER, val)?;
+        }
+        if let Some(ref val) = self.attribute_filter {
+            ser.write_struct(&LISTCONTACTSFILTER_MEMBER_ATTRIBUTE_FILTER, val)?;
         }
         Ok(())
     }
@@ -73,6 +90,13 @@ impl crate::types::builders::ListContactsFilterBuilder {
                         deser.read_null()?;
                     } else {
                         self.topic_filter = Some(crate::types::TopicFilter::deserialize(deser)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attribute_filter = Some(crate::types::ContactAttributeFilter::deserialize(deser)?);
                     }
                 }
                 _ => {}

@@ -287,11 +287,6 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateContact
                 captured.insert("EmailAddress", value);
             }
         }
-        if requested.should_capture("AttributesData") {
-            if let ::std::option::Option::Some(value) = input.attributes_data.as_deref() {
-                captured.insert("AttributesData", value);
-            }
-        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

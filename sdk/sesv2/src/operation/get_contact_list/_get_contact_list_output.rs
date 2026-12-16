@@ -15,6 +15,9 @@ pub struct GetContactListOutput {
     pub last_updated_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The tags associated with a contact list.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    /// <p>The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.</p>
+    pub attributes_schema_details:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributesSchemaDetail>>,
     _request_id: Option<String>,
 }
 impl GetContactListOutput {
@@ -46,6 +49,12 @@ impl GetContactListOutput {
     pub fn tags(&self) -> &[crate::types::Tag] {
         self.tags.as_deref().unwrap_or_default()
     }
+    /// <p>The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.</p>
+    pub fn attributes_schema_details(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, crate::types::ContactAttributesSchemaDetail>> {
+        self.attributes_schema_details.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetContactListOutput {
     fn request_id(&self) -> Option<&str> {
@@ -69,6 +78,8 @@ pub struct GetContactListOutputBuilder {
     pub(crate) created_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) last_updated_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    pub(crate) attributes_schema_details:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributesSchemaDetail>>,
     _request_id: Option<String>,
 }
 impl GetContactListOutputBuilder {
@@ -168,6 +179,35 @@ impl GetContactListOutputBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         &self.tags
     }
+    /// Adds a key-value pair to `attributes_schema_details`.
+    ///
+    /// To override the contents of this collection use [`set_attributes_schema_details`](Self::set_attributes_schema_details).
+    ///
+    /// <p>The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.</p>
+    pub fn attributes_schema_details(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: crate::types::ContactAttributesSchemaDetail,
+    ) -> Self {
+        let mut hash_map = self.attributes_schema_details.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.attributes_schema_details = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.</p>
+    pub fn set_attributes_schema_details(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributesSchemaDetail>>,
+    ) -> Self {
+        self.attributes_schema_details = input;
+        self
+    }
+    /// <p>The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.</p>
+    pub fn get_attributes_schema_details(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::ContactAttributesSchemaDetail>> {
+        &self.attributes_schema_details
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -186,6 +226,7 @@ impl GetContactListOutputBuilder {
             created_timestamp: self.created_timestamp,
             last_updated_timestamp: self.last_updated_timestamp,
             tags: self.tags,
+            attributes_schema_details: self.attributes_schema_details,
             _request_id: self._request_id,
         }
     }

@@ -12,8 +12,11 @@
 /// ```text
 /// # let recommendationimpact = unimplemented!();
 /// match recommendationimpact {
+///     RecommendationImpact::Critical => { /* ... */ },
 ///     RecommendationImpact::High => { /* ... */ },
 ///     RecommendationImpact::Low => { /* ... */ },
+///     RecommendationImpact::Medium => { /* ... */ },
+///     RecommendationImpact::None => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -43,9 +46,15 @@
 )]
 pub enum RecommendationImpact {
     #[allow(missing_docs)] // documentation missing in model
+    Critical,
+    #[allow(missing_docs)] // documentation missing in model
     High,
     #[allow(missing_docs)] // documentation missing in model
     Low,
+    #[allow(missing_docs)] // documentation missing in model
+    Medium,
+    #[allow(missing_docs)] // documentation missing in model
+    None,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -53,8 +62,11 @@ pub enum RecommendationImpact {
 impl ::std::convert::From<&str> for RecommendationImpact {
     fn from(s: &str) -> Self {
         match s {
+            "CRITICAL" => RecommendationImpact::Critical,
             "HIGH" => RecommendationImpact::High,
             "LOW" => RecommendationImpact::Low,
+            "MEDIUM" => RecommendationImpact::Medium,
+            "NONE" => RecommendationImpact::None,
             other => RecommendationImpact::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -70,14 +82,17 @@ impl RecommendationImpact {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            RecommendationImpact::Critical => "CRITICAL",
             RecommendationImpact::High => "HIGH",
             RecommendationImpact::Low => "LOW",
+            RecommendationImpact::Medium => "MEDIUM",
+            RecommendationImpact::None => "NONE",
             RecommendationImpact::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["HIGH", "LOW"]
+        &["CRITICAL", "HIGH", "LOW", "MEDIUM", "NONE"]
     }
 }
 impl ::std::convert::AsRef<str> for RecommendationImpact {
@@ -100,8 +115,11 @@ impl RecommendationImpact {
 impl ::std::fmt::Display for RecommendationImpact {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            RecommendationImpact::Critical => write!(f, "CRITICAL"),
             RecommendationImpact::High => write!(f, "HIGH"),
             RecommendationImpact::Low => write!(f, "LOW"),
+            RecommendationImpact::Medium => write!(f, "MEDIUM"),
+            RecommendationImpact::None => write!(f, "NONE"),
             RecommendationImpact::Unknown(value) => write!(f, "{value}"),
         }
     }

@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AiRecommendation {
-    /// <p>A description of the recommendation.</p>
+    /// <p>A description of the recommendation. When an <code>AcceleratorLimits</code> cap keeps the deployment from carrying the workload's concurrency, it names the accelerator devices the instance type needs and the cap. Such a deployment carries less than the workload needs. On a job with a numeric performance target, its <code>concurrency</code> target evaluation is <code>NOT_MET</code> and the service doesn't publish it. On a job without one, the service returns and publishes it like the other recommendations. On a job with a numeric performance target that names its instance types, the first recommendation's description also says, for each named instance type with no recommendation, what happened to it. For example, the instance type was benchmarked and its best values were further from the target, no capacity was available, or the model doesn't fit on it.</p>
     pub recommendation_description: ::std::option::Option<::std::string::String>,
     /// <p>The optimization techniques applied in this recommendation.</p>
     pub optimization_details: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationOptimizationDetail>>,
@@ -14,13 +14,17 @@ pub struct AiRecommendation {
     pub deployment_configuration: ::std::option::Option<crate::types::AiRecommendationDeploymentConfiguration>,
     /// <p>The Amazon Resource Name (ARN) of the benchmark job associated with this recommendation.</p>
     pub ai_benchmark_job_arn: ::std::option::Option<::std::string::String>,
-    /// <p>The expected performance metrics for this recommendation.</p>
+    /// <p>The expected performance metrics for this recommendation, measured on one model copy at the load for each copy in its <code>ClientSideConcurrency</code> entry. Rates are for each copy. The deployment's rates at full capacity are these values times <code>InstanceCount</code> times <code>CopyCountPerInstance</code>, a projection. A deployment of several copies holds the measured latency when it routes requests as <code>DeploymentConfiguration</code> <code>RoutingConfig</code> says.</p>
     pub expected_performance: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationPerformanceMetric>>,
     /// <p>The LoRA adapter details for this recommendation. This field contains both the model package ARNs and Amazon S3 URIs for each adapter, regardless of which form was originally supplied. This field is absent when the job was created without LoRA adapters.</p>
     pub adapter_details: ::std::option::Option<crate::types::AiRecommendationAdapterDetails>,
+    /// <p>How this recommendation did against each numeric target, one entry per constraint, plus, when the <code>AIWorkloadConfig</code> states a <code>concurrency</code>, or a <code>concurrency_min</code> above 1 without a <code>search_recipe</code>, a last <code>concurrency</code> entry for the concurrency the deployment must carry. It meets the targets when the list is non-empty and every <code>Result</code> is <code>MET</code>. Recommendations that meet every target are listed first, so the job met its targets exactly when the first item does. Present only for jobs with numeric performance targets. A job whose recommendations all fall short of the targets still completes, with no <code>FailureReason</code>. When an <code>AcceleratorLimits</code> cap is why a deployment can't carry the workload's concurrency, its <code>RecommendationDescription</code> names the accelerator devices it needs and the cap.</p>
+    pub target_evaluations: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationTargetEvaluation>>,
+    /// <p>What the whole deployment costs at the public on-demand price when the job ran. Present only for jobs with numeric performance targets, and only when the Amazon Web Services Price List returned the instance's price: a price from any other source is never reported, so an instance the Price List doesn't price in the job's Region has no <code>EstimatedCost</code>.</p>
+    pub estimated_cost: ::std::option::Option<crate::types::AiRecommendationEstimatedCost>,
 }
 impl AiRecommendation {
-    /// <p>A description of the recommendation.</p>
+    /// <p>A description of the recommendation. When an <code>AcceleratorLimits</code> cap keeps the deployment from carrying the workload's concurrency, it names the accelerator devices the instance type needs and the cap. Such a deployment carries less than the workload needs. On a job with a numeric performance target, its <code>concurrency</code> target evaluation is <code>NOT_MET</code> and the service doesn't publish it. On a job without one, the service returns and publishes it like the other recommendations. On a job with a numeric performance target that names its instance types, the first recommendation's description also says, for each named instance type with no recommendation, what happened to it. For example, the instance type was benchmarked and its best values were further from the target, no capacity was available, or the model doesn't fit on it.</p>
     pub fn recommendation_description(&self) -> ::std::option::Option<&str> {
         self.recommendation_description.as_deref()
     }
@@ -42,7 +46,7 @@ impl AiRecommendation {
     pub fn ai_benchmark_job_arn(&self) -> ::std::option::Option<&str> {
         self.ai_benchmark_job_arn.as_deref()
     }
-    /// <p>The expected performance metrics for this recommendation.</p>
+    /// <p>The expected performance metrics for this recommendation, measured on one model copy at the load for each copy in its <code>ClientSideConcurrency</code> entry. Rates are for each copy. The deployment's rates at full capacity are these values times <code>InstanceCount</code> times <code>CopyCountPerInstance</code>, a projection. A deployment of several copies holds the measured latency when it routes requests as <code>DeploymentConfiguration</code> <code>RoutingConfig</code> says.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.expected_performance.is_none()`.
     pub fn expected_performance(&self) -> &[crate::types::AiRecommendationPerformanceMetric] {
@@ -51,6 +55,16 @@ impl AiRecommendation {
     /// <p>The LoRA adapter details for this recommendation. This field contains both the model package ARNs and Amazon S3 URIs for each adapter, regardless of which form was originally supplied. This field is absent when the job was created without LoRA adapters.</p>
     pub fn adapter_details(&self) -> ::std::option::Option<&crate::types::AiRecommendationAdapterDetails> {
         self.adapter_details.as_ref()
+    }
+    /// <p>How this recommendation did against each numeric target, one entry per constraint, plus, when the <code>AIWorkloadConfig</code> states a <code>concurrency</code>, or a <code>concurrency_min</code> above 1 without a <code>search_recipe</code>, a last <code>concurrency</code> entry for the concurrency the deployment must carry. It meets the targets when the list is non-empty and every <code>Result</code> is <code>MET</code>. Recommendations that meet every target are listed first, so the job met its targets exactly when the first item does. Present only for jobs with numeric performance targets. A job whose recommendations all fall short of the targets still completes, with no <code>FailureReason</code>. When an <code>AcceleratorLimits</code> cap is why a deployment can't carry the workload's concurrency, its <code>RecommendationDescription</code> names the accelerator devices it needs and the cap.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.target_evaluations.is_none()`.
+    pub fn target_evaluations(&self) -> &[crate::types::AiRecommendationTargetEvaluation] {
+        self.target_evaluations.as_deref().unwrap_or_default()
+    }
+    /// <p>What the whole deployment costs at the public on-demand price when the job ran. Present only for jobs with numeric performance targets, and only when the Amazon Web Services Price List returned the instance's price: a price from any other source is never reported, so an instance the Price List doesn't price in the job's Region has no <code>EstimatedCost</code>.</p>
+    pub fn estimated_cost(&self) -> ::std::option::Option<&crate::types::AiRecommendationEstimatedCost> {
+        self.estimated_cost.as_ref()
     }
 }
 impl AiRecommendation {
@@ -71,19 +85,21 @@ pub struct AiRecommendationBuilder {
     pub(crate) ai_benchmark_job_arn: ::std::option::Option<::std::string::String>,
     pub(crate) expected_performance: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationPerformanceMetric>>,
     pub(crate) adapter_details: ::std::option::Option<crate::types::AiRecommendationAdapterDetails>,
+    pub(crate) target_evaluations: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationTargetEvaluation>>,
+    pub(crate) estimated_cost: ::std::option::Option<crate::types::AiRecommendationEstimatedCost>,
 }
 impl AiRecommendationBuilder {
-    /// <p>A description of the recommendation.</p>
+    /// <p>A description of the recommendation. When an <code>AcceleratorLimits</code> cap keeps the deployment from carrying the workload's concurrency, it names the accelerator devices the instance type needs and the cap. Such a deployment carries less than the workload needs. On a job with a numeric performance target, its <code>concurrency</code> target evaluation is <code>NOT_MET</code> and the service doesn't publish it. On a job without one, the service returns and publishes it like the other recommendations. On a job with a numeric performance target that names its instance types, the first recommendation's description also says, for each named instance type with no recommendation, what happened to it. For example, the instance type was benchmarked and its best values were further from the target, no capacity was available, or the model doesn't fit on it.</p>
     pub fn recommendation_description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.recommendation_description = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A description of the recommendation.</p>
+    /// <p>A description of the recommendation. When an <code>AcceleratorLimits</code> cap keeps the deployment from carrying the workload's concurrency, it names the accelerator devices the instance type needs and the cap. Such a deployment carries less than the workload needs. On a job with a numeric performance target, its <code>concurrency</code> target evaluation is <code>NOT_MET</code> and the service doesn't publish it. On a job without one, the service returns and publishes it like the other recommendations. On a job with a numeric performance target that names its instance types, the first recommendation's description also says, for each named instance type with no recommendation, what happened to it. For example, the instance type was benchmarked and its best values were further from the target, no capacity was available, or the model doesn't fit on it.</p>
     pub fn set_recommendation_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.recommendation_description = input;
         self
     }
-    /// <p>A description of the recommendation.</p>
+    /// <p>A description of the recommendation. When an <code>AcceleratorLimits</code> cap keeps the deployment from carrying the workload's concurrency, it names the accelerator devices the instance type needs and the cap. Such a deployment carries less than the workload needs. On a job with a numeric performance target, its <code>concurrency</code> target evaluation is <code>NOT_MET</code> and the service doesn't publish it. On a job without one, the service returns and publishes it like the other recommendations. On a job with a numeric performance target that names its instance types, the first recommendation's description also says, for each named instance type with no recommendation, what happened to it. For example, the instance type was benchmarked and its best values were further from the target, no capacity was available, or the model doesn't fit on it.</p>
     pub fn get_recommendation_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.recommendation_description
     }
@@ -156,14 +172,14 @@ impl AiRecommendationBuilder {
     ///
     /// To override the contents of this collection use [`set_expected_performance`](Self::set_expected_performance).
     ///
-    /// <p>The expected performance metrics for this recommendation.</p>
+    /// <p>The expected performance metrics for this recommendation, measured on one model copy at the load for each copy in its <code>ClientSideConcurrency</code> entry. Rates are for each copy. The deployment's rates at full capacity are these values times <code>InstanceCount</code> times <code>CopyCountPerInstance</code>, a projection. A deployment of several copies holds the measured latency when it routes requests as <code>DeploymentConfiguration</code> <code>RoutingConfig</code> says.</p>
     pub fn expected_performance(mut self, input: crate::types::AiRecommendationPerformanceMetric) -> Self {
         let mut v = self.expected_performance.unwrap_or_default();
         v.push(input);
         self.expected_performance = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The expected performance metrics for this recommendation.</p>
+    /// <p>The expected performance metrics for this recommendation, measured on one model copy at the load for each copy in its <code>ClientSideConcurrency</code> entry. Rates are for each copy. The deployment's rates at full capacity are these values times <code>InstanceCount</code> times <code>CopyCountPerInstance</code>, a projection. A deployment of several copies holds the measured latency when it routes requests as <code>DeploymentConfiguration</code> <code>RoutingConfig</code> says.</p>
     pub fn set_expected_performance(
         mut self,
         input: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationPerformanceMetric>>,
@@ -171,7 +187,7 @@ impl AiRecommendationBuilder {
         self.expected_performance = input;
         self
     }
-    /// <p>The expected performance metrics for this recommendation.</p>
+    /// <p>The expected performance metrics for this recommendation, measured on one model copy at the load for each copy in its <code>ClientSideConcurrency</code> entry. Rates are for each copy. The deployment's rates at full capacity are these values times <code>InstanceCount</code> times <code>CopyCountPerInstance</code>, a projection. A deployment of several copies holds the measured latency when it routes requests as <code>DeploymentConfiguration</code> <code>RoutingConfig</code> says.</p>
     pub fn get_expected_performance(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationPerformanceMetric>> {
         &self.expected_performance
     }
@@ -189,6 +205,40 @@ impl AiRecommendationBuilder {
     pub fn get_adapter_details(&self) -> &::std::option::Option<crate::types::AiRecommendationAdapterDetails> {
         &self.adapter_details
     }
+    /// Appends an item to `target_evaluations`.
+    ///
+    /// To override the contents of this collection use [`set_target_evaluations`](Self::set_target_evaluations).
+    ///
+    /// <p>How this recommendation did against each numeric target, one entry per constraint, plus, when the <code>AIWorkloadConfig</code> states a <code>concurrency</code>, or a <code>concurrency_min</code> above 1 without a <code>search_recipe</code>, a last <code>concurrency</code> entry for the concurrency the deployment must carry. It meets the targets when the list is non-empty and every <code>Result</code> is <code>MET</code>. Recommendations that meet every target are listed first, so the job met its targets exactly when the first item does. Present only for jobs with numeric performance targets. A job whose recommendations all fall short of the targets still completes, with no <code>FailureReason</code>. When an <code>AcceleratorLimits</code> cap is why a deployment can't carry the workload's concurrency, its <code>RecommendationDescription</code> names the accelerator devices it needs and the cap.</p>
+    pub fn target_evaluations(mut self, input: crate::types::AiRecommendationTargetEvaluation) -> Self {
+        let mut v = self.target_evaluations.unwrap_or_default();
+        v.push(input);
+        self.target_evaluations = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>How this recommendation did against each numeric target, one entry per constraint, plus, when the <code>AIWorkloadConfig</code> states a <code>concurrency</code>, or a <code>concurrency_min</code> above 1 without a <code>search_recipe</code>, a last <code>concurrency</code> entry for the concurrency the deployment must carry. It meets the targets when the list is non-empty and every <code>Result</code> is <code>MET</code>. Recommendations that meet every target are listed first, so the job met its targets exactly when the first item does. Present only for jobs with numeric performance targets. A job whose recommendations all fall short of the targets still completes, with no <code>FailureReason</code>. When an <code>AcceleratorLimits</code> cap is why a deployment can't carry the workload's concurrency, its <code>RecommendationDescription</code> names the accelerator devices it needs and the cap.</p>
+    pub fn set_target_evaluations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationTargetEvaluation>>) -> Self {
+        self.target_evaluations = input;
+        self
+    }
+    /// <p>How this recommendation did against each numeric target, one entry per constraint, plus, when the <code>AIWorkloadConfig</code> states a <code>concurrency</code>, or a <code>concurrency_min</code> above 1 without a <code>search_recipe</code>, a last <code>concurrency</code> entry for the concurrency the deployment must carry. It meets the targets when the list is non-empty and every <code>Result</code> is <code>MET</code>. Recommendations that meet every target are listed first, so the job met its targets exactly when the first item does. Present only for jobs with numeric performance targets. A job whose recommendations all fall short of the targets still completes, with no <code>FailureReason</code>. When an <code>AcceleratorLimits</code> cap is why a deployment can't carry the workload's concurrency, its <code>RecommendationDescription</code> names the accelerator devices it needs and the cap.</p>
+    pub fn get_target_evaluations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationTargetEvaluation>> {
+        &self.target_evaluations
+    }
+    /// <p>What the whole deployment costs at the public on-demand price when the job ran. Present only for jobs with numeric performance targets, and only when the Amazon Web Services Price List returned the instance's price: a price from any other source is never reported, so an instance the Price List doesn't price in the job's Region has no <code>EstimatedCost</code>.</p>
+    pub fn estimated_cost(mut self, input: crate::types::AiRecommendationEstimatedCost) -> Self {
+        self.estimated_cost = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>What the whole deployment costs at the public on-demand price when the job ran. Present only for jobs with numeric performance targets, and only when the Amazon Web Services Price List returned the instance's price: a price from any other source is never reported, so an instance the Price List doesn't price in the job's Region has no <code>EstimatedCost</code>.</p>
+    pub fn set_estimated_cost(mut self, input: ::std::option::Option<crate::types::AiRecommendationEstimatedCost>) -> Self {
+        self.estimated_cost = input;
+        self
+    }
+    /// <p>What the whole deployment costs at the public on-demand price when the job ran. Present only for jobs with numeric performance targets, and only when the Amazon Web Services Price List returned the instance's price: a price from any other source is never reported, so an instance the Price List doesn't price in the job's Region has no <code>EstimatedCost</code>.</p>
+    pub fn get_estimated_cost(&self) -> &::std::option::Option<crate::types::AiRecommendationEstimatedCost> {
+        &self.estimated_cost
+    }
     /// Consumes the builder and constructs a [`AiRecommendation`](crate::types::AiRecommendation).
     pub fn build(self) -> crate::types::AiRecommendation {
         crate::types::AiRecommendation {
@@ -199,6 +249,8 @@ impl AiRecommendationBuilder {
             ai_benchmark_job_arn: self.ai_benchmark_job_arn,
             expected_performance: self.expected_performance,
             adapter_details: self.adapter_details,
+            target_evaluations: self.target_evaluations,
+            estimated_cost: self.estimated_cost,
         }
     }
 }

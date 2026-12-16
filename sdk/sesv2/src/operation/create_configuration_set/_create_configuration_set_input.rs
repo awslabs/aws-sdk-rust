@@ -24,6 +24,10 @@ pub struct CreateConfigurationSetInput {
     pub archiving_options: ::std::option::Option<crate::types::ArchivingOptions>,
     /// <p>The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set.</p>
     pub message_security_options: ::std::option::Option<crate::types::MessageSecurityOptions>,
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub contact_list_options: ::std::option::Option<crate::types::ContactListOptions>,
 }
 impl CreateConfigurationSetInput {
     /// <p>The name of the configuration set. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.</p>
@@ -68,6 +72,12 @@ impl CreateConfigurationSetInput {
     pub fn message_security_options(&self) -> ::std::option::Option<&crate::types::MessageSecurityOptions> {
         self.message_security_options.as_ref()
     }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn contact_list_options(&self) -> ::std::option::Option<&crate::types::ContactListOptions> {
+        self.contact_list_options.as_ref()
+    }
 }
 impl CreateConfigurationSetInput {
     /// Creates a new builder-style object to manufacture [`CreateConfigurationSetInput`](crate::operation::create_configuration_set::CreateConfigurationSetInput).
@@ -90,6 +100,7 @@ pub struct CreateConfigurationSetInputBuilder {
     pub(crate) vdm_options: ::std::option::Option<crate::types::VdmOptions>,
     pub(crate) archiving_options: ::std::option::Option<crate::types::ArchivingOptions>,
     pub(crate) message_security_options: ::std::option::Option<crate::types::MessageSecurityOptions>,
+    pub(crate) contact_list_options: ::std::option::Option<crate::types::ContactListOptions>,
 }
 impl CreateConfigurationSetInputBuilder {
     /// <p>The name of the configuration set. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.</p>
@@ -239,6 +250,26 @@ impl CreateConfigurationSetInputBuilder {
     pub fn get_message_security_options(&self) -> &::std::option::Option<crate::types::MessageSecurityOptions> {
         &self.message_security_options
     }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn contact_list_options(mut self, input: crate::types::ContactListOptions) -> Self {
+        self.contact_list_options = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn set_contact_list_options(mut self, input: ::std::option::Option<crate::types::ContactListOptions>) -> Self {
+        self.contact_list_options = input;
+        self
+    }
+    /// <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p>
+    /// <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p>
+    /// <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+    pub fn get_contact_list_options(&self) -> &::std::option::Option<crate::types::ContactListOptions> {
+        &self.contact_list_options
+    }
     /// Consumes the builder and constructs a [`CreateConfigurationSetInput`](crate::operation::create_configuration_set::CreateConfigurationSetInput).
     pub fn build(
         self,
@@ -257,6 +288,7 @@ impl CreateConfigurationSetInputBuilder {
             vdm_options: self.vdm_options,
             archiving_options: self.archiving_options,
             message_security_options: self.message_security_options,
+            contact_list_options: self.contact_list_options,
         })
     }
 }

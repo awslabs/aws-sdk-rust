@@ -9,6 +9,8 @@ pub struct CreateSecurityGroupOutput {
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     /// <p>The security group ARN.</p>
     pub security_group_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub max_rules: ::std::option::Option<i32>,
     _request_id: Option<String>,
 }
 impl CreateSecurityGroupOutput {
@@ -25,6 +27,10 @@ impl CreateSecurityGroupOutput {
     /// <p>The security group ARN.</p>
     pub fn security_group_arn(&self) -> ::std::option::Option<&str> {
         self.security_group_arn.as_deref()
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn max_rules(&self) -> ::std::option::Option<i32> {
+        self.max_rules
     }
 }
 impl ::aws_types::request_id::RequestId for CreateSecurityGroupOutput {
@@ -46,6 +52,7 @@ pub struct CreateSecurityGroupOutputBuilder {
     pub(crate) group_id: ::std::option::Option<::std::string::String>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) security_group_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) max_rules: ::std::option::Option<i32>,
     _request_id: Option<String>,
 }
 impl CreateSecurityGroupOutputBuilder {
@@ -97,6 +104,20 @@ impl CreateSecurityGroupOutputBuilder {
     pub fn get_security_group_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.security_group_arn
     }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn max_rules(mut self, input: i32) -> Self {
+        self.max_rules = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn set_max_rules(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.max_rules = input;
+        self
+    }
+    /// <p>The maximum number of inbound or outbound rules for the security group.</p>
+    pub fn get_max_rules(&self) -> &::std::option::Option<i32> {
+        &self.max_rules
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -112,6 +133,7 @@ impl CreateSecurityGroupOutputBuilder {
             group_id: self.group_id,
             tags: self.tags,
             security_group_arn: self.security_group_arn,
+            max_rules: self.max_rules,
             _request_id: self._request_id,
         }
     }

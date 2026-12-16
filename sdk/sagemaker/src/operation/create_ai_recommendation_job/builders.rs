@@ -165,17 +165,17 @@ impl CreateAIRecommendationJobFluentBuilder {
     pub fn get_ai_workload_config_identifier(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_ai_workload_config_identifier()
     }
-    /// <p>The performance targets for the recommendation job. Specify constraints on metrics such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>.</p>
+    /// <p>The performance targets for the recommendation job. Specify a constraint on a metric such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>. Where numeric performance targets are enabled, you can also set a <code>Target</code> on the constraint, such as a p90 <code>ttft-ms</code> of at most 300 milliseconds, and the service lists the recommendations that meet it first.</p>
     pub fn performance_target(mut self, input: crate::types::AiRecommendationPerformanceTarget) -> Self {
         self.inner = self.inner.performance_target(input);
         self
     }
-    /// <p>The performance targets for the recommendation job. Specify constraints on metrics such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>.</p>
+    /// <p>The performance targets for the recommendation job. Specify a constraint on a metric such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>. Where numeric performance targets are enabled, you can also set a <code>Target</code> on the constraint, such as a p90 <code>ttft-ms</code> of at most 300 milliseconds, and the service lists the recommendations that meet it first.</p>
     pub fn set_performance_target(mut self, input: ::std::option::Option<crate::types::AiRecommendationPerformanceTarget>) -> Self {
         self.inner = self.inner.set_performance_target(input);
         self
     }
-    /// <p>The performance targets for the recommendation job. Specify constraints on metrics such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>.</p>
+    /// <p>The performance targets for the recommendation job. Specify a constraint on a metric such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>. Where numeric performance targets are enabled, you can also set a <code>Target</code> on the constraint, such as a p90 <code>ttft-ms</code> of at most 300 milliseconds, and the service lists the recommendations that meet it first.</p>
     pub fn get_performance_target(&self) -> &::std::option::Option<crate::types::AiRecommendationPerformanceTarget> {
         self.inner.get_performance_target()
     }
@@ -207,45 +207,45 @@ impl CreateAIRecommendationJobFluentBuilder {
     pub fn get_inference_specification(&self) -> &::std::option::Option<crate::types::AiRecommendationInferenceSpecification> {
         self.inner.get_inference_specification()
     }
-    /// <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>.</p>
+    /// <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>. For a numeric performance target on <code>requests-per-second</code>, model optimization can use your dataset to train a speculative-decoding draft model. Before you set <code>OptimizeModel</code> to <code>true</code> with such a target, create the AIWorkloadConfig with a <code>DatasetConfig</code>. Otherwise, the service rejects the request or the job fails. To run without a dataset, set <code>OptimizeModel</code> to <code>false</code>.</p>
     pub fn optimize_model(mut self, input: bool) -> Self {
         self.inner = self.inner.optimize_model(input);
         self
     }
-    /// <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>.</p>
+    /// <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>. For a numeric performance target on <code>requests-per-second</code>, model optimization can use your dataset to train a speculative-decoding draft model. Before you set <code>OptimizeModel</code> to <code>true</code> with such a target, create the AIWorkloadConfig with a <code>DatasetConfig</code>. Otherwise, the service rejects the request or the job fails. To run without a dataset, set <code>OptimizeModel</code> to <code>false</code>.</p>
     pub fn set_optimize_model(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_optimize_model(input);
         self
     }
-    /// <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>.</p>
+    /// <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>. For a numeric performance target on <code>requests-per-second</code>, model optimization can use your dataset to train a speculative-decoding draft model. Before you set <code>OptimizeModel</code> to <code>true</code> with such a target, create the AIWorkloadConfig with a <code>DatasetConfig</code>. Otherwise, the service rejects the request or the job fails. To run without a dataset, set <code>OptimizeModel</code> to <code>false</code>.</p>
     pub fn get_optimize_model(&self) -> &::std::option::Option<bool> {
         self.inner.get_optimize_model()
     }
-    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration.</p>
+    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type.</p>
     pub fn compute_spec(mut self, input: crate::types::AiRecommendationComputeSpec) -> Self {
         self.inner = self.inner.compute_spec(input);
         self
     }
-    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration.</p>
+    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type.</p>
     pub fn set_compute_spec(mut self, input: ::std::option::Option<crate::types::AiRecommendationComputeSpec>) -> Self {
         self.inner = self.inner.set_compute_spec(input);
         self
     }
-    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration.</p>
+    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type.</p>
     pub fn get_compute_spec(&self) -> &::std::option::Option<crate::types::AiRecommendationComputeSpec> {
         self.inner.get_compute_spec()
     }
-    /// <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support.</p>
+    /// <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support. With LoRA adapters, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     pub fn adapter_source(mut self, input: crate::types::AiAdapterSource) -> Self {
         self.inner = self.inner.adapter_source(input);
         self
     }
-    /// <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support.</p>
+    /// <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support. With LoRA adapters, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     pub fn set_adapter_source(mut self, input: ::std::option::Option<crate::types::AiAdapterSource>) -> Self {
         self.inner = self.inner.set_adapter_source(input);
         self
     }
-    /// <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support.</p>
+    /// <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support. With LoRA adapters, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
     pub fn get_adapter_source(&self) -> &::std::option::Option<crate::types::AiAdapterSource> {
         self.inner.get_adapter_source()
     }

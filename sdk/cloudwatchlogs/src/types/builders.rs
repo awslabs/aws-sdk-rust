@@ -37,6 +37,8 @@ pub use crate::types::_rejected_entity_info::RejectedEntityInfoBuilder;
 
 pub use crate::types::_resource_policy::ResourcePolicyBuilder;
 
+pub use crate::types::_otlp_destination_configuration::OtlpDestinationConfigurationBuilder;
+
 pub use crate::types::_query_compile_error::QueryCompileErrorBuilder;
 
 pub use crate::types::_suppression_period::SuppressionPeriodBuilder;
@@ -200,6 +202,12 @@ pub use crate::types::_trim_string::TrimStringBuilder;
 pub use crate::types::_type_converter::TypeConverterBuilder;
 
 pub use crate::types::_upper_case_string::UpperCaseStringBuilder;
+
+pub use crate::types::_api_key_authentication::ApiKeyAuthenticationBuilder;
+
+pub use crate::types::_bearer_token_authentication::BearerTokenAuthenticationBuilder;
+
+pub use crate::types::_http_basic_authentication::HttpBasicAuthenticationBuilder;
 
 pub use crate::types::_live_tail_session_metadata::LiveTailSessionMetadataBuilder;
 

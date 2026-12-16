@@ -22,7 +22,7 @@ impl crate::operation::put_subscription_filter::builders::PutSubscriptionFilterI
 }
 /// Fluent builder constructing a request to `PutSubscriptionFilter`.
 ///
-/// <p>Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html">PutLogEvents</a> and have them delivered to a specific destination. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format.</p>
+/// <p>Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html">PutLogEvents</a> and have them delivered to a specific destination. CloudWatch Logs Base64 encodes log events and compresses them with the GZIP format before it sends them to an Amazon Web Services destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP format.</p>
 /// <p>The following destinations are supported for subscription filters:</p>
 /// <ul>
 /// <li>
@@ -33,10 +33,12 @@ impl crate::operation::put_subscription_filter::builders::PutSubscriptionFilterI
 /// <p>An Amazon Kinesis Data Firehose delivery stream that belongs to the same account as the subscription filter, for same-account delivery.</p></li>
 /// <li>
 /// <p>An Lambda function that belongs to the same account as the subscription filter, for same-account delivery.</p></li>
+/// <li>
+/// <p>An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability platform. Specify it with <code>otlpDestination</code> instead of <code>destinationArn</code>.</p></li>
 /// </ul>
-/// <p>Each log group can have up to two subscription filters associated with it. If you are updating an existing filter, you must specify the correct name in <code>filterName</code>.</p>
-/// <p>Using regular expressions in filter patterns is supported. For these filters, there is a quotas of quota of two regular expression patterns within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information about using regular expressions in filter patterns, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html"> Filter pattern syntax for metric filters, subscription filters, filter log events, and Live Tail</a>.</p>
-/// <p>To perform a <code>PutSubscriptionFilter</code> operation for any destination except a Lambda function, you must also have the <code>iam:PassRole</code> permission.</p>
+/// <p>Each log group can have up to five subscription filters associated with it. If you are updating an existing filter, you must specify the correct name in <code>filterName</code>.</p>
+/// <p>Using regular expressions in filter patterns is supported. For these filters, there is a quota of two regular expression patterns within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information about using regular expressions in filter patterns, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html"> Filter pattern syntax for metric filters, subscription filters, filter log events, and Live Tail</a>.</p>
+/// <p>To perform a <code>PutSubscriptionFilter</code> operation for any destination except a Lambda function or an OTLP endpoint, you must also have the <code>iam:PassRole</code> permission. For an OTLP endpoint, you don't need <code>iam:PassRole</code>. Instead, you must also have permission to read the secret referenced in <code>otlpDestination</code>: <code>secretsmanager:GetSecretValue</code> on the secret and <code>kms:Decrypt</code> on its key.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct PutSubscriptionFilterFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -165,7 +167,7 @@ impl PutSubscriptionFilterFluentBuilder {
     pub fn get_filter_pattern(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_filter_pattern()
     }
-    /// <p>The ARN of the destination to deliver matching log events to. Currently, the supported destinations are:</p>
+    /// <p>The ARN of the destination to deliver matching log events to. You must specify exactly one of <code>destinationArn</code> and <code>otlpDestination</code>. The supported destinations for <code>destinationArn</code> are:</p>
     /// <ul>
     /// <li>
     /// <p>An Amazon Kinesis stream belonging to the same account as the subscription filter, for same-account delivery.</p></li>
@@ -181,7 +183,7 @@ impl PutSubscriptionFilterFluentBuilder {
         self.inner = self.inner.destination_arn(input.into());
         self
     }
-    /// <p>The ARN of the destination to deliver matching log events to. Currently, the supported destinations are:</p>
+    /// <p>The ARN of the destination to deliver matching log events to. You must specify exactly one of <code>destinationArn</code> and <code>otlpDestination</code>. The supported destinations for <code>destinationArn</code> are:</p>
     /// <ul>
     /// <li>
     /// <p>An Amazon Kinesis stream belonging to the same account as the subscription filter, for same-account delivery.</p></li>
@@ -197,7 +199,7 @@ impl PutSubscriptionFilterFluentBuilder {
         self.inner = self.inner.set_destination_arn(input);
         self
     }
-    /// <p>The ARN of the destination to deliver matching log events to. Currently, the supported destinations are:</p>
+    /// <p>The ARN of the destination to deliver matching log events to. You must specify exactly one of <code>destinationArn</code> and <code>otlpDestination</code>. The supported destinations for <code>destinationArn</code> are:</p>
     /// <ul>
     /// <li>
     /// <p>An Amazon Kinesis stream belonging to the same account as the subscription filter, for same-account delivery.</p></li>
@@ -212,31 +214,31 @@ impl PutSubscriptionFilterFluentBuilder {
     pub fn get_destination_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_destination_arn()
     }
-    /// <p>The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery.</p>
+    /// <p>The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery. Don't specify <code>roleArn</code> with <code>otlpDestination</code>.</p>
     pub fn role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.role_arn(input.into());
         self
     }
-    /// <p>The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery.</p>
+    /// <p>The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery. Don't specify <code>roleArn</code> with <code>otlpDestination</code>.</p>
     pub fn set_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_role_arn(input);
         self
     }
-    /// <p>The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery.</p>
+    /// <p>The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery. Don't specify <code>roleArn</code> with <code>otlpDestination</code>.</p>
     pub fn get_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_role_arn()
     }
-    /// <p>The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream.</p>
+    /// <p>The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream. It is ignored with <code>otlpDestination</code>.</p>
     pub fn distribution(mut self, input: crate::types::Distribution) -> Self {
         self.inner = self.inner.distribution(input);
         self
     }
-    /// <p>The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream.</p>
+    /// <p>The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream. It is ignored with <code>otlpDestination</code>.</p>
     pub fn set_distribution(mut self, input: ::std::option::Option<crate::types::Distribution>) -> Self {
         self.inner = self.inner.set_distribution(input);
         self
     }
-    /// <p>The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream.</p>
+    /// <p>The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream. It is ignored with <code>otlpDestination</code>.</p>
     pub fn get_distribution(&self) -> &::std::option::Option<crate::types::Distribution> {
         self.inner.get_distribution()
     }
@@ -258,16 +260,19 @@ impl PutSubscriptionFilterFluentBuilder {
         self.inner.get_apply_on_transformed_logs()
     }
     /// <p>A filter expression that specifies which log events should be processed by this subscription filter based on system fields such as source account and source region. Uses selection criteria syntax with operators like <code>=</code>, <code>!=</code>, <code>AND</code>, <code>OR</code>, <code>IN</code>, <code>NOT IN</code>. Example: <code>@aws.region NOT IN \["cn-north-1"\]</code> or <code>@aws.account = "123456789012" AND @aws.region = "us-east-1"</code>. Maximum length: 2000 characters.</p>
+    /// <p>With <code>otlpDestination</code>, you can also select on <code>@data_format</code>. For example, <code>@data_format = "AWS-OTEL-TRACE-V1"</code> delivers only spans, and <code>@data_format != "AWS-OTEL-TRACE-V1"</code> delivers only log events. You can't use <code>@data_format</code> with <code>destinationArn</code>.</p>
     pub fn field_selection_criteria(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.field_selection_criteria(input.into());
         self
     }
     /// <p>A filter expression that specifies which log events should be processed by this subscription filter based on system fields such as source account and source region. Uses selection criteria syntax with operators like <code>=</code>, <code>!=</code>, <code>AND</code>, <code>OR</code>, <code>IN</code>, <code>NOT IN</code>. Example: <code>@aws.region NOT IN \["cn-north-1"\]</code> or <code>@aws.account = "123456789012" AND @aws.region = "us-east-1"</code>. Maximum length: 2000 characters.</p>
+    /// <p>With <code>otlpDestination</code>, you can also select on <code>@data_format</code>. For example, <code>@data_format = "AWS-OTEL-TRACE-V1"</code> delivers only spans, and <code>@data_format != "AWS-OTEL-TRACE-V1"</code> delivers only log events. You can't use <code>@data_format</code> with <code>destinationArn</code>.</p>
     pub fn set_field_selection_criteria(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_field_selection_criteria(input);
         self
     }
     /// <p>A filter expression that specifies which log events should be processed by this subscription filter based on system fields such as source account and source region. Uses selection criteria syntax with operators like <code>=</code>, <code>!=</code>, <code>AND</code>, <code>OR</code>, <code>IN</code>, <code>NOT IN</code>. Example: <code>@aws.region NOT IN \["cn-north-1"\]</code> or <code>@aws.account = "123456789012" AND @aws.region = "us-east-1"</code>. Maximum length: 2000 characters.</p>
+    /// <p>With <code>otlpDestination</code>, you can also select on <code>@data_format</code>. For example, <code>@data_format = "AWS-OTEL-TRACE-V1"</code> delivers only spans, and <code>@data_format != "AWS-OTEL-TRACE-V1"</code> delivers only log events. You can't use <code>@data_format</code> with <code>destinationArn</code>.</p>
     pub fn get_field_selection_criteria(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_field_selection_criteria()
     }
@@ -276,18 +281,38 @@ impl PutSubscriptionFilterFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_emit_system_fields`](Self::set_emit_system_fields).
     ///
-    /// <p>A list of system fields to include in the log events sent to the subscription destination. Valid values are <code>@aws.account</code>, <code>@aws.region</code>, and <code>@source.log</code>. These fields provide source information for centralized log data in the forwarded payload.</p>
+    /// <p>A list of system fields to include in the log events sent to the subscription destination. Valid values are <code>@aws.account</code>, <code>@aws.region</code>, and <code>@source.log</code>. These fields provide source information for centralized log data in the forwarded payload. Don't specify <code>emitSystemFields</code> with <code>otlpDestination</code>.</p>
     pub fn emit_system_fields(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.emit_system_fields(input.into());
         self
     }
-    /// <p>A list of system fields to include in the log events sent to the subscription destination. Valid values are <code>@aws.account</code>, <code>@aws.region</code>, and <code>@source.log</code>. These fields provide source information for centralized log data in the forwarded payload.</p>
+    /// <p>A list of system fields to include in the log events sent to the subscription destination. Valid values are <code>@aws.account</code>, <code>@aws.region</code>, and <code>@source.log</code>. These fields provide source information for centralized log data in the forwarded payload. Don't specify <code>emitSystemFields</code> with <code>otlpDestination</code>.</p>
     pub fn set_emit_system_fields(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.inner = self.inner.set_emit_system_fields(input);
         self
     }
-    /// <p>A list of system fields to include in the log events sent to the subscription destination. Valid values are <code>@aws.account</code>, <code>@aws.region</code>, and <code>@source.log</code>. These fields provide source information for centralized log data in the forwarded payload.</p>
+    /// <p>A list of system fields to include in the log events sent to the subscription destination. Valid values are <code>@aws.account</code>, <code>@aws.region</code>, and <code>@source.log</code>. These fields provide source information for centralized log data in the forwarded payload. Don't specify <code>emitSystemFields</code> with <code>otlpDestination</code>.</p>
     pub fn get_emit_system_fields(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         self.inner.get_emit_system_fields()
+    }
+    /// <p>The configuration for delivering matching log events to an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability platform. You must specify exactly one of <code>destinationArn</code> and <code>otlpDestination</code>.</p>
+    /// <p>When you specify <code>otlpDestination</code>, don't specify <code>roleArn</code> or <code>emitSystemFields</code>. The request fails if you do. <code>distribution</code> doesn't apply.</p>
+    /// <p>Each time you create or update the subscription filter, CloudWatch Logs validates the configuration. It checks that both you and CloudWatch Logs can read the secret referenced in <code>authentication</code>. It then sends a small test record to the URL of each signal that the filter delivers. Each URL must respond with a 2xx status. The request succeeds only if all of these checks succeed. The test record might appear in your observability platform.</p>
+    pub fn otlp_destination(mut self, input: crate::types::OtlpDestinationConfiguration) -> Self {
+        self.inner = self.inner.otlp_destination(input);
+        self
+    }
+    /// <p>The configuration for delivering matching log events to an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability platform. You must specify exactly one of <code>destinationArn</code> and <code>otlpDestination</code>.</p>
+    /// <p>When you specify <code>otlpDestination</code>, don't specify <code>roleArn</code> or <code>emitSystemFields</code>. The request fails if you do. <code>distribution</code> doesn't apply.</p>
+    /// <p>Each time you create or update the subscription filter, CloudWatch Logs validates the configuration. It checks that both you and CloudWatch Logs can read the secret referenced in <code>authentication</code>. It then sends a small test record to the URL of each signal that the filter delivers. Each URL must respond with a 2xx status. The request succeeds only if all of these checks succeed. The test record might appear in your observability platform.</p>
+    pub fn set_otlp_destination(mut self, input: ::std::option::Option<crate::types::OtlpDestinationConfiguration>) -> Self {
+        self.inner = self.inner.set_otlp_destination(input);
+        self
+    }
+    /// <p>The configuration for delivering matching log events to an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability platform. You must specify exactly one of <code>destinationArn</code> and <code>otlpDestination</code>.</p>
+    /// <p>When you specify <code>otlpDestination</code>, don't specify <code>roleArn</code> or <code>emitSystemFields</code>. The request fails if you do. <code>distribution</code> doesn't apply.</p>
+    /// <p>Each time you create or update the subscription filter, CloudWatch Logs validates the configuration. It checks that both you and CloudWatch Logs can read the secret referenced in <code>authentication</code>. It then sends a small test record to the URL of each signal that the filter delivers. Each URL must respond with a 2xx status. The request succeeds only if all of these checks succeed. The test record might appear in your observability platform.</p>
+    pub fn get_otlp_destination(&self) -> &::std::option::Option<crate::types::OtlpDestinationConfiguration> {
+        self.inner.get_otlp_destination()
     }
 }

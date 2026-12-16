@@ -23,6 +23,12 @@ static TOPIC_MEMBER_DEFAULT_SUBSCRIPTION_STATUS: ::aws_smithy_schema::Schema<'st
     "DefaultSubscriptionStatus",
     3,
 );
+static TOPIC_MEMBER_SUBSCRIPTION_MANAGEMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Topic$SubscriptionManagement", "com.amazonaws.sesv2", "Topic"),
+    ::aws_smithy_schema::ShapeType::String,
+    "SubscriptionManagement",
+    4,
+);
 static TOPIC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#Topic", "com.amazonaws.sesv2", "Topic"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -31,6 +37,7 @@ static TOPIC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema:
         &TOPIC_MEMBER_DISPLAY_NAME,
         &TOPIC_MEMBER_DESCRIPTION,
         &TOPIC_MEMBER_DEFAULT_SUBSCRIPTION_STATUS,
+        &TOPIC_MEMBER_SUBSCRIPTION_MANAGEMENT,
     ],
 );
 impl crate::types::Topic {
@@ -61,6 +68,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Topic {
         {
             let val = &self.default_subscription_status;
             ser.write_string(&TOPIC_MEMBER_DEFAULT_SUBSCRIPTION_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.subscription_management {
+            ser.write_string(&TOPIC_MEMBER_SUBSCRIPTION_MANAGEMENT, val.as_str())?;
         }
         Ok(())
     }
@@ -94,6 +104,13 @@ impl crate::types::builders::TopicBuilder {
                 }
                 Some(3) => {
                     self.default_subscription_status = Some(crate::types::SubscriptionStatus::from(deser.read_string(member)?.as_str()));
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subscription_management = Some(crate::types::FeatureStatus::from(deser.read_string(member)?.as_str()));
+                    }
                 }
                 _ => {}
             }

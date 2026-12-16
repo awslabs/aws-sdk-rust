@@ -110,6 +110,16 @@ static SUBSCRIPTIONFILTER_MEMBER_EMIT_SYSTEM_FIELDS: ::aws_smithy_schema::Schema
     9,
 )
 .with_list_member(&SUBSCRIPTIONFILTER_MEMBER_EMIT_SYSTEM_FIELDS_MEMBER);
+static SUBSCRIPTIONFILTER_MEMBER_OTLP_DESTINATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.cloudwatchlogs#SubscriptionFilter$otlpDestination",
+        "com.amazonaws.cloudwatchlogs",
+        "SubscriptionFilter",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "otlpDestination",
+    10,
+);
 static SUBSCRIPTIONFILTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudwatchlogs#SubscriptionFilter",
@@ -128,6 +138,7 @@ static SUBSCRIPTIONFILTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &SUBSCRIPTIONFILTER_MEMBER_CREATION_TIME,
         &SUBSCRIPTIONFILTER_MEMBER_FIELD_SELECTION_CRITERIA,
         &SUBSCRIPTIONFILTER_MEMBER_EMIT_SYSTEM_FIELDS,
+        &SUBSCRIPTIONFILTER_MEMBER_OTLP_DESTINATION,
     ],
 );
 impl crate::types::SubscriptionFilter {
@@ -182,6 +193,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Subscripti
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.otlp_destination {
+            ser.write_struct(&SUBSCRIPTIONFILTER_MEMBER_OTLP_DESTINATION, val)?;
         }
         Ok(())
     }
@@ -264,6 +278,13 @@ impl crate::types::builders::SubscriptionFilterBuilder {
                         deser.read_null()?;
                     } else {
                         self.emit_system_fields = Some(deser.read_string_list(member)?);
+                    }
+                }
+                Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.otlp_destination = Some(crate::types::OtlpDestinationConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

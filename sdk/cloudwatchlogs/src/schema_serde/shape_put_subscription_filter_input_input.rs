@@ -100,6 +100,16 @@ static PUTSUBSCRIPTIONFILTERINPUT_MEMBER_EMIT_SYSTEM_FIELDS: ::aws_smithy_schema
     8,
 )
 .with_list_member(&PUTSUBSCRIPTIONFILTERINPUT_MEMBER_EMIT_SYSTEM_FIELDS_MEMBER);
+static PUTSUBSCRIPTIONFILTERINPUT_MEMBER_OTLP_DESTINATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.cloudwatchlogs.synthetic#PutSubscriptionFilterInput$otlpDestination",
+        "com.amazonaws.cloudwatchlogs.synthetic",
+        "PutSubscriptionFilterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "otlpDestination",
+    9,
+);
 static PUTSUBSCRIPTIONFILTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudwatchlogs.synthetic#PutSubscriptionFilterInput",
@@ -117,6 +127,7 @@ static PUTSUBSCRIPTIONFILTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> =
         &PUTSUBSCRIPTIONFILTERINPUT_MEMBER_APPLY_ON_TRANSFORMED_LOGS,
         &PUTSUBSCRIPTIONFILTERINPUT_MEMBER_FIELD_SELECTION_CRITERIA,
         &PUTSUBSCRIPTIONFILTERINPUT_MEMBER_EMIT_SYSTEM_FIELDS,
+        &PUTSUBSCRIPTIONFILTERINPUT_MEMBER_OTLP_DESTINATION,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -169,6 +180,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::put_su
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.otlp_destination {
+            ser.write_struct(&PUTSUBSCRIPTIONFILTERINPUT_MEMBER_OTLP_DESTINATION, val)?;
         }
         Ok(())
     }
@@ -250,6 +264,13 @@ impl crate::operation::put_subscription_filter::builders::PutSubscriptionFilterI
                         self.emit_system_fields = Some(deser.read_string_list(member)?);
                     }
                 }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.otlp_destination = Some(crate::types::OtlpDestinationConfiguration::deserialize(deser)?);
+                    }
+                }
                 _ => {}
             }
             Ok(())
@@ -267,7 +288,6 @@ impl crate::operation::put_subscription_filter::PutSubscriptionFilterInput {
         builder.log_group_name = builder.log_group_name.or(Some(String::new()));
         builder.filter_name = builder.filter_name.or(Some(String::new()));
         builder.filter_pattern = builder.filter_pattern.or(Some(String::new()));
-        builder.destination_arn = builder.destination_arn.or(Some(String::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }
 }

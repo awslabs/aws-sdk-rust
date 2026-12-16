@@ -15,13 +15,29 @@ pub use crate::types::_archiving_options::ArchivingOptions;
 
 pub use crate::types::_message_security_options::MessageSecurityOptions;
 
+pub use crate::types::_contact_list_options::ContactListOptions;
+
 pub use crate::types::_event_destination_definition::EventDestinationDefinition;
+
+pub use crate::types::_default_contact_subscription_status::DefaultContactSubscriptionStatus;
 
 pub use crate::types::_scaling_mode::ScalingMode;
 
 pub use crate::types::_email_content::EmailContent;
 
 pub use crate::types::_deliverability_test_status::DeliverabilityTestStatus;
+
+pub use crate::types::_dns_setup_dkim::DnsSetupDkim;
+
+pub use crate::types::_dns_setup_mail_from::DnsSetupMailFrom;
+
+pub use crate::types::_dns_setup_dmarc::DnsSetupDmarc;
+
+pub use crate::types::_dns_setup_tracking::DnsSetupTracking;
+
+pub use crate::types::_dns_setup_bimi::DnsSetupBimi;
+
+pub use crate::types::_dns_setup_records::DnsSetupRecords;
 
 pub use crate::types::_dkim_signing_attributes::DkimSigningAttributes;
 
@@ -89,6 +105,10 @@ pub use crate::types::_failure_info::FailureInfo;
 
 pub use crate::types::_export_statistics::ExportStatistics;
 
+pub use crate::types::_health_status::HealthStatus;
+
+pub use crate::types::_recommendation_details::RecommendationDetails;
+
 pub use crate::types::_reputation_entity_type::ReputationEntityType;
 
 pub use crate::types::_reputation_entity::ReputationEntity;
@@ -100,6 +120,10 @@ pub use crate::types::_tenant::Tenant;
 pub use crate::types::_list_contacts_filter::ListContactsFilter;
 
 pub use crate::types::_import_destination_type::ImportDestinationType;
+
+pub use crate::types::_recommendation_event_type::RecommendationEventType;
+
+pub use crate::types::_sort_order::SortOrder;
 
 pub use crate::types::_account_shared_pool_delivery_mode::AccountSharedPoolDeliveryMode;
 
@@ -137,6 +161,8 @@ pub use crate::types::_destination::Destination;
 
 pub use crate::types::_list_management_options::ListManagementOptions;
 
+pub use crate::types::_recommendation_decision::RecommendationDecision;
+
 pub use crate::types::_batch_get_metric_data_query::BatchGetMetricDataQuery;
 
 pub use crate::types::_metric_data_result::MetricDataResult;
@@ -153,6 +179,10 @@ pub use crate::types::_guardian_options::GuardianOptions;
 
 pub use crate::types::_signing_scheme::SigningScheme;
 
+pub use crate::types::_no_contact_list_options::NoContactListOptions;
+
+pub use crate::types::_configuration_set_list_management_options::ConfigurationSetListManagementOptions;
+
 pub use crate::types::_kinesis_firehose_destination::KinesisFirehoseDestination;
 
 pub use crate::types::_cloud_watch_destination::CloudWatchDestination;
@@ -167,11 +197,15 @@ pub use crate::types::_topic_preference::TopicPreference;
 
 pub use crate::types::_topic::Topic;
 
+pub use crate::types::_contact_attribute_type::ContactAttributeType;
+
 pub use crate::types::_message::Message;
 
 pub use crate::types::_raw_message::RawMessage;
 
 pub use crate::types::_template::Template;
+
+pub use crate::types::_dns_setup_records_result::DnsSetupRecordsResult;
 
 pub use crate::types::_dkim_signing_key_length::DkimSigningKeyLength;
 
@@ -195,6 +229,8 @@ pub use crate::types::_guardian_attributes::GuardianAttributes;
 
 pub use crate::types::_event_destination::EventDestination;
 
+pub use crate::types::_contact_attributes_schema_detail::ContactAttributesSchemaDetail;
+
 pub use crate::types::_warmup_status::WarmupStatus;
 
 pub use crate::types::_domain_deliverability_tracking_option::DomainDeliverabilityTrackingOption;
@@ -215,15 +251,25 @@ pub use crate::types::_verification_error::VerificationError;
 
 pub use crate::types::_soa_record::SoaRecord;
 
+pub use crate::types::_health_vital::HealthVital;
+
 pub use crate::types::_message_tag::MessageTag;
 
 pub use crate::types::_email_insights::EmailInsights;
 
 pub use crate::types::_route::Route;
 
-pub use crate::types::_status_record::StatusRecord;
+pub use crate::types::_recommendation_type::RecommendationType;
+
+pub use crate::types::_recommendation_status::RecommendationStatus;
 
 pub use crate::types::_recommendation_impact::RecommendationImpact;
+
+pub use crate::types::_health_vital_name::HealthVitalName;
+
+pub use crate::types::_recommendation_action::RecommendationAction;
+
+pub use crate::types::_status_record::StatusRecord;
 
 pub use crate::types::_suppressed_destination_attributes::SuppressedDestinationAttributes;
 
@@ -234,6 +280,8 @@ pub use crate::types::_contact_list::ContactList;
 pub use crate::types::_subscription_status::SubscriptionStatus;
 
 pub use crate::types::_topic_filter::TopicFilter;
+
+pub use crate::types::_contact_attribute_filter::ContactAttributeFilter;
 
 pub use crate::types::_contact::Contact;
 
@@ -252,6 +300,8 @@ pub use crate::types::_export_job_summary::ExportJobSummary;
 pub use crate::types::_import_job_summary::ImportJobSummary;
 
 pub use crate::types::_multi_region_endpoint::MultiRegionEndpoint;
+
+pub use crate::types::_recommendation_event::RecommendationEvent;
 
 pub use crate::types::_list_recommendations_filter_key::ListRecommendationsFilterKey;
 
@@ -295,17 +345,27 @@ pub use crate::types::_content::Content;
 
 pub use crate::types::_body::Body;
 
+pub use crate::types::_dns_setup_records_outcome::DnsSetupRecordsOutcome;
+
+pub use crate::types::_dns_setup_skip_reason::DnsSetupSkipReason;
+
 pub use crate::types::_message_insights_filters::MessageInsightsFilters;
 
 pub use crate::types::_suppression_list_import_action::SuppressionListImportAction;
 
 pub use crate::types::_contact_list_import_action::ContactListImportAction;
 
+pub use crate::types::_email_address_validation::EmailAddressValidation;
+
 pub use crate::types::_route_details::RouteDetails;
 
 pub use crate::types::_review_status::ReviewStatus;
 
+pub use crate::types::_recommendation_action_mode::RecommendationActionMode;
+
 pub use crate::types::_blacklist_entry::BlacklistEntry;
+
+pub use crate::types::_contact_attributes_schema_status::ContactAttributesSchemaStatus;
 
 pub use crate::types::_inbox_placement_tracking_option::InboxPlacementTrackingOption;
 
@@ -313,11 +373,17 @@ pub use crate::types::_domain_isp_placement::DomainIspPlacement;
 
 pub use crate::types::_email_address_insights_confidence_verdict::EmailAddressInsightsConfidenceVerdict;
 
+pub use crate::types::_health_status_reason::HealthStatusReason;
+
+pub use crate::types::_recommendation_action_type::RecommendationActionType;
+
+pub use crate::types::_recommendation_action_status::RecommendationActionStatus;
+
+pub use crate::types::_recommendation_action_reversibility::RecommendationActionReversibility;
+
+pub use crate::types::_contact_attribute_logical_operator::ContactAttributeLogicalOperator;
+
 pub use crate::types::_identity_certificate_status::IdentityCertificateStatus;
-
-pub use crate::types::_recommendation_type::RecommendationType;
-
-pub use crate::types::_recommendation_status::RecommendationStatus;
 
 pub use crate::types::_resource_type::ResourceType;
 
@@ -339,7 +405,13 @@ pub use crate::types::_attachment::Attachment;
 
 pub use crate::types::_export_metric::ExportMetric;
 
+pub use crate::types::_email_address_validation_confidence_verdict_threshold::EmailAddressValidationConfidenceVerdictThreshold;
+
+pub use crate::types::_health_issue::HealthIssue;
+
 pub use crate::types::_insights_event::InsightsEvent;
+
+pub use crate::types::_contact_attribute_filter_group::ContactAttributeFilterGroup;
 
 pub use crate::types::_suppression_confidence_verdict_threshold::SuppressionConfidenceVerdictThreshold;
 
@@ -363,7 +435,29 @@ pub use crate::types::_bounce::Bounce;
 
 pub use crate::types::_complaint::Complaint;
 
+pub use crate::types::_contact_attribute_expression::ContactAttributeExpression;
+
 pub use crate::types::_bounce_type::BounceType;
+
+pub use crate::types::_contact_attribute_string_expression::ContactAttributeStringExpression;
+
+pub use crate::types::_contact_attribute_number_expression::ContactAttributeNumberExpression;
+
+pub use crate::types::_contact_attribute_boolean_expression::ContactAttributeBooleanExpression;
+
+pub use crate::types::_contact_attribute_date_expression::ContactAttributeDateExpression;
+
+pub use crate::types::_contact_attribute_existence_expression::ContactAttributeExistenceExpression;
+
+pub use crate::types::_contact_attribute_string_operator::ContactAttributeStringOperator;
+
+pub use crate::types::_contact_attribute_number_operator::ContactAttributeNumberOperator;
+
+pub use crate::types::_contact_attribute_boolean_operator::ContactAttributeBooleanOperator;
+
+pub use crate::types::_contact_attribute_date_operator::ContactAttributeDateOperator;
+
+pub use crate::types::_contact_attribute_existence_operator::ContactAttributeExistenceOperator;
 
 mod _account_details;
 
@@ -407,7 +501,43 @@ mod _configuration_overrides;
 
 mod _configuration_set_filter_key;
 
+mod _configuration_set_list_management_options;
+
 mod _contact;
+
+mod _contact_attribute_boolean_expression;
+
+mod _contact_attribute_boolean_operator;
+
+mod _contact_attribute_date_expression;
+
+mod _contact_attribute_date_operator;
+
+mod _contact_attribute_existence_expression;
+
+mod _contact_attribute_existence_operator;
+
+mod _contact_attribute_expression;
+
+mod _contact_attribute_filter;
+
+mod _contact_attribute_filter_group;
+
+mod _contact_attribute_logical_operator;
+
+mod _contact_attribute_number_expression;
+
+mod _contact_attribute_number_operator;
+
+mod _contact_attribute_string_expression;
+
+mod _contact_attribute_string_operator;
+
+mod _contact_attribute_type;
+
+mod _contact_attributes_schema_detail;
+
+mod _contact_attributes_schema_status;
 
 mod _contact_language;
 
@@ -416,6 +546,8 @@ mod _contact_list;
 mod _contact_list_destination;
 
 mod _contact_list_import_action;
+
+mod _contact_list_options;
 
 mod _content;
 
@@ -432,6 +564,8 @@ mod _data_format;
 mod _dedicated_ip;
 
 mod _dedicated_ip_pool;
+
+mod _default_contact_subscription_status;
 
 mod _default_signing_scheme;
 
@@ -463,6 +597,24 @@ mod _dkim_signing_key_length;
 
 mod _dkim_status;
 
+mod _dns_setup_bimi;
+
+mod _dns_setup_dkim;
+
+mod _dns_setup_dmarc;
+
+mod _dns_setup_mail_from;
+
+mod _dns_setup_records;
+
+mod _dns_setup_records_outcome;
+
+mod _dns_setup_records_result;
+
+mod _dns_setup_skip_reason;
+
+mod _dns_setup_tracking;
+
 mod _domain_deliverability_campaign;
 
 mod _domain_deliverability_tracking_option;
@@ -474,6 +626,10 @@ mod _email_address_insights_confidence_verdict;
 mod _email_address_insights_mailbox_evaluations;
 
 mod _email_address_insights_verdict;
+
+mod _email_address_validation;
+
+mod _email_address_validation_confidence_verdict_threshold;
 
 mod _email_content;
 
@@ -514,6 +670,16 @@ mod _feature_status;
 mod _guardian_attributes;
 
 mod _guardian_options;
+
+mod _health_issue;
+
+mod _health_status;
+
+mod _health_status_reason;
+
+mod _health_vital;
+
+mod _health_vital_name;
 
 mod _https_policy;
 
@@ -593,6 +759,8 @@ mod _metrics_data_source;
 
 mod _multi_region_endpoint;
 
+mod _no_contact_list_options;
+
 mod _overall_volume;
 
 mod _pinpoint_destination;
@@ -608,6 +776,24 @@ mod _query_error_code;
 mod _raw_message;
 
 mod _recommendation;
+
+mod _recommendation_action;
+
+mod _recommendation_action_mode;
+
+mod _recommendation_action_reversibility;
+
+mod _recommendation_action_status;
+
+mod _recommendation_action_type;
+
+mod _recommendation_decision;
+
+mod _recommendation_details;
+
+mod _recommendation_event;
+
+mod _recommendation_event_type;
 
 mod _recommendation_impact;
 
@@ -658,6 +844,8 @@ mod _smime_signing_scheme;
 mod _sns_destination;
 
 mod _soa_record;
+
+mod _sort_order;
 
 mod _status;
 

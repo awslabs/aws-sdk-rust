@@ -121,12 +121,14 @@ impl ListRecommendationsFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_filter`](Self::set_filter).
     ///
-    /// <p>Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of <code>STATUS</code> and <code>IMPACT</code> or <code>STATUS</code> and <code>TYPE</code></p>
+    /// <p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their values.</p>
+    /// <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code> values to match any of the specified statuses. The filter <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches delivery recommendations with either status.</p>
     pub fn filter(mut self, k: crate::types::ListRecommendationsFilterKey, v: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.filter(k, v.into());
         self
     }
-    /// <p>Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of <code>STATUS</code> and <code>IMPACT</code> or <code>STATUS</code> and <code>TYPE</code></p>
+    /// <p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their values.</p>
+    /// <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code> values to match any of the specified statuses. The filter <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches delivery recommendations with either status.</p>
     pub fn set_filter(
         mut self,
         input: ::std::option::Option<::std::collections::HashMap<crate::types::ListRecommendationsFilterKey, ::std::string::String>>,
@@ -134,7 +136,8 @@ impl ListRecommendationsFluentBuilder {
         self.inner = self.inner.set_filter(input);
         self
     }
-    /// <p>Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of <code>STATUS</code> and <code>IMPACT</code> or <code>STATUS</code> and <code>TYPE</code></p>
+    /// <p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their values.</p>
+    /// <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code> values to match any of the specified statuses. The filter <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches delivery recommendations with either status.</p>
     pub fn get_filter(
         &self,
     ) -> &::std::option::Option<::std::collections::HashMap<crate::types::ListRecommendationsFilterKey, ::std::string::String>> {

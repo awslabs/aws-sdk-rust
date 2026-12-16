@@ -13,6 +13,7 @@
 /// # let usagetype = unimplemented!();
 /// match usagetype {
 ///     UsageType::Compute => { /* ... */ },
+///     UsageType::ComputeIdle => { /* ... */ },
 ///     UsageType::License => { /* ... */ },
 ///     UsageType::PersistentVolume => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -46,6 +47,8 @@ pub enum UsageType {
     #[allow(missing_docs)] // documentation missing in model
     Compute,
     #[allow(missing_docs)] // documentation missing in model
+    ComputeIdle,
+    #[allow(missing_docs)] // documentation missing in model
     License,
     #[allow(missing_docs)] // documentation missing in model
     PersistentVolume,
@@ -57,6 +60,7 @@ impl ::std::convert::From<&str> for UsageType {
     fn from(s: &str) -> Self {
         match s {
             "COMPUTE" => UsageType::Compute,
+            "COMPUTE_IDLE" => UsageType::ComputeIdle,
             "LICENSE" => UsageType::License,
             "PERSISTENT_VOLUME" => UsageType::PersistentVolume,
             other => UsageType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -75,6 +79,7 @@ impl UsageType {
     pub fn as_str(&self) -> &str {
         match self {
             UsageType::Compute => "COMPUTE",
+            UsageType::ComputeIdle => "COMPUTE_IDLE",
             UsageType::License => "LICENSE",
             UsageType::PersistentVolume => "PERSISTENT_VOLUME",
             UsageType::Unknown(value) => value.as_str(),
@@ -82,7 +87,7 @@ impl UsageType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["COMPUTE", "LICENSE", "PERSISTENT_VOLUME"]
+        &["COMPUTE", "COMPUTE_IDLE", "LICENSE", "PERSISTENT_VOLUME"]
     }
 }
 impl ::std::convert::AsRef<str> for UsageType {
@@ -106,6 +111,7 @@ impl ::std::fmt::Display for UsageType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             UsageType::Compute => write!(f, "COMPUTE"),
+            UsageType::ComputeIdle => write!(f, "COMPUTE_IDLE"),
             UsageType::License => write!(f, "LICENSE"),
             UsageType::PersistentVolume => write!(f, "PERSISTENT_VOLUME"),
             UsageType::Unknown(value) => write!(f, "{value}"),

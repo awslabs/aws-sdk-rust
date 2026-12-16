@@ -285,6 +285,8 @@ pub use crate::types::_oauth2_discovery::Oauth2Discovery;
 
 pub use crate::types::_on_behalf_of_token_exchange_config_type::OnBehalfOfTokenExchangeConfigType;
 
+pub use crate::types::_token_refresh_config_type::TokenRefreshConfigType;
+
 pub use crate::types::_client_authentication_method_type::ClientAuthenticationMethodType;
 
 pub use crate::types::_private_key_jwt_config::PrivateKeyJwtConfig;
@@ -2268,6 +2270,8 @@ mod _token_based_trigger;
 mod _token_based_trigger_input;
 
 mod _token_exchange_grant_type_config_type;
+
+mod _token_refresh_config_type;
 
 mod _tool_definition;
 

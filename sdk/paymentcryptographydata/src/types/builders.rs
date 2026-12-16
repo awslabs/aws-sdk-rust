@@ -109,6 +109,8 @@ pub use crate::types::_visa_pin_verification::VisaPinVerificationBuilder;
 
 pub use crate::types::_ibm3624_pin_verification::Ibm3624PinVerificationBuilder;
 
+pub use crate::types::_stored_pin_block_verification::StoredPinBlockVerificationBuilder;
+
 pub use crate::types::_ecdh_derivation_attributes::EcdhDerivationAttributesBuilder;
 
 pub use crate::types::_current_pin_attributes::CurrentPinAttributesBuilder;
