@@ -3,6 +3,8 @@ pub use crate::types::_evaluation::Evaluation;
 
 pub use crate::types::_policy_info::PolicyInfo;
 
+pub use crate::types::_policy_override::PolicyOverride;
+
 pub use crate::types::_evaluated_effect::EvaluatedEffect;
 
 pub use crate::types::_policy_type::PolicyType;
@@ -39,6 +41,8 @@ mod _matched_statement;
 
 mod _policy_info;
 
+mod _policy_override;
+
 mod _policy_type;
 
 mod _statement_effect;
@@ -46,5 +50,5 @@ mod _statement_effect;
 /// Builders
 pub mod builders;
 
-/// Error types that IAM Toolbox (Preview) can respond with.
+/// Error types that IAM Toolbox can respond with.
 pub mod error;

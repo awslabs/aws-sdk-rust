@@ -12,7 +12,7 @@ impl super::Client {
     ///   - [`creation_time(DateTime)`](crate::operation::get_cluster::GetClusterOutput::creation_time): <p>The time of when the cluster was created.</p>
     ///   - [`deletion_protection_enabled(bool)`](crate::operation::get_cluster::GetClusterOutput::deletion_protection_enabled): <p>Whether deletion protection is enabled in this cluster.</p>
     ///   - [`deletion_time(Option<DateTime>)`](crate::operation::get_cluster::GetClusterOutput::deletion_time): <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
-    ///   - [`multi_region_properties(Option<MultiRegionProperties>)`](crate::operation::get_cluster::GetClusterOutput::multi_region_properties): <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
+    ///   - [`multi_region_properties(Option<MultiRegionProperties>)`](crate::operation::get_cluster::GetClusterOutput::multi_region_properties): <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
     ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_cluster::GetClusterOutput::tags): <p>Map of tags.</p>
     ///   - [`encryption_details(Option<EncryptionDetails>)`](crate::operation::get_cluster::GetClusterOutput::encryption_details): <p>The current encryption configuration details for the cluster.</p>
     ///   - [`endpoint(Option<String>)`](crate::operation::get_cluster::GetClusterOutput::endpoint): <p>The connection endpoint for the cluster.</p>

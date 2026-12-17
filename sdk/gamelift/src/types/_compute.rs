@@ -6,6 +6,8 @@
 /// <p>For managed EC2 fleets, a compute is an EC2 instance.</p></li>
 /// <li>
 /// <p>For Anywhere fleets, a compute is a computing resource that you provide and is registered to the fleet.</p></li>
+/// <li>
+/// <p>For managed container fleets, a compute is a container group in the fleet.</p></li>
 /// </ul>
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]

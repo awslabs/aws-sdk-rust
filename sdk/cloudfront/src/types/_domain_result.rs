@@ -8,6 +8,26 @@ pub struct DomainResult {
     pub domain: ::std::string::String,
     /// <p>Whether the domain is active or inactive.</p>
     pub status: ::std::option::Option<crate::types::DomainStatus>,
+    /// <p>The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>https-tenant-certificate</code> – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>https-distribution-certificate</code> – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-tenant-certificate</code> – The domain is active, but the certificate on the distribution tenant that covers it has expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-distribution-certificate</code> – The domain is active, but the certificate on the multi-tenant distribution that covers it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-no-covering-certificate</code> – The domain is active, but no certificate on the distribution tenant or the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>domain-control-not-established</code> – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront doesn't respond to viewer requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>not-evaluated</code> – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been updated since CloudFront started to report status reasons.</p></li>
+    /// </ul>
+    pub status_reason_code: ::std::option::Option<crate::types::StatusReasonCode>,
+    /// <p>Explains the reason for the domain's status.</p>
+    pub status_reason: ::std::option::Option<::std::string::String>,
     /// <p>Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:</p>
     /// <ul>
     /// <li>
@@ -26,6 +46,30 @@ impl DomainResult {
     /// <p>Whether the domain is active or inactive.</p>
     pub fn status(&self) -> ::std::option::Option<&crate::types::DomainStatus> {
         self.status.as_ref()
+    }
+    /// <p>The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>https-tenant-certificate</code> – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>https-distribution-certificate</code> – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-tenant-certificate</code> – The domain is active, but the certificate on the distribution tenant that covers it has expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-distribution-certificate</code> – The domain is active, but the certificate on the multi-tenant distribution that covers it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-no-covering-certificate</code> – The domain is active, but no certificate on the distribution tenant or the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>domain-control-not-established</code> – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront doesn't respond to viewer requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>not-evaluated</code> – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been updated since CloudFront started to report status reasons.</p></li>
+    /// </ul>
+    pub fn status_reason_code(&self) -> ::std::option::Option<&crate::types::StatusReasonCode> {
+        self.status_reason_code.as_ref()
+    }
+    /// <p>Explains the reason for the domain's status.</p>
+    pub fn status_reason(&self) -> ::std::option::Option<&str> {
+        self.status_reason.as_deref()
     }
     /// <p>Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:</p>
     /// <ul>
@@ -51,6 +95,8 @@ impl DomainResult {
 pub struct DomainResultBuilder {
     pub(crate) domain: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::DomainStatus>,
+    pub(crate) status_reason_code: ::std::option::Option<crate::types::StatusReasonCode>,
+    pub(crate) status_reason: ::std::option::Option<::std::string::String>,
     pub(crate) serve_on: ::std::option::Option<crate::types::ServeOn>,
 }
 impl DomainResultBuilder {
@@ -82,6 +128,82 @@ impl DomainResultBuilder {
     /// <p>Whether the domain is active or inactive.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::DomainStatus> {
         &self.status
+    }
+    /// <p>The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>https-tenant-certificate</code> – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>https-distribution-certificate</code> – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-tenant-certificate</code> – The domain is active, but the certificate on the distribution tenant that covers it has expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-distribution-certificate</code> – The domain is active, but the certificate on the multi-tenant distribution that covers it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-no-covering-certificate</code> – The domain is active, but no certificate on the distribution tenant or the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>domain-control-not-established</code> – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront doesn't respond to viewer requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>not-evaluated</code> – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been updated since CloudFront started to report status reasons.</p></li>
+    /// </ul>
+    pub fn status_reason_code(mut self, input: crate::types::StatusReasonCode) -> Self {
+        self.status_reason_code = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>https-tenant-certificate</code> – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>https-distribution-certificate</code> – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-tenant-certificate</code> – The domain is active, but the certificate on the distribution tenant that covers it has expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-distribution-certificate</code> – The domain is active, but the certificate on the multi-tenant distribution that covers it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-no-covering-certificate</code> – The domain is active, but no certificate on the distribution tenant or the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>domain-control-not-established</code> – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront doesn't respond to viewer requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>not-evaluated</code> – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been updated since CloudFront started to report status reasons.</p></li>
+    /// </ul>
+    pub fn set_status_reason_code(mut self, input: ::std::option::Option<crate::types::StatusReasonCode>) -> Self {
+        self.status_reason_code = input;
+        self
+    }
+    /// <p>The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>https-tenant-certificate</code> – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>https-distribution-certificate</code> – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's certificate for HTTPS requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-tenant-certificate</code> – The domain is active, but the certificate on the distribution tenant that covers it has expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-expired-distribution-certificate</code> – The domain is active, but the certificate on the multi-tenant distribution that covers it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>http-only-no-covering-certificate</code> – The domain is active, but no certificate on the distribution tenant or the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p></li>
+    /// <li>
+    /// <p><code>domain-control-not-established</code> – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront doesn't respond to viewer requests for the domain.</p></li>
+    /// <li>
+    /// <p><code>not-evaluated</code> – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been updated since CloudFront started to report status reasons.</p></li>
+    /// </ul>
+    pub fn get_status_reason_code(&self) -> &::std::option::Option<crate::types::StatusReasonCode> {
+        &self.status_reason_code
+    }
+    /// <p>Explains the reason for the domain's status.</p>
+    pub fn status_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.status_reason = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>Explains the reason for the domain's status.</p>
+    pub fn set_status_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.status_reason = input;
+        self
+    }
+    /// <p>Explains the reason for the domain's status.</p>
+    pub fn get_status_reason(&self) -> &::std::option::Option<::std::string::String> {
+        &self.status_reason
     }
     /// <p>Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:</p>
     /// <ul>
@@ -127,6 +249,8 @@ impl DomainResultBuilder {
                 )
             })?,
             status: self.status,
+            status_reason_code: self.status_reason_code,
+            status_reason: self.status_reason,
             serve_on: self.serve_on,
         })
     }

@@ -12,7 +12,7 @@ pub struct SlaConfiguration {
     pub status: crate::types::SlaStatus,
     /// <p>Unique identifier of a field.</p>
     pub field_id: ::std::option::Option<::std::string::String>,
-    /// <p>Represents a list of target field values for the fieldId specified in SlaConfiguration.</p>
+    /// <p>The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.</p>
     pub target_field_values: ::std::option::Option<::std::vec::Vec<crate::types::FieldValueUnion>>,
     /// <p>Target time by which an SLA should be completed.</p>
     pub target_time: ::aws_smithy_types::DateTime,
@@ -37,7 +37,7 @@ impl SlaConfiguration {
     pub fn field_id(&self) -> ::std::option::Option<&str> {
         self.field_id.as_deref()
     }
-    /// <p>Represents a list of target field values for the fieldId specified in SlaConfiguration.</p>
+    /// <p>The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.target_field_values.is_none()`.
     pub fn target_field_values(&self) -> &[crate::types::FieldValueUnion] {
@@ -148,19 +148,19 @@ impl SlaConfigurationBuilder {
     ///
     /// To override the contents of this collection use [`set_target_field_values`](Self::set_target_field_values).
     ///
-    /// <p>Represents a list of target field values for the fieldId specified in SlaConfiguration.</p>
+    /// <p>The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.</p>
     pub fn target_field_values(mut self, input: crate::types::FieldValueUnion) -> Self {
         let mut v = self.target_field_values.unwrap_or_default();
         v.push(input);
         self.target_field_values = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Represents a list of target field values for the fieldId specified in SlaConfiguration.</p>
+    /// <p>The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.</p>
     pub fn set_target_field_values(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::FieldValueUnion>>) -> Self {
         self.target_field_values = input;
         self
     }
-    /// <p>Represents a list of target field values for the fieldId specified in SlaConfiguration.</p>
+    /// <p>The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.</p>
     pub fn get_target_field_values(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::FieldValueUnion>> {
         &self.target_field_values
     }

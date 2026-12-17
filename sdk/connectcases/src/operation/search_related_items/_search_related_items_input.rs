@@ -13,6 +13,8 @@ pub struct SearchRelatedItemsInput {
     pub next_token: ::std::option::Option<::std::string::String>,
     /// <p>The list of types of related items and their parameters to use for filtering.</p>
     pub filters: ::std::option::Option<::std::vec::Vec<crate::types::RelatedItemTypeFilter>>,
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl SearchRelatedItemsInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -37,6 +39,10 @@ impl SearchRelatedItemsInput {
     pub fn filters(&self) -> &[crate::types::RelatedItemTypeFilter] {
         self.filters.as_deref().unwrap_or_default()
     }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
+    }
 }
 impl SearchRelatedItemsInput {
     /// Creates a new builder-style object to manufacture [`SearchRelatedItemsInput`](crate::operation::search_related_items::SearchRelatedItemsInput).
@@ -54,6 +60,7 @@ pub struct SearchRelatedItemsInputBuilder {
     pub(crate) max_results: ::std::option::Option<i32>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
     pub(crate) filters: ::std::option::Option<::std::vec::Vec<crate::types::RelatedItemTypeFilter>>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl SearchRelatedItemsInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -134,6 +141,20 @@ impl SearchRelatedItemsInputBuilder {
     pub fn get_filters(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RelatedItemTypeFilter>> {
         &self.filters
     }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`SearchRelatedItemsInput`](crate::operation::search_related_items::SearchRelatedItemsInput).
     pub fn build(
         self,
@@ -145,6 +166,7 @@ impl SearchRelatedItemsInputBuilder {
             max_results: self.max_results,
             next_token: self.next_token,
             filters: self.filters,
+            identifier_type: self.identifier_type,
         })
     }
 }

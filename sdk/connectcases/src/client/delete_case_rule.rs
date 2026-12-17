@@ -5,6 +5,7 @@ impl super::Client {
     /// - The fluent builder is configurable:
     ///   - [`domain_id(impl Into<String>)`](crate::operation::delete_case_rule::builders::DeleteCaseRuleFluentBuilder::domain_id) / [`set_domain_id(Option<String>)`](crate::operation::delete_case_rule::builders::DeleteCaseRuleFluentBuilder::set_domain_id):<br>required: **true**<br><p>Unique identifier of a Cases domain.</p><br>
     ///   - [`case_rule_id(impl Into<String>)`](crate::operation::delete_case_rule::builders::DeleteCaseRuleFluentBuilder::case_rule_id) / [`set_case_rule_id(Option<String>)`](crate::operation::delete_case_rule::builders::DeleteCaseRuleFluentBuilder::set_case_rule_id):<br>required: **true**<br><p>Unique identifier of a case rule.</p><br>
+    ///   - [`identifier_type(IdentifierType)`](crate::operation::delete_case_rule::builders::DeleteCaseRuleFluentBuilder::identifier_type) / [`set_identifier_type(Option<IdentifierType>)`](crate::operation::delete_case_rule::builders::DeleteCaseRuleFluentBuilder::set_identifier_type):<br>required: **false**<br><p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p><br>
     /// - On success, responds with [`DeleteCaseRuleOutput`](crate::operation::delete_case_rule::DeleteCaseRuleOutput)
     /// - On failure, responds with [`SdkError<DeleteCaseRuleError>`](crate::operation::delete_case_rule::DeleteCaseRuleError)
     pub fn delete_case_rule(&self) -> crate::operation::delete_case_rule::builders::DeleteCaseRuleFluentBuilder {

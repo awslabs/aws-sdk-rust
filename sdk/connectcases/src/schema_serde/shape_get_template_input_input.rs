@@ -21,6 +21,17 @@ static GETTEMPLATEINPUT_MEMBER_TEMPLATE_ID: ::aws_smithy_schema::Schema<'static>
     1,
 )
 .with_http_label();
+static GETTEMPLATEINPUT_MEMBER_IDENTIFIER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#GetTemplateInput$identifierType",
+        "com.amazonaws.connectcases.synthetic",
+        "GetTemplateInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "identifierType",
+    2,
+)
+.with_http_query("identifierType");
 static GETTEMPLATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases.synthetic#GetTemplateInput",
@@ -28,7 +39,11 @@ static GETTEMPLATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         "GetTemplateInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&GETTEMPLATEINPUT_MEMBER_DOMAIN_ID, &GETTEMPLATEINPUT_MEMBER_TEMPLATE_ID],
+    &[
+        &GETTEMPLATEINPUT_MEMBER_DOMAIN_ID,
+        &GETTEMPLATEINPUT_MEMBER_TEMPLATE_ID,
+        &GETTEMPLATEINPUT_MEMBER_IDENTIFIER_TYPE,
+    ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
     "POST",
@@ -57,6 +72,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_te
         }
         if let Some(ref val) = self.template_id {
             ser.write_string(&GETTEMPLATEINPUT_MEMBER_TEMPLATE_ID, val)?;
+        }
+        if let Some(ref val) = self.identifier_type {
+            ser.write_string(&GETTEMPLATEINPUT_MEMBER_IDENTIFIER_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -87,6 +105,13 @@ impl crate::operation::get_template::builders::GetTemplateInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.template_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.identifier_type = Some(crate::types::IdentifierType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

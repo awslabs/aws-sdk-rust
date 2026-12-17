@@ -21,6 +21,17 @@ static DELETECASEINPUT_MEMBER_CASE_ID: ::aws_smithy_schema::Schema<'static> = ::
     1,
 )
 .with_http_label();
+static DELETECASEINPUT_MEMBER_IDENTIFIER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#DeleteCaseInput$identifierType",
+        "com.amazonaws.connectcases.synthetic",
+        "DeleteCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "identifierType",
+    2,
+)
+.with_http_query("identifierType");
 static DELETECASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases.synthetic#DeleteCaseInput",
@@ -28,7 +39,11 @@ static DELETECASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smit
         "DeleteCaseInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&DELETECASEINPUT_MEMBER_DOMAIN_ID, &DELETECASEINPUT_MEMBER_CASE_ID],
+    &[
+        &DELETECASEINPUT_MEMBER_DOMAIN_ID,
+        &DELETECASEINPUT_MEMBER_CASE_ID,
+        &DELETECASEINPUT_MEMBER_IDENTIFIER_TYPE,
+    ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
     "DELETE",
@@ -57,6 +72,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::delete
         }
         if let Some(ref val) = self.case_id {
             ser.write_string(&DELETECASEINPUT_MEMBER_CASE_ID, val)?;
+        }
+        if let Some(ref val) = self.identifier_type {
+            ser.write_string(&DELETECASEINPUT_MEMBER_IDENTIFIER_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -87,6 +105,13 @@ impl crate::operation::delete_case::builders::DeleteCaseInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.case_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.identifier_type = Some(crate::types::IdentifierType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

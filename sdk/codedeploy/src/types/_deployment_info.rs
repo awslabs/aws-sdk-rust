@@ -97,6 +97,10 @@ pub struct DeploymentInfo {
     pub override_alarm_configuration: ::std::option::Option<crate::types::AlarmConfiguration>,
     /// <p>Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during a deployment.</p>
     pub ec2_deployment_options: ::std::option::Option<crate::types::Ec2DeploymentOptions>,
+    /// <p>Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is <code>Queued</code> and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.</p>
+    pub wait_info: ::std::option::Option<crate::types::DeploymentWaitInfo>,
+    /// <p>The priority from the <code>CreateDeployment</code> request. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.</p>
+    pub priority: ::std::option::Option<crate::types::DeploymentPriority>,
 }
 impl DeploymentInfo {
     /// <p>The application name.</p>
@@ -258,6 +262,14 @@ impl DeploymentInfo {
     pub fn ec2_deployment_options(&self) -> ::std::option::Option<&crate::types::Ec2DeploymentOptions> {
         self.ec2_deployment_options.as_ref()
     }
+    /// <p>Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is <code>Queued</code> and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.</p>
+    pub fn wait_info(&self) -> ::std::option::Option<&crate::types::DeploymentWaitInfo> {
+        self.wait_info.as_ref()
+    }
+    /// <p>The priority from the <code>CreateDeployment</code> request. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.</p>
+    pub fn priority(&self) -> ::std::option::Option<&crate::types::DeploymentPriority> {
+        self.priority.as_ref()
+    }
 }
 impl DeploymentInfo {
     /// Creates a new builder-style object to manufacture [`DeploymentInfo`](crate::types::DeploymentInfo).
@@ -302,6 +314,8 @@ pub struct DeploymentInfoBuilder {
     pub(crate) related_deployments: ::std::option::Option<crate::types::RelatedDeployments>,
     pub(crate) override_alarm_configuration: ::std::option::Option<crate::types::AlarmConfiguration>,
     pub(crate) ec2_deployment_options: ::std::option::Option<crate::types::Ec2DeploymentOptions>,
+    pub(crate) wait_info: ::std::option::Option<crate::types::DeploymentWaitInfo>,
+    pub(crate) priority: ::std::option::Option<crate::types::DeploymentPriority>,
 }
 impl DeploymentInfoBuilder {
     /// <p>The application name.</p>
@@ -845,6 +859,34 @@ impl DeploymentInfoBuilder {
     pub fn get_ec2_deployment_options(&self) -> &::std::option::Option<crate::types::Ec2DeploymentOptions> {
         &self.ec2_deployment_options
     }
+    /// <p>Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is <code>Queued</code> and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.</p>
+    pub fn wait_info(mut self, input: crate::types::DeploymentWaitInfo) -> Self {
+        self.wait_info = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is <code>Queued</code> and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.</p>
+    pub fn set_wait_info(mut self, input: ::std::option::Option<crate::types::DeploymentWaitInfo>) -> Self {
+        self.wait_info = input;
+        self
+    }
+    /// <p>Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is <code>Queued</code> and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.</p>
+    pub fn get_wait_info(&self) -> &::std::option::Option<crate::types::DeploymentWaitInfo> {
+        &self.wait_info
+    }
+    /// <p>The priority from the <code>CreateDeployment</code> request. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.</p>
+    pub fn priority(mut self, input: crate::types::DeploymentPriority) -> Self {
+        self.priority = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The priority from the <code>CreateDeployment</code> request. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.</p>
+    pub fn set_priority(mut self, input: ::std::option::Option<crate::types::DeploymentPriority>) -> Self {
+        self.priority = input;
+        self
+    }
+    /// <p>The priority from the <code>CreateDeployment</code> request. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.</p>
+    pub fn get_priority(&self) -> &::std::option::Option<crate::types::DeploymentPriority> {
+        &self.priority
+    }
     /// Consumes the builder and constructs a [`DeploymentInfo`](crate::types::DeploymentInfo).
     pub fn build(self) -> crate::types::DeploymentInfo {
         crate::types::DeploymentInfo {
@@ -880,6 +922,8 @@ impl DeploymentInfoBuilder {
             related_deployments: self.related_deployments,
             override_alarm_configuration: self.override_alarm_configuration,
             ec2_deployment_options: self.ec2_deployment_options,
+            wait_info: self.wait_info,
+            priority: self.priority,
         }
     }
 }

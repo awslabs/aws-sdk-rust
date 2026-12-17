@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct FunctionConfig {
-    /// <p>A comment to describe the function.</p>
+    /// <p>A comment to describe the function. The comment cannot be longer than 128 characters.</p>
     pub comment: ::std::string::String,
     /// <p>The function's runtime environment version.</p>
     pub runtime: crate::types::FunctionRuntime,
@@ -12,7 +12,7 @@ pub struct FunctionConfig {
     pub key_value_store_associations: ::std::option::Option<crate::types::KeyValueStoreAssociations>,
 }
 impl FunctionConfig {
-    /// <p>A comment to describe the function.</p>
+    /// <p>A comment to describe the function. The comment cannot be longer than 128 characters.</p>
     pub fn comment(&self) -> &str {
         use std::ops::Deref;
         self.comment.deref()
@@ -42,18 +42,18 @@ pub struct FunctionConfigBuilder {
     pub(crate) key_value_store_associations: ::std::option::Option<crate::types::KeyValueStoreAssociations>,
 }
 impl FunctionConfigBuilder {
-    /// <p>A comment to describe the function.</p>
+    /// <p>A comment to describe the function. The comment cannot be longer than 128 characters.</p>
     /// This field is required.
     pub fn comment(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.comment = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A comment to describe the function.</p>
+    /// <p>A comment to describe the function. The comment cannot be longer than 128 characters.</p>
     pub fn set_comment(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.comment = input;
         self
     }
-    /// <p>A comment to describe the function.</p>
+    /// <p>A comment to describe the function. The comment cannot be longer than 128 characters.</p>
     pub fn get_comment(&self) -> &::std::option::Option<::std::string::String> {
         &self.comment
     }

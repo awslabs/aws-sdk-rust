@@ -25,6 +25,8 @@ pub use crate::types::_ec2_tag_set::Ec2TagSetBuilder;
 
 pub use crate::types::_on_premises_tag_set::OnPremisesTagSetBuilder;
 
+pub use crate::types::_deployment_queue::DeploymentQueueBuilder;
+
 pub use crate::types::_application_info::ApplicationInfoBuilder;
 
 pub use crate::types::_generic_revision_info::GenericRevisionInfoBuilder;
@@ -84,6 +86,8 @@ pub use crate::types::_deployment_overview::DeploymentOverviewBuilder;
 pub use crate::types::_rollback_info::RollbackInfoBuilder;
 
 pub use crate::types::_related_deployments::RelatedDeploymentsBuilder;
+
+pub use crate::types::_deployment_wait_info::DeploymentWaitInfoBuilder;
 
 pub use crate::types::_last_deployment_info::LastDeploymentInfoBuilder;
 

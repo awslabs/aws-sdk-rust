@@ -22,6 +22,7 @@
 ///     ErrorCode::CodedeployResourceCannotBeFound => { /* ... */ },
 ///     ErrorCode::CustomerApplicationUnhealthy => { /* ... */ },
 ///     ErrorCode::DeploymentGroupMissing => { /* ... */ },
+///     ErrorCode::DeploymentPreempted => { /* ... */ },
 ///     ErrorCode::EcsUpdateError => { /* ... */ },
 ///     ErrorCode::ElasticLoadBalancingInvalid => { /* ... */ },
 ///     ErrorCode::ElbInvalidInstance => { /* ... */ },
@@ -95,6 +96,8 @@ pub enum ErrorCode {
     #[allow(missing_docs)] // documentation missing in model
     DeploymentGroupMissing,
     #[allow(missing_docs)] // documentation missing in model
+    DeploymentPreempted,
+    #[allow(missing_docs)] // documentation missing in model
     EcsUpdateError,
     #[allow(missing_docs)] // documentation missing in model
     ElasticLoadBalancingInvalid,
@@ -159,6 +162,7 @@ impl ::std::convert::From<&str> for ErrorCode {
             "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND" => ErrorCode::CodedeployResourceCannotBeFound,
             "CUSTOMER_APPLICATION_UNHEALTHY" => ErrorCode::CustomerApplicationUnhealthy,
             "DEPLOYMENT_GROUP_MISSING" => ErrorCode::DeploymentGroupMissing,
+            "DEPLOYMENT_PREEMPTED" => ErrorCode::DeploymentPreempted,
             "ECS_UPDATE_ERROR" => ErrorCode::EcsUpdateError,
             "ELASTIC_LOAD_BALANCING_INVALID" => ErrorCode::ElasticLoadBalancingInvalid,
             "ELB_INVALID_INSTANCE" => ErrorCode::ElbInvalidInstance,
@@ -208,6 +212,7 @@ impl ErrorCode {
             ErrorCode::CodedeployResourceCannotBeFound => "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND",
             ErrorCode::CustomerApplicationUnhealthy => "CUSTOMER_APPLICATION_UNHEALTHY",
             ErrorCode::DeploymentGroupMissing => "DEPLOYMENT_GROUP_MISSING",
+            ErrorCode::DeploymentPreempted => "DEPLOYMENT_PREEMPTED",
             ErrorCode::EcsUpdateError => "ECS_UPDATE_ERROR",
             ErrorCode::ElasticLoadBalancingInvalid => "ELASTIC_LOAD_BALANCING_INVALID",
             ErrorCode::ElbInvalidInstance => "ELB_INVALID_INSTANCE",
@@ -248,6 +253,7 @@ impl ErrorCode {
             "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND",
             "CUSTOMER_APPLICATION_UNHEALTHY",
             "DEPLOYMENT_GROUP_MISSING",
+            "DEPLOYMENT_PREEMPTED",
             "ECS_UPDATE_ERROR",
             "ELASTIC_LOAD_BALANCING_INVALID",
             "ELB_INVALID_INSTANCE",
@@ -305,6 +311,7 @@ impl ::std::fmt::Display for ErrorCode {
             ErrorCode::CodedeployResourceCannotBeFound => write!(f, "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND"),
             ErrorCode::CustomerApplicationUnhealthy => write!(f, "CUSTOMER_APPLICATION_UNHEALTHY"),
             ErrorCode::DeploymentGroupMissing => write!(f, "DEPLOYMENT_GROUP_MISSING"),
+            ErrorCode::DeploymentPreempted => write!(f, "DEPLOYMENT_PREEMPTED"),
             ErrorCode::EcsUpdateError => write!(f, "ECS_UPDATE_ERROR"),
             ErrorCode::ElasticLoadBalancingInvalid => write!(f, "ELASTIC_LOAD_BALANCING_INVALID"),
             ErrorCode::ElbInvalidInstance => write!(f, "ELB_INVALID_INSTANCE"),

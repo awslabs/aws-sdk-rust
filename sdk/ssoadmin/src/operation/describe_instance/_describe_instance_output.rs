@@ -29,6 +29,8 @@ pub struct DescribeInstanceOutput {
     pub network_configuration_details: ::std::option::Option<crate::types::NetworkConfigurationInfo>,
     /// <p>Indicates whether permission sets are enabled for this Identity Center instance.</p>
     pub permission_sets_enabled: ::std::option::Option<bool>,
+    /// <p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>
+    pub delegated_administrators: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     _request_id: Option<String>,
 }
 impl DescribeInstanceOutput {
@@ -86,6 +88,12 @@ impl DescribeInstanceOutput {
     pub fn permission_sets_enabled(&self) -> ::std::option::Option<bool> {
         self.permission_sets_enabled
     }
+    /// <p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.delegated_administrators.is_none()`.
+    pub fn delegated_administrators(&self) -> &[::std::string::String] {
+        self.delegated_administrators.as_deref().unwrap_or_default()
+    }
 }
 impl ::aws_types::request_id::RequestId for DescribeInstanceOutput {
     fn request_id(&self) -> Option<&str> {
@@ -116,6 +124,7 @@ pub struct DescribeInstanceOutputBuilder {
     pub(crate) encryption_configuration_details: ::std::option::Option<crate::types::EncryptionConfigurationDetails>,
     pub(crate) network_configuration_details: ::std::option::Option<crate::types::NetworkConfigurationInfo>,
     pub(crate) permission_sets_enabled: ::std::option::Option<bool>,
+    pub(crate) delegated_administrators: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     _request_id: Option<String>,
 }
 impl DescribeInstanceOutputBuilder {
@@ -307,6 +316,26 @@ impl DescribeInstanceOutputBuilder {
     pub fn get_permission_sets_enabled(&self) -> &::std::option::Option<bool> {
         &self.permission_sets_enabled
     }
+    /// Appends an item to `delegated_administrators`.
+    ///
+    /// To override the contents of this collection use [`set_delegated_administrators`](Self::set_delegated_administrators).
+    ///
+    /// <p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>
+    pub fn delegated_administrators(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.delegated_administrators.unwrap_or_default();
+        v.push(input.into());
+        self.delegated_administrators = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>
+    pub fn set_delegated_administrators(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.delegated_administrators = input;
+        self
+    }
+    /// <p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>
+    pub fn get_delegated_administrators(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.delegated_administrators
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -332,6 +361,7 @@ impl DescribeInstanceOutputBuilder {
             encryption_configuration_details: self.encryption_configuration_details,
             network_configuration_details: self.network_configuration_details,
             permission_sets_enabled: self.permission_sets_enabled,
+            delegated_administrators: self.delegated_administrators,
             _request_id: self._request_id,
         }
     }

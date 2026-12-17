@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct RegisteredAgentSpaceServiceDetails {
-    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
     pub assumable_role_arn: ::std::string::String,
 }
 impl RegisteredAgentSpaceServiceDetails {
-    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
     pub fn assumable_role_arn(&self) -> &str {
         use std::ops::Deref;
         self.assumable_role_arn.deref()
@@ -28,18 +28,18 @@ pub struct RegisteredAgentSpaceServiceDetailsBuilder {
     pub(crate) assumable_role_arn: ::std::option::Option<::std::string::String>,
 }
 impl RegisteredAgentSpaceServiceDetailsBuilder {
-    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
     /// This field is required.
     pub fn assumable_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.assumable_role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
     pub fn set_assumable_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.assumable_role_arn = input;
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
     pub fn get_assumable_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.assumable_role_arn
     }

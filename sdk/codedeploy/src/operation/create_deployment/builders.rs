@@ -381,4 +381,24 @@ impl CreateDeploymentFluentBuilder {
     pub fn get_ec2_deployment_options(&self) -> &::std::option::Option<crate::types::Ec2DeploymentOptions> {
         self.inner.get_ec2_deployment_options()
     }
+    /// <p>The priority of the deployment. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. Values are case-sensitive. If you don't specify a priority, <code>NORMAL</code> is used. Any other value is rejected with an <code>InvalidInputException</code>.</p>
+    /// <p>To create an <code>EXPEDITED</code> deployment on any deployment group, you need permission for <code>codedeploy:StopDeployment</code> on that deployment group, because an expedited deployment can stop a waiting deployment. Without it, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>On a deployment group that uses deployment queuing, an <code>EXPEDITED</code> deployment replaces the deployment that is waiting, regardless of who created it. The replaced deployment ends with status <code>Stopped</code> and error code <code>DEPLOYMENT_PREEMPTED</code>. Rollbacks are never replaced. On other deployment groups, the priority has no effect.</p>
+    pub fn priority(mut self, input: crate::types::DeploymentPriority) -> Self {
+        self.inner = self.inner.priority(input);
+        self
+    }
+    /// <p>The priority of the deployment. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. Values are case-sensitive. If you don't specify a priority, <code>NORMAL</code> is used. Any other value is rejected with an <code>InvalidInputException</code>.</p>
+    /// <p>To create an <code>EXPEDITED</code> deployment on any deployment group, you need permission for <code>codedeploy:StopDeployment</code> on that deployment group, because an expedited deployment can stop a waiting deployment. Without it, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>On a deployment group that uses deployment queuing, an <code>EXPEDITED</code> deployment replaces the deployment that is waiting, regardless of who created it. The replaced deployment ends with status <code>Stopped</code> and error code <code>DEPLOYMENT_PREEMPTED</code>. Rollbacks are never replaced. On other deployment groups, the priority has no effect.</p>
+    pub fn set_priority(mut self, input: ::std::option::Option<crate::types::DeploymentPriority>) -> Self {
+        self.inner = self.inner.set_priority(input);
+        self
+    }
+    /// <p>The priority of the deployment. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. Values are case-sensitive. If you don't specify a priority, <code>NORMAL</code> is used. Any other value is rejected with an <code>InvalidInputException</code>.</p>
+    /// <p>To create an <code>EXPEDITED</code> deployment on any deployment group, you need permission for <code>codedeploy:StopDeployment</code> on that deployment group, because an expedited deployment can stop a waiting deployment. Without it, the request fails with an <code>AccessDeniedException</code>.</p>
+    /// <p>On a deployment group that uses deployment queuing, an <code>EXPEDITED</code> deployment replaces the deployment that is waiting, regardless of who created it. The replaced deployment ends with status <code>Stopped</code> and error code <code>DEPLOYMENT_PREEMPTED</code>. Rollbacks are never replaced. On other deployment groups, the priority has no effect.</p>
+    pub fn get_priority(&self) -> &::std::option::Option<crate::types::DeploymentPriority> {
+        self.inner.get_priority()
+    }
 }

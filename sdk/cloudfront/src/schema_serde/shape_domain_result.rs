@@ -11,6 +11,26 @@ static DOMAINRESULT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_
     "Status",
     1,
 );
+static DOMAINRESULT_MEMBER_STATUS_REASON_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.cloudfront#DomainResult$StatusReasonCode",
+        "com.amazonaws.cloudfront",
+        "DomainResult",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "StatusReasonCode",
+    2,
+);
+static DOMAINRESULT_MEMBER_STATUS_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.cloudfront#DomainResult$StatusReason",
+        "com.amazonaws.cloudfront",
+        "DomainResult",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "StatusReason",
+    3,
+);
 static DOMAINRESULT_MEMBER_SERVE_ON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudfront#DomainResult$ServeOn",
@@ -19,12 +39,18 @@ static DOMAINRESULT_MEMBER_SERVE_ON: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ServeOn",
-    2,
+    4,
 );
 static DOMAINRESULT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.cloudfront#DomainResult", "com.amazonaws.cloudfront", "DomainResult"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&DOMAINRESULT_MEMBER_DOMAIN, &DOMAINRESULT_MEMBER_STATUS, &DOMAINRESULT_MEMBER_SERVE_ON],
+    &[
+        &DOMAINRESULT_MEMBER_DOMAIN,
+        &DOMAINRESULT_MEMBER_STATUS,
+        &DOMAINRESULT_MEMBER_STATUS_REASON_CODE,
+        &DOMAINRESULT_MEMBER_STATUS_REASON,
+        &DOMAINRESULT_MEMBER_SERVE_ON,
+    ],
 );
 impl crate::types::DomainResult {
     /// The schema for this shape.
@@ -46,6 +72,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::DomainResu
         }
         if let Some(ref val) = self.status {
             ser.write_string(&DOMAINRESULT_MEMBER_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.status_reason_code {
+            ser.write_string(&DOMAINRESULT_MEMBER_STATUS_REASON_CODE, val.as_str())?;
+        }
+        if let Some(ref val) = self.status_reason {
+            ser.write_string(&DOMAINRESULT_MEMBER_STATUS_REASON, val)?;
         }
         if let Some(ref val) = self.serve_on {
             ser.write_string(&DOMAINRESULT_MEMBER_SERVE_ON, val.as_str())?;
@@ -78,6 +110,20 @@ impl crate::types::builders::DomainResultBuilder {
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.status_reason_code = Some(crate::types::StatusReasonCode::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.status_reason = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

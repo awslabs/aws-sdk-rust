@@ -38,7 +38,7 @@ pub struct Check {
     pub target_arn: ::std::option::Option<::std::string::String>,
     /// <p>The policy types used to satisfy this check, plus the type of every policy with a statement that matched in it. <code>matchedPolicies</code> lists matching policies in the top-level <code>policies</code> list.</p>
     pub relevant_policy_types: ::std::option::Option<::std::vec::Vec<crate::types::PolicyType>>,
-    /// <p>Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level <code>policies</code> list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is <code>ALLOW</code>.</p>
+    /// <p>The policies with statements that matched for this check. For <code>GetRequestAuthorizationDetails</code>, each URI corresponds to an entry in the top-level <code>policies</code> list. For <code>TestRequestAuthorizationPolicies</code>, each URI identifies a replacement or captured policy used for the test. The check's result accounts for every evaluated policy, but this list includes only policies with matching statements. It can be empty even when the result is <code>ALLOW</code>.</p>
     pub matched_policies: ::std::option::Option<::std::vec::Vec<crate::types::MatchedPolicy>>,
 }
 impl Check {
@@ -86,7 +86,7 @@ impl Check {
     pub fn relevant_policy_types(&self) -> &[crate::types::PolicyType] {
         self.relevant_policy_types.as_deref().unwrap_or_default()
     }
-    /// <p>Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level <code>policies</code> list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is <code>ALLOW</code>.</p>
+    /// <p>The policies with statements that matched for this check. For <code>GetRequestAuthorizationDetails</code>, each URI corresponds to an entry in the top-level <code>policies</code> list. For <code>TestRequestAuthorizationPolicies</code>, each URI identifies a replacement or captured policy used for the test. The check's result accounts for every evaluated policy, but this list includes only policies with matching statements. It can be empty even when the result is <code>ALLOW</code>.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.matched_policies.is_none()`.
     pub fn matched_policies(&self) -> &[crate::types::MatchedPolicy] {
@@ -257,19 +257,19 @@ impl CheckBuilder {
     ///
     /// To override the contents of this collection use [`set_matched_policies`](Self::set_matched_policies).
     ///
-    /// <p>Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level <code>policies</code> list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is <code>ALLOW</code>.</p>
+    /// <p>The policies with statements that matched for this check. For <code>GetRequestAuthorizationDetails</code>, each URI corresponds to an entry in the top-level <code>policies</code> list. For <code>TestRequestAuthorizationPolicies</code>, each URI identifies a replacement or captured policy used for the test. The check's result accounts for every evaluated policy, but this list includes only policies with matching statements. It can be empty even when the result is <code>ALLOW</code>.</p>
     pub fn matched_policies(mut self, input: crate::types::MatchedPolicy) -> Self {
         let mut v = self.matched_policies.unwrap_or_default();
         v.push(input);
         self.matched_policies = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level <code>policies</code> list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is <code>ALLOW</code>.</p>
+    /// <p>The policies with statements that matched for this check. For <code>GetRequestAuthorizationDetails</code>, each URI corresponds to an entry in the top-level <code>policies</code> list. For <code>TestRequestAuthorizationPolicies</code>, each URI identifies a replacement or captured policy used for the test. The check's result accounts for every evaluated policy, but this list includes only policies with matching statements. It can be empty even when the result is <code>ALLOW</code>.</p>
     pub fn set_matched_policies(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::MatchedPolicy>>) -> Self {
         self.matched_policies = input;
         self
     }
-    /// <p>Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level <code>policies</code> list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is <code>ALLOW</code>.</p>
+    /// <p>The policies with statements that matched for this check. For <code>GetRequestAuthorizationDetails</code>, each URI corresponds to an entry in the top-level <code>policies</code> list. For <code>TestRequestAuthorizationPolicies</code>, each URI identifies a replacement or captured policy used for the test. The check's result accounts for every evaluated policy, but this list includes only policies with matching statements. It can be empty even when the result is <code>ALLOW</code>.</p>
     pub fn get_matched_policies(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MatchedPolicy>> {
         &self.matched_policies
     }

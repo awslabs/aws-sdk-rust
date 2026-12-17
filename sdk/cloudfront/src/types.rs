@@ -455,6 +455,8 @@ pub use crate::types::_parameter_definition::ParameterDefinition;
 
 pub use crate::types::_domain_status::DomainStatus;
 
+pub use crate::types::_status_reason_code::StatusReasonCode;
+
 pub use crate::types::_encryption_entity::EncryptionEntity;
 
 pub use crate::types::_frame_options_list::FrameOptionsList;
@@ -972,6 +974,8 @@ mod _ssl_support_method;
 mod _staging_distribution_dns_names;
 
 mod _status_codes;
+
+mod _status_reason_code;
 
 mod _streaming_distribution;
 

@@ -22,7 +22,7 @@ impl crate::operation::create_cluster::builders::CreateClusterInputBuilder {
 }
 /// Fluent builder constructing a request to `CreateCluster`.
 ///
-/// <p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p><note>
+/// <p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the <i>multiRegionProperties</i> parameter to create a cluster that is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region.</p><note>
 /// <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p>
 /// </note>
 /// <p><b>Required permissions</b></p>
@@ -239,17 +239,17 @@ impl CreateClusterFluentBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub fn multi_region_properties(mut self, input: crate::types::MultiRegionProperties) -> Self {
         self.inner = self.inner.multi_region_properties(input);
         self
     }
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub fn set_multi_region_properties(mut self, input: ::std::option::Option<crate::types::MultiRegionProperties>) -> Self {
         self.inner = self.inner.set_multi_region_properties(input);
         self
     }
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub fn get_multi_region_properties(&self) -> &::std::option::Option<crate::types::MultiRegionProperties> {
         self.inner.get_multi_region_properties()
     }

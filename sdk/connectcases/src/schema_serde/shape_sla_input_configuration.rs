@@ -30,6 +30,16 @@ static SLAINPUTCONFIGURATION_MEMBER_FIELD_ID: ::aws_smithy_schema::Schema<'stati
     "fieldId",
     2,
 );
+static SLAINPUTCONFIGURATION_MEMBER_FIELD_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases#SlaInputConfiguration$fieldName",
+        "com.amazonaws.connectcases",
+        "SlaInputConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "fieldName",
+    3,
+);
 static SLAINPUTCONFIGURATION_MEMBER_TARGET_FIELD_VALUES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases#SlaFieldValueUnionList$member",
@@ -48,7 +58,7 @@ static SLAINPUTCONFIGURATION_MEMBER_TARGET_FIELD_VALUES: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::List,
     "targetFieldValues",
-    3,
+    4,
 )
 .with_list_member(&SLAINPUTCONFIGURATION_MEMBER_TARGET_FIELD_VALUES_MEMBER);
 static SLAINPUTCONFIGURATION_MEMBER_TARGET_SLA_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -59,7 +69,7 @@ static SLAINPUTCONFIGURATION_MEMBER_TARGET_SLA_MINUTES: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "targetSlaMinutes",
-    4,
+    5,
 );
 static SLAINPUTCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -72,6 +82,7 @@ static SLAINPUTCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &SLAINPUTCONFIGURATION_MEMBER_NAME,
         &SLAINPUTCONFIGURATION_MEMBER_TYPE,
         &SLAINPUTCONFIGURATION_MEMBER_FIELD_ID,
+        &SLAINPUTCONFIGURATION_MEMBER_FIELD_NAME,
         &SLAINPUTCONFIGURATION_MEMBER_TARGET_FIELD_VALUES,
         &SLAINPUTCONFIGURATION_MEMBER_TARGET_SLA_MINUTES,
     ],
@@ -100,6 +111,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::SlaInputCo
         }
         if let Some(ref val) = self.field_id {
             ser.write_string(&SLAINPUTCONFIGURATION_MEMBER_FIELD_ID, val)?;
+        }
+        if let Some(ref val) = self.field_name {
+            ser.write_string(&SLAINPUTCONFIGURATION_MEMBER_FIELD_NAME, val)?;
         }
         if let Some(ref val) = self.target_field_values {
             ser.write_list(
@@ -150,6 +164,13 @@ impl crate::types::builders::SlaInputConfigurationBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.field_name = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.target_field_values = Some({
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
@@ -160,7 +181,7 @@ impl crate::types::builders::SlaInputConfigurationBuilder {
                         });
                     }
                 }
-                Some(4) => {
+                Some(5) => {
                     self.target_sla_minutes = Some(deser.read_long(member)?);
                 }
                 _ => {}

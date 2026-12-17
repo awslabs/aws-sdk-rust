@@ -10,7 +10,9 @@ pub struct SlaInputConfiguration {
     pub r#type: crate::types::SlaType,
     /// <p>Unique identifier of the case field that the SLA tracks. The field must be a single-select field, such as the system <code>status</code> field or a custom single-select field.</p>
     pub field_id: ::std::option::Option<::std::string::String>,
-    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value.</p>
+    /// <p>The name of the field that the SLA tracks. You can provide <code>fieldName</code> instead of <code>fieldId</code>, but not both.</p>
+    pub field_name: ::std::option::Option<::std::string::String>,
+    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.</p>
     pub target_field_values: ::std::option::Option<::std::vec::Vec<crate::types::FieldValueUnion>>,
     /// <p>Target duration in minutes within which an SLA should be completed.</p>
     pub target_sla_minutes: i64,
@@ -29,7 +31,11 @@ impl SlaInputConfiguration {
     pub fn field_id(&self) -> ::std::option::Option<&str> {
         self.field_id.as_deref()
     }
-    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value.</p>
+    /// <p>The name of the field that the SLA tracks. You can provide <code>fieldName</code> instead of <code>fieldId</code>, but not both.</p>
+    pub fn field_name(&self) -> ::std::option::Option<&str> {
+        self.field_name.as_deref()
+    }
+    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.target_field_values.is_none()`.
     pub fn target_field_values(&self) -> &[crate::types::FieldValueUnion] {
@@ -46,6 +52,7 @@ impl ::std::fmt::Debug for SlaInputConfiguration {
         formatter.field("name", &"*** Sensitive Data Redacted ***");
         formatter.field("r#type", &self.r#type);
         formatter.field("field_id", &self.field_id);
+        formatter.field("field_name", &self.field_name);
         formatter.field("target_field_values", &self.target_field_values);
         formatter.field("target_sla_minutes", &self.target_sla_minutes);
         formatter.finish()
@@ -65,6 +72,7 @@ pub struct SlaInputConfigurationBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) r#type: ::std::option::Option<crate::types::SlaType>,
     pub(crate) field_id: ::std::option::Option<::std::string::String>,
+    pub(crate) field_name: ::std::option::Option<::std::string::String>,
     pub(crate) target_field_values: ::std::option::Option<::std::vec::Vec<crate::types::FieldValueUnion>>,
     pub(crate) target_sla_minutes: ::std::option::Option<i64>,
 }
@@ -113,23 +121,37 @@ impl SlaInputConfigurationBuilder {
     pub fn get_field_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.field_id
     }
+    /// <p>The name of the field that the SLA tracks. You can provide <code>fieldName</code> instead of <code>fieldId</code>, but not both.</p>
+    pub fn field_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.field_name = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The name of the field that the SLA tracks. You can provide <code>fieldName</code> instead of <code>fieldId</code>, but not both.</p>
+    pub fn set_field_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.field_name = input;
+        self
+    }
+    /// <p>The name of the field that the SLA tracks. You can provide <code>fieldName</code> instead of <code>fieldId</code>, but not both.</p>
+    pub fn get_field_name(&self) -> &::std::option::Option<::std::string::String> {
+        &self.field_name
+    }
     /// Appends an item to `target_field_values`.
     ///
     /// To override the contents of this collection use [`set_target_field_values`](Self::set_target_field_values).
     ///
-    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value.</p>
+    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.</p>
     pub fn target_field_values(mut self, input: crate::types::FieldValueUnion) -> Self {
         let mut v = self.target_field_values.unwrap_or_default();
         v.push(input);
         self.target_field_values = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value.</p>
+    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.</p>
     pub fn set_target_field_values(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::FieldValueUnion>>) -> Self {
         self.target_field_values = input;
         self
     }
-    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value.</p>
+    /// <p>Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.</p>
     pub fn get_target_field_values(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::FieldValueUnion>> {
         &self.target_field_values
     }
@@ -168,6 +190,7 @@ impl SlaInputConfigurationBuilder {
                 )
             })?,
             field_id: self.field_id,
+            field_name: self.field_name,
             target_field_values: self.target_field_values,
             target_sla_minutes: self.target_sla_minutes.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
@@ -184,6 +207,7 @@ impl ::std::fmt::Debug for SlaInputConfigurationBuilder {
         formatter.field("name", &"*** Sensitive Data Redacted ***");
         formatter.field("r#type", &self.r#type);
         formatter.field("field_id", &self.field_id);
+        formatter.field("field_name", &self.field_name);
         formatter.field("target_field_values", &self.target_field_values);
         formatter.field("target_sla_minutes", &self.target_sla_minutes);
         formatter.finish()

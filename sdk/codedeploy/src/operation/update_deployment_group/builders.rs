@@ -433,6 +433,20 @@ impl UpdateDeploymentGroupFluentBuilder {
     pub fn get_ec2_deployment_options(&self) -> &::std::option::Option<crate::types::Ec2DeploymentOptions> {
         self.inner.get_ec2_deployment_options()
     }
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub fn deployment_queue(mut self, input: crate::types::DeploymentQueue) -> Self {
+        self.inner = self.inner.deployment_queue(input);
+        self
+    }
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub fn set_deployment_queue(mut self, input: ::std::option::Option<crate::types::DeploymentQueue>) -> Self {
+        self.inner = self.inner.set_deployment_queue(input);
+        self
+    }
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub fn get_deployment_queue(&self) -> &::std::option::Option<crate::types::DeploymentQueue> {
+        self.inner.get_deployment_queue()
+    }
     /// <p>This parameter only applies if you are using CodeDeploy with Amazon EC2 Auto Scaling. For more information, see <a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html">Integrating CodeDeploy with Amazon EC2 Auto Scaling</a> in the <i>CodeDeploy User Guide</i>.</p>
     /// <p>Set <code>terminationHookEnabled</code> to <code>true</code> to have CodeDeploy install a termination hook into your Auto Scaling group when you update a deployment group. When this hook is installed, CodeDeploy will perform termination deployments.</p>
     /// <p>For information about termination deployments, see <a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html#integrations-aws-auto-scaling-behaviors-hook-enable">Enabling termination deployments during Auto Scaling scale-in events</a> in the <i>CodeDeploy User Guide</i>.</p>

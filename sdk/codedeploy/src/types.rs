@@ -17,6 +17,8 @@ pub use crate::types::_alarm_configuration::AlarmConfiguration;
 
 pub use crate::types::_ec2_deployment_options::Ec2DeploymentOptions;
 
+pub use crate::types::_deployment_priority::DeploymentPriority;
+
 pub use crate::types::_minimum_healthy_hosts::MinimumHealthyHosts;
 
 pub use crate::types::_traffic_routing_config::TrafficRoutingConfig;
@@ -34,6 +36,8 @@ pub use crate::types::_load_balancer_info::LoadBalancerInfo;
 pub use crate::types::_ec2_tag_set::Ec2TagSet;
 
 pub use crate::types::_on_premises_tag_set::OnPremisesTagSet;
+
+pub use crate::types::_deployment_queue::DeploymentQueue;
 
 pub use crate::types::_application_info::ApplicationInfo;
 
@@ -107,6 +111,8 @@ pub use crate::types::_green_fleet_provisioning_option::GreenFleetProvisioningOp
 
 pub use crate::types::_ecs_service::EcsService;
 
+pub use crate::types::_deployment_queue_status::DeploymentQueueStatus;
+
 pub use crate::types::_auto_scaling_group::AutoScalingGroup;
 
 pub use crate::types::_deployment_status::DeploymentStatus;
@@ -120,6 +126,8 @@ pub use crate::types::_deployment_creator::DeploymentCreator;
 pub use crate::types::_rollback_info::RollbackInfo;
 
 pub use crate::types::_related_deployments::RelatedDeployments;
+
+pub use crate::types::_deployment_wait_info::DeploymentWaitInfo;
 
 pub use crate::types::_last_deployment_info::LastDeploymentInfo;
 
@@ -166,6 +174,8 @@ pub use crate::types::_target_group_info::TargetGroupInfo;
 pub use crate::types::_target_group_pair_info::TargetGroupPairInfo;
 
 pub use crate::types::_error_code::ErrorCode;
+
+pub use crate::types::_deployment_wait_reason::DeploymentWaitReason;
 
 pub use crate::types::_lifecycle_event::LifecycleEvent;
 
@@ -227,6 +237,12 @@ mod _deployment_option;
 
 mod _deployment_overview;
 
+mod _deployment_priority;
+
+mod _deployment_queue;
+
+mod _deployment_queue_status;
+
 mod _deployment_ready_action;
 
 mod _deployment_ready_option;
@@ -240,6 +256,10 @@ mod _deployment_target;
 mod _deployment_target_type;
 
 mod _deployment_type;
+
+mod _deployment_wait_info;
+
+mod _deployment_wait_reason;
 
 mod _deployment_wait_type;
 

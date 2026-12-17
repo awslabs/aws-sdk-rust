@@ -37,6 +37,8 @@ impl crate::operation::get_compute_access::builders::GetComputeAccessInputBuilde
 /// <ul>
 /// <li>
 /// <p>With a managed EC2 fleet (where compute type is <code>EC2</code>), use these credentials with Amazon EC2 Systems Manager (SSM) to start a session with the compute. For more details, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli"> Starting a session (CLI)</a> in the <i>Amazon EC2 Systems Manager User Guide</i>.</p></li>
+/// <li>
+/// <p>With a managed container fleet, use these credentials and the target value with SSM to connect to the fleet instance with the container group. When connected to the instance, use Docker commands to interact with the container using the container name and runtime ID.</p></li>
 /// </ul>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetComputeAccessFluentBuilder {

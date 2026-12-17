@@ -56,7 +56,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-codedeploy = "1.132.0"
+//! aws-sdk-codedeploy = "1.133.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -242,6 +242,8 @@ mod lens;
 ///
 /// Note: to use waiters, import the [`Waiters`](crate::client::Waiters) trait, which adds methods prefixed with `wait_until` to the client.
 pub mod waiters;
+
+mod serde_util;
 
 #[doc(inline)]
 pub use client::Client;

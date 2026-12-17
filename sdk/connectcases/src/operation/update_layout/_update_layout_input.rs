@@ -11,6 +11,8 @@ pub struct UpdateLayoutInput {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>Information about which fields will be present in the layout, the order of the fields.</p>
     pub content: ::std::option::Option<crate::types::LayoutContent>,
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateLayoutInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -29,6 +31,10 @@ impl UpdateLayoutInput {
     pub fn content(&self) -> ::std::option::Option<&crate::types::LayoutContent> {
         self.content.as_ref()
     }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
+    }
 }
 impl UpdateLayoutInput {
     /// Creates a new builder-style object to manufacture [`UpdateLayoutInput`](crate::operation::update_layout::UpdateLayoutInput).
@@ -45,6 +51,7 @@ pub struct UpdateLayoutInputBuilder {
     pub(crate) layout_id: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) content: ::std::option::Option<crate::types::LayoutContent>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateLayoutInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -105,6 +112,20 @@ impl UpdateLayoutInputBuilder {
     pub fn get_content(&self) -> &::std::option::Option<crate::types::LayoutContent> {
         &self.content
     }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`UpdateLayoutInput`](crate::operation::update_layout::UpdateLayoutInput).
     pub fn build(
         self,
@@ -114,6 +135,7 @@ impl UpdateLayoutInputBuilder {
             layout_id: self.layout_id,
             name: self.name,
             content: self.content,
+            identifier_type: self.identifier_type,
         })
     }
 }

@@ -99,8 +99,12 @@ pub fn ser_update_deployment_group_input_input(
         encoder.str("ec2DeploymentOptions");
         crate::protocol_serde::shape_ec2_deployment_options::ser_ec2_deployment_options(encoder, var_24)?;
     }
-    if let Some(var_25) = &input.termination_hook_enabled {
-        encoder.str("terminationHookEnabled").boolean(*var_25);
+    if let Some(var_25) = &input.deployment_queue {
+        encoder.str("deploymentQueue");
+        crate::protocol_serde::shape_deployment_queue::ser_deployment_queue(encoder, var_25)?;
+    }
+    if let Some(var_26) = &input.termination_hook_enabled {
+        encoder.str("terminationHookEnabled").boolean(*var_26);
     }
     encoder.end();
     Ok(())

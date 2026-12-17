@@ -7,6 +7,8 @@ pub struct DeleteFieldInput {
     pub domain_id: ::std::option::Option<::std::string::String>,
     /// <p>Unique identifier of the field.</p>
     pub field_id: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteFieldInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -16,6 +18,10 @@ impl DeleteFieldInput {
     /// <p>Unique identifier of the field.</p>
     pub fn field_id(&self) -> ::std::option::Option<&str> {
         self.field_id.as_deref()
+    }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
     }
 }
 impl DeleteFieldInput {
@@ -31,6 +37,7 @@ impl DeleteFieldInput {
 pub struct DeleteFieldInputBuilder {
     pub(crate) domain_id: ::std::option::Option<::std::string::String>,
     pub(crate) field_id: ::std::option::Option<::std::string::String>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteFieldInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -63,11 +70,26 @@ impl DeleteFieldInputBuilder {
     pub fn get_field_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.field_id
     }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`DeleteFieldInput`](crate::operation::delete_field::DeleteFieldInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::delete_field::DeleteFieldInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::delete_field::DeleteFieldInput {
             domain_id: self.domain_id,
             field_id: self.field_id,
+            identifier_type: self.identifier_type,
         })
     }
 }

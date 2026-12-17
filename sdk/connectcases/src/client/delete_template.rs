@@ -5,6 +5,7 @@ impl super::Client {
     /// - The fluent builder is configurable:
     ///   - [`domain_id(impl Into<String>)`](crate::operation::delete_template::builders::DeleteTemplateFluentBuilder::domain_id) / [`set_domain_id(Option<String>)`](crate::operation::delete_template::builders::DeleteTemplateFluentBuilder::set_domain_id):<br>required: **true**<br><p>The unique identifier of the Cases domain.</p><br>
     ///   - [`template_id(impl Into<String>)`](crate::operation::delete_template::builders::DeleteTemplateFluentBuilder::template_id) / [`set_template_id(Option<String>)`](crate::operation::delete_template::builders::DeleteTemplateFluentBuilder::set_template_id):<br>required: **true**<br><p>A unique identifier of a template.</p><br>
+    ///   - [`identifier_type(IdentifierType)`](crate::operation::delete_template::builders::DeleteTemplateFluentBuilder::identifier_type) / [`set_identifier_type(Option<IdentifierType>)`](crate::operation::delete_template::builders::DeleteTemplateFluentBuilder::set_identifier_type):<br>required: **false**<br><p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p><br>
     /// - On success, responds with [`DeleteTemplateOutput`](crate::operation::delete_template::DeleteTemplateOutput)
     /// - On failure, responds with [`SdkError<DeleteTemplateError>`](crate::operation::delete_template::DeleteTemplateError)
     pub fn delete_template(&self) -> crate::operation::delete_template::builders::DeleteTemplateFluentBuilder {

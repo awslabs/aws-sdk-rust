@@ -9,6 +9,16 @@ static LAYOUTCONFIGURATION_MEMBER_DEFAULT_LAYOUT: ::aws_smithy_schema::Schema<'s
     "defaultLayout",
     0,
 );
+static LAYOUTCONFIGURATION_MEMBER_DEFAULT_LAYOUT_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases#LayoutConfiguration$defaultLayoutName",
+        "com.amazonaws.connectcases",
+        "LayoutConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "defaultLayoutName",
+    1,
+);
 static LAYOUTCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases#LayoutConfiguration",
@@ -16,7 +26,10 @@ static LAYOUTCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         "LayoutConfiguration",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&LAYOUTCONFIGURATION_MEMBER_DEFAULT_LAYOUT],
+    &[
+        &LAYOUTCONFIGURATION_MEMBER_DEFAULT_LAYOUT,
+        &LAYOUTCONFIGURATION_MEMBER_DEFAULT_LAYOUT_NAME,
+    ],
 );
 impl crate::types::LayoutConfiguration {
     /// The schema for this shape.
@@ -34,6 +47,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::LayoutConf
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.default_layout {
             ser.write_string(&LAYOUTCONFIGURATION_MEMBER_DEFAULT_LAYOUT, val)?;
+        }
+        if let Some(ref val) = self.default_layout_name {
+            ser.write_string(&LAYOUTCONFIGURATION_MEMBER_DEFAULT_LAYOUT_NAME, val)?;
         }
         Ok(())
     }
@@ -57,6 +73,13 @@ impl crate::types::builders::LayoutConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.default_layout = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.default_layout_name = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

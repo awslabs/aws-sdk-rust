@@ -52,6 +52,17 @@ static GETCASEINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::
     "nextToken",
     3,
 );
+static GETCASEINPUT_MEMBER_IDENTIFIER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#GetCaseInput$identifierType",
+        "com.amazonaws.connectcases.synthetic",
+        "GetCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "identifierType",
+    4,
+)
+.with_http_query("identifierType");
 static GETCASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases.synthetic#GetCaseInput",
@@ -64,6 +75,7 @@ static GETCASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &GETCASEINPUT_MEMBER_DOMAIN_ID,
         &GETCASEINPUT_MEMBER_FIELDS,
         &GETCASEINPUT_MEMBER_NEXT_TOKEN,
+        &GETCASEINPUT_MEMBER_IDENTIFIER_TYPE,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -106,6 +118,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_ca
         }
         if let Some(ref val) = self.next_token {
             ser.write_string(&GETCASEINPUT_MEMBER_NEXT_TOKEN, val)?;
+        }
+        if let Some(ref val) = self.identifier_type {
+            ser.write_string(&GETCASEINPUT_MEMBER_IDENTIFIER_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -159,6 +174,13 @@ impl crate::operation::get_case::builders::GetCaseInputBuilder {
                         self.next_token = Some(deser.read_string(member)?);
                     }
                 }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.identifier_type = Some(crate::types::IdentifierType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
                 _ => {}
             }
             Ok(())
@@ -175,7 +197,6 @@ impl crate::operation::get_case::GetCaseInput {
         builder.deserialize_members(deserializer)?;
         builder.case_id = builder.case_id.or(Some(String::new()));
         builder.domain_id = builder.domain_id.or(Some(String::new()));
-        builder.fields = builder.fields.or(Some(Vec::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }
 }

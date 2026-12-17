@@ -29,7 +29,7 @@ impl crate::operation::update_related_item::builders::UpdateRelatedItemInputBuil
 /// <li>
 /// <p><b>Custom</b> - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p></li>
 /// <li>
-/// <p><b>Sla</b> - Update the target duration (<code>targetSlaMinutes</code>) of an SLA. The new deadline is counted from when the SLA was created. The SLA status is recalculated against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.</p></li>
+/// <p><b>Sla</b> - Update the target duration (<code>targetSlaMinutes</code>) of an SLA. The new deadline counts from the SLA's creation time, not from when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.</p></li>
 /// </ul>
 /// <p><b>Important things to know</b></p>
 /// <ul>
@@ -198,5 +198,19 @@ impl UpdateRelatedItemFluentBuilder {
     /// <p>Represents the user who performed the update of the related item.</p>
     pub fn get_performed_by(&self) -> &::std::option::Option<crate::types::UserUnion> {
         self.inner.get_performed_by()
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.inner = self.inner.identifier_type(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.inner = self.inner.set_identifier_type(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        self.inner.get_identifier_type()
     }
 }

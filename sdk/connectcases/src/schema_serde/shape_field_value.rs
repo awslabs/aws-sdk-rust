@@ -11,10 +11,16 @@ static FIELDVALUE_MEMBER_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     "value",
     1,
 );
+static FIELDVALUE_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connectcases#FieldValue$name", "com.amazonaws.connectcases", "FieldValue"),
+    ::aws_smithy_schema::ShapeType::String,
+    "name",
+    2,
+);
 static FIELDVALUE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connectcases#FieldValue", "com.amazonaws.connectcases", "FieldValue"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&FIELDVALUE_MEMBER_ID, &FIELDVALUE_MEMBER_VALUE],
+    &[&FIELDVALUE_MEMBER_ID, &FIELDVALUE_MEMBER_VALUE, &FIELDVALUE_MEMBER_NAME],
 );
 impl crate::types::FieldValue {
     /// The schema for this shape.
@@ -36,6 +42,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::FieldValue
         }
         if let Some(ref val) = self.value {
             ser.write_struct(&FIELDVALUE_MEMBER_VALUE, val)?;
+        }
+        if let Some(ref val) = self.name {
+            ser.write_string(&FIELDVALUE_MEMBER_NAME, val)?;
         }
         Ok(())
     }
@@ -64,6 +73,13 @@ impl crate::types::builders::FieldValueBuilder {
                         self.value = Some(crate::types::FieldValueUnion::deserialize(deser)?);
                     }
                 }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.name = Some(deser.read_string(member)?);
+                    }
+                }
                 _ => {}
             }
             Ok(())
@@ -78,7 +94,6 @@ impl crate::types::FieldValue {
     ) -> ::std::result::Result<Self, ::aws_smithy_schema::serde::SerdeError> {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
-        builder.id = builder.id.or(Some(String::new()));
-        builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
+        Ok(builder.build())
     }
 }

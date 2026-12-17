@@ -4,13 +4,19 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct LayoutConfiguration {
-    /// <p>Unique identifier of a layout.</p>
+    /// <p>Unique identifier of a layout. In a request, provide <code>defaultLayout</code> or <code>defaultLayoutName</code>, not both.</p>
     pub default_layout: ::std::option::Option<::std::string::String>,
+    /// <p>The name of the default layout. In a request, you can provide <code>defaultLayoutName</code> instead of <code>defaultLayout</code>.</p>
+    pub default_layout_name: ::std::option::Option<::std::string::String>,
 }
 impl LayoutConfiguration {
-    /// <p>Unique identifier of a layout.</p>
+    /// <p>Unique identifier of a layout. In a request, provide <code>defaultLayout</code> or <code>defaultLayoutName</code>, not both.</p>
     pub fn default_layout(&self) -> ::std::option::Option<&str> {
         self.default_layout.as_deref()
+    }
+    /// <p>The name of the default layout. In a request, you can provide <code>defaultLayoutName</code> instead of <code>defaultLayout</code>.</p>
+    pub fn default_layout_name(&self) -> ::std::option::Option<&str> {
+        self.default_layout_name.as_deref()
     }
 }
 impl LayoutConfiguration {
@@ -25,26 +31,42 @@ impl LayoutConfiguration {
 #[non_exhaustive]
 pub struct LayoutConfigurationBuilder {
     pub(crate) default_layout: ::std::option::Option<::std::string::String>,
+    pub(crate) default_layout_name: ::std::option::Option<::std::string::String>,
 }
 impl LayoutConfigurationBuilder {
-    /// <p>Unique identifier of a layout.</p>
+    /// <p>Unique identifier of a layout. In a request, provide <code>defaultLayout</code> or <code>defaultLayoutName</code>, not both.</p>
     pub fn default_layout(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.default_layout = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Unique identifier of a layout.</p>
+    /// <p>Unique identifier of a layout. In a request, provide <code>defaultLayout</code> or <code>defaultLayoutName</code>, not both.</p>
     pub fn set_default_layout(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.default_layout = input;
         self
     }
-    /// <p>Unique identifier of a layout.</p>
+    /// <p>Unique identifier of a layout. In a request, provide <code>defaultLayout</code> or <code>defaultLayoutName</code>, not both.</p>
     pub fn get_default_layout(&self) -> &::std::option::Option<::std::string::String> {
         &self.default_layout
+    }
+    /// <p>The name of the default layout. In a request, you can provide <code>defaultLayoutName</code> instead of <code>defaultLayout</code>.</p>
+    pub fn default_layout_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.default_layout_name = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The name of the default layout. In a request, you can provide <code>defaultLayoutName</code> instead of <code>defaultLayout</code>.</p>
+    pub fn set_default_layout_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.default_layout_name = input;
+        self
+    }
+    /// <p>The name of the default layout. In a request, you can provide <code>defaultLayoutName</code> instead of <code>defaultLayout</code>.</p>
+    pub fn get_default_layout_name(&self) -> &::std::option::Option<::std::string::String> {
+        &self.default_layout_name
     }
     /// Consumes the builder and constructs a [`LayoutConfiguration`](crate::types::LayoutConfiguration).
     pub fn build(self) -> crate::types::LayoutConfiguration {
         crate::types::LayoutConfiguration {
             default_layout: self.default_layout,
+            default_layout_name: self.default_layout_name,
         }
     }
 }

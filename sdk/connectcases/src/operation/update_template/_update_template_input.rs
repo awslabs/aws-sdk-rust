@@ -22,6 +22,8 @@ pub struct UpdateTemplateInput {
     pub rules: ::std::option::Option<::std::vec::Vec<crate::types::TemplateRule>>,
     /// <p>Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.</p>
     pub tag_propagation_configurations: ::std::option::Option<::std::vec::Vec<crate::types::TagPropagationConfiguration>>,
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateTemplateInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -67,6 +69,10 @@ impl UpdateTemplateInput {
     pub fn tag_propagation_configurations(&self) -> &[crate::types::TagPropagationConfiguration] {
         self.tag_propagation_configurations.as_deref().unwrap_or_default()
     }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
+    }
 }
 impl UpdateTemplateInput {
     /// Creates a new builder-style object to manufacture [`UpdateTemplateInput`](crate::operation::update_template::UpdateTemplateInput).
@@ -88,6 +94,7 @@ pub struct UpdateTemplateInputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::TemplateStatus>,
     pub(crate) rules: ::std::option::Option<::std::vec::Vec<crate::types::TemplateRule>>,
     pub(crate) tag_propagation_configurations: ::std::option::Option<::std::vec::Vec<crate::types::TagPropagationConfiguration>>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateTemplateInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -242,6 +249,20 @@ impl UpdateTemplateInputBuilder {
     pub fn get_tag_propagation_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagPropagationConfiguration>> {
         &self.tag_propagation_configurations
     }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`UpdateTemplateInput`](crate::operation::update_template::UpdateTemplateInput).
     pub fn build(
         self,
@@ -256,6 +277,7 @@ impl UpdateTemplateInputBuilder {
             status: self.status,
             rules: self.rules,
             tag_propagation_configurations: self.tag_propagation_configurations,
+            identifier_type: self.identifier_type,
         })
     }
 }

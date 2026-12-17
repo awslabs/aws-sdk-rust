@@ -58,3 +58,15 @@ pub(crate) fn get_request_authorization_policy_output_output_correct_errors(
     }
     builder
 }
+
+pub(crate) fn test_request_authorization_policies_output_output_correct_errors(
+    mut builder: crate::operation::test_request_authorization_policies::builders::TestRequestAuthorizationPoliciesOutputBuilder,
+) -> crate::operation::test_request_authorization_policies::builders::TestRequestAuthorizationPoliciesOutputBuilder {
+    if builder.request_context.is_none() {
+        builder.request_context = Some(Default::default())
+    }
+    if builder.evaluations.is_none() {
+        builder.evaluations = Some(Default::default())
+    }
+    builder
+}

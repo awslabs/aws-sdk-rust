@@ -16,7 +16,7 @@ pub struct GetClusterOutput {
     pub deletion_protection_enabled: bool,
     /// <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
     pub deletion_time: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
     /// <p>Map of tags.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -63,7 +63,7 @@ impl GetClusterOutput {
     pub fn deletion_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.deletion_time.as_ref()
     }
-    /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn multi_region_properties(&self) -> ::std::option::Option<&crate::types::MultiRegionProperties> {
         self.multi_region_properties.as_ref()
     }
@@ -225,17 +225,17 @@ impl GetClusterOutputBuilder {
     pub fn get_deletion_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.deletion_time
     }
-    /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn multi_region_properties(mut self, input: crate::types::MultiRegionProperties) -> Self {
         self.multi_region_properties = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn set_multi_region_properties(mut self, input: ::std::option::Option<crate::types::MultiRegionProperties>) -> Self {
         self.multi_region_properties = input;
         self
     }
-    /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn get_multi_region_properties(&self) -> &::std::option::Option<crate::types::MultiRegionProperties> {
         &self.multi_region_properties
     }

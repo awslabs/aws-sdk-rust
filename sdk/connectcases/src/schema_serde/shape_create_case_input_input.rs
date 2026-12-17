@@ -88,6 +88,47 @@ static CREATECASEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws
     5,
 )
 .with_map_members(&CREATECASEINPUT_MEMBER_TAGS_KEY, &CREATECASEINPUT_MEMBER_TAGS_VALUE);
+static CREATECASEINPUT_MEMBER_CUSTOMER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#CreateCaseInput$customerId",
+        "com.amazonaws.connectcases.synthetic",
+        "CreateCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "customerId",
+    6,
+);
+static CREATECASEINPUT_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#CreateCaseInput$title",
+        "com.amazonaws.connectcases.synthetic",
+        "CreateCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "title",
+    7,
+)
+.with_sensitive();
+static CREATECASEINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#CreateCaseInput$status",
+        "com.amazonaws.connectcases.synthetic",
+        "CreateCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "status",
+    8,
+);
+static CREATECASEINPUT_MEMBER_TEMPLATE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#CreateCaseInput$templateName",
+        "com.amazonaws.connectcases.synthetic",
+        "CreateCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "templateName",
+    9,
+);
 static CREATECASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases.synthetic#CreateCaseInput",
@@ -102,6 +143,10 @@ static CREATECASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smit
         &CREATECASEINPUT_MEMBER_CLIENT_TOKEN,
         &CREATECASEINPUT_MEMBER_PERFORMED_BY,
         &CREATECASEINPUT_MEMBER_TAGS,
+        &CREATECASEINPUT_MEMBER_CUSTOMER_ID,
+        &CREATECASEINPUT_MEMBER_TITLE,
+        &CREATECASEINPUT_MEMBER_STATUS,
+        &CREATECASEINPUT_MEMBER_TEMPLATE_NAME,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/domains/{domainId}/cases", None))
@@ -155,6 +200,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.customer_id {
+            ser.write_string(&CREATECASEINPUT_MEMBER_CUSTOMER_ID, val)?;
+        }
+        if let Some(ref val) = self.title {
+            ser.write_string(&CREATECASEINPUT_MEMBER_TITLE, val)?;
+        }
+        if let Some(ref val) = self.status {
+            ser.write_string(&CREATECASEINPUT_MEMBER_STATUS, val)?;
+        }
+        if let Some(ref val) = self.template_name {
+            ser.write_string(&CREATECASEINPUT_MEMBER_TEMPLATE_NAME, val)?;
         }
         Ok(())
     }
@@ -222,6 +279,34 @@ impl crate::operation::create_case::builders::CreateCaseInputBuilder {
                         self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.customer_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.title = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.status = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.template_name = Some(deser.read_string(member)?);
+                    }
+                }
                 _ => {}
             }
             Ok(())
@@ -237,8 +322,6 @@ impl crate::operation::create_case::CreateCaseInput {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
         builder.domain_id = builder.domain_id.or(Some(String::new()));
-        builder.template_id = builder.template_id.or(Some(String::new()));
-        builder.fields = builder.fields.or(Some(Vec::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }
 }

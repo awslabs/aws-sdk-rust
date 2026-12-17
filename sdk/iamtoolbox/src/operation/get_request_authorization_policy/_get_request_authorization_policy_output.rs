@@ -4,14 +4,14 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct GetRequestAuthorizationPolicyOutput {
     /// <p>The policy document evaluated for the denied request, returned as a JSON object.</p>
-    /// <p>For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.</p>
+    /// <p>For some AWS services and policy types, this document might be an optimized version of the policy. Statements that apply to services that aren't involved in the authorization might be missing, and the <code>Action</code> element of the remaining statements might list only the actions required by the service to authorize your request. If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the <code>Sid</code> value <code>DummyImplicitDeny</code>. This statement allows nothing, and doesn't mean that your policy is empty. The optimization doesn't change the result of the evaluation.</p>
     pub policy_document: ::aws_smithy_types::Document,
     policy_document_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl GetRequestAuthorizationPolicyOutput {
     /// <p>The policy document evaluated for the denied request, returned as a JSON object.</p>
-    /// <p>For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.</p>
+    /// <p>For some AWS services and policy types, this document might be an optimized version of the policy. Statements that apply to services that aren't involved in the authorization might be missing, and the <code>Action</code> element of the remaining statements might list only the actions required by the service to authorize your request. If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the <code>Sid</code> value <code>DummyImplicitDeny</code>. This statement allows nothing, and doesn't mean that your policy is empty. The optimization doesn't change the result of the evaluation.</p>
     pub fn policy_document(&self) -> &::aws_smithy_types::Document {
         &self.policy_document
     }
@@ -62,20 +62,20 @@ pub struct GetRequestAuthorizationPolicyOutputBuilder {
 }
 impl GetRequestAuthorizationPolicyOutputBuilder {
     /// <p>The policy document evaluated for the denied request, returned as a JSON object.</p>
-    /// <p>For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.</p>
+    /// <p>For some AWS services and policy types, this document might be an optimized version of the policy. Statements that apply to services that aren't involved in the authorization might be missing, and the <code>Action</code> element of the remaining statements might list only the actions required by the service to authorize your request. If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the <code>Sid</code> value <code>DummyImplicitDeny</code>. This statement allows nothing, and doesn't mean that your policy is empty. The optimization doesn't change the result of the evaluation.</p>
     /// This field is required.
     pub fn policy_document(mut self, input: ::aws_smithy_types::Document) -> Self {
         self.policy_document = ::std::option::Option::Some(input);
         self
     }
     /// <p>The policy document evaluated for the denied request, returned as a JSON object.</p>
-    /// <p>For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.</p>
+    /// <p>For some AWS services and policy types, this document might be an optimized version of the policy. Statements that apply to services that aren't involved in the authorization might be missing, and the <code>Action</code> element of the remaining statements might list only the actions required by the service to authorize your request. If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the <code>Sid</code> value <code>DummyImplicitDeny</code>. This statement allows nothing, and doesn't mean that your policy is empty. The optimization doesn't change the result of the evaluation.</p>
     pub fn set_policy_document(mut self, input: ::std::option::Option<::aws_smithy_types::Document>) -> Self {
         self.policy_document = input;
         self
     }
     /// <p>The policy document evaluated for the denied request, returned as a JSON object.</p>
-    /// <p>For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.</p>
+    /// <p>For some AWS services and policy types, this document might be an optimized version of the policy. Statements that apply to services that aren't involved in the authorization might be missing, and the <code>Action</code> element of the remaining statements might list only the actions required by the service to authorize your request. If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the <code>Sid</code> value <code>DummyImplicitDeny</code>. This statement allows nothing, and doesn't mean that your policy is empty. The optimization doesn't change the result of the evaluation.</p>
     pub fn get_policy_document(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.policy_document
     }

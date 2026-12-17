@@ -26,10 +26,24 @@ static MULTIREGIONPROPERTIES_MEMBER_CLUSTERS: ::aws_smithy_schema::Schema<'stati
     1,
 )
 .with_list_member(&MULTIREGIONPROPERTIES_MEMBER_CLUSTERS_MEMBER);
+static MULTIREGIONPROPERTIES_MEMBER_MULTI_REGION_ENABLED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql#MultiRegionProperties$multiRegionEnabled",
+        "com.amazonaws.dsql",
+        "MultiRegionProperties",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "multiRegionEnabled",
+    2,
+);
 static MULTIREGIONPROPERTIES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.dsql#MultiRegionProperties", "com.amazonaws.dsql", "MultiRegionProperties"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&MULTIREGIONPROPERTIES_MEMBER_WITNESS_REGION, &MULTIREGIONPROPERTIES_MEMBER_CLUSTERS],
+    &[
+        &MULTIREGIONPROPERTIES_MEMBER_WITNESS_REGION,
+        &MULTIREGIONPROPERTIES_MEMBER_CLUSTERS,
+        &MULTIREGIONPROPERTIES_MEMBER_MULTI_REGION_ENABLED,
+    ],
 );
 impl crate::types::MultiRegionProperties {
     /// The schema for this shape.
@@ -58,6 +72,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MultiRegio
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.multi_region_enabled {
+            ser.write_boolean(&MULTIREGIONPROPERTIES_MEMBER_MULTI_REGION_ENABLED, *val)?;
         }
         Ok(())
     }
@@ -88,6 +105,13 @@ impl crate::types::builders::MultiRegionPropertiesBuilder {
                         deser.read_null()?;
                     } else {
                         self.clusters = Some(deser.read_string_list(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.multi_region_enabled = Some(deser.read_boolean(member)?);
                     }
                 }
                 _ => {}

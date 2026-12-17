@@ -6,7 +6,7 @@
 pub struct ReleaseManagementConfiguration {
     /// <p>The name for this release management environment.</p>
     pub name: ::std::string::String,
-    /// <p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>
+    /// <p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>
     pub network_access: ::std::option::Option<crate::types::NetworkAccessConfiguration>,
 }
 impl ReleaseManagementConfiguration {
@@ -15,7 +15,7 @@ impl ReleaseManagementConfiguration {
         use std::ops::Deref;
         self.name.deref()
     }
-    /// <p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>
+    /// <p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>
     pub fn network_access(&self) -> ::std::option::Option<&crate::types::NetworkAccessConfiguration> {
         self.network_access.as_ref()
     }
@@ -50,18 +50,18 @@ impl ReleaseManagementConfigurationBuilder {
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// <p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>
+    /// <p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>
     /// This field is required.
     pub fn network_access(mut self, input: crate::types::NetworkAccessConfiguration) -> Self {
         self.network_access = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>
+    /// <p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>
     pub fn set_network_access(mut self, input: ::std::option::Option<crate::types::NetworkAccessConfiguration>) -> Self {
         self.network_access = input;
         self
     }
-    /// <p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>
+    /// <p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>
     pub fn get_network_access(&self) -> &::std::option::Option<crate::types::NetworkAccessConfiguration> {
         &self.network_access
     }

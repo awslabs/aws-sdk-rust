@@ -7,6 +7,8 @@ pub struct GetTemplateInput {
     pub domain_id: ::std::option::Option<::std::string::String>,
     /// <p>A unique identifier of a template.</p>
     pub template_id: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl GetTemplateInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -16,6 +18,10 @@ impl GetTemplateInput {
     /// <p>A unique identifier of a template.</p>
     pub fn template_id(&self) -> ::std::option::Option<&str> {
         self.template_id.as_deref()
+    }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
     }
 }
 impl GetTemplateInput {
@@ -31,6 +37,7 @@ impl GetTemplateInput {
 pub struct GetTemplateInputBuilder {
     pub(crate) domain_id: ::std::option::Option<::std::string::String>,
     pub(crate) template_id: ::std::option::Option<::std::string::String>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl GetTemplateInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -63,11 +70,26 @@ impl GetTemplateInputBuilder {
     pub fn get_template_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.template_id
     }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`GetTemplateInput`](crate::operation::get_template::GetTemplateInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::get_template::GetTemplateInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::get_template::GetTemplateInput {
             domain_id: self.domain_id,
             template_id: self.template_id,
+            identifier_type: self.identifier_type,
         })
     }
 }

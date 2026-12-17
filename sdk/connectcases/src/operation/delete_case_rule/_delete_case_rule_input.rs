@@ -7,6 +7,8 @@ pub struct DeleteCaseRuleInput {
     pub domain_id: ::std::option::Option<::std::string::String>,
     /// <p>Unique identifier of a case rule.</p>
     pub case_rule_id: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteCaseRuleInput {
     /// <p>Unique identifier of a Cases domain.</p>
@@ -16,6 +18,10 @@ impl DeleteCaseRuleInput {
     /// <p>Unique identifier of a case rule.</p>
     pub fn case_rule_id(&self) -> ::std::option::Option<&str> {
         self.case_rule_id.as_deref()
+    }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
     }
 }
 impl DeleteCaseRuleInput {
@@ -31,6 +37,7 @@ impl DeleteCaseRuleInput {
 pub struct DeleteCaseRuleInputBuilder {
     pub(crate) domain_id: ::std::option::Option<::std::string::String>,
     pub(crate) case_rule_id: ::std::option::Option<::std::string::String>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteCaseRuleInputBuilder {
     /// <p>Unique identifier of a Cases domain.</p>
@@ -63,6 +70,20 @@ impl DeleteCaseRuleInputBuilder {
     pub fn get_case_rule_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.case_rule_id
     }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`DeleteCaseRuleInput`](crate::operation::delete_case_rule::DeleteCaseRuleInput).
     pub fn build(
         self,
@@ -70,6 +91,7 @@ impl DeleteCaseRuleInputBuilder {
         ::std::result::Result::Ok(crate::operation::delete_case_rule::DeleteCaseRuleInput {
             domain_id: self.domain_id,
             case_rule_id: self.case_rule_id,
+            identifier_type: self.identifier_type,
         })
     }
 }

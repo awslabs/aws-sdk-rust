@@ -18,7 +18,7 @@ pub struct TrustStore {
     pub last_modified_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The trust store's reason.</p>
     pub reason: ::std::option::Option<::std::string::String>,
-    /// <p>A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub use_client_certificate_ocsp_endpoint: ::std::option::Option<bool>,
 }
 impl TrustStore {
@@ -50,7 +50,7 @@ impl TrustStore {
     pub fn reason(&self) -> ::std::option::Option<&str> {
         self.reason.as_deref()
     }
-    /// <p>A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn use_client_certificate_ocsp_endpoint(&self) -> ::std::option::Option<bool> {
         self.use_client_certificate_ocsp_endpoint
     }
@@ -174,17 +174,17 @@ impl TrustStoreBuilder {
     pub fn get_reason(&self) -> &::std::option::Option<::std::string::String> {
         &self.reason
     }
-    /// <p>A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn use_client_certificate_ocsp_endpoint(mut self, input: bool) -> Self {
         self.use_client_certificate_ocsp_endpoint = ::std::option::Option::Some(input);
         self
     }
-    /// <p>A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn set_use_client_certificate_ocsp_endpoint(mut self, input: ::std::option::Option<bool>) -> Self {
         self.use_client_certificate_ocsp_endpoint = input;
         self
     }
-    /// <p>A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn get_use_client_certificate_ocsp_endpoint(&self) -> &::std::option::Option<bool> {
         &self.use_client_certificate_ocsp_endpoint
     }

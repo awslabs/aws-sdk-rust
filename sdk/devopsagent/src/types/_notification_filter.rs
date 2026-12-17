@@ -4,15 +4,15 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct NotificationFilter {
-    /// <p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
+    /// <p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
     pub priorities: ::std::option::Option<::std::vec::Vec<crate::types::NotificationFilterPriority>>,
     /// <p>The IDs of the associations, in the same agent space, whose investigations post to the integration. An investigation's source is the integration that started it. An investigation without a source always matches. Valid only on Slack and Microsoft Teams associations.</p>
     pub source_association_ids: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
-    /// <p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
+    /// <p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
     pub excluded_triage_outcomes: ::std::option::Option<::std::vec::Vec<crate::types::NotificationFilterTriageOutcome>>,
 }
 impl NotificationFilter {
-    /// <p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
+    /// <p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.priorities.is_none()`.
     pub fn priorities(&self) -> &[crate::types::NotificationFilterPriority] {
@@ -24,7 +24,7 @@ impl NotificationFilter {
     pub fn source_association_ids(&self) -> &[::std::string::String] {
         self.source_association_ids.as_deref().unwrap_or_default()
     }
-    /// <p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
+    /// <p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.excluded_triage_outcomes.is_none()`.
     pub fn excluded_triage_outcomes(&self) -> &[crate::types::NotificationFilterTriageOutcome] {
@@ -51,19 +51,19 @@ impl NotificationFilterBuilder {
     ///
     /// To override the contents of this collection use [`set_priorities`](Self::set_priorities).
     ///
-    /// <p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
+    /// <p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
     pub fn priorities(mut self, input: crate::types::NotificationFilterPriority) -> Self {
         let mut v = self.priorities.unwrap_or_default();
         v.push(input);
         self.priorities = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
+    /// <p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
     pub fn set_priorities(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::NotificationFilterPriority>>) -> Self {
         self.priorities = input;
         self
     }
-    /// <p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
+    /// <p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
     pub fn get_priorities(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::NotificationFilterPriority>> {
         &self.priorities
     }
@@ -91,14 +91,14 @@ impl NotificationFilterBuilder {
     ///
     /// To override the contents of this collection use [`set_excluded_triage_outcomes`](Self::set_excluded_triage_outcomes).
     ///
-    /// <p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
+    /// <p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
     pub fn excluded_triage_outcomes(mut self, input: crate::types::NotificationFilterTriageOutcome) -> Self {
         let mut v = self.excluded_triage_outcomes.unwrap_or_default();
         v.push(input);
         self.excluded_triage_outcomes = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
+    /// <p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
     pub fn set_excluded_triage_outcomes(
         mut self,
         input: ::std::option::Option<::std::vec::Vec<crate::types::NotificationFilterTriageOutcome>>,
@@ -106,7 +106,7 @@ impl NotificationFilterBuilder {
         self.excluded_triage_outcomes = input;
         self
     }
-    /// <p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
+    /// <p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
     pub fn get_excluded_triage_outcomes(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::NotificationFilterTriageOutcome>> {
         &self.excluded_triage_outcomes
     }

@@ -51,6 +51,17 @@ static CREATERELATEDITEMINPUT_MEMBER_PERFORMED_BY: ::aws_smithy_schema::Schema<'
     "performedBy",
     4,
 );
+static CREATERELATEDITEMINPUT_MEMBER_IDENTIFIER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcases.synthetic#CreateRelatedItemInput$identifierType",
+        "com.amazonaws.connectcases.synthetic",
+        "CreateRelatedItemInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "identifierType",
+    5,
+)
+.with_http_query("identifierType");
 static CREATERELATEDITEMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcases.synthetic#CreateRelatedItemInput",
@@ -64,6 +75,7 @@ static CREATERELATEDITEMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &CREATERELATEDITEMINPUT_MEMBER_TYPE,
         &CREATERELATEDITEMINPUT_MEMBER_CONTENT,
         &CREATERELATEDITEMINPUT_MEMBER_PERFORMED_BY,
+        &CREATERELATEDITEMINPUT_MEMBER_IDENTIFIER_TYPE,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -101,6 +113,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.performed_by {
             ser.write_struct(&CREATERELATEDITEMINPUT_MEMBER_PERFORMED_BY, val)?;
+        }
+        if let Some(ref val) = self.identifier_type {
+            ser.write_string(&CREATERELATEDITEMINPUT_MEMBER_IDENTIFIER_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -152,6 +167,13 @@ impl crate::operation::create_related_item::builders::CreateRelatedItemInputBuil
                         deser.read_null()?;
                     } else {
                         self.performed_by = Some(crate::types::UserUnion::deserialize(deser)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.identifier_type = Some(crate::types::IdentifierType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

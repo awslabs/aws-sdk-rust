@@ -2835,12 +2835,14 @@ where
 impl From<crate::operation::put_account_policy::PutAccountPolicyError> for Error {
     fn from(err: crate::operation::put_account_policy::PutAccountPolicyError) -> Self {
         match err {
+            crate::operation::put_account_policy::PutAccountPolicyError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
             crate::operation::put_account_policy::PutAccountPolicyError::InvalidParameterException(inner) => Error::InvalidParameterException(inner),
             crate::operation::put_account_policy::PutAccountPolicyError::LimitExceededException(inner) => Error::LimitExceededException(inner),
             crate::operation::put_account_policy::PutAccountPolicyError::OperationAbortedException(inner) => Error::OperationAbortedException(inner),
             crate::operation::put_account_policy::PutAccountPolicyError::ServiceUnavailableException(inner) => {
                 Error::ServiceUnavailableException(inner)
             }
+            crate::operation::put_account_policy::PutAccountPolicyError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::put_account_policy::PutAccountPolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
@@ -3402,6 +3404,9 @@ where
 impl From<crate::operation::put_subscription_filter::PutSubscriptionFilterError> for Error {
     fn from(err: crate::operation::put_subscription_filter::PutSubscriptionFilterError) -> Self {
         match err {
+            crate::operation::put_subscription_filter::PutSubscriptionFilterError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
             crate::operation::put_subscription_filter::PutSubscriptionFilterError::InvalidOperationException(inner) => {
                 Error::InvalidOperationException(inner)
             }
@@ -3420,6 +3425,7 @@ impl From<crate::operation::put_subscription_filter::PutSubscriptionFilterError>
             crate::operation::put_subscription_filter::PutSubscriptionFilterError::ServiceUnavailableException(inner) => {
                 Error::ServiceUnavailableException(inner)
             }
+            crate::operation::put_subscription_filter::PutSubscriptionFilterError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::put_subscription_filter::PutSubscriptionFilterError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }

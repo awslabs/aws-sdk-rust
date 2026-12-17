@@ -3,6 +3,8 @@ pub use crate::types::_evaluation::EvaluationBuilder;
 
 pub use crate::types::_policy_info::PolicyInfoBuilder;
 
+pub use crate::types::_policy_override::PolicyOverrideBuilder;
+
 pub use crate::types::_matched_policy::MatchedPolicyBuilder;
 
 pub use crate::types::_check::CheckBuilder;

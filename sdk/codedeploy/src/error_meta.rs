@@ -46,6 +46,7 @@ pub enum Error {
     /// <p>The deployment does not have a status of Ready and can't continue yet.</p>
     DeploymentIsNotInReadyStateException(crate::types::error::DeploymentIsNotInReadyStateException),
     /// <p>The number of allowed deployments was exceeded.</p>
+    /// <p>On a deployment group that uses deployment queuing, only one deployment that you create can wait at a time. Rollbacks and updates of outdated instances wait separately and start first. A new deployment is rejected with this exception if another deployment is already waiting, unless its <code>priority</code> is <code>EXPEDITED</code>. The error message names the waiting deployment.</p>
     DeploymentLimitExceededException(crate::types::error::DeploymentLimitExceededException),
     /// <p>The specified deployment has not started.</p>
     DeploymentNotStartedException(crate::types::error::DeploymentNotStartedException),

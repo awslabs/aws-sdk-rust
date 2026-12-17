@@ -7,6 +7,8 @@ pub struct DeleteLayoutInput {
     pub domain_id: ::std::option::Option<::std::string::String>,
     /// <p>The unique identifier of the layout.</p>
     pub layout_id: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteLayoutInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -16,6 +18,10 @@ impl DeleteLayoutInput {
     /// <p>The unique identifier of the layout.</p>
     pub fn layout_id(&self) -> ::std::option::Option<&str> {
         self.layout_id.as_deref()
+    }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
     }
 }
 impl DeleteLayoutInput {
@@ -31,6 +37,7 @@ impl DeleteLayoutInput {
 pub struct DeleteLayoutInputBuilder {
     pub(crate) domain_id: ::std::option::Option<::std::string::String>,
     pub(crate) layout_id: ::std::option::Option<::std::string::String>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteLayoutInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -63,6 +70,20 @@ impl DeleteLayoutInputBuilder {
     pub fn get_layout_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.layout_id
     }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`DeleteLayoutInput`](crate::operation::delete_layout::DeleteLayoutInput).
     pub fn build(
         self,
@@ -70,6 +91,7 @@ impl DeleteLayoutInputBuilder {
         ::std::result::Result::Ok(crate::operation::delete_layout::DeleteLayoutInput {
             domain_id: self.domain_id,
             layout_id: self.layout_id,
+            identifier_type: self.identifier_type,
         })
     }
 }

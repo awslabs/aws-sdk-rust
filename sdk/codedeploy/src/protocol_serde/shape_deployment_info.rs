@@ -176,6 +176,17 @@ pub(crate) fn de_deployment_info(
                     )?)),
                 )
             })?,
+            "waitInfo" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_wait_info(Some(crate::protocol_serde::shape_deployment_wait_info::de_deployment_wait_info(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
+            "priority" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_priority(Some(decoder.string().map(|s| crate::types::DeploymentPriority::from(s.as_str()))?)))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

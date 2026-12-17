@@ -26,11 +26,12 @@ impl crate::operation::create_case::builders::CreateCaseInputBuilder {
 /// <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p>
 /// </note>
 /// <p>Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.</p>
+/// <p>You can also set the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p>
 /// <p>When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.</p>
 /// <p>The following field is always required when creating a case:</p>
 /// <ul>
 /// <li>
-/// <p><code>title</code></p></li>
+/// <p><code>title</code> - Provide it in <code>fields</code> or through the top-level <code>title</code> parameter.</p></li>
 /// </ul>
 /// <p>The following field may be required depending on the template configuration:</p>
 /// <ul>
@@ -137,17 +138,17 @@ impl CreateCaseFluentBuilder {
     pub fn get_domain_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_domain_id()
     }
-    /// <p>A unique identifier of a template.</p>
+    /// <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
     pub fn template_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.template_id(input.into());
         self
     }
-    /// <p>A unique identifier of a template.</p>
+    /// <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
     pub fn set_template_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_template_id(input);
         self
     }
-    /// <p>A unique identifier of a template.</p>
+    /// <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
     pub fn get_template_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_template_id()
     }
@@ -156,17 +157,17 @@ impl CreateCaseFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_fields`](Self::set_fields).
     ///
-    /// <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data.</p>
+    /// <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
     pub fn fields(mut self, input: crate::types::FieldValue) -> Self {
         self.inner = self.inner.fields(input);
         self
     }
-    /// <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data.</p>
+    /// <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
     pub fn set_fields(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::FieldValue>>) -> Self {
         self.inner = self.inner.set_fields(input);
         self
     }
-    /// <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data.</p>
+    /// <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
     pub fn get_fields(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::FieldValue>> {
         self.inner.get_fields()
     }
@@ -216,5 +217,61 @@ impl CreateCaseFluentBuilder {
     /// <p>A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.</p>
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.inner.get_tags()
+    }
+    /// <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+    pub fn customer_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.customer_id(input.into());
+        self
+    }
+    /// <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+    pub fn set_customer_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_customer_id(input);
+        self
+    }
+    /// <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+    pub fn get_customer_id(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_customer_id()
+    }
+    /// <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+    pub fn title(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.title(input.into());
+        self
+    }
+    /// <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+    pub fn set_title(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_title(input);
+        self
+    }
+    /// <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+    pub fn get_title(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_title()
+    }
+    /// <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+    pub fn status(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.status(input.into());
+        self
+    }
+    /// <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+    pub fn set_status(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_status(input);
+        self
+    }
+    /// <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+    pub fn get_status(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_status()
+    }
+    /// <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
+    pub fn template_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.template_name(input.into());
+        self
+    }
+    /// <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
+    pub fn set_template_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_template_name(input);
+        self
+    }
+    /// <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
+    pub fn get_template_name(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_template_name()
     }
 }

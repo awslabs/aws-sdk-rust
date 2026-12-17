@@ -3,12 +3,12 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AcquireRoleOutput {
-    /// <p>A structure that contains details about the IAM role that was created.</p>
+    /// <p>A structure that contains details about the IAM role that <code>AcquireRole</code> created or returned.</p>
     pub role: ::std::option::Option<crate::types::Role>,
     _request_id: Option<String>,
 }
 impl AcquireRoleOutput {
-    /// <p>A structure that contains details about the IAM role that was created.</p>
+    /// <p>A structure that contains details about the IAM role that <code>AcquireRole</code> created or returned.</p>
     pub fn role(&self) -> ::std::option::Option<&crate::types::Role> {
         self.role.as_ref()
     }
@@ -33,18 +33,18 @@ pub struct AcquireRoleOutputBuilder {
     _request_id: Option<String>,
 }
 impl AcquireRoleOutputBuilder {
-    /// <p>A structure that contains details about the IAM role that was created.</p>
+    /// <p>A structure that contains details about the IAM role that <code>AcquireRole</code> created or returned.</p>
     /// This field is required.
     pub fn role(mut self, input: crate::types::Role) -> Self {
         self.role = ::std::option::Option::Some(input);
         self
     }
-    /// <p>A structure that contains details about the IAM role that was created.</p>
+    /// <p>A structure that contains details about the IAM role that <code>AcquireRole</code> created or returned.</p>
     pub fn set_role(mut self, input: ::std::option::Option<crate::types::Role>) -> Self {
         self.role = input;
         self
     }
-    /// <p>A structure that contains details about the IAM role that was created.</p>
+    /// <p>A structure that contains details about the IAM role that <code>AcquireRole</code> created or returned.</p>
     pub fn get_role(&self) -> &::std::option::Option<crate::types::Role> {
         &self.role
     }

@@ -40,6 +40,8 @@ impl crate::operation::describe_compute::builders::DescribeComputeInputBuilder {
 /// <li>
 /// <p>For a managed EC2 fleet, this operation returns information about the EC2 instance.</p></li>
 /// <li>
+/// <p>For a managed container fleet, this operation returns information about the container group and the instance it's running on.</p></li>
+/// <li>
 /// <p>For an Anywhere fleet, this operation returns information about the registered compute.</p></li>
 /// </ul>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]

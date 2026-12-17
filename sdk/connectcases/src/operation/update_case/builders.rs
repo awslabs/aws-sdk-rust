@@ -26,6 +26,7 @@ impl crate::operation::update_case::builders::UpdateCaseInputBuilder {
 /// <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p>
 /// </note>
 /// <p>Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the <code>CreateCase</code> input.</p>
+/// <p>You can also update the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p>
 /// <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p>
 /// <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
@@ -147,17 +148,17 @@ impl UpdateCaseFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_fields`](Self::set_fields).
     ///
-    /// <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>.</p>
+    /// <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
     pub fn fields(mut self, input: crate::types::FieldValue) -> Self {
         self.inner = self.inner.fields(input);
         self
     }
-    /// <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>.</p>
+    /// <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
     pub fn set_fields(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::FieldValue>>) -> Self {
         self.inner = self.inner.set_fields(input);
         self
     }
-    /// <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>.</p>
+    /// <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
     pub fn get_fields(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::FieldValue>> {
         self.inner.get_fields()
     }
@@ -174,5 +175,61 @@ impl UpdateCaseFluentBuilder {
     /// <p>Represents the entity that performed the action.</p>
     pub fn get_performed_by(&self) -> &::std::option::Option<crate::types::UserUnion> {
         self.inner.get_performed_by()
+    }
+    /// <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+    pub fn customer_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.customer_id(input.into());
+        self
+    }
+    /// <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+    pub fn set_customer_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_customer_id(input);
+        self
+    }
+    /// <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+    pub fn get_customer_id(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_customer_id()
+    }
+    /// <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+    pub fn title(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.title(input.into());
+        self
+    }
+    /// <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+    pub fn set_title(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_title(input);
+        self
+    }
+    /// <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+    pub fn get_title(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_title()
+    }
+    /// <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+    pub fn status(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.status(input.into());
+        self
+    }
+    /// <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+    pub fn set_status(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_status(input);
+        self
+    }
+    /// <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+    pub fn get_status(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_status()
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.inner = self.inner.identifier_type(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.inner = self.inner.set_identifier_type(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        self.inner.get_identifier_type()
     }
 }

@@ -13,6 +13,8 @@ pub struct CreateRelatedItemInput {
     pub content: ::std::option::Option<crate::types::RelatedItemInputContent>,
     /// <p>Represents the creator of the related item.</p>
     pub performed_by: ::std::option::Option<crate::types::UserUnion>,
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl CreateRelatedItemInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -35,6 +37,10 @@ impl CreateRelatedItemInput {
     pub fn performed_by(&self) -> ::std::option::Option<&crate::types::UserUnion> {
         self.performed_by.as_ref()
     }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
+    }
 }
 impl CreateRelatedItemInput {
     /// Creates a new builder-style object to manufacture [`CreateRelatedItemInput`](crate::operation::create_related_item::CreateRelatedItemInput).
@@ -52,6 +58,7 @@ pub struct CreateRelatedItemInputBuilder {
     pub(crate) r#type: ::std::option::Option<crate::types::RelatedItemType>,
     pub(crate) content: ::std::option::Option<crate::types::RelatedItemInputContent>,
     pub(crate) performed_by: ::std::option::Option<crate::types::UserUnion>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl CreateRelatedItemInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -128,6 +135,20 @@ impl CreateRelatedItemInputBuilder {
     pub fn get_performed_by(&self) -> &::std::option::Option<crate::types::UserUnion> {
         &self.performed_by
     }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`CreateRelatedItemInput`](crate::operation::create_related_item::CreateRelatedItemInput).
     pub fn build(
         self,
@@ -138,6 +159,7 @@ impl CreateRelatedItemInputBuilder {
             r#type: self.r#type,
             content: self.content,
             performed_by: self.performed_by,
+            identifier_type: self.identifier_type,
         })
     }
 }

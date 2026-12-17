@@ -155,6 +155,14 @@ pub(crate) fn de_deployment_group_info(
                     )?)),
                 )
             })?,
+            "deploymentQueue" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_deployment_queue(Some(crate::protocol_serde::shape_deployment_queue::de_deployment_queue(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
             "terminationHookEnabled" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_termination_hook_enabled(Some(decoder.boolean()?)))
             })?,

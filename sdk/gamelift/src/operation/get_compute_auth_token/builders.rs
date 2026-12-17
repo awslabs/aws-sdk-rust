@@ -30,6 +30,8 @@ impl crate::operation::get_compute_auth_token::builders::GetComputeAuthTokenInpu
 /// <p>For managed EC2 fleets (compute type <code>EC2</code>), auth token retrieval and refresh is handled automatically. All game servers that are running on all fleet instances have access to a valid auth token.</p></li>
 /// <li>
 /// <p>For Anywhere fleets (compute type <code>ANYWHERE</code>), if you're using the Amazon GameLift Servers Agent, auth token retrieval and refresh is handled automatically for any compute where the Agent is running. If you're not using the Agent, create a mechanism to retrieve and refresh auth tokens for computes that are running game server processes.</p></li>
+/// <li>
+/// <p>For managed container fleets, if you're using the Amazon GameLift Servers Agent, auth token retrieval and refresh is handled automatically for any container or Anywhere compute where the Agent is running. If you're not using the Agent, use the alternative authentication method instead of using this operation.</p></li>
 /// </ul>
 /// <p><b>Learn more</b></p>
 /// <ul>

@@ -23,6 +23,7 @@ impl crate::operation::get_case::builders::GetCaseInputBuilder {
 /// Fluent builder constructing a request to `GetCase`.
 ///
 /// <p>Returns information about a specific case if it exists.</p>
+/// <p>To return all fields on the case, omit <code>fields</code> or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in <code>fields</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetCaseFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -139,17 +140,17 @@ impl GetCaseFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_fields`](Self::set_fields).
     ///
-    /// <p>A list of unique field identifiers.</p>
+    /// <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
     pub fn fields(mut self, input: crate::types::FieldIdentifier) -> Self {
         self.inner = self.inner.fields(input);
         self
     }
-    /// <p>A list of unique field identifiers.</p>
+    /// <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
     pub fn set_fields(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::FieldIdentifier>>) -> Self {
         self.inner = self.inner.set_fields(input);
         self
     }
-    /// <p>A list of unique field identifiers.</p>
+    /// <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
     pub fn get_fields(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::FieldIdentifier>> {
         self.inner.get_fields()
     }
@@ -166,5 +167,19 @@ impl GetCaseFluentBuilder {
     /// <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.inner = self.inner.identifier_type(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.inner = self.inner.set_identifier_type(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        self.inner.get_identifier_type()
     }
 }

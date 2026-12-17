@@ -451,6 +451,8 @@ pub(crate) mod shape_deployment_groups_list;
 
 pub(crate) mod shape_deployment_info;
 
+pub(crate) mod shape_deployment_queue;
+
 pub(crate) mod shape_deployment_style;
 
 pub(crate) mod shape_deployment_target;
@@ -530,6 +532,8 @@ pub(crate) mod shape_deployment_overview;
 pub(crate) mod shape_deployment_ready_option;
 
 pub(crate) mod shape_deployment_status_message_list;
+
+pub(crate) mod shape_deployment_wait_info;
 
 pub(crate) mod shape_ec2_tag_filter_list;
 

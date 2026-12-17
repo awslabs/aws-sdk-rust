@@ -140,6 +140,27 @@ static DESCRIBEINSTANCEOUTPUT_MEMBER_PERMISSION_SETS_ENABLED: ::aws_smithy_schem
     "PermissionSetsEnabled",
     12,
 );
+static DESCRIBEINSTANCEOUTPUT_MEMBER_DELEGATED_ADMINISTRATORS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ssoadmin#DelegatedAdministratorList$member",
+        "com.amazonaws.ssoadmin",
+        "DelegatedAdministratorList",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static DESCRIBEINSTANCEOUTPUT_MEMBER_DELEGATED_ADMINISTRATORS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ssoadmin.synthetic#DescribeInstanceOutput$DelegatedAdministrators",
+        "com.amazonaws.ssoadmin.synthetic",
+        "DescribeInstanceOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "DelegatedAdministrators",
+    13,
+)
+.with_list_member(&DESCRIBEINSTANCEOUTPUT_MEMBER_DELEGATED_ADMINISTRATORS_MEMBER);
 static DESCRIBEINSTANCEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ssoadmin.synthetic#DescribeInstanceOutput",
@@ -161,6 +182,7 @@ static DESCRIBEINSTANCEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &DESCRIBEINSTANCEOUTPUT_MEMBER_ENCRYPTION_CONFIGURATION_DETAILS,
         &DESCRIBEINSTANCEOUTPUT_MEMBER_NETWORK_CONFIGURATION_DETAILS,
         &DESCRIBEINSTANCEOUTPUT_MEMBER_PERMISSION_SETS_ENABLED,
+        &DESCRIBEINSTANCEOUTPUT_MEMBER_DELEGATED_ADMINISTRATORS,
     ],
 )
 .with_original_name("DescribeInstanceResponse");
@@ -224,6 +246,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.permission_sets_enabled {
             ser.write_boolean(&DESCRIBEINSTANCEOUTPUT_MEMBER_PERMISSION_SETS_ENABLED, *val)?;
+        }
+        if let Some(ref val) = self.delegated_administrators {
+            ser.write_list(
+                &DESCRIBEINSTANCEOUTPUT_MEMBER_DELEGATED_ADMINISTRATORS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -338,6 +371,13 @@ impl crate::operation::describe_instance::builders::DescribeInstanceOutputBuilde
                         deser.read_null()?;
                     } else {
                         self.permission_sets_enabled = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.delegated_administrators = Some(deser.read_string_list(member)?);
                     }
                 }
                 _ => {}

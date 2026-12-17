@@ -6,7 +6,7 @@
 pub struct PrivateNetworkAccess {
     /// <p>Name of the private connection that supplies the VPC configuration for this release management environment.</p>
     pub private_connection_name: ::std::string::String,
-    /// <p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>
+    /// <p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>
     pub runtime_role_arn: ::std::string::String,
 }
 impl PrivateNetworkAccess {
@@ -15,7 +15,7 @@ impl PrivateNetworkAccess {
         use std::ops::Deref;
         self.private_connection_name.deref()
     }
-    /// <p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>
+    /// <p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>
     pub fn runtime_role_arn(&self) -> &str {
         use std::ops::Deref;
         self.runtime_role_arn.deref()
@@ -51,18 +51,18 @@ impl PrivateNetworkAccessBuilder {
     pub fn get_private_connection_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.private_connection_name
     }
-    /// <p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>
+    /// <p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>
     /// This field is required.
     pub fn runtime_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.runtime_role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>
+    /// <p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>
     pub fn set_runtime_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.runtime_role_arn = input;
         self
     }
-    /// <p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>
+    /// <p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>
     pub fn get_runtime_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.runtime_role_arn
     }

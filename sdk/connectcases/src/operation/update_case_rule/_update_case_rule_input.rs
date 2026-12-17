@@ -13,6 +13,8 @@ pub struct UpdateCaseRuleInput {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Represents what rule type should take place, under what conditions.</p>
     pub rule: ::std::option::Option<crate::types::CaseRuleDetails>,
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateCaseRuleInput {
     /// <p>Unique identifier of a Cases domain.</p>
@@ -35,6 +37,10 @@ impl UpdateCaseRuleInput {
     pub fn rule(&self) -> ::std::option::Option<&crate::types::CaseRuleDetails> {
         self.rule.as_ref()
     }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
+    }
 }
 impl UpdateCaseRuleInput {
     /// Creates a new builder-style object to manufacture [`UpdateCaseRuleInput`](crate::operation::update_case_rule::UpdateCaseRuleInput).
@@ -52,6 +58,7 @@ pub struct UpdateCaseRuleInputBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) rule: ::std::option::Option<crate::types::CaseRuleDetails>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateCaseRuleInputBuilder {
     /// <p>Unique identifier of a Cases domain.</p>
@@ -126,6 +133,20 @@ impl UpdateCaseRuleInputBuilder {
     pub fn get_rule(&self) -> &::std::option::Option<crate::types::CaseRuleDetails> {
         &self.rule
     }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`UpdateCaseRuleInput`](crate::operation::update_case_rule::UpdateCaseRuleInput).
     pub fn build(
         self,
@@ -136,6 +157,7 @@ impl UpdateCaseRuleInputBuilder {
             name: self.name,
             description: self.description,
             rule: self.rule,
+            identifier_type: self.identifier_type,
         })
     }
 }

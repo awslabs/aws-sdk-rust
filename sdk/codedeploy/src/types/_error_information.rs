@@ -12,6 +12,8 @@ pub struct ErrorInformation {
     /// <li>
     /// <p>DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.</p></li>
     /// <li>
+    /// <p>DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status <code>Stopped</code>. It didn't change any targets, so no rollback is needed.</p></li>
+    /// <li>
     /// <p>HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.</p></li>
     /// <li>
     /// <p>HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.</p></li>
@@ -46,6 +48,8 @@ impl ErrorInformation {
     /// <p>APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.</p></li>
     /// <li>
     /// <p>DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.</p></li>
+    /// <li>
+    /// <p>DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status <code>Stopped</code>. It didn't change any targets, so no rollback is needed.</p></li>
     /// <li>
     /// <p>HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.</p></li>
     /// <li>
@@ -100,6 +104,8 @@ impl ErrorInformationBuilder {
     /// <li>
     /// <p>DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.</p></li>
     /// <li>
+    /// <p>DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status <code>Stopped</code>. It didn't change any targets, so no rollback is needed.</p></li>
+    /// <li>
     /// <p>HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.</p></li>
     /// <li>
     /// <p>HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.</p></li>
@@ -134,6 +140,8 @@ impl ErrorInformationBuilder {
     /// <li>
     /// <p>DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.</p></li>
     /// <li>
+    /// <p>DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status <code>Stopped</code>. It didn't change any targets, so no rollback is needed.</p></li>
+    /// <li>
     /// <p>HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.</p></li>
     /// <li>
     /// <p>HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.</p></li>
@@ -167,6 +175,8 @@ impl ErrorInformationBuilder {
     /// <p>APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.</p></li>
     /// <li>
     /// <p>DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.</p></li>
+    /// <li>
+    /// <p>DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status <code>Stopped</code>. It didn't change any targets, so no rollback is needed.</p></li>
     /// <li>
     /// <p>HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.</p></li>
     /// <li>

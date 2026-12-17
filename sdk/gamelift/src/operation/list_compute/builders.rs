@@ -30,6 +30,8 @@ impl crate::operation::list_compute::builders::ListComputeInputBuilder {
 /// <p>Retrieve a list of all computes in a fleet. Specify a fleet ID.</p></li>
 /// <li>
 /// <p>Retrieve a list of all computes in a specific fleet location. Specify a fleet ID and location.</p></li>
+/// <li>
+/// <p>Retrieve a list of managed container fleets based on compute status. Specify a fleet ID, status, and (optionally) location.</p></li>
 /// </ul>
 /// <p><b>Results</b></p>
 /// <p>If successful, this operation returns information on a set of computes. Depending on the type of fleet, the result includes the following information:</p>
@@ -38,6 +40,8 @@ impl crate::operation::list_compute::builders::ListComputeInputBuilder {
 /// <p>For a managed EC2 fleet (compute type <code>EC2</code>), this operation returns information about the EC2 instance. Compute names are EC2 instance IDs.</p></li>
 /// <li>
 /// <p>For an Anywhere fleet (compute type <code>ANYWHERE</code>), this operation returns compute names and details from when the compute was registered with <code>RegisterCompute</code>. This includes <code>GameLiftServiceSdkEndpoint</code> or <code>GameLiftAgentEndpoint</code>.</p></li>
+/// <li>
+/// <p>For a managed container fleet, this operation returns information about the fleet's container groups and the instances they're running on. Compute names refer to game server container groups, which can include multiple containers.</p></li>
 /// </ul>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListComputeFluentBuilder {

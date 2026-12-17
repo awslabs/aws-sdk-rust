@@ -6,3 +6,6 @@ pub mod get_request_authorization_details;
 
 /// Types for the `GetRequestAuthorizationPolicy` operation.
 pub mod get_request_authorization_policy;
+
+/// Types for the `TestRequestAuthorizationPolicies` operation.
+pub mod test_request_authorization_policies;

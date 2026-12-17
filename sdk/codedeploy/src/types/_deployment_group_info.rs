@@ -55,6 +55,8 @@ pub struct DeploymentGroupInfo {
     pub ecs_services: ::std::option::Option<::std::vec::Vec<crate::types::EcsService>>,
     /// <p>Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during a deployment.</p>
     pub ec2_deployment_options: ::std::option::Option<crate::types::Ec2DeploymentOptions>,
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub deployment_queue: ::std::option::Option<crate::types::DeploymentQueue>,
     /// <p>Indicates whether the deployment group was configured to have CodeDeploy install a termination hook into an Auto Scaling group.</p>
     /// <p>For more information about the termination hook, see <a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html#integrations-aws-auto-scaling-behaviors">How Amazon EC2 Auto Scaling works with CodeDeploy</a> in the <i>CodeDeploy User Guide</i>.</p>
     pub termination_hook_enabled: bool,
@@ -167,6 +169,10 @@ impl DeploymentGroupInfo {
     pub fn ec2_deployment_options(&self) -> ::std::option::Option<&crate::types::Ec2DeploymentOptions> {
         self.ec2_deployment_options.as_ref()
     }
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub fn deployment_queue(&self) -> ::std::option::Option<&crate::types::DeploymentQueue> {
+        self.deployment_queue.as_ref()
+    }
     /// <p>Indicates whether the deployment group was configured to have CodeDeploy install a termination hook into an Auto Scaling group.</p>
     /// <p>For more information about the termination hook, see <a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html#integrations-aws-auto-scaling-behaviors">How Amazon EC2 Auto Scaling works with CodeDeploy</a> in the <i>CodeDeploy User Guide</i>.</p>
     pub fn termination_hook_enabled(&self) -> bool {
@@ -207,6 +213,7 @@ pub struct DeploymentGroupInfoBuilder {
     pub(crate) compute_platform: ::std::option::Option<crate::types::ComputePlatform>,
     pub(crate) ecs_services: ::std::option::Option<::std::vec::Vec<crate::types::EcsService>>,
     pub(crate) ec2_deployment_options: ::std::option::Option<crate::types::Ec2DeploymentOptions>,
+    pub(crate) deployment_queue: ::std::option::Option<crate::types::DeploymentQueue>,
     pub(crate) termination_hook_enabled: ::std::option::Option<bool>,
 }
 impl DeploymentGroupInfoBuilder {
@@ -577,6 +584,20 @@ impl DeploymentGroupInfoBuilder {
     pub fn get_ec2_deployment_options(&self) -> &::std::option::Option<crate::types::Ec2DeploymentOptions> {
         &self.ec2_deployment_options
     }
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub fn deployment_queue(mut self, input: crate::types::DeploymentQueue) -> Self {
+        self.deployment_queue = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub fn set_deployment_queue(mut self, input: ::std::option::Option<crate::types::DeploymentQueue>) -> Self {
+        self.deployment_queue = input;
+        self
+    }
+    /// <p>Information about deployment queuing for the deployment group.</p>
+    pub fn get_deployment_queue(&self) -> &::std::option::Option<crate::types::DeploymentQueue> {
+        &self.deployment_queue
+    }
     /// <p>Indicates whether the deployment group was configured to have CodeDeploy install a termination hook into an Auto Scaling group.</p>
     /// <p>For more information about the termination hook, see <a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html#integrations-aws-auto-scaling-behaviors">How Amazon EC2 Auto Scaling works with CodeDeploy</a> in the <i>CodeDeploy User Guide</i>.</p>
     pub fn termination_hook_enabled(mut self, input: bool) -> Self {
@@ -620,6 +641,7 @@ impl DeploymentGroupInfoBuilder {
             compute_platform: self.compute_platform,
             ecs_services: self.ecs_services,
             ec2_deployment_options: self.ec2_deployment_options,
+            deployment_queue: self.deployment_queue,
             termination_hook_enabled: self.termination_hook_enabled.unwrap_or_default(),
         }
     }

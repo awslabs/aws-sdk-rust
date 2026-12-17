@@ -6,9 +6,9 @@ pub(crate) struct Handle {
     pub(crate) runtime_plugins: ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins,
 }
 
-/// Client for IAM Toolbox (Preview)
+/// Client for IAM Toolbox
 ///
-/// Client for invoking operations on IAM Toolbox (Preview). Each operation on IAM Toolbox (Preview) is a method on this
+/// Client for invoking operations on IAM Toolbox. Each operation on IAM Toolbox is a method on this
 /// this struct. `.send()` MUST be invoked on the generated operations to dispatch the request to the service.
 /// ## Constructing a `Client`
 ///
@@ -207,3 +207,5 @@ pub mod customize;
 mod get_request_authorization_details;
 
 mod get_request_authorization_policy;
+
+mod test_request_authorization_policies;

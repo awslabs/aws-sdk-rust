@@ -5,6 +5,7 @@ impl super::Client {
     /// - The fluent builder is configurable:
     ///   - [`domain_id(impl Into<String>)`](crate::operation::delete_case::builders::DeleteCaseFluentBuilder::domain_id) / [`set_domain_id(Option<String>)`](crate::operation::delete_case::builders::DeleteCaseFluentBuilder::set_domain_id):<br>required: **true**<br><p>A unique identifier of the Cases domain.</p><br>
     ///   - [`case_id(impl Into<String>)`](crate::operation::delete_case::builders::DeleteCaseFluentBuilder::case_id) / [`set_case_id(Option<String>)`](crate::operation::delete_case::builders::DeleteCaseFluentBuilder::set_case_id):<br>required: **true**<br><p>A unique identifier of the case.</p><br>
+    ///   - [`identifier_type(IdentifierType)`](crate::operation::delete_case::builders::DeleteCaseFluentBuilder::identifier_type) / [`set_identifier_type(Option<IdentifierType>)`](crate::operation::delete_case::builders::DeleteCaseFluentBuilder::set_identifier_type):<br>required: **false**<br><p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p><br>
     /// - On success, responds with [`DeleteCaseOutput`](crate::operation::delete_case::DeleteCaseOutput)
     /// - On failure, responds with [`SdkError<DeleteCaseError>`](crate::operation::delete_case::DeleteCaseError)
     pub fn delete_case(&self) -> crate::operation::delete_case::builders::DeleteCaseFluentBuilder {

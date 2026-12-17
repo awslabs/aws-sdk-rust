@@ -48,6 +48,9 @@ pub fn ser_create_deployment_input_input(
         encoder.str("ec2DeploymentOptions");
         crate::protocol_serde::shape_ec2_deployment_options::ser_ec2_deployment_options(encoder, var_13)?;
     }
+    if let Some(var_14) = &input.priority {
+        encoder.str("priority").str(var_14.as_str());
+    }
     encoder.end();
     Ok(())
 }

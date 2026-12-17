@@ -23,6 +23,12 @@ pub(crate) mod shape_matched_statement;
 
 pub(crate) mod shape_policy_info;
 
+pub(crate) mod shape_policy_override;
+
 pub(crate) mod shape_resource_not_found_exception;
+
+pub(crate) mod shape_test_request_authorization_policies_input_input;
+
+pub(crate) mod shape_test_request_authorization_policies_output_output;
 
 pub(crate) mod shape_validation_exception;

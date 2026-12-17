@@ -7,7 +7,7 @@ pub struct CreateTrustStoreInput {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The CA certificates bundle source for the trust store.</p>
     pub ca_certificates_bundle_source: ::std::option::Option<crate::types::CaCertificatesBundleSource>,
-    /// <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub use_client_certificate_ocsp_endpoint: ::std::option::Option<bool>,
     /// <p>A complex type that contains zero or more <code>Tag</code> elements.</p>
     pub tags: ::std::option::Option<crate::types::Tags>,
@@ -21,7 +21,7 @@ impl CreateTrustStoreInput {
     pub fn ca_certificates_bundle_source(&self) -> ::std::option::Option<&crate::types::CaCertificatesBundleSource> {
         self.ca_certificates_bundle_source.as_ref()
     }
-    /// <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn use_client_certificate_ocsp_endpoint(&self) -> ::std::option::Option<bool> {
         self.use_client_certificate_ocsp_endpoint
     }
@@ -77,17 +77,17 @@ impl CreateTrustStoreInputBuilder {
     pub fn get_ca_certificates_bundle_source(&self) -> &::std::option::Option<crate::types::CaCertificatesBundleSource> {
         &self.ca_certificates_bundle_source
     }
-    /// <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn use_client_certificate_ocsp_endpoint(mut self, input: bool) -> Self {
         self.use_client_certificate_ocsp_endpoint = ::std::option::Option::Some(input);
         self
     }
-    /// <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn set_use_client_certificate_ocsp_endpoint(mut self, input: ::std::option::Option<bool>) -> Self {
         self.use_client_certificate_ocsp_endpoint = input;
         self
     }
-    /// <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+    /// <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
     pub fn get_use_client_certificate_ocsp_endpoint(&self) -> &::std::option::Option<bool> {
         &self.use_client_certificate_ocsp_endpoint
     }

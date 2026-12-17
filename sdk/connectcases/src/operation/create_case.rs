@@ -328,6 +328,21 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateCaseTel
                 captured.insert("clientToken", value);
             }
         }
+        if requested.should_capture("customerId") {
+            if let ::std::option::Option::Some(value) = input.customer_id.as_deref() {
+                captured.insert("customerId", value);
+            }
+        }
+        if requested.should_capture("status") {
+            if let ::std::option::Option::Some(value) = input.status.as_deref() {
+                captured.insert("status", value);
+            }
+        }
+        if requested.should_capture("templateName") {
+            if let ::std::option::Option::Some(value) = input.template_name.as_deref() {
+                captured.insert("templateName", value);
+            }
+        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

@@ -8,7 +8,7 @@ pub struct RegisteredAzureIdentityDetails {
     pub tenant_id: ::std::string::String,
     /// <p>The client ID of the service principal or managed identity used for authentication.</p>
     pub client_id: ::std::string::String,
-    /// <p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>
+    /// <p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>
     pub web_identity_role_arn: ::std::string::String,
     /// <p>The audiences for the Web Identity Token.</p>
     pub web_identity_token_audiences: ::std::vec::Vec<::std::string::String>,
@@ -24,7 +24,7 @@ impl RegisteredAzureIdentityDetails {
         use std::ops::Deref;
         self.client_id.deref()
     }
-    /// <p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>
+    /// <p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>
     pub fn web_identity_role_arn(&self) -> &str {
         use std::ops::Deref;
         self.web_identity_role_arn.deref()
@@ -82,18 +82,18 @@ impl RegisteredAzureIdentityDetailsBuilder {
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_id
     }
-    /// <p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>
+    /// <p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>
     /// This field is required.
     pub fn web_identity_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.web_identity_role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>
+    /// <p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>
     pub fn set_web_identity_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.web_identity_role_arn = input;
         self
     }
-    /// <p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>
+    /// <p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>
     pub fn get_web_identity_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.web_identity_role_arn
     }

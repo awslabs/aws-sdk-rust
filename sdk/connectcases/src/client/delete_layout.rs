@@ -5,6 +5,7 @@ impl super::Client {
     /// - The fluent builder is configurable:
     ///   - [`domain_id(impl Into<String>)`](crate::operation::delete_layout::builders::DeleteLayoutFluentBuilder::domain_id) / [`set_domain_id(Option<String>)`](crate::operation::delete_layout::builders::DeleteLayoutFluentBuilder::set_domain_id):<br>required: **true**<br><p>The unique identifier of the Cases domain.</p><br>
     ///   - [`layout_id(impl Into<String>)`](crate::operation::delete_layout::builders::DeleteLayoutFluentBuilder::layout_id) / [`set_layout_id(Option<String>)`](crate::operation::delete_layout::builders::DeleteLayoutFluentBuilder::set_layout_id):<br>required: **true**<br><p>The unique identifier of the layout.</p><br>
+    ///   - [`identifier_type(IdentifierType)`](crate::operation::delete_layout::builders::DeleteLayoutFluentBuilder::identifier_type) / [`set_identifier_type(Option<IdentifierType>)`](crate::operation::delete_layout::builders::DeleteLayoutFluentBuilder::set_identifier_type):<br>required: **false**<br><p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p><br>
     /// - On success, responds with [`DeleteLayoutOutput`](crate::operation::delete_layout::DeleteLayoutOutput)
     /// - On failure, responds with [`SdkError<DeleteLayoutError>`](crate::operation::delete_layout::DeleteLayoutError)
     pub fn delete_layout(&self) -> crate::operation::delete_layout::builders::DeleteLayoutFluentBuilder {

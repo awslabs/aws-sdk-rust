@@ -13,6 +13,8 @@ pub struct UpdateFieldInput {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Union of field attributes.</p>
     pub attributes: ::std::option::Option<crate::types::FieldAttributes>,
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateFieldInput {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -35,6 +37,10 @@ impl UpdateFieldInput {
     pub fn attributes(&self) -> ::std::option::Option<&crate::types::FieldAttributes> {
         self.attributes.as_ref()
     }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
+    }
 }
 impl UpdateFieldInput {
     /// Creates a new builder-style object to manufacture [`UpdateFieldInput`](crate::operation::update_field::UpdateFieldInput).
@@ -52,6 +58,7 @@ pub struct UpdateFieldInputBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) attributes: ::std::option::Option<crate::types::FieldAttributes>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl UpdateFieldInputBuilder {
     /// <p>The unique identifier of the Cases domain.</p>
@@ -126,6 +133,20 @@ impl UpdateFieldInputBuilder {
     pub fn get_attributes(&self) -> &::std::option::Option<crate::types::FieldAttributes> {
         &self.attributes
     }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`UpdateFieldInput`](crate::operation::update_field::UpdateFieldInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::update_field::UpdateFieldInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::update_field::UpdateFieldInput {
@@ -134,6 +155,7 @@ impl UpdateFieldInputBuilder {
             name: self.name,
             description: self.description,
             attributes: self.attributes,
+            identifier_type: self.identifier_type,
         })
     }
 }

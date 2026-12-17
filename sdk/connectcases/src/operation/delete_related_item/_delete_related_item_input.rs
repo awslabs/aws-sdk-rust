@@ -9,6 +9,8 @@ pub struct DeleteRelatedItemInput {
     pub case_id: ::std::option::Option<::std::string::String>,
     /// <p>A unique identifier of a related item.</p>
     pub related_item_id: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteRelatedItemInput {
     /// <p>A unique identifier of the Cases domain.</p>
@@ -22,6 +24,10 @@ impl DeleteRelatedItemInput {
     /// <p>A unique identifier of a related item.</p>
     pub fn related_item_id(&self) -> ::std::option::Option<&str> {
         self.related_item_id.as_deref()
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(&self) -> ::std::option::Option<&crate::types::IdentifierType> {
+        self.identifier_type.as_ref()
     }
 }
 impl DeleteRelatedItemInput {
@@ -38,6 +44,7 @@ pub struct DeleteRelatedItemInputBuilder {
     pub(crate) domain_id: ::std::option::Option<::std::string::String>,
     pub(crate) case_id: ::std::option::Option<::std::string::String>,
     pub(crate) related_item_id: ::std::option::Option<::std::string::String>,
+    pub(crate) identifier_type: ::std::option::Option<crate::types::IdentifierType>,
 }
 impl DeleteRelatedItemInputBuilder {
     /// <p>A unique identifier of the Cases domain.</p>
@@ -85,6 +92,20 @@ impl DeleteRelatedItemInputBuilder {
     pub fn get_related_item_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.related_item_id
     }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn identifier_type(mut self, input: crate::types::IdentifierType) -> Self {
+        self.identifier_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn set_identifier_type(mut self, input: ::std::option::Option<crate::types::IdentifierType>) -> Self {
+        self.identifier_type = input;
+        self
+    }
+    /// <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+    pub fn get_identifier_type(&self) -> &::std::option::Option<crate::types::IdentifierType> {
+        &self.identifier_type
+    }
     /// Consumes the builder and constructs a [`DeleteRelatedItemInput`](crate::operation::delete_related_item::DeleteRelatedItemInput).
     pub fn build(
         self,
@@ -93,6 +114,7 @@ impl DeleteRelatedItemInputBuilder {
             domain_id: self.domain_id,
             case_id: self.case_id,
             related_item_id: self.related_item_id,
+            identifier_type: self.identifier_type,
         })
     }
 }

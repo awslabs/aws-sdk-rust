@@ -12,7 +12,7 @@ pub struct CreateClusterInput {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p>
     /// <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
     /// <p>An optional resource-based policy document in JSON format that defines access permissions for the cluster.</p>
     pub policy: ::std::option::Option<::std::string::String>,
@@ -46,7 +46,7 @@ impl CreateClusterInput {
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub fn multi_region_properties(&self) -> ::std::option::Option<&crate::types::MultiRegionProperties> {
         self.multi_region_properties.as_ref()
     }
@@ -164,17 +164,17 @@ impl CreateClusterInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub fn multi_region_properties(mut self, input: crate::types::MultiRegionProperties) -> Self {
         self.multi_region_properties = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub fn set_multi_region_properties(mut self, input: ::std::option::Option<crate::types::MultiRegionProperties>) -> Self {
         self.multi_region_properties = input;
         self
     }
-    /// <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
     pub fn get_multi_region_properties(&self) -> &::std::option::Option<crate::types::MultiRegionProperties> {
         &self.multi_region_properties
     }

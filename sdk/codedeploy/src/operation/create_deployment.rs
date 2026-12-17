@@ -373,6 +373,7 @@ pub enum CreateDeploymentError {
     /// <p>The deployment group name was not specified.</p>
     DeploymentGroupNameRequiredException(crate::types::error::DeploymentGroupNameRequiredException),
     /// <p>The number of allowed deployments was exceeded.</p>
+    /// <p>On a deployment group that uses deployment queuing, only one deployment that you create can wait at a time. Rollbacks and updates of outdated instances wait separately and start first. A new deployment is rejected with this exception if another deployment is already waiting, unless its <code>priority</code> is <code>EXPEDITED</code>. The error message names the waiting deployment.</p>
     DeploymentLimitExceededException(crate::types::error::DeploymentLimitExceededException),
     /// <p>The description is too long.</p>
     DescriptionTooLongException(crate::types::error::DescriptionTooLongException),
