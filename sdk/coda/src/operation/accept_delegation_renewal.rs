@@ -241,7 +241,6 @@ impl AcceptDelegationRenewal {
                 .expect("required fields set"),
         ));
 
-        cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::SensitiveOutput);
         cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::Metadata::new(
             "AcceptDelegationRenewal",
             "CODA",

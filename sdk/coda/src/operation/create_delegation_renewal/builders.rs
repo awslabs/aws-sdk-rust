@@ -152,18 +152,4 @@ impl CreateDelegationRenewalFluentBuilder {
     pub fn get_proposed_expires_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         self.inner.get_proposed_expires_at()
     }
-    /// <p>A message delivered to the customer with the renewal proposal.</p>
-    pub fn message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.inner = self.inner.message(input.into());
-        self
-    }
-    /// <p>A message delivered to the customer with the renewal proposal.</p>
-    pub fn set_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.inner = self.inner.set_message(input);
-        self
-    }
-    /// <p>A message delivered to the customer with the renewal proposal.</p>
-    pub fn get_message(&self) -> &::std::option::Option<::std::string::String> {
-        self.inner.get_message()
-    }
 }

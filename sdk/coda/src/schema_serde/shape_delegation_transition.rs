@@ -39,27 +39,6 @@ static DELEGATIONTRANSITION_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> 
     "Status",
     3,
 );
-static DELEGATIONTRANSITION_MEMBER_STATUS_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda#DelegationTransition$StatusReason",
-        "com.amazonaws.coda",
-        "DelegationTransition",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "StatusReason",
-    4,
-)
-.with_sensitive();
-static DELEGATIONTRANSITION_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda#DelegationTransition$Description",
-        "com.amazonaws.coda",
-        "DelegationTransition",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "Description",
-    5,
-);
 static DELEGATIONTRANSITION_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.coda#DelegationTransition$ExpiresAt",
@@ -68,7 +47,7 @@ static DELEGATIONTRANSITION_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "ExpiresAt",
-    6,
+    4,
 );
 static DELEGATIONTRANSITION_MEMBER_ACCEPTED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +57,7 @@ static DELEGATIONTRANSITION_MEMBER_ACCEPTED_AT: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "AcceptedAt",
-    7,
+    5,
 );
 static DELEGATIONTRANSITION_MEMBER_REVOKED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -88,7 +67,7 @@ static DELEGATIONTRANSITION_MEMBER_REVOKED_AT: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "RevokedAt",
-    8,
+    6,
 );
 static DELEGATIONTRANSITION_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -98,7 +77,7 @@ static DELEGATIONTRANSITION_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "CreatedAt",
-    9,
+    7,
 );
 static DELEGATIONTRANSITION_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -108,7 +87,7 @@ static DELEGATIONTRANSITION_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "UpdatedAt",
-    10,
+    8,
 );
 static DELEGATIONTRANSITION_MEMBER_RENEWAL_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -118,7 +97,7 @@ static DELEGATIONTRANSITION_MEMBER_RENEWAL_STATUS: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "RenewalStatus",
-    11,
+    9,
 );
 static DELEGATIONTRANSITION_MEMBER_TARGET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -128,7 +107,7 @@ static DELEGATIONTRANSITION_MEMBER_TARGET: ::aws_smithy_schema::Schema<'static> 
     ),
     ::aws_smithy_schema::ShapeType::Union,
     "Target",
-    12,
+    10,
 );
 static DELEGATIONTRANSITION_MEMBER_ACCEPTANCE_ACKNOWLEDGMENTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -148,7 +127,7 @@ static DELEGATIONTRANSITION_MEMBER_ACCEPTANCE_ACKNOWLEDGMENTS: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::List,
     "AcceptanceAcknowledgments",
-    13,
+    11,
 )
 .with_list_member(&DELEGATIONTRANSITION_MEMBER_ACCEPTANCE_ACKNOWLEDGMENTS_MEMBER);
 static DELEGATIONTRANSITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -159,8 +138,6 @@ static DELEGATIONTRANSITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &DELEGATIONTRANSITION_MEMBER_PACKAGE_ARN,
         &DELEGATIONTRANSITION_MEMBER_TARGET_ACCOUNT_ID,
         &DELEGATIONTRANSITION_MEMBER_STATUS,
-        &DELEGATIONTRANSITION_MEMBER_STATUS_REASON,
-        &DELEGATIONTRANSITION_MEMBER_DESCRIPTION,
         &DELEGATIONTRANSITION_MEMBER_EXPIRES_AT,
         &DELEGATIONTRANSITION_MEMBER_ACCEPTED_AT,
         &DELEGATIONTRANSITION_MEMBER_REVOKED_AT,
@@ -200,12 +177,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Delegation
         {
             let val = &self.status;
             ser.write_string(&DELEGATIONTRANSITION_MEMBER_STATUS, val.as_str())?;
-        }
-        if let Some(ref val) = self.status_reason {
-            ser.write_string(&DELEGATIONTRANSITION_MEMBER_STATUS_REASON, val)?;
-        }
-        if let Some(ref val) = self.description {
-            ser.write_string(&DELEGATIONTRANSITION_MEMBER_DESCRIPTION, val)?;
         }
         {
             let val = &self.expires_at;
@@ -272,57 +243,43 @@ impl crate::types::builders::DelegationTransitionBuilder {
                     self.status = Some(crate::types::DelegationStatus::from(deser.read_string(member)?.as_str()));
                 }
                 Some(4) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.status_reason = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(5) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.description = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(6) => {
                     self.expires_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(7) => {
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.accepted_at = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(8) => {
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.revoked_at = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(9) => {
+                Some(7) => {
                     self.created_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(10) => {
+                Some(8) => {
                     self.updated_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(11) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.renewal_status = Some(crate::types::RenewalStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(12) => {
+                Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.target = Some(crate::types::DelegationTarget::deserialize(deser)?);
                     }
                 }
-                Some(13) => {
+                Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

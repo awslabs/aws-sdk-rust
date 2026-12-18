@@ -92,6 +92,18 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::AiRecommendationAdapterDetails>(),
                 )
 .insert(
+                    crate::types::AiRecommendationClusterConfig::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AiRecommendationClusterConfig::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AiRecommendationClusterConfig::deserialize(d)?))
+                        },).with_serializable::<crate::types::AiRecommendationClusterConfig>(),
+                )
+.insert(
+                    crate::types::AiRecommendationComputeAllowance::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AiRecommendationComputeAllowance::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AiRecommendationComputeAllowance::deserialize(d)?))
+                        },).with_serializable::<crate::types::AiRecommendationComputeAllowance>(),
+                )
+.insert(
                     crate::types::AiRecommendationComputeSpec::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AiRecommendationComputeSpec::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AiRecommendationComputeSpec::deserialize(d)?))
@@ -144,6 +156,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AiRecommendationModelDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AiRecommendationModelDetails::deserialize(d)?))
                         },).with_serializable::<crate::types::AiRecommendationModelDetails>(),
+                )
+.insert(
+                    crate::types::AiRecommendationNodeLimit::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AiRecommendationNodeLimit::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AiRecommendationNodeLimit::deserialize(d)?))
+                        },).with_serializable::<crate::types::AiRecommendationNodeLimit>(),
                 )
 .insert(
                     crate::types::AiRecommendationNodeSelector::SCHEMA.shape_id().clone(),

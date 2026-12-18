@@ -22,9 +22,7 @@ impl crate::operation::get_model_monitor_execution::builders::GetModelMonitorExe
 }
 /// Fluent builder constructing a request to `GetModelMonitorExecution`.
 ///
-/// <p>Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.</p><note>
-/// <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p>
-/// </note>
+/// <p>Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetModelMonitorExecutionFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

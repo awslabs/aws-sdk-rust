@@ -23,9 +23,7 @@ impl crate::operation::create_model_monitor_config::builders::CreateModelMonitor
 /// Fluent builder constructing a request to `CreateModelMonitorConfig`.
 ///
 /// <p>Creates a model monitor configuration.</p>
-/// <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p><note>
-/// <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p>
-/// </note>
+/// <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateModelMonitorConfigFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

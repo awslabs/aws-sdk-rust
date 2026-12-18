@@ -19,17 +19,6 @@ static REJECTDELEGATIONRENEWALINPUT_MEMBER_DELEGATION_ARN: ::aws_smithy_schema::
     "DelegationArn",
     1,
 );
-static REJECTDELEGATIONRENEWALINPUT_MEMBER_STATUS_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda.synthetic#RejectDelegationRenewalInput$StatusReason",
-        "com.amazonaws.coda.synthetic",
-        "RejectDelegationRenewalInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "StatusReason",
-    2,
-)
-.with_sensitive();
 static REJECTDELEGATIONRENEWALINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.coda.synthetic#RejectDelegationRenewalInput",
@@ -40,7 +29,6 @@ static REJECTDELEGATIONRENEWALINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static>
     &[
         &REJECTDELEGATIONRENEWALINPUT_MEMBER_CLIENT_TOKEN,
         &REJECTDELEGATIONRENEWALINPUT_MEMBER_DELEGATION_ARN,
-        &REJECTDELEGATIONRENEWALINPUT_MEMBER_STATUS_REASON,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -64,9 +52,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::reject
         }
         if let Some(ref val) = self.delegation_arn {
             ser.write_string(&REJECTDELEGATIONRENEWALINPUT_MEMBER_DELEGATION_ARN, val)?;
-        }
-        if let Some(ref val) = self.status_reason {
-            ser.write_string(&REJECTDELEGATIONRENEWALINPUT_MEMBER_STATUS_REASON, val)?;
         }
         Ok(())
     }
@@ -97,13 +82,6 @@ impl crate::operation::reject_delegation_renewal::builders::RejectDelegationRene
                         deser.read_null()?;
                     } else {
                         self.delegation_arn = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(2) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.status_reason = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

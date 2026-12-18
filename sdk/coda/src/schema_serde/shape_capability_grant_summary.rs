@@ -59,16 +59,6 @@ static CAPABILITYGRANTSUMMARY_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static
     "Status",
     5,
 );
-static CAPABILITYGRANTSUMMARY_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda#CapabilityGrantSummary$ExpiresAt",
-        "com.amazonaws.coda",
-        "CapabilityGrantSummary",
-    ),
-    ::aws_smithy_schema::ShapeType::Timestamp,
-    "ExpiresAt",
-    6,
-);
 static CAPABILITYGRANTSUMMARY_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.coda#CapabilityGrantSummary$CreatedAt",
@@ -77,7 +67,7 @@ static CAPABILITYGRANTSUMMARY_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "CreatedAt",
-    7,
+    6,
 );
 static CAPABILITYGRANTSUMMARY_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +77,7 @@ static CAPABILITYGRANTSUMMARY_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "UpdatedAt",
-    8,
+    7,
 );
 static CAPABILITYGRANTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -103,7 +93,6 @@ static CAPABILITYGRANTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &CAPABILITYGRANTSUMMARY_MEMBER_LINKED_ACCOUNT_ARN,
         &CAPABILITYGRANTSUMMARY_MEMBER_TYPE,
         &CAPABILITYGRANTSUMMARY_MEMBER_STATUS,
-        &CAPABILITYGRANTSUMMARY_MEMBER_EXPIRES_AT,
         &CAPABILITYGRANTSUMMARY_MEMBER_CREATED_AT,
         &CAPABILITYGRANTSUMMARY_MEMBER_UPDATED_AT,
     ],
@@ -145,10 +134,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Capability
         {
             let val = &self.status;
             ser.write_string(&CAPABILITYGRANTSUMMARY_MEMBER_STATUS, val.as_str())?;
-        }
-        {
-            let val = &self.expires_at;
-            ser.write_timestamp(&CAPABILITYGRANTSUMMARY_MEMBER_EXPIRES_AT, val)?;
         }
         {
             let val = &self.created_at;
@@ -194,12 +179,9 @@ impl crate::types::builders::CapabilityGrantSummaryBuilder {
                     self.status = Some(crate::types::GrantStatus::from(deser.read_string(member)?.as_str()));
                 }
                 Some(6) => {
-                    self.expires_at = Some(deser.read_timestamp(member)?);
-                }
-                Some(7) => {
                     self.created_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(8) => {
+                Some(7) => {
                     self.updated_at = Some(deser.read_timestamp(member)?);
                 }
                 _ => {}
@@ -220,7 +202,6 @@ impl crate::types::CapabilityGrantSummary {
         builder.delegation_arn = builder.delegation_arn.or(Some(String::new()));
         builder.capability_arn = builder.capability_arn.or(Some(String::new()));
         builder.linked_account_arn = builder.linked_account_arn.or(Some(String::new()));
-        builder.expires_at = builder.expires_at.or(Some(::aws_smithy_types::DateTime::from_secs(0)));
         builder.created_at = builder.created_at.or(Some(::aws_smithy_types::DateTime::from_secs(0)));
         builder.updated_at = builder.updated_at.or(Some(::aws_smithy_types::DateTime::from_secs(0)));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))

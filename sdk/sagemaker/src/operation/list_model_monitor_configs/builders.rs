@@ -22,9 +22,7 @@ impl crate::operation::list_model_monitor_configs::builders::ListModelMonitorCon
 }
 /// Fluent builder constructing a request to `ListModelMonitorConfigs`.
 ///
-/// <p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p><note>
-/// <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p>
-/// </note>
+/// <p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListModelMonitorConfigsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

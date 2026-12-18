@@ -7,7 +7,7 @@ pub struct AcceptDelegationInput {
     pub client_token: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the delegation to accept.</p>
     pub delegation_arn: ::std::option::Option<::std::string::String>,
-    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
+    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
     pub acknowledgments: ::std::option::Option<::std::vec::Vec<crate::types::DelegationAcknowledgment>>,
     /// <p>Per-capability inputs, keyed by capability ARN. You can set only <code>RoleName</code>, which replaces the role name set on CreateDelegation. <code>RoleName</code> is required for a capability that provisions an IAM role and has no role name set, and is not allowed for a capability that provisions no IAM role. If an entry sets <code>Parameters</code> or sets neither member, the request fails.</p>
     pub capability_parameters: ::std::option::Option<::std::vec::Vec<crate::types::DelegationCapabilityParameter>>,
@@ -21,7 +21,7 @@ impl AcceptDelegationInput {
     pub fn delegation_arn(&self) -> ::std::option::Option<&str> {
         self.delegation_arn.as_deref()
     }
-    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
+    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.acknowledgments.is_none()`.
     pub fn acknowledgments(&self) -> &[crate::types::DelegationAcknowledgment] {
@@ -84,19 +84,19 @@ impl AcceptDelegationInputBuilder {
     ///
     /// To override the contents of this collection use [`set_acknowledgments`](Self::set_acknowledgments).
     ///
-    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
+    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
     pub fn acknowledgments(mut self, input: crate::types::DelegationAcknowledgment) -> Self {
         let mut v = self.acknowledgments.unwrap_or_default();
         v.push(input);
         self.acknowledgments = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
+    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
     pub fn set_acknowledgments(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::DelegationAcknowledgment>>) -> Self {
         self.acknowledgments = input;
         self
     }
-    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
+    /// <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
     pub fn get_acknowledgments(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DelegationAcknowledgment>> {
         &self.acknowledgments
     }

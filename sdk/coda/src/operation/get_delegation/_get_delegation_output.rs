@@ -5,7 +5,7 @@
 pub struct GetDelegationOutput {
     /// <p>The delegation.</p>
     pub delegation: ::std::option::Option<crate::types::DelegationDetail>,
-    /// <p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>
+    /// <p>The permissions that each capability of the delegation provisions.</p>
     pub capabilities: ::std::option::Option<::std::vec::Vec<crate::types::DelegationCapability>>,
     _request_id: Option<String>,
 }
@@ -14,7 +14,7 @@ impl GetDelegationOutput {
     pub fn delegation(&self) -> ::std::option::Option<&crate::types::DelegationDetail> {
         self.delegation.as_ref()
     }
-    /// <p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>
+    /// <p>The permissions that each capability of the delegation provisions.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.capabilities.is_none()`.
     pub fn capabilities(&self) -> &[crate::types::DelegationCapability] {
@@ -61,19 +61,19 @@ impl GetDelegationOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_capabilities`](Self::set_capabilities).
     ///
-    /// <p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>
+    /// <p>The permissions that each capability of the delegation provisions.</p>
     pub fn capabilities(mut self, input: crate::types::DelegationCapability) -> Self {
         let mut v = self.capabilities.unwrap_or_default();
         v.push(input);
         self.capabilities = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>
+    /// <p>The permissions that each capability of the delegation provisions.</p>
     pub fn set_capabilities(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::DelegationCapability>>) -> Self {
         self.capabilities = input;
         self
     }
-    /// <p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>
+    /// <p>The permissions that each capability of the delegation provisions.</p>
     pub fn get_capabilities(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DelegationCapability>> {
         &self.capabilities
     }

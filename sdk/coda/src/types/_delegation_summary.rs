@@ -12,10 +12,6 @@ pub struct DelegationSummary {
     pub target_account_id: ::std::string::String,
     /// <p>The status of the delegation.</p>
     pub status: crate::types::DelegationStatus,
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub status_reason: ::std::option::Option<::std::string::String>,
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub description: ::std::option::Option<::std::string::String>,
     /// <p>The date and time when the delegation and its grants expire.</p>
     pub expires_at: ::aws_smithy_types::DateTime,
     /// <p>The date and time when the delegation was accepted.</p>
@@ -28,6 +24,8 @@ pub struct DelegationSummary {
     pub updated_at: ::aws_smithy_types::DateTime,
     /// <p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>
     pub renewal_status: ::std::option::Option<crate::types::RenewalStatus>,
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub description: ::std::option::Option<::std::string::String>,
     /// <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
     pub target_name: ::std::option::Option<::std::string::String>,
     /// <p>The tags attached to the delegation. This member is returned only to the service provider that created the delegation.</p>
@@ -53,14 +51,6 @@ impl DelegationSummary {
     pub fn status(&self) -> &crate::types::DelegationStatus {
         &self.status
     }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn status_reason(&self) -> ::std::option::Option<&str> {
-        self.status_reason.as_deref()
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn description(&self) -> ::std::option::Option<&str> {
-        self.description.as_deref()
-    }
     /// <p>The date and time when the delegation and its grants expire.</p>
     pub fn expires_at(&self) -> &::aws_smithy_types::DateTime {
         &self.expires_at
@@ -85,6 +75,10 @@ impl DelegationSummary {
     pub fn renewal_status(&self) -> ::std::option::Option<&crate::types::RenewalStatus> {
         self.renewal_status.as_ref()
     }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn description(&self) -> ::std::option::Option<&str> {
+        self.description.as_deref()
+    }
     /// <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
     pub fn target_name(&self) -> ::std::option::Option<&str> {
         self.target_name.as_deref()
@@ -101,14 +95,13 @@ impl ::std::fmt::Debug for DelegationSummary {
         formatter.field("package_arn", &self.package_arn);
         formatter.field("target_account_id", &self.target_account_id);
         formatter.field("status", &self.status);
-        formatter.field("status_reason", &"*** Sensitive Data Redacted ***");
-        formatter.field("description", &self.description);
         formatter.field("expires_at", &self.expires_at);
         formatter.field("accepted_at", &self.accepted_at);
         formatter.field("revoked_at", &self.revoked_at);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.field("renewal_status", &self.renewal_status);
+        formatter.field("description", &self.description);
         formatter.field("target_name", &"*** Sensitive Data Redacted ***");
         formatter.field("tags", &self.tags);
         formatter.finish()
@@ -129,14 +122,13 @@ pub struct DelegationSummaryBuilder {
     pub(crate) package_arn: ::std::option::Option<::std::string::String>,
     pub(crate) target_account_id: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::DelegationStatus>,
-    pub(crate) status_reason: ::std::option::Option<::std::string::String>,
-    pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) accepted_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) revoked_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) renewal_status: ::std::option::Option<crate::types::RenewalStatus>,
+    pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) target_name: ::std::option::Option<::std::string::String>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
@@ -200,34 +192,6 @@ impl DelegationSummaryBuilder {
     /// <p>The status of the delegation.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::DelegationStatus> {
         &self.status
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn status_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.status_reason = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn set_status_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.status_reason = input;
-        self
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn get_status_reason(&self) -> &::std::option::Option<::std::string::String> {
-        &self.status_reason
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.description = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.description = input;
-        self
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
-        &self.description
     }
     /// <p>The date and time when the delegation and its grants expire.</p>
     /// This field is required.
@@ -316,6 +280,20 @@ impl DelegationSummaryBuilder {
     pub fn get_renewal_status(&self) -> &::std::option::Option<crate::types::RenewalStatus> {
         &self.renewal_status
     }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.description = input;
+        self
+    }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.description
+    }
     /// <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
     pub fn target_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.target_name = ::std::option::Option::Some(input.into());
@@ -385,8 +363,6 @@ impl DelegationSummaryBuilder {
                     "status was not specified but it is required when building DelegationSummary",
                 )
             })?,
-            status_reason: self.status_reason,
-            description: self.description,
             expires_at: self.expires_at.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "expires_at",
@@ -408,6 +384,7 @@ impl DelegationSummaryBuilder {
                 )
             })?,
             renewal_status: self.renewal_status,
+            description: self.description,
             target_name: self.target_name,
             tags: self.tags,
         })
@@ -420,14 +397,13 @@ impl ::std::fmt::Debug for DelegationSummaryBuilder {
         formatter.field("package_arn", &self.package_arn);
         formatter.field("target_account_id", &self.target_account_id);
         formatter.field("status", &self.status);
-        formatter.field("status_reason", &"*** Sensitive Data Redacted ***");
-        formatter.field("description", &self.description);
         formatter.field("expires_at", &self.expires_at);
         formatter.field("accepted_at", &self.accepted_at);
         formatter.field("revoked_at", &self.revoked_at);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.field("renewal_status", &self.renewal_status);
+        formatter.field("description", &self.description);
         formatter.field("target_name", &"*** Sensitive Data Redacted ***");
         formatter.field("tags", &self.tags);
         formatter.finish()

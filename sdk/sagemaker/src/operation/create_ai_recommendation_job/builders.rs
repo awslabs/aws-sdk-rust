@@ -179,17 +179,17 @@ impl CreateAIRecommendationJobFluentBuilder {
     pub fn get_performance_target(&self) -> &::std::option::Option<crate::types::AiRecommendationPerformanceTarget> {
         self.inner.get_performance_target()
     }
-    /// <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf.</p>
+    /// <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf. You must use a role in your account.</p>
     pub fn role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.role_arn(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf.</p>
+    /// <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf. You must use a role in your account.</p>
     pub fn set_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_role_arn(input);
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf.</p>
+    /// <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf. You must use a role in your account.</p>
     pub fn get_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_role_arn()
     }
@@ -221,17 +221,17 @@ impl CreateAIRecommendationJobFluentBuilder {
     pub fn get_optimize_model(&self) -> &::std::option::Option<bool> {
         self.inner.get_optimize_model()
     }
-    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type.</p>
+    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type. To run the job on a SageMaker HyperPod cluster, use <code>ClusterConfig</code>.</p>
     pub fn compute_spec(mut self, input: crate::types::AiRecommendationComputeSpec) -> Self {
         self.inner = self.inner.compute_spec(input);
         self
     }
-    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type.</p>
+    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type. To run the job on a SageMaker HyperPod cluster, use <code>ClusterConfig</code>.</p>
     pub fn set_compute_spec(mut self, input: ::std::option::Option<crate::types::AiRecommendationComputeSpec>) -> Self {
         self.inner = self.inner.set_compute_spec(input);
         self
     }
-    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type.</p>
+    /// <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type. To run the job on a SageMaker HyperPod cluster, use <code>ClusterConfig</code>.</p>
     pub fn get_compute_spec(&self) -> &::std::option::Option<crate::types::AiRecommendationComputeSpec> {
         self.inner.get_compute_spec()
     }

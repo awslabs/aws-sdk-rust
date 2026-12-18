@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AiRecommendationResourceLimits {
-    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. An instance type with no entry has no limit. Absent means no limit.</p>
+    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. On a cluster job it must be the instance type <code>ClusterConfig.ComputeAllowance.NodeLimits</code> selects. An instance type with no entry has no limit. Absent means no limit.</p>
     pub accelerator_limits: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationAcceleratorLimit>>,
 }
 impl AiRecommendationResourceLimits {
-    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. An instance type with no entry has no limit. Absent means no limit.</p>
+    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. On a cluster job it must be the instance type <code>ClusterConfig.ComputeAllowance.NodeLimits</code> selects. An instance type with no entry has no limit. Absent means no limit.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.accelerator_limits.is_none()`.
     pub fn accelerator_limits(&self) -> &[crate::types::AiRecommendationAcceleratorLimit] {
@@ -33,19 +33,19 @@ impl AiRecommendationResourceLimitsBuilder {
     ///
     /// To override the contents of this collection use [`set_accelerator_limits`](Self::set_accelerator_limits).
     ///
-    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. An instance type with no entry has no limit. Absent means no limit.</p>
+    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. On a cluster job it must be the instance type <code>ClusterConfig.ComputeAllowance.NodeLimits</code> selects. An instance type with no entry has no limit. Absent means no limit.</p>
     pub fn accelerator_limits(mut self, input: crate::types::AiRecommendationAcceleratorLimit) -> Self {
         let mut v = self.accelerator_limits.unwrap_or_default();
         v.push(input);
         self.accelerator_limits = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. An instance type with no entry has no limit. Absent means no limit.</p>
+    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. On a cluster job it must be the instance type <code>ClusterConfig.ComputeAllowance.NodeLimits</code> selects. An instance type with no entry has no limit. Absent means no limit.</p>
     pub fn set_accelerator_limits(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationAcceleratorLimit>>) -> Self {
         self.accelerator_limits = input;
         self
     }
-    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. An instance type with no entry has no limit. Absent means no limit.</p>
+    /// <p>The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when <code>InstanceTypes</code> is set, must be one of them. On a cluster job it must be the instance type <code>ClusterConfig.ComputeAllowance.NodeLimits</code> selects. An instance type with no entry has no limit. Absent means no limit.</p>
     pub fn get_accelerator_limits(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationAcceleratorLimit>> {
         &self.accelerator_limits
     }

@@ -30,6 +30,8 @@ pub struct StackSummary {
     pub drift_information: ::std::option::Option<crate::types::StackDriftInformationSummary>,
     /// <p>Information about the most recent operations performed on this stack.</p>
     pub last_operations: ::std::option::Option<::std::vec::Vec<crate::types::OperationEntry>>,
+    /// <p>The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>
+    pub alias_name: ::std::option::Option<::std::string::String>,
 }
 impl StackSummary {
     /// <p>Unique stack identifier.</p>
@@ -84,6 +86,10 @@ impl StackSummary {
     pub fn last_operations(&self) -> &[crate::types::OperationEntry] {
         self.last_operations.as_deref().unwrap_or_default()
     }
+    /// <p>The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>
+    pub fn alias_name(&self) -> ::std::option::Option<&str> {
+        self.alias_name.as_deref()
+    }
 }
 impl StackSummary {
     /// Creates a new builder-style object to manufacture [`StackSummary`](crate::types::StackSummary).
@@ -108,6 +114,7 @@ pub struct StackSummaryBuilder {
     pub(crate) root_id: ::std::option::Option<::std::string::String>,
     pub(crate) drift_information: ::std::option::Option<crate::types::StackDriftInformationSummary>,
     pub(crate) last_operations: ::std::option::Option<::std::vec::Vec<crate::types::OperationEntry>>,
+    pub(crate) alias_name: ::std::option::Option<::std::string::String>,
 }
 impl StackSummaryBuilder {
     /// <p>Unique stack identifier.</p>
@@ -293,6 +300,20 @@ impl StackSummaryBuilder {
     pub fn get_last_operations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::OperationEntry>> {
         &self.last_operations
     }
+    /// <p>The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>
+    pub fn alias_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.alias_name = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>
+    pub fn set_alias_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.alias_name = input;
+        self
+    }
+    /// <p>The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>
+    pub fn get_alias_name(&self) -> &::std::option::Option<::std::string::String> {
+        &self.alias_name
+    }
     /// Consumes the builder and constructs a [`StackSummary`](crate::types::StackSummary).
     pub fn build(self) -> crate::types::StackSummary {
         crate::types::StackSummary {
@@ -308,6 +329,7 @@ impl StackSummaryBuilder {
             root_id: self.root_id,
             drift_information: self.drift_information,
             last_operations: self.last_operations,
+            alias_name: self.alias_name,
         }
     }
 }

@@ -8,7 +8,9 @@ pub struct AiRecommendationComputeSpec {
     pub instance_types: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationInstanceType>>,
     /// <p>The capacity reservation configuration.</p>
     pub capacity_reservation_config: ::std::option::Option<crate::types::AiCapacityReservationConfig>,
-    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    /// <p>The SageMaker HyperPod cluster to benchmark candidate deployments on. While the job runs, SageMaker AI creates an instance group in the cluster, adds nodes of the instance type in <code>ComputeAllowance</code> to it, up to <code>MaxNodes</code>, and removes them when the job ends. These nodes are billed as part of your cluster. If <code>OptimizeModel</code> is true, model optimization runs as SageMaker AI optimization jobs in your account, not on the cluster. You can't specify <code>ClusterConfig</code> together with <code>InstanceTypes</code> or <code>CapacityReservationConfig</code>.</p>
+    pub cluster_config: ::std::option::Option<crate::types::AiRecommendationClusterConfig>,
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment; on a job with <code>ComputeSpec.ClusterConfig</code>, <code>ClusterConfig.ComputeAllowance</code> caps the job's own use of the cluster.</p>
     pub resource_limits: ::std::option::Option<crate::types::AiRecommendationResourceLimits>,
 }
 impl AiRecommendationComputeSpec {
@@ -22,7 +24,11 @@ impl AiRecommendationComputeSpec {
     pub fn capacity_reservation_config(&self) -> ::std::option::Option<&crate::types::AiCapacityReservationConfig> {
         self.capacity_reservation_config.as_ref()
     }
-    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    /// <p>The SageMaker HyperPod cluster to benchmark candidate deployments on. While the job runs, SageMaker AI creates an instance group in the cluster, adds nodes of the instance type in <code>ComputeAllowance</code> to it, up to <code>MaxNodes</code>, and removes them when the job ends. These nodes are billed as part of your cluster. If <code>OptimizeModel</code> is true, model optimization runs as SageMaker AI optimization jobs in your account, not on the cluster. You can't specify <code>ClusterConfig</code> together with <code>InstanceTypes</code> or <code>CapacityReservationConfig</code>.</p>
+    pub fn cluster_config(&self) -> ::std::option::Option<&crate::types::AiRecommendationClusterConfig> {
+        self.cluster_config.as_ref()
+    }
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment; on a job with <code>ComputeSpec.ClusterConfig</code>, <code>ClusterConfig.ComputeAllowance</code> caps the job's own use of the cluster.</p>
     pub fn resource_limits(&self) -> ::std::option::Option<&crate::types::AiRecommendationResourceLimits> {
         self.resource_limits.as_ref()
     }
@@ -40,6 +46,7 @@ impl AiRecommendationComputeSpec {
 pub struct AiRecommendationComputeSpecBuilder {
     pub(crate) instance_types: ::std::option::Option<::std::vec::Vec<crate::types::AiRecommendationInstanceType>>,
     pub(crate) capacity_reservation_config: ::std::option::Option<crate::types::AiCapacityReservationConfig>,
+    pub(crate) cluster_config: ::std::option::Option<crate::types::AiRecommendationClusterConfig>,
     pub(crate) resource_limits: ::std::option::Option<crate::types::AiRecommendationResourceLimits>,
 }
 impl AiRecommendationComputeSpecBuilder {
@@ -77,17 +84,31 @@ impl AiRecommendationComputeSpecBuilder {
     pub fn get_capacity_reservation_config(&self) -> &::std::option::Option<crate::types::AiCapacityReservationConfig> {
         &self.capacity_reservation_config
     }
-    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    /// <p>The SageMaker HyperPod cluster to benchmark candidate deployments on. While the job runs, SageMaker AI creates an instance group in the cluster, adds nodes of the instance type in <code>ComputeAllowance</code> to it, up to <code>MaxNodes</code>, and removes them when the job ends. These nodes are billed as part of your cluster. If <code>OptimizeModel</code> is true, model optimization runs as SageMaker AI optimization jobs in your account, not on the cluster. You can't specify <code>ClusterConfig</code> together with <code>InstanceTypes</code> or <code>CapacityReservationConfig</code>.</p>
+    pub fn cluster_config(mut self, input: crate::types::AiRecommendationClusterConfig) -> Self {
+        self.cluster_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The SageMaker HyperPod cluster to benchmark candidate deployments on. While the job runs, SageMaker AI creates an instance group in the cluster, adds nodes of the instance type in <code>ComputeAllowance</code> to it, up to <code>MaxNodes</code>, and removes them when the job ends. These nodes are billed as part of your cluster. If <code>OptimizeModel</code> is true, model optimization runs as SageMaker AI optimization jobs in your account, not on the cluster. You can't specify <code>ClusterConfig</code> together with <code>InstanceTypes</code> or <code>CapacityReservationConfig</code>.</p>
+    pub fn set_cluster_config(mut self, input: ::std::option::Option<crate::types::AiRecommendationClusterConfig>) -> Self {
+        self.cluster_config = input;
+        self
+    }
+    /// <p>The SageMaker HyperPod cluster to benchmark candidate deployments on. While the job runs, SageMaker AI creates an instance group in the cluster, adds nodes of the instance type in <code>ComputeAllowance</code> to it, up to <code>MaxNodes</code>, and removes them when the job ends. These nodes are billed as part of your cluster. If <code>OptimizeModel</code> is true, model optimization runs as SageMaker AI optimization jobs in your account, not on the cluster. You can't specify <code>ClusterConfig</code> together with <code>InstanceTypes</code> or <code>CapacityReservationConfig</code>.</p>
+    pub fn get_cluster_config(&self) -> &::std::option::Option<crate::types::AiRecommendationClusterConfig> {
+        &self.cluster_config
+    }
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment; on a job with <code>ComputeSpec.ClusterConfig</code>, <code>ClusterConfig.ComputeAllowance</code> caps the job's own use of the cluster.</p>
     pub fn resource_limits(mut self, input: crate::types::AiRecommendationResourceLimits) -> Self {
         self.resource_limits = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment; on a job with <code>ComputeSpec.ClusterConfig</code>, <code>ClusterConfig.ComputeAllowance</code> caps the job's own use of the cluster.</p>
     pub fn set_resource_limits(mut self, input: ::std::option::Option<crate::types::AiRecommendationResourceLimits>) -> Self {
         self.resource_limits = input;
         self
     }
-    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.</p>
+    /// <p>Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment; on a job with <code>ComputeSpec.ClusterConfig</code>, <code>ClusterConfig.ComputeAllowance</code> caps the job's own use of the cluster.</p>
     pub fn get_resource_limits(&self) -> &::std::option::Option<crate::types::AiRecommendationResourceLimits> {
         &self.resource_limits
     }
@@ -96,6 +117,7 @@ impl AiRecommendationComputeSpecBuilder {
         crate::types::AiRecommendationComputeSpec {
             instance_types: self.instance_types,
             capacity_reservation_config: self.capacity_reservation_config,
+            cluster_config: self.cluster_config,
             resource_limits: self.resource_limits,
         }
     }

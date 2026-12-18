@@ -30,6 +30,16 @@ static AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CAPACITY_RESERVATION_CONFIG: ::aws_smi
     "CapacityReservationConfig",
     1,
 );
+static AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CLUSTER_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#AIRecommendationComputeSpec$ClusterConfig",
+        "com.amazonaws.sagemaker",
+        "AIRecommendationComputeSpec",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ClusterConfig",
+    2,
+);
 static AIRECOMMENDATIONCOMPUTESPEC_MEMBER_RESOURCE_LIMITS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker#AIRecommendationComputeSpec$ResourceLimits",
@@ -38,7 +48,7 @@ static AIRECOMMENDATIONCOMPUTESPEC_MEMBER_RESOURCE_LIMITS: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ResourceLimits",
-    2,
+    3,
 );
 static AIRECOMMENDATIONCOMPUTESPEC_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -50,6 +60,7 @@ static AIRECOMMENDATIONCOMPUTESPEC_SCHEMA: ::aws_smithy_schema::Schema<'static> 
     &[
         &AIRECOMMENDATIONCOMPUTESPEC_MEMBER_INSTANCE_TYPES,
         &AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CAPACITY_RESERVATION_CONFIG,
+        &AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CLUSTER_CONFIG,
         &AIRECOMMENDATIONCOMPUTESPEC_MEMBER_RESOURCE_LIMITS,
     ],
 );
@@ -80,6 +91,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AiRecommen
         }
         if let Some(ref val) = self.capacity_reservation_config {
             ser.write_struct(&AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CAPACITY_RESERVATION_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.cluster_config {
+            ser.write_struct(&AIRECOMMENDATIONCOMPUTESPEC_MEMBER_CLUSTER_CONFIG, val)?;
         }
         if let Some(ref val) = self.resource_limits {
             ser.write_struct(&AIRECOMMENDATIONCOMPUTESPEC_MEMBER_RESOURCE_LIMITS, val)?;
@@ -125,6 +139,13 @@ impl crate::types::builders::AiRecommendationComputeSpecBuilder {
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.cluster_config = Some(crate::types::AiRecommendationClusterConfig::deserialize(deser)?);
+                    }
+                }
+                Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

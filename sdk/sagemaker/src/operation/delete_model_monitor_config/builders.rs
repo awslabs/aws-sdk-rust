@@ -22,9 +22,7 @@ impl crate::operation::delete_model_monitor_config::builders::DeleteModelMonitor
 }
 /// Fluent builder constructing a request to `DeleteModelMonitorConfig`.
 ///
-/// <p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p><note>
-/// <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p>
-/// </note>
+/// <p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteModelMonitorConfigFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

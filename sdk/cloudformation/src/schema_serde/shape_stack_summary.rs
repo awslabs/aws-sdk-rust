@@ -130,6 +130,16 @@ static STACKSUMMARY_MEMBER_LAST_OPERATIONS: ::aws_smithy_schema::Schema<'static>
     11,
 )
 .with_list_member(&STACKSUMMARY_MEMBER_LAST_OPERATIONS_MEMBER);
+static STACKSUMMARY_MEMBER_ALIAS_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.cloudformation#StackSummary$AliasName",
+        "com.amazonaws.cloudformation",
+        "StackSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AliasName",
+    12,
+);
 static STACKSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cloudformation#StackSummary",
@@ -150,6 +160,7 @@ static STACKSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &STACKSUMMARY_MEMBER_ROOT_ID,
         &STACKSUMMARY_MEMBER_DRIFT_INFORMATION,
         &STACKSUMMARY_MEMBER_LAST_OPERATIONS,
+        &STACKSUMMARY_MEMBER_ALIAS_NAME,
     ],
 );
 impl crate::types::StackSummary {
@@ -209,6 +220,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::StackSumma
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.alias_name {
+            ser.write_string(&STACKSUMMARY_MEMBER_ALIAS_NAME, val)?;
         }
         Ok(())
     }
@@ -316,6 +330,13 @@ impl crate::types::builders::StackSummaryBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.alias_name = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

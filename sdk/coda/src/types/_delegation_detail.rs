@@ -13,10 +13,6 @@ pub struct DelegationDetail {
     pub target_account_id: ::std::string::String,
     /// <p>The status of the delegation.</p>
     pub status: crate::types::DelegationStatus,
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub status_reason: ::std::option::Option<::std::string::String>,
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub description: ::std::option::Option<::std::string::String>,
     /// <p>The date and time when the delegation and its grants expire.</p>
     pub expires_at: ::aws_smithy_types::DateTime,
     /// <p>The date and time when the delegation was accepted.</p>
@@ -35,10 +31,10 @@ pub struct DelegationDetail {
     pub default_access_group_arn: ::std::option::Option<::std::string::String>,
     /// <p>The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).</p>
     pub target: ::std::option::Option<crate::types::DelegationTarget>,
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub description: ::std::option::Option<::std::string::String>,
     /// <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
     pub target_name: ::std::option::Option<::std::string::String>,
-    /// <p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>
-    pub message: ::std::option::Option<::std::string::String>,
     /// <p>The tags attached to the delegation. This member is returned only to the service provider that created the delegation.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>The tags applied to the IAM roles provisioned in linked accounts.</p>
@@ -65,14 +61,6 @@ impl DelegationDetail {
     /// <p>The status of the delegation.</p>
     pub fn status(&self) -> &crate::types::DelegationStatus {
         &self.status
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn status_reason(&self) -> ::std::option::Option<&str> {
-        self.status_reason.as_deref()
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn description(&self) -> ::std::option::Option<&str> {
-        self.description.as_deref()
     }
     /// <p>The date and time when the delegation and its grants expire.</p>
     pub fn expires_at(&self) -> &::aws_smithy_types::DateTime {
@@ -110,13 +98,13 @@ impl DelegationDetail {
     pub fn target(&self) -> ::std::option::Option<&crate::types::DelegationTarget> {
         self.target.as_ref()
     }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn description(&self) -> ::std::option::Option<&str> {
+        self.description.as_deref()
+    }
     /// <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
     pub fn target_name(&self) -> ::std::option::Option<&str> {
         self.target_name.as_deref()
-    }
-    /// <p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>
-    pub fn message(&self) -> ::std::option::Option<&str> {
-        self.message.as_deref()
     }
     /// <p>The tags attached to the delegation. This member is returned only to the service provider that created the delegation.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
@@ -140,8 +128,6 @@ impl ::std::fmt::Debug for DelegationDetail {
         formatter.field("package_arn", &self.package_arn);
         formatter.field("target_account_id", &self.target_account_id);
         formatter.field("status", &self.status);
-        formatter.field("status_reason", &"*** Sensitive Data Redacted ***");
-        formatter.field("description", &self.description);
         formatter.field("expires_at", &self.expires_at);
         formatter.field("accepted_at", &self.accepted_at);
         formatter.field("revoked_at", &self.revoked_at);
@@ -151,8 +137,8 @@ impl ::std::fmt::Debug for DelegationDetail {
         formatter.field("proposed_expires_at", &self.proposed_expires_at);
         formatter.field("default_access_group_arn", &self.default_access_group_arn);
         formatter.field("target", &self.target);
+        formatter.field("description", &self.description);
         formatter.field("target_name", &"*** Sensitive Data Redacted ***");
-        formatter.field("message", &"*** Sensitive Data Redacted ***");
         formatter.field("tags", &self.tags);
         formatter.field("role_tags", &self.role_tags);
         formatter.field("acceptance_acknowledgments", &self.acceptance_acknowledgments);
@@ -174,8 +160,6 @@ pub struct DelegationDetailBuilder {
     pub(crate) package_arn: ::std::option::Option<::std::string::String>,
     pub(crate) target_account_id: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::DelegationStatus>,
-    pub(crate) status_reason: ::std::option::Option<::std::string::String>,
-    pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) accepted_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) revoked_at: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -185,8 +169,8 @@ pub struct DelegationDetailBuilder {
     pub(crate) proposed_expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) default_access_group_arn: ::std::option::Option<::std::string::String>,
     pub(crate) target: ::std::option::Option<crate::types::DelegationTarget>,
+    pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) target_name: ::std::option::Option<::std::string::String>,
-    pub(crate) message: ::std::option::Option<::std::string::String>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) role_tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) acceptance_acknowledgments: ::std::option::Option<::std::vec::Vec<crate::types::DelegationAcknowledgment>>,
@@ -251,34 +235,6 @@ impl DelegationDetailBuilder {
     /// <p>The status of the delegation.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::DelegationStatus> {
         &self.status
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn status_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.status_reason = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn set_status_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.status_reason = input;
-        self
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn get_status_reason(&self) -> &::std::option::Option<::std::string::String> {
-        &self.status_reason
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.description = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.description = input;
-        self
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
-        &self.description
     }
     /// <p>The date and time when the delegation and its grants expire.</p>
     /// This field is required.
@@ -410,6 +366,20 @@ impl DelegationDetailBuilder {
     pub fn get_target(&self) -> &::std::option::Option<crate::types::DelegationTarget> {
         &self.target
     }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.description = input;
+        self
+    }
+    /// <p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.description
+    }
     /// <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
     pub fn target_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.target_name = ::std::option::Option::Some(input.into());
@@ -423,20 +393,6 @@ impl DelegationDetailBuilder {
     /// <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
     pub fn get_target_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.target_name
-    }
-    /// <p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>
-    pub fn message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.message = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>
-    pub fn set_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.message = input;
-        self
-    }
-    /// <p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>
-    pub fn get_message(&self) -> &::std::option::Option<::std::string::String> {
-        &self.message
     }
     /// Adds a key-value pair to `tags`.
     ///
@@ -533,8 +489,6 @@ impl DelegationDetailBuilder {
                     "status was not specified but it is required when building DelegationDetail",
                 )
             })?,
-            status_reason: self.status_reason,
-            description: self.description,
             expires_at: self.expires_at.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "expires_at",
@@ -559,8 +513,8 @@ impl DelegationDetailBuilder {
             proposed_expires_at: self.proposed_expires_at,
             default_access_group_arn: self.default_access_group_arn,
             target: self.target,
+            description: self.description,
             target_name: self.target_name,
-            message: self.message,
             tags: self.tags,
             role_tags: self.role_tags,
             acceptance_acknowledgments: self.acceptance_acknowledgments,
@@ -574,8 +528,6 @@ impl ::std::fmt::Debug for DelegationDetailBuilder {
         formatter.field("package_arn", &self.package_arn);
         formatter.field("target_account_id", &self.target_account_id);
         formatter.field("status", &self.status);
-        formatter.field("status_reason", &"*** Sensitive Data Redacted ***");
-        formatter.field("description", &self.description);
         formatter.field("expires_at", &self.expires_at);
         formatter.field("accepted_at", &self.accepted_at);
         formatter.field("revoked_at", &self.revoked_at);
@@ -585,8 +537,8 @@ impl ::std::fmt::Debug for DelegationDetailBuilder {
         formatter.field("proposed_expires_at", &self.proposed_expires_at);
         formatter.field("default_access_group_arn", &self.default_access_group_arn);
         formatter.field("target", &self.target);
+        formatter.field("description", &self.description);
         formatter.field("target_name", &"*** Sensitive Data Redacted ***");
-        formatter.field("message", &"*** Sensitive Data Redacted ***");
         formatter.field("tags", &self.tags);
         formatter.field("role_tags", &self.role_tags);
         formatter.field("acceptance_acknowledgments", &self.acceptance_acknowledgments);

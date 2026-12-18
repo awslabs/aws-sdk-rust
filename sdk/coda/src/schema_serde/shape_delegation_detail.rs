@@ -31,56 +31,35 @@ static DELEGATIONDETAIL_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::
     "Status",
     3,
 );
-static DELEGATIONDETAIL_MEMBER_STATUS_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda#DelegationDetail$StatusReason",
-        "com.amazonaws.coda",
-        "DelegationDetail",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "StatusReason",
-    4,
-)
-.with_sensitive();
-static DELEGATIONDETAIL_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda#DelegationDetail$Description",
-        "com.amazonaws.coda",
-        "DelegationDetail",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "Description",
-    5,
-);
 static DELEGATIONDETAIL_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$ExpiresAt", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "ExpiresAt",
-    6,
+    4,
 );
 static DELEGATIONDETAIL_MEMBER_ACCEPTED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$AcceptedAt", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "AcceptedAt",
-    7,
+    5,
 );
 static DELEGATIONDETAIL_MEMBER_REVOKED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$RevokedAt", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "RevokedAt",
-    8,
+    6,
 );
 static DELEGATIONDETAIL_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$CreatedAt", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "CreatedAt",
-    9,
+    7,
 );
 static DELEGATIONDETAIL_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$UpdatedAt", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "UpdatedAt",
-    10,
+    8,
 );
 static DELEGATIONDETAIL_MEMBER_RENEWAL_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -90,7 +69,7 @@ static DELEGATIONDETAIL_MEMBER_RENEWAL_STATUS: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "RenewalStatus",
-    11,
+    9,
 );
 static DELEGATIONDETAIL_MEMBER_PROPOSED_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -100,7 +79,7 @@ static DELEGATIONDETAIL_MEMBER_PROPOSED_EXPIRES_AT: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "ProposedExpiresAt",
-    12,
+    10,
 );
 static DELEGATIONDETAIL_MEMBER_DEFAULT_ACCESS_GROUP_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -110,26 +89,29 @@ static DELEGATIONDETAIL_MEMBER_DEFAULT_ACCESS_GROUP_ARN: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "DefaultAccessGroupArn",
-    13,
+    11,
 );
 static DELEGATIONDETAIL_MEMBER_TARGET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$Target", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Union,
     "Target",
-    14,
+    12,
+);
+static DELEGATIONDETAIL_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.coda#DelegationDetail$Description",
+        "com.amazonaws.coda",
+        "DelegationDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "Description",
+    13,
 );
 static DELEGATIONDETAIL_MEMBER_TARGET_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$TargetName", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::String,
     "TargetName",
-    15,
-)
-.with_sensitive();
-static DELEGATIONDETAIL_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$Message", "com.amazonaws.coda", "DelegationDetail"),
-    ::aws_smithy_schema::ShapeType::String,
-    "Message",
-    16,
+    14,
 )
 .with_sensitive();
 static DELEGATIONDETAIL_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -148,7 +130,7 @@ static DELEGATIONDETAIL_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$Tags", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    17,
+    15,
 )
 .with_map_members(&DELEGATIONDETAIL_MEMBER_TAGS_KEY, &DELEGATIONDETAIL_MEMBER_TAGS_VALUE);
 static DELEGATIONDETAIL_MEMBER_ROLE_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -167,7 +149,7 @@ static DELEGATIONDETAIL_MEMBER_ROLE_TAGS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.coda#DelegationDetail$RoleTags", "com.amazonaws.coda", "DelegationDetail"),
     ::aws_smithy_schema::ShapeType::Map,
     "RoleTags",
-    18,
+    16,
 )
 .with_map_members(&DELEGATIONDETAIL_MEMBER_ROLE_TAGS_KEY, &DELEGATIONDETAIL_MEMBER_ROLE_TAGS_VALUE);
 static DELEGATIONDETAIL_MEMBER_ACCEPTANCE_ACKNOWLEDGMENTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -188,7 +170,7 @@ static DELEGATIONDETAIL_MEMBER_ACCEPTANCE_ACKNOWLEDGMENTS: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::List,
     "AcceptanceAcknowledgments",
-    19,
+    17,
 )
 .with_list_member(&DELEGATIONDETAIL_MEMBER_ACCEPTANCE_ACKNOWLEDGMENTS_MEMBER);
 static DELEGATIONDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -199,8 +181,6 @@ static DELEGATIONDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &DELEGATIONDETAIL_MEMBER_PACKAGE_ARN,
         &DELEGATIONDETAIL_MEMBER_TARGET_ACCOUNT_ID,
         &DELEGATIONDETAIL_MEMBER_STATUS,
-        &DELEGATIONDETAIL_MEMBER_STATUS_REASON,
-        &DELEGATIONDETAIL_MEMBER_DESCRIPTION,
         &DELEGATIONDETAIL_MEMBER_EXPIRES_AT,
         &DELEGATIONDETAIL_MEMBER_ACCEPTED_AT,
         &DELEGATIONDETAIL_MEMBER_REVOKED_AT,
@@ -210,8 +190,8 @@ static DELEGATIONDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &DELEGATIONDETAIL_MEMBER_PROPOSED_EXPIRES_AT,
         &DELEGATIONDETAIL_MEMBER_DEFAULT_ACCESS_GROUP_ARN,
         &DELEGATIONDETAIL_MEMBER_TARGET,
+        &DELEGATIONDETAIL_MEMBER_DESCRIPTION,
         &DELEGATIONDETAIL_MEMBER_TARGET_NAME,
-        &DELEGATIONDETAIL_MEMBER_MESSAGE,
         &DELEGATIONDETAIL_MEMBER_TAGS,
         &DELEGATIONDETAIL_MEMBER_ROLE_TAGS,
         &DELEGATIONDETAIL_MEMBER_ACCEPTANCE_ACKNOWLEDGMENTS,
@@ -247,12 +227,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Delegation
             let val = &self.status;
             ser.write_string(&DELEGATIONDETAIL_MEMBER_STATUS, val.as_str())?;
         }
-        if let Some(ref val) = self.status_reason {
-            ser.write_string(&DELEGATIONDETAIL_MEMBER_STATUS_REASON, val)?;
-        }
-        if let Some(ref val) = self.description {
-            ser.write_string(&DELEGATIONDETAIL_MEMBER_DESCRIPTION, val)?;
-        }
         {
             let val = &self.expires_at;
             ser.write_timestamp(&DELEGATIONDETAIL_MEMBER_EXPIRES_AT, val)?;
@@ -283,11 +257,11 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Delegation
         if let Some(ref val) = self.target {
             ser.write_struct(&DELEGATIONDETAIL_MEMBER_TARGET, val)?;
         }
+        if let Some(ref val) = self.description {
+            ser.write_string(&DELEGATIONDETAIL_MEMBER_DESCRIPTION, val)?;
+        }
         if let Some(ref val) = self.target_name {
             ser.write_string(&DELEGATIONDETAIL_MEMBER_TARGET_NAME, val)?;
-        }
-        if let Some(ref val) = self.message {
-            ser.write_string(&DELEGATIONDETAIL_MEMBER_MESSAGE, val)?;
         }
         if let Some(ref val) = self.tags {
             ser.write_map(
@@ -354,99 +328,85 @@ impl crate::types::builders::DelegationDetailBuilder {
                     self.status = Some(crate::types::DelegationStatus::from(deser.read_string(member)?.as_str()));
                 }
                 Some(4) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.status_reason = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(5) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.description = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(6) => {
                     self.expires_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(7) => {
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.accepted_at = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(8) => {
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.revoked_at = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(9) => {
+                Some(7) => {
                     self.created_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(10) => {
+                Some(8) => {
                     self.updated_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(11) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.renewal_status = Some(crate::types::RenewalStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(12) => {
+                Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.proposed_expires_at = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(13) => {
+                Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.default_access_group_arn = Some(deser.read_string(member)?);
                     }
                 }
-                Some(14) => {
+                Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.target = Some(crate::types::DelegationTarget::deserialize(deser)?);
                     }
                 }
-                Some(15) => {
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.target_name = Some(deser.read_string(member)?);
                     }
                 }
-                Some(16) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.message = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(17) => {
+                Some(15) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
-                Some(18) => {
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.role_tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
-                Some(19) => {
+                Some(17) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

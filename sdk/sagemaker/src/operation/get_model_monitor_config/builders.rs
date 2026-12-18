@@ -22,9 +22,7 @@ impl crate::operation::get_model_monitor_config::builders::GetModelMonitorConfig
 }
 /// Fluent builder constructing a request to `GetModelMonitorConfig`.
 ///
-/// <p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p><note>
-/// <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p>
-/// </note>
+/// <p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetModelMonitorConfigFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

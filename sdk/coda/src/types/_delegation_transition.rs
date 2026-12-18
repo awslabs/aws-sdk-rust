@@ -2,7 +2,7 @@
 
 /// <p>A delegation as returned by the operations that accept, reject, or revoke it, and by the operations that accept or reject its renewal. For full detail, call GetDelegation.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct DelegationTransition {
     /// <p>The ARN of the delegation.</p>
     pub delegation_arn: ::std::string::String,
@@ -12,10 +12,6 @@ pub struct DelegationTransition {
     pub target_account_id: ::std::string::String,
     /// <p>The status of the delegation.</p>
     pub status: crate::types::DelegationStatus,
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub status_reason: ::std::option::Option<::std::string::String>,
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub description: ::std::option::Option<::std::string::String>,
     /// <p>The date and time when the delegation and its grants expire.</p>
     pub expires_at: ::aws_smithy_types::DateTime,
     /// <p>The date and time when the delegation was accepted.</p>
@@ -53,14 +49,6 @@ impl DelegationTransition {
     pub fn status(&self) -> &crate::types::DelegationStatus {
         &self.status
     }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn status_reason(&self) -> ::std::option::Option<&str> {
-        self.status_reason.as_deref()
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn description(&self) -> ::std::option::Option<&str> {
-        self.description.as_deref()
-    }
     /// <p>The date and time when the delegation and its grants expire.</p>
     pub fn expires_at(&self) -> &::aws_smithy_types::DateTime {
         &self.expires_at
@@ -96,26 +84,6 @@ impl DelegationTransition {
         self.acceptance_acknowledgments.as_deref().unwrap_or_default()
     }
 }
-impl ::std::fmt::Debug for DelegationTransition {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        let mut formatter = f.debug_struct("DelegationTransition");
-        formatter.field("delegation_arn", &self.delegation_arn);
-        formatter.field("package_arn", &self.package_arn);
-        formatter.field("target_account_id", &self.target_account_id);
-        formatter.field("status", &self.status);
-        formatter.field("status_reason", &"*** Sensitive Data Redacted ***");
-        formatter.field("description", &self.description);
-        formatter.field("expires_at", &self.expires_at);
-        formatter.field("accepted_at", &self.accepted_at);
-        formatter.field("revoked_at", &self.revoked_at);
-        formatter.field("created_at", &self.created_at);
-        formatter.field("updated_at", &self.updated_at);
-        formatter.field("renewal_status", &self.renewal_status);
-        formatter.field("target", &self.target);
-        formatter.field("acceptance_acknowledgments", &self.acceptance_acknowledgments);
-        formatter.finish()
-    }
-}
 impl DelegationTransition {
     /// Creates a new builder-style object to manufacture [`DelegationTransition`](crate::types::DelegationTransition).
     pub fn builder() -> crate::types::builders::DelegationTransitionBuilder {
@@ -124,15 +92,13 @@ impl DelegationTransition {
 }
 
 /// A builder for [`DelegationTransition`](crate::types::DelegationTransition).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 #[non_exhaustive]
 pub struct DelegationTransitionBuilder {
     pub(crate) delegation_arn: ::std::option::Option<::std::string::String>,
     pub(crate) package_arn: ::std::option::Option<::std::string::String>,
     pub(crate) target_account_id: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::DelegationStatus>,
-    pub(crate) status_reason: ::std::option::Option<::std::string::String>,
-    pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) accepted_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) revoked_at: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -202,34 +168,6 @@ impl DelegationTransitionBuilder {
     /// <p>The status of the delegation.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::DelegationStatus> {
         &self.status
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn status_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.status_reason = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn set_status_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.status_reason = input;
-        self
-    }
-    /// <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
-    pub fn get_status_reason(&self) -> &::std::option::Option<::std::string::String> {
-        &self.status_reason
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.description = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.description = input;
-        self
-    }
-    /// <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
-    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
-        &self.description
     }
     /// <p>The date and time when the delegation and its grants expire.</p>
     /// This field is required.
@@ -388,8 +326,6 @@ impl DelegationTransitionBuilder {
                     "status was not specified but it is required when building DelegationTransition",
                 )
             })?,
-            status_reason: self.status_reason,
-            description: self.description,
             expires_at: self.expires_at.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "expires_at",
@@ -414,25 +350,5 @@ impl DelegationTransitionBuilder {
             target: self.target,
             acceptance_acknowledgments: self.acceptance_acknowledgments,
         })
-    }
-}
-impl ::std::fmt::Debug for DelegationTransitionBuilder {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        let mut formatter = f.debug_struct("DelegationTransitionBuilder");
-        formatter.field("delegation_arn", &self.delegation_arn);
-        formatter.field("package_arn", &self.package_arn);
-        formatter.field("target_account_id", &self.target_account_id);
-        formatter.field("status", &self.status);
-        formatter.field("status_reason", &"*** Sensitive Data Redacted ***");
-        formatter.field("description", &self.description);
-        formatter.field("expires_at", &self.expires_at);
-        formatter.field("accepted_at", &self.accepted_at);
-        formatter.field("revoked_at", &self.revoked_at);
-        formatter.field("created_at", &self.created_at);
-        formatter.field("updated_at", &self.updated_at);
-        formatter.field("renewal_status", &self.renewal_status);
-        formatter.field("target", &self.target);
-        formatter.field("acceptance_acknowledgments", &self.acceptance_acknowledgments);
-        formatter.finish()
     }
 }

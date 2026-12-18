@@ -60,17 +60,6 @@ static CREATEDELEGATIONINPUT_MEMBER_EXPIRES_AT: ::aws_smithy_schema::Schema<'sta
     "ExpiresAt",
     5,
 );
-static CREATEDELEGATIONINPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda.synthetic#CreateDelegationInput$Message",
-        "com.amazonaws.coda.synthetic",
-        "CreateDelegationInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "Message",
-    6,
-)
-.with_sensitive();
 static CREATEDELEGATIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.coda.synthetic#CreateDelegationInput$Description",
@@ -79,7 +68,7 @@ static CREATEDELEGATIONINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Description",
-    7,
+    6,
 );
 static CREATEDELEGATIONINPUT_MEMBER_CAPABILITY_PARAMETERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -99,7 +88,7 @@ static CREATEDELEGATIONINPUT_MEMBER_CAPABILITY_PARAMETERS: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::List,
     "CapabilityParameters",
-    8,
+    7,
 )
 .with_list_member(&CREATEDELEGATIONINPUT_MEMBER_CAPABILITY_PARAMETERS_MEMBER);
 static CREATEDELEGATIONINPUT_MEMBER_ROLE_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -122,7 +111,7 @@ static CREATEDELEGATIONINPUT_MEMBER_ROLE_TAGS: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "RoleTags",
-    9,
+    8,
 )
 .with_map_members(&CREATEDELEGATIONINPUT_MEMBER_ROLE_TAGS_KEY, &CREATEDELEGATIONINPUT_MEMBER_ROLE_TAGS_VALUE);
 static CREATEDELEGATIONINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -145,7 +134,7 @@ static CREATEDELEGATIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    10,
+    9,
 )
 .with_map_members(&CREATEDELEGATIONINPUT_MEMBER_TAGS_KEY, &CREATEDELEGATIONINPUT_MEMBER_TAGS_VALUE);
 static CREATEDELEGATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -162,7 +151,6 @@ static CREATEDELEGATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &CREATEDELEGATIONINPUT_MEMBER_TARGET,
         &CREATEDELEGATIONINPUT_MEMBER_TARGET_NAME,
         &CREATEDELEGATIONINPUT_MEMBER_EXPIRES_AT,
-        &CREATEDELEGATIONINPUT_MEMBER_MESSAGE,
         &CREATEDELEGATIONINPUT_MEMBER_DESCRIPTION,
         &CREATEDELEGATIONINPUT_MEMBER_CAPABILITY_PARAMETERS,
         &CREATEDELEGATIONINPUT_MEMBER_ROLE_TAGS,
@@ -202,9 +190,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.expires_at {
             ser.write_timestamp(&CREATEDELEGATIONINPUT_MEMBER_EXPIRES_AT, val)?;
-        }
-        if let Some(ref val) = self.message {
-            ser.write_string(&CREATEDELEGATIONINPUT_MEMBER_MESSAGE, val)?;
         }
         if let Some(ref val) = self.description {
             ser.write_string(&CREATEDELEGATIONINPUT_MEMBER_DESCRIPTION, val)?;
@@ -307,17 +292,10 @@ impl crate::operation::create_delegation::builders::CreateDelegationInputBuilder
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.message = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(7) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
                         self.description = Some(deser.read_string(member)?);
                     }
                 }
-                Some(8) => {
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -331,14 +309,14 @@ impl crate::operation::create_delegation::builders::CreateDelegationInputBuilder
                         });
                     }
                 }
-                Some(9) => {
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.role_tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
-                Some(10) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

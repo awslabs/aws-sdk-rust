@@ -16,8 +16,6 @@ pub struct CapabilityGrantDetail {
     pub r#type: crate::types::GrantType,
     /// <p>The status of the grant.</p>
     pub status: crate::types::GrantStatus,
-    /// <p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>
-    pub expires_at: ::aws_smithy_types::DateTime,
     /// <p>The date and time when the grant was created.</p>
     pub created_at: ::aws_smithy_types::DateTime,
     /// <p>The date and time when the grant was last updated.</p>
@@ -57,10 +55,6 @@ impl CapabilityGrantDetail {
     /// <p>The status of the grant.</p>
     pub fn status(&self) -> &crate::types::GrantStatus {
         &self.status
-    }
-    /// <p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>
-    pub fn expires_at(&self) -> &::aws_smithy_types::DateTime {
-        &self.expires_at
     }
     /// <p>The date and time when the grant was created.</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
@@ -102,7 +96,6 @@ pub struct CapabilityGrantDetailBuilder {
     pub(crate) linked_account_arn: ::std::option::Option<::std::string::String>,
     pub(crate) r#type: ::std::option::Option<crate::types::GrantType>,
     pub(crate) status: ::std::option::Option<crate::types::GrantStatus>,
-    pub(crate) expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) role_arn: ::std::option::Option<::std::string::String>,
@@ -200,21 +193,6 @@ impl CapabilityGrantDetailBuilder {
     pub fn get_status(&self) -> &::std::option::Option<crate::types::GrantStatus> {
         &self.status
     }
-    /// <p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>
-    /// This field is required.
-    pub fn expires_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
-        self.expires_at = ::std::option::Option::Some(input);
-        self
-    }
-    /// <p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>
-    pub fn set_expires_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
-        self.expires_at = input;
-        self
-    }
-    /// <p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>
-    pub fn get_expires_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
-        &self.expires_at
-    }
     /// <p>The date and time when the grant was created.</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
@@ -307,7 +285,6 @@ impl CapabilityGrantDetailBuilder {
     /// - [`linked_account_arn`](crate::types::builders::CapabilityGrantDetailBuilder::linked_account_arn)
     /// - [`r#type`](crate::types::builders::CapabilityGrantDetailBuilder::type)
     /// - [`status`](crate::types::builders::CapabilityGrantDetailBuilder::status)
-    /// - [`expires_at`](crate::types::builders::CapabilityGrantDetailBuilder::expires_at)
     /// - [`created_at`](crate::types::builders::CapabilityGrantDetailBuilder::created_at)
     /// - [`updated_at`](crate::types::builders::CapabilityGrantDetailBuilder::updated_at)
     pub fn build(self) -> ::std::result::Result<crate::types::CapabilityGrantDetail, ::aws_smithy_types::error::operation::BuildError> {
@@ -346,12 +323,6 @@ impl CapabilityGrantDetailBuilder {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "status",
                     "status was not specified but it is required when building CapabilityGrantDetail",
-                )
-            })?,
-            expires_at: self.expires_at.ok_or_else(|| {
-                ::aws_smithy_types::error::operation::BuildError::missing_field(
-                    "expires_at",
-                    "expires_at was not specified but it is required when building CapabilityGrantDetail",
                 )
             })?,
             created_at: self.created_at.ok_or_else(|| {

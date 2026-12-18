@@ -22,9 +22,7 @@ impl crate::operation::list_model_monitor_executions::builders::ListModelMonitor
 }
 /// Fluent builder constructing a request to `ListModelMonitorExecutions`.
 ///
-/// <p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p><note>
-/// <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p>
-/// </note>
+/// <p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListModelMonitorExecutionsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

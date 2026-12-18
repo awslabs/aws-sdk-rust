@@ -41,10 +41,10 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum DelegationAcknowledgment {
-    /// The customer acknowledges that they have reviewed the delegation's description and IAM
-    /// roles, including the underlying policies, understand the access that the delegation's
-    /// capability grants provide in the linked accounts, and are responsible for all actions taken
-    /// under the delegation using that access.
+    /// The customer acknowledges that they have reviewed the delegation and its IAM roles,
+    /// including the underlying policies, understand the access that the delegation's capability
+    /// grants provide in the linked accounts, and are responsible for all actions taken under the
+    /// delegation using that access.
     PolicyAndScopeReviewed,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

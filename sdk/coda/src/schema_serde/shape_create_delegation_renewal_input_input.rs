@@ -29,17 +29,6 @@ static CREATEDELEGATIONRENEWALINPUT_MEMBER_PROPOSED_EXPIRES_AT: ::aws_smithy_sch
     "ProposedExpiresAt",
     2,
 );
-static CREATEDELEGATIONRENEWALINPUT_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda.synthetic#CreateDelegationRenewalInput$Message",
-        "com.amazonaws.coda.synthetic",
-        "CreateDelegationRenewalInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "Message",
-    3,
-)
-.with_sensitive();
 static CREATEDELEGATIONRENEWALINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.coda.synthetic#CreateDelegationRenewalInput",
@@ -51,7 +40,6 @@ static CREATEDELEGATIONRENEWALINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static>
         &CREATEDELEGATIONRENEWALINPUT_MEMBER_CLIENT_TOKEN,
         &CREATEDELEGATIONRENEWALINPUT_MEMBER_DELEGATION_ARN,
         &CREATEDELEGATIONRENEWALINPUT_MEMBER_PROPOSED_EXPIRES_AT,
-        &CREATEDELEGATIONRENEWALINPUT_MEMBER_MESSAGE,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -78,9 +66,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.proposed_expires_at {
             ser.write_timestamp(&CREATEDELEGATIONRENEWALINPUT_MEMBER_PROPOSED_EXPIRES_AT, val)?;
-        }
-        if let Some(ref val) = self.message {
-            ser.write_string(&CREATEDELEGATIONRENEWALINPUT_MEMBER_MESSAGE, val)?;
         }
         Ok(())
     }
@@ -118,13 +103,6 @@ impl crate::operation::create_delegation_renewal::builders::CreateDelegationRene
                         deser.read_null()?;
                     } else {
                         self.proposed_expires_at = Some(deser.read_timestamp(member)?);
-                    }
-                }
-                Some(3) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.message = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

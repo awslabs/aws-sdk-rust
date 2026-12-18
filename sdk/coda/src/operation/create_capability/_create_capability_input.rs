@@ -9,7 +9,7 @@ pub struct CreateCapabilityInput {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The type of the capability. A <code>DELEGATION_AND_ACCESS</code> capability must specify <code>ManagedPolicyArns</code>, <code>PolicyDocument</code>, or both. A <code>DELEGATION_ONLY</code> capability cannot specify <code>DefaultRoleName</code>, <code>ManagedPolicyArns</code>, or <code>PolicyDocument</code>.</p>
     pub r#type: ::std::option::Option<crate::types::CapabilityType>,
-    /// <p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>
+    /// <p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>The default name for the IAM role provisioned in linked accounts.</p>
     pub default_role_name: ::std::option::Option<::std::string::String>,
@@ -35,7 +35,7 @@ impl CreateCapabilityInput {
     pub fn r#type(&self) -> ::std::option::Option<&crate::types::CapabilityType> {
         self.r#type.as_ref()
     }
-    /// <p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>
+    /// <p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
@@ -130,17 +130,17 @@ impl CreateCapabilityInputBuilder {
     pub fn get_type(&self) -> &::std::option::Option<crate::types::CapabilityType> {
         &self.r#type
     }
-    /// <p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>
+    /// <p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>
     pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.description = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>
+    /// <p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>
     pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.description = input;
         self
     }
-    /// <p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>
+    /// <p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }

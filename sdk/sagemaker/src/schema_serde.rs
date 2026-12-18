@@ -75,6 +75,10 @@ pub(crate) mod shape_ai_recommendation_accelerator_limit;
 
 pub(crate) mod shape_ai_recommendation_adapter_details;
 
+pub(crate) mod shape_ai_recommendation_cluster_config;
+
+pub(crate) mod shape_ai_recommendation_compute_allowance;
+
 pub(crate) mod shape_ai_recommendation_compute_spec;
 
 pub(crate) mod shape_ai_recommendation_constraint;
@@ -92,6 +96,8 @@ pub(crate) mod shape_ai_recommendation_instance_detail;
 pub(crate) mod shape_ai_recommendation_job_summary;
 
 pub(crate) mod shape_ai_recommendation_model_details;
+
+pub(crate) mod shape_ai_recommendation_node_limit;
 
 pub(crate) mod shape_ai_recommendation_node_selector;
 

@@ -23,9 +23,7 @@ impl crate::operation::update_model_monitor_config::builders::UpdateModelMonitor
 /// Fluent builder constructing a request to `UpdateModelMonitorConfig`.
 ///
 /// <p>Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a <code>ConflictException</code>.</p>
-/// <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p><note>
-/// <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p>
-/// </note>
+/// <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateModelMonitorConfigFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

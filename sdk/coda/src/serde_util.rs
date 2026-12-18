@@ -512,9 +512,6 @@ pub(crate) fn capability_grant_detail_correct_errors(
     if builder.status.is_none() {
         builder.status = "no value was set".parse::<crate::types::GrantStatus>().ok()
     }
-    if builder.expires_at.is_none() {
-        builder.expires_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
     if builder.created_at.is_none() {
         builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }

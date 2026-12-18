@@ -193,31 +193,17 @@ impl CreateDelegationFluentBuilder {
     pub fn get_expires_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         self.inner.get_expires_at()
     }
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub fn message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.inner = self.inner.message(input.into());
-        self
-    }
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub fn set_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.inner = self.inner.set_message(input);
-        self
-    }
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub fn get_message(&self) -> &::std::option::Option<::std::string::String> {
-        self.inner.get_message()
-    }
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.description(input.into());
         self
     }
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_description(input);
         self
     }
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_description()
     }

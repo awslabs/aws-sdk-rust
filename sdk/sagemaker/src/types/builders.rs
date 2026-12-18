@@ -527,6 +527,8 @@ pub use crate::types::_ai_model_source_s3::AiModelSourceS3Builder;
 
 pub use crate::types::_ai_capacity_reservation_config::AiCapacityReservationConfigBuilder;
 
+pub use crate::types::_ai_recommendation_cluster_config::AiRecommendationClusterConfigBuilder;
+
 pub use crate::types::_ai_recommendation_resource_limits::AiRecommendationResourceLimitsBuilder;
 
 pub use crate::types::_additional_s3_data_source::AdditionalS3DataSourceBuilder;
@@ -1108,6 +1110,8 @@ pub use crate::types::_desired_weight_and_capacity::DesiredWeightAndCapacityBuil
 pub use crate::types::_update_template_provider::UpdateTemplateProviderBuilder;
 
 pub use crate::types::_ai_recommendation_constraint::AiRecommendationConstraintBuilder;
+
+pub use crate::types::_ai_recommendation_compute_allowance::AiRecommendationComputeAllowanceBuilder;
 
 pub use crate::types::_ai_adapter_model_package_entry::AiAdapterModelPackageEntryBuilder;
 
@@ -1702,6 +1706,8 @@ pub use crate::types::_transform_job::TransformJobBuilder;
 pub use crate::types::_model_dashboard_model_card::ModelDashboardModelCardBuilder;
 
 pub use crate::types::_reserved_capacity_offering::ReservedCapacityOfferingBuilder;
+
+pub use crate::types::_ai_recommendation_node_limit::AiRecommendationNodeLimitBuilder;
 
 pub use crate::types::_ai_recommendation_node_selector::AiRecommendationNodeSelectorBuilder;
 

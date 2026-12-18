@@ -19,17 +19,6 @@ static REJECTDELEGATIONINPUT_MEMBER_DELEGATION_ARN: ::aws_smithy_schema::Schema<
     "DelegationArn",
     1,
 );
-static REJECTDELEGATIONINPUT_MEMBER_STATUS_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
-    ::aws_smithy_schema::ShapeId::from_parts(
-        "com.amazonaws.coda.synthetic#RejectDelegationInput$StatusReason",
-        "com.amazonaws.coda.synthetic",
-        "RejectDelegationInput",
-    ),
-    ::aws_smithy_schema::ShapeType::String,
-    "StatusReason",
-    2,
-)
-.with_sensitive();
 static REJECTDELEGATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.coda.synthetic#RejectDelegationInput",
@@ -37,11 +26,7 @@ static REJECTDELEGATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         "RejectDelegationInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[
-        &REJECTDELEGATIONINPUT_MEMBER_CLIENT_TOKEN,
-        &REJECTDELEGATIONINPUT_MEMBER_DELEGATION_ARN,
-        &REJECTDELEGATIONINPUT_MEMBER_STATUS_REASON,
-    ],
+    &[&REJECTDELEGATIONINPUT_MEMBER_CLIENT_TOKEN, &REJECTDELEGATIONINPUT_MEMBER_DELEGATION_ARN],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
 .with_original_name("RejectDelegationInput");
@@ -64,9 +49,6 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::reject
         }
         if let Some(ref val) = self.delegation_arn {
             ser.write_string(&REJECTDELEGATIONINPUT_MEMBER_DELEGATION_ARN, val)?;
-        }
-        if let Some(ref val) = self.status_reason {
-            ser.write_string(&REJECTDELEGATIONINPUT_MEMBER_STATUS_REASON, val)?;
         }
         Ok(())
     }
@@ -97,13 +79,6 @@ impl crate::operation::reject_delegation::builders::RejectDelegationInputBuilder
                         deser.read_null()?;
                     } else {
                         self.delegation_arn = Some(deser.read_string(member)?);
-                    }
-                }
-                Some(2) => {
-                    if deser.is_null() {
-                        deser.read_null()?;
-                    } else {
-                        self.status_reason = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

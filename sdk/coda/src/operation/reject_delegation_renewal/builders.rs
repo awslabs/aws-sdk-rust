@@ -137,18 +137,4 @@ impl RejectDelegationRenewalFluentBuilder {
     pub fn get_delegation_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_delegation_arn()
     }
-    /// <p>The reason for rejecting the renewal.</p>
-    pub fn status_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.inner = self.inner.status_reason(input.into());
-        self
-    }
-    /// <p>The reason for rejecting the renewal.</p>
-    pub fn set_status_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.inner = self.inner.set_status_reason(input);
-        self
-    }
-    /// <p>The reason for rejecting the renewal.</p>
-    pub fn get_status_reason(&self) -> &::std::option::Option<::std::string::String> {
-        self.inner.get_status_reason()
-    }
 }

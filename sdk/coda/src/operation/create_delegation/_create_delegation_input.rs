@@ -15,9 +15,7 @@ pub struct CreateDelegationInput {
     pub target_name: ::std::option::Option<::std::string::String>,
     /// <p>The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are inclusive.</p>
     pub expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub message: ::std::option::Option<::std::string::String>,
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Per-capability inputs for the package's capabilities, one entry per capability, keyed by capability ARN. An entry can set parameter values and a <code>RoleName</code> to use for the capability in place of its <code>DefaultRoleName</code>. An entry that sets neither has no effect.</p>
     pub capability_parameters: ::std::option::Option<::std::vec::Vec<crate::types::DelegationCapabilityParameter>>,
@@ -51,11 +49,7 @@ impl CreateDelegationInput {
     pub fn expires_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.expires_at.as_ref()
     }
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub fn message(&self) -> ::std::option::Option<&str> {
-        self.message.as_deref()
-    }
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
@@ -83,7 +77,6 @@ impl ::std::fmt::Debug for CreateDelegationInput {
         formatter.field("target", &self.target);
         formatter.field("target_name", &"*** Sensitive Data Redacted ***");
         formatter.field("expires_at", &self.expires_at);
-        formatter.field("message", &"*** Sensitive Data Redacted ***");
         formatter.field("description", &self.description);
         formatter.field("capability_parameters", &self.capability_parameters);
         formatter.field("role_tags", &self.role_tags);
@@ -108,7 +101,6 @@ pub struct CreateDelegationInputBuilder {
     pub(crate) target: ::std::option::Option<crate::types::DelegationTarget>,
     pub(crate) target_name: ::std::option::Option<::std::string::String>,
     pub(crate) expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
-    pub(crate) message: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) capability_parameters: ::std::option::Option<::std::vec::Vec<crate::types::DelegationCapabilityParameter>>,
     pub(crate) role_tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -203,31 +195,17 @@ impl CreateDelegationInputBuilder {
     pub fn get_expires_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.expires_at
     }
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub fn message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
-        self.message = ::std::option::Option::Some(input.into());
-        self
-    }
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub fn set_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
-        self.message = input;
-        self
-    }
-    /// <p>A message delivered to the customer with the offer.</p>
-    pub fn get_message(&self) -> &::std::option::Option<::std::string::String> {
-        &self.message
-    }
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.description = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.description = input;
         self
     }
-    /// <p>A description of the delegation, shown to the customer.</p>
+    /// <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
@@ -302,7 +280,6 @@ impl CreateDelegationInputBuilder {
             target: self.target,
             target_name: self.target_name,
             expires_at: self.expires_at,
-            message: self.message,
             description: self.description,
             capability_parameters: self.capability_parameters,
             role_tags: self.role_tags,
@@ -319,7 +296,6 @@ impl ::std::fmt::Debug for CreateDelegationInputBuilder {
         formatter.field("target", &self.target);
         formatter.field("target_name", &"*** Sensitive Data Redacted ***");
         formatter.field("expires_at", &self.expires_at);
-        formatter.field("message", &"*** Sensitive Data Redacted ***");
         formatter.field("description", &self.description);
         formatter.field("capability_parameters", &self.capability_parameters);
         formatter.field("role_tags", &self.role_tags);

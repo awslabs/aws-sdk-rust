@@ -953,6 +953,8 @@ pub use crate::types::_ai_recommendation_inference_framework::AiRecommendationIn
 
 pub use crate::types::_ai_capacity_reservation_config::AiCapacityReservationConfig;
 
+pub use crate::types::_ai_recommendation_cluster_config::AiRecommendationClusterConfig;
+
 pub use crate::types::_ai_recommendation_resource_limits::AiRecommendationResourceLimits;
 
 pub use crate::types::_workload_spec::WorkloadSpec;
@@ -1686,6 +1688,8 @@ pub use crate::types::_ai_recommendation_constraint::AiRecommendationConstraint;
 pub use crate::types::_ai_recommendation_instance_type::AiRecommendationInstanceType;
 
 pub use crate::types::_ai_capacity_reservation_preference::AiCapacityReservationPreference;
+
+pub use crate::types::_ai_recommendation_compute_allowance::AiRecommendationComputeAllowance;
 
 pub use crate::types::_ai_adapter_model_package_entry::AiAdapterModelPackageEntry;
 
@@ -2483,6 +2487,8 @@ pub use crate::types::_reserved_capacity_offering::ReservedCapacityOffering;
 
 pub use crate::types::_node_unavailability_type::NodeUnavailabilityType;
 
+pub use crate::types::_ai_recommendation_node_limit::AiRecommendationNodeLimit;
+
 pub use crate::types::_ai_recommendation_node_selector::AiRecommendationNodeSelector;
 
 pub use crate::types::_ai_workload_s3_data_source::AiWorkloadS3DataSource;
@@ -2709,6 +2715,10 @@ mod _ai_recommendation_accelerator_limit;
 
 mod _ai_recommendation_adapter_details;
 
+mod _ai_recommendation_cluster_config;
+
+mod _ai_recommendation_compute_allowance;
+
 mod _ai_recommendation_compute_spec;
 
 mod _ai_recommendation_constraint;
@@ -2736,6 +2746,8 @@ mod _ai_recommendation_job_summary;
 mod _ai_recommendation_metric;
 
 mod _ai_recommendation_model_details;
+
+mod _ai_recommendation_node_limit;
 
 mod _ai_recommendation_node_selector;
 
