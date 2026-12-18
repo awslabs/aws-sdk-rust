@@ -2939,6 +2939,10 @@ source_hash = 'b567ea1610b7fa7342f2f15be8862c1d8808fd3c7d6ff3084a09f77b53efddb1'
 category = 'AwsRuntime'
 version = '0.0.0'
 source_hash = '8868389e4af0581eae5ad2381638b2ab1896120cc97ee32b2dc56b91ccbba745'
+
+[release]
+tag = 'release-2026-12-18'
+
 [release.crates]
 aws-sdk-cloudformation = '1.148.0'
 aws-sdk-coda = '1.1.0'
