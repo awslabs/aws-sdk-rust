@@ -952,6 +952,74 @@ impl From<crate::operation::create_members::CreateMembersError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_provider_deployment::CreateProviderDeploymentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_provider_deployment::CreateProviderDeploymentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_provider_deployment::CreateProviderDeploymentError> for Error {
+    fn from(err: crate::operation::create_provider_deployment::CreateProviderDeploymentError) -> Self {
+        match err {
+            crate::operation::create_provider_deployment::CreateProviderDeploymentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_provider_deployment::CreateProviderDeploymentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_provider_deployment::CreateProviderDeploymentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_provider_deployment::CreateProviderDeploymentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_provider_deployment::CreateProviderDeploymentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::create_provider_deployment::CreateProviderDeploymentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_provider_deployment::CreateProviderDeploymentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_provider_tenant::CreateProviderTenantError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_provider_tenant::CreateProviderTenantError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_provider_tenant::CreateProviderTenantError> for Error {
+    fn from(err: crate::operation::create_provider_tenant::CreateProviderTenantError) -> Self {
+        match err {
+            crate::operation::create_provider_tenant::CreateProviderTenantError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_provider_tenant::CreateProviderTenantError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_provider_tenant::CreateProviderTenantError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_provider_tenant::CreateProviderTenantError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_provider_tenant::CreateProviderTenantError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_provider_tenant::CreateProviderTenantError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_ticket_v2::CreateTicketV2Error, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1315,6 +1383,77 @@ impl From<crate::operation::delete_members::DeleteMembersError> for Error {
             crate::operation::delete_members::DeleteMembersError::LimitExceededException(inner) => Error::LimitExceededException(inner),
             crate::operation::delete_members::DeleteMembersError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::delete_members::DeleteMembersError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_provider_deployment::DeleteProviderDeploymentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_provider_deployment::DeleteProviderDeploymentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_provider_deployment::DeleteProviderDeploymentError> for Error {
+    fn from(err: crate::operation::delete_provider_deployment::DeleteProviderDeploymentError) -> Self {
+        match err {
+            crate::operation::delete_provider_deployment::DeleteProviderDeploymentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_provider_deployment::DeleteProviderDeploymentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_provider_deployment::DeleteProviderDeploymentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_provider_deployment::DeleteProviderDeploymentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_provider_deployment::DeleteProviderDeploymentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_provider_deployment::DeleteProviderDeploymentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_provider_deployment::DeleteProviderDeploymentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_provider_tenant::DeleteProviderTenantError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_provider_tenant::DeleteProviderTenantError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_provider_tenant::DeleteProviderTenantError> for Error {
+    fn from(err: crate::operation::delete_provider_tenant::DeleteProviderTenantError) -> Self {
+        match err {
+            crate::operation::delete_provider_tenant::DeleteProviderTenantError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_provider_tenant::DeleteProviderTenantError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_provider_tenant::DeleteProviderTenantError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_provider_tenant::DeleteProviderTenantError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_provider_tenant::DeleteProviderTenantError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_provider_tenant::DeleteProviderTenantError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_provider_tenant::DeleteProviderTenantError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2720,6 +2859,69 @@ impl From<crate::operation::get_members::GetMembersError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_provider_deployment::GetProviderDeploymentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_provider_deployment::GetProviderDeploymentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_provider_deployment::GetProviderDeploymentError> for Error {
+    fn from(err: crate::operation::get_provider_deployment::GetProviderDeploymentError) -> Self {
+        match err {
+            crate::operation::get_provider_deployment::GetProviderDeploymentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_provider_deployment::GetProviderDeploymentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_provider_deployment::GetProviderDeploymentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_provider_deployment::GetProviderDeploymentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_provider_deployment::GetProviderDeploymentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_provider_deployment::GetProviderDeploymentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_provider_tenant::GetProviderTenantError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_provider_tenant::GetProviderTenantError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_provider_tenant::GetProviderTenantError> for Error {
+    fn from(err: crate::operation::get_provider_tenant::GetProviderTenantError) -> Self {
+        match err {
+            crate::operation::get_provider_tenant::GetProviderTenantError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_provider_tenant::GetProviderTenantError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::get_provider_tenant::GetProviderTenantError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_provider_tenant::GetProviderTenantError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_provider_tenant::GetProviderTenantError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_provider_tenant::GetProviderTenantError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_provider_tenant::GetProviderTenantError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_recommended_policy_v2::GetRecommendedPolicyV2Error, R>>
     for Error
 where
@@ -3585,6 +3787,69 @@ impl From<crate::operation::list_organization_admin_accounts::ListOrganizationAd
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_provider_deployments::ListProviderDeploymentsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_provider_deployments::ListProviderDeploymentsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_provider_deployments::ListProviderDeploymentsError> for Error {
+    fn from(err: crate::operation::list_provider_deployments::ListProviderDeploymentsError) -> Self {
+        match err {
+            crate::operation::list_provider_deployments::ListProviderDeploymentsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_provider_deployments::ListProviderDeploymentsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_provider_deployments::ListProviderDeploymentsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_provider_deployments::ListProviderDeploymentsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_provider_deployments::ListProviderDeploymentsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_provider_tenants::ListProviderTenantsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_provider_tenants::ListProviderTenantsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_provider_tenants::ListProviderTenantsError> for Error {
+    fn from(err: crate::operation::list_provider_tenants::ListProviderTenantsError) -> Self {
+        match err {
+            crate::operation::list_provider_tenants::ListProviderTenantsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_provider_tenants::ListProviderTenantsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_provider_tenants::ListProviderTenantsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_provider_tenants::ListProviderTenantsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_provider_tenants::ListProviderTenantsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
@@ -3696,6 +3961,38 @@ impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> fo
                 Error::ResourceNotFoundException(inner)
             }
             crate::operation::list_tags_for_resource::ListTagsForResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_provider_parameters::PutProviderParametersError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_provider_parameters::PutProviderParametersError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_provider_parameters::PutProviderParametersError> for Error {
+    fn from(err: crate::operation::put_provider_parameters::PutProviderParametersError) -> Self {
+        match err {
+            crate::operation::put_provider_parameters::PutProviderParametersError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_provider_parameters::PutProviderParametersError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::put_provider_parameters::PutProviderParametersError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_provider_parameters::PutProviderParametersError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::put_provider_parameters::PutProviderParametersError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::put_provider_parameters::PutProviderParametersError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3866,6 +4163,46 @@ impl From<crate::operation::start_export_job_v2::StartExportJobV2Error> for Erro
             crate::operation::start_export_job_v2::StartExportJobV2Error::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::start_export_job_v2::StartExportJobV2Error::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::start_export_job_v2::StartExportJobV2Error::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_provider_deployment::StartProviderDeploymentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_provider_deployment::StartProviderDeploymentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_provider_deployment::StartProviderDeploymentError> for Error {
+    fn from(err: crate::operation::start_provider_deployment::StartProviderDeploymentError) -> Self {
+        match err {
+            crate::operation::start_provider_deployment::StartProviderDeploymentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::start_provider_deployment::StartProviderDeploymentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::start_provider_deployment::StartProviderDeploymentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::start_provider_deployment::StartProviderDeploymentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::start_provider_deployment::StartProviderDeploymentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::start_provider_deployment::StartProviderDeploymentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::start_provider_deployment::StartProviderDeploymentError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -4253,6 +4590,77 @@ impl From<crate::operation::update_organization_configuration::UpdateOrganizatio
                 Error::ResourceNotFoundException(inner)
             }
             crate::operation::update_organization_configuration::UpdateOrganizationConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_provider_deployment::UpdateProviderDeploymentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_provider_deployment::UpdateProviderDeploymentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_provider_deployment::UpdateProviderDeploymentError> for Error {
+    fn from(err: crate::operation::update_provider_deployment::UpdateProviderDeploymentError) -> Self {
+        match err {
+            crate::operation::update_provider_deployment::UpdateProviderDeploymentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_provider_deployment::UpdateProviderDeploymentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_provider_deployment::UpdateProviderDeploymentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_provider_deployment::UpdateProviderDeploymentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_provider_deployment::UpdateProviderDeploymentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::update_provider_deployment::UpdateProviderDeploymentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::update_provider_deployment::UpdateProviderDeploymentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_provider_tenant::UpdateProviderTenantError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_provider_tenant::UpdateProviderTenantError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_provider_tenant::UpdateProviderTenantError> for Error {
+    fn from(err: crate::operation::update_provider_tenant::UpdateProviderTenantError) -> Self {
+        match err {
+            crate::operation::update_provider_tenant::UpdateProviderTenantError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_provider_tenant::UpdateProviderTenantError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_provider_tenant::UpdateProviderTenantError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_provider_tenant::UpdateProviderTenantError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_provider_tenant::UpdateProviderTenantError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_provider_tenant::UpdateProviderTenantError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_provider_tenant::UpdateProviderTenantError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

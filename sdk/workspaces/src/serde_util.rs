@@ -949,3 +949,12 @@ pub(crate) fn user_setting_correct_errors(mut builder: crate::types::builders::U
     }
     builder
 }
+
+pub(crate) fn work_space_application_summary_correct_errors(
+    mut builder: crate::types::builders::WorkSpaceApplicationSummaryBuilder,
+) -> crate::types::builders::WorkSpaceApplicationSummaryBuilder {
+    if builder.application_id.is_none() {
+        builder.application_id = Some(Default::default())
+    }
+    builder
+}

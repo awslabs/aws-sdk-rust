@@ -30,6 +30,16 @@ static CUSTOMTEMPLATE_MEMBER_TEMPLATE_INSTRUCTIONS: ::aws_smithy_schema::Schema<
     1,
 )
 .with_list_member(&CUSTOMTEMPLATE_MEMBER_TEMPLATE_INSTRUCTIONS_MEMBER);
+static CUSTOMTEMPLATE_MEMBER_BASE_SECTIONS_TO_INCLUDE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connecthealth#CustomTemplate$baseSectionsToInclude",
+        "com.amazonaws.connecthealth",
+        "CustomTemplate",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "baseSectionsToInclude",
+    2,
+);
 static CUSTOMTEMPLATE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connecthealth#CustomTemplate",
@@ -37,7 +47,11 @@ static CUSTOMTEMPLATE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         "CustomTemplate",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&CUSTOMTEMPLATE_MEMBER_TEMPLATE_TYPE, &CUSTOMTEMPLATE_MEMBER_TEMPLATE_INSTRUCTIONS],
+    &[
+        &CUSTOMTEMPLATE_MEMBER_TEMPLATE_TYPE,
+        &CUSTOMTEMPLATE_MEMBER_TEMPLATE_INSTRUCTIONS,
+        &CUSTOMTEMPLATE_MEMBER_BASE_SECTIONS_TO_INCLUDE,
+    ],
 );
 impl crate::types::CustomTemplate {
     /// The schema for this shape.
@@ -70,6 +84,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CustomTemp
                 },
             )?;
         }
+        if let Some(ref val) = self.base_sections_to_include {
+            ser.write_struct(&CUSTOMTEMPLATE_MEMBER_BASE_SECTIONS_TO_INCLUDE, val)?;
+        }
         Ok(())
     }
 }
@@ -100,6 +117,13 @@ impl crate::types::builders::CustomTemplateBuilder {
                         container
                     });
                 }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.base_sections_to_include = Some(crate::types::BaseSectionSelection::deserialize(deser)?);
+                    }
+                }
                 _ => {}
             }
             Ok(())
@@ -114,7 +138,6 @@ impl crate::types::CustomTemplate {
     ) -> ::std::result::Result<Self, ::aws_smithy_schema::serde::SerdeError> {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
-        builder.template_instructions = builder.template_instructions.or(Some(Vec::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }
 }

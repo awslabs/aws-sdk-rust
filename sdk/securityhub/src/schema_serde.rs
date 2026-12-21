@@ -1209,6 +1209,14 @@ pub(crate) mod shape_create_members_input_input;
 
 pub(crate) mod shape_create_members_output_output;
 
+pub(crate) mod shape_create_provider_deployment_input_input;
+
+pub(crate) mod shape_create_provider_deployment_output_output;
+
+pub(crate) mod shape_create_provider_tenant_input_input;
+
+pub(crate) mod shape_create_provider_tenant_output_output;
+
 pub(crate) mod shape_create_ticket_v2_input_input;
 
 pub(crate) mod shape_create_ticket_v2_output_output;
@@ -1284,6 +1292,18 @@ pub(crate) mod shape_delete_invitations_output_output;
 pub(crate) mod shape_delete_members_input_input;
 
 pub(crate) mod shape_delete_members_output_output;
+
+pub(crate) mod shape_delete_provider_deployment_input_input;
+
+pub(crate) mod shape_delete_provider_deployment_output_output;
+
+pub(crate) mod shape_delete_provider_tenant_input_input;
+
+pub(crate) mod shape_delete_provider_tenant_output_output;
+
+pub(crate) mod shape_deployment_parameter;
+
+pub(crate) mod shape_deployment_targets;
 
 pub(crate) mod shape_describe_action_targets_input_input;
 
@@ -1527,6 +1547,14 @@ pub(crate) mod shape_get_members_input_input;
 
 pub(crate) mod shape_get_members_output_output;
 
+pub(crate) mod shape_get_provider_deployment_input_input;
+
+pub(crate) mod shape_get_provider_deployment_output_output;
+
+pub(crate) mod shape_get_provider_tenant_input_input;
+
+pub(crate) mod shape_get_provider_tenant_output_output;
+
 pub(crate) mod shape_get_recommended_policy_v2_input_input;
 
 pub(crate) mod shape_get_recommended_policy_v2_output_output;
@@ -1681,6 +1709,14 @@ pub(crate) mod shape_list_organization_admin_accounts_input_input;
 
 pub(crate) mod shape_list_organization_admin_accounts_output_output;
 
+pub(crate) mod shape_list_provider_deployments_input_input;
+
+pub(crate) mod shape_list_provider_deployments_output_output;
+
+pub(crate) mod shape_list_provider_tenants_input_input;
+
+pub(crate) mod shape_list_provider_tenants_output_output;
+
 pub(crate) mod shape_list_security_control_definitions_input_input;
 
 pub(crate) mod shape_list_security_control_definitions_output_output;
@@ -1779,11 +1815,21 @@ pub(crate) mod shape_propagating_vgw_set_details;
 
 pub(crate) mod shape_provider_configuration;
 
+pub(crate) mod shape_provider_deployment_summary;
+
 pub(crate) mod shape_provider_detail;
+
+pub(crate) mod shape_provider_parameter;
 
 pub(crate) mod shape_provider_summary;
 
+pub(crate) mod shape_provider_tenant_summary;
+
 pub(crate) mod shape_provider_update_configuration;
+
+pub(crate) mod shape_put_provider_parameters_input_input;
+
+pub(crate) mod shape_put_provider_parameters_output_output;
 
 pub(crate) mod shape_range;
 
@@ -2017,6 +2063,10 @@ pub(crate) mod shape_start_export_job_v2_input_input;
 
 pub(crate) mod shape_start_export_job_v2_output_output;
 
+pub(crate) mod shape_start_provider_deployment_input_input;
+
+pub(crate) mod shape_start_provider_deployment_output_output;
+
 pub(crate) mod shape_stateless_custom_action_definition;
 
 pub(crate) mod shape_stateless_custom_publish_metric_action;
@@ -2036,6 +2086,8 @@ pub(crate) mod shape_tag_resource_input_input;
 pub(crate) mod shape_tag_resource_output_output;
 
 pub(crate) mod shape_target;
+
+pub(crate) mod shape_tenant_data_item;
 
 pub(crate) mod shape_threat;
 
@@ -2104,6 +2156,14 @@ pub(crate) mod shape_update_insight_output_output;
 pub(crate) mod shape_update_organization_configuration_input_input;
 
 pub(crate) mod shape_update_organization_configuration_output_output;
+
+pub(crate) mod shape_update_provider_deployment_input_input;
+
+pub(crate) mod shape_update_provider_deployment_output_output;
+
+pub(crate) mod shape_update_provider_tenant_input_input;
+
+pub(crate) mod shape_update_provider_tenant_output_output;
 
 pub(crate) mod shape_update_security_control_input_input;
 

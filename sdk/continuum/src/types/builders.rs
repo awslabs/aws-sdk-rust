@@ -77,6 +77,8 @@ pub use crate::types::_finding_validation::FindingValidationBuilder;
 
 pub use crate::types::_finding_posture::FindingPostureBuilder;
 
+pub use crate::types::_code_source_repository::CodeSourceRepositoryBuilder;
+
 pub use crate::types::_issue_patch_delivery::IssuePatchDeliveryBuilder;
 
 pub use crate::types::_issue_artifact_producer_summary::IssueArtifactProducerSummaryBuilder;

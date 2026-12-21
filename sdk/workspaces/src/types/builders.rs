@@ -201,6 +201,8 @@ pub use crate::types::_idc_config::IdcConfigBuilder;
 
 pub use crate::types::_update_result::UpdateResultBuilder;
 
+pub use crate::types::_snapshot_properties::SnapshotPropertiesBuilder;
+
 pub use crate::types::_network_access_configuration::NetworkAccessConfigurationBuilder;
 
 pub use crate::types::_workspace_model::WorkspaceModelBuilder;
@@ -224,3 +226,11 @@ pub use crate::types::_connection_alias_association::ConnectionAliasAssociationB
 pub use crate::types::_error_details::ErrorDetailsBuilder;
 
 pub use crate::types::_access_endpoint::AccessEndpointBuilder;
+
+pub use crate::types::_snapshot_property_difference::SnapshotPropertyDifferenceBuilder;
+
+pub use crate::types::_snapshot_property_difference_details::SnapshotPropertyDifferenceDetailsBuilder;
+
+pub use crate::types::_installed_applications_difference::InstalledApplicationsDifferenceBuilder;
+
+pub use crate::types::_work_space_application_summary::WorkSpaceApplicationSummaryBuilder;

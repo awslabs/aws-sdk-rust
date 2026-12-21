@@ -44,6 +44,7 @@
 ///     AwsRegion::MeSouth1 => { /* ... */ },
 ///     AwsRegion::MxCentral1 => { /* ... */ },
 ///     AwsRegion::SaEast1 => { /* ... */ },
+///     AwsRegion::SaWest1 => { /* ... */ },
 ///     AwsRegion::UsEast1 => { /* ... */ },
 ///     AwsRegion::UsEast2 => { /* ... */ },
 ///     AwsRegion::UsWest1 => { /* ... */ },
@@ -141,6 +142,8 @@ pub enum AwsRegion {
     #[allow(missing_docs)] // documentation missing in model
     SaEast1,
     #[allow(missing_docs)] // documentation missing in model
+    SaWest1,
+    #[allow(missing_docs)] // documentation missing in model
     UsEast1,
     #[allow(missing_docs)] // documentation missing in model
     UsEast2,
@@ -187,6 +190,7 @@ impl ::std::convert::From<&str> for AwsRegion {
             "me-south-1" => AwsRegion::MeSouth1,
             "mx-central-1" => AwsRegion::MxCentral1,
             "sa-east-1" => AwsRegion::SaEast1,
+            "sa-west-1" => AwsRegion::SaWest1,
             "us-east-1" => AwsRegion::UsEast1,
             "us-east-2" => AwsRegion::UsEast2,
             "us-west-1" => AwsRegion::UsWest1,
@@ -238,6 +242,7 @@ impl AwsRegion {
             AwsRegion::MeSouth1 => "me-south-1",
             AwsRegion::MxCentral1 => "mx-central-1",
             AwsRegion::SaEast1 => "sa-east-1",
+            AwsRegion::SaWest1 => "sa-west-1",
             AwsRegion::UsEast1 => "us-east-1",
             AwsRegion::UsEast2 => "us-east-2",
             AwsRegion::UsWest1 => "us-west-1",
@@ -280,6 +285,7 @@ impl AwsRegion {
             "me-south-1",
             "mx-central-1",
             "sa-east-1",
+            "sa-west-1",
             "us-east-1",
             "us-east-2",
             "us-west-1",
@@ -339,6 +345,7 @@ impl ::std::fmt::Display for AwsRegion {
             AwsRegion::MeSouth1 => write!(f, "me-south-1"),
             AwsRegion::MxCentral1 => write!(f, "mx-central-1"),
             AwsRegion::SaEast1 => write!(f, "sa-east-1"),
+            AwsRegion::SaWest1 => write!(f, "sa-west-1"),
             AwsRegion::UsEast1 => write!(f, "us-east-1"),
             AwsRegion::UsEast2 => write!(f, "us-east-2"),
             AwsRegion::UsWest1 => write!(f, "us-west-1"),

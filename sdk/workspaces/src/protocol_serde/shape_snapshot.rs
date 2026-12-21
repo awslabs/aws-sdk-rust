@@ -19,6 +19,17 @@ pub(crate) fn de_snapshot(
             "SnapshotTime" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_snapshot_time(Some(decoder.timestamp()?)))
             })?,
+            "ExpirationTime" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_expiration_time(Some(decoder.timestamp()?)))
+            })?,
+            "SnapshotProperties" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_snapshot_properties(Some(crate::protocol_serde::shape_snapshot_properties::de_snapshot_properties(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

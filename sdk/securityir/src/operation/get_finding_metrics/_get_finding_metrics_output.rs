@@ -12,7 +12,7 @@ pub struct GetFindingMetricsOutput {
     pub findings_triaged: i64,
     /// <p>The number of triaged findings that were closed as false positives during the requested date range.</p>
     pub findings_triaged_false_positive: i64,
-    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The total number of findings investigated during the requested date range.
     pub total_findings_investigated: ::std::option::Option<i64>,
     /// <p>The number of findings investigated during the requested date range.</p>
     pub findings_investigated: i64,
@@ -24,13 +24,13 @@ pub struct GetFindingMetricsOutput {
     pub findings_escalated_false_positive: i64,
     /// <p>The number of findings confirmed as true positives during the requested date range.</p>
     pub findings_true_positive: i64,
-    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings whose triage was in progress during the requested date range.
     pub findings_triaged_in_progress: ::std::option::Option<i64>,
     /// <p>The number of findings whose investigation was in progress during the requested date range.</p>
     pub findings_investigated_in_progress: i64,
     /// <p>The number of findings whose escalation was in progress during the requested date range.</p>
     pub findings_escalated_in_progress: i64,
-    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings triaged as posture or low-fidelity during the requested date range.
     pub posture_findings: ::std::option::Option<i64>,
     _request_id: Option<String>,
 }
@@ -51,7 +51,7 @@ impl GetFindingMetricsOutput {
     pub fn findings_triaged_false_positive(&self) -> i64 {
         self.findings_triaged_false_positive
     }
-    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The total number of findings investigated during the requested date range.
     pub fn total_findings_investigated(&self) -> ::std::option::Option<i64> {
         self.total_findings_investigated
     }
@@ -75,7 +75,7 @@ impl GetFindingMetricsOutput {
     pub fn findings_true_positive(&self) -> i64 {
         self.findings_true_positive
     }
-    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings whose triage was in progress during the requested date range.
     pub fn findings_triaged_in_progress(&self) -> ::std::option::Option<i64> {
         self.findings_triaged_in_progress
     }
@@ -87,7 +87,7 @@ impl GetFindingMetricsOutput {
     pub fn findings_escalated_in_progress(&self) -> i64 {
         self.findings_escalated_in_progress
     }
-    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings triaged as posture or low-fidelity during the requested date range.
     pub fn posture_findings(&self) -> ::std::option::Option<i64> {
         self.posture_findings
     }
@@ -185,17 +185,17 @@ impl GetFindingMetricsOutputBuilder {
     pub fn get_findings_triaged_false_positive(&self) -> &::std::option::Option<i64> {
         &self.findings_triaged_false_positive
     }
-    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The total number of findings investigated during the requested date range.
     pub fn total_findings_investigated(mut self, input: i64) -> Self {
         self.total_findings_investigated = ::std::option::Option::Some(input);
         self
     }
-    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The total number of findings investigated during the requested date range.
     pub fn set_total_findings_investigated(mut self, input: ::std::option::Option<i64>) -> Self {
         self.total_findings_investigated = input;
         self
     }
-    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The total number of findings investigated during the requested date range.
     pub fn get_total_findings_investigated(&self) -> &::std::option::Option<i64> {
         &self.total_findings_investigated
     }
@@ -274,17 +274,17 @@ impl GetFindingMetricsOutputBuilder {
     pub fn get_findings_true_positive(&self) -> &::std::option::Option<i64> {
         &self.findings_true_positive
     }
-    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings whose triage was in progress during the requested date range.
     pub fn findings_triaged_in_progress(mut self, input: i64) -> Self {
         self.findings_triaged_in_progress = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings whose triage was in progress during the requested date range.
     pub fn set_findings_triaged_in_progress(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_triaged_in_progress = input;
         self
     }
-    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings whose triage was in progress during the requested date range.
     pub fn get_findings_triaged_in_progress(&self) -> &::std::option::Option<i64> {
         &self.findings_triaged_in_progress
     }
@@ -318,17 +318,17 @@ impl GetFindingMetricsOutputBuilder {
     pub fn get_findings_escalated_in_progress(&self) -> &::std::option::Option<i64> {
         &self.findings_escalated_in_progress
     }
-    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings triaged as posture or low-fidelity during the requested date range.
     pub fn posture_findings(mut self, input: i64) -> Self {
         self.posture_findings = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings triaged as posture or low-fidelity during the requested date range.
     pub fn set_posture_findings(mut self, input: ::std::option::Option<i64>) -> Self {
         self.posture_findings = input;
         self
     }
-    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    /// The number of findings triaged as posture or low-fidelity during the requested date range.
     pub fn get_posture_findings(&self) -> &::std::option::Option<i64> {
         &self.posture_findings
     }

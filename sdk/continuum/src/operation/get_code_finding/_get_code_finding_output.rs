@@ -84,7 +84,7 @@ pub struct GetCodeFindingOutput {
     pub source_finding_id: ::std::string::String,
     /// <p>The reported At.</p>
     pub reported_at: ::aws_smithy_types::DateTime,
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub status: crate::types::FindingStatus,
     /// <p>The status Updated At.</p>
     pub status_updated_at: ::aws_smithy_types::DateTime,
@@ -104,6 +104,8 @@ pub struct GetCodeFindingOutput {
     pub created_issue_id: ::std::option::Option<::std::string::String>,
     /// <p>The completed At.</p>
     pub completed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub source_repository: ::std::option::Option<crate::types::CodeSourceRepository>,
     /// <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.</p>
     pub not_pursued_reason: ::std::option::Option<crate::types::NotPursuedReason>,
     _request_id: Option<String>,
@@ -293,7 +295,7 @@ impl GetCodeFindingOutput {
     pub fn reported_at(&self) -> &::aws_smithy_types::DateTime {
         &self.reported_at
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub fn status(&self) -> &crate::types::FindingStatus {
         &self.status
     }
@@ -332,6 +334,10 @@ impl GetCodeFindingOutput {
     /// <p>The completed At.</p>
     pub fn completed_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.completed_at.as_ref()
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn source_repository(&self) -> ::std::option::Option<&crate::types::CodeSourceRepository> {
+        self.source_repository.as_ref()
     }
     /// <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.</p>
     pub fn not_pursued_reason(&self) -> ::std::option::Option<&crate::types::NotPursuedReason> {
@@ -404,6 +410,7 @@ pub struct GetCodeFindingOutputBuilder {
     pub(crate) duplicate_of_issue_id: ::std::option::Option<::std::string::String>,
     pub(crate) created_issue_id: ::std::option::Option<::std::string::String>,
     pub(crate) completed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) source_repository: ::std::option::Option<crate::types::CodeSourceRepository>,
     pub(crate) not_pursued_reason: ::std::option::Option<crate::types::NotPursuedReason>,
     _request_id: Option<String>,
 }
@@ -1031,18 +1038,18 @@ impl GetCodeFindingOutputBuilder {
     pub fn get_reported_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.reported_at
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::FindingStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::FindingStatus>) -> Self {
         self.status = input;
         self
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::FindingStatus> {
         &self.status
     }
@@ -1173,6 +1180,20 @@ impl GetCodeFindingOutputBuilder {
     /// <p>The completed At.</p>
     pub fn get_completed_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.completed_at
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn source_repository(mut self, input: crate::types::CodeSourceRepository) -> Self {
+        self.source_repository = ::std::option::Option::Some(input);
+        self
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn set_source_repository(mut self, input: ::std::option::Option<crate::types::CodeSourceRepository>) -> Self {
+        self.source_repository = input;
+        self
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn get_source_repository(&self) -> &::std::option::Option<crate::types::CodeSourceRepository> {
+        &self.source_repository
     }
     /// <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.</p>
     pub fn not_pursued_reason(mut self, input: crate::types::NotPursuedReason) -> Self {
@@ -1325,6 +1346,7 @@ impl GetCodeFindingOutputBuilder {
             duplicate_of_issue_id: self.duplicate_of_issue_id,
             created_issue_id: self.created_issue_id,
             completed_at: self.completed_at,
+            source_repository: self.source_repository,
             not_pursued_reason: self.not_pursued_reason,
             _request_id: self._request_id,
         })

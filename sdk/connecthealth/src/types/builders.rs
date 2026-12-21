@@ -104,3 +104,5 @@ pub use crate::types::_periodontal_site::PeriodontalSiteBuilder;
 pub use crate::types::_checklist_item::ChecklistItemBuilder;
 
 pub use crate::types::_template_section_instruction::TemplateSectionInstructionBuilder;
+
+pub use crate::types::_all_base_sections::AllBaseSectionsBuilder;

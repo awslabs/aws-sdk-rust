@@ -492,6 +492,17 @@ static GETRUNOUTPUT_MEMBER_PARAMETERS_URI: ::aws_smithy_schema::Schema<'static> 
     "parametersUri",
     45,
 );
+static GETRUNOUTPUT_MEMBER_RESOURCE_DIGESTS_URI: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.omics.synthetic#GetRunOutput$resourceDigestsUri",
+        "com.amazonaws.omics.synthetic",
+        "GetRunOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "resourceDigestsUri",
+    46,
+)
+.with_sensitive();
 static GETRUNOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.omics.synthetic#GetRunOutput",
@@ -546,6 +557,7 @@ static GETRUNOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &GETRUNOUTPUT_MEMBER_OUTPUT_URI_PREFIX_MODE,
         &GETRUNOUTPUT_MEMBER_REQUESTER_PAYS_ENABLED,
         &GETRUNOUTPUT_MEMBER_PARAMETERS_URI,
+        &GETRUNOUTPUT_MEMBER_RESOURCE_DIGESTS_URI,
     ],
 )
 .with_original_name("GetRunResponse");
@@ -719,6 +731,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_ru
         }
         if let Some(ref val) = self.parameters_uri {
             ser.write_string(&GETRUNOUTPUT_MEMBER_PARAMETERS_URI, val)?;
+        }
+        if let Some(ref val) = self.resource_digests_uri {
+            ser.write_string(&GETRUNOUTPUT_MEMBER_RESOURCE_DIGESTS_URI, val)?;
         }
         Ok(())
     }
@@ -1057,6 +1072,13 @@ impl crate::operation::get_run::builders::GetRunOutputBuilder {
                         deser.read_null()?;
                     } else {
                         self.parameters_uri = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(46) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.resource_digests_uri = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

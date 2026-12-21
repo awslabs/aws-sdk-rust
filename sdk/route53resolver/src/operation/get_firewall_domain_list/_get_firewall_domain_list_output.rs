@@ -7,7 +7,7 @@ pub struct GetFirewallDomainListOutput {
     pub firewall_domain_list: ::std::option::Option<crate::types::FirewallDomainList>,
     /// <p>For an AutoAllowlist domain list, the ID of the firewall rule group that contains the AutoAllowlist rule that owns this domain list. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
     pub firewall_rule_group_id: ::std::option::Option<::std::string::String>,
-    /// <p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
+    /// <p>For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
     pub firewall_threat_protection_id: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
@@ -20,7 +20,7 @@ impl GetFirewallDomainListOutput {
     pub fn firewall_rule_group_id(&self) -> ::std::option::Option<&str> {
         self.firewall_rule_group_id.as_deref()
     }
-    /// <p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
+    /// <p>For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
     pub fn firewall_threat_protection_id(&self) -> ::std::option::Option<&str> {
         self.firewall_threat_protection_id.as_deref()
     }
@@ -75,17 +75,17 @@ impl GetFirewallDomainListOutputBuilder {
     pub fn get_firewall_rule_group_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.firewall_rule_group_id
     }
-    /// <p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
+    /// <p>For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
     pub fn firewall_threat_protection_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.firewall_threat_protection_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
+    /// <p>For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
     pub fn set_firewall_threat_protection_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.firewall_threat_protection_id = input;
         self
     }
-    /// <p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
+    /// <p>For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule that owns this domain list. Provide it to <code>ListFirewallRuleDomains</code> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>
     pub fn get_firewall_threat_protection_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.firewall_threat_protection_id
     }

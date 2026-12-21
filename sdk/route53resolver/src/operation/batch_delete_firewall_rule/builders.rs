@@ -22,7 +22,7 @@ impl crate::operation::batch_delete_firewall_rule::builders::BatchDeleteFirewall
 }
 /// Fluent builder constructing a request to `BatchDeleteFirewallRule`.
 ///
-/// <p>Deletes multiple DNS Firewall rules from the specified rule group.</p>
+/// <p>Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct BatchDeleteFirewallRuleFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

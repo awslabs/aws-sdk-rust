@@ -227,6 +227,10 @@ mod create_insight;
 
 mod create_members;
 
+mod create_provider_deployment;
+
+mod create_provider_tenant;
+
 mod create_ticket_v2;
 
 /// Operation customization and supporting types.
@@ -277,6 +281,10 @@ mod delete_insight;
 mod delete_invitations;
 
 mod delete_members;
+
+mod delete_provider_deployment;
+
+mod delete_provider_tenant;
 
 mod describe_action_targets;
 
@@ -362,6 +370,10 @@ mod get_master_account;
 
 mod get_members;
 
+mod get_provider_deployment;
+
+mod get_provider_tenant;
+
 mod get_recommended_policy_v2;
 
 mod get_remediations_v2;
@@ -412,11 +424,17 @@ mod list_members;
 
 mod list_organization_admin_accounts;
 
+mod list_provider_deployments;
+
+mod list_provider_tenants;
+
 mod list_security_control_definitions;
 
 mod list_standards_control_associations;
 
 mod list_tags_for_resource;
+
+mod put_provider_parameters;
 
 mod register_connector_v2;
 
@@ -425,6 +443,8 @@ mod start_configuration_policy_association;
 mod start_configuration_policy_disassociation;
 
 mod start_export_job_v2;
+
+mod start_provider_deployment;
 
 mod tag_resource;
 
@@ -449,6 +469,10 @@ mod update_findings;
 mod update_insight;
 
 mod update_organization_configuration;
+
+mod update_provider_deployment;
+
+mod update_provider_tenant;
 
 mod update_security_control;
 

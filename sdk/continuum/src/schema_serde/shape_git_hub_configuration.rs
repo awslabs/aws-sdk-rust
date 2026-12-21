@@ -19,6 +19,17 @@ static GITHUBCONFIGURATION_MEMBER_ORGANIZATION_NAME: ::aws_smithy_schema::Schema
     "organizationName",
     1,
 );
+static GITHUBCONFIGURATION_MEMBER_ACCESS_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum#GitHubConfiguration$accessToken",
+        "com.amazonaws.continuum",
+        "GitHubConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "accessToken",
+    2,
+)
+.with_sensitive();
 static GITHUBCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum#GitHubConfiguration",
@@ -26,7 +37,11 @@ static GITHUBCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         "GitHubConfiguration",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&GITHUBCONFIGURATION_MEMBER_AUTHORIZATION, &GITHUBCONFIGURATION_MEMBER_ORGANIZATION_NAME],
+    &[
+        &GITHUBCONFIGURATION_MEMBER_AUTHORIZATION,
+        &GITHUBCONFIGURATION_MEMBER_ORGANIZATION_NAME,
+        &GITHUBCONFIGURATION_MEMBER_ACCESS_TOKEN,
+    ],
 );
 impl crate::types::GitHubConfiguration {
     /// The schema for this shape.
@@ -47,6 +62,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::GitHubConf
         }
         if let Some(ref val) = self.organization_name {
             ser.write_string(&GITHUBCONFIGURATION_MEMBER_ORGANIZATION_NAME, val)?;
+        }
+        if let Some(ref val) = self.access_token {
+            ser.write_string(&GITHUBCONFIGURATION_MEMBER_ACCESS_TOKEN, val)?;
         }
         Ok(())
     }
@@ -77,6 +95,13 @@ impl crate::types::builders::GitHubConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.organization_name = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.access_token = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

@@ -6,18 +6,30 @@
 pub struct CustomTemplate {
     /// <p>The base template type to customize</p>
     pub template_type: crate::types::CustomTemplateBase,
-    /// <p>Custom instructions for each section of the template</p>
+    /// <p>Custom instructions for each section of the template. If you provide instructions, specify 1 to 20. If you omit them, you must set <code>baseSectionsToInclude</code>, and the note contains only the standard sections that you keep.</p>
+    /// <p>Without <code>baseSectionsToInclude</code>, the note contains exactly the sections that these instructions define.</p>
+    /// <p>With <code>baseSectionsToInclude</code>, an instruction whose <code>sectionHeader</code> is the name of a standard section that you keep rewrites that section. An instruction with any other header adds a section to the note. The service rejects a header that names a standard section that you don't keep. It also rejects a header that matches a standard section name except for case or underscores, for example <code>plan</code> or <code>HistoryOfPresentIllness</code>. Section headers must be unique.</p>
     pub template_instructions: ::std::vec::Vec<crate::types::TemplateSectionInstruction>,
+    /// <p>Additive template customization is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team.</p>
+    /// <p>The standard sections of the base template (<code>templateType</code>) to keep in the note. The service generates the sections that you keep as it does for the base template, so you only need to provide instructions for the sections that you add or rewrite. You can use this only when <code>templateType</code> is <code>HISTORY_AND_PHYSICAL</code>.</p>
+    pub base_sections_to_include: ::std::option::Option<crate::types::BaseSectionSelection>,
 }
 impl CustomTemplate {
     /// <p>The base template type to customize</p>
     pub fn template_type(&self) -> &crate::types::CustomTemplateBase {
         &self.template_type
     }
-    /// <p>Custom instructions for each section of the template</p>
+    /// <p>Custom instructions for each section of the template. If you provide instructions, specify 1 to 20. If you omit them, you must set <code>baseSectionsToInclude</code>, and the note contains only the standard sections that you keep.</p>
+    /// <p>Without <code>baseSectionsToInclude</code>, the note contains exactly the sections that these instructions define.</p>
+    /// <p>With <code>baseSectionsToInclude</code>, an instruction whose <code>sectionHeader</code> is the name of a standard section that you keep rewrites that section. An instruction with any other header adds a section to the note. The service rejects a header that names a standard section that you don't keep. It also rejects a header that matches a standard section name except for case or underscores, for example <code>plan</code> or <code>HistoryOfPresentIllness</code>. Section headers must be unique.</p>
     pub fn template_instructions(&self) -> &[crate::types::TemplateSectionInstruction] {
         use std::ops::Deref;
         self.template_instructions.deref()
+    }
+    /// <p>Additive template customization is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team.</p>
+    /// <p>The standard sections of the base template (<code>templateType</code>) to keep in the note. The service generates the sections that you keep as it does for the base template, so you only need to provide instructions for the sections that you add or rewrite. You can use this only when <code>templateType</code> is <code>HISTORY_AND_PHYSICAL</code>.</p>
+    pub fn base_sections_to_include(&self) -> ::std::option::Option<&crate::types::BaseSectionSelection> {
+        self.base_sections_to_include.as_ref()
     }
 }
 impl CustomTemplate {
@@ -33,6 +45,7 @@ impl CustomTemplate {
 pub struct CustomTemplateBuilder {
     pub(crate) template_type: ::std::option::Option<crate::types::CustomTemplateBase>,
     pub(crate) template_instructions: ::std::option::Option<::std::vec::Vec<crate::types::TemplateSectionInstruction>>,
+    pub(crate) base_sections_to_include: ::std::option::Option<crate::types::BaseSectionSelection>,
 }
 impl CustomTemplateBuilder {
     /// <p>The base template type to customize</p>
@@ -54,26 +67,48 @@ impl CustomTemplateBuilder {
     ///
     /// To override the contents of this collection use [`set_template_instructions`](Self::set_template_instructions).
     ///
-    /// <p>Custom instructions for each section of the template</p>
+    /// <p>Custom instructions for each section of the template. If you provide instructions, specify 1 to 20. If you omit them, you must set <code>baseSectionsToInclude</code>, and the note contains only the standard sections that you keep.</p>
+    /// <p>Without <code>baseSectionsToInclude</code>, the note contains exactly the sections that these instructions define.</p>
+    /// <p>With <code>baseSectionsToInclude</code>, an instruction whose <code>sectionHeader</code> is the name of a standard section that you keep rewrites that section. An instruction with any other header adds a section to the note. The service rejects a header that names a standard section that you don't keep. It also rejects a header that matches a standard section name except for case or underscores, for example <code>plan</code> or <code>HistoryOfPresentIllness</code>. Section headers must be unique.</p>
     pub fn template_instructions(mut self, input: crate::types::TemplateSectionInstruction) -> Self {
         let mut v = self.template_instructions.unwrap_or_default();
         v.push(input);
         self.template_instructions = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Custom instructions for each section of the template</p>
+    /// <p>Custom instructions for each section of the template. If you provide instructions, specify 1 to 20. If you omit them, you must set <code>baseSectionsToInclude</code>, and the note contains only the standard sections that you keep.</p>
+    /// <p>Without <code>baseSectionsToInclude</code>, the note contains exactly the sections that these instructions define.</p>
+    /// <p>With <code>baseSectionsToInclude</code>, an instruction whose <code>sectionHeader</code> is the name of a standard section that you keep rewrites that section. An instruction with any other header adds a section to the note. The service rejects a header that names a standard section that you don't keep. It also rejects a header that matches a standard section name except for case or underscores, for example <code>plan</code> or <code>HistoryOfPresentIllness</code>. Section headers must be unique.</p>
     pub fn set_template_instructions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TemplateSectionInstruction>>) -> Self {
         self.template_instructions = input;
         self
     }
-    /// <p>Custom instructions for each section of the template</p>
+    /// <p>Custom instructions for each section of the template. If you provide instructions, specify 1 to 20. If you omit them, you must set <code>baseSectionsToInclude</code>, and the note contains only the standard sections that you keep.</p>
+    /// <p>Without <code>baseSectionsToInclude</code>, the note contains exactly the sections that these instructions define.</p>
+    /// <p>With <code>baseSectionsToInclude</code>, an instruction whose <code>sectionHeader</code> is the name of a standard section that you keep rewrites that section. An instruction with any other header adds a section to the note. The service rejects a header that names a standard section that you don't keep. It also rejects a header that matches a standard section name except for case or underscores, for example <code>plan</code> or <code>HistoryOfPresentIllness</code>. Section headers must be unique.</p>
     pub fn get_template_instructions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TemplateSectionInstruction>> {
         &self.template_instructions
+    }
+    /// <p>Additive template customization is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team.</p>
+    /// <p>The standard sections of the base template (<code>templateType</code>) to keep in the note. The service generates the sections that you keep as it does for the base template, so you only need to provide instructions for the sections that you add or rewrite. You can use this only when <code>templateType</code> is <code>HISTORY_AND_PHYSICAL</code>.</p>
+    pub fn base_sections_to_include(mut self, input: crate::types::BaseSectionSelection) -> Self {
+        self.base_sections_to_include = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Additive template customization is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team.</p>
+    /// <p>The standard sections of the base template (<code>templateType</code>) to keep in the note. The service generates the sections that you keep as it does for the base template, so you only need to provide instructions for the sections that you add or rewrite. You can use this only when <code>templateType</code> is <code>HISTORY_AND_PHYSICAL</code>.</p>
+    pub fn set_base_sections_to_include(mut self, input: ::std::option::Option<crate::types::BaseSectionSelection>) -> Self {
+        self.base_sections_to_include = input;
+        self
+    }
+    /// <p>Additive template customization is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team.</p>
+    /// <p>The standard sections of the base template (<code>templateType</code>) to keep in the note. The service generates the sections that you keep as it does for the base template, so you only need to provide instructions for the sections that you add or rewrite. You can use this only when <code>templateType</code> is <code>HISTORY_AND_PHYSICAL</code>.</p>
+    pub fn get_base_sections_to_include(&self) -> &::std::option::Option<crate::types::BaseSectionSelection> {
+        &self.base_sections_to_include
     }
     /// Consumes the builder and constructs a [`CustomTemplate`](crate::types::CustomTemplate).
     /// This method will fail if any of the following fields are not set:
     /// - [`template_type`](crate::types::builders::CustomTemplateBuilder::template_type)
-    /// - [`template_instructions`](crate::types::builders::CustomTemplateBuilder::template_instructions)
     pub fn build(self) -> ::std::result::Result<crate::types::CustomTemplate, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::types::CustomTemplate {
             template_type: self.template_type.ok_or_else(|| {
@@ -82,12 +117,8 @@ impl CustomTemplateBuilder {
                     "template_type was not specified but it is required when building CustomTemplate",
                 )
             })?,
-            template_instructions: self.template_instructions.ok_or_else(|| {
-                ::aws_smithy_types::error::operation::BuildError::missing_field(
-                    "template_instructions",
-                    "template_instructions was not specified but it is required when building CustomTemplate",
-                )
-            })?,
+            template_instructions: self.template_instructions.unwrap_or_default(),
+            base_sections_to_include: self.base_sections_to_include,
         })
     }
 }

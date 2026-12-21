@@ -6,12 +6,18 @@
 pub struct RebuildRequest {
     /// <p>The identifier of the WorkSpace.</p>
     pub workspace_id: ::std::string::String,
+    /// <p>The time of the snapshot to rebuild the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RebuildSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent snapshot.</p>
+    pub selected_snapshot_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl RebuildRequest {
     /// <p>The identifier of the WorkSpace.</p>
     pub fn workspace_id(&self) -> &str {
         use std::ops::Deref;
         self.workspace_id.deref()
+    }
+    /// <p>The time of the snapshot to rebuild the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RebuildSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent snapshot.</p>
+    pub fn selected_snapshot_timestamp(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.selected_snapshot_timestamp.as_ref()
     }
 }
 impl RebuildRequest {
@@ -26,6 +32,7 @@ impl RebuildRequest {
 #[non_exhaustive]
 pub struct RebuildRequestBuilder {
     pub(crate) workspace_id: ::std::option::Option<::std::string::String>,
+    pub(crate) selected_snapshot_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl RebuildRequestBuilder {
     /// <p>The identifier of the WorkSpace.</p>
@@ -43,6 +50,20 @@ impl RebuildRequestBuilder {
     pub fn get_workspace_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.workspace_id
     }
+    /// <p>The time of the snapshot to rebuild the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RebuildSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent snapshot.</p>
+    pub fn selected_snapshot_timestamp(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.selected_snapshot_timestamp = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The time of the snapshot to rebuild the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RebuildSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent snapshot.</p>
+    pub fn set_selected_snapshot_timestamp(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.selected_snapshot_timestamp = input;
+        self
+    }
+    /// <p>The time of the snapshot to rebuild the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RebuildSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent snapshot.</p>
+    pub fn get_selected_snapshot_timestamp(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.selected_snapshot_timestamp
+    }
     /// Consumes the builder and constructs a [`RebuildRequest`](crate::types::RebuildRequest).
     /// This method will fail if any of the following fields are not set:
     /// - [`workspace_id`](crate::types::builders::RebuildRequestBuilder::workspace_id)
@@ -54,6 +75,7 @@ impl RebuildRequestBuilder {
                     "workspace_id was not specified but it is required when building RebuildRequest",
                 )
             })?,
+            selected_snapshot_timestamp: self.selected_snapshot_timestamp,
         })
     }
 }

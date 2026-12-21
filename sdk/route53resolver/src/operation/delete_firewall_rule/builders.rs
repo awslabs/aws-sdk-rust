@@ -24,6 +24,7 @@ impl crate::operation::delete_firewall_rule::builders::DeleteFirewallRuleInputBu
 ///
 /// <p>Deletes the specified firewall rule. Identify the rule using either <code>FirewallDomainListId</code> (for domain-list and DNS Firewall Advanced rules) or <code>FirewallThreatProtectionId</code> (for partner-managed and DNS Firewall Advanced rules) — together with <code>FirewallRuleGroupId</code>.</p>
 /// <p><code>DeleteFirewallRule</code> is the only operation that succeeds against a rule whose <code>Status</code> is <code>CREATION_FAILED</code>.</p>
+/// <p>To delete an AutoAllowlist rule, identify it by <code>FirewallThreatProtectionId</code>. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteFirewallRuleFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -138,17 +139,17 @@ impl DeleteFirewallRuleFluentBuilder {
     pub fn get_firewall_domain_list_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_firewall_domain_list_id()
     }
-    /// <p>The ID that is created for a DNS Firewall Advanced rule.</p>
+    /// <p>The ID that is created for a DNS Firewall Advanced rule. For an AutoAllowlist rule, use this ID to delete the rule.</p>
     pub fn firewall_threat_protection_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.firewall_threat_protection_id(input.into());
         self
     }
-    /// <p>The ID that is created for a DNS Firewall Advanced rule.</p>
+    /// <p>The ID that is created for a DNS Firewall Advanced rule. For an AutoAllowlist rule, use this ID to delete the rule.</p>
     pub fn set_firewall_threat_protection_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_firewall_threat_protection_id(input);
         self
     }
-    /// <p>The ID that is created for a DNS Firewall Advanced rule.</p>
+    /// <p>The ID that is created for a DNS Firewall Advanced rule. For an AutoAllowlist rule, use this ID to delete the rule.</p>
     pub fn get_firewall_threat_protection_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_firewall_threat_protection_id()
     }

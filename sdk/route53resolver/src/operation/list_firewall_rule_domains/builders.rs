@@ -131,45 +131,45 @@ impl ListFirewallRuleDomainsFluentBuilder {
     pub fn get_firewall_rule_group_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_firewall_rule_group_id()
     }
-    /// <p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.</p>
+    /// <p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>
     pub fn firewall_threat_protection_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.firewall_threat_protection_id(input.into());
         self
     }
-    /// <p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.</p>
+    /// <p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>
     pub fn set_firewall_threat_protection_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_firewall_threat_protection_id(input);
         self
     }
-    /// <p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.</p>
+    /// <p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>
     pub fn get_firewall_threat_protection_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_firewall_threat_protection_id()
     }
-    /// <p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.</p>
+    /// <p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows. Only the AutoAllowlist rule's managed domain list is accepted. In this mode, each returned domain includes only <code>DomainName</code>, which ends with a trailing period (for example, <code>example.com.</code>), and you can't specify <code>QueryOptions</code>. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>
     pub fn firewall_domain_list_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.firewall_domain_list_id(input.into());
         self
     }
-    /// <p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.</p>
+    /// <p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows. Only the AutoAllowlist rule's managed domain list is accepted. In this mode, each returned domain includes only <code>DomainName</code>, which ends with a trailing period (for example, <code>example.com.</code>), and you can't specify <code>QueryOptions</code>. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>
     pub fn set_firewall_domain_list_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_firewall_domain_list_id(input);
         self
     }
-    /// <p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.</p>
+    /// <p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows. Only the AutoAllowlist rule's managed domain list is accepted. In this mode, each returned domain includes only <code>DomainName</code>, which ends with a trailing period (for example, <code>example.com.</code>), and you can't specify <code>QueryOptions</code>. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>
     pub fn get_firewall_domain_list_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_firewall_domain_list_id()
     }
-    /// <p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. See <code>ListFirewallRuleDomainsQueryOptions</code>.</p>
+    /// <p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. Valid only with <code>FirewallThreatProtectionId</code>. See <code>ListFirewallRuleDomainsQueryOptions</code>.</p>
     pub fn query_options(mut self, input: crate::types::ListFirewallRuleDomainsQueryOptions) -> Self {
         self.inner = self.inner.query_options(input);
         self
     }
-    /// <p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. See <code>ListFirewallRuleDomainsQueryOptions</code>.</p>
+    /// <p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. Valid only with <code>FirewallThreatProtectionId</code>. See <code>ListFirewallRuleDomainsQueryOptions</code>.</p>
     pub fn set_query_options(mut self, input: ::std::option::Option<crate::types::ListFirewallRuleDomainsQueryOptions>) -> Self {
         self.inner = self.inner.set_query_options(input);
         self
     }
-    /// <p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. See <code>ListFirewallRuleDomainsQueryOptions</code>.</p>
+    /// <p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. Valid only with <code>FirewallThreatProtectionId</code>. See <code>ListFirewallRuleDomainsQueryOptions</code>.</p>
     pub fn get_query_options(&self) -> &::std::option::Option<crate::types::ListFirewallRuleDomainsQueryOptions> {
         self.inner.get_query_options()
     }

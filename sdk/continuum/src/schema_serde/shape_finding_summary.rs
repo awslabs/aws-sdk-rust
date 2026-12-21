@@ -163,11 +163,21 @@ static FINDINGSUMMARY_MEMBER_COMPLETED_AT: ::aws_smithy_schema::Schema<'static> 
     15,
 )
 .with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+static FINDINGSUMMARY_MEMBER_SOURCE_REPOSITORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum#FindingSummary$sourceRepository",
+        "com.amazonaws.continuum",
+        "FindingSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "sourceRepository",
+    16,
+);
 static FINDINGSUMMARY_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#FindingSummary$type", "com.amazonaws.continuum", "FindingSummary"),
     ::aws_smithy_schema::ShapeType::String,
     "type",
-    16,
+    17,
 );
 static FINDINGSUMMARY_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -177,7 +187,7 @@ static FINDINGSUMMARY_MEMBER_TITLE: ::aws_smithy_schema::Schema<'static> = ::aws
     ),
     ::aws_smithy_schema::ShapeType::String,
     "title",
-    17,
+    18,
 );
 static FINDINGSUMMARY_MEMBER_SEVERITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -187,7 +197,7 @@ static FINDINGSUMMARY_MEMBER_SEVERITY: ::aws_smithy_schema::Schema<'static> = ::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "severity",
-    18,
+    19,
 );
 static FINDINGSUMMARY_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -197,7 +207,7 @@ static FINDINGSUMMARY_MEMBER_CATEGORY: ::aws_smithy_schema::Schema<'static> = ::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "category",
-    19,
+    20,
 );
 static FINDINGSUMMARY_MEMBER_FILE_PATH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -207,7 +217,7 @@ static FINDINGSUMMARY_MEMBER_FILE_PATH: ::aws_smithy_schema::Schema<'static> = :
     ),
     ::aws_smithy_schema::ShapeType::String,
     "filePath",
-    20,
+    21,
 );
 static FINDINGSUMMARY_MEMBER_NOT_PURSUED_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -217,7 +227,7 @@ static FINDINGSUMMARY_MEMBER_NOT_PURSUED_REASON: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "notPursuedReason",
-    21,
+    22,
 );
 static FINDINGSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.continuum#FindingSummary", "com.amazonaws.continuum", "FindingSummary"),
@@ -239,6 +249,7 @@ static FINDINGSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &FINDINGSUMMARY_MEMBER_DUPLICATE_OF_ISSUE_ID,
         &FINDINGSUMMARY_MEMBER_CREATED_ISSUE_ID,
         &FINDINGSUMMARY_MEMBER_COMPLETED_AT,
+        &FINDINGSUMMARY_MEMBER_SOURCE_REPOSITORY,
         &FINDINGSUMMARY_MEMBER_TYPE,
         &FINDINGSUMMARY_MEMBER_TITLE,
         &FINDINGSUMMARY_MEMBER_SEVERITY,
@@ -317,6 +328,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::FindingSum
         }
         if let Some(ref val) = self.completed_at {
             ser.write_timestamp(&FINDINGSUMMARY_MEMBER_COMPLETED_AT, val)?;
+        }
+        if let Some(ref val) = self.source_repository {
+            ser.write_struct(&FINDINGSUMMARY_MEMBER_SOURCE_REPOSITORY, val)?;
         }
         {
             let val = &self.r#type;
@@ -433,29 +447,36 @@ impl crate::types::builders::FindingSummaryBuilder {
                     }
                 }
                 Some(16) => {
-                    self.r#type = Some(crate::types::FindingType::from(deser.read_string(member)?.as_str()));
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.source_repository = Some(crate::types::CodeSourceRepository::deserialize(deser)?);
+                    }
                 }
                 Some(17) => {
-                    self.title = Some(deser.read_string(member)?);
+                    self.r#type = Some(crate::types::FindingType::from(deser.read_string(member)?.as_str()));
                 }
                 Some(18) => {
-                    self.severity = Some(crate::types::FindingSeverityId::from(deser.read_string(member)?.as_str()));
+                    self.title = Some(deser.read_string(member)?);
                 }
                 Some(19) => {
+                    self.severity = Some(crate::types::FindingSeverityId::from(deser.read_string(member)?.as_str()));
+                }
+                Some(20) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.category = Some(deser.read_string(member)?);
                     }
                 }
-                Some(20) => {
+                Some(21) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.file_path = Some(deser.read_string(member)?);
                     }
                 }
-                Some(21) => {
+                Some(22) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

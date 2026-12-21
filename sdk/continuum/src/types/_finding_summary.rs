@@ -16,7 +16,7 @@ pub struct FindingSummary {
     pub source_finding_id: ::std::string::String,
     /// <p>The reported At.</p>
     pub reported_at: ::aws_smithy_types::DateTime,
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub status: crate::types::FindingStatus,
     /// <p>The status Updated At.</p>
     pub status_updated_at: ::aws_smithy_types::DateTime,
@@ -36,6 +36,8 @@ pub struct FindingSummary {
     pub created_issue_id: ::std::option::Option<::std::string::String>,
     /// <p>The completed At.</p>
     pub completed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub source_repository: ::std::option::Option<crate::types::CodeSourceRepository>,
     /// <p>What kind of finding this is, and who produced it.</p>
     pub r#type: crate::types::FindingType,
     /// <p>The title.</p>
@@ -79,7 +81,7 @@ impl FindingSummary {
     pub fn reported_at(&self) -> &::aws_smithy_types::DateTime {
         &self.reported_at
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub fn status(&self) -> &crate::types::FindingStatus {
         &self.status
     }
@@ -118,6 +120,10 @@ impl FindingSummary {
     /// <p>The completed At.</p>
     pub fn completed_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.completed_at.as_ref()
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn source_repository(&self) -> ::std::option::Option<&crate::types::CodeSourceRepository> {
+        self.source_repository.as_ref()
     }
     /// <p>What kind of finding this is, and who produced it.</p>
     pub fn r#type(&self) -> &crate::types::FindingType {
@@ -172,6 +178,7 @@ pub struct FindingSummaryBuilder {
     pub(crate) duplicate_of_issue_id: ::std::option::Option<::std::string::String>,
     pub(crate) created_issue_id: ::std::option::Option<::std::string::String>,
     pub(crate) completed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) source_repository: ::std::option::Option<crate::types::CodeSourceRepository>,
     pub(crate) r#type: ::std::option::Option<crate::types::FindingType>,
     pub(crate) title: ::std::option::Option<::std::string::String>,
     pub(crate) severity: ::std::option::Option<crate::types::FindingSeverityId>,
@@ -270,18 +277,18 @@ impl FindingSummaryBuilder {
     pub fn get_reported_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.reported_at
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::FindingStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::FindingStatus>) -> Self {
         self.status = input;
         self
     }
-    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    /// <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::FindingStatus> {
         &self.status
     }
@@ -412,6 +419,20 @@ impl FindingSummaryBuilder {
     /// <p>The completed At.</p>
     pub fn get_completed_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.completed_at
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn source_repository(mut self, input: crate::types::CodeSourceRepository) -> Self {
+        self.source_repository = ::std::option::Option::Some(input);
+        self
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn set_source_repository(mut self, input: ::std::option::Option<crate::types::CodeSourceRepository>) -> Self {
+        self.source_repository = input;
+        self
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn get_source_repository(&self) -> &::std::option::Option<crate::types::CodeSourceRepository> {
+        &self.source_repository
     }
     /// <p>What kind of finding this is, and who produced it.</p>
     /// This field is required.
@@ -577,6 +598,7 @@ impl FindingSummaryBuilder {
             duplicate_of_issue_id: self.duplicate_of_issue_id,
             created_issue_id: self.created_issue_id,
             completed_at: self.completed_at,
+            source_repository: self.source_repository,
             r#type: self.r#type.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "r#type",

@@ -163,11 +163,23 @@ pub use crate::types::_periodontal_site_name::PeriodontalSiteName;
 
 pub use crate::types::_checklist_item::ChecklistItem;
 
+pub use crate::types::_base_section_selection::BaseSectionSelection;
+
 pub use crate::types::_checklist_item_status::ChecklistItemStatus;
 
 pub use crate::types::_template_section_instruction::TemplateSectionInstruction;
 
+pub use crate::types::_all_base_sections::AllBaseSections;
+
+pub use crate::types::_base_section_name::BaseSectionName;
+
+mod _all_base_sections;
+
 mod _artifact_details;
+
+mod _base_section_name;
+
+mod _base_section_selection;
 
 mod _checklist;
 

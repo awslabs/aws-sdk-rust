@@ -64,6 +64,12 @@ static INLINESETTING_MEMBER_ENGINE_SETTINGS: ::aws_smithy_schema::Schema<'static
     "engineSettings",
     7,
 );
+static INLINESETTING_MEMBER_PARAMETERS_URI: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.omics#InlineSetting$parametersUri", "com.amazonaws.omics", "InlineSetting"),
+    ::aws_smithy_schema::ShapeType::String,
+    "parametersUri",
+    8,
+);
 static INLINESETTING_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.omics#InlineSetting", "com.amazonaws.omics", "InlineSetting"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -76,6 +82,7 @@ static INLINESETTING_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
         &INLINESETTING_MEMBER_OUTPUT_BUCKET_OWNER_ID,
         &INLINESETTING_MEMBER_RUN_TAGS,
         &INLINESETTING_MEMBER_ENGINE_SETTINGS,
+        &INLINESETTING_MEMBER_PARAMETERS_URI,
     ],
 );
 impl crate::types::InlineSetting {
@@ -129,6 +136,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::InlineSett
             ser.write_document_v2(&INLINESETTING_MEMBER_ENGINE_SETTINGS, val)?;
         } else if let Some(ref val) = self.engine_settings {
             ser.write_document(&INLINESETTING_MEMBER_ENGINE_SETTINGS, val)?;
+        }
+        if let Some(ref val) = self.parameters_uri {
+            ser.write_string(&INLINESETTING_MEMBER_PARAMETERS_URI, val)?;
         }
         Ok(())
     }
@@ -197,6 +207,13 @@ impl crate::types::builders::InlineSettingBuilder {
                         deser.read_null()?;
                     } else {
                         self.engine_settings_v2 = Some(deser.read_document_v2(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.parameters_uri = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

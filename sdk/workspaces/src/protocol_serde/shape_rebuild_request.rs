@@ -7,6 +7,9 @@ pub fn ser_rebuild_request(
     {
         encoder.str("WorkspaceId").str(input.workspace_id.as_str());
     }
+    if let Some(var_1) = &input.selected_snapshot_timestamp {
+        encoder.str("SelectedSnapshotTimestamp").timestamp(var_1);
+    }
     encoder.end();
     Ok(())
 }

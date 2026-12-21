@@ -935,6 +935,8 @@ pub(crate) mod shape_operating_system_name_list;
 
 pub(crate) mod shape_related_workspaces;
 
+pub(crate) mod shape_snapshot_properties;
+
 pub(crate) mod shape_standby_workspaces_properties_list;
 
 pub(crate) mod shape_subnet_ids;
@@ -959,6 +961,8 @@ pub(crate) mod shape_protocol_list;
 
 pub(crate) mod shape_related_workspace_properties;
 
+pub(crate) mod shape_snapshot_property_difference_list;
+
 pub(crate) mod shape_standby_workspaces_properties;
 
 pub(crate) mod shape_storage_connectors;
@@ -968,3 +972,13 @@ pub(crate) mod shape_user_settings;
 pub(crate) mod shape_access_endpoint_list;
 
 pub(crate) mod shape_internet_fallback_protocol_list;
+
+pub(crate) mod shape_snapshot_property_difference;
+
+pub(crate) mod shape_snapshot_property_difference_details;
+
+pub(crate) mod shape_installed_applications_difference;
+
+pub(crate) mod shape_work_space_application_summary_list;
+
+pub(crate) mod shape_work_space_application_summary;

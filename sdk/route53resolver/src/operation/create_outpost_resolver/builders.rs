@@ -23,7 +23,7 @@ impl crate::operation::create_outpost_resolver::builders::CreateOutpostResolverI
 /// Fluent builder constructing a request to `CreateOutpostResolver`.
 ///
 /// <p>Creates a Route&nbsp;53 Resolver on an Outpost.</p><note>
-/// <p>This operation applies to first-generation Outposts only. On second-generation Outposts, Resolver is enabled by default and managed automatically by Amazon Web Services, so you don't need to create it.</p>
+/// <p>This operation applies to first-generation Outposts only. By default, Amazon Web Services doesn't set up Resolver on second-generation Outposts. To use Resolver on a second-generation Outpost, contact Amazon Web Services Support. If your second-generation Outpost already has Resolver, it keeps it.</p>
 /// </note>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateOutpostResolverFluentBuilder {

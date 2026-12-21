@@ -4,6 +4,7 @@ impl super::Client {
     ///
     /// - The fluent builder is configurable:
     ///   - [`workspace_id(impl Into<String>)`](crate::operation::restore_workspace::builders::RestoreWorkspaceFluentBuilder::workspace_id) / [`set_workspace_id(Option<String>)`](crate::operation::restore_workspace::builders::RestoreWorkspaceFluentBuilder::set_workspace_id):<br>required: **true**<br><p>The identifier of the WorkSpace.</p><br>
+    ///   - [`selected_snapshot_timestamp(DateTime)`](crate::operation::restore_workspace::builders::RestoreWorkspaceFluentBuilder::selected_snapshot_timestamp) / [`set_selected_snapshot_timestamp(Option<DateTime>)`](crate::operation::restore_workspace::builders::RestoreWorkspaceFluentBuilder::set_selected_snapshot_timestamp):<br>required: **false**<br><p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p><br>
     /// - On success, responds with [`RestoreWorkspaceOutput`](crate::operation::restore_workspace::RestoreWorkspaceOutput)
     /// - On failure, responds with [`SdkError<RestoreWorkspaceError>`](crate::operation::restore_workspace::RestoreWorkspaceError)
     pub fn restore_workspace(&self) -> crate::operation::restore_workspace::builders::RestoreWorkspaceFluentBuilder {

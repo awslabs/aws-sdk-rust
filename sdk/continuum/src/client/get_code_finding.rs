@@ -46,7 +46,7 @@ impl super::Client {
     ///   - [`source(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::source): <p>The source.</p>
     ///   - [`source_finding_id(String)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_finding_id): <p>The identifier of the source Finding.</p>
     ///   - [`reported_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::reported_at): <p>The reported At.</p>
-    ///   - [`status(FindingStatus)`](crate::operation::get_code_finding::GetCodeFindingOutput::status): <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    ///   - [`status(FindingStatus)`](crate::operation::get_code_finding::GetCodeFindingOutput::status): <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     ///   - [`status_updated_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::status_updated_at): <p>The status Updated At.</p>
     ///   - [`created_at(DateTime)`](crate::operation::get_code_finding::GetCodeFindingOutput::created_at): <p>The timestamp when the resource was created.</p>
     ///   - [`scan_run_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::scan_run_id): <p>The identifier of the scan Run.</p>
@@ -56,6 +56,7 @@ impl super::Client {
     ///   - [`duplicate_of_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::duplicate_of_issue_id): <p>The identifier of the duplicate Of Issue.</p>
     ///   - [`created_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::created_issue_id): <p>The identifier of the created Issue.</p>
     ///   - [`completed_at(Option<DateTime>)`](crate::operation::get_code_finding::GetCodeFindingOutput::completed_at): <p>The completed At.</p>
+    ///   - [`source_repository(Option<CodeSourceRepository>)`](crate::operation::get_code_finding::GetCodeFindingOutput::source_repository): The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
     ///   - [`not_pursued_reason(Option<NotPursuedReason>)`](crate::operation::get_code_finding::GetCodeFindingOutput::not_pursued_reason): <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.</p>
     /// - On failure, responds with [`SdkError<GetCodeFindingError>`](crate::operation::get_code_finding::GetCodeFindingError)
     pub fn get_code_finding(&self) -> crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder {

@@ -279,6 +279,26 @@ pub(crate) fn reflens_list_organization_admin_accounts_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_provider_deployments_output_output_next_token(
+    input: &crate::operation::list_provider_deployments::ListProviderDeploymentsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_provider_tenants_output_output_next_token(
+    input: &crate::operation::list_provider_tenants::ListProviderTenantsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_security_control_definitions_output_output_next_token(
     input: &crate::operation::list_security_control_definitions::ListSecurityControlDefinitionsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -492,6 +512,20 @@ pub(crate) fn lens_list_organization_admin_accounts_output_output_admin_accounts
     input: crate::operation::list_organization_admin_accounts::ListOrganizationAdminAccountsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::AdminAccount>> {
     let input = input.admin_accounts?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_provider_deployments_output_output_provider_deployments(
+    input: crate::operation::list_provider_deployments::ListProviderDeploymentsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::ProviderDeploymentSummary>> {
+    let input = input.provider_deployments?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_provider_tenants_output_output_provider_tenants(
+    input: crate::operation::list_provider_tenants::ListProviderTenantsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::ProviderTenantSummary>> {
+    let input = input.provider_tenants?;
     ::std::option::Option::Some(input)
 }
 

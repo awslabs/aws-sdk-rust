@@ -10,7 +10,7 @@ impl super::Client {
     ///   - [`finding_id(String)`](crate::operation::create_code_finding::CreateCodeFindingOutput::finding_id): <p>The identifier of the finding.</p>
     ///   - [`finding_arn(String)`](crate::operation::create_code_finding::CreateCodeFindingOutput::finding_arn): <p>The Amazon Resource Name (ARN) of the finding.</p>
     ///   - [`title(String)`](crate::operation::create_code_finding::CreateCodeFindingOutput::title): <p>The title.</p>
-    ///   - [`status(FindingStatus)`](crate::operation::create_code_finding::CreateCodeFindingOutput::status): <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+    ///   - [`status(FindingStatus)`](crate::operation::create_code_finding::CreateCodeFindingOutput::status): <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>
     ///   - [`created_at(DateTime)`](crate::operation::create_code_finding::CreateCodeFindingOutput::created_at): <p>The timestamp when the resource was created.</p>
     /// - On failure, responds with [`SdkError<CreateCodeFindingError>`](crate::operation::create_code_finding::CreateCodeFindingError)
     pub fn create_code_finding(&self) -> crate::operation::create_code_finding::builders::CreateCodeFindingFluentBuilder {

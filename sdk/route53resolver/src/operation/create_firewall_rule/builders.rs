@@ -29,9 +29,9 @@ impl crate::operation::create_firewall_rule::builders::CreateFirewallRuleInputBu
 /// <li>
 /// <p><code>DnsThreatProtection</code> — match a built-in DNS Firewall Advanced threat detector (<code>DGA</code>, <code>DNS_TUNNELING</code>, or <code>DICTIONARY_DGA</code>).</p></li>
 /// <li>
-/// <p><code>FirewallRuleType</code> — match one of the rule-type variants: <code>FirewallAdvancedContentCategory</code>, <code>FirewallAdvancedThreatCategory</code>, <code>DnsThreatProtection</code>, <code>PartnerThreatProtection</code>, or <code>AutoAllowlist</code>. <code>ListFirewallRuleTypes</code> returns the first four. The <code>PartnerThreatProtection</code> variant requires an active Amazon Web Services Marketplace subscription to the named partner product.</p></li>
+/// <p><code>FirewallRuleType</code> — match one of the rule-type variants: <code>FirewallAdvancedContentCategory</code>, <code>FirewallAdvancedThreatCategory</code>, <code>DnsThreatProtection</code>, <code>PartnerThreatProtection</code>, or <code>AutoAllowlist</code>. The <code>PartnerThreatProtection</code> variant requires an active Amazon Web Services Marketplace subscription to the named partner product.</p></li>
 /// </ul>
-/// <p>For rules that require asynchronous provisioning (the <code>PartnerThreatProtection</code> and <code>AutoAllowlist</code> rule types), the rule's <code>Status</code> begins at <code>CREATING</code> and transitions to <code>COMPLETE</code> once the rule is provisioned: for <code>PartnerThreatProtection</code>, when the marketplace entitlement is verified, and for <code>AutoAllowlist</code>, when DNS Firewall has read the look-back window of every VPC that uses the rule group, which can take hours for a rule group that many VPCs use. If provisioning fails, <code>Status</code> becomes <code>CREATION_FAILED</code> and <code>StatusMessage</code> contains a human-readable reason; the rule is then immutable and must be removed with <code>DeleteFirewallRule</code>.</p>
+/// <p>For rules that require asynchronous provisioning (the <code>PartnerThreatProtection</code> and <code>AutoAllowlist</code> rule types), the rule's <code>Status</code> begins at <code>CREATING</code> and transitions to <code>COMPLETE</code> once the rule is provisioned: for <code>PartnerThreatProtection</code>, when the marketplace entitlement is verified, and for <code>AutoAllowlist</code>, when DNS Firewall has read the look-back window of every VPC that uses the rule group, which can take days for a rule group that thousands of VPCs use. If provisioning of a <code>PartnerThreatProtection</code> rule fails, <code>Status</code> becomes <code>CREATION_FAILED</code> and <code>StatusMessage</code> contains a human-readable reason; the rule is then immutable and must be removed with <code>DeleteFirewallRule</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateFirewallRuleFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -538,9 +538,9 @@ impl CreateFirewallRuleFluentBuilder {
     /// <li>
     /// <p><code>PartnerThreatProtection</code> — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.</p></li>
     /// <li>
-    /// <p><code>AutoAllowlist</code> — automatically observe the domains that the VPCs associated with the rule group resolve, and allow the ones that you approve. See <code>AutoAllowlistConfig</code>.</p></li>
+    /// <p><code>AutoAllowlist</code> — observe the DNS traffic of the VPCs that use the rule group, through a rule group association or a Route 53 Profile, and allow the domains that you approve. See <code>AutoAllowlistConfig</code>.</p></li>
     /// </ul>
-    /// <p>To enumerate the values supported in your account, call <code>ListFirewallRuleTypes</code>. It doesn't return <code>AutoAllowlist</code>.</p>
+    /// <p>To enumerate the values supported in your account, call <code>ListFirewallRuleTypes</code>.</p>
     pub fn firewall_rule_type(mut self, input: crate::types::FirewallRuleType) -> Self {
         self.inner = self.inner.firewall_rule_type(input);
         self
@@ -556,9 +556,9 @@ impl CreateFirewallRuleFluentBuilder {
     /// <li>
     /// <p><code>PartnerThreatProtection</code> — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.</p></li>
     /// <li>
-    /// <p><code>AutoAllowlist</code> — automatically observe the domains that the VPCs associated with the rule group resolve, and allow the ones that you approve. See <code>AutoAllowlistConfig</code>.</p></li>
+    /// <p><code>AutoAllowlist</code> — observe the DNS traffic of the VPCs that use the rule group, through a rule group association or a Route 53 Profile, and allow the domains that you approve. See <code>AutoAllowlistConfig</code>.</p></li>
     /// </ul>
-    /// <p>To enumerate the values supported in your account, call <code>ListFirewallRuleTypes</code>. It doesn't return <code>AutoAllowlist</code>.</p>
+    /// <p>To enumerate the values supported in your account, call <code>ListFirewallRuleTypes</code>.</p>
     pub fn set_firewall_rule_type(mut self, input: ::std::option::Option<crate::types::FirewallRuleType>) -> Self {
         self.inner = self.inner.set_firewall_rule_type(input);
         self
@@ -574,9 +574,9 @@ impl CreateFirewallRuleFluentBuilder {
     /// <li>
     /// <p><code>PartnerThreatProtection</code> — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.</p></li>
     /// <li>
-    /// <p><code>AutoAllowlist</code> — automatically observe the domains that the VPCs associated with the rule group resolve, and allow the ones that you approve. See <code>AutoAllowlistConfig</code>.</p></li>
+    /// <p><code>AutoAllowlist</code> — observe the DNS traffic of the VPCs that use the rule group, through a rule group association or a Route 53 Profile, and allow the domains that you approve. See <code>AutoAllowlistConfig</code>.</p></li>
     /// </ul>
-    /// <p>To enumerate the values supported in your account, call <code>ListFirewallRuleTypes</code>. It doesn't return <code>AutoAllowlist</code>.</p>
+    /// <p>To enumerate the values supported in your account, call <code>ListFirewallRuleTypes</code>.</p>
     pub fn get_firewall_rule_type(&self) -> &::std::option::Option<crate::types::FirewallRuleType> {
         self.inner.get_firewall_rule_type()
     }

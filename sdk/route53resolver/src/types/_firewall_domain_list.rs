@@ -13,7 +13,7 @@ pub struct FirewallDomainList {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The number of domain names that are specified in the domain list.</p>
     pub domain_count: ::std::option::Option<i32>,
-    /// <p>The status of the domain list.</p>
+    /// <p>The status of the domain list. For the status values of an AutoAllowlist rule's managed domain list, see <code>FirewallDomainListMetadata</code>.</p>
     pub status: ::std::option::Option<crate::types::FirewallDomainListStatus>,
     /// <p>Additional information about the status of the list, if available.</p>
     pub status_message: ::std::option::Option<::std::string::String>,
@@ -47,7 +47,7 @@ impl FirewallDomainList {
     pub fn domain_count(&self) -> ::std::option::Option<i32> {
         self.domain_count
     }
-    /// <p>The status of the domain list.</p>
+    /// <p>The status of the domain list. For the status values of an AutoAllowlist rule's managed domain list, see <code>FirewallDomainListMetadata</code>.</p>
     pub fn status(&self) -> ::std::option::Option<&crate::types::FirewallDomainListStatus> {
         self.status.as_ref()
     }
@@ -161,17 +161,17 @@ impl FirewallDomainListBuilder {
     pub fn get_domain_count(&self) -> &::std::option::Option<i32> {
         &self.domain_count
     }
-    /// <p>The status of the domain list.</p>
+    /// <p>The status of the domain list. For the status values of an AutoAllowlist rule's managed domain list, see <code>FirewallDomainListMetadata</code>.</p>
     pub fn status(mut self, input: crate::types::FirewallDomainListStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The status of the domain list.</p>
+    /// <p>The status of the domain list. For the status values of an AutoAllowlist rule's managed domain list, see <code>FirewallDomainListMetadata</code>.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::FirewallDomainListStatus>) -> Self {
         self.status = input;
         self
     }
-    /// <p>The status of the domain list.</p>
+    /// <p>The status of the domain list. For the status values of an AutoAllowlist rule's managed domain list, see <code>FirewallDomainListMetadata</code>.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::FirewallDomainListStatus> {
         &self.status
     }

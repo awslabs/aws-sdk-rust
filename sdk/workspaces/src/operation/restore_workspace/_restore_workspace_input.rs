@@ -5,11 +5,17 @@
 pub struct RestoreWorkspaceInput {
     /// <p>The identifier of the WorkSpace.</p>
     pub workspace_id: ::std::option::Option<::std::string::String>,
+    /// <p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p>
+    pub selected_snapshot_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl RestoreWorkspaceInput {
     /// <p>The identifier of the WorkSpace.</p>
     pub fn workspace_id(&self) -> ::std::option::Option<&str> {
         self.workspace_id.as_deref()
+    }
+    /// <p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p>
+    pub fn selected_snapshot_timestamp(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.selected_snapshot_timestamp.as_ref()
     }
 }
 impl RestoreWorkspaceInput {
@@ -24,6 +30,7 @@ impl RestoreWorkspaceInput {
 #[non_exhaustive]
 pub struct RestoreWorkspaceInputBuilder {
     pub(crate) workspace_id: ::std::option::Option<::std::string::String>,
+    pub(crate) selected_snapshot_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl RestoreWorkspaceInputBuilder {
     /// <p>The identifier of the WorkSpace.</p>
@@ -41,12 +48,27 @@ impl RestoreWorkspaceInputBuilder {
     pub fn get_workspace_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.workspace_id
     }
+    /// <p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p>
+    pub fn selected_snapshot_timestamp(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.selected_snapshot_timestamp = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p>
+    pub fn set_selected_snapshot_timestamp(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.selected_snapshot_timestamp = input;
+        self
+    }
+    /// <p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p>
+    pub fn get_selected_snapshot_timestamp(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.selected_snapshot_timestamp
+    }
     /// Consumes the builder and constructs a [`RestoreWorkspaceInput`](crate::operation::restore_workspace::RestoreWorkspaceInput).
     pub fn build(
         self,
     ) -> ::std::result::Result<crate::operation::restore_workspace::RestoreWorkspaceInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::restore_workspace::RestoreWorkspaceInput {
             workspace_id: self.workspace_id,
+            selected_snapshot_timestamp: self.selected_snapshot_timestamp,
         })
     }
 }

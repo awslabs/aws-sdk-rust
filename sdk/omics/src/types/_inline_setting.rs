@@ -12,7 +12,7 @@ pub struct InlineSetting {
     pub output_uri: ::std::option::Option<::std::string::String>,
     /// <p>Override the priority for this run.</p>
     pub priority: ::std::option::Option<i32>,
-    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap.</p>
+    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap. If this entry specifies <code>parametersUri</code>, the run doesn't use <code>defaultRunSetting.parameters</code>.</p>
     pub parameters: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The expected Amazon Web Services account ID of the owner of the output S3 bucket for this run.</p>
     pub output_bucket_owner_id: ::std::option::Option<::std::string::String>,
@@ -20,6 +20,9 @@ pub struct InlineSetting {
     pub run_tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>
     pub engine_settings: ::std::option::Option<::aws_smithy_types::Document>,
+    /// <p>The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either <code>parameters</code> or <code>parametersUri</code> for this run, not both. If you specify both, only this run fails. When you specify <code>parametersUri</code>, the run uses only this file and doesn't use <code>defaultRunSetting.parameters</code>.</p>
+    /// <p>Amazon Web Services HealthOmics validates this file in the same way that it validates the <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check <code>failureReason</code> and <code>statusMessage</code> in the <code>GetRun</code> response, correct the file, and start the run again. For more information about permissions, limits, and other requirements, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon Web Services HealthOmics run inputs</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics User Guide.</p>
+    pub parameters_uri: ::std::option::Option<::std::string::String>,
     parameters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     engine_settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
@@ -41,7 +44,7 @@ impl InlineSetting {
     pub fn priority(&self) -> ::std::option::Option<i32> {
         self.priority
     }
-    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap.</p>
+    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap. If this entry specifies <code>parametersUri</code>, the run doesn't use <code>defaultRunSetting.parameters</code>.</p>
     pub fn parameters(&self) -> ::std::option::Option<&::aws_smithy_types::Document> {
         self.parameters.as_ref()
     }
@@ -57,6 +60,11 @@ impl InlineSetting {
     pub fn engine_settings(&self) -> ::std::option::Option<&::aws_smithy_types::Document> {
         self.engine_settings.as_ref()
     }
+    /// <p>The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either <code>parameters</code> or <code>parametersUri</code> for this run, not both. If you specify both, only this run fails. When you specify <code>parametersUri</code>, the run uses only this file and doesn't use <code>defaultRunSetting.parameters</code>.</p>
+    /// <p>Amazon Web Services HealthOmics validates this file in the same way that it validates the <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check <code>failureReason</code> and <code>statusMessage</code> in the <code>GetRun</code> response, correct the file, and start the run again. For more information about permissions, limits, and other requirements, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon Web Services HealthOmics run inputs</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics User Guide.</p>
+    pub fn parameters_uri(&self) -> ::std::option::Option<&str> {
+        self.parameters_uri.as_deref()
+    }
 }
 impl ::std::fmt::Debug for InlineSetting {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -69,6 +77,7 @@ impl ::std::fmt::Debug for InlineSetting {
         formatter.field("output_bucket_owner_id", &self.output_bucket_owner_id);
         formatter.field("run_tags", &self.run_tags);
         formatter.field("engine_settings", &self.engine_settings);
+        formatter.field("parameters_uri", &self.parameters_uri);
         formatter.finish()
     }
 }
@@ -121,6 +130,7 @@ pub struct InlineSettingBuilder {
     pub(crate) output_bucket_owner_id: ::std::option::Option<::std::string::String>,
     pub(crate) run_tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) engine_settings: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) parameters_uri: ::std::option::Option<::std::string::String>,
     pub(crate) parameters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     pub(crate) engine_settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
@@ -182,17 +192,17 @@ impl InlineSettingBuilder {
     pub fn get_priority(&self) -> &::std::option::Option<i32> {
         &self.priority
     }
-    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap.</p>
+    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap. If this entry specifies <code>parametersUri</code>, the run doesn't use <code>defaultRunSetting.parameters</code>.</p>
     pub fn parameters(mut self, input: ::aws_smithy_types::Document) -> Self {
         self.parameters = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap.</p>
+    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap. If this entry specifies <code>parametersUri</code>, the run doesn't use <code>defaultRunSetting.parameters</code>.</p>
     pub fn set_parameters(mut self, input: ::std::option::Option<::aws_smithy_types::Document>) -> Self {
         self.parameters = input;
         self
     }
-    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap.</p>
+    /// <p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap. If this entry specifies <code>parametersUri</code>, the run doesn't use <code>defaultRunSetting.parameters</code>.</p>
     pub fn get_parameters(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.parameters
     }
@@ -243,6 +253,23 @@ impl InlineSettingBuilder {
     /// <p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>
     pub fn get_engine_settings(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.engine_settings
+    }
+    /// <p>The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either <code>parameters</code> or <code>parametersUri</code> for this run, not both. If you specify both, only this run fails. When you specify <code>parametersUri</code>, the run uses only this file and doesn't use <code>defaultRunSetting.parameters</code>.</p>
+    /// <p>Amazon Web Services HealthOmics validates this file in the same way that it validates the <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check <code>failureReason</code> and <code>statusMessage</code> in the <code>GetRun</code> response, correct the file, and start the run again. For more information about permissions, limits, and other requirements, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon Web Services HealthOmics run inputs</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics User Guide.</p>
+    pub fn parameters_uri(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.parameters_uri = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either <code>parameters</code> or <code>parametersUri</code> for this run, not both. If you specify both, only this run fails. When you specify <code>parametersUri</code>, the run uses only this file and doesn't use <code>defaultRunSetting.parameters</code>.</p>
+    /// <p>Amazon Web Services HealthOmics validates this file in the same way that it validates the <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check <code>failureReason</code> and <code>statusMessage</code> in the <code>GetRun</code> response, correct the file, and start the run again. For more information about permissions, limits, and other requirements, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon Web Services HealthOmics run inputs</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics User Guide.</p>
+    pub fn set_parameters_uri(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.parameters_uri = input;
+        self
+    }
+    /// <p>The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either <code>parameters</code> or <code>parametersUri</code> for this run, not both. If you specify both, only this run fails. When you specify <code>parametersUri</code>, the run uses only this file and doesn't use <code>defaultRunSetting.parameters</code>.</p>
+    /// <p>Amazon Web Services HealthOmics validates this file in the same way that it validates the <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check <code>failureReason</code> and <code>statusMessage</code> in the <code>GetRun</code> response, correct the file, and start the run again. For more information about permissions, limits, and other requirements, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon Web Services HealthOmics run inputs</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics User Guide.</p>
+    pub fn get_parameters_uri(&self) -> &::std::option::Option<::std::string::String> {
+        &self.parameters_uri
     }
     /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
     ///
@@ -304,6 +331,7 @@ impl InlineSettingBuilder {
             output_bucket_owner_id: self.output_bucket_owner_id,
             run_tags: self.run_tags,
             engine_settings: crate::document_v2_slot::public_value(self.engine_settings_v2.as_ref(), self.engine_settings),
+            parameters_uri: self.parameters_uri,
             parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.parameters_v2),
             engine_settings_v2: crate::document_v2_slot::DocumentV2Slot(self.engine_settings_v2),
         })
@@ -320,6 +348,7 @@ impl ::std::fmt::Debug for InlineSettingBuilder {
         formatter.field("output_bucket_owner_id", &self.output_bucket_owner_id);
         formatter.field("run_tags", &self.run_tags);
         formatter.field("engine_settings", &self.engine_settings);
+        formatter.field("parameters_uri", &self.parameters_uri);
         formatter.finish()
     }
 }

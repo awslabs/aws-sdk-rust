@@ -7,6 +7,9 @@ pub fn ser_restore_workspace_input_input(
     if let Some(var_1) = &input.workspace_id {
         encoder.str("WorkspaceId").str(var_1.as_str());
     }
+    if let Some(var_2) = &input.selected_snapshot_timestamp {
+        encoder.str("SelectedSnapshotTimestamp").timestamp(var_2);
+    }
     encoder.end();
     Ok(())
 }

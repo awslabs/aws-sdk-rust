@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum ProviderConfiguration {
-    /// <p>Configuration for a GitHub.com integration using the OAuth authorization code flow.</p>
+    /// <p>Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization code or an organization owner's access token.</p>
     Github(crate::types::GitHubConfiguration),
     /// <p>Configuration for a GitLab integration using a pasted access token.</p>
     Gitlab(crate::types::GitLabConfiguration),

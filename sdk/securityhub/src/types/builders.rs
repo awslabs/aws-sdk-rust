@@ -9,6 +9,8 @@ pub use crate::types::_automation_rules_finding_filters::AutomationRulesFindingF
 
 pub use crate::types::_aws_security_finding_filters::AwsSecurityFindingFiltersBuilder;
 
+pub use crate::types::_deployment_targets::DeploymentTargetsBuilder;
+
 pub use crate::types::_organization_configuration::OrganizationConfigurationBuilder;
 
 pub use crate::types::_invitation::InvitationBuilder;
@@ -113,6 +115,10 @@ pub use crate::types::_account_details::AccountDetailsBuilder;
 
 pub use crate::types::_result::ResultBuilder;
 
+pub use crate::types::_deployment_parameter::DeploymentParameterBuilder;
+
+pub use crate::types::_tenant_data_item::TenantDataItemBuilder;
+
 pub use crate::types::_action_target::ActionTargetBuilder;
 
 pub use crate::types::_product::ProductBuilder;
@@ -187,7 +193,13 @@ pub use crate::types::_account_free_trial_status::AccountFreeTrialStatusBuilder;
 
 pub use crate::types::_admin_account::AdminAccountBuilder;
 
+pub use crate::types::_provider_deployment_summary::ProviderDeploymentSummaryBuilder;
+
+pub use crate::types::_provider_tenant_summary::ProviderTenantSummaryBuilder;
+
 pub use crate::types::_standards_control_association_summary::StandardsControlAssociationSummaryBuilder;
+
+pub use crate::types::_provider_parameter::ProviderParameterBuilder;
 
 pub use crate::types::_azure_update_configuration::AzureUpdateConfigurationBuilder;
 

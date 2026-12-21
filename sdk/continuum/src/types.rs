@@ -153,6 +153,8 @@ pub use crate::types::_finding_posture::FindingPosture;
 
 pub use crate::types::_finding_discard_reason::FindingDiscardReason;
 
+pub use crate::types::_code_source_repository::CodeSourceRepository;
+
 pub use crate::types::_not_pursued_reason::NotPursuedReason;
 
 pub use crate::types::_issue_severity::IssueSeverity;
@@ -282,6 +284,8 @@ pub use crate::types::_finding_severity_adjustment::FindingSeverityAdjustment;
 pub use crate::types::_finding_vulnerability::FindingVulnerability;
 
 pub use crate::types::_finding_resource::FindingResource;
+
+pub use crate::types::_code_source_repository_provider::CodeSourceRepositoryProvider;
 
 pub use crate::types::_issue_summary::IssueSummary;
 
@@ -510,6 +514,10 @@ mod _code_configuration_details;
 mod _code_scan_data;
 
 mod _code_scan_summary;
+
+mod _code_source_repository;
+
+mod _code_source_repository_provider;
 
 mod _collector_details;
 

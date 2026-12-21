@@ -107,6 +107,87 @@ pub(crate) fn create_insight_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn create_provider_deployment_output_output_correct_errors(
+    mut builder: crate::operation::create_provider_deployment::builders::CreateProviderDeploymentOutputBuilder,
+) -> crate::operation::create_provider_deployment::builders::CreateProviderDeploymentOutputBuilder {
+    if builder.deployment_id.is_none() {
+        builder.deployment_id = Some(Default::default())
+    }
+    if builder.deployment_arn.is_none() {
+        builder.deployment_arn = Some(Default::default())
+    }
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.product_id.is_none() {
+        builder.product_id = Some(Default::default())
+    }
+    if builder.capability_id.is_none() {
+        builder.capability_id = Some(Default::default())
+    }
+    if builder.capability_version.is_none() {
+        builder.capability_version = Some(Default::default())
+    }
+    if builder.deployment_targets.is_none() {
+        builder.deployment_targets = {
+            let builder = crate::types::builders::DeploymentTargetsBuilder::default();
+            Some(crate::serde_util::deployment_targets_correct_errors(builder).build())
+        }
+    }
+    if builder.target_regions.is_none() {
+        builder.target_regions = Some(Default::default())
+    }
+    if builder.deployment_parameters.is_none() {
+        builder.deployment_parameters = Some(Default::default())
+    }
+    if builder.auto_deployment_mode.is_none() {
+        builder.auto_deployment_mode = "no value was set".parse::<crate::types::AutoDeploymentMode>().ok()
+    }
+    if builder.invoker_role_arn.is_none() {
+        builder.invoker_role_arn = Some(Default::default())
+    }
+    if builder.deployment_status.is_none() {
+        builder.deployment_status = "no value was set".parse::<crate::types::DeploymentStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn create_provider_tenant_output_output_correct_errors(
+    mut builder: crate::operation::create_provider_tenant::builders::CreateProviderTenantOutputBuilder,
+) -> crate::operation::create_provider_tenant::builders::CreateProviderTenantOutputBuilder {
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.tenant_arn.is_none() {
+        builder.tenant_arn = Some(Default::default())
+    }
+    if builder.product_id.is_none() {
+        builder.product_id = Some(Default::default())
+    }
+    if builder.tenant_data.is_none() {
+        builder.tenant_data = Some(Default::default())
+    }
+    if builder.encryption_key_type.is_none() {
+        builder.encryption_key_type = "no value was set".parse::<crate::types::EncryptionKeyType>().ok()
+    }
+    if builder.tenant_status.is_none() {
+        builder.tenant_status = "no value was set".parse::<crate::types::TenantStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn create_ticket_v2_output_output_correct_errors(
     mut builder: crate::operation::create_ticket_v2::builders::CreateTicketV2OutputBuilder,
 ) -> crate::operation::create_ticket_v2::builders::CreateTicketV2OutputBuilder {
@@ -130,6 +211,36 @@ pub(crate) fn delete_insight_output_output_correct_errors(
 ) -> crate::operation::delete_insight::builders::DeleteInsightOutputBuilder {
     if builder.insight_arn.is_none() {
         builder.insight_arn = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn delete_provider_deployment_output_output_correct_errors(
+    mut builder: crate::operation::delete_provider_deployment::builders::DeleteProviderDeploymentOutputBuilder,
+) -> crate::operation::delete_provider_deployment::builders::DeleteProviderDeploymentOutputBuilder {
+    if builder.deployment_id.is_none() {
+        builder.deployment_id = Some(Default::default())
+    }
+    if builder.deployment_arn.is_none() {
+        builder.deployment_arn = Some(Default::default())
+    }
+    if builder.deployment_status.is_none() {
+        builder.deployment_status = "no value was set".parse::<crate::types::DeploymentStatus>().ok()
+    }
+    builder
+}
+
+pub(crate) fn delete_provider_tenant_output_output_correct_errors(
+    mut builder: crate::operation::delete_provider_tenant::builders::DeleteProviderTenantOutputBuilder,
+) -> crate::operation::delete_provider_tenant::builders::DeleteProviderTenantOutputBuilder {
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.tenant_arn.is_none() {
+        builder.tenant_arn = Some(Default::default())
+    }
+    if builder.tenant_status.is_none() {
+        builder.tenant_status = "no value was set".parse::<crate::types::TenantStatus>().ok()
     }
     builder
 }
@@ -278,6 +389,87 @@ pub(crate) fn get_insights_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_provider_deployment_output_output_correct_errors(
+    mut builder: crate::operation::get_provider_deployment::builders::GetProviderDeploymentOutputBuilder,
+) -> crate::operation::get_provider_deployment::builders::GetProviderDeploymentOutputBuilder {
+    if builder.deployment_id.is_none() {
+        builder.deployment_id = Some(Default::default())
+    }
+    if builder.deployment_arn.is_none() {
+        builder.deployment_arn = Some(Default::default())
+    }
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.product_id.is_none() {
+        builder.product_id = Some(Default::default())
+    }
+    if builder.capability_id.is_none() {
+        builder.capability_id = Some(Default::default())
+    }
+    if builder.capability_version.is_none() {
+        builder.capability_version = Some(Default::default())
+    }
+    if builder.deployment_targets.is_none() {
+        builder.deployment_targets = {
+            let builder = crate::types::builders::DeploymentTargetsBuilder::default();
+            Some(crate::serde_util::deployment_targets_correct_errors(builder).build())
+        }
+    }
+    if builder.target_regions.is_none() {
+        builder.target_regions = Some(Default::default())
+    }
+    if builder.deployment_parameters.is_none() {
+        builder.deployment_parameters = Some(Default::default())
+    }
+    if builder.auto_deployment_mode.is_none() {
+        builder.auto_deployment_mode = "no value was set".parse::<crate::types::AutoDeploymentMode>().ok()
+    }
+    if builder.invoker_role_arn.is_none() {
+        builder.invoker_role_arn = Some(Default::default())
+    }
+    if builder.deployment_status.is_none() {
+        builder.deployment_status = "no value was set".parse::<crate::types::DeploymentStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_provider_tenant_output_output_correct_errors(
+    mut builder: crate::operation::get_provider_tenant::builders::GetProviderTenantOutputBuilder,
+) -> crate::operation::get_provider_tenant::builders::GetProviderTenantOutputBuilder {
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.tenant_arn.is_none() {
+        builder.tenant_arn = Some(Default::default())
+    }
+    if builder.product_id.is_none() {
+        builder.product_id = Some(Default::default())
+    }
+    if builder.tenant_data.is_none() {
+        builder.tenant_data = Some(Default::default())
+    }
+    if builder.encryption_key_type.is_none() {
+        builder.encryption_key_type = "no value was set".parse::<crate::types::EncryptionKeyType>().ok()
+    }
+    if builder.tenant_status.is_none() {
+        builder.tenant_status = "no value was set".parse::<crate::types::TenantStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn get_remediations_v2_output_output_correct_errors(
     mut builder: crate::operation::get_remediations_v2::builders::GetRemediationsV2OutputBuilder,
 ) -> crate::operation::get_remediations_v2::builders::GetRemediationsV2OutputBuilder {
@@ -419,6 +611,24 @@ pub(crate) fn list_free_trial_statuses_v2_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_provider_deployments_output_output_correct_errors(
+    mut builder: crate::operation::list_provider_deployments::builders::ListProviderDeploymentsOutputBuilder,
+) -> crate::operation::list_provider_deployments::builders::ListProviderDeploymentsOutputBuilder {
+    if builder.provider_deployments.is_none() {
+        builder.provider_deployments = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_provider_tenants_output_output_correct_errors(
+    mut builder: crate::operation::list_provider_tenants::builders::ListProviderTenantsOutputBuilder,
+) -> crate::operation::list_provider_tenants::builders::ListProviderTenantsOutputBuilder {
+    if builder.provider_tenants.is_none() {
+        builder.provider_tenants = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_security_control_definitions_output_output_correct_errors(
     mut builder: crate::operation::list_security_control_definitions::builders::ListSecurityControlDefinitionsOutputBuilder,
 ) -> crate::operation::list_security_control_definitions::builders::ListSecurityControlDefinitionsOutputBuilder {
@@ -437,6 +647,15 @@ pub(crate) fn list_standards_control_associations_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn put_provider_parameters_output_output_correct_errors(
+    mut builder: crate::operation::put_provider_parameters::builders::PutProviderParametersOutputBuilder,
+) -> crate::operation::put_provider_parameters::builders::PutProviderParametersOutputBuilder {
+    if builder.message_id.is_none() {
+        builder.message_id = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn register_connector_v2_output_output_correct_errors(
     mut builder: crate::operation::register_connector_v2::builders::RegisterConnectorV2OutputBuilder,
 ) -> crate::operation::register_connector_v2::builders::RegisterConnectorV2OutputBuilder {
@@ -451,6 +670,150 @@ pub(crate) fn start_export_job_v2_output_output_correct_errors(
 ) -> crate::operation::start_export_job_v2::builders::StartExportJobV2OutputBuilder {
     if builder.export_job_id.is_none() {
         builder.export_job_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn start_provider_deployment_output_output_correct_errors(
+    mut builder: crate::operation::start_provider_deployment::builders::StartProviderDeploymentOutputBuilder,
+) -> crate::operation::start_provider_deployment::builders::StartProviderDeploymentOutputBuilder {
+    if builder.deployment_id.is_none() {
+        builder.deployment_id = Some(Default::default())
+    }
+    if builder.deployment_arn.is_none() {
+        builder.deployment_arn = Some(Default::default())
+    }
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.product_id.is_none() {
+        builder.product_id = Some(Default::default())
+    }
+    if builder.capability_id.is_none() {
+        builder.capability_id = Some(Default::default())
+    }
+    if builder.capability_version.is_none() {
+        builder.capability_version = Some(Default::default())
+    }
+    if builder.deployment_targets.is_none() {
+        builder.deployment_targets = {
+            let builder = crate::types::builders::DeploymentTargetsBuilder::default();
+            Some(crate::serde_util::deployment_targets_correct_errors(builder).build())
+        }
+    }
+    if builder.target_regions.is_none() {
+        builder.target_regions = Some(Default::default())
+    }
+    if builder.deployment_parameters.is_none() {
+        builder.deployment_parameters = Some(Default::default())
+    }
+    if builder.auto_deployment_mode.is_none() {
+        builder.auto_deployment_mode = "no value was set".parse::<crate::types::AutoDeploymentMode>().ok()
+    }
+    if builder.invoker_role_arn.is_none() {
+        builder.invoker_role_arn = Some(Default::default())
+    }
+    if builder.deployment_status.is_none() {
+        builder.deployment_status = "no value was set".parse::<crate::types::DeploymentStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn update_provider_deployment_output_output_correct_errors(
+    mut builder: crate::operation::update_provider_deployment::builders::UpdateProviderDeploymentOutputBuilder,
+) -> crate::operation::update_provider_deployment::builders::UpdateProviderDeploymentOutputBuilder {
+    if builder.deployment_id.is_none() {
+        builder.deployment_id = Some(Default::default())
+    }
+    if builder.deployment_arn.is_none() {
+        builder.deployment_arn = Some(Default::default())
+    }
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.product_id.is_none() {
+        builder.product_id = Some(Default::default())
+    }
+    if builder.capability_id.is_none() {
+        builder.capability_id = Some(Default::default())
+    }
+    if builder.capability_version.is_none() {
+        builder.capability_version = Some(Default::default())
+    }
+    if builder.deployment_targets.is_none() {
+        builder.deployment_targets = {
+            let builder = crate::types::builders::DeploymentTargetsBuilder::default();
+            Some(crate::serde_util::deployment_targets_correct_errors(builder).build())
+        }
+    }
+    if builder.target_regions.is_none() {
+        builder.target_regions = Some(Default::default())
+    }
+    if builder.deployment_parameters.is_none() {
+        builder.deployment_parameters = Some(Default::default())
+    }
+    if builder.auto_deployment_mode.is_none() {
+        builder.auto_deployment_mode = "no value was set".parse::<crate::types::AutoDeploymentMode>().ok()
+    }
+    if builder.invoker_role_arn.is_none() {
+        builder.invoker_role_arn = Some(Default::default())
+    }
+    if builder.deployment_status.is_none() {
+        builder.deployment_status = "no value was set".parse::<crate::types::DeploymentStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn update_provider_tenant_output_output_correct_errors(
+    mut builder: crate::operation::update_provider_tenant::builders::UpdateProviderTenantOutputBuilder,
+) -> crate::operation::update_provider_tenant::builders::UpdateProviderTenantOutputBuilder {
+    if builder.tenant_id.is_none() {
+        builder.tenant_id = Some(Default::default())
+    }
+    if builder.tenant_arn.is_none() {
+        builder.tenant_arn = Some(Default::default())
+    }
+    if builder.product_id.is_none() {
+        builder.product_id = Some(Default::default())
+    }
+    if builder.tenant_data.is_none() {
+        builder.tenant_data = Some(Default::default())
+    }
+    if builder.encryption_key_type.is_none() {
+        builder.encryption_key_type = "no value was set".parse::<crate::types::EncryptionKeyType>().ok()
+    }
+    if builder.tenant_status.is_none() {
+        builder.tenant_status = "no value was set".parse::<crate::types::TenantStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn deployment_targets_correct_errors(
+    mut builder: crate::types::builders::DeploymentTargetsBuilder,
+) -> crate::types::builders::DeploymentTargetsBuilder {
+    if builder.target_type.is_none() {
+        builder.target_type = "no value was set".parse::<crate::types::DeploymentTargetType>().ok()
+    }
+    if builder.organizational_unit_ids.is_none() {
+        builder.organizational_unit_ids = Some(Default::default())
     }
     builder
 }

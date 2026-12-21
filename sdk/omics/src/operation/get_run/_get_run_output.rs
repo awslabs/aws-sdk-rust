@@ -44,6 +44,8 @@ pub struct GetRunOutput {
     /// <p>The run's log level.</p>
     pub log_level: ::std::option::Option<crate::types::RunLogLevel>,
     /// <p>The run's resource digests.</p>
+    /// <p>For a run that you started with <code>parametersUri</code>, <code>GetRun</code> returns either <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>. If the file is larger, or Amazon Web Services HealthOmics can't read it, <code>GetRun</code> returns <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p>
+    /// <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file. For more information, see <code>resourceDigestsUri</code>.</p>
     pub resource_digests: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>Who started the run.</p>
     pub started_by: ::std::option::Option<::std::string::String>,
@@ -102,6 +104,23 @@ pub struct GetRunOutput {
     /// </ul>
     /// <p>A presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential and do not share it. If the run failed because the parameters were not valid, check <code>failureReason</code> and <code>statusMessage</code>.</p>
     pub parameters_uri: ::std::option::Option<::std::string::String>,
+    /// <p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of the run. The file is one JSON object that maps each input URI to its digest, in the same form as <code>resourceDigests</code>. The digest of an S3 object starts with <code>etag:</code>, the digest of a container image starts with <code>sha256:</code>, and the value for an <code>omics://</code> URI is <code>ACTIVE</code>.</p>
+    /// <p>When <code>GetRun</code> returns this field, it omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when any of the following is true:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You did not start the run with <code>parametersUri</code>.</p></li>
+    /// <li>
+    /// <p>The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics is still validating the parameters, or validation failed.</p></li>
+    /// <li>
+    /// <p>The run started before this field was available.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics could not record the file or create the URL.</p></li>
+    /// </ul>
+    /// <p>In the last three cases, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file.</p>
+    /// <p>The presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential. You must not share or log it, because anyone who has it can read the file.</p>
+    pub resource_digests_uri: ::std::option::Option<::std::string::String>,
     parameters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     engine_settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
@@ -188,6 +207,8 @@ impl GetRunOutput {
         self.log_level.as_ref()
     }
     /// <p>The run's resource digests.</p>
+    /// <p>For a run that you started with <code>parametersUri</code>, <code>GetRun</code> returns either <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>. If the file is larger, or Amazon Web Services HealthOmics can't read it, <code>GetRun</code> returns <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p>
+    /// <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file. For more information, see <code>resourceDigestsUri</code>.</p>
     pub fn resource_digests(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.resource_digests.as_ref()
     }
@@ -298,6 +319,25 @@ impl GetRunOutput {
     pub fn parameters_uri(&self) -> ::std::option::Option<&str> {
         self.parameters_uri.as_deref()
     }
+    /// <p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of the run. The file is one JSON object that maps each input URI to its digest, in the same form as <code>resourceDigests</code>. The digest of an S3 object starts with <code>etag:</code>, the digest of a container image starts with <code>sha256:</code>, and the value for an <code>omics://</code> URI is <code>ACTIVE</code>.</p>
+    /// <p>When <code>GetRun</code> returns this field, it omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when any of the following is true:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You did not start the run with <code>parametersUri</code>.</p></li>
+    /// <li>
+    /// <p>The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics is still validating the parameters, or validation failed.</p></li>
+    /// <li>
+    /// <p>The run started before this field was available.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics could not record the file or create the URL.</p></li>
+    /// </ul>
+    /// <p>In the last three cases, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file.</p>
+    /// <p>The presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential. You must not share or log it, because anyone who has it can read the file.</p>
+    pub fn resource_digests_uri(&self) -> ::std::option::Option<&str> {
+        self.resource_digests_uri.as_deref()
+    }
 }
 impl ::std::fmt::Debug for GetRunOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -348,6 +388,7 @@ impl ::std::fmt::Debug for GetRunOutput {
         formatter.field("output_uri_prefix_mode", &self.output_uri_prefix_mode);
         formatter.field("requester_pays_enabled", &self.requester_pays_enabled);
         formatter.field("parameters_uri", &self.parameters_uri);
+        formatter.field("resource_digests_uri", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -444,6 +485,7 @@ pub struct GetRunOutputBuilder {
     pub(crate) output_uri_prefix_mode: ::std::option::Option<crate::types::RunOutputUriPrefixMode>,
     pub(crate) requester_pays_enabled: ::std::option::Option<bool>,
     pub(crate) parameters_uri: ::std::option::Option<::std::string::String>,
+    pub(crate) resource_digests_uri: ::std::option::Option<::std::string::String>,
     pub(crate) parameters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     pub(crate) engine_settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
@@ -734,6 +776,8 @@ impl GetRunOutputBuilder {
     /// To override the contents of this collection use [`set_resource_digests`](Self::set_resource_digests).
     ///
     /// <p>The run's resource digests.</p>
+    /// <p>For a run that you started with <code>parametersUri</code>, <code>GetRun</code> returns either <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>. If the file is larger, or Amazon Web Services HealthOmics can't read it, <code>GetRun</code> returns <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p>
+    /// <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file. For more information, see <code>resourceDigestsUri</code>.</p>
     pub fn resource_digests(
         mut self,
         k: impl ::std::convert::Into<::std::string::String>,
@@ -745,6 +789,8 @@ impl GetRunOutputBuilder {
         self
     }
     /// <p>The run's resource digests.</p>
+    /// <p>For a run that you started with <code>parametersUri</code>, <code>GetRun</code> returns either <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>. If the file is larger, or Amazon Web Services HealthOmics can't read it, <code>GetRun</code> returns <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p>
+    /// <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file. For more information, see <code>resourceDigestsUri</code>.</p>
     pub fn set_resource_digests(
         mut self,
         input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -753,6 +799,8 @@ impl GetRunOutputBuilder {
         self
     }
     /// <p>The run's resource digests.</p>
+    /// <p>For a run that you started with <code>parametersUri</code>, <code>GetRun</code> returns either <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>. If the file is larger, or Amazon Web Services HealthOmics can't read it, <code>GetRun</code> returns <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p>
+    /// <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file. For more information, see <code>resourceDigestsUri</code>.</p>
     pub fn get_resource_digests(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.resource_digests
     }
@@ -1133,6 +1181,65 @@ impl GetRunOutputBuilder {
     pub fn get_parameters_uri(&self) -> &::std::option::Option<::std::string::String> {
         &self.parameters_uri
     }
+    /// <p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of the run. The file is one JSON object that maps each input URI to its digest, in the same form as <code>resourceDigests</code>. The digest of an S3 object starts with <code>etag:</code>, the digest of a container image starts with <code>sha256:</code>, and the value for an <code>omics://</code> URI is <code>ACTIVE</code>.</p>
+    /// <p>When <code>GetRun</code> returns this field, it omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when any of the following is true:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You did not start the run with <code>parametersUri</code>.</p></li>
+    /// <li>
+    /// <p>The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics is still validating the parameters, or validation failed.</p></li>
+    /// <li>
+    /// <p>The run started before this field was available.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics could not record the file or create the URL.</p></li>
+    /// </ul>
+    /// <p>In the last three cases, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file.</p>
+    /// <p>The presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential. You must not share or log it, because anyone who has it can read the file.</p>
+    pub fn resource_digests_uri(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.resource_digests_uri = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of the run. The file is one JSON object that maps each input URI to its digest, in the same form as <code>resourceDigests</code>. The digest of an S3 object starts with <code>etag:</code>, the digest of a container image starts with <code>sha256:</code>, and the value for an <code>omics://</code> URI is <code>ACTIVE</code>.</p>
+    /// <p>When <code>GetRun</code> returns this field, it omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when any of the following is true:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You did not start the run with <code>parametersUri</code>.</p></li>
+    /// <li>
+    /// <p>The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics is still validating the parameters, or validation failed.</p></li>
+    /// <li>
+    /// <p>The run started before this field was available.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics could not record the file or create the URL.</p></li>
+    /// </ul>
+    /// <p>In the last three cases, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file.</p>
+    /// <p>The presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential. You must not share or log it, because anyone who has it can read the file.</p>
+    pub fn set_resource_digests_uri(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.resource_digests_uri = input;
+        self
+    }
+    /// <p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of the run. The file is one JSON object that maps each input URI to its digest, in the same form as <code>resourceDigests</code>. The digest of an S3 object starts with <code>etag:</code>, the digest of a container image starts with <code>sha256:</code>, and the value for an <code>omics://</code> URI is <code>ACTIVE</code>.</p>
+    /// <p>When <code>GetRun</code> returns this field, it omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when any of the following is true:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You did not start the run with <code>parametersUri</code>.</p></li>
+    /// <li>
+    /// <p>The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics is still validating the parameters, or validation failed.</p></li>
+    /// <li>
+    /// <p>The run started before this field was available.</p></li>
+    /// <li>
+    /// <p>Amazon Web Services HealthOmics could not record the file or create the URL.</p></li>
+    /// </ul>
+    /// <p>In the last three cases, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file.</p>
+    /// <p>The presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential. You must not share or log it, because anyone who has it can read the file.</p>
+    pub fn get_resource_digests_uri(&self) -> &::std::option::Option<::std::string::String> {
+        &self.resource_digests_uri
+    }
     /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
     ///
     /// The `DocumentV2` form takes priority over a value set with `parameters` or [`set_parameters`](Self::set_parameters).
@@ -1233,6 +1340,7 @@ impl GetRunOutputBuilder {
             output_uri_prefix_mode: self.output_uri_prefix_mode,
             requester_pays_enabled: self.requester_pays_enabled,
             parameters_uri: self.parameters_uri,
+            resource_digests_uri: self.resource_digests_uri,
             parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.parameters_v2),
             engine_settings_v2: crate::document_v2_slot::DocumentV2Slot(self.engine_settings_v2),
             _request_id: self._request_id,
@@ -1288,6 +1396,7 @@ impl ::std::fmt::Debug for GetRunOutputBuilder {
         formatter.field("output_uri_prefix_mode", &self.output_uri_prefix_mode);
         formatter.field("requester_pays_enabled", &self.requester_pays_enabled);
         formatter.field("parameters_uri", &self.parameters_uri);
+        formatter.field("resource_digests_uri", &"*** Sensitive Data Redacted ***");
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

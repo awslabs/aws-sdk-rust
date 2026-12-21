@@ -599,6 +599,16 @@ static GETCODEFINDINGOUTPUT_MEMBER_COMPLETED_AT: ::aws_smithy_schema::Schema<'st
     49,
 )
 .with_timestamp_format(aws_smithy_schema::traits::TimestampFormat::DateTime);
+static GETCODEFINDINGOUTPUT_MEMBER_SOURCE_REPOSITORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.continuum.synthetic#GetCodeFindingOutput$sourceRepository",
+        "com.amazonaws.continuum.synthetic",
+        "GetCodeFindingOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "sourceRepository",
+    50,
+);
 static GETCODEFINDINGOUTPUT_MEMBER_NOT_PURSUED_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.continuum.synthetic#GetCodeFindingOutput$notPursuedReason",
@@ -607,7 +617,7 @@ static GETCODEFINDINGOUTPUT_MEMBER_NOT_PURSUED_REASON: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "notPursuedReason",
-    50,
+    51,
 );
 static GETCODEFINDINGOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -667,6 +677,7 @@ static GETCODEFINDINGOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &GETCODEFINDINGOUTPUT_MEMBER_DUPLICATE_OF_ISSUE_ID,
         &GETCODEFINDINGOUTPUT_MEMBER_CREATED_ISSUE_ID,
         &GETCODEFINDINGOUTPUT_MEMBER_COMPLETED_AT,
+        &GETCODEFINDINGOUTPUT_MEMBER_SOURCE_REPOSITORY,
         &GETCODEFINDINGOUTPUT_MEMBER_NOT_PURSUED_REASON,
     ],
 )
@@ -918,6 +929,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_co
         }
         if let Some(ref val) = self.completed_at {
             ser.write_timestamp(&GETCODEFINDINGOUTPUT_MEMBER_COMPLETED_AT, val)?;
+        }
+        if let Some(ref val) = self.source_repository {
+            ser.write_struct(&GETCODEFINDINGOUTPUT_MEMBER_SOURCE_REPOSITORY, val)?;
         }
         if let Some(ref val) = self.not_pursued_reason {
             ser.write_string(&GETCODEFINDINGOUTPUT_MEMBER_NOT_PURSUED_REASON, val.as_str())?;
@@ -1263,6 +1277,13 @@ impl crate::operation::get_code_finding::builders::GetCodeFindingOutputBuilder {
                     }
                 }
                 Some(50) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.source_repository = Some(crate::types::CodeSourceRepository::deserialize(deser)?);
+                    }
+                }
+                Some(51) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

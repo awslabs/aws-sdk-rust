@@ -76,6 +76,12 @@ pub mod create_insight;
 /// Types for the `CreateMembers` operation.
 pub mod create_members;
 
+/// Types for the `CreateProviderDeployment` operation.
+pub mod create_provider_deployment;
+
+/// Types for the `CreateProviderTenant` operation.
+pub mod create_provider_tenant;
+
 /// Types for the `CreateTicketV2` operation.
 pub mod create_ticket_v2;
 
@@ -111,6 +117,12 @@ pub mod delete_invitations;
 
 /// Types for the `DeleteMembers` operation.
 pub mod delete_members;
+
+/// Types for the `DeleteProviderDeployment` operation.
+pub mod delete_provider_deployment;
+
+/// Types for the `DeleteProviderTenant` operation.
+pub mod delete_provider_tenant;
 
 /// Types for the `DescribeActionTargets` operation.
 pub mod describe_action_targets;
@@ -238,6 +250,12 @@ pub mod get_master_account;
 /// Types for the `GetMembers` operation.
 pub mod get_members;
 
+/// Types for the `GetProviderDeployment` operation.
+pub mod get_provider_deployment;
+
+/// Types for the `GetProviderTenant` operation.
+pub mod get_provider_tenant;
+
 /// Types for the `GetRecommendedPolicyV2` operation.
 pub mod get_recommended_policy_v2;
 
@@ -313,6 +331,12 @@ pub mod list_members;
 /// Types for the `ListOrganizationAdminAccounts` operation.
 pub mod list_organization_admin_accounts;
 
+/// Types for the `ListProviderDeployments` operation.
+pub mod list_provider_deployments;
+
+/// Types for the `ListProviderTenants` operation.
+pub mod list_provider_tenants;
+
 /// Types for the `ListSecurityControlDefinitions` operation.
 pub mod list_security_control_definitions;
 
@@ -321,6 +345,9 @@ pub mod list_standards_control_associations;
 
 /// Types for the `ListTagsForResource` operation.
 pub mod list_tags_for_resource;
+
+/// Types for the `PutProviderParameters` operation.
+pub mod put_provider_parameters;
 
 /// Types for the `RegisterConnectorV2` operation.
 pub mod register_connector_v2;
@@ -333,6 +360,9 @@ pub mod start_configuration_policy_disassociation;
 
 /// Types for the `StartExportJobV2` operation.
 pub mod start_export_job_v2;
+
+/// Types for the `StartProviderDeployment` operation.
+pub mod start_provider_deployment;
 
 /// Types for the `TagResource` operation.
 pub mod tag_resource;
@@ -369,6 +399,12 @@ pub mod update_insight;
 
 /// Types for the `UpdateOrganizationConfiguration` operation.
 pub mod update_organization_configuration;
+
+/// Types for the `UpdateProviderDeployment` operation.
+pub mod update_provider_deployment;
+
+/// Types for the `UpdateProviderTenant` operation.
+pub mod update_provider_tenant;
 
 /// Types for the `UpdateSecurityControl` operation.
 pub mod update_security_control;

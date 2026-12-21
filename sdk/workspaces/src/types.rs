@@ -347,6 +347,8 @@ pub use crate::types::_update_result::UpdateResult;
 
 pub use crate::types::_connection_state::ConnectionState;
 
+pub use crate::types::_snapshot_properties::SnapshotProperties;
+
 pub use crate::types::_describe_workspaces_pools_filter_name::DescribeWorkspacesPoolsFilterName;
 
 pub use crate::types::_describe_workspaces_pools_filter_operator::DescribeWorkspacesPoolsFilterOperator;
@@ -421,7 +423,17 @@ pub use crate::types::_association_status::AssociationStatus;
 
 pub use crate::types::_workspace_image_error_detail_code::WorkspaceImageErrorDetailCode;
 
+pub use crate::types::_snapshot_property_difference::SnapshotPropertyDifference;
+
 pub use crate::types::_access_endpoint_type::AccessEndpointType;
+
+pub use crate::types::_snapshot_property_name::SnapshotPropertyName;
+
+pub use crate::types::_snapshot_property_difference_details::SnapshotPropertyDifferenceDetails;
+
+pub use crate::types::_installed_applications_difference::InstalledApplicationsDifference;
+
+pub use crate::types::_work_space_application_summary::WorkSpaceApplicationSummary;
 
 mod _access_endpoint;
 
@@ -653,6 +665,8 @@ mod _image_type;
 
 mod _image_validation_mode;
 
+mod _installed_applications_difference;
+
 mod _internet_fallback_protocol;
 
 mod _ios_client_branding_attributes;
@@ -721,6 +735,14 @@ mod _session_connection_state;
 
 mod _snapshot;
 
+mod _snapshot_properties;
+
+mod _snapshot_property_difference;
+
+mod _snapshot_property_difference_details;
+
+mod _snapshot_property_name;
+
 mod _standby_workspace;
 
 mod _standby_workspace_relationship_type;
@@ -770,6 +792,8 @@ mod _work_space_application_deployment;
 mod _work_space_application_license_type;
 
 mod _work_space_application_state;
+
+mod _work_space_application_summary;
 
 mod _work_space_associated_resource_type;
 

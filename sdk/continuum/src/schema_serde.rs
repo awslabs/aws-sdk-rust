@@ -49,6 +49,8 @@ pub(crate) mod shape_code_scan_data;
 
 pub(crate) mod shape_code_scan_summary;
 
+pub(crate) mod shape_code_source_repository;
+
 pub(crate) mod shape_collector_details;
 
 pub(crate) mod shape_collector_summary;

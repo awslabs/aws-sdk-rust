@@ -33,6 +33,16 @@ pub use crate::types::_enablement_status::EnablementStatus;
 
 pub use crate::types::_aws_security_finding_filters::AwsSecurityFindingFilters;
 
+pub use crate::types::_deployment_targets::DeploymentTargets;
+
+pub use crate::types::_auto_deployment_mode::AutoDeploymentMode;
+
+pub use crate::types::_deployment_status::DeploymentStatus;
+
+pub use crate::types::_encryption_key_type::EncryptionKeyType;
+
+pub use crate::types::_tenant_status::TenantStatus;
+
 pub use crate::types::_ticket_creation_mode::TicketCreationMode;
 
 pub use crate::types::_control_finding_generator::ControlFindingGenerator;
@@ -121,6 +131,8 @@ pub use crate::types::_remediation_resource::RemediationResource;
 
 pub use crate::types::_remediation_trait::RemediationTrait;
 
+pub use crate::types::_provisioning_status::ProvisioningStatus;
+
 pub use crate::types::_cspm_provider_update_configuration::CspmProviderUpdateConfiguration;
 
 pub use crate::types::_provider_update_configuration::ProviderUpdateConfiguration;
@@ -194,6 +206,12 @@ pub use crate::types::_service_now_provider_configuration::ServiceNowProviderCon
 pub use crate::types::_account_details::AccountDetails;
 
 pub use crate::types::_result::Result;
+
+pub use crate::types::_deployment_target_type::DeploymentTargetType;
+
+pub use crate::types::_deployment_parameter::DeploymentParameter;
+
+pub use crate::types::_tenant_data_item::TenantDataItem;
 
 pub use crate::types::_action_target::ActionTarget;
 
@@ -289,7 +307,13 @@ pub use crate::types::_account_free_trial_status::AccountFreeTrialStatus;
 
 pub use crate::types::_admin_account::AdminAccount;
 
+pub use crate::types::_provider_deployment_summary::ProviderDeploymentSummary;
+
+pub use crate::types::_provider_tenant_summary::ProviderTenantSummary;
+
 pub use crate::types::_standards_control_association_summary::StandardsControlAssociationSummary;
+
+pub use crate::types::_provider_parameter::ProviderParameter;
 
 pub use crate::types::_azure_update_configuration::AzureUpdateConfiguration;
 
@@ -1871,6 +1895,8 @@ mod _association_status;
 
 mod _association_type;
 
+mod _auto_deployment_mode;
+
 mod _auto_enable_standards;
 
 mod _automation_rules_action;
@@ -3009,6 +3035,14 @@ mod _date_range_comparison;
 
 mod _date_range_unit;
 
+mod _deployment_parameter;
+
+mod _deployment_status;
+
+mod _deployment_target_type;
+
+mod _deployment_targets;
+
 mod _detection;
 
 mod _discovery_type;
@@ -3018,6 +3052,8 @@ mod _dns_request_action;
 mod _double_configuration_options;
 
 mod _enablement_status;
+
+mod _encryption_key_type;
 
 mod _enum_configuration_options;
 
@@ -3281,11 +3317,19 @@ mod _propagating_vgw_set_details;
 
 mod _provider_configuration;
 
+mod _provider_deployment_summary;
+
 mod _provider_detail;
+
+mod _provider_parameter;
 
 mod _provider_summary;
 
+mod _provider_tenant_summary;
+
 mod _provider_update_configuration;
+
+mod _provisioning_status;
 
 mod _range;
 
@@ -3578,6 +3622,10 @@ mod _string_list_configuration_options;
 mod _target;
 
 mod _target_type;
+
+mod _tenant_data_item;
+
+mod _tenant_status;
 
 mod _threat;
 

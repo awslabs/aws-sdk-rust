@@ -4096,6 +4096,7 @@ where
 impl From<crate::operation::rebuild_workspaces::RebuildWorkspacesError> for Error {
     fn from(err: crate::operation::rebuild_workspaces::RebuildWorkspacesError) -> Self {
         match err {
+            crate::operation::rebuild_workspaces::RebuildWorkspacesError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
             crate::operation::rebuild_workspaces::RebuildWorkspacesError::OperationNotSupportedException(inner) => {
                 Error::OperationNotSupportedException(inner)
             }

@@ -4,6 +4,8 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetCodeIssueOutput {
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub source_repository: ::std::option::Option<crate::types::CodeSourceRepository>,
     /// <p>The identifier of the issue.</p>
     pub issue_id: ::std::string::String,
     /// <p>The Amazon Resource Name (ARN) of the issue.</p>
@@ -43,6 +45,10 @@ pub struct GetCodeIssueOutput {
     _request_id: Option<String>,
 }
 impl GetCodeIssueOutput {
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn source_repository(&self) -> ::std::option::Option<&crate::types::CodeSourceRepository> {
+        self.source_repository.as_ref()
+    }
     /// <p>The identifier of the issue.</p>
     pub fn issue_id(&self) -> &str {
         use std::ops::Deref;
@@ -137,6 +143,7 @@ impl GetCodeIssueOutput {
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 #[non_exhaustive]
 pub struct GetCodeIssueOutputBuilder {
+    pub(crate) source_repository: ::std::option::Option<crate::types::CodeSourceRepository>,
     pub(crate) issue_id: ::std::option::Option<::std::string::String>,
     pub(crate) issue_arn: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
@@ -158,6 +165,20 @@ pub struct GetCodeIssueOutputBuilder {
     _request_id: Option<String>,
 }
 impl GetCodeIssueOutputBuilder {
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn source_repository(mut self, input: crate::types::CodeSourceRepository) -> Self {
+        self.source_repository = ::std::option::Option::Some(input);
+        self
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn set_source_repository(mut self, input: ::std::option::Option<crate::types::CodeSourceRepository>) -> Self {
+        self.source_repository = input;
+        self
+    }
+    /// The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.
+    pub fn get_source_repository(&self) -> &::std::option::Option<crate::types::CodeSourceRepository> {
+        &self.source_repository
+    }
     /// <p>The identifier of the issue.</p>
     /// This field is required.
     pub fn issue_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -446,6 +467,7 @@ impl GetCodeIssueOutputBuilder {
         self,
     ) -> ::std::result::Result<crate::operation::get_code_issue::GetCodeIssueOutput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::get_code_issue::GetCodeIssueOutput {
+            source_repository: self.source_repository,
             issue_id: self.issue_id.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "issue_id",

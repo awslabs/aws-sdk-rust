@@ -299,6 +299,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for RebuildWorksp
 #[non_exhaustive]
 #[derive(::std::fmt::Debug)]
 pub enum RebuildWorkspacesError {
+    /// <p>The user is not authorized to access a resource.</p>
+    AccessDeniedException(crate::types::error::AccessDeniedException),
     /// <p>This operation is not supported.</p>
     OperationNotSupportedException(crate::types::error::OperationNotSupportedException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
@@ -334,9 +336,14 @@ impl RebuildWorkspacesError {
     ///
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::AccessDeniedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::OperationNotSupportedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
+    }
+    /// Returns `true` if the error kind is `RebuildWorkspacesError::AccessDeniedException`.
+    pub fn is_access_denied_exception(&self) -> bool {
+        matches!(self, Self::AccessDeniedException(_))
     }
     /// Returns `true` if the error kind is `RebuildWorkspacesError::OperationNotSupportedException`.
     pub fn is_operation_not_supported_exception(&self) -> bool {
@@ -346,6 +353,7 @@ impl RebuildWorkspacesError {
 impl ::std::error::Error for RebuildWorkspacesError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
+            Self::AccessDeniedException(_inner) => ::std::option::Option::Some(_inner),
             Self::OperationNotSupportedException(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
         }
@@ -354,6 +362,7 @@ impl ::std::error::Error for RebuildWorkspacesError {
 impl ::std::fmt::Display for RebuildWorkspacesError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
+            Self::AccessDeniedException(_inner) => _inner.fmt(f),
             Self::OperationNotSupportedException(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
@@ -376,6 +385,7 @@ impl ::aws_smithy_types::retry::ProvideErrorKind for RebuildWorkspacesError {
 impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for RebuildWorkspacesError {
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::AccessDeniedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::OperationNotSupportedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,
         }

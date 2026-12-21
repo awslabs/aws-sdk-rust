@@ -6,11 +6,23 @@
 pub struct Snapshot {
     /// <p>The time when the snapshot was created.</p>
     pub snapshot_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The time when the snapshot expires. After this time, you can't use the snapshot to restore or rebuild the WorkSpace.</p>
+    pub expiration_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The properties of the snapshot, including how it differs from the WorkSpace as it is now.</p>
+    pub snapshot_properties: ::std::option::Option<crate::types::SnapshotProperties>,
 }
 impl Snapshot {
     /// <p>The time when the snapshot was created.</p>
     pub fn snapshot_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.snapshot_time.as_ref()
+    }
+    /// <p>The time when the snapshot expires. After this time, you can't use the snapshot to restore or rebuild the WorkSpace.</p>
+    pub fn expiration_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.expiration_time.as_ref()
+    }
+    /// <p>The properties of the snapshot, including how it differs from the WorkSpace as it is now.</p>
+    pub fn snapshot_properties(&self) -> ::std::option::Option<&crate::types::SnapshotProperties> {
+        self.snapshot_properties.as_ref()
     }
 }
 impl Snapshot {
@@ -25,6 +37,8 @@ impl Snapshot {
 #[non_exhaustive]
 pub struct SnapshotBuilder {
     pub(crate) snapshot_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) expiration_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) snapshot_properties: ::std::option::Option<crate::types::SnapshotProperties>,
 }
 impl SnapshotBuilder {
     /// <p>The time when the snapshot was created.</p>
@@ -41,10 +55,40 @@ impl SnapshotBuilder {
     pub fn get_snapshot_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.snapshot_time
     }
+    /// <p>The time when the snapshot expires. After this time, you can't use the snapshot to restore or rebuild the WorkSpace.</p>
+    pub fn expiration_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.expiration_time = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The time when the snapshot expires. After this time, you can't use the snapshot to restore or rebuild the WorkSpace.</p>
+    pub fn set_expiration_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.expiration_time = input;
+        self
+    }
+    /// <p>The time when the snapshot expires. After this time, you can't use the snapshot to restore or rebuild the WorkSpace.</p>
+    pub fn get_expiration_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.expiration_time
+    }
+    /// <p>The properties of the snapshot, including how it differs from the WorkSpace as it is now.</p>
+    pub fn snapshot_properties(mut self, input: crate::types::SnapshotProperties) -> Self {
+        self.snapshot_properties = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The properties of the snapshot, including how it differs from the WorkSpace as it is now.</p>
+    pub fn set_snapshot_properties(mut self, input: ::std::option::Option<crate::types::SnapshotProperties>) -> Self {
+        self.snapshot_properties = input;
+        self
+    }
+    /// <p>The properties of the snapshot, including how it differs from the WorkSpace as it is now.</p>
+    pub fn get_snapshot_properties(&self) -> &::std::option::Option<crate::types::SnapshotProperties> {
+        &self.snapshot_properties
+    }
     /// Consumes the builder and constructs a [`Snapshot`](crate::types::Snapshot).
     pub fn build(self) -> crate::types::Snapshot {
         crate::types::Snapshot {
             snapshot_time: self.snapshot_time,
+            expiration_time: self.expiration_time,
+            snapshot_properties: self.snapshot_properties,
         }
     }
 }

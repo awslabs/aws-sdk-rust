@@ -5,7 +5,11 @@ pub(crate) mod shape_activate_subscription_input_input;
 
 pub(crate) mod shape_activate_subscription_output_output;
 
+pub(crate) mod shape_all_base_sections;
+
 pub(crate) mod shape_artifact_details;
+
+pub(crate) mod shape_base_section_selection;
 
 pub(crate) mod shape_checklist;
 
