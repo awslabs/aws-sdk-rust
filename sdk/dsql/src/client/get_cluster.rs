@@ -12,7 +12,7 @@ impl super::Client {
     ///   - [`creation_time(DateTime)`](crate::operation::get_cluster::GetClusterOutput::creation_time): <p>The time of when the cluster was created.</p>
     ///   - [`deletion_protection_enabled(bool)`](crate::operation::get_cluster::GetClusterOutput::deletion_protection_enabled): <p>Whether deletion protection is enabled in this cluster.</p>
     ///   - [`deletion_time(Option<DateTime>)`](crate::operation::get_cluster::GetClusterOutput::deletion_time): <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
-    ///   - [`multi_region_properties(Option<MultiRegionProperties>)`](crate::operation::get_cluster::GetClusterOutput::multi_region_properties): <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
+    ///   - [`multi_region_properties(Option<MultiRegionProperties>)`](crate::operation::get_cluster::GetClusterOutput::multi_region_properties): <p>The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.</p>
     ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_cluster::GetClusterOutput::tags): <p>Map of tags.</p>
     ///   - [`encryption_details(Option<EncryptionDetails>)`](crate::operation::get_cluster::GetClusterOutput::encryption_details): <p>The current encryption configuration details for the cluster.</p>
     ///   - [`endpoint(Option<String>)`](crate::operation::get_cluster::GetClusterOutput::endpoint): <p>The connection endpoint for the cluster.</p>
@@ -21,6 +21,9 @@ impl super::Client {
     ///   - [`creation_progress_percent(Option<i32>)`](crate::operation::get_cluster::GetClusterOutput::creation_progress_percent): <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
     ///   - [`status_reason(Option<ClusterStatusReason>)`](crate::operation::get_cluster::GetClusterOutput::status_reason): <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
     ///   - [`metric_groups(Option<Vec::<MetricGroupResponse>>)`](crate::operation::get_cluster::GetClusterOutput::metric_groups): <p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>
+    ///   - [`versions(Option<Vec::<VersionEntryResponse>>)`](crate::operation::get_cluster::GetClusterOutput::versions): <p>The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.</p>
+    ///   - [`ephemeral(Option<EphemeralDetails>)`](crate::operation::get_cluster::GetClusterOutput::ephemeral): <p>When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.</p>
+    ///   - [`early_access(Option<Vec::<String>>)`](crate::operation::get_cluster::GetClusterOutput::early_access): <p>The early-access features that are in effect on the cluster.</p>
     /// - On failure, responds with [`SdkError<GetClusterError>`](crate::operation::get_cluster::GetClusterError)
     pub fn get_cluster(&self) -> crate::operation::get_cluster::builders::GetClusterFluentBuilder {
         crate::operation::get_cluster::builders::GetClusterFluentBuilder::new(self.handle.clone())

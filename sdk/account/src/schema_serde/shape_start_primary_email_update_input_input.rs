@@ -100,7 +100,6 @@ impl crate::operation::start_primary_email_update::StartPrimaryEmailUpdateInput 
     ) -> ::std::result::Result<Self, ::aws_smithy_schema::serde::SerdeError> {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
-        builder.account_id = builder.account_id.or(Some(String::new()));
         builder.primary_email = builder.primary_email.or(Some(String::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }

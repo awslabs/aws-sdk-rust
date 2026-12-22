@@ -7,6 +7,10 @@ pub use crate::types::_alias_configuration::AliasConfigurationBuilder;
 
 pub use crate::types::_instance_storage_config::InstanceStorageConfigBuilder;
 
+pub use crate::types::_analytics_filter_search_criteria::AnalyticsFilterSearchCriteriaBuilder;
+
+pub use crate::types::_analytics_widget_metric_configuration::AnalyticsWidgetMetricConfigurationBuilder;
+
 pub use crate::types::_auth_scope::AuthScopeBuilder;
 
 pub use crate::types::_user_info::UserInfoBuilder;
@@ -76,6 +80,10 @@ pub use crate::types::_view::ViewBuilder;
 pub use crate::types::_workspace_theme::WorkspaceThemeBuilder;
 
 pub use crate::types::_agent_status::AgentStatusBuilder;
+
+pub use crate::types::_analytics_dashboard_definition::AnalyticsDashboardDefinitionBuilder;
+
+pub use crate::types::_analytics_widget_definition::AnalyticsWidgetDefinitionBuilder;
 
 pub use crate::types::_attached_files_configuration::AttachedFilesConfigurationBuilder;
 
@@ -172,6 +180,14 @@ pub use crate::types::_real_time_contact_analysis_segments_filter::RealTimeConta
 pub use crate::types::_agent_status_search_filter::AgentStatusSearchFilterBuilder;
 
 pub use crate::types::_agent_status_search_criteria::AgentStatusSearchCriteriaBuilder;
+
+pub use crate::types::_analytics_dashboard_search_filter::AnalyticsDashboardSearchFilterBuilder;
+
+pub use crate::types::_analytics_dashboard_search_criteria::AnalyticsDashboardSearchCriteriaBuilder;
+
+pub use crate::types::_analytics_widget_search_filter::AnalyticsWidgetSearchFilterBuilder;
+
+pub use crate::types::_analytics_widget_search_criteria::AnalyticsWidgetSearchCriteriaBuilder;
 
 pub use crate::types::_evaluation_search_criteria::EvaluationSearchCriteriaBuilder;
 
@@ -405,6 +421,24 @@ pub use crate::types::_batch_update_data_table_value_success_result::BatchUpdate
 
 pub use crate::types::_batch_update_data_table_value_failure_result::BatchUpdateDataTableValueFailureResultBuilder;
 
+pub use crate::types::_analytics_data_segment::AnalyticsDataSegmentBuilder;
+
+pub use crate::types::_analytics_number_filter_condition::AnalyticsNumberFilterConditionBuilder;
+
+pub use crate::types::_analytics_string_filter_condition::AnalyticsStringFilterConditionBuilder;
+
+pub use crate::types::_analytics_boolean_filter_condition::AnalyticsBooleanFilterConditionBuilder;
+
+pub use crate::types::_analytics_metric_filter_condition::AnalyticsMetricFilterConditionBuilder;
+
+pub use crate::types::_analytics_tag_filter_condition::AnalyticsTagFilterConditionBuilder;
+
+pub use crate::types::_analytics_filter_option::AnalyticsFilterOptionBuilder;
+
+pub use crate::types::_analytics_dashboard_widget::AnalyticsDashboardWidgetBuilder;
+
+pub use crate::types::_analytics_widget_sort_order::AnalyticsWidgetSortOrderBuilder;
+
 pub use crate::types::_reference::ReferenceBuilder;
 
 pub use crate::types::_segment_attribute_value::SegmentAttributeValueBuilder;
@@ -555,7 +589,11 @@ pub use crate::types::_metric_result_v2::MetricResultV2Builder;
 
 pub use crate::types::_agent_status_summary::AgentStatusSummaryBuilder;
 
+pub use crate::types::_analytics_dashboard_summary::AnalyticsDashboardSummaryBuilder;
+
 pub use crate::types::_analytics_data_sets_result::AnalyticsDataSetsResultBuilder;
+
+pub use crate::types::_analytics_widget_summary::AnalyticsWidgetSummaryBuilder;
 
 pub use crate::types::_associated_contact_summary::AssociatedContactSummaryBuilder;
 
@@ -675,21 +713,21 @@ pub use crate::types::_control_plane_attribute_filter::ControlPlaneAttributeFilt
 
 pub use crate::types::_string_condition::StringConditionBuilder;
 
+pub use crate::types::_control_plane_tag_filter::ControlPlaneTagFilterBuilder;
+
+pub use crate::types::_date_time_condition::DateTimeConditionBuilder;
+
 pub use crate::types::_available_number_summary::AvailableNumberSummaryBuilder;
 
 pub use crate::types::_number_condition::NumberConditionBuilder;
 
 pub use crate::types::_boolean_condition::BooleanConditionBuilder;
 
-pub use crate::types::_date_time_condition::DateTimeConditionBuilder;
-
 pub use crate::types::_decimal_condition::DecimalConditionBuilder;
 
 pub use crate::types::_contact_evaluation_attribute_filter::ContactEvaluationAttributeFilterBuilder;
 
 pub use crate::types::_evaluation_search_summary::EvaluationSearchSummaryBuilder;
-
-pub use crate::types::_control_plane_tag_filter::ControlPlaneTagFilterBuilder;
 
 pub use crate::types::_contact_flow_attribute_filter::ContactFlowAttributeFilterBuilder;
 
@@ -784,6 +822,14 @@ pub use crate::types::_chat_participant_role_config::ChatParticipantRoleConfigBu
 pub use crate::types::_hierarchy_level_update::HierarchyLevelUpdateBuilder;
 
 pub use crate::types::_encryption_config::EncryptionConfigBuilder;
+
+pub use crate::types::_analytics_time_range_segment::AnalyticsTimeRangeSegmentBuilder;
+
+pub use crate::types::_analytics_dashboard_metric_configuration::AnalyticsDashboardMetricConfigurationBuilder;
+
+pub use crate::types::_analytics_widget_metric::AnalyticsWidgetMetricBuilder;
+
+pub use crate::types::_analytics_widget_grouping::AnalyticsWidgetGroupingBuilder;
 
 pub use crate::types::_evaluation_form_section::EvaluationFormSectionBuilder;
 
@@ -989,6 +1035,14 @@ pub use crate::types::_routing_criteria_input_step::RoutingCriteriaInputStepBuil
 
 pub use crate::types::_primary_value_response::PrimaryValueResponseBuilder;
 
+pub use crate::types::_analytics_tag_filter_value::AnalyticsTagFilterValueBuilder;
+
+pub use crate::types::_analytics_metric_configuration_overrides::AnalyticsMetricConfigurationOverridesBuilder;
+
+pub use crate::types::_analytics_metric_definition::AnalyticsMetricDefinitionBuilder;
+
+pub use crate::types::_analytics_widget_metric_overrides::AnalyticsWidgetMetricOverridesBuilder;
+
 pub use crate::types::_evaluation_form_item_enablement_configuration::EvaluationFormItemEnablementConfigurationBuilder;
 
 pub use crate::types::_evaluation_form_question_scoring_configuration::EvaluationFormQuestionScoringConfigurationBuilder;
@@ -1150,6 +1204,10 @@ pub use crate::types::_search_contacts_timestamp_condition::SearchContactsTimest
 pub use crate::types::_post_accept_timeout_config::PostAcceptTimeoutConfigBuilder;
 
 pub use crate::types::_attribute_condition::AttributeConditionBuilder;
+
+pub use crate::types::_analytics_metric_expression_component::AnalyticsMetricExpressionComponentBuilder;
+
+pub use crate::types::_metric_threshold::MetricThresholdBuilder;
 
 pub use crate::types::_evaluation_form_single_select_question_automation::EvaluationFormSingleSelectQuestionAutomationBuilder;
 

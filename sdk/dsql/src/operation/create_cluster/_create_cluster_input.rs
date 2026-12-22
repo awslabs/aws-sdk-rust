@@ -12,21 +12,55 @@ pub struct CreateClusterInput {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p>
     /// <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
-    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
     /// <p>An optional resource-based policy document in JSON format that defines access permissions for the cluster.</p>
     pub policy: ::std::option::Option<::std::string::String>,
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
-    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. If you specify <code>ephemeral</code>, the recovery period is 0, even if you create the cluster from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
     pub recovery_period_in_days: ::std::option::Option<i32>,
     /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
     /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create an ephemeral copy of the source cluster, also specify <code>ephemeral</code> and <code>earlyAccess</code>.</p>
     /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
     pub source: ::std::option::Option<crate::types::ClusterSource>,
     /// <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
     pub metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupRequest>>,
     /// <p>An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution.</p>
     pub bypass_policy_lockout_safety_check: ::std::option::Option<bool>,
+    /// <p>The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as <code>PT12H</code> or <code>P3D</code>. The maximum is 7 days (<code>P7D</code>). If you omit this parameter, the cluster isn't ephemeral.</p>
+    /// <p>If you specify <code>ephemeral</code>, you must also specify at least one feature in <code>earlyAccess</code>. You can't create an ephemeral multi-Region cluster, and you can't change how long an ephemeral cluster exists after you create it.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
+    pub ephemeral: ::std::option::Option<::std::string::String>,
+    /// <p>The early-access features to enable for the cluster. Each feature can appear only once. For example:</p>
+    /// <dl>
+    /// <dt>
+    /// version-upgrades
+    /// </dt>
+    /// <dd>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// </dd>
+    /// <dt>
+    /// preview-versions
+    /// </dt>
+    /// <dd>
+    /// <p>You can create the cluster on a preview major version. You must specify the preview version in <code>versions</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p>Both <code>version-upgrades</code> and <code>preview-versions</code> require an ephemeral cluster, so you must also specify <code>ephemeral</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To create an ephemeral cluster on a preview version, specify <code>ephemeral</code>, <code>preview-versions</code> in <code>earlyAccess</code>, and one preview version in <code>versions</code>.</p></li>
+    /// <li>
+    /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
+    /// </ul>
+    /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    pub early_access: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    /// <p>The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.</p>
+    /// <p>To create a cluster on a preview version, such as <code>MVR.2026.1</code>, also specify <code>preview-versions</code> in <code>earlyAccess</code> and a duration in <code>ephemeral</code>.</p>
+    /// <p>You can't specify <code>versions</code> together with <code>source</code>. A cluster that you create from a source uses the source cluster's version.</p>
+    pub versions: ::std::option::Option<::std::vec::Vec<crate::types::CreateClusterVersionEntry>>,
 }
 impl CreateClusterInput {
     /// <p>If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.</p>
@@ -46,7 +80,7 @@ impl CreateClusterInput {
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
-    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology.</p>
     pub fn multi_region_properties(&self) -> ::std::option::Option<&crate::types::MultiRegionProperties> {
         self.multi_region_properties.as_ref()
     }
@@ -55,12 +89,14 @@ impl CreateClusterInput {
         self.policy.as_deref()
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
-    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. If you specify <code>ephemeral</code>, the recovery period is 0, even if you create the cluster from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
     pub fn recovery_period_in_days(&self) -> ::std::option::Option<i32> {
         self.recovery_period_in_days
     }
     /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
     /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create an ephemeral copy of the source cluster, also specify <code>ephemeral</code> and <code>earlyAccess</code>.</p>
     /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
     pub fn source(&self) -> ::std::option::Option<&crate::types::ClusterSource> {
         self.source.as_ref()
@@ -74,6 +110,48 @@ impl CreateClusterInput {
     /// <p>An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution.</p>
     pub fn bypass_policy_lockout_safety_check(&self) -> ::std::option::Option<bool> {
         self.bypass_policy_lockout_safety_check
+    }
+    /// <p>The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as <code>PT12H</code> or <code>P3D</code>. The maximum is 7 days (<code>P7D</code>). If you omit this parameter, the cluster isn't ephemeral.</p>
+    /// <p>If you specify <code>ephemeral</code>, you must also specify at least one feature in <code>earlyAccess</code>. You can't create an ephemeral multi-Region cluster, and you can't change how long an ephemeral cluster exists after you create it.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
+    pub fn ephemeral(&self) -> ::std::option::Option<&str> {
+        self.ephemeral.as_deref()
+    }
+    /// <p>The early-access features to enable for the cluster. Each feature can appear only once. For example:</p>
+    /// <dl>
+    /// <dt>
+    /// version-upgrades
+    /// </dt>
+    /// <dd>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// </dd>
+    /// <dt>
+    /// preview-versions
+    /// </dt>
+    /// <dd>
+    /// <p>You can create the cluster on a preview major version. You must specify the preview version in <code>versions</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p>Both <code>version-upgrades</code> and <code>preview-versions</code> require an ephemeral cluster, so you must also specify <code>ephemeral</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To create an ephemeral cluster on a preview version, specify <code>ephemeral</code>, <code>preview-versions</code> in <code>earlyAccess</code>, and one preview version in <code>versions</code>.</p></li>
+    /// <li>
+    /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
+    /// </ul>
+    /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.early_access.is_none()`.
+    pub fn early_access(&self) -> &[::std::string::String] {
+        self.early_access.as_deref().unwrap_or_default()
+    }
+    /// <p>The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.</p>
+    /// <p>To create a cluster on a preview version, such as <code>MVR.2026.1</code>, also specify <code>preview-versions</code> in <code>earlyAccess</code> and a duration in <code>ephemeral</code>.</p>
+    /// <p>You can't specify <code>versions</code> together with <code>source</code>. A cluster that you create from a source uses the source cluster's version.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.versions.is_none()`.
+    pub fn versions(&self) -> &[crate::types::CreateClusterVersionEntry] {
+        self.versions.as_deref().unwrap_or_default()
     }
 }
 impl CreateClusterInput {
@@ -97,6 +175,9 @@ pub struct CreateClusterInputBuilder {
     pub(crate) source: ::std::option::Option<crate::types::ClusterSource>,
     pub(crate) metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupRequest>>,
     pub(crate) bypass_policy_lockout_safety_check: ::std::option::Option<bool>,
+    pub(crate) ephemeral: ::std::option::Option<::std::string::String>,
+    pub(crate) early_access: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) versions: ::std::option::Option<::std::vec::Vec<crate::types::CreateClusterVersionEntry>>,
 }
 impl CreateClusterInputBuilder {
     /// <p>If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.</p>
@@ -164,17 +245,17 @@ impl CreateClusterInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
-    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology.</p>
     pub fn multi_region_properties(mut self, input: crate::types::MultiRegionProperties) -> Self {
         self.multi_region_properties = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology.</p>
     pub fn set_multi_region_properties(mut self, input: ::std::option::Option<crate::types::MultiRegionProperties>) -> Self {
         self.multi_region_properties = input;
         self
     }
-    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>
+    /// <p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology.</p>
     pub fn get_multi_region_properties(&self) -> &::std::option::Option<crate::types::MultiRegionProperties> {
         &self.multi_region_properties
     }
@@ -193,24 +274,28 @@ impl CreateClusterInputBuilder {
         &self.policy
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
-    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. If you specify <code>ephemeral</code>, the recovery period is 0, even if you create the cluster from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
     pub fn recovery_period_in_days(mut self, input: i32) -> Self {
         self.recovery_period_in_days = ::std::option::Option::Some(input);
         self
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
-    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. If you specify <code>ephemeral</code>, the recovery period is 0, even if you create the cluster from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
     pub fn set_recovery_period_in_days(mut self, input: ::std::option::Option<i32>) -> Self {
         self.recovery_period_in_days = input;
         self
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p>
-    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+    /// <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. If you specify <code>ephemeral</code>, the recovery period is 0, even if you create the cluster from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
     pub fn get_recovery_period_in_days(&self) -> &::std::option::Option<i32> {
         &self.recovery_period_in_days
     }
     /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
     /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create an ephemeral copy of the source cluster, also specify <code>ephemeral</code> and <code>earlyAccess</code>.</p>
     /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
     pub fn source(mut self, input: crate::types::ClusterSource) -> Self {
         self.source = ::std::option::Option::Some(input);
@@ -218,6 +303,7 @@ impl CreateClusterInputBuilder {
     }
     /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
     /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create an ephemeral copy of the source cluster, also specify <code>ephemeral</code> and <code>earlyAccess</code>.</p>
     /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
     pub fn set_source(mut self, input: ::std::option::Option<crate::types::ClusterSource>) -> Self {
         self.source = input;
@@ -225,6 +311,7 @@ impl CreateClusterInputBuilder {
     }
     /// <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p>
     /// <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p>
+    /// <p>To create an ephemeral copy of the source cluster, also specify <code>ephemeral</code> and <code>earlyAccess</code>.</p>
     /// <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
     pub fn get_source(&self) -> &::std::option::Option<crate::types::ClusterSource> {
         &self.source
@@ -263,6 +350,138 @@ impl CreateClusterInputBuilder {
     pub fn get_bypass_policy_lockout_safety_check(&self) -> &::std::option::Option<bool> {
         &self.bypass_policy_lockout_safety_check
     }
+    /// <p>The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as <code>PT12H</code> or <code>P3D</code>. The maximum is 7 days (<code>P7D</code>). If you omit this parameter, the cluster isn't ephemeral.</p>
+    /// <p>If you specify <code>ephemeral</code>, you must also specify at least one feature in <code>earlyAccess</code>. You can't create an ephemeral multi-Region cluster, and you can't change how long an ephemeral cluster exists after you create it.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
+    pub fn ephemeral(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.ephemeral = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as <code>PT12H</code> or <code>P3D</code>. The maximum is 7 days (<code>P7D</code>). If you omit this parameter, the cluster isn't ephemeral.</p>
+    /// <p>If you specify <code>ephemeral</code>, you must also specify at least one feature in <code>earlyAccess</code>. You can't create an ephemeral multi-Region cluster, and you can't change how long an ephemeral cluster exists after you create it.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
+    pub fn set_ephemeral(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.ephemeral = input;
+        self
+    }
+    /// <p>The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as <code>PT12H</code> or <code>P3D</code>. The maximum is 7 days (<code>P7D</code>). If you omit this parameter, the cluster isn't ephemeral.</p>
+    /// <p>If you specify <code>ephemeral</code>, you must also specify at least one feature in <code>earlyAccess</code>. You can't create an ephemeral multi-Region cluster, and you can't change how long an ephemeral cluster exists after you create it.</p>
+    /// <p>You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source cluster that has a recovery period. If you specify <code>ephemeral</code> and a <code>recoveryPeriodInDays</code> greater than 0, the request fails.</p>
+    pub fn get_ephemeral(&self) -> &::std::option::Option<::std::string::String> {
+        &self.ephemeral
+    }
+    /// Appends an item to `early_access`.
+    ///
+    /// To override the contents of this collection use [`set_early_access`](Self::set_early_access).
+    ///
+    /// <p>The early-access features to enable for the cluster. Each feature can appear only once. For example:</p>
+    /// <dl>
+    /// <dt>
+    /// version-upgrades
+    /// </dt>
+    /// <dd>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// </dd>
+    /// <dt>
+    /// preview-versions
+    /// </dt>
+    /// <dd>
+    /// <p>You can create the cluster on a preview major version. You must specify the preview version in <code>versions</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p>Both <code>version-upgrades</code> and <code>preview-versions</code> require an ephemeral cluster, so you must also specify <code>ephemeral</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To create an ephemeral cluster on a preview version, specify <code>ephemeral</code>, <code>preview-versions</code> in <code>earlyAccess</code>, and one preview version in <code>versions</code>.</p></li>
+    /// <li>
+    /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
+    /// </ul>
+    /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    pub fn early_access(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.early_access.unwrap_or_default();
+        v.push(input.into());
+        self.early_access = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The early-access features to enable for the cluster. Each feature can appear only once. For example:</p>
+    /// <dl>
+    /// <dt>
+    /// version-upgrades
+    /// </dt>
+    /// <dd>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// </dd>
+    /// <dt>
+    /// preview-versions
+    /// </dt>
+    /// <dd>
+    /// <p>You can create the cluster on a preview major version. You must specify the preview version in <code>versions</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p>Both <code>version-upgrades</code> and <code>preview-versions</code> require an ephemeral cluster, so you must also specify <code>ephemeral</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To create an ephemeral cluster on a preview version, specify <code>ephemeral</code>, <code>preview-versions</code> in <code>earlyAccess</code>, and one preview version in <code>versions</code>.</p></li>
+    /// <li>
+    /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
+    /// </ul>
+    /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    pub fn set_early_access(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.early_access = input;
+        self
+    }
+    /// <p>The early-access features to enable for the cluster. Each feature can appear only once. For example:</p>
+    /// <dl>
+    /// <dt>
+    /// version-upgrades
+    /// </dt>
+    /// <dd>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// </dd>
+    /// <dt>
+    /// preview-versions
+    /// </dt>
+    /// <dd>
+    /// <p>You can create the cluster on a preview major version. You must specify the preview version in <code>versions</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p>Both <code>version-upgrades</code> and <code>preview-versions</code> require an ephemeral cluster, so you must also specify <code>ephemeral</code>:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To create an ephemeral cluster on a preview version, specify <code>ephemeral</code>, <code>preview-versions</code> in <code>earlyAccess</code>, and one preview version in <code>versions</code>.</p></li>
+    /// <li>
+    /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
+    /// </ul>
+    /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    pub fn get_early_access(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.early_access
+    }
+    /// Appends an item to `versions`.
+    ///
+    /// To override the contents of this collection use [`set_versions`](Self::set_versions).
+    ///
+    /// <p>The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.</p>
+    /// <p>To create a cluster on a preview version, such as <code>MVR.2026.1</code>, also specify <code>preview-versions</code> in <code>earlyAccess</code> and a duration in <code>ephemeral</code>.</p>
+    /// <p>You can't specify <code>versions</code> together with <code>source</code>. A cluster that you create from a source uses the source cluster's version.</p>
+    pub fn versions(mut self, input: crate::types::CreateClusterVersionEntry) -> Self {
+        let mut v = self.versions.unwrap_or_default();
+        v.push(input);
+        self.versions = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.</p>
+    /// <p>To create a cluster on a preview version, such as <code>MVR.2026.1</code>, also specify <code>preview-versions</code> in <code>earlyAccess</code> and a duration in <code>ephemeral</code>.</p>
+    /// <p>You can't specify <code>versions</code> together with <code>source</code>. A cluster that you create from a source uses the source cluster's version.</p>
+    pub fn set_versions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CreateClusterVersionEntry>>) -> Self {
+        self.versions = input;
+        self
+    }
+    /// <p>The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.</p>
+    /// <p>To create a cluster on a preview version, such as <code>MVR.2026.1</code>, also specify <code>preview-versions</code> in <code>earlyAccess</code> and a duration in <code>ephemeral</code>.</p>
+    /// <p>You can't specify <code>versions</code> together with <code>source</code>. A cluster that you create from a source uses the source cluster's version.</p>
+    pub fn get_versions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CreateClusterVersionEntry>> {
+        &self.versions
+    }
     /// Consumes the builder and constructs a [`CreateClusterInput`](crate::operation::create_cluster::CreateClusterInput).
     pub fn build(
         self,
@@ -278,6 +497,9 @@ impl CreateClusterInputBuilder {
             source: self.source,
             metric_groups: self.metric_groups,
             bypass_policy_lockout_safety_check: self.bypass_policy_lockout_safety_check,
+            ephemeral: self.ephemeral,
+            early_access: self.early_access,
+            versions: self.versions,
         })
     }
 }

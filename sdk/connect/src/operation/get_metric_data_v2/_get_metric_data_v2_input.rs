@@ -3,7 +3,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetMetricDataV2Input {
-    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>
+    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>
     pub resource_arn: ::std::option::Option<::std::string::String>,
     /// <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months.</p>
     pub start_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -1569,7 +1569,7 @@ pub struct GetMetricDataV2Input {
     pub max_results: ::std::option::Option<i32>,
 }
 impl GetMetricDataV2Input {
-    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>
+    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>
     pub fn resource_arn(&self) -> ::std::option::Option<&str> {
         self.resource_arn.as_deref()
     }
@@ -3180,18 +3180,18 @@ pub struct GetMetricDataV2InputBuilder {
     pub(crate) max_results: ::std::option::Option<i32>,
 }
 impl GetMetricDataV2InputBuilder {
-    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>
+    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>
     /// This field is required.
     pub fn resource_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.resource_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>
+    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>
     pub fn set_resource_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.resource_arn = input;
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>
+    /// <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>
     pub fn get_resource_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.resource_arn
     }

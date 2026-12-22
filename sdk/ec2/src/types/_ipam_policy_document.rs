@@ -16,6 +16,8 @@ pub struct IpamPolicyDocument {
     /// <li>
     /// <p>Application Load Balancers</p></li>
     /// <li>
+    /// <p>Network Load Balancers</p></li>
+    /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
     /// <p>NAT gateways in regional availability mode</p></li>
@@ -45,6 +47,8 @@ impl IpamPolicyDocument {
     /// <p>Elastic IP addresses</p></li>
     /// <li>
     /// <p>Application Load Balancers</p></li>
+    /// <li>
+    /// <p>Network Load Balancers</p></li>
     /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
@@ -118,6 +122,8 @@ impl IpamPolicyDocumentBuilder {
     /// <li>
     /// <p>Application Load Balancers</p></li>
     /// <li>
+    /// <p>Network Load Balancers</p></li>
+    /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
     /// <p>NAT gateways in regional availability mode</p></li>
@@ -138,6 +144,8 @@ impl IpamPolicyDocumentBuilder {
     /// <li>
     /// <p>Application Load Balancers</p></li>
     /// <li>
+    /// <p>Network Load Balancers</p></li>
+    /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
     /// <p>NAT gateways in regional availability mode</p></li>
@@ -157,6 +165,8 @@ impl IpamPolicyDocumentBuilder {
     /// <p>Elastic IP addresses</p></li>
     /// <li>
     /// <p>Application Load Balancers</p></li>
+    /// <li>
+    /// <p>Network Load Balancers</p></li>
     /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>

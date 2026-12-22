@@ -16,6 +16,7 @@ pub struct UpdateClusterInput {
     /// <p>The new multi-Region cluster configuration settings to be applied during an update operation.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub recovery_period_in_days: ::std::option::Option<i32>,
     /// <p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>\[\]</code>). If you omit this parameter, the current setting doesn't change.</p>
     /// <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
@@ -45,6 +46,7 @@ impl UpdateClusterInput {
         self.multi_region_properties.as_ref()
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub fn recovery_period_in_days(&self) -> ::std::option::Option<i32> {
         self.recovery_period_in_days
     }
@@ -154,16 +156,19 @@ impl UpdateClusterInputBuilder {
         &self.multi_region_properties
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub fn recovery_period_in_days(mut self, input: i32) -> Self {
         self.recovery_period_in_days = ::std::option::Option::Some(input);
         self
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub fn set_recovery_period_in_days(mut self, input: ::std::option::Option<i32>) -> Self {
         self.recovery_period_in_days = input;
         self
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub fn get_recovery_period_in_days(&self) -> &::std::option::Option<i32> {
         &self.recovery_period_in_days
     }

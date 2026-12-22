@@ -14,6 +14,7 @@
 /// match messagetype {
 ///     MessageType::Digest => { /* ... */ },
 ///     MessageType::ExternalMu => { /* ... */ },
+///     MessageType::PreHash => { /* ... */ },
 ///     MessageType::Raw => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -48,6 +49,8 @@ pub enum MessageType {
     #[allow(missing_docs)] // documentation missing in model
     ExternalMu,
     #[allow(missing_docs)] // documentation missing in model
+    PreHash,
+    #[allow(missing_docs)] // documentation missing in model
     Raw,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -58,6 +61,7 @@ impl ::std::convert::From<&str> for MessageType {
         match s {
             "DIGEST" => MessageType::Digest,
             "EXTERNAL_MU" => MessageType::ExternalMu,
+            "PRE_HASH" => MessageType::PreHash,
             "RAW" => MessageType::Raw,
             other => MessageType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -76,13 +80,14 @@ impl MessageType {
         match self {
             MessageType::Digest => "DIGEST",
             MessageType::ExternalMu => "EXTERNAL_MU",
+            MessageType::PreHash => "PRE_HASH",
             MessageType::Raw => "RAW",
             MessageType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["DIGEST", "EXTERNAL_MU", "RAW"]
+        &["DIGEST", "EXTERNAL_MU", "PRE_HASH", "RAW"]
     }
 }
 impl ::std::convert::AsRef<str> for MessageType {
@@ -107,6 +112,7 @@ impl ::std::fmt::Display for MessageType {
         match self {
             MessageType::Digest => write!(f, "DIGEST"),
             MessageType::ExternalMu => write!(f, "EXTERNAL_MU"),
+            MessageType::PreHash => write!(f, "PRE_HASH"),
             MessageType::Raw => write!(f, "RAW"),
             MessageType::Unknown(value) => write!(f, "{value}"),
         }

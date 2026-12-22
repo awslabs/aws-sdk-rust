@@ -22,7 +22,7 @@ impl crate::operation::search_users::builders::SearchUsersInputBuilder {
 }
 /// Fluent builder constructing a request to `SearchUsers`.
 ///
-/// <p>Searches users in an Connect Customer instance, with optional filtering.</p><note>
+/// <p>Searches users in a Connect Customer instance, with optional filtering.</p><note>
 /// <p><code>AfterContactWorkTimeLimit</code> is returned in milliseconds.</p>
 /// </note>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]

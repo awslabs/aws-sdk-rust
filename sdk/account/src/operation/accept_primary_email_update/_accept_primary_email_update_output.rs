@@ -3,14 +3,20 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AcceptPrimaryEmailUpdateOutput {
-    /// <p>Retrieves the status of the accepted primary email update request.</p>
+    /// <p>Retrieves the status of the accepted primary email update request. When the account is protected by multi-party approval, accepting the update starts an approval session and the status is <code>PENDING_APPROVAL</code>, which means the update is waiting for approval from the account's multi-party approval team. The primary email address changes only after the approval session is approved.</p>
     pub status: ::std::option::Option<crate::types::PrimaryEmailUpdateStatus>,
+    /// <p>The Amazon Resource Name (ARN) of the approval session started for the associated team. This member is present only when the update requires approval. When the update requires approval, the <code>Status</code> is <code>PENDING_APPROVAL</code> and the primary email address changes only after the session is approved.</p>
+    pub mpa_session_arn: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl AcceptPrimaryEmailUpdateOutput {
-    /// <p>Retrieves the status of the accepted primary email update request.</p>
+    /// <p>Retrieves the status of the accepted primary email update request. When the account is protected by multi-party approval, accepting the update starts an approval session and the status is <code>PENDING_APPROVAL</code>, which means the update is waiting for approval from the account's multi-party approval team. The primary email address changes only after the approval session is approved.</p>
     pub fn status(&self) -> ::std::option::Option<&crate::types::PrimaryEmailUpdateStatus> {
         self.status.as_ref()
+    }
+    /// <p>The Amazon Resource Name (ARN) of the approval session started for the associated team. This member is present only when the update requires approval. When the update requires approval, the <code>Status</code> is <code>PENDING_APPROVAL</code> and the primary email address changes only after the session is approved.</p>
+    pub fn mpa_session_arn(&self) -> ::std::option::Option<&str> {
+        self.mpa_session_arn.as_deref()
     }
 }
 impl ::aws_types::request_id::RequestId for AcceptPrimaryEmailUpdateOutput {
@@ -30,22 +36,37 @@ impl AcceptPrimaryEmailUpdateOutput {
 #[non_exhaustive]
 pub struct AcceptPrimaryEmailUpdateOutputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::PrimaryEmailUpdateStatus>,
+    pub(crate) mpa_session_arn: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl AcceptPrimaryEmailUpdateOutputBuilder {
-    /// <p>Retrieves the status of the accepted primary email update request.</p>
+    /// <p>Retrieves the status of the accepted primary email update request. When the account is protected by multi-party approval, accepting the update starts an approval session and the status is <code>PENDING_APPROVAL</code>, which means the update is waiting for approval from the account's multi-party approval team. The primary email address changes only after the approval session is approved.</p>
     pub fn status(mut self, input: crate::types::PrimaryEmailUpdateStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Retrieves the status of the accepted primary email update request.</p>
+    /// <p>Retrieves the status of the accepted primary email update request. When the account is protected by multi-party approval, accepting the update starts an approval session and the status is <code>PENDING_APPROVAL</code>, which means the update is waiting for approval from the account's multi-party approval team. The primary email address changes only after the approval session is approved.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::PrimaryEmailUpdateStatus>) -> Self {
         self.status = input;
         self
     }
-    /// <p>Retrieves the status of the accepted primary email update request.</p>
+    /// <p>Retrieves the status of the accepted primary email update request. When the account is protected by multi-party approval, accepting the update starts an approval session and the status is <code>PENDING_APPROVAL</code>, which means the update is waiting for approval from the account's multi-party approval team. The primary email address changes only after the approval session is approved.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::PrimaryEmailUpdateStatus> {
         &self.status
+    }
+    /// <p>The Amazon Resource Name (ARN) of the approval session started for the associated team. This member is present only when the update requires approval. When the update requires approval, the <code>Status</code> is <code>PENDING_APPROVAL</code> and the primary email address changes only after the session is approved.</p>
+    pub fn mpa_session_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.mpa_session_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the approval session started for the associated team. This member is present only when the update requires approval. When the update requires approval, the <code>Status</code> is <code>PENDING_APPROVAL</code> and the primary email address changes only after the session is approved.</p>
+    pub fn set_mpa_session_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.mpa_session_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the approval session started for the associated team. This member is present only when the update requires approval. When the update requires approval, the <code>Status</code> is <code>PENDING_APPROVAL</code> and the primary email address changes only after the session is approved.</p>
+    pub fn get_mpa_session_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.mpa_session_arn
     }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
@@ -60,6 +81,7 @@ impl AcceptPrimaryEmailUpdateOutputBuilder {
     pub fn build(self) -> crate::operation::accept_primary_email_update::AcceptPrimaryEmailUpdateOutput {
         crate::operation::accept_primary_email_update::AcceptPrimaryEmailUpdateOutput {
             status: self.status,
+            mpa_session_arn: self.mpa_session_arn,
             _request_id: self._request_id,
         }
     }

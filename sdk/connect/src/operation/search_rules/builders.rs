@@ -22,7 +22,7 @@ impl crate::operation::search_rules::builders::SearchRulesInputBuilder {
 }
 /// Fluent builder constructing a request to `SearchRules`.
 ///
-/// <p>Searches rules in an Connect Customer instance, with optional filtering.</p>
+/// <p>Searches rules in a Connect Customer instance, with optional filtering.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchRulesFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

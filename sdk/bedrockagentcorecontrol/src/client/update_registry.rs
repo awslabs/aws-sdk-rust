@@ -21,6 +21,10 @@ impl super::Client {
     ///   - [`created_at(DateTime)`](crate::operation::update_registry::UpdateRegistryOutput::created_at): <p>The timestamp when the registry was created.</p>
     ///   - [`updated_at(DateTime)`](crate::operation::update_registry::UpdateRegistryOutput::updated_at): <p>The timestamp when the registry was last updated.</p>
     /// - On failure, responds with [`SdkError<UpdateRegistryError>`](crate::operation::update_registry::UpdateRegistryError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn update_registry(&self) -> crate::operation::update_registry::builders::UpdateRegistryFluentBuilder {
         crate::operation::update_registry::builders::UpdateRegistryFluentBuilder::new(self.handle.clone())
     }

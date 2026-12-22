@@ -7,6 +7,10 @@ impl super::Client {
     ///   - [`record_id(impl Into<String>)`](crate::operation::delete_registry_record::builders::DeleteRegistryRecordFluentBuilder::record_id) / [`set_record_id(Option<String>)`](crate::operation::delete_registry_record::builders::DeleteRegistryRecordFluentBuilder::set_record_id):<br>required: **true**<br><p>The identifier of the registry record to delete. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p><br>
     /// - On success, responds with [`DeleteRegistryRecordOutput`](crate::operation::delete_registry_record::DeleteRegistryRecordOutput)
     /// - On failure, responds with [`SdkError<DeleteRegistryRecordError>`](crate::operation::delete_registry_record::DeleteRegistryRecordError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn delete_registry_record(&self) -> crate::operation::delete_registry_record::builders::DeleteRegistryRecordFluentBuilder {
         crate::operation::delete_registry_record::builders::DeleteRegistryRecordFluentBuilder::new(self.handle.clone())
     }

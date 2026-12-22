@@ -3,6 +3,10 @@ pub use crate::types::_alternate_contact::AlternateContactBuilder;
 
 pub use crate::types::_contact_information::ContactInformationBuilder;
 
+pub use crate::types::_configuration_request_details::ConfigurationRequestDetailsBuilder;
+
+pub use crate::types::_primary_email_mpa_status::PrimaryEmailMpaStatusBuilder;
+
 pub use crate::types::_validation_exception_field::ValidationExceptionFieldBuilder;
 
 pub use crate::types::_region::RegionBuilder;

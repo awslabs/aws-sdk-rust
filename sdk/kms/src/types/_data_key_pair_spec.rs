@@ -17,6 +17,9 @@
 ///     DataKeyPairSpec::EccNistP384 => { /* ... */ },
 ///     DataKeyPairSpec::EccNistP521 => { /* ... */ },
 ///     DataKeyPairSpec::EccSecgP256K1 => { /* ... */ },
+///     DataKeyPairSpec::MlDsa44 => { /* ... */ },
+///     DataKeyPairSpec::MlDsa65 => { /* ... */ },
+///     DataKeyPairSpec::MlDsa87 => { /* ... */ },
 ///     DataKeyPairSpec::MlKem1024 => { /* ... */ },
 ///     DataKeyPairSpec::MlKem512 => { /* ... */ },
 ///     DataKeyPairSpec::MlKem768 => { /* ... */ },
@@ -63,6 +66,12 @@ pub enum DataKeyPairSpec {
     #[allow(missing_docs)] // documentation missing in model
     EccSecgP256K1,
     #[allow(missing_docs)] // documentation missing in model
+    MlDsa44,
+    #[allow(missing_docs)] // documentation missing in model
+    MlDsa65,
+    #[allow(missing_docs)] // documentation missing in model
+    MlDsa87,
+    #[allow(missing_docs)] // documentation missing in model
     MlKem1024,
     #[allow(missing_docs)] // documentation missing in model
     MlKem512,
@@ -88,6 +97,9 @@ impl ::std::convert::From<&str> for DataKeyPairSpec {
             "ECC_NIST_P384" => DataKeyPairSpec::EccNistP384,
             "ECC_NIST_P521" => DataKeyPairSpec::EccNistP521,
             "ECC_SECG_P256K1" => DataKeyPairSpec::EccSecgP256K1,
+            "ML_DSA_44" => DataKeyPairSpec::MlDsa44,
+            "ML_DSA_65" => DataKeyPairSpec::MlDsa65,
+            "ML_DSA_87" => DataKeyPairSpec::MlDsa87,
             "ML_KEM_1024" => DataKeyPairSpec::MlKem1024,
             "ML_KEM_512" => DataKeyPairSpec::MlKem512,
             "ML_KEM_768" => DataKeyPairSpec::MlKem768,
@@ -115,6 +127,9 @@ impl DataKeyPairSpec {
             DataKeyPairSpec::EccNistP384 => "ECC_NIST_P384",
             DataKeyPairSpec::EccNistP521 => "ECC_NIST_P521",
             DataKeyPairSpec::EccSecgP256K1 => "ECC_SECG_P256K1",
+            DataKeyPairSpec::MlDsa44 => "ML_DSA_44",
+            DataKeyPairSpec::MlDsa65 => "ML_DSA_65",
+            DataKeyPairSpec::MlDsa87 => "ML_DSA_87",
             DataKeyPairSpec::MlKem1024 => "ML_KEM_1024",
             DataKeyPairSpec::MlKem512 => "ML_KEM_512",
             DataKeyPairSpec::MlKem768 => "ML_KEM_768",
@@ -133,6 +148,9 @@ impl DataKeyPairSpec {
             "ECC_NIST_P384",
             "ECC_NIST_P521",
             "ECC_SECG_P256K1",
+            "ML_DSA_44",
+            "ML_DSA_65",
+            "ML_DSA_87",
             "ML_KEM_1024",
             "ML_KEM_512",
             "ML_KEM_768",
@@ -168,6 +186,9 @@ impl ::std::fmt::Display for DataKeyPairSpec {
             DataKeyPairSpec::EccNistP384 => write!(f, "ECC_NIST_P384"),
             DataKeyPairSpec::EccNistP521 => write!(f, "ECC_NIST_P521"),
             DataKeyPairSpec::EccSecgP256K1 => write!(f, "ECC_SECG_P256K1"),
+            DataKeyPairSpec::MlDsa44 => write!(f, "ML_DSA_44"),
+            DataKeyPairSpec::MlDsa65 => write!(f, "ML_DSA_65"),
+            DataKeyPairSpec::MlDsa87 => write!(f, "ML_DSA_87"),
             DataKeyPairSpec::MlKem1024 => write!(f, "ML_KEM_1024"),
             DataKeyPairSpec::MlKem512 => write!(f, "ML_KEM_512"),
             DataKeyPairSpec::MlKem768 => write!(f, "ML_KEM_768"),

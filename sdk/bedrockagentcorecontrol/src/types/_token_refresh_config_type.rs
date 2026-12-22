@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct TokenRefreshConfigType {
-    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>
+    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>
     pub refresh_before_expiry_seconds: i32,
 }
 impl TokenRefreshConfigType {
-    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>
+    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>
     pub fn refresh_before_expiry_seconds(&self) -> i32 {
         self.refresh_before_expiry_seconds
     }
@@ -27,18 +27,18 @@ pub struct TokenRefreshConfigTypeBuilder {
     pub(crate) refresh_before_expiry_seconds: ::std::option::Option<i32>,
 }
 impl TokenRefreshConfigTypeBuilder {
-    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>
+    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>
     /// This field is required.
     pub fn refresh_before_expiry_seconds(mut self, input: i32) -> Self {
         self.refresh_before_expiry_seconds = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>
+    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>
     pub fn set_refresh_before_expiry_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
         self.refresh_before_expiry_seconds = input;
         self
     }
-    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>
+    /// <p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>
     pub fn get_refresh_before_expiry_seconds(&self) -> &::std::option::Option<i32> {
         &self.refresh_before_expiry_seconds
     }

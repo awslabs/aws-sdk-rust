@@ -23,6 +23,10 @@ impl crate::operation::get_registry_record::builders::GetRegistryRecordInputBuil
 /// Fluent builder constructing a request to `GetRegistryRecord`.
 ///
 /// <p>Retrieves information about a specific registry record.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetRegistryRecordFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

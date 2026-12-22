@@ -10,7 +10,7 @@ pub struct VerifyPhoneNumberInput {
     /// </note>
     /// <p>To call this operation on an account that is not a member of an organization, then don't specify this parameter, and call the operation using an identity belonging to the account whose contacts you wish to retrieve or modify.</p>
     pub account_id: ::std::option::Option<::std::string::String>,
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     pub otp: ::std::option::Option<::std::string::String>,
 }
 impl VerifyPhoneNumberInput {
@@ -23,7 +23,7 @@ impl VerifyPhoneNumberInput {
     pub fn account_id(&self) -> ::std::option::Option<&str> {
         self.account_id.as_deref()
     }
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     pub fn otp(&self) -> ::std::option::Option<&str> {
         self.otp.as_deref()
     }
@@ -80,18 +80,18 @@ impl VerifyPhoneNumberInputBuilder {
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.account_id
     }
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     /// This field is required.
     pub fn otp(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.otp = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     pub fn set_otp(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.otp = input;
         self
     }
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     pub fn get_otp(&self) -> &::std::option::Option<::std::string::String> {
         &self.otp
     }

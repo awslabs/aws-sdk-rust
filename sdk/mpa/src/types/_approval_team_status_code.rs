@@ -15,6 +15,7 @@
 ///     ApprovalTeamStatusCode::DeleteFailedApproval => { /* ... */ },
 ///     ApprovalTeamStatusCode::DeleteFailedValidation => { /* ... */ },
 ///     ApprovalTeamStatusCode::DeletePendingApproval => { /* ... */ },
+///     ApprovalTeamStatusCode::DeletePendingLocking => { /* ... */ },
 ///     ApprovalTeamStatusCode::FailedActivation => { /* ... */ },
 ///     ApprovalTeamStatusCode::FailedValidation => { /* ... */ },
 ///     ApprovalTeamStatusCode::PendingActivation => { /* ... */ },
@@ -59,6 +60,8 @@ pub enum ApprovalTeamStatusCode {
     #[allow(missing_docs)] // documentation missing in model
     DeletePendingApproval,
     #[allow(missing_docs)] // documentation missing in model
+    DeletePendingLocking,
+    #[allow(missing_docs)] // documentation missing in model
     FailedActivation,
     #[allow(missing_docs)] // documentation missing in model
     FailedValidation,
@@ -86,6 +89,7 @@ impl ::std::convert::From<&str> for ApprovalTeamStatusCode {
             "DELETE_FAILED_APPROVAL" => ApprovalTeamStatusCode::DeleteFailedApproval,
             "DELETE_FAILED_VALIDATION" => ApprovalTeamStatusCode::DeleteFailedValidation,
             "DELETE_PENDING_APPROVAL" => ApprovalTeamStatusCode::DeletePendingApproval,
+            "DELETE_PENDING_LOCKING" => ApprovalTeamStatusCode::DeletePendingLocking,
             "FAILED_ACTIVATION" => ApprovalTeamStatusCode::FailedActivation,
             "FAILED_VALIDATION" => ApprovalTeamStatusCode::FailedValidation,
             "PENDING_ACTIVATION" => ApprovalTeamStatusCode::PendingActivation,
@@ -113,6 +117,7 @@ impl ApprovalTeamStatusCode {
             ApprovalTeamStatusCode::DeleteFailedApproval => "DELETE_FAILED_APPROVAL",
             ApprovalTeamStatusCode::DeleteFailedValidation => "DELETE_FAILED_VALIDATION",
             ApprovalTeamStatusCode::DeletePendingApproval => "DELETE_PENDING_APPROVAL",
+            ApprovalTeamStatusCode::DeletePendingLocking => "DELETE_PENDING_LOCKING",
             ApprovalTeamStatusCode::FailedActivation => "FAILED_ACTIVATION",
             ApprovalTeamStatusCode::FailedValidation => "FAILED_VALIDATION",
             ApprovalTeamStatusCode::PendingActivation => "PENDING_ACTIVATION",
@@ -131,6 +136,7 @@ impl ApprovalTeamStatusCode {
             "DELETE_FAILED_APPROVAL",
             "DELETE_FAILED_VALIDATION",
             "DELETE_PENDING_APPROVAL",
+            "DELETE_PENDING_LOCKING",
             "FAILED_ACTIVATION",
             "FAILED_VALIDATION",
             "PENDING_ACTIVATION",
@@ -166,6 +172,7 @@ impl ::std::fmt::Display for ApprovalTeamStatusCode {
             ApprovalTeamStatusCode::DeleteFailedApproval => write!(f, "DELETE_FAILED_APPROVAL"),
             ApprovalTeamStatusCode::DeleteFailedValidation => write!(f, "DELETE_FAILED_VALIDATION"),
             ApprovalTeamStatusCode::DeletePendingApproval => write!(f, "DELETE_PENDING_APPROVAL"),
+            ApprovalTeamStatusCode::DeletePendingLocking => write!(f, "DELETE_PENDING_LOCKING"),
             ApprovalTeamStatusCode::FailedActivation => write!(f, "FAILED_ACTIVATION"),
             ApprovalTeamStatusCode::FailedValidation => write!(f, "FAILED_VALIDATION"),
             ApprovalTeamStatusCode::PendingActivation => write!(f, "PENDING_ACTIVATION"),

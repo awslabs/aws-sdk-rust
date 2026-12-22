@@ -23,6 +23,10 @@ impl crate::operation::update_registry_record::builders::UpdateRegistryRecordInp
 /// Fluent builder constructing a request to `UpdateRegistryRecord`.
 ///
 /// <p>Updates an existing registry record. This operation uses PATCH semantics, so you only need to specify the fields you want to change. The update is processed asynchronously and returns HTTP 202 Accepted.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateRegistryRecordFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

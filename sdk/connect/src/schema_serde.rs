@@ -57,11 +57,67 @@ pub(crate) mod shape_allowed_capabilities;
 
 pub(crate) mod shape_allowed_extension;
 
+pub(crate) mod shape_analytics_boolean_filter_condition;
+
 pub(crate) mod shape_analytics_configuration;
+
+pub(crate) mod shape_analytics_dashboard_definition;
+
+pub(crate) mod shape_analytics_dashboard_metric_configuration;
+
+pub(crate) mod shape_analytics_dashboard_search_criteria;
+
+pub(crate) mod shape_analytics_dashboard_search_filter;
+
+pub(crate) mod shape_analytics_dashboard_summary;
+
+pub(crate) mod shape_analytics_dashboard_widget;
 
 pub(crate) mod shape_analytics_data_association_result;
 
+pub(crate) mod shape_analytics_data_segment;
+
 pub(crate) mod shape_analytics_data_sets_result;
+
+pub(crate) mod shape_analytics_filter_option;
+
+pub(crate) mod shape_analytics_filter_search_criteria;
+
+pub(crate) mod shape_analytics_metric_configuration_overrides;
+
+pub(crate) mod shape_analytics_metric_definition;
+
+pub(crate) mod shape_analytics_metric_expression_component;
+
+pub(crate) mod shape_analytics_metric_filter_condition;
+
+pub(crate) mod shape_analytics_number_filter_condition;
+
+pub(crate) mod shape_analytics_string_filter_condition;
+
+pub(crate) mod shape_analytics_tag_filter_condition;
+
+pub(crate) mod shape_analytics_tag_filter_value;
+
+pub(crate) mod shape_analytics_time_range_segment;
+
+pub(crate) mod shape_analytics_widget_definition;
+
+pub(crate) mod shape_analytics_widget_grouping;
+
+pub(crate) mod shape_analytics_widget_metric;
+
+pub(crate) mod shape_analytics_widget_metric_configuration;
+
+pub(crate) mod shape_analytics_widget_metric_overrides;
+
+pub(crate) mod shape_analytics_widget_search_criteria;
+
+pub(crate) mod shape_analytics_widget_search_filter;
+
+pub(crate) mod shape_analytics_widget_sort_order;
+
+pub(crate) mod shape_analytics_widget_summary;
 
 pub(crate) mod shape_answer_machine_detection_config;
 
@@ -411,6 +467,14 @@ pub(crate) mod shape_create_agent_status_input_input;
 
 pub(crate) mod shape_create_agent_status_output_output;
 
+pub(crate) mod shape_create_analytics_dashboard_input_input;
+
+pub(crate) mod shape_create_analytics_dashboard_output_output;
+
+pub(crate) mod shape_create_analytics_widget_input_input;
+
+pub(crate) mod shape_create_analytics_widget_output_output;
+
 pub(crate) mod shape_create_attached_file_input_input;
 
 pub(crate) mod shape_create_attached_file_output_output;
@@ -643,6 +707,14 @@ pub(crate) mod shape_delete_all_entity_sessions_input_input;
 
 pub(crate) mod shape_delete_all_entity_sessions_output_output;
 
+pub(crate) mod shape_delete_analytics_dashboard_input_input;
+
+pub(crate) mod shape_delete_analytics_dashboard_output_output;
+
+pub(crate) mod shape_delete_analytics_widget_input_input;
+
+pub(crate) mod shape_delete_analytics_widget_output_output;
+
 pub(crate) mod shape_delete_attached_file_input_input;
 
 pub(crate) mod shape_delete_attached_file_output_output;
@@ -810,6 +882,14 @@ pub(crate) mod shape_delete_workspace_page_output_output;
 pub(crate) mod shape_describe_agent_status_input_input;
 
 pub(crate) mod shape_describe_agent_status_output_output;
+
+pub(crate) mod shape_describe_analytics_dashboard_input_input;
+
+pub(crate) mod shape_describe_analytics_dashboard_output_output;
+
+pub(crate) mod shape_describe_analytics_widget_input_input;
+
+pub(crate) mod shape_describe_analytics_widget_output_output;
 
 pub(crate) mod shape_describe_attached_files_configuration_input_input;
 
@@ -1465,6 +1545,10 @@ pub(crate) mod shape_list_agent_statuses_input_input;
 
 pub(crate) mod shape_list_agent_statuses_output_output;
 
+pub(crate) mod shape_list_analytics_dashboards_input_input;
+
+pub(crate) mod shape_list_analytics_dashboards_output_output;
+
 pub(crate) mod shape_list_analytics_data_associations_input_input;
 
 pub(crate) mod shape_list_analytics_data_associations_output_output;
@@ -1472,6 +1556,10 @@ pub(crate) mod shape_list_analytics_data_associations_output_output;
 pub(crate) mod shape_list_analytics_data_lake_data_sets_input_input;
 
 pub(crate) mod shape_list_analytics_data_lake_data_sets_output_output;
+
+pub(crate) mod shape_list_analytics_widgets_input_input;
+
+pub(crate) mod shape_list_analytics_widgets_output_output;
 
 pub(crate) mod shape_list_approved_origins_input_input;
 
@@ -1804,6 +1892,8 @@ pub(crate) mod shape_metric_search_criteria;
 pub(crate) mod shape_metric_search_filter;
 
 pub(crate) mod shape_metric_summary;
+
+pub(crate) mod shape_metric_threshold;
 
 pub(crate) mod shape_metric_v2;
 
@@ -2140,6 +2230,14 @@ pub(crate) mod shape_scenario_stop_conditions;
 pub(crate) mod shape_search_agent_statuses_input_input;
 
 pub(crate) mod shape_search_agent_statuses_output_output;
+
+pub(crate) mod shape_search_analytics_dashboards_input_input;
+
+pub(crate) mod shape_search_analytics_dashboards_output_output;
+
+pub(crate) mod shape_search_analytics_widgets_input_input;
+
+pub(crate) mod shape_search_analytics_widgets_output_output;
 
 pub(crate) mod shape_search_available_phone_numbers_input_input;
 
@@ -2526,6 +2624,22 @@ pub(crate) mod shape_untag_resource_output_output;
 pub(crate) mod shape_update_agent_status_input_input;
 
 pub(crate) mod shape_update_agent_status_output_output;
+
+pub(crate) mod shape_update_analytics_dashboard_content_input_input;
+
+pub(crate) mod shape_update_analytics_dashboard_content_output_output;
+
+pub(crate) mod shape_update_analytics_dashboard_metadata_input_input;
+
+pub(crate) mod shape_update_analytics_dashboard_metadata_output_output;
+
+pub(crate) mod shape_update_analytics_widget_content_input_input;
+
+pub(crate) mod shape_update_analytics_widget_content_output_output;
+
+pub(crate) mod shape_update_analytics_widget_metadata_input_input;
+
+pub(crate) mod shape_update_analytics_widget_metadata_output_output;
 
 pub(crate) mod shape_update_attached_files_configuration_input_input;
 

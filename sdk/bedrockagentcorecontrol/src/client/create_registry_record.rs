@@ -16,6 +16,10 @@ impl super::Client {
     ///   - [`record_arn(String)`](crate::operation::create_registry_record::CreateRegistryRecordOutput::record_arn): <p>The Amazon Resource Name (ARN) of the created registry record.</p>
     ///   - [`status(RegistryRecordStatus)`](crate::operation::create_registry_record::CreateRegistryRecordOutput::status): <p>The status of the registry record. Set to <code>CREATING</code> while the asynchronous workflow is in progress.</p>
     /// - On failure, responds with [`SdkError<CreateRegistryRecordError>`](crate::operation::create_registry_record::CreateRegistryRecordError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn create_registry_record(&self) -> crate::operation::create_registry_record::builders::CreateRegistryRecordFluentBuilder {
         crate::operation::create_registry_record::builders::CreateRegistryRecordFluentBuilder::new(self.handle.clone())
     }

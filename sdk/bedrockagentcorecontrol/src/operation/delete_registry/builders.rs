@@ -23,6 +23,10 @@ impl crate::operation::delete_registry::builders::DeleteRegistryInputBuilder {
 /// Fluent builder constructing a request to `DeleteRegistry`.
 ///
 /// <p>Deletes a registry. The registry must contain zero records before it can be deleted. This operation initiates the deletion process asynchronously.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteRegistryFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

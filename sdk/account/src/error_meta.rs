@@ -5,7 +5,17 @@
 pub enum Error {
     /// <p>The operation failed because the calling identity doesn't have the minimum required permissions.</p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
-    /// <p>The request could not be processed because of a conflict in the current status of the resource. For example, this happens if you try to enable a Region that is currently being disabled (in a status of DISABLING) or if you try to change an account’s root user email to an email address which is already in use.</p>
+    /// <p>The request could not be processed because of a conflict in the current status of the resource. This happens in cases such as the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You try to enable a Region that is currently being disabled (in a status of DISABLING).</p></li>
+    /// <li>
+    /// <p>You try to change an account’s root user email to an email address that is already in use.</p></li>
+    /// <li>
+    /// <p>The primary contact phone number changes after you call <code>SendPhoneNumberVerification</code> and before you call <code>VerifyPhoneNumber</code>.</p></li>
+    /// <li>
+    /// <p>You call <code>PutMpaConfiguration</code> or <code>DeleteMpaConfiguration</code> while the account has a pending multi-party approval configuration request.</p></li>
+    /// </ul>
     ConflictException(crate::types::error::ConflictException),
     /// <p>The operation failed because of an error internal to Amazon Web Services. Try your operation again later.</p>
     InternalServerException(crate::types::error::InternalServerException),
@@ -141,6 +151,40 @@ impl From<crate::operation::delete_alternate_contact::DeleteAlternateContactErro
             }
             crate::operation::delete_alternate_contact::DeleteAlternateContactError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::delete_alternate_contact::DeleteAlternateContactError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError> for Error {
+    fn from(err: crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError) -> Self {
+        match err {
+            crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_mpa_configuration::DeleteMpaConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -344,6 +388,34 @@ impl From<crate::operation::get_gov_cloud_account_information::GetGovCloudAccoun
                 Error::ValidationException(inner)
             }
             crate::operation::get_gov_cloud_account_information::GetGovCloudAccountInformationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_mpa_configuration::GetMpaConfigurationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_mpa_configuration::GetMpaConfigurationError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_mpa_configuration::GetMpaConfigurationError> for Error {
+    fn from(err: crate::operation::get_mpa_configuration::GetMpaConfigurationError) -> Self {
+        match err {
+            crate::operation::get_mpa_configuration::GetMpaConfigurationError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_mpa_configuration::GetMpaConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_mpa_configuration::GetMpaConfigurationError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::get_mpa_configuration::GetMpaConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -552,6 +624,36 @@ impl From<crate::operation::put_contact_information::PutContactInformationError>
             }
             crate::operation::put_contact_information::PutContactInformationError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::put_contact_information::PutContactInformationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_mpa_configuration::PutMpaConfigurationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_mpa_configuration::PutMpaConfigurationError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_mpa_configuration::PutMpaConfigurationError> for Error {
+    fn from(err: crate::operation::put_mpa_configuration::PutMpaConfigurationError) -> Self {
+        match err {
+            crate::operation::put_mpa_configuration::PutMpaConfigurationError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::put_mpa_configuration::PutMpaConfigurationError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::put_mpa_configuration::PutMpaConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_mpa_configuration::PutMpaConfigurationError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::put_mpa_configuration::PutMpaConfigurationError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::put_mpa_configuration::PutMpaConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

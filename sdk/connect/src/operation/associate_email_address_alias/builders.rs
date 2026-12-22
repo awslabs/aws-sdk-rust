@@ -22,7 +22,7 @@ impl crate::operation::associate_email_address_alias::builders::AssociateEmailAd
 }
 /// Fluent builder constructing a request to `AssociateEmailAddressAlias`.
 ///
-/// <p>Associates an email address alias with an existing email address in an Connect Customer instance. This creates a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary email address.</p>
+/// <p>Associates an email address alias with an existing email address in a Connect Customer instance. This creates a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary email address.</p>
 /// <p><b>Use cases</b></p>
 /// <p>Following are common uses cases for this API:</p>
 /// <ul>
@@ -55,7 +55,7 @@ impl crate::operation::associate_email_address_alias::builders::AssociateEmailAd
 /// <p><b>Related operations</b></p>
 /// <ul>
 /// <li>
-/// <p><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html">DisassociateEmailAddressAlias</a>: Removes the alias association between two email addresses in an Connect Customer instance.</p></li>
+/// <p><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html">DisassociateEmailAddressAlias</a>: Removes the alias association between two email addresses in a Connect Customer instance.</p></li>
 /// <li>
 /// <p><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>: View current alias configurations for an email address.</p></li>
 /// <li>

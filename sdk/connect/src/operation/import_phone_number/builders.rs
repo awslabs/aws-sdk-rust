@@ -22,7 +22,7 @@ impl crate::operation::import_phone_number::builders::ImportPhoneNumberInputBuil
 }
 /// Fluent builder constructing a request to `ImportPhoneNumber`.
 ///
-/// <p>Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into an Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.</p><important>
+/// <p>Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into a Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.</p><important>
 /// <p>Call the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html">DescribePhoneNumber</a> API to verify the status of a previous <code>ImportPhoneNumber</code> operation.</p>
 /// </important>
 /// <p>If you plan to claim or import numbers and then release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired.</p>

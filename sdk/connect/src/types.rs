@@ -23,6 +23,14 @@ pub use crate::types::_list_flow_association_resource_type::ListFlowAssociationR
 
 pub use crate::types::_agent_status_state::AgentStatusState;
 
+pub use crate::types::_analytics_dashboard_status::AnalyticsDashboardStatus;
+
+pub use crate::types::_analytics_filter_search_criteria::AnalyticsFilterSearchCriteria;
+
+pub use crate::types::_analytics_widget_status::AnalyticsWidgetStatus;
+
+pub use crate::types::_analytics_widget_metric_configuration::AnalyticsWidgetMetricConfiguration;
+
 pub use crate::types::_file_use_case_type::FileUseCaseType;
 
 pub use crate::types::_file_status_type::FileStatusType;
@@ -157,6 +165,10 @@ pub use crate::types::_media_type::MediaType;
 
 pub use crate::types::_agent_status::AgentStatus;
 
+pub use crate::types::_analytics_dashboard_definition::AnalyticsDashboardDefinition;
+
+pub use crate::types::_analytics_widget_definition::AnalyticsWidgetDefinition;
+
 pub use crate::types::_attachment_scope::AttachmentScope;
 
 pub use crate::types::_attached_files_configuration::AttachedFilesConfiguration;
@@ -259,6 +271,10 @@ pub use crate::types::_agent_config::AgentConfig;
 
 pub use crate::types::_channels_config::ChannelsConfig;
 
+pub use crate::types::_analytics_dashboard_type::AnalyticsDashboardType;
+
+pub use crate::types::_analytics_widget_type::AnalyticsWidgetType;
+
 pub use crate::types::_lex_version::LexVersion;
 
 pub use crate::types::_contact_flow_module_state::ContactFlowModuleState;
@@ -284,6 +300,14 @@ pub use crate::types::_contact_recording_type::ContactRecordingType;
 pub use crate::types::_agent_status_search_filter::AgentStatusSearchFilter;
 
 pub use crate::types::_agent_status_search_criteria::AgentStatusSearchCriteria;
+
+pub use crate::types::_analytics_dashboard_search_filter::AnalyticsDashboardSearchFilter;
+
+pub use crate::types::_analytics_dashboard_search_criteria::AnalyticsDashboardSearchCriteria;
+
+pub use crate::types::_analytics_widget_search_filter::AnalyticsWidgetSearchFilter;
+
+pub use crate::types::_analytics_widget_search_criteria::AnalyticsWidgetSearchCriteria;
 
 pub use crate::types::_phone_number_country_code::PhoneNumberCountryCode;
 
@@ -543,6 +567,24 @@ pub use crate::types::_batch_update_data_table_value_success_result::BatchUpdate
 
 pub use crate::types::_batch_update_data_table_value_failure_result::BatchUpdateDataTableValueFailureResult;
 
+pub use crate::types::_analytics_data_segment::AnalyticsDataSegment;
+
+pub use crate::types::_analytics_number_filter_condition::AnalyticsNumberFilterCondition;
+
+pub use crate::types::_analytics_string_filter_condition::AnalyticsStringFilterCondition;
+
+pub use crate::types::_analytics_boolean_filter_condition::AnalyticsBooleanFilterCondition;
+
+pub use crate::types::_analytics_metric_filter_condition::AnalyticsMetricFilterCondition;
+
+pub use crate::types::_analytics_tag_filter_condition::AnalyticsTagFilterCondition;
+
+pub use crate::types::_analytics_filter_option::AnalyticsFilterOption;
+
+pub use crate::types::_analytics_dashboard_widget::AnalyticsDashboardWidget;
+
+pub use crate::types::_analytics_widget_sort_order::AnalyticsWidgetSortOrder;
+
 pub use crate::types::_reference::Reference;
 
 pub use crate::types::_segment_attribute_value::SegmentAttributeValue;
@@ -743,7 +785,11 @@ pub use crate::types::_metric_result_v2::MetricResultV2;
 
 pub use crate::types::_agent_status_summary::AgentStatusSummary;
 
+pub use crate::types::_analytics_dashboard_summary::AnalyticsDashboardSummary;
+
 pub use crate::types::_analytics_data_sets_result::AnalyticsDataSetsResult;
+
+pub use crate::types::_analytics_widget_summary::AnalyticsWidgetSummary;
 
 pub use crate::types::_associated_contact_summary::AssociatedContactSummary;
 
@@ -875,21 +921,21 @@ pub use crate::types::_control_plane_attribute_filter::ControlPlaneAttributeFilt
 
 pub use crate::types::_string_condition::StringCondition;
 
+pub use crate::types::_control_plane_tag_filter::ControlPlaneTagFilter;
+
+pub use crate::types::_date_time_condition::DateTimeCondition;
+
 pub use crate::types::_available_number_summary::AvailableNumberSummary;
 
 pub use crate::types::_number_condition::NumberCondition;
 
 pub use crate::types::_boolean_condition::BooleanCondition;
 
-pub use crate::types::_date_time_condition::DateTimeCondition;
-
 pub use crate::types::_decimal_condition::DecimalCondition;
 
 pub use crate::types::_contact_evaluation_attribute_filter::ContactEvaluationAttributeFilter;
 
 pub use crate::types::_evaluation_search_summary::EvaluationSearchSummary;
-
-pub use crate::types::_control_plane_tag_filter::ControlPlaneTagFilter;
 
 pub use crate::types::_contact_flow_attribute_filter::ContactFlowAttributeFilter;
 
@@ -1022,6 +1068,26 @@ pub use crate::types::_hierarchy_level_update::HierarchyLevelUpdate;
 pub use crate::types::_encryption_config::EncryptionConfig;
 
 pub use crate::types::_failure_reason_code::FailureReasonCode;
+
+pub use crate::types::_analytics_time_range_segment::AnalyticsTimeRangeSegment;
+
+pub use crate::types::_analytics_number_condition_comparison::AnalyticsNumberConditionComparison;
+
+pub use crate::types::_analytics_widget_unit::AnalyticsWidgetUnit;
+
+pub use crate::types::_analytics_string_condition_comparison::AnalyticsStringConditionComparison;
+
+pub use crate::types::_analytics_boolean_condition_comparison::AnalyticsBooleanConditionComparison;
+
+pub use crate::types::_analytics_metric_condition_comparison::AnalyticsMetricConditionComparison;
+
+pub use crate::types::_analytics_dashboard_metric_configuration::AnalyticsDashboardMetricConfiguration;
+
+pub use crate::types::_analytics_widget_metric::AnalyticsWidgetMetric;
+
+pub use crate::types::_analytics_widget_grouping::AnalyticsWidgetGrouping;
+
+pub use crate::types::_analytics_widget_sort_direction::AnalyticsWidgetSortDirection;
 
 pub use crate::types::_reference_status::ReferenceStatus;
 
@@ -1257,11 +1323,11 @@ pub use crate::types::_common_attribute_and_condition::CommonAttributeAndConditi
 
 pub use crate::types::_string_comparison_type::StringComparisonType;
 
+pub use crate::types::_date_time_comparison_type::DateTimeComparisonType;
+
 pub use crate::types::_number_comparison_type::NumberComparisonType;
 
 pub use crate::types::_boolean_comparison_type::BooleanComparisonType;
-
-pub use crate::types::_date_time_comparison_type::DateTimeComparisonType;
 
 pub use crate::types::_decimal_comparison_type::DecimalComparisonType;
 
@@ -1318,6 +1384,14 @@ pub use crate::types::_routing_criteria_input_step::RoutingCriteriaInputStep;
 pub use crate::types::_encryption_type::EncryptionType;
 
 pub use crate::types::_primary_value_response::PrimaryValueResponse;
+
+pub use crate::types::_analytics_tag_filter_value::AnalyticsTagFilterValue;
+
+pub use crate::types::_analytics_metric_configuration_overrides::AnalyticsMetricConfigurationOverrides;
+
+pub use crate::types::_analytics_metric_definition::AnalyticsMetricDefinition;
+
+pub use crate::types::_analytics_widget_metric_overrides::AnalyticsWidgetMetricOverrides;
 
 pub use crate::types::_evaluation_form_item_enablement_configuration::EvaluationFormItemEnablementConfiguration;
 
@@ -1581,6 +1655,10 @@ pub use crate::types::_participant_timer_type::ParticipantTimerType;
 
 pub use crate::types::_participant_timer_value::ParticipantTimerValue;
 
+pub use crate::types::_analytics_metric_expression_component::AnalyticsMetricExpressionComponent;
+
+pub use crate::types::_metric_threshold::MetricThreshold;
+
 pub use crate::types::_evaluation_form_item_enablement_operator::EvaluationFormItemEnablementOperator;
 
 pub use crate::types::_evaluation_form_numeric_question_automation::EvaluationFormNumericQuestionAutomation;
@@ -1630,6 +1708,8 @@ pub use crate::types::_range::Range;
 pub use crate::types::_match_criteria::MatchCriteria;
 
 pub use crate::types::_participant_timer_action::ParticipantTimerAction;
+
+pub use crate::types::_metric_threshold_comparison::MetricThresholdComparison;
 
 pub use crate::types::_evaluation_form_item_enablement_condition_operand::EvaluationFormItemEnablementConditionOperand;
 
@@ -1767,13 +1847,89 @@ mod _allowed_extension;
 
 mod _allowed_user_action;
 
+mod _analytics_boolean_condition_comparison;
+
+mod _analytics_boolean_filter_condition;
+
 mod _analytics_configuration;
+
+mod _analytics_dashboard_definition;
+
+mod _analytics_dashboard_metric_configuration;
+
+mod _analytics_dashboard_search_criteria;
+
+mod _analytics_dashboard_search_filter;
+
+mod _analytics_dashboard_status;
+
+mod _analytics_dashboard_summary;
+
+mod _analytics_dashboard_type;
+
+mod _analytics_dashboard_widget;
 
 mod _analytics_data_association_result;
 
+mod _analytics_data_segment;
+
 mod _analytics_data_sets_result;
 
+mod _analytics_filter_option;
+
+mod _analytics_filter_search_criteria;
+
+mod _analytics_metric_condition_comparison;
+
+mod _analytics_metric_configuration_overrides;
+
+mod _analytics_metric_definition;
+
+mod _analytics_metric_expression_component;
+
+mod _analytics_metric_filter_condition;
+
 mod _analytics_mode;
+
+mod _analytics_number_condition_comparison;
+
+mod _analytics_number_filter_condition;
+
+mod _analytics_string_condition_comparison;
+
+mod _analytics_string_filter_condition;
+
+mod _analytics_tag_filter_condition;
+
+mod _analytics_tag_filter_value;
+
+mod _analytics_time_range_segment;
+
+mod _analytics_widget_definition;
+
+mod _analytics_widget_grouping;
+
+mod _analytics_widget_metric;
+
+mod _analytics_widget_metric_configuration;
+
+mod _analytics_widget_metric_overrides;
+
+mod _analytics_widget_search_criteria;
+
+mod _analytics_widget_search_filter;
+
+mod _analytics_widget_sort_direction;
+
+mod _analytics_widget_sort_order;
+
+mod _analytics_widget_status;
+
+mod _analytics_widget_summary;
+
+mod _analytics_widget_type;
+
+mod _analytics_widget_unit;
 
 mod _answer_machine_detection_config;
 
@@ -2642,6 +2798,10 @@ mod _metric_search_filter;
 mod _metric_status;
 
 mod _metric_summary;
+
+mod _metric_threshold;
+
+mod _metric_threshold_comparison;
 
 mod _metric_type;
 

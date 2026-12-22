@@ -15,6 +15,8 @@ pub(crate) mod shape_create_cluster_input_input;
 
 pub(crate) mod shape_create_cluster_output_output;
 
+pub(crate) mod shape_create_cluster_version_entry;
+
 pub(crate) mod shape_create_stream_input_input;
 
 pub(crate) mod shape_create_stream_output_output;
@@ -32,6 +34,8 @@ pub(crate) mod shape_delete_stream_input_input;
 pub(crate) mod shape_delete_stream_output_output;
 
 pub(crate) mod shape_encryption_details;
+
+pub(crate) mod shape_ephemeral_details;
 
 pub(crate) mod shape_get_cluster_input_input;
 
@@ -112,3 +116,5 @@ pub(crate) mod shape_update_cluster_output_output;
 pub(crate) mod shape_validation_exception;
 
 pub(crate) mod shape_validation_exception_field;
+
+pub(crate) mod shape_version_entry_response;

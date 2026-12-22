@@ -339,6 +339,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateCluster
                 captured.insert("policy", value);
             }
         }
+        if requested.should_capture("ephemeral") {
+            if let ::std::option::Option::Some(value) = input.ephemeral.as_deref() {
+                captured.insert("ephemeral", value);
+            }
+        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

@@ -23,6 +23,10 @@ impl crate::operation::list_registries::builders::ListRegistriesInputBuilder {
 /// Fluent builder constructing a request to `ListRegistries`.
 ///
 /// <p>Lists all registries in the account. You can optionally filter results by status using the <code>status</code> parameter, or by authorizer type using the <code>authorizerType</code> parameter.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListRegistriesFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

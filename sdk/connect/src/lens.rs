@@ -59,6 +59,26 @@ pub(crate) fn reflens_list_agent_statuses_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_analytics_dashboards_output_output_next_token(
+    input: &crate::operation::list_analytics_dashboards::ListAnalyticsDashboardsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_analytics_widgets_output_output_next_token(
+    input: &crate::operation::list_analytics_widgets::ListAnalyticsWidgetsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_approved_origins_output_output_next_token(
     input: &crate::operation::list_approved_origins::ListApprovedOriginsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -709,6 +729,26 @@ pub(crate) fn reflens_search_agent_statuses_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_search_analytics_dashboards_output_output_next_token(
+    input: &crate::operation::search_analytics_dashboards::SearchAnalyticsDashboardsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_search_analytics_widgets_output_output_next_token(
+    input: &crate::operation::search_analytics_widgets::SearchAnalyticsWidgetsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_search_available_phone_numbers_output_output_next_token(
     input: &crate::operation::search_available_phone_numbers::SearchAvailablePhoneNumbersOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -943,6 +983,20 @@ pub(crate) fn lens_list_agent_statuses_output_output_agent_status_summary_list(
     input: crate::operation::list_agent_statuses::ListAgentStatusesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::AgentStatusSummary>> {
     let input = input.agent_status_summary_list?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_analytics_dashboards_output_output_dashboard_summary_list(
+    input: crate::operation::list_analytics_dashboards::ListAnalyticsDashboardsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AnalyticsDashboardSummary>> {
+    let input = input.dashboard_summary_list;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_analytics_widgets_output_output_widget_summary_list(
+    input: crate::operation::list_analytics_widgets::ListAnalyticsWidgetsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AnalyticsWidgetSummary>> {
+    let input = input.widget_summary_list;
     ::std::option::Option::Some(input)
 }
 
@@ -1391,6 +1445,20 @@ pub(crate) fn lens_search_agent_statuses_output_output_agent_statuses(
     input: crate::operation::search_agent_statuses::SearchAgentStatusesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::AgentStatus>> {
     let input = input.agent_statuses?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_search_analytics_dashboards_output_output_dashboards(
+    input: crate::operation::search_analytics_dashboards::SearchAnalyticsDashboardsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AnalyticsDashboardDefinition>> {
+    let input = input.dashboards;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_search_analytics_widgets_output_output_widgets(
+    input: crate::operation::search_analytics_widgets::SearchAnalyticsWidgetsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AnalyticsWidgetDefinition>> {
+    let input = input.widgets;
     ::std::option::Option::Some(input)
 }
 

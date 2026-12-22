@@ -208,6 +208,8 @@ pub mod customize;
 
 mod delete_alternate_contact;
 
+mod delete_mpa_configuration;
+
 mod disable_region;
 
 mod enable_region;
@@ -219,6 +221,8 @@ mod get_alternate_contact;
 mod get_contact_information;
 
 mod get_gov_cloud_account_information;
+
+mod get_mpa_configuration;
 
 mod get_primary_email;
 
@@ -233,6 +237,8 @@ mod put_account_name;
 mod put_alternate_contact;
 
 mod put_contact_information;
+
+mod put_mpa_configuration;
 
 mod send_phone_number_verification;
 

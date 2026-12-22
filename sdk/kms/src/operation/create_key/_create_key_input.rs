@@ -96,7 +96,7 @@ pub struct CreateKeyInput {
     /// <p><code>ECC_NIST_EDWARDS25519</code> (ed25519) - signing and verification only</p>
     /// <ul>
     /// <li>
-    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:DIGEST</code> </a>. These message types cannot be used interchangeably.</p></li>
+    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>. The ED25519_PH_SHA_512 signing algorithm accepts <code>MessageType:RAW</code> for a full message. It also accepts <code>MessageType:PRE_HASH</code> for the SHA-512 digest of a message. With <code>MessageType:DIGEST</code>, ED25519_PH_SHA_512 hashes the input again. In the China Regions, ED25519_PH_SHA_512 supports only <code>MessageType:DIGEST</code>. <code>RAW</code> and <code>PRE_HASH</code> are not available.</p></li>
     /// </ul></li>
     /// </ul></li>
     /// <li>
@@ -272,7 +272,7 @@ impl CreateKeyInput {
     /// <p><code>ECC_NIST_EDWARDS25519</code> (ed25519) - signing and verification only</p>
     /// <ul>
     /// <li>
-    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:DIGEST</code> </a>. These message types cannot be used interchangeably.</p></li>
+    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>. The ED25519_PH_SHA_512 signing algorithm accepts <code>MessageType:RAW</code> for a full message. It also accepts <code>MessageType:PRE_HASH</code> for the SHA-512 digest of a message. With <code>MessageType:DIGEST</code>, ED25519_PH_SHA_512 hashes the input again. In the China Regions, ED25519_PH_SHA_512 supports only <code>MessageType:DIGEST</code>. <code>RAW</code> and <code>PRE_HASH</code> are not available.</p></li>
     /// </ul></li>
     /// </ul></li>
     /// <li>
@@ -603,7 +603,7 @@ impl CreateKeyInputBuilder {
     /// <p><code>ECC_NIST_EDWARDS25519</code> (ed25519) - signing and verification only</p>
     /// <ul>
     /// <li>
-    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:DIGEST</code> </a>. These message types cannot be used interchangeably.</p></li>
+    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>. The ED25519_PH_SHA_512 signing algorithm accepts <code>MessageType:RAW</code> for a full message. It also accepts <code>MessageType:PRE_HASH</code> for the SHA-512 digest of a message. With <code>MessageType:DIGEST</code>, ED25519_PH_SHA_512 hashes the input again. In the China Regions, ED25519_PH_SHA_512 supports only <code>MessageType:DIGEST</code>. <code>RAW</code> and <code>PRE_HASH</code> are not available.</p></li>
     /// </ul></li>
     /// </ul></li>
     /// <li>
@@ -691,7 +691,7 @@ impl CreateKeyInputBuilder {
     /// <p><code>ECC_NIST_EDWARDS25519</code> (ed25519) - signing and verification only</p>
     /// <ul>
     /// <li>
-    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:DIGEST</code> </a>. These message types cannot be used interchangeably.</p></li>
+    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>. The ED25519_PH_SHA_512 signing algorithm accepts <code>MessageType:RAW</code> for a full message. It also accepts <code>MessageType:PRE_HASH</code> for the SHA-512 digest of a message. With <code>MessageType:DIGEST</code>, ED25519_PH_SHA_512 hashes the input again. In the China Regions, ED25519_PH_SHA_512 supports only <code>MessageType:DIGEST</code>. <code>RAW</code> and <code>PRE_HASH</code> are not available.</p></li>
     /// </ul></li>
     /// </ul></li>
     /// <li>
@@ -779,7 +779,7 @@ impl CreateKeyInputBuilder {
     /// <p><code>ECC_NIST_EDWARDS25519</code> (ed25519) - signing and verification only</p>
     /// <ul>
     /// <li>
-    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:DIGEST</code> </a>. These message types cannot be used interchangeably.</p></li>
+    /// <p><b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType"> <code>MessageType:RAW</code> </a>. The ED25519_PH_SHA_512 signing algorithm accepts <code>MessageType:RAW</code> for a full message. It also accepts <code>MessageType:PRE_HASH</code> for the SHA-512 digest of a message. With <code>MessageType:DIGEST</code>, ED25519_PH_SHA_512 hashes the input again. In the China Regions, ED25519_PH_SHA_512 supports only <code>MessageType:DIGEST</code>. <code>RAW</code> and <code>PRE_HASH</code> are not available.</p></li>
     /// </ul></li>
     /// </ul></li>
     /// <li>

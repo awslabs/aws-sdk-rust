@@ -22,7 +22,7 @@ impl crate::operation::search_contact_flow_modules::builders::SearchContactFlowM
 }
 /// Fluent builder constructing a request to `SearchContactFlowModules`.
 ///
-/// <p>Searches the flow modules in an Connect Customer instance, with optional filtering.</p>
+/// <p>Searches the flow modules in a Connect Customer instance, with optional filtering.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchContactFlowModulesFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

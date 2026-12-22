@@ -6,6 +6,7 @@ pub struct RunInstancesInput {
     /// <p>The block device mapping, which defines the EBS volumes and instance store volumes to attach to the instance at launch. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html">Block device mappings</a> in the <i>Amazon EC2 User Guide</i>.</p>
     pub block_device_mappings: ::std::option::Option<::std::vec::Vec<crate::types::BlockDeviceMapping>>,
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub image_id: ::std::option::Option<::std::string::String>,
     /// <p>The instance type. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html">Amazon EC2 Instance Types Guide</a>.</p>
     pub instance_type: ::std::option::Option<crate::types::InstanceType>,
@@ -76,6 +77,8 @@ pub struct RunInstancesInput {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     pub tag_specifications: ::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>>,
@@ -149,6 +152,7 @@ impl RunInstancesInput {
         self.block_device_mappings.as_deref().unwrap_or_default()
     }
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub fn image_id(&self) -> ::std::option::Option<&str> {
         self.image_id.as_deref()
     }
@@ -263,6 +267,8 @@ impl RunInstancesInput {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     ///
@@ -516,16 +522,19 @@ impl RunInstancesInputBuilder {
         &self.block_device_mappings
     }
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub fn image_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.image_id = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub fn set_image_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.image_id = input;
         self
     }
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub fn get_image_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.image_id
     }
@@ -881,6 +890,8 @@ impl RunInstancesInputBuilder {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     pub fn tag_specifications(mut self, input: crate::types::TagSpecification) -> Self {
@@ -900,6 +911,8 @@ impl RunInstancesInputBuilder {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     pub fn set_tag_specifications(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>>) -> Self {
@@ -917,6 +930,8 @@ impl RunInstancesInputBuilder {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {

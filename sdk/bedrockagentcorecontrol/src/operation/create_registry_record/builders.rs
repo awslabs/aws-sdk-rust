@@ -24,6 +24,10 @@ impl crate::operation::create_registry_record::builders::CreateRegistryRecordInp
 ///
 /// <p>Creates a new registry record within the specified registry. A registry record represents an individual AI resource's metadata in the registry. This could be an MCP server (and associated tools), A2A agent, agent skill, or a custom resource with a custom schema.</p>
 /// <p>The record is processed asynchronously and returns HTTP 202 Accepted.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateRegistryRecordFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

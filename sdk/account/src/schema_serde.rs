@@ -7,6 +7,8 @@ pub(crate) mod shape_access_denied_exception;
 
 pub(crate) mod shape_alternate_contact;
 
+pub(crate) mod shape_configuration_request_details;
+
 pub(crate) mod shape_conflict_exception;
 
 pub(crate) mod shape_contact_information;
@@ -14,6 +16,10 @@ pub(crate) mod shape_contact_information;
 pub(crate) mod shape_delete_alternate_contact_input_input;
 
 pub(crate) mod shape_delete_alternate_contact_output_output;
+
+pub(crate) mod shape_delete_mpa_configuration_input_input;
+
+pub(crate) mod shape_delete_mpa_configuration_output_output;
 
 pub(crate) mod shape_disable_region_input_input;
 
@@ -39,6 +45,10 @@ pub(crate) mod shape_get_gov_cloud_account_information_input_input;
 
 pub(crate) mod shape_get_gov_cloud_account_information_output_output;
 
+pub(crate) mod shape_get_mpa_configuration_input_input;
+
+pub(crate) mod shape_get_mpa_configuration_output_output;
+
 pub(crate) mod shape_get_primary_email_input_input;
 
 pub(crate) mod shape_get_primary_email_output_output;
@@ -57,6 +67,8 @@ pub(crate) mod shape_list_regions_input_input;
 
 pub(crate) mod shape_list_regions_output_output;
 
+pub(crate) mod shape_primary_email_mpa_status;
+
 pub(crate) mod shape_put_account_name_input_input;
 
 pub(crate) mod shape_put_account_name_output_output;
@@ -68,6 +80,10 @@ pub(crate) mod shape_put_alternate_contact_output_output;
 pub(crate) mod shape_put_contact_information_input_input;
 
 pub(crate) mod shape_put_contact_information_output_output;
+
+pub(crate) mod shape_put_mpa_configuration_input_input;
+
+pub(crate) mod shape_put_mpa_configuration_output_output;
 
 pub(crate) mod shape_region;
 

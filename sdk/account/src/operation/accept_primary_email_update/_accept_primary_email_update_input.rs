@@ -4,7 +4,8 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct AcceptPrimaryEmailUpdateInput {
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation applies to the calling account. Omitting <code>AccountId</code> is supported when the caller is the management account of an organization that has multi-party approval enabled.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub account_id: ::std::option::Option<::std::string::String>,
@@ -12,10 +13,13 @@ pub struct AcceptPrimaryEmailUpdateInput {
     pub primary_email: ::std::option::Option<::std::string::String>,
     /// <p>The OTP code sent to the <code>PrimaryEmail</code> specified on the <code>StartPrimaryEmailUpdate</code> API call.</p>
     pub otp: ::std::option::Option<::std::string::String>,
+    /// <p>An optional comment, up to 200 characters. When multi-party approval protects the account, accepting the update starts an approval session for the associated team, and the approvers see this comment with the approval request.</p>
+    pub requester_comment: ::std::option::Option<::std::string::String>,
 }
 impl AcceptPrimaryEmailUpdateInput {
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation applies to the calling account. Omitting <code>AccountId</code> is supported when the caller is the management account of an organization that has multi-party approval enabled.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub fn account_id(&self) -> ::std::option::Option<&str> {
@@ -29,6 +33,10 @@ impl AcceptPrimaryEmailUpdateInput {
     pub fn otp(&self) -> ::std::option::Option<&str> {
         self.otp.as_deref()
     }
+    /// <p>An optional comment, up to 200 characters. When multi-party approval protects the account, accepting the update starts an approval session for the associated team, and the approvers see this comment with the approval request.</p>
+    pub fn requester_comment(&self) -> ::std::option::Option<&str> {
+        self.requester_comment.as_deref()
+    }
 }
 impl ::std::fmt::Debug for AcceptPrimaryEmailUpdateInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -36,6 +44,7 @@ impl ::std::fmt::Debug for AcceptPrimaryEmailUpdateInput {
         formatter.field("account_id", &self.account_id);
         formatter.field("primary_email", &"*** Sensitive Data Redacted ***");
         formatter.field("otp", &"*** Sensitive Data Redacted ***");
+        formatter.field("requester_comment", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }
@@ -53,19 +62,21 @@ pub struct AcceptPrimaryEmailUpdateInputBuilder {
     pub(crate) account_id: ::std::option::Option<::std::string::String>,
     pub(crate) primary_email: ::std::option::Option<::std::string::String>,
     pub(crate) otp: ::std::option::Option<::std::string::String>,
+    pub(crate) requester_comment: ::std::option::Option<::std::string::String>,
 }
 impl AcceptPrimaryEmailUpdateInputBuilder {
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation applies to the calling account. Omitting <code>AccountId</code> is supported when the caller is the management account of an organization that has multi-party approval enabled.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
-    /// This field is required.
     pub fn account_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.account_id = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation applies to the calling account. Omitting <code>AccountId</code> is supported when the caller is the management account of an organization that has multi-party approval enabled.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub fn set_account_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
@@ -73,7 +84,8 @@ impl AcceptPrimaryEmailUpdateInputBuilder {
         self
     }
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation applies to the calling account. Omitting <code>AccountId</code> is supported when the caller is the management account of an organization that has multi-party approval enabled.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {
@@ -109,6 +121,20 @@ impl AcceptPrimaryEmailUpdateInputBuilder {
     pub fn get_otp(&self) -> &::std::option::Option<::std::string::String> {
         &self.otp
     }
+    /// <p>An optional comment, up to 200 characters. When multi-party approval protects the account, accepting the update starts an approval session for the associated team, and the approvers see this comment with the approval request.</p>
+    pub fn requester_comment(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.requester_comment = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>An optional comment, up to 200 characters. When multi-party approval protects the account, accepting the update starts an approval session for the associated team, and the approvers see this comment with the approval request.</p>
+    pub fn set_requester_comment(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.requester_comment = input;
+        self
+    }
+    /// <p>An optional comment, up to 200 characters. When multi-party approval protects the account, accepting the update starts an approval session for the associated team, and the approvers see this comment with the approval request.</p>
+    pub fn get_requester_comment(&self) -> &::std::option::Option<::std::string::String> {
+        &self.requester_comment
+    }
     /// Consumes the builder and constructs a [`AcceptPrimaryEmailUpdateInput`](crate::operation::accept_primary_email_update::AcceptPrimaryEmailUpdateInput).
     pub fn build(
         self,
@@ -120,6 +146,7 @@ impl AcceptPrimaryEmailUpdateInputBuilder {
             account_id: self.account_id,
             primary_email: self.primary_email,
             otp: self.otp,
+            requester_comment: self.requester_comment,
         })
     }
 }
@@ -129,6 +156,7 @@ impl ::std::fmt::Debug for AcceptPrimaryEmailUpdateInputBuilder {
         formatter.field("account_id", &self.account_id);
         formatter.field("primary_email", &"*** Sensitive Data Redacted ***");
         formatter.field("otp", &"*** Sensitive Data Redacted ***");
+        formatter.field("requester_comment", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }

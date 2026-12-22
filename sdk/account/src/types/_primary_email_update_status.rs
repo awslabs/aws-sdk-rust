@@ -16,6 +16,7 @@
 ///     PrimaryEmailUpdateStatus::Completed => { /* ... */ },
 ///     PrimaryEmailUpdateStatus::Failed => { /* ... */ },
 ///     PrimaryEmailUpdateStatus::Pending => { /* ... */ },
+///     PrimaryEmailUpdateStatus::PendingApproval => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -52,6 +53,8 @@ pub enum PrimaryEmailUpdateStatus {
     Failed,
     #[allow(missing_docs)] // documentation missing in model
     Pending,
+    #[allow(missing_docs)] // documentation missing in model
+    PendingApproval,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -63,6 +66,7 @@ impl ::std::convert::From<&str> for PrimaryEmailUpdateStatus {
             "COMPLETED" => PrimaryEmailUpdateStatus::Completed,
             "FAILED" => PrimaryEmailUpdateStatus::Failed,
             "PENDING" => PrimaryEmailUpdateStatus::Pending,
+            "PENDING_APPROVAL" => PrimaryEmailUpdateStatus::PendingApproval,
             other => PrimaryEmailUpdateStatus::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -82,12 +86,13 @@ impl PrimaryEmailUpdateStatus {
             PrimaryEmailUpdateStatus::Completed => "COMPLETED",
             PrimaryEmailUpdateStatus::Failed => "FAILED",
             PrimaryEmailUpdateStatus::Pending => "PENDING",
+            PrimaryEmailUpdateStatus::PendingApproval => "PENDING_APPROVAL",
             PrimaryEmailUpdateStatus::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ACCEPTED", "COMPLETED", "FAILED", "PENDING"]
+        &["ACCEPTED", "COMPLETED", "FAILED", "PENDING", "PENDING_APPROVAL"]
     }
 }
 impl ::std::convert::AsRef<str> for PrimaryEmailUpdateStatus {
@@ -114,6 +119,7 @@ impl ::std::fmt::Display for PrimaryEmailUpdateStatus {
             PrimaryEmailUpdateStatus::Completed => write!(f, "COMPLETED"),
             PrimaryEmailUpdateStatus::Failed => write!(f, "FAILED"),
             PrimaryEmailUpdateStatus::Pending => write!(f, "PENDING"),
+            PrimaryEmailUpdateStatus::PendingApproval => write!(f, "PENDING_APPROVAL"),
             PrimaryEmailUpdateStatus::Unknown(value) => write!(f, "{value}"),
         }
     }

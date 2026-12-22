@@ -3,20 +3,26 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetPrimaryEmailUpdateStatusOutput {
-    /// <p>The status of the most recent primary email update request.</p>
+    /// <p>The status of the most recent primary email update request. A status of <code>PENDING_APPROVAL</code> means the update is waiting for approval from the account's multi-party approval team.</p>
     pub status: crate::types::PrimaryEmailUpdateStatus,
     /// <p>The date and time that the most recent primary email update status was last changed.</p>
     pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The approval session for the primary email update, with its Amazon Resource Name (ARN) and status. This member is present only when the update required multi-party approval.</p>
+    pub mpa_status: ::std::option::Option<crate::types::PrimaryEmailMpaStatus>,
     _request_id: Option<String>,
 }
 impl GetPrimaryEmailUpdateStatusOutput {
-    /// <p>The status of the most recent primary email update request.</p>
+    /// <p>The status of the most recent primary email update request. A status of <code>PENDING_APPROVAL</code> means the update is waiting for approval from the account's multi-party approval team.</p>
     pub fn status(&self) -> &crate::types::PrimaryEmailUpdateStatus {
         &self.status
     }
     /// <p>The date and time that the most recent primary email update status was last changed.</p>
     pub fn updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.updated_at.as_ref()
+    }
+    /// <p>The approval session for the primary email update, with its Amazon Resource Name (ARN) and status. This member is present only when the update required multi-party approval.</p>
+    pub fn mpa_status(&self) -> ::std::option::Option<&crate::types::PrimaryEmailMpaStatus> {
+        self.mpa_status.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for GetPrimaryEmailUpdateStatusOutput {
@@ -37,21 +43,22 @@ impl GetPrimaryEmailUpdateStatusOutput {
 pub struct GetPrimaryEmailUpdateStatusOutputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::PrimaryEmailUpdateStatus>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) mpa_status: ::std::option::Option<crate::types::PrimaryEmailMpaStatus>,
     _request_id: Option<String>,
 }
 impl GetPrimaryEmailUpdateStatusOutputBuilder {
-    /// <p>The status of the most recent primary email update request.</p>
+    /// <p>The status of the most recent primary email update request. A status of <code>PENDING_APPROVAL</code> means the update is waiting for approval from the account's multi-party approval team.</p>
     /// This field is required.
     pub fn status(mut self, input: crate::types::PrimaryEmailUpdateStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The status of the most recent primary email update request.</p>
+    /// <p>The status of the most recent primary email update request. A status of <code>PENDING_APPROVAL</code> means the update is waiting for approval from the account's multi-party approval team.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::PrimaryEmailUpdateStatus>) -> Self {
         self.status = input;
         self
     }
-    /// <p>The status of the most recent primary email update request.</p>
+    /// <p>The status of the most recent primary email update request. A status of <code>PENDING_APPROVAL</code> means the update is waiting for approval from the account's multi-party approval team.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::PrimaryEmailUpdateStatus> {
         &self.status
     }
@@ -68,6 +75,20 @@ impl GetPrimaryEmailUpdateStatusOutputBuilder {
     /// <p>The date and time that the most recent primary email update status was last changed.</p>
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
+    }
+    /// <p>The approval session for the primary email update, with its Amazon Resource Name (ARN) and status. This member is present only when the update required multi-party approval.</p>
+    pub fn mpa_status(mut self, input: crate::types::PrimaryEmailMpaStatus) -> Self {
+        self.mpa_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The approval session for the primary email update, with its Amazon Resource Name (ARN) and status. This member is present only when the update required multi-party approval.</p>
+    pub fn set_mpa_status(mut self, input: ::std::option::Option<crate::types::PrimaryEmailMpaStatus>) -> Self {
+        self.mpa_status = input;
+        self
+    }
+    /// <p>The approval session for the primary email update, with its Amazon Resource Name (ARN) and status. This member is present only when the update required multi-party approval.</p>
+    pub fn get_mpa_status(&self) -> &::std::option::Option<crate::types::PrimaryEmailMpaStatus> {
+        &self.mpa_status
     }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
@@ -95,6 +116,7 @@ impl GetPrimaryEmailUpdateStatusOutputBuilder {
                 )
             })?,
             updated_at: self.updated_at,
+            mpa_status: self.mpa_status,
             _request_id: self._request_id,
         })
     }

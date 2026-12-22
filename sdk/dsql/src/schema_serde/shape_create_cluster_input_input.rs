@@ -123,6 +123,54 @@ static CREATECLUSTERINPUT_MEMBER_BYPASS_POLICY_LOCKOUT_SAFETY_CHECK: ::aws_smith
     "bypassPolicyLockoutSafetyCheck",
     9,
 );
+static CREATECLUSTERINPUT_MEMBER_EPHEMERAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#CreateClusterInput$ephemeral",
+        "com.amazonaws.dsql.synthetic",
+        "CreateClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ephemeral",
+    10,
+);
+static CREATECLUSTERINPUT_MEMBER_EARLY_ACCESS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql#EarlyAccessFeatureList$member",
+        "com.amazonaws.dsql",
+        "EarlyAccessFeatureList",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static CREATECLUSTERINPUT_MEMBER_EARLY_ACCESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#CreateClusterInput$earlyAccess",
+        "com.amazonaws.dsql.synthetic",
+        "CreateClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "earlyAccess",
+    11,
+)
+.with_list_member(&CREATECLUSTERINPUT_MEMBER_EARLY_ACCESS_MEMBER);
+static CREATECLUSTERINPUT_MEMBER_VERSIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.dsql#VersionList$member", "com.amazonaws.dsql", "VersionList"),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static CREATECLUSTERINPUT_MEMBER_VERSIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#CreateClusterInput$versions",
+        "com.amazonaws.dsql.synthetic",
+        "CreateClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "versions",
+    12,
+)
+.with_list_member(&CREATECLUSTERINPUT_MEMBER_VERSIONS_MEMBER);
 static CREATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql.synthetic#CreateClusterInput",
@@ -141,6 +189,9 @@ static CREATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &CREATECLUSTERINPUT_MEMBER_SOURCE,
         &CREATECLUSTERINPUT_MEMBER_METRIC_GROUPS,
         &CREATECLUSTERINPUT_MEMBER_BYPASS_POLICY_LOCKOUT_SAFETY_CHECK,
+        &CREATECLUSTERINPUT_MEMBER_EPHEMERAL,
+        &CREATECLUSTERINPUT_MEMBER_EARLY_ACCESS,
+        &CREATECLUSTERINPUT_MEMBER_VERSIONS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/cluster", None))
@@ -206,6 +257,31 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.bypass_policy_lockout_safety_check {
             ser.write_boolean(&CREATECLUSTERINPUT_MEMBER_BYPASS_POLICY_LOCKOUT_SAFETY_CHECK, *val)?;
+        }
+        if let Some(ref val) = self.ephemeral {
+            ser.write_string(&CREATECLUSTERINPUT_MEMBER_EPHEMERAL, val)?;
+        }
+        if let Some(ref val) = self.early_access {
+            ser.write_list(
+                &CREATECLUSTERINPUT_MEMBER_EARLY_ACCESS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.versions {
+            ser.write_list(
+                &CREATECLUSTERINPUT_MEMBER_VERSIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::CreateClusterVersionEntry::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -299,6 +375,34 @@ impl crate::operation::create_cluster::builders::CreateClusterInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.bypass_policy_lockout_safety_check = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.ephemeral = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.early_access = Some(deser.read_string_list(member)?);
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.versions = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::CreateClusterVersionEntry::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

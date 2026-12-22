@@ -9,6 +9,16 @@ static ACCEPTPRIMARYEMAILUPDATEOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema
     "Status",
     0,
 );
+static ACCEPTPRIMARYEMAILUPDATEOUTPUT_MEMBER_MPA_SESSION_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.account.synthetic#AcceptPrimaryEmailUpdateOutput$MpaSessionArn",
+        "com.amazonaws.account.synthetic",
+        "AcceptPrimaryEmailUpdateOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "MpaSessionArn",
+    1,
+);
 static ACCEPTPRIMARYEMAILUPDATEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#AcceptPrimaryEmailUpdateOutput",
@@ -16,7 +26,10 @@ static ACCEPTPRIMARYEMAILUPDATEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'stati
         "AcceptPrimaryEmailUpdateOutput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&ACCEPTPRIMARYEMAILUPDATEOUTPUT_MEMBER_STATUS],
+    &[
+        &ACCEPTPRIMARYEMAILUPDATEOUTPUT_MEMBER_STATUS,
+        &ACCEPTPRIMARYEMAILUPDATEOUTPUT_MEMBER_MPA_SESSION_ARN,
+    ],
 )
 .with_original_name("AcceptPrimaryEmailUpdateResponse");
 impl crate::operation::accept_primary_email_update::AcceptPrimaryEmailUpdateOutput {
@@ -35,6 +48,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::accept
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.status {
             ser.write_string(&ACCEPTPRIMARYEMAILUPDATEOUTPUT_MEMBER_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.mpa_session_arn {
+            ser.write_string(&ACCEPTPRIMARYEMAILUPDATEOUTPUT_MEMBER_MPA_SESSION_ARN, val)?;
         }
         Ok(())
     }
@@ -58,6 +74,13 @@ impl crate::operation::accept_primary_email_update::builders::AcceptPrimaryEmail
                         deser.read_null()?;
                     } else {
                         self.status = Some(crate::types::PrimaryEmailUpdateStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.mpa_session_arn = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

@@ -20,6 +20,7 @@ impl super::Client {
     ///   - [`policies(Option<Vec::<PolicyReference>>)`](crate::operation::get_approval_team::GetApprovalTeamOutput::policies): <p>An array of <code>PolicyReference</code> objects. Contains a list of policies that define the permissions for team resources.</p>
     ///   - [`last_update_time(Option<DateTime>)`](crate::operation::get_approval_team::GetApprovalTeamOutput::last_update_time): <p>Timestamp when the team was last updated.</p>
     ///   - [`pending_update(Option<PendingUpdate>)`](crate::operation::get_approval_team::GetApprovalTeamOutput::pending_update): <p>A <code>PendingUpdate</code> object. Contains details for the pending updates for the team, if applicable.</p>
+    ///   - [`deletion_failure_details(Option<Vec::<DeletionFailureDetail>>)`](crate::operation::get_approval_team::GetApprovalTeamOutput::deletion_failure_details): <p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>
     /// - On failure, responds with [`SdkError<GetApprovalTeamError>`](crate::operation::get_approval_team::GetApprovalTeamError)
     pub fn get_approval_team(&self) -> crate::operation::get_approval_team::builders::GetApprovalTeamFluentBuilder {
         crate::operation::get_approval_team::builders::GetApprovalTeamFluentBuilder::new(self.handle.clone())

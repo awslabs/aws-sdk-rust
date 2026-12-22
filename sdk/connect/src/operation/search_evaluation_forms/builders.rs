@@ -22,7 +22,7 @@ impl crate::operation::search_evaluation_forms::builders::SearchEvaluationFormsI
 }
 /// Fluent builder constructing a request to `SearchEvaluationForms`.
 ///
-/// <p>Searches evaluation forms in an Connect Customer instance, with optional filtering.</p>
+/// <p>Searches evaluation forms in a Connect Customer instance, with optional filtering.</p>
 /// <p><b>Use cases</b></p>
 /// <p>Following are common uses cases for this API:</p>
 /// <ul>

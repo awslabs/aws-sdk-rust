@@ -268,16 +268,19 @@ impl UpdateClusterFluentBuilder {
         self.inner.get_multi_region_properties()
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub fn recovery_period_in_days(mut self, input: i32) -> Self {
         self.inner = self.inner.recovery_period_in_days(input);
         self
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub fn set_recovery_period_in_days(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_recovery_period_in_days(input);
         self
     }
     /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    /// <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>
     pub fn get_recovery_period_in_days(&self) -> &::std::option::Option<i32> {
         self.inner.get_recovery_period_in_days()
     }

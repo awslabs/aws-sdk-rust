@@ -22,7 +22,7 @@ impl crate::operation::create_hours_of_operation_override::builders::CreateHours
 }
 /// Fluent builder constructing a request to `CreateHoursOfOperationOverride`.
 ///
-/// <p>Creates an hours of operation override in an Connect Customer hours of operation resource.</p>
+/// <p>Creates an hours of operation override in a Connect Customer hours of operation resource.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateHoursOfOperationOverrideFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

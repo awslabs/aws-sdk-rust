@@ -3,32 +3,12 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct SendPhoneNumberVerificationOutput {
-    /// <p>The verification status of the phone number in the primary contact information after the one-time passcode is sent. Valid values:</p>
-    /// <ul>
-    /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
-    /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
-    /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
-    /// </ul>
+    /// <p>The verification status of the phone number. On a successful call, the value is <code>PENDING</code>: a verification code has been sent to the account's primary contact phone number and is awaiting entry through <code>VerifyPhoneNumber</code>.</p>
     pub status: ::std::option::Option<crate::types::PhoneNumberVerificationStatus>,
     _request_id: Option<String>,
 }
 impl SendPhoneNumberVerificationOutput {
-    /// <p>The verification status of the phone number in the primary contact information after the one-time passcode is sent. Valid values:</p>
-    /// <ul>
-    /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
-    /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
-    /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
-    /// </ul>
+    /// <p>The verification status of the phone number. On a successful call, the value is <code>PENDING</code>: a verification code has been sent to the account's primary contact phone number and is awaiting entry through <code>VerifyPhoneNumber</code>.</p>
     pub fn status(&self) -> ::std::option::Option<&crate::types::PhoneNumberVerificationStatus> {
         self.status.as_ref()
     }
@@ -53,47 +33,17 @@ pub struct SendPhoneNumberVerificationOutputBuilder {
     _request_id: Option<String>,
 }
 impl SendPhoneNumberVerificationOutputBuilder {
-    /// <p>The verification status of the phone number in the primary contact information after the one-time passcode is sent. Valid values:</p>
-    /// <ul>
-    /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
-    /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
-    /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
-    /// </ul>
+    /// <p>The verification status of the phone number. On a successful call, the value is <code>PENDING</code>: a verification code has been sent to the account's primary contact phone number and is awaiting entry through <code>VerifyPhoneNumber</code>.</p>
     pub fn status(mut self, input: crate::types::PhoneNumberVerificationStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The verification status of the phone number in the primary contact information after the one-time passcode is sent. Valid values:</p>
-    /// <ul>
-    /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
-    /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
-    /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
-    /// </ul>
+    /// <p>The verification status of the phone number. On a successful call, the value is <code>PENDING</code>: a verification code has been sent to the account's primary contact phone number and is awaiting entry through <code>VerifyPhoneNumber</code>.</p>
     pub fn set_status(mut self, input: ::std::option::Option<crate::types::PhoneNumberVerificationStatus>) -> Self {
         self.status = input;
         self
     }
-    /// <p>The verification status of the phone number in the primary contact information after the one-time passcode is sent. Valid values:</p>
-    /// <ul>
-    /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
-    /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
-    /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
-    /// </ul>
+    /// <p>The verification status of the phone number. On a successful call, the value is <code>PENDING</code>: a verification code has been sent to the account's primary contact phone number and is awaiting entry through <code>VerifyPhoneNumber</code>.</p>
     pub fn get_status(&self) -> &::std::option::Option<crate::types::PhoneNumberVerificationStatus> {
         &self.status
     }

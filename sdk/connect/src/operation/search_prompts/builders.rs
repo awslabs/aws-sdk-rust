@@ -22,7 +22,7 @@ impl crate::operation::search_prompts::builders::SearchPromptsInputBuilder {
 }
 /// Fluent builder constructing a request to `SearchPrompts`.
 ///
-/// <p>Searches prompts in an Connect Customer instance, with optional filtering.</p>
+/// <p>Searches prompts in a Connect Customer instance, with optional filtering.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchPromptsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

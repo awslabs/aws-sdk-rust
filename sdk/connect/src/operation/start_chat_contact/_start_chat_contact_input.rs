@@ -28,7 +28,7 @@ pub struct StartChatContactInput {
     pub supported_messaging_content_types: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>Enable persistent chats. For more information about enabling persistent chat, and for example use cases and how to configure for them, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html">Enable persistent chat</a>.</p>
     pub persistent_chat: ::std::option::Option<crate::types::PersistentChat>,
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub related_contact_id: ::std::option::Option<::std::string::String>,
@@ -110,7 +110,7 @@ impl StartChatContactInput {
     pub fn persistent_chat(&self) -> ::std::option::Option<&crate::types::PersistentChat> {
         self.persistent_chat.as_ref()
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub fn related_contact_id(&self) -> ::std::option::Option<&str> {
@@ -383,21 +383,21 @@ impl StartChatContactInputBuilder {
     pub fn get_persistent_chat(&self) -> &::std::option::Option<crate::types::PersistentChat> {
         &self.persistent_chat
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub fn related_contact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.related_contact_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub fn set_related_contact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.related_contact_id = input;
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub fn get_related_contact_id(&self) -> &::std::option::Option<::std::string::String> {

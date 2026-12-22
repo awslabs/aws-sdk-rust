@@ -22,7 +22,7 @@ impl crate::operation::search_resource_tags::builders::SearchResourceTagsInputBu
 }
 /// Fluent builder constructing a request to `SearchResourceTags`.
 ///
-/// <p>Searches tags used in an Connect Customer instance using optional search criteria.</p>
+/// <p>Searches tags used in a Connect Customer instance using optional search criteria.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchResourceTagsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

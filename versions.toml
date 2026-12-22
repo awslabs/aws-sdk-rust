@@ -36,9 +36,9 @@ model_hash = '8f607d70f98b68a3cbd9a143100e662f43daf4e26dedab32e2959eb19534e04b'
 
 [crates.aws-sdk-account]
 category = 'AwsSdk'
-version = '1.133.0'
-source_hash = 'eb2403308249928a052fd0fe9b6d3196583676777477ffe7b9732e0cd6df2bc3'
-model_hash = 'eca36ed062656f7e8fcd4abf88ab35366bbf353c4c5e1d219acb37e7c9b5da6b'
+version = '1.134.0'
+source_hash = 'c85501eafeea73cc1e08d4ecd1e3d514aef4e08be4a5dcbc4ff03889d3f6d282'
+model_hash = '4ab382fa7eb3af1e52d214878fb2d51989fc2481a86b843fd95086805ae54d65'
 
 [crates.aws-sdk-accountaccess]
 category = 'AwsSdk'
@@ -360,15 +360,15 @@ model_hash = 'a973c175a97a1dddd77b2206dc26843b244ab2045d52424f5d5b56807a696055'
 
 [crates.aws-sdk-bedrockagentcore]
 category = 'AwsSdk'
-version = '1.95.0'
-source_hash = '9aec699006de3d577cae2907eb2b03d591756592f29d3bb64ac6fbff93a3dd65'
-model_hash = '2e51eb6a416a705f160b0f0b7c928317bf25b63ed5fece475d74b1f69fba24fe'
+version = '1.96.0'
+source_hash = '777814e8b602686b339ebc57354c7faf1bf2df2f887ba1b0e676530101822827'
+model_hash = '63b5ff7c603be356e555e4bc6da9f7791af05b180f21ee1c3ab0f0acbfa7d1e4'
 
 [crates.aws-sdk-bedrockagentcorecontrol]
 category = 'AwsSdk'
-version = '1.113.0'
-source_hash = 'c360508df8cdff1726c9a3c067d2f117a8ebaf043d381a74fab7532e66561626'
-model_hash = 'f1deb2928ea2ebff0f51d76adb9140d5e4b0c15cdb07c0116a38e945215bb957'
+version = '1.114.0'
+source_hash = '555772096bcebfbd8437472b80b76697cbd7693e6e8c9ca661ff84ffb10ed4a0'
+model_hash = '555a1a609e4315f39647430d169214d7fc48c544e5021e1e614d995271213a3b'
 
 [crates.aws-sdk-bedrockagentruntime]
 category = 'AwsSdk'
@@ -708,9 +708,9 @@ model_hash = 'e5486a703ca2ed95b162e859cd9868ca3a0985830916e524f7c3ae9d146aee9f'
 
 [crates.aws-sdk-connect]
 category = 'AwsSdk'
-version = '1.236.0'
-source_hash = '18aef1806735ff19b8af34704a7b50bf0e4ae2c6d3a2238206681f907206d3e2'
-model_hash = '4c9ce4123fab60d8b28b9f3c02b8500acc2741c175c28f8bae9880be28205a57'
+version = '1.237.0'
+source_hash = 'ffecc0b923eaea1ca619908522a87284baa1ebdcc4e23cc4d38c8062649256ff'
+model_hash = '4692943c39085f3f00fd84a894ccf4edb92681b8b6a6b247ae0c869af32be034'
 
 [crates.aws-sdk-connectcampaigns]
 category = 'AwsSdk'
@@ -930,9 +930,9 @@ model_hash = '48faf7358401272448c50c585993bb8d2c82d94feb9fe8d4e93fb0faa238a9d7'
 
 [crates.aws-sdk-dsql]
 category = 'AwsSdk'
-version = '1.89.0'
-source_hash = 'e2b90babbcd1307e59643039b998dfb072fa757d701c04505853a769f1288562'
-model_hash = '20f333605453db88b3203b3f75aef2d92ef1ae258f931799c0f66042db80c2fc'
+version = '1.90.0'
+source_hash = '2f9e2811c252b401f867b5811b1da3c1fc55c7eb34343a7c41695c843101a288'
+model_hash = '5f6ae0d1bf939a1caa5f1f9cd35ee84e9ea8cf09856b523c2a8dc3f44f89cd9f'
 
 [crates.aws-sdk-dynamodb]
 category = 'AwsSdk'
@@ -954,9 +954,9 @@ model_hash = 'd44ce53355a168ad2195ba521251e1fc7fdebaca2442b5fa2daf8061fd39756f'
 
 [crates.aws-sdk-ec2]
 category = 'AwsSdk'
-version = '1.291.0'
-source_hash = '8bf97539b1cd8826fe4be1d68ffc2bc41c83b8cbca3f2ee62035cea66b34d031'
-model_hash = 'ef984abcf9e9580024ca4cd4c7cc000cc68c380bcaa3bbe9a75a749f229b07d7'
+version = '1.292.0'
+source_hash = 'bfa89f1c554d2efe088f9ee3e874ddd1767a4771f89f982bc2d3c5b8d845e05a'
+model_hash = '14eadd2e2b76f6dacd5732737d68398efdff56b2d0ce46858f53179e12c7ac1c'
 
 [crates.aws-sdk-ec2instanceconnect]
 category = 'AwsSdk'
@@ -1464,9 +1464,9 @@ model_hash = '967aac2fe2eedfe1a455d18f425e0209023582d8bb3114ade333d2f8fd50ff70'
 
 [crates.aws-sdk-kms]
 category = 'AwsSdk'
-version = '1.137.0'
-source_hash = 'b296bb263da2024930f244536f7280fb358cbab9975a9867b44a721580c2fa06'
-model_hash = '55c5d5ef434b4d61fd4c5db536fd45d0a7a614aeecc0f4cf35ceb921ca793758'
+version = '1.138.0'
+source_hash = '9d71934b8c12b4ae82ea6e46bcfe25dabec57e4ee5045ea79d735d978973f9e4'
+model_hash = '0ec0c8ba1442bc8fe0e68a41108c53f814718e72d86c85a92e0580238c234fa2'
 
 [crates.aws-sdk-lakeformation]
 category = 'AwsSdk'
@@ -1746,9 +1746,9 @@ model_hash = 'fbc8543984d2a76ec071e04c7a2d3ece9c9fc4a37cdf7ac550150d62ea29af57'
 
 [crates.aws-sdk-mpa]
 category = 'AwsSdk'
-version = '1.55.0'
-source_hash = '4c8a006703f5df5029e80e4744e9617108985009aec2c3603b4893004706d243'
-model_hash = 'fd0e011d8eedbfbf26da79c416b71b682dbe94b585ad42aac19e7b127cc9bf28'
+version = '1.56.0'
+source_hash = '408e480867ec23cb095630f3dfc506d54104d8ea770aeb1e427a9f155b417613'
+model_hash = '7a844edd33560ffe7b4d804a89d9e9d122ecfe71b9e87ac16a590d55823d4c4e'
 
 [crates.aws-sdk-mq]
 category = 'AwsSdk'
@@ -2833,7 +2833,7 @@ source_hash = 'f628954e39d70b4e5ee54391e0b26647efedd095a7110a0250b451c6cdc19df2'
 [crates.aws-smithy-http-fuzz]
 category = 'SmithyRuntime'
 version = '0.0.0'
-source_hash = '01f6d0bbb1a38adf8bea5194fefbc66b3a892f26c4fd2bef68090089b86875a3'
+source_hash = '012149055700e92b0c4ce2c72a97f9a7d8205b8be410b567b3133c31b752c392'
 
 [crates.aws-smithy-json]
 category = 'SmithyRuntime'
@@ -2939,15 +2939,12 @@ source_hash = 'b567ea1610b7fa7342f2f15be8862c1d8808fd3c7d6ff3084a09f77b53efddb1'
 category = 'AwsRuntime'
 version = '0.0.0'
 source_hash = '8868389e4af0581eae5ad2381638b2ab1896120cc97ee32b2dc56b91ccbba745'
-
-[release]
-tag = 'release-2026-12-21'
-
 [release.crates]
-aws-sdk-connecthealth = '1.36.0'
-aws-sdk-continuum = '1.12.0'
-aws-sdk-omics = '1.147.0'
-aws-sdk-route53resolver = '1.138.1'
-aws-sdk-securityhub = '1.148.0'
-aws-sdk-securityir = '1.83.0'
-aws-sdk-workspaces = '1.157.0'
+aws-sdk-account = '1.134.0'
+aws-sdk-bedrockagentcore = '1.96.0'
+aws-sdk-bedrockagentcorecontrol = '1.114.0'
+aws-sdk-connect = '1.237.0'
+aws-sdk-dsql = '1.90.0'
+aws-sdk-ec2 = '1.292.0'
+aws-sdk-kms = '1.138.0'
+aws-sdk-mpa = '1.56.0'

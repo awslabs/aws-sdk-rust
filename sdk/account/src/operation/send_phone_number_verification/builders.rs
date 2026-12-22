@@ -22,7 +22,7 @@ impl crate::operation::send_phone_number_verification::builders::SendPhoneNumber
 }
 /// Fluent builder constructing a request to `SendPhoneNumberVerification`.
 ///
-/// <p>Sends a one-time passcode to the phone number in the primary contact information of an Amazon Web Services account. Use <code>VerifyPhoneNumber</code> to submit the passcode and complete the verification.</p>
+/// <p>Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is currently associated with the specified Amazon Web Services account, to begin verifying that phone number. You do not supply a phone number in the request; the operation uses the number currently on file for the account. To use this operation, you must have the <code>account:SendPhoneNumberVerification</code> IAM permission. After the code is delivered, call <code>VerifyPhoneNumber</code> with that code to complete verification.</p>
 /// <p>For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update the primary contact for your Amazon Web Services account</a>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SendPhoneNumberVerificationFluentBuilder {

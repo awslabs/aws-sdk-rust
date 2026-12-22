@@ -16,7 +16,7 @@ pub struct GetClusterOutput {
     pub deletion_protection_enabled: bool,
     /// <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
     pub deletion_time: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
     /// <p>Map of tags.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -34,6 +34,12 @@ pub struct GetClusterOutput {
     pub status_reason: ::std::option::Option<crate::types::ClusterStatusReason>,
     /// <p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>
     pub metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
+    /// <p>The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.</p>
+    pub versions: ::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>>,
+    /// <p>When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.</p>
+    pub ephemeral: ::std::option::Option<crate::types::EphemeralDetails>,
+    /// <p>The early-access features that are in effect on the cluster.</p>
+    pub early_access: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     _request_id: Option<String>,
 }
 impl GetClusterOutput {
@@ -63,7 +69,7 @@ impl GetClusterOutput {
     pub fn deletion_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.deletion_time.as_ref()
     }
-    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn multi_region_properties(&self) -> ::std::option::Option<&crate::types::MultiRegionProperties> {
         self.multi_region_properties.as_ref()
     }
@@ -101,6 +107,22 @@ impl GetClusterOutput {
     pub fn metric_groups(&self) -> &[crate::types::MetricGroupResponse] {
         self.metric_groups.as_deref().unwrap_or_default()
     }
+    /// <p>The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.versions.is_none()`.
+    pub fn versions(&self) -> &[crate::types::VersionEntryResponse] {
+        self.versions.as_deref().unwrap_or_default()
+    }
+    /// <p>When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.</p>
+    pub fn ephemeral(&self) -> ::std::option::Option<&crate::types::EphemeralDetails> {
+        self.ephemeral.as_ref()
+    }
+    /// <p>The early-access features that are in effect on the cluster.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.early_access.is_none()`.
+    pub fn early_access(&self) -> &[::std::string::String] {
+        self.early_access.as_deref().unwrap_or_default()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetClusterOutput {
     fn request_id(&self) -> Option<&str> {
@@ -133,6 +155,9 @@ pub struct GetClusterOutputBuilder {
     pub(crate) creation_progress_percent: ::std::option::Option<i32>,
     pub(crate) status_reason: ::std::option::Option<crate::types::ClusterStatusReason>,
     pub(crate) metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
+    pub(crate) versions: ::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>>,
+    pub(crate) ephemeral: ::std::option::Option<crate::types::EphemeralDetails>,
+    pub(crate) early_access: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     _request_id: Option<String>,
 }
 impl GetClusterOutputBuilder {
@@ -225,17 +250,17 @@ impl GetClusterOutputBuilder {
     pub fn get_deletion_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.deletion_time
     }
-    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn multi_region_properties(mut self, input: crate::types::MultiRegionProperties) -> Self {
         self.multi_region_properties = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn set_multi_region_properties(mut self, input: ::std::option::Option<crate::types::MultiRegionProperties>) -> Self {
         self.multi_region_properties = input;
         self
     }
-    /// <p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>
+    /// <p>The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.</p>
     pub fn get_multi_region_properties(&self) -> &::std::option::Option<crate::types::MultiRegionProperties> {
         &self.multi_region_properties
     }
@@ -363,6 +388,60 @@ impl GetClusterOutputBuilder {
     pub fn get_metric_groups(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>> {
         &self.metric_groups
     }
+    /// Appends an item to `versions`.
+    ///
+    /// To override the contents of this collection use [`set_versions`](Self::set_versions).
+    ///
+    /// <p>The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.</p>
+    pub fn versions(mut self, input: crate::types::VersionEntryResponse) -> Self {
+        let mut v = self.versions.unwrap_or_default();
+        v.push(input);
+        self.versions = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.</p>
+    pub fn set_versions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>>) -> Self {
+        self.versions = input;
+        self
+    }
+    /// <p>The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.</p>
+    pub fn get_versions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>> {
+        &self.versions
+    }
+    /// <p>When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.</p>
+    pub fn ephemeral(mut self, input: crate::types::EphemeralDetails) -> Self {
+        self.ephemeral = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.</p>
+    pub fn set_ephemeral(mut self, input: ::std::option::Option<crate::types::EphemeralDetails>) -> Self {
+        self.ephemeral = input;
+        self
+    }
+    /// <p>When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.</p>
+    pub fn get_ephemeral(&self) -> &::std::option::Option<crate::types::EphemeralDetails> {
+        &self.ephemeral
+    }
+    /// Appends an item to `early_access`.
+    ///
+    /// To override the contents of this collection use [`set_early_access`](Self::set_early_access).
+    ///
+    /// <p>The early-access features that are in effect on the cluster.</p>
+    pub fn early_access(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.early_access.unwrap_or_default();
+        v.push(input.into());
+        self.early_access = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The early-access features that are in effect on the cluster.</p>
+    pub fn set_early_access(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.early_access = input;
+        self
+    }
+    /// <p>The early-access features that are in effect on the cluster.</p>
+    pub fn get_early_access(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.early_access
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -421,6 +500,9 @@ impl GetClusterOutputBuilder {
             creation_progress_percent: self.creation_progress_percent,
             status_reason: self.status_reason,
             metric_groups: self.metric_groups,
+            versions: self.versions,
+            ephemeral: self.ephemeral,
+            early_access: self.early_access,
             _request_id: self._request_id,
         })
     }

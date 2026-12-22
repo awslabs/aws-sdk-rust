@@ -21,6 +21,10 @@ impl super::Client {
     ///   - [`synchronization_type(Option<SynchronizationType>)`](crate::operation::get_registry_record::GetRegistryRecordOutput::synchronization_type): <p>The type of synchronization used for this record.</p>
     ///   - [`synchronization_configuration(Option<SynchronizationConfiguration>)`](crate::operation::get_registry_record::GetRegistryRecordOutput::synchronization_configuration): <p>The configuration for synchronizing registry record metadata from an external source.</p>
     /// - On failure, responds with [`SdkError<GetRegistryRecordError>`](crate::operation::get_registry_record::GetRegistryRecordError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn get_registry_record(&self) -> crate::operation::get_registry_record::builders::GetRegistryRecordFluentBuilder {
         crate::operation::get_registry_record::builders::GetRegistryRecordFluentBuilder::new(self.handle.clone())
     }

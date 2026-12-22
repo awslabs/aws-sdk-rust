@@ -22,7 +22,7 @@ impl crate::operation::search_queues::builders::SearchQueuesInputBuilder {
 }
 /// Fluent builder constructing a request to `SearchQueues`.
 ///
-/// <p>Searches queues in an Connect Customer instance, with optional filtering.</p>
+/// <p>Searches queues in a Connect Customer instance, with optional filtering.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchQueuesFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

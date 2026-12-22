@@ -23,6 +23,10 @@ impl crate::operation::update_registry_record_status::builders::UpdateRegistryRe
 /// Fluent builder constructing a request to `UpdateRegistryRecordStatus`.
 ///
 /// <p>Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateRegistryRecordStatusFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

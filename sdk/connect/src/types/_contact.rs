@@ -24,7 +24,7 @@ pub struct Contact {
     pub channel: ::std::option::Option<crate::types::Channel>,
     /// <p>If this contact was queued, this contains information about the queue.</p>
     pub queue_info: ::std::option::Option<crate::types::QueueInfo>,
-    /// <p>Information about the agent who accepted the contact.</p>
+    /// <p>This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.</p>
     pub agent_info: ::std::option::Option<crate::types::AgentInfo>,
     /// <p>The date and time this contact was initiated, in UTC time. For <code>INBOUND</code>, this is when the contact arrived. For <code>OUTBOUND</code>, this is when the agent began dialing. For <code>CALLBACK</code>, this is when the callback contact was created. For <code>TRANSFER</code> and <code>QUEUE_TRANSFER</code>, this is when the transfer was initiated. For <code>API</code>, this is when the request arrived. For <code>EXTERNAL_OUTBOUND</code>, this is when the agent started dialing the external participant. For <code>MONITOR</code>, this is when the supervisor started listening to a contact.</p>
     pub initiation_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -148,7 +148,7 @@ impl Contact {
     pub fn queue_info(&self) -> ::std::option::Option<&crate::types::QueueInfo> {
         self.queue_info.as_ref()
     }
-    /// <p>Information about the agent who accepted the contact.</p>
+    /// <p>This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.</p>
     pub fn agent_info(&self) -> ::std::option::Option<&crate::types::AgentInfo> {
         self.agent_info.as_ref()
     }
@@ -582,17 +582,17 @@ impl ContactBuilder {
     pub fn get_queue_info(&self) -> &::std::option::Option<crate::types::QueueInfo> {
         &self.queue_info
     }
-    /// <p>Information about the agent who accepted the contact.</p>
+    /// <p>This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.</p>
     pub fn agent_info(mut self, input: crate::types::AgentInfo) -> Self {
         self.agent_info = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Information about the agent who accepted the contact.</p>
+    /// <p>This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.</p>
     pub fn set_agent_info(mut self, input: ::std::option::Option<crate::types::AgentInfo>) -> Self {
         self.agent_info = input;
         self
     }
-    /// <p>Information about the agent who accepted the contact.</p>
+    /// <p>This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.</p>
     pub fn get_agent_info(&self) -> &::std::option::Option<crate::types::AgentInfo> {
         &self.agent_info
     }

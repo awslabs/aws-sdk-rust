@@ -29,6 +29,8 @@ pub(crate) mod shape_delete_inactive_approval_team_version_input_input;
 
 pub(crate) mod shape_delete_inactive_approval_team_version_output_output;
 
+pub(crate) mod shape_deletion_failure_detail;
+
 pub(crate) mod shape_filter;
 
 pub(crate) mod shape_get_approval_team_input_input;

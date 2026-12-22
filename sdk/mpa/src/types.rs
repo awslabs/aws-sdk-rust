@@ -49,6 +49,8 @@ pub use crate::types::_policy_reference::PolicyReference;
 
 pub use crate::types::_get_approval_team_response_approver::GetApprovalTeamResponseApprover;
 
+pub use crate::types::_deletion_failure_detail::DeletionFailureDetail;
+
 pub use crate::types::_update_action::UpdateAction;
 
 pub use crate::types::_identity_source_for_list::IdentitySourceForList;
@@ -100,6 +102,8 @@ mod _approval_team_status;
 mod _approval_team_status_code;
 
 mod _approver_last_activity;
+
+mod _deletion_failure_detail;
 
 mod _filter;
 

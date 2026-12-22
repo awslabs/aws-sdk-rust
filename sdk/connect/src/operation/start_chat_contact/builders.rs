@@ -291,21 +291,21 @@ impl StartChatContactFluentBuilder {
     pub fn get_persistent_chat(&self) -> &::std::option::Option<crate::types::PersistentChat> {
         self.inner.get_persistent_chat()
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub fn related_contact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.related_contact_id(input.into());
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub fn set_related_contact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_related_contact_id(input);
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p><note>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p><note>
     /// <p>You cannot provide data for both RelatedContactId and PersistentChat.</p>
     /// </note>
     pub fn get_related_contact_id(&self) -> &::std::option::Option<::std::string::String> {

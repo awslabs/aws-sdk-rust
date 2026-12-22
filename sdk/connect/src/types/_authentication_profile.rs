@@ -17,7 +17,7 @@ pub struct AuthenticationProfile {
     pub allowed_ips: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>A list of IP address range strings that are blocked from accessing the Connect Customer instance. For more information about how to configure IP addresses, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-ip-based-ac">Configure IP address based access control</a> in the <i>Connect Customer Administrator Guide</i>.</p>
     pub blocked_ips: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub is_default: bool,
     /// <p>The timestamp when the authentication profile was created.</p>
     pub created_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -67,7 +67,7 @@ impl AuthenticationProfile {
     pub fn blocked_ips(&self) -> &[::std::string::String] {
         self.blocked_ips.as_deref().unwrap_or_default()
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn is_default(&self) -> bool {
         self.is_default
     }
@@ -227,17 +227,17 @@ impl AuthenticationProfileBuilder {
     pub fn get_blocked_ips(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.blocked_ips
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn is_default(mut self, input: bool) -> Self {
         self.is_default = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn set_is_default(mut self, input: ::std::option::Option<bool>) -> Self {
         self.is_default = input;
         self
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn get_is_default(&self) -> &::std::option::Option<bool> {
         &self.is_default
     }

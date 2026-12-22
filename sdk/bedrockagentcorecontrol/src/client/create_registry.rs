@@ -12,6 +12,10 @@ impl super::Client {
     /// - On success, responds with [`CreateRegistryOutput`](crate::operation::create_registry::CreateRegistryOutput) with field(s):
     ///   - [`registry_arn(String)`](crate::operation::create_registry::CreateRegistryOutput::registry_arn): <p>The Amazon Resource Name (ARN) of the created registry.</p>
     /// - On failure, responds with [`SdkError<CreateRegistryError>`](crate::operation::create_registry::CreateRegistryError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn create_registry(&self) -> crate::operation::create_registry::builders::CreateRegistryFluentBuilder {
         crate::operation::create_registry::builders::CreateRegistryFluentBuilder::new(self.handle.clone())
     }

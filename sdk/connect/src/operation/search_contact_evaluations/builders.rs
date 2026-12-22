@@ -22,7 +22,7 @@ impl crate::operation::search_contact_evaluations::builders::SearchContactEvalua
 }
 /// Fluent builder constructing a request to `SearchContactEvaluations`.
 ///
-/// <p>Searches contact evaluations in an Connect Customer instance, with optional filtering.</p>
+/// <p>Searches contact evaluations in a Connect Customer instance, with optional filtering.</p>
 /// <p><b>Use cases</b></p>
 /// <p>Following are common uses cases for this API:</p>
 /// <ul>

@@ -4,14 +4,16 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetPrimaryEmailUpdateStatusInput {
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation returns the status of the most recent primary email update request for the calling account.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub account_id: ::std::option::Option<::std::string::String>,
 }
 impl GetPrimaryEmailUpdateStatusInput {
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation returns the status of the most recent primary email update request for the calling account.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub fn account_id(&self) -> ::std::option::Option<&str> {
@@ -33,7 +35,8 @@ pub struct GetPrimaryEmailUpdateStatusInputBuilder {
 }
 impl GetPrimaryEmailUpdateStatusInputBuilder {
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation returns the status of the most recent primary email update request for the calling account.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub fn account_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -41,7 +44,8 @@ impl GetPrimaryEmailUpdateStatusInputBuilder {
         self
     }
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation returns the status of the most recent primary email update request for the calling account.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub fn set_account_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
@@ -49,7 +53,8 @@ impl GetPrimaryEmailUpdateStatusInputBuilder {
         self
     }
     /// <p>Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account">organization's management account</a> or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features enabled</a>, and the organization must have <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">trusted access</a> enabled for the Account Management service, and optionally a <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated admin</a> account assigned.</p>
-    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p><note>
+    /// <p>This operation can only be called from the management account or the delegated administrator account of an organization for a member account.</p>
+    /// <p>The <code>AccountId</code> is optional. If you omit it, the operation returns the status of the most recent primary email update request for the calling account.</p><note>
     /// <p>The management account can't specify its own <code>AccountId</code>.</p>
     /// </note>
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {

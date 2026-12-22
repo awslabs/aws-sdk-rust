@@ -22,7 +22,7 @@ impl crate::operation::delete_integration_association::builders::DeleteIntegrati
 }
 /// Fluent builder constructing a request to `DeleteIntegrationAssociation`.
 ///
-/// <p>Deletes an Amazon Web Services resource association from an Connect Customer instance. The association must not have any use cases associated with it.</p>
+/// <p>Deletes an Amazon Web Services resource association from a Connect Customer instance. The association must not have any use cases associated with it.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteIntegrationAssociationFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

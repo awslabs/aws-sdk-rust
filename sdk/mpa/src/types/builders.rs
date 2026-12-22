@@ -21,6 +21,8 @@ pub use crate::types::_policy_reference::PolicyReferenceBuilder;
 
 pub use crate::types::_get_approval_team_response_approver::GetApprovalTeamResponseApproverBuilder;
 
+pub use crate::types::_deletion_failure_detail::DeletionFailureDetailBuilder;
+
 pub use crate::types::_identity_source_for_list::IdentitySourceForListBuilder;
 
 pub use crate::types::_iam_identity_center::IamIdentityCenterBuilder;

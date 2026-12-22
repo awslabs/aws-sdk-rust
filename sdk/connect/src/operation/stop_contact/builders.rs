@@ -35,7 +35,8 @@ impl crate::operation::stop_contact::builders::StopContactInputBuilder {
 /// <li>
 /// <p>MONITOR</p></li>
 /// </ul>
-/// <p>Chat and task contacts can be terminated in any state, regardless of initiation method.</p>
+/// <p>For voice contacts that use these initiation methods, <code>StopContact</code> returns <code>InvalidRequestException</code>. If the contact has already disconnected, <code>StopContact</code> may result in receiving its contact record more than once. For more information, see <i>Important things to know</i> in <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html">Data model for contact records</a>.</p>
+/// <p>You can end chat and task contacts in any state, regardless of initiation method.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct StopContactFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

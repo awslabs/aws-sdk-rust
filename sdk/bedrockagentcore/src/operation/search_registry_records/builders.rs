@@ -23,6 +23,10 @@ impl crate::operation::search_registry_records::builders::SearchRegistryRecordsI
 /// Fluent builder constructing a request to `SearchRegistryRecords`.
 ///
 /// <p>Searches for registry records using semantic, lexical, or hybrid queries. Returns metadata for matching records ordered by relevance within the specified registry.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchRegistryRecordsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

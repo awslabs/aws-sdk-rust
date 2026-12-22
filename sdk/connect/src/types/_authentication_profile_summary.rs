@@ -11,7 +11,7 @@ pub struct AuthenticationProfileSummary {
     pub arn: ::std::option::Option<::std::string::String>,
     /// <p>The name of the authentication profile summary.</p>
     pub name: ::std::option::Option<::std::string::String>,
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub is_default: bool,
     /// <p>The timestamp when the authentication profile summary was last modified.</p>
     pub last_modified_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -31,7 +31,7 @@ impl AuthenticationProfileSummary {
     pub fn name(&self) -> ::std::option::Option<&str> {
         self.name.as_deref()
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn is_default(&self) -> bool {
         self.is_default
     }
@@ -105,17 +105,17 @@ impl AuthenticationProfileSummaryBuilder {
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn is_default(mut self, input: bool) -> Self {
         self.is_default = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn set_is_default(mut self, input: ::std::option::Option<bool>) -> Self {
         self.is_default = input;
         self
     }
-    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>
+    /// <p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>
     pub fn get_is_default(&self) -> &::std::option::Option<bool> {
         &self.is_default
     }

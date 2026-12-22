@@ -17,6 +17,8 @@ pub struct ModifyIpamPolicyAllocationRulesInput {
     /// <li>
     /// <p>Application Load Balancers</p></li>
     /// <li>
+    /// <p>Network Load Balancers</p></li>
+    /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
     /// <p>NAT gateways in regional availability mode</p></li>
@@ -50,6 +52,8 @@ impl ModifyIpamPolicyAllocationRulesInput {
     /// <p>Elastic IP addresses</p></li>
     /// <li>
     /// <p>Application Load Balancers</p></li>
+    /// <li>
+    /// <p>Network Load Balancers</p></li>
     /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
@@ -140,6 +144,8 @@ impl ModifyIpamPolicyAllocationRulesInputBuilder {
     /// <li>
     /// <p>Application Load Balancers</p></li>
     /// <li>
+    /// <p>Network Load Balancers</p></li>
+    /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
     /// <p>NAT gateways in regional availability mode</p></li>
@@ -161,6 +167,8 @@ impl ModifyIpamPolicyAllocationRulesInputBuilder {
     /// <li>
     /// <p>Application Load Balancers</p></li>
     /// <li>
+    /// <p>Network Load Balancers</p></li>
+    /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>
     /// <p>NAT gateways in regional availability mode</p></li>
@@ -180,6 +188,8 @@ impl ModifyIpamPolicyAllocationRulesInputBuilder {
     /// <p>Elastic IP addresses</p></li>
     /// <li>
     /// <p>Application Load Balancers</p></li>
+    /// <li>
+    /// <p>Network Load Balancers</p></li>
     /// <li>
     /// <p>Amazon RDS</p></li>
     /// <li>

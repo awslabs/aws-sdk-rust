@@ -18,7 +18,7 @@ pub struct StartAssistantContactInput {
     pub client_token: ::std::option::Option<::std::string::String>,
     /// <p>The configuration that enables persistent chat. For more information about persistent chat and its use cases, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html">Enable persistent chat</a>.</p>
     pub persistent_chat: ::std::option::Option<crate::types::PersistentChat>,
-    /// <p>The identifier of an Connect Customer contact related to the new assistant contact.</p><note>
+    /// <p>The identifier of a Connect Customer contact related to the new assistant contact.</p><note>
     /// <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p>
     /// </note>
     pub related_contact_id: ::std::option::Option<::std::string::String>,
@@ -53,7 +53,7 @@ impl StartAssistantContactInput {
     pub fn persistent_chat(&self) -> ::std::option::Option<&crate::types::PersistentChat> {
         self.persistent_chat.as_ref()
     }
-    /// <p>The identifier of an Connect Customer contact related to the new assistant contact.</p><note>
+    /// <p>The identifier of a Connect Customer contact related to the new assistant contact.</p><note>
     /// <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p>
     /// </note>
     pub fn related_contact_id(&self) -> ::std::option::Option<&str> {
@@ -191,21 +191,21 @@ impl StartAssistantContactInputBuilder {
     pub fn get_persistent_chat(&self) -> &::std::option::Option<crate::types::PersistentChat> {
         &self.persistent_chat
     }
-    /// <p>The identifier of an Connect Customer contact related to the new assistant contact.</p><note>
+    /// <p>The identifier of a Connect Customer contact related to the new assistant contact.</p><note>
     /// <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p>
     /// </note>
     pub fn related_contact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.related_contact_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The identifier of an Connect Customer contact related to the new assistant contact.</p><note>
+    /// <p>The identifier of a Connect Customer contact related to the new assistant contact.</p><note>
     /// <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p>
     /// </note>
     pub fn set_related_contact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.related_contact_id = input;
         self
     }
-    /// <p>The identifier of an Connect Customer contact related to the new assistant contact.</p><note>
+    /// <p>The identifier of a Connect Customer contact related to the new assistant contact.</p><note>
     /// <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p>
     /// </note>
     pub fn get_related_contact_id(&self) -> &::std::option::Option<::std::string::String> {

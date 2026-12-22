@@ -23,6 +23,7 @@ impl crate::operation::put_contact_information::builders::PutContactInformationI
 /// Fluent builder constructing a request to `PutContactInformation`.
 ///
 /// <p>Updates the primary contact information of an Amazon Web Services account.</p>
+/// <p>Changing the phone number doesn't send a verification code. To verify the new phone number, call <code>SendPhoneNumberVerification</code>.</p>
 /// <p>For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update the primary contact for your Amazon Web Services account</a>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct PutContactInformationFluentBuilder {

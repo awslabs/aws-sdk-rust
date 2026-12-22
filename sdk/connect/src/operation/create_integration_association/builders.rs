@@ -22,7 +22,7 @@ impl crate::operation::create_integration_association::builders::CreateIntegrati
 }
 /// Fluent builder constructing a request to `CreateIntegrationAssociation`.
 ///
-/// <p>Creates an Amazon Web Services resource association with an Connect Customer instance.</p>
+/// <p>Creates an Amazon Web Services resource association with a Connect Customer instance.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateIntegrationAssociationFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

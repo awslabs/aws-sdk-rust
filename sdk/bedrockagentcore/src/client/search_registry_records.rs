@@ -10,6 +10,10 @@ impl super::Client {
     /// - On success, responds with [`SearchRegistryRecordsOutput`](crate::operation::search_registry_records::SearchRegistryRecordsOutput) with field(s):
     ///   - [`registry_records(Vec::<RegistryRecordSummary>)`](crate::operation::search_registry_records::SearchRegistryRecordsOutput::registry_records): <p>The list of registry records that match the search query, ordered by relevance.</p>
     /// - On failure, responds with [`SdkError<SearchRegistryRecordsError>`](crate::operation::search_registry_records::SearchRegistryRecordsError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn search_registry_records(&self) -> crate::operation::search_registry_records::builders::SearchRegistryRecordsFluentBuilder {
         crate::operation::search_registry_records::builders::SearchRegistryRecordsFluentBuilder::new(self.handle.clone())
     }

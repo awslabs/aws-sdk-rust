@@ -23,6 +23,10 @@ impl crate::operation::list_registry_records::builders::ListRegistryRecordsInput
 /// Fluent builder constructing a request to `ListRegistryRecords`.
 ///
 /// <p>Lists registry records within a registry. You can optionally filter results using the <code>name</code>, <code>status</code>, and <code>descriptorType</code> parameters. When multiple filters are specified, they are combined using AND logic.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListRegistryRecordsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

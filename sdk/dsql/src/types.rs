@@ -27,6 +27,8 @@ pub use crate::types::_recovery_details::RecoveryDetails;
 
 pub use crate::types::_cluster_source_details::ClusterSourceDetails;
 
+pub use crate::types::_ephemeral_details::EphemeralDetails;
+
 pub use crate::types::_cluster_status_reason::ClusterStatusReason;
 
 pub use crate::types::_status_reason::StatusReason;
@@ -39,9 +41,13 @@ pub use crate::types::_point_in_time_source::PointInTimeSource;
 
 pub use crate::types::_metric_group_request::MetricGroupRequest;
 
+pub use crate::types::_create_cluster_version_entry::CreateClusterVersionEntry;
+
 pub use crate::types::_point_in_time_source_details::PointInTimeSourceDetails;
 
 pub use crate::types::_metric_group_response::MetricGroupResponse;
+
+pub use crate::types::_version_entry_response::VersionEntryResponse;
 
 pub use crate::types::_cluster_status_reason_code::ClusterStatusReasonCode;
 
@@ -52,6 +58,10 @@ pub use crate::types::_stream_failure_error_code::StreamFailureErrorCode;
 pub use crate::types::_point_in_time_target::PointInTimeTarget;
 
 pub use crate::types::_metric_group::MetricGroup;
+
+pub use crate::types::_version_action::VersionAction;
+
+pub use crate::types::_version_status::VersionStatus;
 
 pub use crate::types::_timespec::Timespec;
 
@@ -67,11 +77,15 @@ mod _cluster_status_reason_code;
 
 mod _cluster_summary;
 
+mod _create_cluster_version_entry;
+
 mod _encryption_details;
 
 mod _encryption_status;
 
 mod _encryption_type;
+
+mod _ephemeral_details;
 
 mod _kinesis_target_definition;
 
@@ -110,6 +124,12 @@ mod _timespec;
 mod _validation_exception_field;
 
 mod _validation_exception_reason;
+
+mod _version_action;
+
+mod _version_entry_response;
+
+mod _version_status;
 
 /// Builders
 pub mod builders;

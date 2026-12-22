@@ -13,11 +13,23 @@ pub use crate::types::_contact_information::ContactInformation;
 
 pub use crate::types::_phone_number_verification_status::PhoneNumberVerificationStatus;
 
+pub use crate::types::_protected_actions_version::ProtectedActionsVersion;
+
+pub use crate::types::_configuration_request_details::ConfigurationRequestDetails;
+
 pub use crate::types::_primary_email_update_status::PrimaryEmailUpdateStatus;
+
+pub use crate::types::_primary_email_mpa_status::PrimaryEmailMpaStatus;
 
 pub use crate::types::_region_opt_status::RegionOptStatus;
 
 pub use crate::types::_validation_exception_field::ValidationExceptionField;
+
+pub use crate::types::_operation::Operation;
+
+pub use crate::types::_request_status::RequestStatus;
+
+pub use crate::types::_primary_email_mpa_session_status::PrimaryEmailMpaSessionStatus;
 
 pub use crate::types::_region::Region;
 
@@ -29,15 +41,27 @@ mod _alternate_contact_type;
 
 mod _aws_account_state;
 
+mod _configuration_request_details;
+
 mod _contact_information;
+
+mod _operation;
 
 mod _phone_number_verification_status;
 
+mod _primary_email_mpa_session_status;
+
+mod _primary_email_mpa_status;
+
 mod _primary_email_update_status;
+
+mod _protected_actions_version;
 
 mod _region;
 
 mod _region_opt_status;
+
+mod _request_status;
 
 mod _validation_exception_field;
 

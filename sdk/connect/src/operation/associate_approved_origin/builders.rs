@@ -23,7 +23,7 @@ impl crate::operation::associate_approved_origin::builders::AssociateApprovedOri
 /// Fluent builder constructing a request to `AssociateApprovedOrigin`.
 ///
 /// <p>This API is in preview release for Connect Customer and is subject to change.</p>
-/// <p>Associates an approved origin to an Connect Customer instance.</p>
+/// <p>Associates an approved origin to a Connect Customer instance.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct AssociateApprovedOriginFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

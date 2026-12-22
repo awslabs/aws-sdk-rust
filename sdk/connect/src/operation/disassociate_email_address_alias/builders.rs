@@ -22,7 +22,7 @@ impl crate::operation::disassociate_email_address_alias::builders::DisassociateE
 }
 /// Fluent builder constructing a request to `DisassociateEmailAddressAlias`.
 ///
-/// <p>Removes the alias association between two email addresses in an Connect Customer instance. After disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently and can receive emails directly.</p>
+/// <p>Removes the alias association between two email addresses in a Connect Customer instance. After disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently and can receive emails directly.</p>
 /// <p><b>Use cases</b></p>
 /// <p>Following are common uses cases for this API:</p>
 /// <ul>
@@ -57,7 +57,7 @@ impl crate::operation::disassociate_email_address_alias::builders::DisassociateE
 /// <p><b>Related operations</b></p>
 /// <ul>
 /// <li>
-/// <p><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>: Associates an email address alias with an existing email address in an Connect Customer instance.</p></li>
+/// <p><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>: Associates an email address alias with an existing email address in a Connect Customer instance.</p></li>
 /// <li>
 /// <p><a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>: View current alias configurations for an email address.</p></li>
 /// <li>

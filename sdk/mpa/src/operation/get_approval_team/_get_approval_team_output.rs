@@ -33,6 +33,8 @@ pub struct GetApprovalTeamOutput {
     pub last_update_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>A <code>PendingUpdate</code> object. Contains details for the pending updates for the team, if applicable.</p>
     pub pending_update: ::std::option::Option<crate::types::PendingUpdate>,
+    /// <p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>
+    pub deletion_failure_details: ::std::option::Option<::std::vec::Vec<crate::types::DeletionFailureDetail>>,
     _request_id: Option<String>,
 }
 impl GetApprovalTeamOutput {
@@ -100,6 +102,12 @@ impl GetApprovalTeamOutput {
     pub fn pending_update(&self) -> ::std::option::Option<&crate::types::PendingUpdate> {
         self.pending_update.as_ref()
     }
+    /// <p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.deletion_failure_details.is_none()`.
+    pub fn deletion_failure_details(&self) -> &[crate::types::DeletionFailureDetail] {
+        self.deletion_failure_details.as_deref().unwrap_or_default()
+    }
 }
 impl ::std::fmt::Debug for GetApprovalTeamOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -119,6 +127,7 @@ impl ::std::fmt::Debug for GetApprovalTeamOutput {
         formatter.field("policies", &self.policies);
         formatter.field("last_update_time", &self.last_update_time);
         formatter.field("pending_update", &self.pending_update);
+        formatter.field("deletion_failure_details", &self.deletion_failure_details);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -154,6 +163,7 @@ pub struct GetApprovalTeamOutputBuilder {
     pub(crate) policies: ::std::option::Option<::std::vec::Vec<crate::types::PolicyReference>>,
     pub(crate) last_update_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) pending_update: ::std::option::Option<crate::types::PendingUpdate>,
+    pub(crate) deletion_failure_details: ::std::option::Option<::std::vec::Vec<crate::types::DeletionFailureDetail>>,
     _request_id: Option<String>,
 }
 impl GetApprovalTeamOutputBuilder {
@@ -379,6 +389,26 @@ impl GetApprovalTeamOutputBuilder {
     pub fn get_pending_update(&self) -> &::std::option::Option<crate::types::PendingUpdate> {
         &self.pending_update
     }
+    /// Appends an item to `deletion_failure_details`.
+    ///
+    /// To override the contents of this collection use [`set_deletion_failure_details`](Self::set_deletion_failure_details).
+    ///
+    /// <p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>
+    pub fn deletion_failure_details(mut self, input: crate::types::DeletionFailureDetail) -> Self {
+        let mut v = self.deletion_failure_details.unwrap_or_default();
+        v.push(input);
+        self.deletion_failure_details = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>
+    pub fn set_deletion_failure_details(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::DeletionFailureDetail>>) -> Self {
+        self.deletion_failure_details = input;
+        self
+    }
+    /// <p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>
+    pub fn get_deletion_failure_details(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DeletionFailureDetail>> {
+        &self.deletion_failure_details
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -406,6 +436,7 @@ impl GetApprovalTeamOutputBuilder {
             policies: self.policies,
             last_update_time: self.last_update_time,
             pending_update: self.pending_update,
+            deletion_failure_details: self.deletion_failure_details,
             _request_id: self._request_id,
         }
     }
@@ -428,6 +459,7 @@ impl ::std::fmt::Debug for GetApprovalTeamOutputBuilder {
         formatter.field("policies", &self.policies);
         formatter.field("last_update_time", &self.last_update_time);
         formatter.field("pending_update", &self.pending_update);
+        formatter.field("deletion_failure_details", &self.deletion_failure_details);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

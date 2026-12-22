@@ -12,6 +12,10 @@ impl super::Client {
     ///   - [`status(RegistryRecordStatus)`](crate::operation::submit_registry_record_for_approval::SubmitRegistryRecordForApprovalOutput::status): <p>The resulting status of the registry record after submission.</p>
     ///   - [`updated_at(DateTime)`](crate::operation::submit_registry_record_for_approval::SubmitRegistryRecordForApprovalOutput::updated_at): <p>The timestamp when the record was last updated.</p>
     /// - On failure, responds with [`SdkError<SubmitRegistryRecordForApprovalError>`](crate::operation::submit_registry_record_for_approval::SubmitRegistryRecordForApprovalError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn submit_registry_record_for_approval(
         &self,
     ) -> crate::operation::submit_registry_record_for_approval::builders::SubmitRegistryRecordForApprovalFluentBuilder {

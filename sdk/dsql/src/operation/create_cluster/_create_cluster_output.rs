@@ -26,6 +26,12 @@ pub struct CreateClusterOutput {
     pub source: ::std::option::Option<crate::types::ClusterSourceDetails>,
     /// <p>The metric groups that you enabled for advanced monitoring on the created cluster.</p>
     pub metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
+    /// <p>The major versions of the created cluster, with the action and status of each.</p>
+    pub versions: ::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>>,
+    /// <p>When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral.</p>
+    pub ephemeral: ::std::option::Option<crate::types::EphemeralDetails>,
+    /// <p>The early-access features that you requested for the created cluster.</p>
+    pub early_access: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     _request_id: Option<String>,
 }
 impl CreateClusterOutput {
@@ -77,6 +83,22 @@ impl CreateClusterOutput {
     pub fn metric_groups(&self) -> &[crate::types::MetricGroupResponse] {
         self.metric_groups.as_deref().unwrap_or_default()
     }
+    /// <p>The major versions of the created cluster, with the action and status of each.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.versions.is_none()`.
+    pub fn versions(&self) -> &[crate::types::VersionEntryResponse] {
+        self.versions.as_deref().unwrap_or_default()
+    }
+    /// <p>When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral.</p>
+    pub fn ephemeral(&self) -> ::std::option::Option<&crate::types::EphemeralDetails> {
+        self.ephemeral.as_ref()
+    }
+    /// <p>The early-access features that you requested for the created cluster.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.early_access.is_none()`.
+    pub fn early_access(&self) -> &[::std::string::String] {
+        self.early_access.as_deref().unwrap_or_default()
+    }
 }
 impl ::aws_types::request_id::RequestId for CreateClusterOutput {
     fn request_id(&self) -> Option<&str> {
@@ -105,6 +127,9 @@ pub struct CreateClusterOutputBuilder {
     pub(crate) recovery_details: ::std::option::Option<crate::types::RecoveryDetails>,
     pub(crate) source: ::std::option::Option<crate::types::ClusterSourceDetails>,
     pub(crate) metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
+    pub(crate) versions: ::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>>,
+    pub(crate) ephemeral: ::std::option::Option<crate::types::EphemeralDetails>,
+    pub(crate) early_access: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     _request_id: Option<String>,
 }
 impl CreateClusterOutputBuilder {
@@ -273,6 +298,60 @@ impl CreateClusterOutputBuilder {
     pub fn get_metric_groups(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>> {
         &self.metric_groups
     }
+    /// Appends an item to `versions`.
+    ///
+    /// To override the contents of this collection use [`set_versions`](Self::set_versions).
+    ///
+    /// <p>The major versions of the created cluster, with the action and status of each.</p>
+    pub fn versions(mut self, input: crate::types::VersionEntryResponse) -> Self {
+        let mut v = self.versions.unwrap_or_default();
+        v.push(input);
+        self.versions = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The major versions of the created cluster, with the action and status of each.</p>
+    pub fn set_versions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>>) -> Self {
+        self.versions = input;
+        self
+    }
+    /// <p>The major versions of the created cluster, with the action and status of each.</p>
+    pub fn get_versions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::VersionEntryResponse>> {
+        &self.versions
+    }
+    /// <p>When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral.</p>
+    pub fn ephemeral(mut self, input: crate::types::EphemeralDetails) -> Self {
+        self.ephemeral = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral.</p>
+    pub fn set_ephemeral(mut self, input: ::std::option::Option<crate::types::EphemeralDetails>) -> Self {
+        self.ephemeral = input;
+        self
+    }
+    /// <p>When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral.</p>
+    pub fn get_ephemeral(&self) -> &::std::option::Option<crate::types::EphemeralDetails> {
+        &self.ephemeral
+    }
+    /// Appends an item to `early_access`.
+    ///
+    /// To override the contents of this collection use [`set_early_access`](Self::set_early_access).
+    ///
+    /// <p>The early-access features that you requested for the created cluster.</p>
+    pub fn early_access(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.early_access.unwrap_or_default();
+        v.push(input.into());
+        self.early_access = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The early-access features that you requested for the created cluster.</p>
+    pub fn set_early_access(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.early_access = input;
+        self
+    }
+    /// <p>The early-access features that you requested for the created cluster.</p>
+    pub fn get_early_access(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.early_access
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -329,6 +408,9 @@ impl CreateClusterOutputBuilder {
             recovery_details: self.recovery_details,
             source: self.source,
             metric_groups: self.metric_groups,
+            versions: self.versions,
+            ephemeral: self.ephemeral,
+            early_access: self.early_access,
             _request_id: self._request_id,
         })
     }

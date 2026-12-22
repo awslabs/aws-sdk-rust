@@ -18,7 +18,7 @@ pub struct StartWebRtcContactInput {
     pub allowed_capabilities: ::std::option::Option<crate::types::AllowedCapabilities>,
     /// <p>The details of the participant, including their display name.</p>
     pub participant_details: ::std::option::Option<crate::types::ParticipantDetails>,
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub related_contact_id: ::std::option::Option<::std::string::String>,
     /// <p>A formatted URL that is shown to an agent in the Contact Control Panel (CCP). Tasks can have the following reference types at the time of creation: <code>URL</code> | <code>NUMBER</code> | <code>STRING</code> | <code>DATE</code> | <code>EMAIL</code>. <code>ATTACHMENT</code> is not a supported reference type during task creation.</p>
     pub references: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::Reference>>,
@@ -55,7 +55,7 @@ impl StartWebRtcContactInput {
     pub fn participant_details(&self) -> ::std::option::Option<&crate::types::ParticipantDetails> {
         self.participant_details.as_ref()
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn related_contact_id(&self) -> ::std::option::Option<&str> {
         self.related_contact_id.as_deref()
     }
@@ -215,17 +215,17 @@ impl StartWebRtcContactInputBuilder {
     pub fn get_participant_details(&self) -> &::std::option::Option<crate::types::ParticipantDetails> {
         &self.participant_details
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn related_contact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.related_contact_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn set_related_contact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.related_contact_id = input;
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn get_related_contact_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.related_contact_id
     }

@@ -13,7 +13,6 @@ pub struct GetAccountInformationOutput {
     /// <p>The date and time the account was created.</p>
     pub account_created_date: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage account access, automate workflows, or trigger actions based on account state changes.</p>
-    /// <p>Valid values: <code>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</code></p>
     pub account_state: ::std::option::Option<crate::types::AccountState>,
     _request_id: Option<String>,
 }
@@ -34,7 +33,6 @@ impl GetAccountInformationOutput {
         self.account_created_date.as_ref()
     }
     /// <p>The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage account access, automate workflows, or trigger actions based on account state changes.</p>
-    /// <p>Valid values: <code>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</code></p>
     pub fn account_state(&self) -> ::std::option::Option<&crate::types::AccountState> {
         self.account_state.as_ref()
     }
@@ -125,19 +123,16 @@ impl GetAccountInformationOutputBuilder {
         &self.account_created_date
     }
     /// <p>The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage account access, automate workflows, or trigger actions based on account state changes.</p>
-    /// <p>Valid values: <code>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</code></p>
     pub fn account_state(mut self, input: crate::types::AccountState) -> Self {
         self.account_state = ::std::option::Option::Some(input);
         self
     }
     /// <p>The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage account access, automate workflows, or trigger actions based on account state changes.</p>
-    /// <p>Valid values: <code>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</code></p>
     pub fn set_account_state(mut self, input: ::std::option::Option<crate::types::AccountState>) -> Self {
         self.account_state = input;
         self
     }
     /// <p>The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage account access, automate workflows, or trigger actions based on account state changes.</p>
-    /// <p>Valid values: <code>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</code></p>
     pub fn get_account_state(&self) -> &::std::option::Option<crate::types::AccountState> {
         &self.account_state
     }

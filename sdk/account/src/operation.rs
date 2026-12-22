@@ -7,6 +7,9 @@ pub mod accept_primary_email_update;
 /// Types for the `DeleteAlternateContact` operation.
 pub mod delete_alternate_contact;
 
+/// Types for the `DeleteMpaConfiguration` operation.
+pub mod delete_mpa_configuration;
+
 /// Types for the `DisableRegion` operation.
 pub mod disable_region;
 
@@ -24,6 +27,9 @@ pub mod get_contact_information;
 
 /// Types for the `GetGovCloudAccountInformation` operation.
 pub mod get_gov_cloud_account_information;
+
+/// Types for the `GetMpaConfiguration` operation.
+pub mod get_mpa_configuration;
 
 /// Types for the `GetPrimaryEmail` operation.
 pub mod get_primary_email;
@@ -45,6 +51,9 @@ pub mod put_alternate_contact;
 
 /// Types for the `PutContactInformation` operation.
 pub mod put_contact_information;
+
+/// Types for the `PutMpaConfiguration` operation.
+pub mod put_mpa_configuration;
 
 /// Types for the `SendPhoneNumberVerification` operation.
 pub mod send_phone_number_verification;

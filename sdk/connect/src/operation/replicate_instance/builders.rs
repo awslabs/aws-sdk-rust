@@ -22,8 +22,8 @@ impl crate::operation::replicate_instance::builders::ReplicateInstanceInputBuild
 }
 /// Fluent builder constructing a request to `ReplicateInstance`.
 ///
-/// <p>Replicates an Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect Customer resources across Amazon Web Services Regions.</p>
-/// <p>For more information about replicating an Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>
+/// <p>Replicates a Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect Customer resources across Amazon Web Services Regions.</p>
+/// <p>For more information about replicating a Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ReplicateInstanceFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

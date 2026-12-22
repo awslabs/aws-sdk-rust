@@ -12,6 +12,10 @@ impl super::Client {
     ///   - [`registries(Vec::<RegistrySummary>)`](crate::operation::list_registries::ListRegistriesOutput::registries): <p>The list of registry summaries. For details about the fields in each summary, see the <code>RegistrySummary</code> data type.</p>
     ///   - [`next_token(Option<String>)`](crate::operation::list_registries::ListRegistriesOutput::next_token): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token when making another request in the <code>nextToken</code> field to return the next batch of results.</p>
     /// - On failure, responds with [`SdkError<ListRegistriesError>`](crate::operation::list_registries::ListRegistriesError)
+    #[deprecated(
+        note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+        since = "2026-10-30"
+    )]
     pub fn list_registries(&self) -> crate::operation::list_registries::builders::ListRegistriesFluentBuilder {
         crate::operation::list_registries::builders::ListRegistriesFluentBuilder::new(self.handle.clone())
     }

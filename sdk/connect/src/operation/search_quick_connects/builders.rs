@@ -22,7 +22,7 @@ impl crate::operation::search_quick_connects::builders::SearchQuickConnectsInput
 }
 /// Fluent builder constructing a request to `SearchQuickConnects`.
 ///
-/// <p>Searches quick connects in an Connect Customer instance, with optional filtering.</p>
+/// <p>Searches quick connects in a Connect Customer instance, with optional filtering.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchQuickConnectsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

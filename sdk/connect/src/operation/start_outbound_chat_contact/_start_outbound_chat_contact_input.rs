@@ -33,7 +33,7 @@ pub struct StartOutboundChatContactInput {
     pub initial_system_message: ::std::option::Option<crate::types::ChatMessage>,
     /// <p>Information about template message configuration.</p>
     pub initial_templated_system_message: ::std::option::Option<crate::types::TemplatedMessageConfig>,
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub related_contact_id: ::std::option::Option<::std::string::String>,
     /// <p>The supported chat message content types. Supported types are:</p>
     /// <ul>
@@ -112,7 +112,7 @@ impl StartOutboundChatContactInput {
     pub fn initial_templated_system_message(&self) -> ::std::option::Option<&crate::types::TemplatedMessageConfig> {
         self.initial_templated_system_message.as_ref()
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn related_contact_id(&self) -> ::std::option::Option<&str> {
         self.related_contact_id.as_deref()
     }
@@ -363,17 +363,17 @@ impl StartOutboundChatContactInputBuilder {
     pub fn get_initial_templated_system_message(&self) -> &::std::option::Option<crate::types::TemplatedMessageConfig> {
         &self.initial_templated_system_message
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn related_contact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.related_contact_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn set_related_contact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.related_contact_id = input;
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn get_related_contact_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.related_contact_id
     }

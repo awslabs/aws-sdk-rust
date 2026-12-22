@@ -22,7 +22,7 @@ impl crate::operation::search_user_hierarchy_groups::builders::SearchUserHierarc
 }
 /// Fluent builder constructing a request to `SearchUserHierarchyGroups`.
 ///
-/// <p>Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.</p><important>
+/// <p>Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.</p><important>
 /// <p>The UserHierarchyGroup with <code>"LevelId": "0"</code> is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.</p>
 /// </important>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]

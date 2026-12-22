@@ -62,6 +62,30 @@ pub(crate) fn batch_update_data_table_value_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn create_analytics_dashboard_output_output_correct_errors(
+    mut builder: crate::operation::create_analytics_dashboard::builders::CreateAnalyticsDashboardOutputBuilder,
+) -> crate::operation::create_analytics_dashboard::builders::CreateAnalyticsDashboardOutputBuilder {
+    if builder.dashboard_arn.is_none() {
+        builder.dashboard_arn = Some(Default::default())
+    }
+    if builder.dashboard_id.is_none() {
+        builder.dashboard_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn create_analytics_widget_output_output_correct_errors(
+    mut builder: crate::operation::create_analytics_widget::builders::CreateAnalyticsWidgetOutputBuilder,
+) -> crate::operation::create_analytics_widget::builders::CreateAnalyticsWidgetOutputBuilder {
+    if builder.widget_arn.is_none() {
+        builder.widget_arn = Some(Default::default())
+    }
+    if builder.widget_id.is_none() {
+        builder.widget_id = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn create_data_table_output_output_correct_errors(
     mut builder: crate::operation::create_data_table::builders::CreateDataTableOutputBuilder,
 ) -> crate::operation::create_data_table::builders::CreateDataTableOutputBuilder {
@@ -250,6 +274,30 @@ pub(crate) fn delete_vocabulary_output_output_correct_errors(
     }
     if builder.state.is_none() {
         builder.state = "no value was set".parse::<crate::types::VocabularyState>().ok()
+    }
+    builder
+}
+
+pub(crate) fn describe_analytics_dashboard_output_output_correct_errors(
+    mut builder: crate::operation::describe_analytics_dashboard::builders::DescribeAnalyticsDashboardOutputBuilder,
+) -> crate::operation::describe_analytics_dashboard::builders::DescribeAnalyticsDashboardOutputBuilder {
+    if builder.dashboard.is_none() {
+        builder.dashboard = {
+            let builder = crate::types::builders::AnalyticsDashboardDefinitionBuilder::default();
+            crate::serde_util::analytics_dashboard_definition_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn describe_analytics_widget_output_output_correct_errors(
+    mut builder: crate::operation::describe_analytics_widget::builders::DescribeAnalyticsWidgetOutputBuilder,
+) -> crate::operation::describe_analytics_widget::builders::DescribeAnalyticsWidgetOutputBuilder {
+    if builder.widget.is_none() {
+        builder.widget = {
+            let builder = crate::types::builders::AnalyticsWidgetDefinitionBuilder::default();
+            crate::serde_util::analytics_widget_definition_correct_errors(builder).build().ok()
+        }
     }
     builder
 }
@@ -443,6 +491,24 @@ pub(crate) fn get_task_template_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_analytics_dashboards_output_output_correct_errors(
+    mut builder: crate::operation::list_analytics_dashboards::builders::ListAnalyticsDashboardsOutputBuilder,
+) -> crate::operation::list_analytics_dashboards::builders::ListAnalyticsDashboardsOutputBuilder {
+    if builder.dashboard_summary_list.is_none() {
+        builder.dashboard_summary_list = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_analytics_widgets_output_output_correct_errors(
+    mut builder: crate::operation::list_analytics_widgets::builders::ListAnalyticsWidgetsOutputBuilder,
+) -> crate::operation::list_analytics_widgets::builders::ListAnalyticsWidgetsOutputBuilder {
+    if builder.widget_summary_list.is_none() {
+        builder.widget_summary_list = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_contact_evaluations_output_output_correct_errors(
     mut builder: crate::operation::list_contact_evaluations::builders::ListContactEvaluationsOutputBuilder,
 ) -> crate::operation::list_contact_evaluations::builders::ListContactEvaluationsOutputBuilder {
@@ -602,6 +668,24 @@ pub(crate) fn list_workspaces_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn search_analytics_dashboards_output_output_correct_errors(
+    mut builder: crate::operation::search_analytics_dashboards::builders::SearchAnalyticsDashboardsOutputBuilder,
+) -> crate::operation::search_analytics_dashboards::builders::SearchAnalyticsDashboardsOutputBuilder {
+    if builder.dashboards.is_none() {
+        builder.dashboards = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn search_analytics_widgets_output_output_correct_errors(
+    mut builder: crate::operation::search_analytics_widgets::builders::SearchAnalyticsWidgetsOutputBuilder,
+) -> crate::operation::search_analytics_widgets::builders::SearchAnalyticsWidgetsOutputBuilder {
+    if builder.widgets.is_none() {
+        builder.widgets = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn search_contacts_output_output_correct_errors(
     mut builder: crate::operation::search_contacts::builders::SearchContactsOutputBuilder,
 ) -> crate::operation::search_contacts::builders::SearchContactsOutputBuilder {
@@ -751,6 +835,65 @@ pub(crate) fn update_outbound_email_contact_message_output_output_correct_errors
 ) -> crate::operation::update_outbound_email_contact_message::builders::UpdateOutboundEmailContactMessageOutputBuilder {
     if builder.contact_id.is_none() {
         builder.contact_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn analytics_dashboard_definition_correct_errors(
+    mut builder: crate::types::builders::AnalyticsDashboardDefinitionBuilder,
+) -> crate::types::builders::AnalyticsDashboardDefinitionBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::AnalyticsDashboardStatus>().ok()
+    }
+    if builder.r#type.is_none() {
+        builder.r#type = "no value was set".parse::<crate::types::AnalyticsDashboardType>().ok()
+    }
+    if builder.data_segments.is_none() {
+        builder.data_segments = Some(Default::default())
+    }
+    if builder.widgets.is_none() {
+        builder.widgets = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn analytics_widget_definition_correct_errors(
+    mut builder: crate::types::builders::AnalyticsWidgetDefinitionBuilder,
+) -> crate::types::builders::AnalyticsWidgetDefinitionBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::AnalyticsWidgetStatus>().ok()
+    }
+    if builder.r#type.is_none() {
+        builder.r#type = "no value was set".parse::<crate::types::AnalyticsWidgetType>().ok()
+    }
+    if builder.presentation.is_none() {
+        builder.presentation = Some(Default::default())
+    }
+    if builder.metric_configuration.is_none() {
+        builder.metric_configuration = {
+            let builder = crate::types::builders::AnalyticsWidgetMetricConfigurationBuilder::default();
+            crate::serde_util::analytics_widget_metric_configuration_correct_errors(builder)
+                .build()
+                .ok()
+        }
     }
     builder
 }
@@ -1039,6 +1182,15 @@ pub(crate) fn workspace_correct_errors(mut builder: crate::types::builders::Work
     }
     if builder.last_modified_time.is_none() {
         builder.last_modified_time = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn analytics_widget_metric_configuration_correct_errors(
+    mut builder: crate::types::builders::AnalyticsWidgetMetricConfigurationBuilder,
+) -> crate::types::builders::AnalyticsWidgetMetricConfigurationBuilder {
+    if builder.metrics.is_none() {
+        builder.metrics = Some(Default::default())
     }
     builder
 }

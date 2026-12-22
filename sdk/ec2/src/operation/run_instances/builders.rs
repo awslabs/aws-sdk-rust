@@ -35,6 +35,8 @@ impl crate::operation::run_instances::builders::RunInstancesInputBuilder {
 /// <p>If you don't specify a security group ID, we use the default security group for the VPC. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html">Security groups</a>.</p></li>
 /// <li>
 /// <p>If any of the AMIs have a product code attached for which the user has not subscribed, the request fails.</p></li>
+/// <li>
+/// <p>You can no longer launch an instance from an Amazon S3-backed AMI. The request fails with the <code>UnsupportedOperation</code> error and the following message: <code>Amazon S3-backed AMI ami-id can no longer be used to launch instances. Use an Amazon EBS-backed AMI instead.</code> Amazon EC2 returns the same error when you specify <code>DryRun</code>. This restriction applies whether you specify the AMI directly on the request or through a launch template.</p></li>
 /// </ul>
 /// <p>You can create a <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html">launch template</a>, which is a resource that contains the parameters to launch an instance. When you launch an instance using <code>RunInstances</code>, you can specify the launch template instead of specifying the launch parameters.</p>
 /// <p>To ensure faster instance launches, break up large requests into smaller batches. For example, create five separate launch requests for 100 instances each instead of one launch request for 500 instances.</p>
@@ -148,16 +150,19 @@ impl RunInstancesFluentBuilder {
         self.inner.get_block_device_mappings()
     }
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub fn image_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.image_id(input.into());
         self
     }
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub fn set_image_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_image_id(input);
         self
     }
     /// <p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>
+    /// <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>
     pub fn get_image_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_image_id()
     }
@@ -507,6 +512,8 @@ impl RunInstancesFluentBuilder {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     pub fn tag_specifications(mut self, input: crate::types::TagSpecification) -> Self {
@@ -524,6 +531,8 @@ impl RunInstancesFluentBuilder {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     pub fn set_tag_specifications(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>>) -> Self {
@@ -541,6 +550,8 @@ impl RunInstancesFluentBuilder {
     /// <p>Spot Instance requests</p></li>
     /// <li>
     /// <p>Network interfaces</p></li>
+    /// <li>
+    /// <p>Secondary interfaces</p></li>
     /// </ul>
     /// <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {

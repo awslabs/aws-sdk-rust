@@ -22,7 +22,8 @@ impl crate::operation::verify_phone_number::builders::VerifyPhoneNumberInputBuil
 }
 /// Fluent builder constructing a request to `VerifyPhoneNumber`.
 ///
-/// <p>Verifies the phone number in the primary contact information of an Amazon Web Services account by submitting the one-time passcode that <code>SendPhoneNumberVerification</code> sent to that phone number.</p>
+/// <p>Completes verification of the primary contact phone number for the specified Amazon Web Services account by submitting the one-time passcode (OTP) that was delivered by <code>SendPhoneNumberVerification</code>. You do not supply a phone number in the request; the operation verifies the number that the code was sent to. To use this operation, you must have the <code>account:VerifyPhoneNumber</code> IAM permission.</p>
+/// <p>If the primary contact phone number changes after you call <code>SendPhoneNumberVerification</code>, this operation returns a <code>ConflictException</code>. Call <code>SendPhoneNumberVerification</code> again to send a code to the current phone number. If the code is incorrect or has expired, request a new code and try again.</p>
 /// <p>For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update the primary contact for your Amazon Web Services account</a>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct VerifyPhoneNumberFluentBuilder {
@@ -139,17 +140,17 @@ impl VerifyPhoneNumberFluentBuilder {
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_account_id()
     }
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     pub fn otp(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.otp(input.into());
         self
     }
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     pub fn set_otp(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_otp(input);
         self
     }
-    /// <p>The one-time passcode sent to the phone number in the primary contact information by the <code>SendPhoneNumberVerification</code> operation.</p>
+    /// <p>The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to <code>SendPhoneNumberVerification</code>. The code expires 5 minutes after it is sent. If you call <code>SendPhoneNumberVerification</code> again, codes that were sent earlier no longer work.</p>
     pub fn get_otp(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_otp()
     }

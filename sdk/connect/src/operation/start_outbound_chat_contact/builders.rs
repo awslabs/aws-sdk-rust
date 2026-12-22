@@ -305,17 +305,17 @@ impl StartOutboundChatContactFluentBuilder {
     pub fn get_initial_templated_system_message(&self) -> &::std::option::Option<crate::types::TemplatedMessageConfig> {
         self.inner.get_initial_templated_system_message()
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn related_contact_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.related_contact_id(input.into());
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn set_related_contact_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_related_contact_id(input);
         self
     }
-    /// <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+    /// <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
     pub fn get_related_contact_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_related_contact_id()
     }

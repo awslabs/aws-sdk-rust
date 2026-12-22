@@ -27,7 +27,7 @@ impl crate::operation::describe_view::builders::DescribeViewInputBuilder {
 /// <p><code>$SAVED</code> needs to be supplied if a view is unpublished.</p>
 /// <p>The view identifier can contain an optional qualifier, for example, <code><view-id>
 /// :$SAVED
-/// </view-id></code>, which is either an actual version number or an Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.</p>
+/// </view-id></code>, which is either an actual version number or a Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DescribeViewFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

@@ -173,6 +173,58 @@ static GETCLUSTEROUTPUT_MEMBER_METRIC_GROUPS: ::aws_smithy_schema::Schema<'stati
     14,
 )
 .with_list_member(&GETCLUSTEROUTPUT_MEMBER_METRIC_GROUPS_MEMBER);
+static GETCLUSTEROUTPUT_MEMBER_VERSIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql#VersionEntryResponseList$member",
+        "com.amazonaws.dsql",
+        "VersionEntryResponseList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static GETCLUSTEROUTPUT_MEMBER_VERSIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$versions",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "versions",
+    15,
+)
+.with_list_member(&GETCLUSTEROUTPUT_MEMBER_VERSIONS_MEMBER);
+static GETCLUSTEROUTPUT_MEMBER_EPHEMERAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$ephemeral",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ephemeral",
+    16,
+);
+static GETCLUSTEROUTPUT_MEMBER_EARLY_ACCESS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql#EarlyAccessFeatureList$member",
+        "com.amazonaws.dsql",
+        "EarlyAccessFeatureList",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static GETCLUSTEROUTPUT_MEMBER_EARLY_ACCESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$earlyAccess",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "earlyAccess",
+    17,
+)
+.with_list_member(&GETCLUSTEROUTPUT_MEMBER_EARLY_ACCESS_MEMBER);
 static GETCLUSTEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql.synthetic#GetClusterOutput",
@@ -196,6 +248,9 @@ static GETCLUSTEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &GETCLUSTEROUTPUT_MEMBER_CREATION_PROGRESS_PERCENT,
         &GETCLUSTEROUTPUT_MEMBER_STATUS_REASON,
         &GETCLUSTEROUTPUT_MEMBER_METRIC_GROUPS,
+        &GETCLUSTEROUTPUT_MEMBER_VERSIONS,
+        &GETCLUSTEROUTPUT_MEMBER_EPHEMERAL,
+        &GETCLUSTEROUTPUT_MEMBER_EARLY_ACCESS,
     ],
 )
 .with_original_name("GetClusterOutput");
@@ -275,6 +330,31 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_cl
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::MetricGroupResponse::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.versions {
+            ser.write_list(
+                &GETCLUSTEROUTPUT_MEMBER_VERSIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::VersionEntryResponse::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.ephemeral {
+            ser.write_struct(&GETCLUSTEROUTPUT_MEMBER_EPHEMERAL, val)?;
+        }
+        if let Some(ref val) = self.early_access {
+            ser.write_list(
+                &GETCLUSTEROUTPUT_MEMBER_EARLY_ACCESS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item)?;
                     }
                     Ok(())
                 },
@@ -387,6 +467,34 @@ impl crate::operation::get_cluster::builders::GetClusterOutputBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(15) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.versions = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::VersionEntryResponse::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(16) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.ephemeral = Some(crate::types::EphemeralDetails::deserialize(deser)?);
+                    }
+                }
+                Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.early_access = Some(deser.read_string_list(member)?);
                     }
                 }
                 _ => {}

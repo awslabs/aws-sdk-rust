@@ -22,7 +22,7 @@ impl crate::operation::search_contacts::builders::SearchContactsInputBuilder {
 }
 /// Fluent builder constructing a request to `SearchContacts`.
 ///
-/// <p>Searches contacts in an Connect Customer instance.</p>
+/// <p>Searches contacts in a Connect Customer instance.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SearchContactsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

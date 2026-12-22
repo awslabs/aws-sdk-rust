@@ -100,6 +100,12 @@ pub mod complete_attached_file_upload;
 /// Types for the `CreateAgentStatus` operation.
 pub mod create_agent_status;
 
+/// Types for the `CreateAnalyticsDashboard` operation.
+pub mod create_analytics_dashboard;
+
+/// Types for the `CreateAnalyticsWidget` operation.
+pub mod create_analytics_widget;
+
 /// Types for the `CreateAttachedFile` operation.
 pub mod create_attached_file;
 
@@ -229,6 +235,12 @@ pub mod deactivate_evaluation_form;
 /// Types for the `DeleteAllEntitySessions` operation.
 pub mod delete_all_entity_sessions;
 
+/// Types for the `DeleteAnalyticsDashboard` operation.
+pub mod delete_analytics_dashboard;
+
+/// Types for the `DeleteAnalyticsWidget` operation.
+pub mod delete_analytics_widget;
+
 /// Types for the `DeleteAttachedFile` operation.
 pub mod delete_attached_file;
 
@@ -354,6 +366,12 @@ pub mod delete_workspace_page;
 
 /// Types for the `DescribeAgentStatus` operation.
 pub mod describe_agent_status;
+
+/// Types for the `DescribeAnalyticsDashboard` operation.
+pub mod describe_analytics_dashboard;
+
+/// Types for the `DescribeAnalyticsWidget` operation.
+pub mod describe_analytics_widget;
 
 /// Types for the `DescribeAttachedFilesConfiguration` operation.
 pub mod describe_attached_files_configuration;
@@ -580,11 +598,17 @@ pub mod import_workspace_media;
 /// Types for the `ListAgentStatuses` operation.
 pub mod list_agent_statuses;
 
+/// Types for the `ListAnalyticsDashboards` operation.
+pub mod list_analytics_dashboards;
+
 /// Types for the `ListAnalyticsDataAssociations` operation.
 pub mod list_analytics_data_associations;
 
 /// Types for the `ListAnalyticsDataLakeDataSets` operation.
 pub mod list_analytics_data_lake_data_sets;
+
+/// Types for the `ListAnalyticsWidgets` operation.
+pub mod list_analytics_widgets;
 
 /// Types for the `ListApprovedOrigins` operation.
 pub mod list_approved_origins;
@@ -826,6 +850,12 @@ pub mod resume_contact_recording;
 /// Types for the `SearchAgentStatuses` operation.
 pub mod search_agent_statuses;
 
+/// Types for the `SearchAnalyticsDashboards` operation.
+pub mod search_analytics_dashboards;
+
+/// Types for the `SearchAnalyticsWidgets` operation.
+pub mod search_analytics_widgets;
+
 /// Types for the `SearchAvailablePhoneNumbers` operation.
 pub mod search_available_phone_numbers;
 
@@ -1005,6 +1035,18 @@ pub mod untag_resource;
 
 /// Types for the `UpdateAgentStatus` operation.
 pub mod update_agent_status;
+
+/// Types for the `UpdateAnalyticsDashboardContent` operation.
+pub mod update_analytics_dashboard_content;
+
+/// Types for the `UpdateAnalyticsDashboardMetadata` operation.
+pub mod update_analytics_dashboard_metadata;
+
+/// Types for the `UpdateAnalyticsWidgetContent` operation.
+pub mod update_analytics_widget_content;
+
+/// Types for the `UpdateAnalyticsWidgetMetadata` operation.
+pub mod update_analytics_widget_metadata;
 
 /// Types for the `UpdateAttachedFilesConfiguration` operation.
 pub mod update_attached_files_configuration;

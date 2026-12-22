@@ -243,6 +243,10 @@ mod complete_attached_file_upload;
 
 mod create_agent_status;
 
+mod create_analytics_dashboard;
+
+mod create_analytics_widget;
+
 mod create_attached_file;
 
 mod create_auth_code;
@@ -356,6 +360,10 @@ mod deactivate_evaluation_form;
 
 mod delete_all_entity_sessions;
 
+mod delete_analytics_dashboard;
+
+mod delete_analytics_widget;
+
 mod delete_attached_file;
 
 mod delete_contact_data;
@@ -439,6 +447,10 @@ mod delete_workspace_media;
 mod delete_workspace_page;
 
 mod describe_agent_status;
+
+mod describe_analytics_dashboard;
+
+mod describe_analytics_widget;
 
 mod describe_attached_files_configuration;
 
@@ -590,9 +602,13 @@ mod import_workspace_media;
 
 mod list_agent_statuses;
 
+mod list_analytics_dashboards;
+
 mod list_analytics_data_associations;
 
 mod list_analytics_data_lake_data_sets;
+
+mod list_analytics_widgets;
 
 mod list_approved_origins;
 
@@ -754,6 +770,10 @@ mod resume_contact_recording;
 
 mod search_agent_statuses;
 
+mod search_analytics_dashboards;
+
+mod search_analytics_widgets;
+
 mod search_available_phone_numbers;
 
 mod search_contact_evaluations;
@@ -873,6 +893,14 @@ mod untag_contact;
 mod untag_resource;
 
 mod update_agent_status;
+
+mod update_analytics_dashboard_content;
+
+mod update_analytics_dashboard_metadata;
+
+mod update_analytics_widget_content;
+
+mod update_analytics_widget_metadata;
 
 mod update_attached_files_configuration;
 

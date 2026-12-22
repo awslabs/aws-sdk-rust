@@ -170,6 +170,27 @@ static GETAPPROVALTEAMOUTPUT_MEMBER_PENDING_UPDATE: ::aws_smithy_schema::Schema<
     "PendingUpdate",
     14,
 );
+static GETAPPROVALTEAMOUTPUT_MEMBER_DELETION_FAILURE_DETAILS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mpa#DeletionFailureDetailsList$member",
+        "com.amazonaws.mpa",
+        "DeletionFailureDetailsList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static GETAPPROVALTEAMOUTPUT_MEMBER_DELETION_FAILURE_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mpa.synthetic#GetApprovalTeamOutput$DeletionFailureDetails",
+        "com.amazonaws.mpa.synthetic",
+        "GetApprovalTeamOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "DeletionFailureDetails",
+    15,
+)
+.with_list_member(&GETAPPROVALTEAMOUTPUT_MEMBER_DELETION_FAILURE_DETAILS_MEMBER);
 static GETAPPROVALTEAMOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mpa.synthetic#GetApprovalTeamOutput",
@@ -193,6 +214,7 @@ static GETAPPROVALTEAMOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &GETAPPROVALTEAMOUTPUT_MEMBER_POLICIES,
         &GETAPPROVALTEAMOUTPUT_MEMBER_LAST_UPDATE_TIME,
         &GETAPPROVALTEAMOUTPUT_MEMBER_PENDING_UPDATE,
+        &GETAPPROVALTEAMOUTPUT_MEMBER_DELETION_FAILURE_DETAILS,
     ],
 )
 .with_original_name("GetApprovalTeamResponse");
@@ -270,6 +292,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_ap
         }
         if let Some(ref val) = self.pending_update {
             ser.write_struct(&GETAPPROVALTEAMOUTPUT_MEMBER_PENDING_UPDATE, val)?;
+        }
+        if let Some(ref val) = self.deletion_failure_details {
+            ser.write_list(
+                &GETAPPROVALTEAMOUTPUT_MEMBER_DELETION_FAILURE_DETAILS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::DeletionFailureDetail::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -405,6 +438,20 @@ impl crate::operation::get_approval_team::builders::GetApprovalTeamOutputBuilder
                         deser.read_null()?;
                     } else {
                         self.pending_update = Some(crate::types::PendingUpdate::deserialize(deser)?);
+                    }
+                }
+                Some(15) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.deletion_failure_details = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::DeletionFailureDetail::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

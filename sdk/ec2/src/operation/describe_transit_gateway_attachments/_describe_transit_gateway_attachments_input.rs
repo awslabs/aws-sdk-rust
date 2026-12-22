@@ -12,6 +12,8 @@ pub struct DescribeTransitGatewayAttachmentsInput {
     /// <li>
     /// <p><code>association.transit-gateway-route-table-id</code> - The ID of the route table for the transit gateway.</p></li>
     /// <li>
+    /// <p><code>association.transit-gateway-policy-table-id</code> - The ID of the policy table for the transit gateway.</p></li>
+    /// <li>
     /// <p><code>resource-id</code> - The ID of the resource.</p></li>
     /// <li>
     /// <p><code>resource-owner-id</code> - The ID of the Amazon Web Services account that owns the resource.</p></li>
@@ -47,6 +49,8 @@ impl DescribeTransitGatewayAttachmentsInput {
     /// <p><code>association.state</code> - The state of the association (<code>associating</code> | <code>associated</code> | <code>disassociating</code>).</p></li>
     /// <li>
     /// <p><code>association.transit-gateway-route-table-id</code> - The ID of the route table for the transit gateway.</p></li>
+    /// <li>
+    /// <p><code>association.transit-gateway-policy-table-id</code> - The ID of the policy table for the transit gateway.</p></li>
     /// <li>
     /// <p><code>resource-id</code> - The ID of the resource.</p></li>
     /// <li>
@@ -129,6 +133,8 @@ impl DescribeTransitGatewayAttachmentsInputBuilder {
     /// <li>
     /// <p><code>association.transit-gateway-route-table-id</code> - The ID of the route table for the transit gateway.</p></li>
     /// <li>
+    /// <p><code>association.transit-gateway-policy-table-id</code> - The ID of the policy table for the transit gateway.</p></li>
+    /// <li>
     /// <p><code>resource-id</code> - The ID of the resource.</p></li>
     /// <li>
     /// <p><code>resource-owner-id</code> - The ID of the Amazon Web Services account that owns the resource.</p></li>
@@ -156,6 +162,8 @@ impl DescribeTransitGatewayAttachmentsInputBuilder {
     /// <li>
     /// <p><code>association.transit-gateway-route-table-id</code> - The ID of the route table for the transit gateway.</p></li>
     /// <li>
+    /// <p><code>association.transit-gateway-policy-table-id</code> - The ID of the policy table for the transit gateway.</p></li>
+    /// <li>
     /// <p><code>resource-id</code> - The ID of the resource.</p></li>
     /// <li>
     /// <p><code>resource-owner-id</code> - The ID of the Amazon Web Services account that owns the resource.</p></li>
@@ -180,6 +188,8 @@ impl DescribeTransitGatewayAttachmentsInputBuilder {
     /// <p><code>association.state</code> - The state of the association (<code>associating</code> | <code>associated</code> | <code>disassociating</code>).</p></li>
     /// <li>
     /// <p><code>association.transit-gateway-route-table-id</code> - The ID of the route table for the transit gateway.</p></li>
+    /// <li>
+    /// <p><code>association.transit-gateway-policy-table-id</code> - The ID of the policy table for the transit gateway.</p></li>
     /// <li>
     /// <p><code>resource-id</code> - The ID of the resource.</p></li>
     /// <li>

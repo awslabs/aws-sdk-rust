@@ -23,6 +23,10 @@ impl crate::operation::submit_registry_record_for_approval::builders::SubmitRegi
 /// Fluent builder constructing a request to `SubmitRegistryRecordForApproval`.
 ///
 /// <p>Submits a registry record for approval. This transitions the record from <code>DRAFT</code> status to <code>PENDING_APPROVAL</code> status. If the registry has auto-approval enabled, the record is automatically approved.</p>
+#[deprecated(
+    note = "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    since = "2026-10-30"
+)]
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct SubmitRegistryRecordForApprovalFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

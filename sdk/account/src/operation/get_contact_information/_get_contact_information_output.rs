@@ -5,17 +5,16 @@
 pub struct GetContactInformationOutput {
     /// <p>Contains the details of the primary contact information associated with an Amazon Web Services account.</p>
     pub contact_information: ::std::option::Option<crate::types::ContactInformation>,
-    /// <p>The verification status of the phone number in the primary contact information associated with an Amazon Web Services account. Valid values:</p>
+    /// <p>The verification status of the primary contact phone number that is currently associated with the account. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
+    /// <p><code>VERIFIED</code>: The phone number currently on file is verified.</p></li>
     /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
+    /// <p><code>UNVERIFIED</code>: The phone number currently on file isn't verified. If you change the phone number, the status describes the new number.</p></li>
     /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
+    /// <p><code>NOT_SUPPORTED</code>: Phone number verification isn't available for this account.</p></li>
     /// </ul>
+    /// <p>This operation doesn't return <code>PENDING</code>. After you call <code>SendPhoneNumberVerification</code>, the status remains <code>UNVERIFIED</code> until <code>VerifyPhoneNumber</code> succeeds. In partitions where phone number verification isn't offered, the response doesn't include this field.</p>
     pub verification_status: ::std::option::Option<crate::types::PhoneNumberVerificationStatus>,
     _request_id: Option<String>,
 }
@@ -24,17 +23,16 @@ impl GetContactInformationOutput {
     pub fn contact_information(&self) -> ::std::option::Option<&crate::types::ContactInformation> {
         self.contact_information.as_ref()
     }
-    /// <p>The verification status of the phone number in the primary contact information associated with an Amazon Web Services account. Valid values:</p>
+    /// <p>The verification status of the primary contact phone number that is currently associated with the account. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
+    /// <p><code>VERIFIED</code>: The phone number currently on file is verified.</p></li>
     /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
+    /// <p><code>UNVERIFIED</code>: The phone number currently on file isn't verified. If you change the phone number, the status describes the new number.</p></li>
     /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
+    /// <p><code>NOT_SUPPORTED</code>: Phone number verification isn't available for this account.</p></li>
     /// </ul>
+    /// <p>This operation doesn't return <code>PENDING</code>. After you call <code>SendPhoneNumberVerification</code>, the status remains <code>UNVERIFIED</code> until <code>VerifyPhoneNumber</code> succeeds. In partitions where phone number verification isn't offered, the response doesn't include this field.</p>
     pub fn verification_status(&self) -> ::std::option::Option<&crate::types::PhoneNumberVerificationStatus> {
         self.verification_status.as_ref()
     }
@@ -74,47 +72,44 @@ impl GetContactInformationOutputBuilder {
     pub fn get_contact_information(&self) -> &::std::option::Option<crate::types::ContactInformation> {
         &self.contact_information
     }
-    /// <p>The verification status of the phone number in the primary contact information associated with an Amazon Web Services account. Valid values:</p>
+    /// <p>The verification status of the primary contact phone number that is currently associated with the account. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
+    /// <p><code>VERIFIED</code>: The phone number currently on file is verified.</p></li>
     /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
+    /// <p><code>UNVERIFIED</code>: The phone number currently on file isn't verified. If you change the phone number, the status describes the new number.</p></li>
     /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
+    /// <p><code>NOT_SUPPORTED</code>: Phone number verification isn't available for this account.</p></li>
     /// </ul>
+    /// <p>This operation doesn't return <code>PENDING</code>. After you call <code>SendPhoneNumberVerification</code>, the status remains <code>UNVERIFIED</code> until <code>VerifyPhoneNumber</code> succeeds. In partitions where phone number verification isn't offered, the response doesn't include this field.</p>
     pub fn verification_status(mut self, input: crate::types::PhoneNumberVerificationStatus) -> Self {
         self.verification_status = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The verification status of the phone number in the primary contact information associated with an Amazon Web Services account. Valid values:</p>
+    /// <p>The verification status of the primary contact phone number that is currently associated with the account. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
+    /// <p><code>VERIFIED</code>: The phone number currently on file is verified.</p></li>
     /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
+    /// <p><code>UNVERIFIED</code>: The phone number currently on file isn't verified. If you change the phone number, the status describes the new number.</p></li>
     /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
+    /// <p><code>NOT_SUPPORTED</code>: Phone number verification isn't available for this account.</p></li>
     /// </ul>
+    /// <p>This operation doesn't return <code>PENDING</code>. After you call <code>SendPhoneNumberVerification</code>, the status remains <code>UNVERIFIED</code> until <code>VerifyPhoneNumber</code> succeeds. In partitions where phone number verification isn't offered, the response doesn't include this field.</p>
     pub fn set_verification_status(mut self, input: ::std::option::Option<crate::types::PhoneNumberVerificationStatus>) -> Self {
         self.verification_status = input;
         self
     }
-    /// <p>The verification status of the phone number in the primary contact information associated with an Amazon Web Services account. Valid values:</p>
+    /// <p>The verification status of the primary contact phone number that is currently associated with the account. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>PENDING</code> – A one-time passcode has been sent and is waiting to be submitted.</p></li>
+    /// <p><code>VERIFIED</code>: The phone number currently on file is verified.</p></li>
     /// <li>
-    /// <p><code>VERIFIED</code> – The phone number has been verified.</p></li>
+    /// <p><code>UNVERIFIED</code>: The phone number currently on file isn't verified. If you change the phone number, the status describes the new number.</p></li>
     /// <li>
-    /// <p><code>UNVERIFIED</code> – The phone number has not been verified.</p></li>
-    /// <li>
-    /// <p><code>NOT_SUPPORTED</code> – Phone number verification isn't available for this account.</p></li>
+    /// <p><code>NOT_SUPPORTED</code>: Phone number verification isn't available for this account.</p></li>
     /// </ul>
+    /// <p>This operation doesn't return <code>PENDING</code>. After you call <code>SendPhoneNumberVerification</code>, the status remains <code>UNVERIFIED</code> until <code>VerifyPhoneNumber</code> succeeds. In partitions where phone number verification isn't offered, the response doesn't include this field.</p>
     pub fn get_verification_status(&self) -> &::std::option::Option<crate::types::PhoneNumberVerificationStatus> {
         &self.verification_status
     }

@@ -19,6 +19,16 @@ static GETPRIMARYEMAILUPDATESTATUSOUTPUT_MEMBER_UPDATED_AT: ::aws_smithy_schema:
     "UpdatedAt",
     1,
 );
+static GETPRIMARYEMAILUPDATESTATUSOUTPUT_MEMBER_MPA_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.account.synthetic#GetPrimaryEmailUpdateStatusOutput$MpaStatus",
+        "com.amazonaws.account.synthetic",
+        "GetPrimaryEmailUpdateStatusOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "MpaStatus",
+    2,
+);
 static GETPRIMARYEMAILUPDATESTATUSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#GetPrimaryEmailUpdateStatusOutput",
@@ -29,6 +39,7 @@ static GETPRIMARYEMAILUPDATESTATUSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'st
     &[
         &GETPRIMARYEMAILUPDATESTATUSOUTPUT_MEMBER_STATUS,
         &GETPRIMARYEMAILUPDATESTATUSOUTPUT_MEMBER_UPDATED_AT,
+        &GETPRIMARYEMAILUPDATESTATUSOUTPUT_MEMBER_MPA_STATUS,
     ],
 )
 .with_original_name("GetPrimaryEmailUpdateStatusResponse");
@@ -52,6 +63,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_pr
         }
         if let Some(ref val) = self.updated_at {
             ser.write_timestamp(&GETPRIMARYEMAILUPDATESTATUSOUTPUT_MEMBER_UPDATED_AT, val)?;
+        }
+        if let Some(ref val) = self.mpa_status {
+            ser.write_struct(&GETPRIMARYEMAILUPDATESTATUSOUTPUT_MEMBER_MPA_STATUS, val)?;
         }
         Ok(())
     }
@@ -78,6 +92,13 @@ impl crate::operation::get_primary_email_update_status::builders::GetPrimaryEmai
                         deser.read_null()?;
                     } else {
                         self.updated_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.mpa_status = Some(crate::types::PrimaryEmailMpaStatus::deserialize(deser)?);
                     }
                 }
                 _ => {}

@@ -31,6 +31,17 @@ static ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_OTP: ::aws_smithy_schema::Schema<'st
     2,
 )
 .with_sensitive();
+static ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_REQUESTER_COMMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.account.synthetic#AcceptPrimaryEmailUpdateInput$RequesterComment",
+        "com.amazonaws.account.synthetic",
+        "AcceptPrimaryEmailUpdateInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RequesterComment",
+    3,
+)
+.with_sensitive();
 static ACCEPTPRIMARYEMAILUPDATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.account.synthetic#AcceptPrimaryEmailUpdateInput",
@@ -42,6 +53,7 @@ static ACCEPTPRIMARYEMAILUPDATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static
         &ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_ACCOUNT_ID,
         &ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_PRIMARY_EMAIL,
         &ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_OTP,
+        &ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_REQUESTER_COMMENT,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/acceptPrimaryEmailUpdate", None))
@@ -69,6 +81,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::accept
         }
         if let Some(ref val) = self.otp {
             ser.write_string(&ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_OTP, val)?;
+        }
+        if let Some(ref val) = self.requester_comment {
+            ser.write_string(&ACCEPTPRIMARYEMAILUPDATEINPUT_MEMBER_REQUESTER_COMMENT, val)?;
         }
         Ok(())
     }
@@ -108,6 +123,13 @@ impl crate::operation::accept_primary_email_update::builders::AcceptPrimaryEmail
                         self.otp = Some(deser.read_string(member)?);
                     }
                 }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.requester_comment = Some(deser.read_string(member)?);
+                    }
+                }
                 _ => {}
             }
             Ok(())
@@ -122,7 +144,6 @@ impl crate::operation::accept_primary_email_update::AcceptPrimaryEmailUpdateInpu
     ) -> ::std::result::Result<Self, ::aws_smithy_schema::serde::SerdeError> {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
-        builder.account_id = builder.account_id.or(Some(String::new()));
         builder.primary_email = builder.primary_email.or(Some(String::new()));
         builder.otp = builder.otp.or(Some(String::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))

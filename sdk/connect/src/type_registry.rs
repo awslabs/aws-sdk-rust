@@ -164,10 +164,52 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::AllowedExtension>(),
                 )
 .insert(
+                    crate::types::AnalyticsBooleanFilterCondition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsBooleanFilterCondition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsBooleanFilterCondition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsBooleanFilterCondition>(),
+                )
+.insert(
                     crate::types::AnalyticsConfiguration::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsConfiguration::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsConfiguration::deserialize(d)?))
                         },).with_serializable::<crate::types::AnalyticsConfiguration>(),
+                )
+.insert(
+                    crate::types::AnalyticsDashboardDefinition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDashboardDefinition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDashboardDefinition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsDashboardDefinition>(),
+                )
+.insert(
+                    crate::types::AnalyticsDashboardMetricConfiguration::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDashboardMetricConfiguration::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDashboardMetricConfiguration::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsDashboardMetricConfiguration>(),
+                )
+.insert(
+                    crate::types::AnalyticsDashboardSearchCriteria::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDashboardSearchCriteria::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDashboardSearchCriteria::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsDashboardSearchCriteria>(),
+                )
+.insert(
+                    crate::types::AnalyticsDashboardSearchFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDashboardSearchFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDashboardSearchFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsDashboardSearchFilter>(),
+                )
+.insert(
+                    crate::types::AnalyticsDashboardSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDashboardSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDashboardSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsDashboardSummary>(),
+                )
+.insert(
+                    crate::types::AnalyticsDashboardWidget::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDashboardWidget::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDashboardWidget::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsDashboardWidget>(),
                 )
 .insert(
                     crate::types::AnalyticsDataAssociationResult::SCHEMA.shape_id().clone(),
@@ -176,10 +218,136 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::AnalyticsDataAssociationResult>(),
                 )
 .insert(
+                    crate::types::AnalyticsDataSegment::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDataSegment::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDataSegment::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsDataSegment>(),
+                )
+.insert(
                     crate::types::AnalyticsDataSetsResult::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsDataSetsResult::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsDataSetsResult::deserialize(d)?))
                         },).with_serializable::<crate::types::AnalyticsDataSetsResult>(),
+                )
+.insert(
+                    crate::types::AnalyticsFilterOption::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsFilterOption::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsFilterOption::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsFilterOption>(),
+                )
+.insert(
+                    crate::types::AnalyticsFilterSearchCriteria::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsFilterSearchCriteria::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsFilterSearchCriteria::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsFilterSearchCriteria>(),
+                )
+.insert(
+                    crate::types::AnalyticsMetricConfigurationOverrides::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsMetricConfigurationOverrides::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsMetricConfigurationOverrides::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsMetricConfigurationOverrides>(),
+                )
+.insert(
+                    crate::types::AnalyticsMetricDefinition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsMetricDefinition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsMetricDefinition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsMetricDefinition>(),
+                )
+.insert(
+                    crate::types::AnalyticsMetricExpressionComponent::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsMetricExpressionComponent::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsMetricExpressionComponent::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsMetricExpressionComponent>(),
+                )
+.insert(
+                    crate::types::AnalyticsMetricFilterCondition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsMetricFilterCondition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsMetricFilterCondition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsMetricFilterCondition>(),
+                )
+.insert(
+                    crate::types::AnalyticsNumberFilterCondition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsNumberFilterCondition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsNumberFilterCondition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsNumberFilterCondition>(),
+                )
+.insert(
+                    crate::types::AnalyticsStringFilterCondition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsStringFilterCondition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsStringFilterCondition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsStringFilterCondition>(),
+                )
+.insert(
+                    crate::types::AnalyticsTagFilterCondition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsTagFilterCondition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsTagFilterCondition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsTagFilterCondition>(),
+                )
+.insert(
+                    crate::types::AnalyticsTagFilterValue::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsTagFilterValue::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsTagFilterValue::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsTagFilterValue>(),
+                )
+.insert(
+                    crate::types::AnalyticsTimeRangeSegment::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsTimeRangeSegment::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsTimeRangeSegment::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsTimeRangeSegment>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetDefinition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetDefinition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetDefinition::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetDefinition>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetGrouping::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetGrouping::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetGrouping::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetGrouping>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetMetric::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetMetric::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetMetric::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetMetric>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetMetricConfiguration::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetMetricConfiguration::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetMetricConfiguration::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetMetricConfiguration>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetMetricOverrides::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetMetricOverrides::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetMetricOverrides::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetMetricOverrides>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetSearchCriteria::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetSearchCriteria::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetSearchCriteria::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetSearchCriteria>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetSearchFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetSearchFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetSearchFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetSearchFilter>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetSortOrder::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetSortOrder::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetSortOrder::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetSortOrder>(),
+                )
+.insert(
+                    crate::types::AnalyticsWidgetSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AnalyticsWidgetSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AnalyticsWidgetSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::AnalyticsWidgetSummary>(),
                 )
 .insert(
                     crate::types::AnswerMachineDetectionConfig::SCHEMA.shape_id().clone(),
@@ -2142,6 +2310,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::MetricSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::MetricSummary::deserialize(d)?))
                         },).with_serializable::<crate::types::MetricSummary>(),
+                )
+.insert(
+                    crate::types::MetricThreshold::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::MetricThreshold::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::MetricThreshold::deserialize(d)?))
+                        },).with_serializable::<crate::types::MetricThreshold>(),
                 )
 .insert(
                     crate::types::MetricV2::SCHEMA.shape_id().clone(),
