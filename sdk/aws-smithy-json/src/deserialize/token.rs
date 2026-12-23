@@ -281,6 +281,77 @@ pub fn expect_timestamp_or_null(
     })
 }
 
+/// Expects a [Token::ValueNull] or [Token::ValueNumber] holding an epoch-seconds timestamp, and
+/// parses the number's text from `input`. Unlike [`expect_timestamp_or_null`], this doesn't go
+/// through `f64`, so a fraction such as `.123` is decoded exactly.
+pub fn expect_epoch_seconds_or_null<'a>(
+    token: Option<Result<Token<'a>, Error>>,
+    input: &'a [u8],
+) -> Result<Option<DateTime>, Error> {
+    let token = match token.transpose()? {
+        // Integers are already exact.
+        Some(Token::ValueNumber {
+            value: Number::NegInt(seconds),
+            ..
+        }) => return Ok(Some(DateTime::from_secs(seconds))),
+        Some(Token::ValueNumber {
+            value: Number::PosInt(seconds),
+            ..
+        }) if seconds <= i64::MAX as u64 => return Ok(Some(DateTime::from_secs(seconds as i64))),
+        token => token,
+    };
+    let Some(text) = expect_number_as_string_or_null(token.map(Ok), input)? else {
+        return Ok(None);
+    };
+    if let Some(date_time) = parse_epoch_seconds(text) {
+        return Ok(Some(date_time));
+    }
+    // Out of the range `DateTime` can hold exactly.
+    let value: f64 = text
+        .parse()
+        .map_err(|_| Error::custom("invalid epoch-seconds number"))?;
+    if value.is_infinite() {
+        return Err(Error::custom("infinity is not a valid epoch"));
+    }
+    Ok(Some(DateTime::from_secs_f64(value)))
+}
+
+/// Parses JSON number text, such as `1398796238.123` or `1.398796238123E9`, as epoch seconds
+/// without going through `f64`. Fraction digits past nanoseconds are truncated. Returns `None`
+/// if the value doesn't fit in a `DateTime`, so callers can fall back to the `f64` value.
+pub(crate) fn parse_epoch_seconds(text: &str) -> Option<DateTime> {
+    let (negative, text) = match text.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, text),
+    };
+    let (mantissa, exponent) = match text.split_once(['e', 'E']) {
+        Some((mantissa, exponent)) => (mantissa, exponent.parse::<i32>().ok()?),
+        None => (text, 0),
+    };
+    // Larger values don't fit in a `DateTime`, and smaller ones are zero at nanosecond precision.
+    if !(-30..=30).contains(&exponent) {
+        return None;
+    }
+    let (whole, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    // The number of mantissa digits that fall at or above nanosecond precision.
+    let kept = whole.len() as i32 + exponent + 9;
+    let mut nanos: i128 = 0;
+    let mut count = 0;
+    for digit in whole.bytes().chain(fraction.bytes()) {
+        if !digit.is_ascii_digit() {
+            return None;
+        }
+        if count < kept {
+            nanos = nanos.checked_mul(10)?.checked_add((digit - b'0') as i128)?;
+        }
+        count += 1;
+    }
+    if count < kept {
+        nanos = nanos.checked_mul(10i128.checked_pow((kept - count) as u32)?)?;
+    }
+    DateTime::from_nanos(if negative { -nanos } else { nanos }).ok()
+}
+
 /// Expects and parses a complete document value.
 pub fn expect_document<'a, I>(tokens: &mut Peekable<I>) -> Result<Document, Error>
 where
@@ -741,6 +812,51 @@ pub mod test {
     }
 
     #[test]
+    fn test_expect_epoch_seconds_or_null() {
+        for (input, expected) in [
+            (
+                &b"1398796238.123"[..],
+                Some(DateTime::from_millis(1_398_796_238_123)),
+            ),
+            (
+                b"1398796238.007",
+                Some(DateTime::from_millis(1_398_796_238_007)),
+            ),
+            (
+                b"-1398796238.123",
+                Some(DateTime::from_millis(-1_398_796_238_123)),
+            ),
+            (
+                b"1.398796238123E9",
+                Some(DateTime::from_millis(1_398_796_238_123)),
+            ),
+            (
+                b"1700000000.123456789",
+                Some(DateTime::from_secs_and_nanos(1_700_000_000, 123_456_789)),
+            ),
+            (b"1398796238", Some(DateTime::from_secs(1_398_796_238))),
+            (b"-1398796238", Some(DateTime::from_secs(-1_398_796_238))),
+            (
+                b"18446744073709551615",
+                Some(DateTime::from_secs_f64(u64::MAX as f64)),
+            ),
+            (b"null", None),
+        ] {
+            let mut tokens = json_token_iter(input);
+            assert_eq!(
+                expected,
+                expect_epoch_seconds_or_null(tokens.next(), input).unwrap(),
+                "{}",
+                String::from_utf8_lossy(input)
+            );
+        }
+        let input = b"1e400";
+        assert!(expect_epoch_seconds_or_null(json_token_iter(input).next(), input).is_err());
+        let input = br#""1398796238""#;
+        assert!(expect_epoch_seconds_or_null(json_token_iter(input).next(), input).is_err());
+    }
+
+    #[test]
     fn test_expect_timestamp_or_null() {
         assert_eq!(
             None,
@@ -1030,5 +1146,83 @@ pub mod test {
                 prop_assert_eq!(result, None);
             }
         }
+    }
+
+    #[test]
+    fn parse_epoch_seconds_exact_milliseconds() {
+        for secs in [
+            0i64,
+            1,
+            946_845_296,
+            1_398_796_238,
+            1_700_000_000,
+            4_102_444_800,
+            -1,
+            -1_700_000_000,
+        ] {
+            for ms in 0..1000 {
+                let expected = DateTime::from_millis(secs * 1000 + ms);
+                let text = expected.fmt(Format::EpochSeconds).unwrap();
+                assert_eq!(parse_epoch_seconds(&text), Some(expected), "{text}");
+                // Java's `Double.toString` writes values of 10^7 and above in exponent form.
+                let (mantissa, exponent) = to_exponent_form(&text);
+                let plus = if exponent >= 0 { "E+" } else { "E" };
+                for e in ["E", "e", plus] {
+                    let text = format!("{mantissa}{e}{exponent}");
+                    assert_eq!(parse_epoch_seconds(&text), Some(expected), "{text}");
+                }
+            }
+        }
+    }
+
+    // `1398796238.123` as `1.398796238123`, `9`.
+    fn to_exponent_form(text: &str) -> (String, i32) {
+        let (sign, text) = match text.strip_prefix('-') {
+            Some(rest) => ("-", rest),
+            None => ("", text),
+        };
+        let (whole, fraction) = text.split_once('.').unwrap_or((text, ""));
+        let digits = format!("{whole}{fraction}");
+        let first = digits.find(|c| c != '0').unwrap_or(0);
+        let exponent = whole.len() as i32 - 1 - first as i32;
+        let significant = &digits[first..];
+        let mantissa = match significant.len() {
+            0 => "0".to_string(),
+            1 => significant.to_string(),
+            _ => format!("{}.{}", &significant[..1], &significant[1..]),
+        };
+        (format!("{sign}{mantissa}"), exponent)
+    }
+
+    #[test]
+    fn parse_epoch_seconds_exponents() {
+        for (text, expected) in [
+            ("1.5e3", DateTime::from_secs_and_nanos(1500, 0)),
+            ("15e-1", DateTime::from_secs_and_nanos(1, 500_000_000)),
+            ("1E-9", DateTime::from_secs_and_nanos(0, 1)),
+            ("1E-10", DateTime::from_secs(0)),
+            ("-2.5E0", DateTime::from_secs_and_nanos(-3, 500_000_000)),
+            ("1.615218678973E9", DateTime::from_millis(1_615_218_678_973)),
+        ] {
+            assert_eq!(parse_epoch_seconds(text), Some(expected), "{text}");
+        }
+    }
+
+    #[test]
+    fn parse_epoch_seconds_truncates_sub_nanosecond_digits() {
+        assert_eq!(
+            parse_epoch_seconds("1398796238.1234567891"),
+            Some(DateTime::from_secs_and_nanos(1398796238, 123_456_789))
+        );
+        assert_eq!(
+            parse_epoch_seconds("1.3987962381234567891E9"),
+            Some(DateTime::from_secs_and_nanos(1398796238, 123_456_789))
+        );
+    }
+
+    #[test]
+    fn parse_epoch_seconds_out_of_range_is_none() {
+        assert_eq!(parse_epoch_seconds("1e300"), None);
+        assert_eq!(parse_epoch_seconds("99999999999999999999"), None);
     }
 }

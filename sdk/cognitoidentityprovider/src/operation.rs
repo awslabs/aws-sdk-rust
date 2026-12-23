@@ -97,8 +97,14 @@ pub mod admin_update_user_attributes;
 /// Types for the `AdminUserGlobalSignOut` operation.
 pub mod admin_user_global_sign_out;
 
+/// Types for the `AssociateManagedLoginBranding` operation.
+pub mod associate_managed_login_branding;
+
 /// Types for the `AssociateSoftwareToken` operation.
 pub mod associate_software_token;
+
+/// Types for the `AssociateTerms` operation.
+pub mod associate_terms;
 
 /// Types for the `CancelPointInTimeRecovery` operation.
 pub mod cancel_point_in_time_recovery;
@@ -232,6 +238,12 @@ pub mod describe_user_pool_client;
 /// Types for the `DescribeUserPoolDomain` operation.
 pub mod describe_user_pool_domain;
 
+/// Types for the `DisassociateManagedLoginBranding` operation.
+pub mod disassociate_managed_login_branding;
+
+/// Types for the `DisassociateTerms` operation.
+pub mod disassociate_terms;
+
 /// Types for the `ForgetDevice` operation.
 pub mod forget_device;
 
@@ -313,6 +325,12 @@ pub mod list_groups;
 /// Types for the `ListIdentityProviders` operation.
 pub mod list_identity_providers;
 
+/// Types for the `ListManagedLoginBrandingAssociations` operation.
+pub mod list_managed_login_branding_associations;
+
+/// Types for the `ListManagedLoginBrandings` operation.
+pub mod list_managed_login_brandings;
+
 /// Types for the `ListPointInTimeRecoveries` operation.
 pub mod list_point_in_time_recoveries;
 
@@ -324,6 +342,9 @@ pub mod list_tags_for_resource;
 
 /// Types for the `ListTerms` operation.
 pub mod list_terms;
+
+/// Types for the `ListTermsAssociations` operation.
+pub mod list_terms_associations;
 
 /// Types for the `ListUserImportJobs` operation.
 pub mod list_user_import_jobs;

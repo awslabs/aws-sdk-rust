@@ -49,6 +49,17 @@ pub struct TransformResources {
     /// <p>NVIDIA driver version: 535</p></li>
     /// </ul>
     /// </dd>
+    /// <dt>
+    /// al2-ami-sagemaker-batch-gpu-580
+    /// </dt>
+    /// <dd>
+    /// <ul>
+    /// <li>
+    /// <p>Accelerator: GPU</p></li>
+    /// <li>
+    /// <p>NVIDIA driver version: 580</p></li>
+    /// </ul>
+    /// </dd>
     /// </dl>
     pub transform_ami_version: ::std::option::Option<::std::string::String>,
 }
@@ -102,6 +113,17 @@ impl TransformResources {
     /// <p>Accelerator: GPU</p></li>
     /// <li>
     /// <p>NVIDIA driver version: 535</p></li>
+    /// </ul>
+    /// </dd>
+    /// <dt>
+    /// al2-ami-sagemaker-batch-gpu-580
+    /// </dt>
+    /// <dd>
+    /// <ul>
+    /// <li>
+    /// <p>Accelerator: GPU</p></li>
+    /// <li>
+    /// <p>NVIDIA driver version: 580</p></li>
     /// </ul>
     /// </dd>
     /// </dl>
@@ -239,6 +261,17 @@ impl TransformResourcesBuilder {
     /// <p>NVIDIA driver version: 535</p></li>
     /// </ul>
     /// </dd>
+    /// <dt>
+    /// al2-ami-sagemaker-batch-gpu-580
+    /// </dt>
+    /// <dd>
+    /// <ul>
+    /// <li>
+    /// <p>Accelerator: GPU</p></li>
+    /// <li>
+    /// <p>NVIDIA driver version: 580</p></li>
+    /// </ul>
+    /// </dd>
     /// </dl>
     pub fn transform_ami_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.transform_ami_version = ::std::option::Option::Some(input.into());
@@ -268,6 +301,17 @@ impl TransformResourcesBuilder {
     /// <p>NVIDIA driver version: 535</p></li>
     /// </ul>
     /// </dd>
+    /// <dt>
+    /// al2-ami-sagemaker-batch-gpu-580
+    /// </dt>
+    /// <dd>
+    /// <ul>
+    /// <li>
+    /// <p>Accelerator: GPU</p></li>
+    /// <li>
+    /// <p>NVIDIA driver version: 580</p></li>
+    /// </ul>
+    /// </dd>
     /// </dl>
     pub fn set_transform_ami_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.transform_ami_version = input;
@@ -295,6 +339,17 @@ impl TransformResourcesBuilder {
     /// <p>Accelerator: GPU</p></li>
     /// <li>
     /// <p>NVIDIA driver version: 535</p></li>
+    /// </ul>
+    /// </dd>
+    /// <dt>
+    /// al2-ami-sagemaker-batch-gpu-580
+    /// </dt>
+    /// <dd>
+    /// <ul>
+    /// <li>
+    /// <p>Accelerator: GPU</p></li>
+    /// <li>
+    /// <p>NVIDIA driver version: 580</p></li>
     /// </ul>
     /// </dd>
     /// </dl>

@@ -21,6 +21,8 @@ pub use crate::types::_challenge_name_type::ChallengeNameType;
 
 pub use crate::types::_authentication_result_type::AuthenticationResultType;
 
+pub use crate::types::_admin_reset_user_password_message_action_type::AdminResetUserPasswordMessageActionType;
+
 pub use crate::types::_revoke_associated_sessions_type::RevokeAssociatedSessionsType;
 
 pub use crate::types::_sms_mfa_settings_type::SmsMfaSettingsType;
@@ -34,6 +36,10 @@ pub use crate::types::_web_authn_mfa_settings_type::WebAuthnMfaSettingsType;
 pub use crate::types::_feedback_value_type::FeedbackValueType;
 
 pub use crate::types::_device_remembered_status_type::DeviceRememberedStatusType;
+
+pub use crate::types::_managed_login_branding_association_type::ManagedLoginBrandingAssociationType;
+
+pub use crate::types::_terms_association_type::TermsAssociationType;
 
 pub use crate::types::_restoration_type::RestorationType;
 
@@ -259,6 +265,8 @@ pub use crate::types::_client_metadata_url_type::ClientMetadataUrlType;
 
 pub use crate::types::_provider_description::ProviderDescription;
 
+pub use crate::types::_managed_login_brandings_description_type::ManagedLoginBrandingsDescriptionType;
+
 pub use crate::types::_restoration_description_type::RestorationDescriptionType;
 
 pub use crate::types::_terms_description_type::TermsDescriptionType;
@@ -364,6 +372,8 @@ mod _account_takeover_risk_configuration_type;
 mod _acr_level_config_type;
 
 mod _admin_create_user_config_type;
+
+mod _admin_reset_user_password_message_action_type;
 
 mod _advanced_security_additional_flows_type;
 
@@ -533,7 +543,11 @@ mod _log_delivery_configuration_type;
 
 mod _log_level;
 
+mod _managed_login_branding_association_type;
+
 mod _managed_login_branding_type;
+
+mod _managed_login_brandings_description_type;
 
 mod _message_action_type;
 
@@ -630,6 +644,8 @@ mod _software_token_mfa_settings_type;
 mod _status_type;
 
 mod _string_attribute_constraints_type;
+
+mod _terms_association_type;
 
 mod _terms_description_type;
 

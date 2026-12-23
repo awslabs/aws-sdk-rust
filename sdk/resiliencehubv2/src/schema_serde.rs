@@ -19,6 +19,8 @@ pub(crate) mod shape_assessment_summary;
 
 pub(crate) mod shape_associated_system;
 
+pub(crate) mod shape_attributed_resource;
+
 pub(crate) mod shape_availability_slo;
 
 pub(crate) mod shape_conflict_exception;

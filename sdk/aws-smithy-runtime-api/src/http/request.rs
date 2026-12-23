@@ -10,6 +10,7 @@ use crate::http::Headers;
 use crate::http::HttpError;
 use aws_smithy_types::body::SdkBody;
 use std::borrow::Cow;
+use std::fmt;
 
 /// Parts struct useful for structural decomposition that the [`Request`] type can be converted into.
 #[non_exhaustive]
@@ -22,7 +23,6 @@ pub struct RequestParts<B = SdkBody> {
     pub body: B,
 }
 
-#[derive(Debug)]
 /// An HTTP Request Type
 pub struct Request<B = SdkBody> {
     body: B,
@@ -32,11 +32,66 @@ pub struct Request<B = SdkBody> {
     headers: Headers,
 }
 
+/// Leaves the body out, and prints the URI with its query param values redacted.
+impl<B> fmt::Debug for Request<B> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Request")
+            .field("body", &format_args!("** omitted **"))
+            .field("uri", &self.uri)
+            .field("method", &self.method)
+            .field("extensions", &self.extensions)
+            .field("headers", &self.headers)
+            .finish()
+    }
+}
+
 /// A Request URI
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Uri {
     as_string: String,
     parsed: ParsedUri,
+}
+
+/// Prints the URI with the value of each query param replaced by its length. A value can be
+/// anything a caller or a service model puts in the query, so only the names are printed.
+impl fmt::Debug for Uri {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Uri")
+            .field("as_string", &redact_query_values(&self.as_string))
+            .finish_non_exhaustive()
+    }
+}
+
+/// Returns `uri` with the value of each query param replaced by its length. A param without a
+/// value, or with an empty one, is kept as it is, and so is the fragment.
+fn redact_query_values(uri: &str) -> Cow<'_, str> {
+    use std::fmt::Write as _;
+    let Some((before_query, rest)) = uri.split_once('?') else {
+        return Cow::Borrowed(uri);
+    };
+    let (query, fragment) = match rest.split_once('#') {
+        Some((query, fragment)) => (query, Some(fragment)),
+        None => (rest, None),
+    };
+    let mut redacted = String::with_capacity(uri.len());
+    redacted.push_str(before_query);
+    redacted.push('?');
+    for (i, pair) in query.split('&').enumerate() {
+        if i > 0 {
+            redacted.push('&');
+        }
+        match pair.split_once('=') {
+            Some((name, value)) if !value.is_empty() => {
+                let _ = write!(redacted, "{name}=** redacted (length={}) **", value.len());
+            }
+            _ => redacted.push_str(pair),
+        }
+    }
+    if let Some(fragment) = fragment {
+        redacted.push('#');
+        redacted.push_str(fragment);
+    }
+    Cow::Owned(redacted)
 }
 
 #[derive(Debug, Clone)]
@@ -517,6 +572,57 @@ mod test {
         assert_eq!("Token: hello", cloned.headers().get(AUTHORIZATION).unwrap(),);
         assert_eq!("456", cloned.headers().get(CONTENT_LENGTH).unwrap());
         assert_eq!("hello world!".as_bytes(), cloned.body().bytes().unwrap());
+    }
+
+    #[test]
+    fn debug_redacts_query_param_values() {
+        let mut request = super::Request::new(SdkBody::empty());
+        request
+            .set_uri("https://example.com/a/b?key=not-a-real-key&flag&empty=&list-type=2#frag")
+            .unwrap();
+        let output = format!("{request:?}");
+        assert!(!output.contains("not-a-real-key"), "{output}");
+        assert!(
+            output.contains(
+                "\"https://example.com/a/b?key=** redacted (length=14) **&flag&empty=\
+                &list-type=** redacted (length=1) **#frag\""
+            ),
+            "{output}"
+        );
+
+        request.set_uri("https://example.com/no-query").unwrap();
+        assert!(
+            format!("{request:?}").contains("\"https://example.com/no-query\""),
+            "the URI is printed as it is when it has no query"
+        );
+    }
+
+    #[test]
+    fn debug_omits_the_body() {
+        let request = super::Request::new(SdkBody::from("not-a-real-body"));
+        let output = format!("{request:?}");
+        assert!(!output.contains("not-a-real-body"), "{output}");
+        assert!(output.contains("body: ** omitted **"), "{output}");
+    }
+
+    #[test]
+    fn redact_query_values_edge_cases() {
+        for (uri, expected) in [
+            // A value can contain `=`
+            ("/p?a=x=y", "/p?a=** redacted (length=3) **"),
+            // Each occurrence of a repeated param is redacted
+            (
+                "/p?a=1&a=22",
+                "/p?a=** redacted (length=1) **&a=** redacted (length=2) **",
+            ),
+            ("/p?=v", "/p?=** redacted (length=1) **"),
+            ("/p?a=1&", "/p?a=** redacted (length=1) **&"),
+            ("/p?", "/p?"),
+            // The fragment isn't part of the query
+            ("/p?a=1#b=2", "/p?a=** redacted (length=1) **#b=2"),
+        ] {
+            assert_eq!(expected, super::redact_query_values(uri), "{uri}");
+        }
     }
 }
 

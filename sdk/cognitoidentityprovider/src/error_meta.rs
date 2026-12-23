@@ -1776,6 +1776,56 @@ impl From<crate::operation::admin_user_global_sign_out::AdminUserGlobalSignOutEr
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError> for Error {
+    fn from(err: crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError) -> Self {
+        match err {
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::InternalErrorException(inner) => {
+                Error::InternalErrorException(inner)
+            }
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::NotAuthorizedException(inner) => {
+                Error::NotAuthorizedException(inner)
+            }
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::OperationNotEnabledException(inner) => {
+                Error::OperationNotEnabledException(inner)
+            }
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::associate_managed_login_branding::AssociateManagedLoginBrandingError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_software_token::AssociateSoftwareTokenError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1818,6 +1868,36 @@ impl From<crate::operation::associate_software_token::AssociateSoftwareTokenErro
                 Error::SoftwareTokenMfaNotFoundException(inner)
             }
             crate::operation::associate_software_token::AssociateSoftwareTokenError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_terms::AssociateTermsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_terms::AssociateTermsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_terms::AssociateTermsError> for Error {
+    fn from(err: crate::operation::associate_terms::AssociateTermsError) -> Self {
+        match err {
+            crate::operation::associate_terms::AssociateTermsError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::associate_terms::AssociateTermsError::InternalErrorException(inner) => Error::InternalErrorException(inner),
+            crate::operation::associate_terms::AssociateTermsError::InvalidParameterException(inner) => Error::InvalidParameterException(inner),
+            crate::operation::associate_terms::AssociateTermsError::NotAuthorizedException(inner) => Error::NotAuthorizedException(inner),
+            crate::operation::associate_terms::AssociateTermsError::OperationNotEnabledException(inner) => Error::OperationNotEnabledException(inner),
+            crate::operation::associate_terms::AssociateTermsError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::associate_terms::AssociateTermsError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::associate_terms::AssociateTermsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3663,6 +3743,91 @@ impl From<crate::operation::describe_user_pool_domain::DescribeUserPoolDomainErr
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError> for Error {
+    fn from(err: crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError) -> Self {
+        match err {
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::InternalErrorException(inner) => {
+                Error::InternalErrorException(inner)
+            }
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::NotAuthorizedException(inner) => {
+                Error::NotAuthorizedException(inner)
+            }
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::OperationNotEnabledException(inner) => {
+                Error::OperationNotEnabledException(inner)
+            }
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::disassociate_managed_login_branding::DisassociateManagedLoginBrandingError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_terms::DisassociateTermsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_terms::DisassociateTermsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_terms::DisassociateTermsError> for Error {
+    fn from(err: crate::operation::disassociate_terms::DisassociateTermsError) -> Self {
+        match err {
+            crate::operation::disassociate_terms::DisassociateTermsError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::disassociate_terms::DisassociateTermsError::InternalErrorException(inner) => Error::InternalErrorException(inner),
+            crate::operation::disassociate_terms::DisassociateTermsError::InvalidParameterException(inner) => Error::InvalidParameterException(inner),
+            crate::operation::disassociate_terms::DisassociateTermsError::NotAuthorizedException(inner) => Error::NotAuthorizedException(inner),
+            crate::operation::disassociate_terms::DisassociateTermsError::OperationNotEnabledException(inner) => {
+                Error::OperationNotEnabledException(inner)
+            }
+            crate::operation::disassociate_terms::DisassociateTermsError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::disassociate_terms::DisassociateTermsError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::disassociate_terms::DisassociateTermsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::forget_device::ForgetDeviceError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -4703,6 +4868,100 @@ impl From<crate::operation::list_identity_providers::ListIdentityProvidersError>
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError> for Error {
+    fn from(err: crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError) -> Self {
+        match err {
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError::InternalErrorException(inner) => {
+                Error::InternalErrorException(inner)
+            }
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError::InvalidParameterException(
+                inner,
+            ) => Error::InvalidParameterException(inner),
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError::NotAuthorizedException(inner) => {
+                Error::NotAuthorizedException(inner)
+            }
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError::OperationNotEnabledException(
+                inner,
+            ) => Error::OperationNotEnabledException(inner),
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError::TooManyRequestsException(
+                inner,
+            ) => Error::TooManyRequestsException(inner),
+            crate::operation::list_managed_login_branding_associations::ListManagedLoginBrandingAssociationsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError> for Error {
+    fn from(err: crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError) -> Self {
+        match err {
+            crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError::InternalErrorException(inner) => {
+                Error::InternalErrorException(inner)
+            }
+            crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError::NotAuthorizedException(inner) => {
+                Error::NotAuthorizedException(inner)
+            }
+            crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError::OperationNotEnabledException(inner) => {
+                Error::OperationNotEnabledException(inner)
+            }
+            crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::list_managed_login_brandings::ListManagedLoginBrandingsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_point_in_time_recoveries::ListPointInTimeRecoveriesError, R>>
     for Error
 where
@@ -4842,6 +5101,47 @@ impl From<crate::operation::list_terms::ListTermsError> for Error {
             crate::operation::list_terms::ListTermsError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::list_terms::ListTermsError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
             crate::operation::list_terms::ListTermsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_terms_associations::ListTermsAssociationsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_terms_associations::ListTermsAssociationsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_terms_associations::ListTermsAssociationsError> for Error {
+    fn from(err: crate::operation::list_terms_associations::ListTermsAssociationsError) -> Self {
+        match err {
+            crate::operation::list_terms_associations::ListTermsAssociationsError::InternalErrorException(inner) => {
+                Error::InternalErrorException(inner)
+            }
+            crate::operation::list_terms_associations::ListTermsAssociationsError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::list_terms_associations::ListTermsAssociationsError::NotAuthorizedException(inner) => {
+                Error::NotAuthorizedException(inner)
+            }
+            crate::operation::list_terms_associations::ListTermsAssociationsError::OperationNotEnabledException(inner) => {
+                Error::OperationNotEnabledException(inner)
+            }
+            crate::operation::list_terms_associations::ListTermsAssociationsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_terms_associations::ListTermsAssociationsError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::list_terms_associations::ListTermsAssociationsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

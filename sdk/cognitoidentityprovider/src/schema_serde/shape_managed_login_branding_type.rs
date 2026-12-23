@@ -9,6 +9,16 @@ static MANAGEDLOGINBRANDINGTYPE_MEMBER_MANAGED_LOGIN_BRANDING_ID: ::aws_smithy_s
     "ManagedLoginBrandingId",
     0,
 );
+static MANAGEDLOGINBRANDINGTYPE_MEMBER_MANAGED_LOGIN_BRANDING_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingType$ManagedLoginBrandingName",
+        "com.amazonaws.cognitoidentityprovider",
+        "ManagedLoginBrandingType",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ManagedLoginBrandingName",
+    1,
+);
 static MANAGEDLOGINBRANDINGTYPE_MEMBER_USER_POOL_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingType$UserPoolId",
@@ -17,7 +27,7 @@ static MANAGEDLOGINBRANDINGTYPE_MEMBER_USER_POOL_ID: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UserPoolId",
-    1,
+    2,
 );
 static MANAGEDLOGINBRANDINGTYPE_MEMBER_USE_COGNITO_PROVIDED_VALUES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -27,7 +37,7 @@ static MANAGEDLOGINBRANDINGTYPE_MEMBER_USE_COGNITO_PROVIDED_VALUES: ::aws_smithy
     ),
     ::aws_smithy_schema::ShapeType::Boolean,
     "UseCognitoProvidedValues",
-    2,
+    3,
 );
 static MANAGEDLOGINBRANDINGTYPE_MEMBER_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -37,7 +47,7 @@ static MANAGEDLOGINBRANDINGTYPE_MEMBER_SETTINGS: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Document,
     "Settings",
-    3,
+    4,
 );
 static MANAGEDLOGINBRANDINGTYPE_MEMBER_ASSETS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static MANAGEDLOGINBRANDINGTYPE_MEMBER_ASSETS: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Assets",
-    4,
+    5,
 )
 .with_list_member(&MANAGEDLOGINBRANDINGTYPE_MEMBER_ASSETS_MEMBER);
 static MANAGEDLOGINBRANDINGTYPE_MEMBER_CREATION_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -68,7 +78,7 @@ static MANAGEDLOGINBRANDINGTYPE_MEMBER_CREATION_DATE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "CreationDate",
-    5,
+    6,
 );
 static MANAGEDLOGINBRANDINGTYPE_MEMBER_LAST_MODIFIED_DATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +88,7 @@ static MANAGEDLOGINBRANDINGTYPE_MEMBER_LAST_MODIFIED_DATE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastModifiedDate",
-    6,
+    7,
 );
 static MANAGEDLOGINBRANDINGTYPE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -89,6 +99,7 @@ static MANAGEDLOGINBRANDINGTYPE_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
     ::aws_smithy_schema::ShapeType::Structure,
     &[
         &MANAGEDLOGINBRANDINGTYPE_MEMBER_MANAGED_LOGIN_BRANDING_ID,
+        &MANAGEDLOGINBRANDINGTYPE_MEMBER_MANAGED_LOGIN_BRANDING_NAME,
         &MANAGEDLOGINBRANDINGTYPE_MEMBER_USER_POOL_ID,
         &MANAGEDLOGINBRANDINGTYPE_MEMBER_USE_COGNITO_PROVIDED_VALUES,
         &MANAGEDLOGINBRANDINGTYPE_MEMBER_SETTINGS,
@@ -113,6 +124,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ManagedLog
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.managed_login_branding_id {
             ser.write_string(&MANAGEDLOGINBRANDINGTYPE_MEMBER_MANAGED_LOGIN_BRANDING_ID, val)?;
+        }
+        if let Some(ref val) = self.managed_login_branding_name {
+            ser.write_string(&MANAGEDLOGINBRANDINGTYPE_MEMBER_MANAGED_LOGIN_BRANDING_NAME, val)?;
         }
         if let Some(ref val) = self.user_pool_id {
             ser.write_string(&MANAGEDLOGINBRANDINGTYPE_MEMBER_USER_POOL_ID, val)?;
@@ -171,20 +185,27 @@ impl crate::types::builders::ManagedLoginBrandingTypeBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.user_pool_id = Some(deser.read_string(member)?);
+                        self.managed_login_branding_name = Some(deser.read_string(member)?);
                     }
                 }
                 Some(2) => {
-                    self.use_cognito_provided_values = Some(deser.read_boolean(member)?);
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.user_pool_id = Some(deser.read_string(member)?);
+                    }
                 }
                 Some(3) => {
+                    self.use_cognito_provided_values = Some(deser.read_boolean(member)?);
+                }
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.settings_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
-                Some(4) => {
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -198,14 +219,14 @@ impl crate::types::builders::ManagedLoginBrandingTypeBuilder {
                         });
                     }
                 }
-                Some(5) => {
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.creation_date = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(6) => {
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

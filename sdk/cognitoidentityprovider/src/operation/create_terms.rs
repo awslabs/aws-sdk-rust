@@ -269,7 +269,6 @@ impl CreateTerms {
                 .expect("required fields set"),
         ));
 
-        cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::SensitiveOutput);
         cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::Metadata::new(
             "CreateTerms",
             "Cognito Identity Provider",
@@ -350,6 +349,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateTermsTe
         if requested.should_capture("UserPoolId") {
             if let ::std::option::Option::Some(value) = input.user_pool_id.as_deref() {
                 captured.insert("UserPoolId", value);
+            }
+        }
+        if requested.should_capture("ClientId") {
+            if let ::std::option::Option::Some(value) = input.client_id.as_deref() {
+                captured.insert("ClientId", value);
             }
         }
         if requested.should_capture("TermsName") {

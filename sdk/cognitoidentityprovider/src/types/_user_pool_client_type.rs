@@ -10,7 +10,16 @@ pub struct UserPoolClientType {
     pub client_name: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the app client.</p>
     pub client_id: ::std::option::Option<::std::string::String>,
-    /// <p>The app client secret.</p>
+    /// <p>The app client secret. Amazon Cognito returns this value only for the secret that it generated when you created the app client, and only until you delete that secret. Amazon Cognito doesn't return this value in the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You provided a custom <code>ClientSecret</code> when you created the app client.</p></li>
+    /// <li>
+    /// <p>You deleted the app client's original secret with <code>DeleteUserPoolClientSecret</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito returns <code>ClientSecretArn</code> instead.</p></li>
+    /// </ul>
+    /// <p>Amazon Cognito never returns a secret that you added with <code>AddUserPoolClientSecret</code> in this field. When an app client has two active secrets, this field contains the original secret.</p>
     pub client_secret: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services Secrets Manager</a> secret that stores this app client's secret, when Amazon Cognito manages the secret in Secrets Manager. Retrieve the secret from Secrets Manager by this ARN. The <code>SecretString</code> value is a JSON object with <code>userPoolId</code>, <code>userPoolClientId</code>, and <code>clientSecretValue</code> fields. Use <code>clientSecretValue</code> as the app client secret. Amazon Cognito returns this ARN instead of <code>ClientSecret</code> for app clients whose secret it manages in Secrets Manager.</p>
     pub client_secret_arn: ::std::option::Option<::std::string::String>,
@@ -39,7 +48,8 @@ pub struct UserPoolClientType {
     /// <p>When you don't specify the <code>ReadAttributes</code> for your app client, your app can read the values of <code>email_verified</code>, <code>phone_number_verified</code>, and the standard attributes of your user pool. When your user pool app client has read access to these default attributes, <code>ReadAttributes</code> doesn't return any information. Amazon Cognito only populates <code>ReadAttributes</code> in the API response if you have specified your own custom set of read attributes.</p>
     pub read_attributes: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p>
-    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the <code>WriteAttributes</code> of every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using attributes for access control</a>.</p>
     /// <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
     pub write_attributes: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html">authentication flows</a> that you want your user pool client to support. For each app client in your user pool, you can sign in your users with any combination of one or more flows, including with a user name and Secure Remote Password (SRP), a user name and password, or a custom authentication process that you define with Lambda functions.</p><note>
@@ -185,7 +195,16 @@ impl UserPoolClientType {
     pub fn client_id(&self) -> ::std::option::Option<&str> {
         self.client_id.as_deref()
     }
-    /// <p>The app client secret.</p>
+    /// <p>The app client secret. Amazon Cognito returns this value only for the secret that it generated when you created the app client, and only until you delete that secret. Amazon Cognito doesn't return this value in the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You provided a custom <code>ClientSecret</code> when you created the app client.</p></li>
+    /// <li>
+    /// <p>You deleted the app client's original secret with <code>DeleteUserPoolClientSecret</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito returns <code>ClientSecretArn</code> instead.</p></li>
+    /// </ul>
+    /// <p>Amazon Cognito never returns a secret that you added with <code>AddUserPoolClientSecret</code> in this field. When an app client has two active secrets, this field contains the original secret.</p>
     pub fn client_secret(&self) -> ::std::option::Option<&str> {
         self.client_secret.as_deref()
     }
@@ -234,7 +253,8 @@ impl UserPoolClientType {
         self.read_attributes.as_deref().unwrap_or_default()
     }
     /// <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p>
-    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the <code>WriteAttributes</code> of every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using attributes for access control</a>.</p>
     /// <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.write_attributes.is_none()`.
@@ -533,17 +553,44 @@ impl UserPoolClientTypeBuilder {
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_id
     }
-    /// <p>The app client secret.</p>
+    /// <p>The app client secret. Amazon Cognito returns this value only for the secret that it generated when you created the app client, and only until you delete that secret. Amazon Cognito doesn't return this value in the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You provided a custom <code>ClientSecret</code> when you created the app client.</p></li>
+    /// <li>
+    /// <p>You deleted the app client's original secret with <code>DeleteUserPoolClientSecret</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito returns <code>ClientSecretArn</code> instead.</p></li>
+    /// </ul>
+    /// <p>Amazon Cognito never returns a secret that you added with <code>AddUserPoolClientSecret</code> in this field. When an app client has two active secrets, this field contains the original secret.</p>
     pub fn client_secret(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_secret = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The app client secret.</p>
+    /// <p>The app client secret. Amazon Cognito returns this value only for the secret that it generated when you created the app client, and only until you delete that secret. Amazon Cognito doesn't return this value in the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You provided a custom <code>ClientSecret</code> when you created the app client.</p></li>
+    /// <li>
+    /// <p>You deleted the app client's original secret with <code>DeleteUserPoolClientSecret</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito returns <code>ClientSecretArn</code> instead.</p></li>
+    /// </ul>
+    /// <p>Amazon Cognito never returns a secret that you added with <code>AddUserPoolClientSecret</code> in this field. When an app client has two active secrets, this field contains the original secret.</p>
     pub fn set_client_secret(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_secret = input;
         self
     }
-    /// <p>The app client secret.</p>
+    /// <p>The app client secret. Amazon Cognito returns this value only for the secret that it generated when you created the app client, and only until you delete that secret. Amazon Cognito doesn't return this value in the following cases:</p>
+    /// <ul>
+    /// <li>
+    /// <p>You provided a custom <code>ClientSecret</code> when you created the app client.</p></li>
+    /// <li>
+    /// <p>You deleted the app client's original secret with <code>DeleteUserPoolClientSecret</code>.</p></li>
+    /// <li>
+    /// <p>Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito returns <code>ClientSecretArn</code> instead.</p></li>
+    /// </ul>
+    /// <p>Amazon Cognito never returns a secret that you added with <code>AddUserPoolClientSecret</code> in this field. When an app client has two active secrets, this field contains the original secret.</p>
     pub fn get_client_secret(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_secret
     }
@@ -700,7 +747,8 @@ impl UserPoolClientTypeBuilder {
     /// To override the contents of this collection use [`set_write_attributes`](Self::set_write_attributes).
     ///
     /// <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p>
-    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the <code>WriteAttributes</code> of every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using attributes for access control</a>.</p>
     /// <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
     pub fn write_attributes(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut v = self.write_attributes.unwrap_or_default();
@@ -709,14 +757,16 @@ impl UserPoolClientTypeBuilder {
         self
     }
     /// <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p>
-    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the <code>WriteAttributes</code> of every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using attributes for access control</a>.</p>
     /// <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
     pub fn set_write_attributes(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.write_attributes = input;
         self
     }
     /// <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p>
-    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p>
+    /// <p>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the <code>WriteAttributes</code> of every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using attributes for access control</a>.</p>
     /// <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
     pub fn get_write_attributes(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.write_attributes

@@ -121,33 +121,62 @@ impl std::error::Error for Error {}
 /// Used to store the upload throughput in the interceptor context.
 #[derive(Clone, Debug)]
 pub(crate) struct UploadThroughput {
-    logs: Arc<Mutex<ThroughputLogs>>,
+    logs: Arc<Mutex<UploadLogs>>,
+}
+
+/// Upload throughput logs, plus whether the request body is pending.
+#[derive(Debug)]
+struct UploadLogs {
+    logs: ThroughputLogs,
+    /// The request body's most recent recorded poll returned `Poll::Pending`.
+    ///
+    /// A pending body is polled again only once it wakes the client, so until then the client not
+    /// polling it is the body's own wait, not a stalled server.
+    body_pending: bool,
 }
 
 impl UploadThroughput {
     pub(crate) fn new(time_window: Duration, now: SystemTime) -> Self {
         Self {
-            logs: Arc::new(Mutex::new(ThroughputLogs::new(time_window, now))),
+            logs: Arc::new(Mutex::new(UploadLogs {
+                logs: ThroughputLogs::new(time_window, now),
+                body_pending: false,
+            })),
         }
     }
 
     pub(crate) fn resolution(&self) -> Duration {
-        self.logs.lock().unwrap().resolution()
+        self.logs.lock().unwrap().logs.resolution()
     }
 
     pub(crate) fn push_pending(&self, now: SystemTime) {
-        self.logs.lock().unwrap().push_pending(now);
+        let mut logs = self.logs.lock().unwrap();
+        logs.body_pending = true;
+        logs.logs.push_pending(now);
     }
+
     pub(crate) fn push_bytes_transferred(&self, now: SystemTime, bytes: u64) {
-        self.logs.lock().unwrap().push_bytes_transferred(now, bytes);
+        let mut logs = self.logs.lock().unwrap();
+        logs.body_pending = false;
+        logs.logs.push_bytes_transferred(now, bytes);
     }
 
     pub(crate) fn mark_complete(&self) -> bool {
-        self.logs.lock().unwrap().mark_complete()
+        self.logs.lock().unwrap().logs.mark_complete()
     }
 
+    /// Reports throughput over the time window ending at `now`.
+    ///
+    /// While the body is pending, a window that reads as not polled is reported as pending
+    /// instead. The client polled the body after any span in which it did not, and is now waiting
+    /// for the body, so the result holds however long the body waits and however often the check
+    /// runs.
     pub(crate) fn report(&self, now: SystemTime) -> ThroughputReport {
-        self.logs.lock().unwrap().report(now)
+        let mut logs = self.logs.lock().unwrap();
+        match logs.logs.report(now) {
+            ThroughputReport::NoPolling if logs.body_pending => ThroughputReport::Pending,
+            report => report,
+        }
     }
 }
 
@@ -199,12 +228,8 @@ impl UploadReport for ThroughputReport {
             }
             // If most of the datapoints are Poll::Pending, then the user has stalled.
             // In this case, we don't want to say minimum throughput was violated.
-            ThroughputReport::Pending => {
-                tracing::debug!(
-                    "the user has stalled; this will not become a minimum throughput violation"
-                );
-                return (false, ZERO_THROUGHPUT);
-            }
+            // `UploadThroughputCheckFuture` logs when a wait starts.
+            ThroughputReport::Pending => return (false, ZERO_THROUGHPUT),
             // If there has been no polling, then the server has stalled. Alternatively,
             // if we're transferring data, but it's too slow, then we also want to say
             // that the minimum throughput has been violated.
@@ -240,6 +265,9 @@ pin_project_lite::pin_project! {
         options: MinimumThroughputBodyOptions,
 
         failing_throughput: Option<Throughput>,
+        // Whether the last check reported the body as pending, so that a wait is logged once
+        // when it starts instead of on every check for as long as it lasts.
+        reported_pending: bool,
     }
 }
 
@@ -262,6 +290,7 @@ impl UploadThroughputCheckFuture {
             resolution,
             options,
             failing_throughput: None,
+            reported_pending: false,
         }
     }
 }
@@ -297,6 +326,13 @@ impl Future for UploadThroughputCheckFuture {
             if should_check {
                 let now = this.time_source.now();
                 let report = this.upload_throughput.report(now);
+                let pending = matches!(report, ThroughputReport::Pending);
+                if pending && !*this.reported_pending {
+                    tracing::debug!(
+                        "the user has stalled; this will not become a minimum throughput violation"
+                    );
+                }
+                *this.reported_pending = pending;
                 let (violated, current_throughput) =
                     report.minimum_throughput_violated(this.options.minimum_throughput());
                 below_minimum_throughput = violated;
@@ -405,5 +441,194 @@ impl Future for MaybeUploadThroughputCheckFuture {
             EnumProj::Direct { future } => future.poll(cx),
             EnumProj::Checked { future } => future.poll(cx),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::throughput::ThroughputReport;
+    use super::{ThroughputReadingBody, UploadThroughput};
+    use aws_smithy_async::time::{SharedTimeSource, StaticTimeSource};
+    use aws_smithy_runtime_api::box_error::BoxError;
+    use bytes::Bytes;
+    use http_body_1x::{Body, Frame};
+    use std::collections::VecDeque;
+    use std::pin::Pin;
+    use std::task::{Context, Poll};
+    use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+    const WINDOW: Duration = Duration::from_secs(1);
+
+    /// Reports every `step` resolution ticks for two windows, as the upload check does while it
+    /// waits on the response, and returns the last report.
+    fn report_two_windows(
+        throughput: &UploadThroughput,
+        start: SystemTime,
+        step: u32,
+    ) -> ThroughputReport {
+        let resolution = throughput.resolution();
+        let mut report = ThroughputReport::Incomplete;
+        for tick in (step..=20).step_by(step as usize) {
+            report = throughput.report(start + resolution * tick);
+        }
+        report
+    }
+
+    #[test]
+    fn body_whose_last_poll_was_pending_reports_pending() {
+        let throughput = UploadThroughput::new(WINDOW, UNIX_EPOCH);
+        throughput.push_bytes_transferred(UNIX_EPOCH, 10);
+        throughput.push_pending(UNIX_EPOCH);
+        assert_eq!(
+            ThroughputReport::Pending,
+            report_two_windows(&throughput, UNIX_EPOCH, 1)
+        );
+    }
+
+    #[test]
+    fn body_whose_last_poll_was_pending_reports_pending_when_checks_are_late() {
+        // Checks three resolution ticks apart leave bins with no check at all.
+        let throughput = UploadThroughput::new(WINDOW, UNIX_EPOCH);
+        throughput.push_bytes_transferred(UNIX_EPOCH, 10);
+        throughput.push_pending(UNIX_EPOCH);
+        assert_eq!(
+            ThroughputReport::Pending,
+            report_two_windows(&throughput, UNIX_EPOCH, 3)
+        );
+    }
+
+    #[test]
+    fn body_that_waits_right_after_the_client_stopped_polling_it_reports_pending() {
+        // The client takes data, does not poll the body for most of a window (the server is not
+        // reading), then polls it and the body has to wait on its producer.
+        let throughput = UploadThroughput::new(WINDOW, UNIX_EPOCH);
+        let resolution = throughput.resolution();
+        throughput.push_bytes_transferred(UNIX_EPOCH, 10);
+        throughput.push_pending(UNIX_EPOCH + resolution * 6);
+        for tick in 10..=20 {
+            assert_eq!(
+                ThroughputReport::Pending,
+                throughput.report(UNIX_EPOCH + resolution * tick),
+                "report at tick {tick}"
+            );
+        }
+    }
+
+    #[test]
+    fn body_that_returns_data_after_a_long_wait_reports_no_polling_once_the_client_stops() {
+        let throughput = UploadThroughput::new(WINDOW, UNIX_EPOCH);
+        let resolution = throughput.resolution();
+        throughput.push_bytes_transferred(UNIX_EPOCH, 10);
+        throughput.push_pending(UNIX_EPOCH + resolution * 6);
+        for tick in 10..50 {
+            assert_eq!(
+                ThroughputReport::Pending,
+                throughput.report(UNIX_EPOCH + resolution * tick),
+                "report at tick {tick}, while the body waits"
+            );
+        }
+        // The body returns data, and then the client stops polling it.
+        throughput.push_bytes_transferred(UNIX_EPOCH + resolution * 50, 10);
+        for tick in 60..=70 {
+            assert_eq!(
+                ThroughputReport::NoPolling,
+                throughput.report(UNIX_EPOCH + resolution * tick),
+                "report at tick {tick}, after the client stopped polling"
+            );
+        }
+    }
+
+    #[test]
+    fn body_whose_last_poll_returned_data_reports_no_polling() {
+        let throughput = UploadThroughput::new(WINDOW, UNIX_EPOCH);
+        throughput.push_pending(UNIX_EPOCH);
+        throughput.push_bytes_transferred(UNIX_EPOCH, 10);
+        assert_eq!(
+            ThroughputReport::NoPolling,
+            report_two_windows(&throughput, UNIX_EPOCH, 1)
+        );
+    }
+
+    /// A body that returns the given polls in order, then `Poll::Pending` forever.
+    struct Scripted(VecDeque<Poll<Frame<Bytes>>>);
+
+    impl Body for Scripted {
+        type Data = Bytes;
+        type Error = BoxError;
+
+        fn poll_frame(
+            mut self: Pin<&mut Self>,
+            _cx: &mut Context<'_>,
+        ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
+            match self.0.pop_front() {
+                Some(Poll::Ready(frame)) => Poll::Ready(Some(Ok(frame))),
+                Some(Poll::Pending) | None => Poll::Pending,
+            }
+        }
+    }
+
+    /// Wraps `body` for the upload check at a fixed time, and polls it as many times as it has
+    /// scripted polls.
+    fn poll_scripted(throughput: &UploadThroughput, body: Scripted) {
+        let polls = body.0.len();
+        let mut body = ThroughputReadingBody::new(
+            SharedTimeSource::new(StaticTimeSource::new(UNIX_EPOCH)),
+            throughput.clone(),
+            body,
+        );
+        let mut cx = Context::from_waker(std::task::Waker::noop());
+        for _ in 0..polls {
+            let _ = Pin::new(&mut body).poll_frame(&mut cx);
+        }
+    }
+
+    #[test]
+    fn body_that_yields_an_empty_frame_while_pending_reports_pending() {
+        // A client polls again at once after an empty data frame, and the body is still pending.
+        let throughput = UploadThroughput::new(WINDOW, UNIX_EPOCH);
+        poll_scripted(
+            &throughput,
+            Scripted(
+                [
+                    Poll::Pending,
+                    Poll::Ready(Frame::data(Bytes::new())),
+                    Poll::Pending,
+                ]
+                .into(),
+            ),
+        );
+        let resolution = throughput.resolution();
+        for tick in 1..=20 {
+            // The window fills at tick 9.
+            let expected = if tick < 9 {
+                ThroughputReport::Incomplete
+            } else {
+                ThroughputReport::Pending
+            };
+            assert_eq!(
+                expected,
+                throughput.report(UNIX_EPOCH + resolution * tick),
+                "report at tick {tick}"
+            );
+        }
+    }
+
+    #[test]
+    fn trailers_complete_the_body() {
+        let throughput = UploadThroughput::new(WINDOW, UNIX_EPOCH);
+        poll_scripted(
+            &throughput,
+            Scripted(
+                [
+                    Poll::Ready(Frame::data(Bytes::from_static(b"data"))),
+                    Poll::Ready(Frame::trailers(http_1x::HeaderMap::new())),
+                ]
+                .into(),
+            ),
+        );
+        assert_eq!(
+            ThroughputReport::Complete,
+            report_two_windows(&throughput, UNIX_EPOCH, 1)
+        );
     }
 }

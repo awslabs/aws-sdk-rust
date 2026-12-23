@@ -11,6 +11,8 @@
 #![cfg(all(feature = "wire-mock", feature = "rustls-aws-lc"))]
 
 mod common;
+#[path = "common/polled_body.rs"]
+mod polled_body;
 #[path = "common/runtime.rs"]
 mod runtime;
 
@@ -1699,5 +1701,231 @@ mod runtime_placement {
         drop(pool);
         second_runtime.shutdown();
         server.shutdown().await.expect("clean H2 server shutdown");
+    }
+}
+
+/// How the client polls a request body over HTTP/2.
+///
+/// The upload stall check in `aws-smithy-runtime` (`src/client/http/body/minimum_throughput.rs`)
+/// relies on these contracts, and `aws-smithy-runtime/tests/stalled_stream_upload.rs` models them
+/// in its fake connector: the client polls the body from its own task, not from the response
+/// future; with the connection otherwise idle, it polls a body that returned `Poll::Pending` again
+/// only after the body wakes it; it stops polling a ready body while the stream has no send
+/// capacity; and it stops polling only after a poll that returned data, so a body that returned
+/// `Poll::Pending` and woke is polled again even then. If a contract here changes, revisit that
+/// model and the check.
+mod request_body_polling {
+    use super::*;
+    use aws_smithy_runtime_api::client::http::HttpConnector;
+    use aws_smithy_types::body::SdkBody;
+    use polled_body::{
+        poll_response_until, poll_response_while_observing, upload_request,
+        wait_until_body_polling_stops, BodyPolls, PolledBody, OBSERVE,
+    };
+    use std::time::Duration;
+
+    /// Polling the response future does not poll a request body that returned `Poll::Pending`.
+    /// With the connection otherwise idle, the client polls the body again once the body wakes.
+    async fn polling_the_response_does_not_poll_a_pending_request_body(
+        backend: &dyn HttpsClientBackend,
+    ) {
+        let respond = ManualGate::new();
+        let script = H2ConnectionScript::new().route(
+            "/upload",
+            H2StreamScript::respond_after(H2Response::ok("done"), respond.waiter()),
+        );
+        let server = H2TestServer::builder()
+            .connections(H2ConnectionPlan::queue([script]))
+            .start()
+            .await
+            .expect("H2 server should start");
+        let client = h2_client(backend);
+        let connector = test_client::connector(&client);
+        let (body, polls, release) = PolledBody::held(b"first-", b"second");
+
+        let response = connector.call(upload_request(&server.url("/upload"), body));
+        let mut response = std::pin::pin!(response);
+        poll_response_until(
+            response.as_mut(),
+            test_client::WAIT,
+            "the body returned Pending",
+            || polls.last_poll_pending(),
+        )
+        .await;
+        let polls_while_pending = polls.count();
+
+        poll_response_while_observing(response.as_mut()).await;
+        assert_eq!(
+            polls.count(),
+            polls_while_pending,
+            "the client polled a pending request body that had not woken"
+        );
+
+        release.send(()).expect("the body is still held");
+        poll_response_until(
+            response.as_mut(),
+            test_client::WAIT,
+            "the client sent the rest of the body",
+            || polls.bytes() == b"first-second".len() as u64,
+        )
+        .await;
+        respond.release();
+        let (status, body) = test_client::collect_response(
+            tokio::time::timeout(test_client::WAIT, response)
+                .await
+                .expect("the request should finish once the server responds")
+                .expect("the request should succeed"),
+        )
+        .await;
+        assert_eq!((status, body.as_slice()), (200, b"done".as_slice()));
+
+        drop(connector);
+        drop(client);
+        server.shutdown().await.expect("clean H2 server shutdown");
+    }
+
+    #[tokio::test]
+    async fn test_polling_the_response_does_not_poll_a_pending_request_body_with_hyper_util_legacy_pool(
+    ) {
+        polling_the_response_does_not_poll_a_pending_request_body(&HyperUtilLegacyPool).await;
+    }
+
+    #[tokio::test]
+    async fn test_polling_the_response_does_not_poll_a_pending_request_body_with_partitioned_pool()
+    {
+        polling_the_response_does_not_poll_a_pending_request_body(&PartitionedConnectionPool).await;
+    }
+
+    const CHUNK: usize = 16 * 1024;
+    // Larger than the default stream and connection windows (64 KiB) plus the client's send
+    // buffer, so the body cannot finish until the server reads.
+    const CHUNKS: usize = 256;
+
+    /// Sends `body` (`CHUNKS` chunks of `CHUNK` bytes) to a server that responds at once but
+    /// grants no flow-control capacity until it reads, and runs `stopped` once the client has
+    /// stopped polling the body. Fails if the client polls it again while the stream has no send
+    /// capacity, or does not finish once the server reads.
+    async fn upload_until_the_windows_are_full(
+        backend: &dyn HttpsClientBackend,
+        body: SdkBody,
+        polls: &BodyPolls,
+        stopped: impl FnOnce(&BodyPolls),
+    ) {
+        let total = (CHUNK * CHUNKS) as u64;
+
+        let receive = ManualGate::new();
+        let script = H2ConnectionScript::new().route(
+            "/upload",
+            H2StreamScript::respond_before_receiving_request_body(
+                H2Response::ok(""),
+                receive.waiter(),
+            ),
+        );
+        let server = H2TestServer::builder()
+            .connections(H2ConnectionPlan::queue([script]))
+            .start()
+            .await
+            .expect("H2 server should start");
+        let client = h2_client(backend);
+        let connector = test_client::connector(&client);
+        // The server responds before it reads the body, and the client keeps sending the body.
+        let response = tokio::time::timeout(
+            test_client::WAIT,
+            connector.call(upload_request(&server.url("/upload"), body)),
+        )
+        .await
+        .expect("the server responds before reading the body")
+        .expect("the request should succeed");
+        assert_eq!(response.status().as_u16(), 200);
+
+        // Wait until the client stops polling: the flow-control windows are full. The response
+        // has already arrived, so there is nothing else to poll meanwhile.
+        let nothing = std::pin::pin!(std::future::pending::<()>());
+        let sent = wait_until_body_polling_stops(nothing, polls, test_client::WAIT).await;
+        assert!(
+            sent >= 64 * 1024,
+            "the client stopped polling ({sent} bytes) before the 64 KiB window filled"
+        );
+        assert!(
+            sent < total,
+            "the client read the whole body ({sent} bytes) while the server granted no capacity"
+        );
+        let polls_without_capacity = polls.count();
+        tokio::time::sleep(OBSERVE).await;
+        assert_eq!(
+            polls.count(),
+            polls_without_capacity,
+            "the client polled the body while the stream had no send capacity"
+        );
+        stopped(polls);
+
+        receive.release();
+        let deadline = tokio::time::Instant::now() + test_client::WAIT;
+        while polls.bytes() < total {
+            assert!(
+                tokio::time::Instant::now() < deadline,
+                "the client did not resume polling once the server read the body"
+            );
+            tokio::time::sleep(Duration::from_millis(10)).await;
+        }
+
+        drop(response);
+        drop(connector);
+        drop(client);
+        server.shutdown().await.expect("clean H2 server shutdown");
+    }
+
+    /// The client does not poll a request body that has data ready while the stream has no send
+    /// capacity. Polling resumes once the server reads and releases capacity.
+    async fn ready_request_body_is_not_polled_without_send_capacity(
+        backend: &dyn HttpsClientBackend,
+    ) {
+        let (body, polls) = PolledBody::ready(Bytes::from(vec![b'x'; CHUNK]), CHUNKS);
+        upload_until_the_windows_are_full(backend, body, &polls, |_| {}).await;
+    }
+
+    #[tokio::test]
+    async fn test_ready_request_body_is_not_polled_without_send_capacity_with_hyper_util_legacy_pool(
+    ) {
+        ready_request_body_is_not_polled_without_send_capacity(&HyperUtilLegacyPool).await;
+    }
+
+    #[tokio::test]
+    async fn test_ready_request_body_is_not_polled_without_send_capacity_with_partitioned_pool() {
+        ready_request_body_is_not_polled_without_send_capacity(&PartitionedConnectionPool).await;
+    }
+
+    /// While the stream has no send capacity, the client stops polling the request body only
+    /// after a poll that returned data: a body that returned `Poll::Pending` and then woke is
+    /// polled again. The upload stall check relies on this, because it does not report a stall
+    /// while the body's last poll returned `Pending`.
+    async fn polling_stops_only_after_the_request_body_returns_data(
+        backend: &dyn HttpsClientBackend,
+    ) {
+        let (body, polls) = PolledBody::yielding(Bytes::from(vec![b'x'; CHUNK]), CHUNKS);
+        upload_until_the_windows_are_full(backend, body, &polls, |polls| {
+            assert!(
+                !polls.last_poll_pending(),
+                "the client stopped polling a body that returned Pending and woke"
+            );
+            // One Pending poll before each chunk, so the contract does exercise woken polls.
+            assert_eq!(
+                polls.count() as u64,
+                2 * polls.bytes() / CHUNK as u64,
+                "the body did not return Pending before each chunk"
+            );
+        })
+        .await;
+    }
+
+    #[tokio::test]
+    async fn test_polling_stops_only_after_the_request_body_returns_data_with_hyper_util_legacy_pool(
+    ) {
+        polling_stops_only_after_the_request_body_returns_data(&HyperUtilLegacyPool).await;
+    }
+
+    #[tokio::test]
+    async fn test_polling_stops_only_after_the_request_body_returns_data_with_partitioned_pool() {
+        polling_stops_only_after_the_request_body_returns_data(&PartitionedConnectionPool).await;
     }
 }

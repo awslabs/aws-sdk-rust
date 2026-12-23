@@ -8,6 +8,8 @@ pub struct QueryDataPoint {
     pub timestamp: ::aws_smithy_types::DateTime,
     /// <p>The number of queries at this data point.</p>
     pub query_count: i64,
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to in the data point's period. For an hourly data point, the count is exact. For a daily data point, a count above 25 can be a lower bound.</p>
+    pub attributed_resource_count: ::std::option::Option<i32>,
 }
 impl QueryDataPoint {
     /// <p>The timestamp of the data point.</p>
@@ -17,6 +19,10 @@ impl QueryDataPoint {
     /// <p>The number of queries at this data point.</p>
     pub fn query_count(&self) -> i64 {
         self.query_count
+    }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to in the data point's period. For an hourly data point, the count is exact. For a daily data point, a count above 25 can be a lower bound.</p>
+    pub fn attributed_resource_count(&self) -> ::std::option::Option<i32> {
+        self.attributed_resource_count
     }
 }
 impl QueryDataPoint {
@@ -32,6 +38,7 @@ impl QueryDataPoint {
 pub struct QueryDataPointBuilder {
     pub(crate) timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) query_count: ::std::option::Option<i64>,
+    pub(crate) attributed_resource_count: ::std::option::Option<i32>,
 }
 impl QueryDataPointBuilder {
     /// <p>The timestamp of the data point.</p>
@@ -64,6 +71,20 @@ impl QueryDataPointBuilder {
     pub fn get_query_count(&self) -> &::std::option::Option<i64> {
         &self.query_count
     }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to in the data point's period. For an hourly data point, the count is exact. For a daily data point, a count above 25 can be a lower bound.</p>
+    pub fn attributed_resource_count(mut self, input: i32) -> Self {
+        self.attributed_resource_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to in the data point's period. For an hourly data point, the count is exact. For a daily data point, a count above 25 can be a lower bound.</p>
+    pub fn set_attributed_resource_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.attributed_resource_count = input;
+        self
+    }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to in the data point's period. For an hourly data point, the count is exact. For a daily data point, a count above 25 can be a lower bound.</p>
+    pub fn get_attributed_resource_count(&self) -> &::std::option::Option<i32> {
+        &self.attributed_resource_count
+    }
     /// Consumes the builder and constructs a [`QueryDataPoint`](crate::types::QueryDataPoint).
     /// This method will fail if any of the following fields are not set:
     /// - [`timestamp`](crate::types::builders::QueryDataPointBuilder::timestamp)
@@ -82,6 +103,7 @@ impl QueryDataPointBuilder {
                     "query_count was not specified but it is required when building QueryDataPoint",
                 )
             })?,
+            attributed_resource_count: self.attributed_resource_count,
         })
     }
 }

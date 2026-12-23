@@ -476,6 +476,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::MfaOptionType>(),
                 )
 .insert(
+                    crate::types::ManagedLoginBrandingAssociationType::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ManagedLoginBrandingAssociationType::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ManagedLoginBrandingAssociationType::deserialize(d)?))
+                        },).with_serializable::<crate::types::ManagedLoginBrandingAssociationType>(),
+                )
+.insert(
                     crate::types::error::ManagedLoginBrandingExistsException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::error::ManagedLoginBrandingExistsException::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ManagedLoginBrandingExistsException::deserialize(d)?))
@@ -486,6 +492,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ManagedLoginBrandingType::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ManagedLoginBrandingType::deserialize(d)?))
                         },).with_serializable::<crate::types::ManagedLoginBrandingType>(),
+                )
+.insert(
+                    crate::types::ManagedLoginBrandingsDescriptionType::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ManagedLoginBrandingsDescriptionType::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ManagedLoginBrandingsDescriptionType::deserialize(d)?))
+                        },).with_serializable::<crate::types::ManagedLoginBrandingsDescriptionType>(),
                 )
 .insert(
                     crate::types::MessageTemplateType::SCHEMA.shape_id().clone(),
@@ -726,6 +738,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::StringAttributeConstraintsType::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::StringAttributeConstraintsType::deserialize(d)?))
                         },).with_serializable::<crate::types::StringAttributeConstraintsType>(),
+                )
+.insert(
+                    crate::types::TermsAssociationType::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TermsAssociationType::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TermsAssociationType::deserialize(d)?))
+                        },).with_serializable::<crate::types::TermsAssociationType>(),
                 )
 .insert(
                     crate::types::TermsDescriptionType::SCHEMA.shape_id().clone(),

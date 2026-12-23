@@ -148,6 +148,20 @@ impl UpdateManagedLoginBrandingFluentBuilder {
     pub fn get_managed_login_branding_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_managed_login_branding_id()
     }
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub fn managed_login_branding_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.managed_login_branding_name(input.into());
+        self
+    }
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub fn set_managed_login_branding_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_managed_login_branding_name(input);
+        self
+    }
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub fn get_managed_login_branding_name(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_managed_login_branding_name()
+    }
     /// <p>When <code>true</code>, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
     pub fn use_cognito_provided_values(mut self, input: bool) -> Self {

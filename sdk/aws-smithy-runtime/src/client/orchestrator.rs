@@ -872,6 +872,37 @@ mod tests {
 
     #[tokio::test]
     #[traced_test]
+    async fn transmitting_request_log_redacts_query_values_and_omits_the_body() {
+        #[derive(Debug)]
+        struct RequestWithQueryAndBody;
+        impl RuntimePlugin for RequestWithQueryAndBody {
+            fn config(&self) -> Option<FrozenLayer> {
+                let mut request = HttpRequest::new(SdkBody::from("not-a-real-body"));
+                request.set_uri("/path?key=not-a-real-key").unwrap();
+                let mut layer = Layer::new("RequestWithQueryAndBody");
+                layer.store_put(SharedRequestSerializer::new(
+                    CannedRequestSerializer::success(request),
+                ));
+                Some(layer.freeze())
+            }
+        }
+
+        let runtime_plugins = RuntimePlugins::new()
+            .with_operation_plugin(TestOperationRuntimePlugin::new())
+            .with_operation_plugin(NoAuthRuntimePluginV2::new())
+            .with_operation_plugin(RequestWithQueryAndBody);
+        invoke("test", "test", Input::doesnt_matter(), &runtime_plugins)
+            .await
+            .expect("the request succeeds");
+
+        assert!(logs_contain("transmitting request"));
+        assert!(logs_contain("/path?key=** redacted (length=14) **"));
+        assert!(!logs_contain("not-a-real-key"));
+        assert!(!logs_contain("not-a-real-body"));
+    }
+
+    #[tokio::test]
+    #[traced_test]
     async fn test_read_before_execution_error_handling() {
         let expected = r#"ConstructionFailure(ConstructionFailure { source: InterceptorError { kind: ReadBeforeExecution, interceptor_name: Some("FailingInterceptorC"), source: Some("FailingInterceptorC") } })"#.to_string();
         interceptor_error_handling_test!(

@@ -7,7 +7,7 @@ pub struct UpdateTermsInput {
     pub terms_id: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the user pool that contains the terms that you want to update.</p>
     pub user_pool_id: ::std::option::Option<::std::string::String>,
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub terms_name: ::std::option::Option<::std::string::String>,
     /// <p>This parameter is reserved for future use and currently accepts only one value.</p>
     pub terms_source: ::std::option::Option<crate::types::TermsSourceType>,
@@ -26,7 +26,7 @@ impl UpdateTermsInput {
     pub fn user_pool_id(&self) -> ::std::option::Option<&str> {
         self.user_pool_id.as_deref()
     }
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub fn terms_name(&self) -> ::std::option::Option<&str> {
         self.terms_name.as_deref()
     }
@@ -93,17 +93,17 @@ impl UpdateTermsInputBuilder {
     pub fn get_user_pool_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.user_pool_id
     }
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub fn terms_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.terms_name = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub fn set_terms_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.terms_name = input;
         self
     }
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub fn get_terms_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.terms_name
     }

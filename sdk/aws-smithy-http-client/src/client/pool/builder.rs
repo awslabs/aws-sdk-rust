@@ -260,6 +260,10 @@ impl<Tls> Builder<Tls> {
     /// Logical close normally returns capacity while accepted work drains.
     /// An HTTP/1 upgrade retains capacity until the caller releases upgraded
     /// I/O. This is not an idle-connection limit.
+    ///
+    /// With a limit, the pool keeps each origin's state until the pool is
+    /// dropped, so its memory grows with the number of distinct origins it
+    /// reaches.
     pub fn max_connections_per_host(mut self, limit: usize) -> Self {
         self.max_connections_per_host = Some(limit);
         self

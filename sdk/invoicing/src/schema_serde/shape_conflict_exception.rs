@@ -30,8 +30,7 @@ static CONFLICTEXCEPTION_MEMBER_RESOURCE_TYPE: ::aws_smithy_schema::Schema<'stat
     2,
 );
 static CONFLICTEXCEPTION_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
-    let mut map = ::aws_smithy_schema::TraitMap::new();
-    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+    let traits: [::std::boxed::Box<dyn ::aws_smithy_schema::Trait>; 1] = [Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("aws.protocols#awsQueryError", "aws.protocols", "awsQueryError"),
         ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([
             ("code".to_string(), ::aws_smithy_types::Document::String("InvoicingConflict".to_string())),
@@ -40,8 +39,8 @@ static CONFLICTEXCEPTION_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitM
                 ::aws_smithy_types::Document::Number(::aws_smithy_types::Number::PosInt(409u64)),
             ),
         ])),
-    )));
-    map
+    ))];
+    ::aws_smithy_schema::TraitMap::from_iter(traits)
 });
 static CONFLICTEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

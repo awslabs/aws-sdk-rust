@@ -6,7 +6,7 @@
 pub struct LimitDefinitionType {
     /// <p>The class of the limit. For API rate limits, this is <code>API_CATEGORY</code>.</p>
     pub limit_class: crate::types::LimitClass,
-    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code> or <code>UserCreation</code>.</p>
+    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code>, <code>UserFederation</code>, or <code>UserCreation</code>.</p>
     pub attributes: ::std::collections::HashMap<::std::string::String, ::std::string::String>,
 }
 impl LimitDefinitionType {
@@ -14,7 +14,7 @@ impl LimitDefinitionType {
     pub fn limit_class(&self) -> &crate::types::LimitClass {
         &self.limit_class
     }
-    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code> or <code>UserCreation</code>.</p>
+    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code>, <code>UserFederation</code>, or <code>UserCreation</code>.</p>
     pub fn attributes(&self) -> &::std::collections::HashMap<::std::string::String, ::std::string::String> {
         &self.attributes
     }
@@ -53,19 +53,19 @@ impl LimitDefinitionTypeBuilder {
     ///
     /// To override the contents of this collection use [`set_attributes`](Self::set_attributes).
     ///
-    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code> or <code>UserCreation</code>.</p>
+    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code>, <code>UserFederation</code>, or <code>UserCreation</code>.</p>
     pub fn attributes(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut hash_map = self.attributes.unwrap_or_default();
         hash_map.insert(k.into(), v.into());
         self.attributes = ::std::option::Option::Some(hash_map);
         self
     }
-    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code> or <code>UserCreation</code>.</p>
+    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code>, <code>UserFederation</code>, or <code>UserCreation</code>.</p>
     pub fn set_attributes(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
         self.attributes = input;
         self
     }
-    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code> or <code>UserCreation</code>.</p>
+    /// <p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code>, <code>UserFederation</code>, or <code>UserCreation</code>.</p>
     pub fn get_attributes(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.attributes
     }

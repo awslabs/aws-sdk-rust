@@ -30,6 +30,8 @@ pub struct AudioDescription {
     pub audio_dash_roles: ::std::option::Option<::std::vec::Vec<crate::types::DashRoleAudio>>,
     /// Identifies DVB DASH accessibility signaling in this audio output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
     pub dvb_dash_accessibility: ::std::option::Option<crate::types::DvbDashAccessibility>,
+    /// When set to a non-zero value, input audio channel selection and AAC settings will be dynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+    pub arib_dynamic_audio_track: ::std::option::Option<i32>,
 }
 impl AudioDescription {
     /// Advanced audio normalization settings.
@@ -86,6 +88,10 @@ impl AudioDescription {
     pub fn dvb_dash_accessibility(&self) -> ::std::option::Option<&crate::types::DvbDashAccessibility> {
         self.dvb_dash_accessibility.as_ref()
     }
+    /// When set to a non-zero value, input audio channel selection and AAC settings will be dynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+    pub fn arib_dynamic_audio_track(&self) -> ::std::option::Option<i32> {
+        self.arib_dynamic_audio_track
+    }
 }
 impl AudioDescription {
     /// Creates a new builder-style object to manufacture [`AudioDescription`](crate::types::AudioDescription).
@@ -111,6 +117,7 @@ pub struct AudioDescriptionBuilder {
     pub(crate) stream_name: ::std::option::Option<::std::string::String>,
     pub(crate) audio_dash_roles: ::std::option::Option<::std::vec::Vec<crate::types::DashRoleAudio>>,
     pub(crate) dvb_dash_accessibility: ::std::option::Option<crate::types::DvbDashAccessibility>,
+    pub(crate) arib_dynamic_audio_track: ::std::option::Option<i32>,
 }
 impl AudioDescriptionBuilder {
     /// Advanced audio normalization settings.
@@ -303,6 +310,20 @@ impl AudioDescriptionBuilder {
     pub fn get_dvb_dash_accessibility(&self) -> &::std::option::Option<crate::types::DvbDashAccessibility> {
         &self.dvb_dash_accessibility
     }
+    /// When set to a non-zero value, input audio channel selection and AAC settings will be dynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+    pub fn arib_dynamic_audio_track(mut self, input: i32) -> Self {
+        self.arib_dynamic_audio_track = ::std::option::Option::Some(input);
+        self
+    }
+    /// When set to a non-zero value, input audio channel selection and AAC settings will be dynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+    pub fn set_arib_dynamic_audio_track(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.arib_dynamic_audio_track = input;
+        self
+    }
+    /// When set to a non-zero value, input audio channel selection and AAC settings will be dynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+    pub fn get_arib_dynamic_audio_track(&self) -> &::std::option::Option<i32> {
+        &self.arib_dynamic_audio_track
+    }
     /// Consumes the builder and constructs a [`AudioDescription`](crate::types::AudioDescription).
     pub fn build(self) -> crate::types::AudioDescription {
         crate::types::AudioDescription {
@@ -319,6 +340,7 @@ impl AudioDescriptionBuilder {
             stream_name: self.stream_name,
             audio_dash_roles: self.audio_dash_roles,
             dvb_dash_accessibility: self.dvb_dash_accessibility,
+            arib_dynamic_audio_track: self.arib_dynamic_audio_track,
         }
     }
 }

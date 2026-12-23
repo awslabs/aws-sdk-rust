@@ -22,6 +22,8 @@ pub struct AdminResetUserPasswordInput {
     /// </ul>
     /// </note>
     pub client_metadata: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub message_action: ::std::option::Option<crate::types::AdminResetUserPasswordMessageActionType>,
 }
 impl AdminResetUserPasswordInput {
     /// <p>The ID of the user pool where you want to reset the user's password.</p>
@@ -48,6 +50,10 @@ impl AdminResetUserPasswordInput {
     pub fn client_metadata(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.client_metadata.as_ref()
     }
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub fn message_action(&self) -> ::std::option::Option<&crate::types::AdminResetUserPasswordMessageActionType> {
+        self.message_action.as_ref()
+    }
 }
 impl ::std::fmt::Debug for AdminResetUserPasswordInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -55,6 +61,7 @@ impl ::std::fmt::Debug for AdminResetUserPasswordInput {
         formatter.field("user_pool_id", &self.user_pool_id);
         formatter.field("username", &"*** Sensitive Data Redacted ***");
         formatter.field("client_metadata", &self.client_metadata);
+        formatter.field("message_action", &self.message_action);
         formatter.finish()
     }
 }
@@ -72,6 +79,7 @@ pub struct AdminResetUserPasswordInputBuilder {
     pub(crate) user_pool_id: ::std::option::Option<::std::string::String>,
     pub(crate) username: ::std::option::Option<::std::string::String>,
     pub(crate) client_metadata: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    pub(crate) message_action: ::std::option::Option<crate::types::AdminResetUserPasswordMessageActionType>,
 }
 impl AdminResetUserPasswordInputBuilder {
     /// <p>The ID of the user pool where you want to reset the user's password.</p>
@@ -167,6 +175,20 @@ impl AdminResetUserPasswordInputBuilder {
     pub fn get_client_metadata(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.client_metadata
     }
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub fn message_action(mut self, input: crate::types::AdminResetUserPasswordMessageActionType) -> Self {
+        self.message_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub fn set_message_action(mut self, input: ::std::option::Option<crate::types::AdminResetUserPasswordMessageActionType>) -> Self {
+        self.message_action = input;
+        self
+    }
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub fn get_message_action(&self) -> &::std::option::Option<crate::types::AdminResetUserPasswordMessageActionType> {
+        &self.message_action
+    }
     /// Consumes the builder and constructs a [`AdminResetUserPasswordInput`](crate::operation::admin_reset_user_password::AdminResetUserPasswordInput).
     pub fn build(
         self,
@@ -178,6 +200,7 @@ impl AdminResetUserPasswordInputBuilder {
             user_pool_id: self.user_pool_id,
             username: self.username,
             client_metadata: self.client_metadata,
+            message_action: self.message_action,
         })
     }
 }
@@ -187,6 +210,7 @@ impl ::std::fmt::Debug for AdminResetUserPasswordInputBuilder {
         formatter.field("user_pool_id", &self.user_pool_id);
         formatter.field("username", &"*** Sensitive Data Redacted ***");
         formatter.field("client_metadata", &self.client_metadata);
+        formatter.field("message_action", &self.message_action);
         formatter.finish()
     }
 }

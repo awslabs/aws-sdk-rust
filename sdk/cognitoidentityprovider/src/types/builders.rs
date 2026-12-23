@@ -21,6 +21,10 @@ pub use crate::types::_email_mfa_settings_type::EmailMfaSettingsTypeBuilder;
 
 pub use crate::types::_web_authn_mfa_settings_type::WebAuthnMfaSettingsTypeBuilder;
 
+pub use crate::types::_managed_login_branding_association_type::ManagedLoginBrandingAssociationTypeBuilder;
+
+pub use crate::types::_terms_association_type::TermsAssociationTypeBuilder;
+
 pub use crate::types::_restoration_type::RestorationTypeBuilder;
 
 pub use crate::types::_device_secret_verifier_config_type::DeviceSecretVerifierConfigTypeBuilder;
@@ -162,6 +166,8 @@ pub use crate::types::_cimd_policy_summary_type::CimdPolicySummaryTypeBuilder;
 pub use crate::types::_client_metadata_url_type::ClientMetadataUrlTypeBuilder;
 
 pub use crate::types::_provider_description::ProviderDescriptionBuilder;
+
+pub use crate::types::_managed_login_brandings_description_type::ManagedLoginBrandingsDescriptionTypeBuilder;
 
 pub use crate::types::_restoration_description_type::RestorationDescriptionTypeBuilder;
 

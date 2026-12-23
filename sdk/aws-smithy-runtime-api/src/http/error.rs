@@ -40,11 +40,17 @@ enum Kind {
 pub(super) struct NonUtf8Header {
     error: Utf8Error,
     value: Vec<u8>,
+    /// The length of a value marked sensitive. `value` is then empty.
+    redacted_len: Option<usize>,
 }
 
 impl NonUtf8Header {
     pub(super) fn new(value: Vec<u8>, error: Utf8Error) -> Self {
-        Self { error, value }
+        Self {
+            error,
+            value,
+            redacted_len: None,
+        }
     }
 }
 
@@ -127,6 +133,16 @@ impl HttpError {
             source: None,
         }
     }
+
+    /// Drops the header value held by a non-UTF-8 header error and keeps only its length, so the
+    /// error does not print a value marked sensitive.
+    pub(super) fn redact_header_value(mut self) -> Self {
+        if let Kind::NonUtf8Header(header) = &mut self.kind {
+            header.redacted_len = Some(header.value.len());
+            header.value = Vec::new();
+        }
+        self
+    }
 }
 
 impl Display for HttpError {
@@ -144,9 +160,14 @@ impl Display for HttpError {
             MissingAuthority => write!(f, "endpoint must contain authority"),
             MissingScheme => write!(f, "endpoint must contain scheme"),
             NonUtf8Header(hv) => {
-                let value = String::from_utf8_lossy(&hv.value);
                 let index = hv.error.valid_up_to();
-                write!(f, "header value `{value}` contains non-UTF8 octet at index {index}")
+                match hv.redacted_len {
+                    Some(len) => write!(f, "header value `** redacted (length={len}) **` contains non-UTF8 octet at index {index}"),
+                    None => {
+                        let value = String::from_utf8_lossy(&hv.value);
+                        write!(f, "header value `{value}` contains non-UTF8 octet at index {index}")
+                    }
+                }
             },
         }
     }

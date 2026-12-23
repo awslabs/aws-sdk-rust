@@ -39,6 +39,16 @@ static CHANNELSUBTYPECONFIG_MEMBER_WHATS_APP: ::aws_smithy_schema::Schema<'stati
     "whatsApp",
     3,
 );
+static CHANNELSUBTYPECONFIG_MEMBER_TASK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcampaignsv2#ChannelSubtypeConfig$task",
+        "com.amazonaws.connectcampaignsv2",
+        "ChannelSubtypeConfig",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "task",
+    4,
+);
 static CHANNELSUBTYPECONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcampaignsv2#ChannelSubtypeConfig",
@@ -51,6 +61,7 @@ static CHANNELSUBTYPECONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &CHANNELSUBTYPECONFIG_MEMBER_SMS,
         &CHANNELSUBTYPECONFIG_MEMBER_EMAIL,
         &CHANNELSUBTYPECONFIG_MEMBER_WHATS_APP,
+        &CHANNELSUBTYPECONFIG_MEMBER_TASK,
     ],
 );
 impl crate::types::ChannelSubtypeConfig {
@@ -78,6 +89,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ChannelSub
         }
         if let Some(ref val) = self.whats_app {
             ser.write_struct(&CHANNELSUBTYPECONFIG_MEMBER_WHATS_APP, val)?;
+        }
+        if let Some(ref val) = self.task {
+            ser.write_struct(&CHANNELSUBTYPECONFIG_MEMBER_TASK, val)?;
         }
         Ok(())
     }
@@ -122,6 +136,13 @@ impl crate::types::builders::ChannelSubtypeConfigBuilder {
                         deser.read_null()?;
                     } else {
                         self.whats_app = Some(crate::types::WhatsAppChannelSubtypeConfig::deserialize(deser)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.task = Some(crate::types::TaskChannelSubtypeConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

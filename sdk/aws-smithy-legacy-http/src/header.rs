@@ -346,10 +346,11 @@ fn read_one<'a, T>(
     Ok((f(&value)?, rest))
 }
 
-/// Conditionally quotes and escapes a header value if the header value contains a comma or quote.
+/// Conditionally quotes and escapes a header value if the header value is empty, contains a comma or quote.
 pub fn quote_header_value<'a>(value: impl Into<Cow<'a, str>>) -> Cow<'a, str> {
     let value = value.into();
-    if value.trim().len() != value.len()
+    if value.is_empty()
+        || value.trim().len() != value.len()
         || value.contains('"')
         || value.contains(',')
         || value.contains('(')
@@ -755,7 +756,7 @@ mod test {
 
     #[test]
     fn test_quote_header_value() {
-        assert_eq!("", &quote_header_value(""));
+        assert_eq!("\"\"", &quote_header_value(""));
         assert_eq!("foo", &quote_header_value("foo"));
         assert_eq!("\"  foo\"", &quote_header_value("  foo"));
         assert_eq!("foo bar", &quote_header_value("foo bar"));

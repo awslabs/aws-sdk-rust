@@ -23,7 +23,7 @@ impl crate::operation::update_provisioned_limit::builders::UpdateProvisionedLimi
 /// Fluent builder constructing a request to `UpdateProvisionedLimit`.
 ///
 /// <p>Sets the provisioned limit for a specific API category. The value must be between the default limit and your account-level maximum limit in Service Quotas.</p>
-/// <p>Managed login user pools don't support adjustments to the <code>UserAuthentication</code> or <code>UserFederation</code> categories. To increase these limits, submit a Service Quotas increase request.</p><note>
+/// <p>If you use managed login user pools, submit an Amazon Web Services Support case and receive Amazon Cognito approval before you adjust the <code>UserAuthentication</code> or <code>UserFederation</code> categories. Without approval, adjustments succeed but don't apply to managed login.</p><note>
 /// <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p>
 /// <p class="title"><b>Learn more</b></p>
 /// <ul>

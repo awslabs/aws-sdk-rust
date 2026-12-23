@@ -331,6 +331,8 @@ pub use crate::types::_score_signal_status::ScoreSignalStatus;
 
 pub use crate::types::_score_signal_details::ScoreSignalDetails;
 
+pub use crate::types::_attributed_resource::AttributedResource;
+
 pub use crate::types::_actor_type::ActorType;
 
 pub use crate::types::_policy_event_metadata::PolicyEventMetadata;
@@ -474,6 +476,8 @@ mod _assessment_step;
 mod _assessment_summary;
 
 mod _associated_system;
+
+mod _attributed_resource;
 
 mod _availability_slo;
 

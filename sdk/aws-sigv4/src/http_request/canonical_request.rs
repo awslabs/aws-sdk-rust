@@ -20,7 +20,7 @@ use http::uri::{Port, Scheme};
 use http::{HeaderMap, HeaderValue, Uri};
 use std::borrow::Cow;
 use std::cmp::Ordering;
-use std::fmt;
+use std::fmt::{self, Write as _};
 use std::str::FromStr;
 use std::time::SystemTime;
 
@@ -34,12 +34,39 @@ const SIGV4_SENSITIVE_HEADERS: &[&str] = &[
     "x-amz-s3session-token",
     "x-amz-sso_bearer_token",
     "authentication",
+    // EC2 instance metadata (IMDS) session token
+    "x-aws-ec2-metadata-token",
+    // Tokens that service models bind to headers (Connect Participant, Managed Grafana), and the
+    // DPoP proof that the `aws-config` login credentials provider sends
+    "x-amz-bearer",
+    "grafana-token",
+    "dpop",
     "cookie",
     "set-cookie",
     "x-amz-server-side-encryption-customer-key",
     "x-amz-server-side-encryption-customer-key-md5",
     "x-amz-copy-source-server-side-encryption-customer-key",
     "x-amz-copy-source-server-side-encryption-customer-key-md5",
+    // Header values that AWS service models mark `@sensitive`: Amazon S3 SSE-KMS encryption
+    // context and key ID, also as S3 Object Lambda forwards it
+    "x-amz-server-side-encryption-context",
+    "x-amz-server-side-encryption-aws-kms-key-id",
+    "x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id",
+    // Amazon Lex runtime V1 and V2
+    "x-amz-lex-active-contexts",
+    "x-amz-lex-encoded-input-transcript",
+    "x-amz-lex-encoded-message",
+    "x-amz-lex-message",
+    "x-amz-lex-request-attributes",
+    "x-amz-lex-session-attributes",
+    "x-amz-lex-session-state",
+    // Amazon Bedrock runtime request metadata
+    "x-amzn-bedrock-request-metadata",
+    // Amazon SageMaker runtime custom attributes and SageMaker Gateway Runtime identity token
+    "x-amzn-sagemaker-custom-attributes",
+    "x-amzn-sagemaker-customer-identity-token",
+    // AWS Wickr Admin API client token
+    "x-client-token",
 ];
 
 pub(super) fn is_sensitive_sigv4(name: &str) -> bool {
@@ -48,13 +75,61 @@ pub(super) fn is_sensitive_sigv4(name: &str) -> bool {
         .any(|d| name.eq_ignore_ascii_case(d))
 }
 
-/// Query parameter names whose values are redacted when a canonical request is logged: the
-/// session token of a request signed with query parameters, such as a presigned URL.
+/// Query params the signer adds whose values are redacted when `SigningInstructions` are logged:
+/// the signature and the session token of a request signed with query parameters, such as a
+/// presigned URL.
 const SIGV4_SENSITIVE_QUERY_PARAMS: &[&str] = &[
+    param::X_AMZ_SIGNATURE,
     param::X_AMZ_SECURITY_TOKEN,
     // S3 Express One Zone session token
     "X-Amz-S3session-Token",
 ];
+
+/// Returns true if the value of the signing param `name` is redacted when `SigningInstructions`
+/// are logged: it is in `SIGV4_SENSITIVE_QUERY_PARAMS`, or it is the name the session token is
+/// signed under (see `SigningSettings::session_token_name_override`).
+pub(super) fn is_sensitive_query_param(
+    name: &str,
+    session_token_name_override: Option<&str>,
+) -> bool {
+    SIGV4_SENSITIVE_QUERY_PARAMS
+        .iter()
+        .any(|p| name.eq_ignore_ascii_case(p))
+        || session_token_name_override
+            .is_some_and(|token_name| name.eq_ignore_ascii_case(token_name))
+}
+
+/// Query params the signer adds when it signs with query params, such as for a presigned URL,
+/// whose values are written when a request is logged.
+const SIGV4_LOGGED_QUERY_PARAMS: &[&str] = &[
+    param::X_AMZ_ALGORITHM,
+    param::X_AMZ_CREDENTIAL,
+    param::X_AMZ_DATE,
+    param::X_AMZ_EXPIRES,
+    param::X_AMZ_SIGNED_HEADERS,
+    // SigV4a
+    "X-Amz-Region-Set",
+];
+
+/// Writes the query string `query` with every param value redacted, except the values of the
+/// params in `SIGV4_LOGGED_QUERY_PARAMS`. Any other value is whatever a caller or a service model
+/// put in the query, so only its length is written. A param without a value is written as it is.
+pub(super) fn write_redacted_query(f: &mut fmt::Formatter<'_>, query: &str) -> fmt::Result {
+    for (i, pair) in query.split('&').enumerate() {
+        if i > 0 {
+            f.write_str("&")?;
+        }
+        match pair.split_once('=') {
+            Some((name, value))
+                if !value.is_empty() && !SIGV4_LOGGED_QUERY_PARAMS.contains(&name) =>
+            {
+                write!(f, "{name}=** redacted (length={}) **", value.len())?
+            }
+            _ => f.write_str(pair)?,
+        }
+    }
+    Ok(())
+}
 
 #[cfg(feature = "sigv4a")]
 pub(crate) mod sigv4a;
@@ -281,10 +356,7 @@ impl CanonicalRequest<'_> {
         for (name, value) in req.headers().iter() {
             // Header names and values need to be normalized according to Step 4 of https://docs.aws.amazon.com/general/latest/gr/sigv4-create-canonical-request.html
             // Using append instead of insert means this will not clobber headers that have the same lowercased name
-            canonical_headers.append(
-                HeaderName::from_str(&name.to_lowercase())?,
-                normalize_header_value(value)?,
-            );
+            canonical_headers.append(canonical_header_name(name)?, normalize_header_value(value)?);
         }
 
         Self::insert_host_header(&mut canonical_headers, req.uri());
@@ -376,6 +448,16 @@ impl CanonicalRequest<'_> {
         values: &SignatureValues<'_>,
         settings: &SigningSettings,
     ) -> Option<String> {
+        // Nothing to canonicalize: no query string, and header signing adds no parameters.
+        // This is what the general path below returns in that case, without re-building the URI.
+        // A URI with no path at all (authority form, `host:port`) still takes the general path,
+        // which panics on it, so header and query signing keep treating it the same way.
+        if uri.query().unwrap_or_default().is_empty()
+            && uri.path_and_query().is_some()
+            && !matches!(values, SignatureValues::QueryParams(_))
+        {
+            return None;
+        }
         let mut params: Vec<(Cow<'_, str>, Cow<'_, str>)> =
             form_urlencoded::parse(uri.query().unwrap_or_default().as_bytes()).collect();
         fn add_param<'a>(params: &mut Vec<(Cow<'a, str>, Cow<'a, str>)>, k: &'a str, v: &'a str) {
@@ -484,16 +566,28 @@ impl CanonicalRequest<'_> {
     }
 
     fn header_values_for(&self, key: impl AsHeaderName) -> String {
-        let values: Vec<&str> = self
-            .headers
-            .get_all(key)
-            .into_iter()
-            .map(|value| {
+        let mut out = String::new();
+        self.write_header_values(&mut out, key)
+            .expect("writing to a String cannot fail");
+        out
+    }
+
+    /// Writes the values of `key`, comma separated, as `header_values_for` returns them.
+    fn write_header_values(
+        &self,
+        out: &mut impl fmt::Write,
+        key: impl AsHeaderName,
+    ) -> fmt::Result {
+        for (i, value) in self.headers.get_all(key).into_iter().enumerate() {
+            if i > 0 {
+                out.write_char(',')?;
+            }
+            out.write_str(
                 std::str::from_utf8(value.as_bytes())
-                    .expect("SDK request header values are valid UTF-8")
-            })
-            .collect();
-        values.join(",")
+                    .expect("SDK request header values are valid UTF-8"),
+            )?;
+        }
+        Ok(())
     }
 
     fn redacted_header_values_for(&self, key: &HeaderName) -> String {
@@ -508,7 +602,9 @@ impl CanonicalRequest<'_> {
         }
     }
 
-    /// Returns a wrapper whose `Display` impl redacts sensitive header values.
+    /// Returns a wrapper whose `Display` impl redacts sensitive header values, and every query
+    /// param value except those in `SIGV4_LOGGED_QUERY_PARAMS`. The session token is redacted
+    /// too, whether it is signed as a header or as a query param.
     /// Use this for logging; use the plain `Display` impl (`to_string()`) when the
     /// raw canonical request is required (e.g. for signature computation).
     pub(crate) fn redacted(&self) -> RedactedCanonicalRequest<'_, '_> {
@@ -523,8 +619,10 @@ impl fmt::Display for CanonicalRequest<'_> {
         writeln!(f, "{}", self.params.as_deref().unwrap_or(""))?;
         // write out _all_ the headers
         for header in &self.values.signed_headers().headers {
-            write!(f, "{}:", header.0.as_str())?;
-            writeln!(f, "{}", self.header_values_for(&header.0))?;
+            f.write_str(header.0.as_str())?;
+            f.write_char(':')?;
+            self.write_header_values(f, &header.0)?;
+            f.write_char('\n')?;
         }
         writeln!(f)?;
         // write out the signed headers
@@ -536,7 +634,8 @@ impl fmt::Display for CanonicalRequest<'_> {
 
 /// A wrapper around `CanonicalRequest` whose `Display` impl redacts sensitive
 /// header values. Use this when logging a canonical request, to avoid leaking
-/// credentials or session tokens into log output. The plain `Display` impl on
+/// credentials or session tokens into log output. Query param values are redacted
+/// too, except those in `SIGV4_LOGGED_QUERY_PARAMS`. The plain `Display` impl on
 /// `CanonicalRequest` remains unchanged and produces the raw canonical form
 /// required for signature computation.
 pub(crate) struct RedactedCanonicalRequest<'a, 'b>(&'a CanonicalRequest<'b>);
@@ -545,28 +644,7 @@ impl fmt::Display for RedactedCanonicalRequest<'_, '_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         writeln!(f, "{}", self.0.method)?;
         writeln!(f, "{}", self.0.path)?;
-        for (i, pair) in self
-            .0
-            .params
-            .as_deref()
-            .unwrap_or("")
-            .split('&')
-            .enumerate()
-        {
-            if i > 0 {
-                f.write_str("&")?;
-            }
-            match pair.split_once('=') {
-                Some((name, value))
-                    if SIGV4_SENSITIVE_QUERY_PARAMS
-                        .iter()
-                        .any(|p| name.eq_ignore_ascii_case(p)) =>
-                {
-                    write!(f, "{name}=** redacted (length={}) **", value.len())?
-                }
-                _ => f.write_str(pair)?,
-            }
-        }
+        write_redacted_query(f, self.0.params.as_deref().unwrap_or(""))?;
         writeln!(f)?;
         for header in &self.0.values.signed_headers().headers {
             write!(f, "{}:", header.0.as_str())?;
@@ -579,30 +657,50 @@ impl fmt::Display for RedactedCanonicalRequest<'_, '_> {
     }
 }
 
-/// Removes excess spaces before and after a given byte string, and converts multiple sequential
-/// spaces to a single space e.g. "  Some  example   text  " -> "Some example text".
+/// Trims spaces and tabs from both ends of `text` and replaces each remaining run of spaces and
+/// tabs with a single space, e.g. "  Some \t example\ttext  " -> "Some example text".
 ///
-/// This function ONLY affects spaces and not other kinds of whitespace.
+/// Only ASCII space (0x20) and horizontal tab (0x09) are affected. Every other character,
+/// including non-breaking spaces and other Unicode whitespace, is kept as is. S3 keeps
+/// non-breaking spaces when it builds the canonical request, so trimming them breaks the
+/// signature.
 fn trim_all(text: &str) -> Cow<'_, str> {
-    let text = text.trim_matches(' ');
-    let requires_filter = text
-        .chars()
-        .zip(text.chars().skip(1))
-        .any(|(a, b)| a == ' ' && b == ' ');
-    if !requires_filter {
-        Cow::Borrowed(text)
-    } else {
-        // The normal trim function will trim non-breaking spaces and other various whitespace chars.
-        // S3 ONLY trims spaces so we use trim_matches to trim spaces only
-        Cow::Owned(
-            text.chars()
-                // Filter out consecutive spaces
-                .zip(text.chars().skip(1).chain(std::iter::once('!')))
-                .filter(|(a, b)| *a != ' ' || *b != ' ')
-                .map(|(a, _)| a)
-                .collect(),
-        )
+    fn is_space_or_tab(c: char) -> bool {
+        c == ' ' || c == '\t'
     }
+    // `str::trim` would also remove non-breaking spaces, which S3 keeps, so only spaces and
+    // tabs are trimmed.
+    let text = text.trim_matches(is_space_or_tab);
+    if !text.contains('\t') && !text.contains("  ") {
+        return Cow::Borrowed(text);
+    }
+    let mut trimmed = String::with_capacity(text.len());
+    let mut previous_was_space_or_tab = false;
+    for c in text.chars() {
+        if is_space_or_tab(c) {
+            if !previous_was_space_or_tab {
+                trimmed.push(' ');
+            }
+            previous_was_space_or_tab = true;
+        } else {
+            trimmed.push(c);
+            previous_was_space_or_tab = false;
+        }
+    }
+    Cow::Owned(trimmed)
+}
+
+/// Lowercases and validates a request header name.
+///
+/// ASCII names go straight to `HeaderName::from_bytes`, which lowercases ASCII itself, so no
+/// lowercased copy is built. Other names keep the Unicode `to_lowercase` they always had.
+fn canonical_header_name(name: &str) -> Result<HeaderName, CanonicalRequestError> {
+    let name = if name.is_ascii() {
+        HeaderName::from_bytes(name.as_bytes())
+    } else {
+        HeaderName::from_str(&name.to_lowercase())
+    };
+    name.map_err(CanonicalRequestError::from)
 }
 
 /// Works just like [trim_all] but acts on HeaderValues instead of bytes.
@@ -635,7 +733,8 @@ impl SignedHeaders {
     }
 
     fn fmt(headers: &[CanonicalHeaderName]) -> String {
-        let mut value = String::new();
+        let len = headers.iter().map(|h| h.0.as_str().len() + 1).sum();
+        let mut value = String::with_capacity(len);
         let mut iter = headers.iter().peekable();
         while let Some(next) = iter.next() {
             value += next.0.as_str();
@@ -759,17 +858,12 @@ impl<'a> StringToSign<'a> {
 
 impl fmt::Display for StringToSign<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "{}\n{}\n{}\n{}",
-            self.algorithm,
-            format_date_time(self.time),
-            match self.signature_version {
-                SignatureVersion::V4 => self.scope.to_string(),
-                SignatureVersion::V4a => self.scope.v4a_display(),
-            },
-            self.hashed_creq
-        )
+        write!(f, "{}\n{}\n", self.algorithm, format_date_time(self.time))?;
+        match self.signature_version {
+            SignatureVersion::V4 => write!(f, "{}", self.scope)?,
+            SignatureVersion::V4a => f.write_str(&self.scope.v4a_display())?,
+        }
+        write!(f, "\n{}", self.hashed_creq)
     }
 }
 
@@ -838,6 +932,68 @@ mod tests {
             creq.header_values_for("x-amz-object-attributes"),
             "Checksum,ObjectSize",
         );
+    }
+
+    #[test]
+    fn header_names_are_lowercased_as_to_lowercase_would() {
+        // ASCII names are lowercased by `HeaderName` itself. A non-ASCII name still goes through
+        // Unicode `to_lowercase`, which maps the Kelvin sign (U+212A) to an ASCII `k`.
+        let req = SignableRequest::new(
+            "GET",
+            "https://example.amazonaws.com/",
+            [("X-Custom-Header", "a"), ("X-\u{212A}ey", "b")].into_iter(),
+            SignableBody::Bytes(&[]),
+        )
+        .unwrap();
+        let settings = SigningSettings {
+            session_token_mode: SessionTokenMode::Exclude,
+            ..Default::default()
+        };
+        let identity = Credentials::for_tests().into();
+        let signing_params = signing_params(&identity, settings);
+        let creq = CanonicalRequest::from(&req, &signing_params).unwrap();
+
+        assert_eq!(
+            creq.values.signed_headers().to_string(),
+            "host;x-amz-date;x-custom-header;x-key"
+        );
+        assert_eq!(creq.header_values_for("x-custom-header"), "a");
+        assert_eq!(creq.header_values_for("x-key"), "b");
+    }
+
+    #[test]
+    fn short_and_empty_queries_with_header_signing() {
+        let identity = Credentials::for_tests().into();
+        for (uri, expected) in [
+            ("https://example.amazonaws.com/?a=b", Some("a=b")),
+            ("https://example.amazonaws.com/?k", Some("k=")),
+            ("https://example.amazonaws.com/?", None),
+            ("https://example.amazonaws.com/", None),
+        ] {
+            let req =
+                SignableRequest::new("GET", uri, std::iter::empty(), SignableBody::Bytes(&[]))
+                    .unwrap();
+            let signing_params = signing_params(&identity, SigningSettings::default());
+            let creq = CanonicalRequest::from(&req, &signing_params).unwrap();
+            assert_eq!(creq.params.as_deref(), expected, "{uri}");
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "adding query should not invalidate URI")]
+    fn uri_without_a_path_panics_with_header_signing() {
+        // Pins existing behaviour: a URI in authority form (`host:port`, no path) reaches the
+        // query writer, which panics on it, as it does when signing with query parameters.
+        let req = SignableRequest::new(
+            "GET",
+            "example.amazonaws.com:443",
+            std::iter::empty(),
+            SignableBody::Bytes(&[]),
+        )
+        .unwrap();
+        let identity = Credentials::for_tests().into();
+        let signing_params = signing_params(&identity, SigningSettings::default());
+        let _ = CanonicalRequest::from(&req, &signing_params);
     }
 
     #[test]
@@ -1212,9 +1368,82 @@ mod tests {
     fn test_trim_all_ignores_other_forms_of_whitespace() {
         // \xA0 is a non-breaking space character
         assert_eq!(
-            "\t\u{A0}Some\u{A0} example \u{A0}text\u{A0}\n",
+            "\u{A0}Some\u{A0} example \u{A0}text\u{A0}\n",
             trim_all("\t\u{A0}Some\u{A0}     example   \u{A0}text\u{A0}\n")
         );
+        // Trimming stops at the first character that is not a space or tab.
+        assert_eq!("\u{A0}", trim_all("\u{A0}\t"));
+        assert_eq!("\u{2003}a\u{3000}", trim_all(" \u{2003}a\u{3000}\t"));
+        assert_eq!("\u{85}a\u{85}", trim_all("\u{85}a\u{85}\t"));
+    }
+
+    #[test]
+    fn test_trim_all_treats_tabs_like_spaces() {
+        assert_eq!(
+            "text/plain; charset=utf-8",
+            trim_all("text/plain;\tcharset=utf-8")
+        );
+        assert_eq!("a b", trim_all("\t a \t\t b\t "));
+        assert_eq!("", trim_all("\t"));
+        assert_eq!("tab", trim_all("\ttab"));
+    }
+
+    // Every signature location and version builds its canonical headers through the same
+    // normalization, so a tab in a signed header value must canonicalize like a space for each.
+    #[test]
+    fn test_tab_in_signed_header_value_canonicalizes_like_a_space() {
+        fn canonical_request(
+            params: &SigningParams<'_>,
+            label: &str,
+            content_type: &str,
+        ) -> String {
+            let request = http::Request::builder()
+                .uri("https://some-endpoint.some-region.amazonaws.com")
+                .header("content-type", content_type)
+                .body("")
+                .unwrap()
+                .into();
+            let request = SignableRequest::from(&request);
+            let creq = CanonicalRequest::from(&request, params).unwrap();
+            assert_eq!(
+                "text/plain; charset=utf-8",
+                creq.header_values_for("content-type"),
+                "{label}, Content-Type {content_type:?}"
+            );
+            creq.to_string()
+        }
+
+        let identity = Credentials::for_tests().into();
+        for signature_location in [SignatureLocation::Headers, SignatureLocation::QueryParams] {
+            let settings = || SigningSettings {
+                signature_location,
+                expires_in: Some(Duration::from_secs(30)),
+                ..Default::default()
+            };
+            let all_params = [
+                ("SigV4", signing_params(&identity, settings())),
+                #[cfg(feature = "sigv4a")]
+                (
+                    "SigV4a",
+                    crate::sign::v4a::SigningParams {
+                        identity: &identity,
+                        region_set: "*",
+                        name: "testservicename",
+                        time: parse_date_time("20210511T154045Z").unwrap(),
+                        settings: settings(),
+                    }
+                    .into(),
+                ),
+            ];
+            for (version, params) in &all_params {
+                let label = format!("{version} {signature_location:?}");
+                assert_eq!(
+                    canonical_request(params, &label, "text/plain; charset=utf-8"),
+                    canonical_request(params, &label, "text/plain;\tcharset=utf-8"),
+                    "{label}"
+                );
+            }
+        }
     }
 
     #[test]
@@ -1229,12 +1458,18 @@ mod tests {
         }
 
         #[test]
+        fn test_trim_all_collapses_runs_of_spaces_and_tabs(s in "[ \t\u{A0}\u{85}\u{2003}\u{3000}a-c\u{E9}]*") {
+            let expected = s.split([' ', '\t']).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" ");
+            assert_eq!(trim_all(&s).as_ref(), expected);
+        }
+
+        #[test]
         fn test_normalize_header_value_works_on_valid_header_value(v in (".*")) {
             assert_eq!(normalize_header_value(&v).is_ok(), HeaderValue::from_bytes(v.as_bytes()).is_ok());
         }
 
         #[test]
-        fn test_trim_all_does_nothing_when_there_are_no_spaces(s in "[^ ]*") {
+        fn test_trim_all_does_nothing_when_there_are_no_spaces_or_tabs(s in "[^ \t]*") {
             assert_eq!(trim_all(&s).as_ref(), s);
         }
     }
@@ -1332,6 +1567,10 @@ mod tests {
             "x-amz-sso_bearer_token",
             "x-amz-s3session-token",
             "authentication",
+            "x-aws-ec2-metadata-token",
+            "x-amz-bearer",
+            "grafana-token",
+            "dpop",
         ] {
             let request = http::Request::builder()
                 .uri("https://example.amazonaws.com/")
@@ -1355,6 +1594,54 @@ mod tests {
                 "{name}: {output}"
             );
         }
+    }
+
+    #[test]
+    fn signer_logs_redact_modeled_sensitive_headers() {
+        // `@httpHeader` names whose members target `@sensitive` shapes in AWS service models.
+        // aws-sigv4 receives header values as plain strings, so its name list is the only thing
+        // that keeps them out of the "signing request" and canonical request TRACE events.
+        let mut leaked = Vec::new();
+        for name in [
+            // Amazon S3 SSEKMSEncryptionContext and SSEKMSKeyId
+            "x-amz-server-side-encryption-context",
+            "x-amz-server-side-encryption-aws-kms-key-id",
+            "x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id",
+            // Amazon Lex runtime V1 and V2
+            "x-amz-lex-active-contexts",
+            "x-amz-lex-encoded-input-transcript",
+            "x-amz-lex-encoded-message",
+            "x-amz-lex-message",
+            "x-amz-lex-request-attributes",
+            "x-amz-lex-session-attributes",
+            "x-amz-lex-session-state",
+            // Amazon Bedrock runtime request metadata
+            "x-amzn-bedrock-request-metadata",
+            // Amazon SageMaker runtime custom attributes and SageMaker Gateway Runtime identity token
+            "x-amzn-sagemaker-custom-attributes",
+            "x-amzn-sagemaker-customer-identity-token",
+            // AWS Wickr Admin API client token
+            "x-client-token",
+        ] {
+            let request = http::Request::builder()
+                .uri("https://example.amazonaws.com/")
+                .header(name, "SECRETMODELEDMARKER")
+                .body("")
+                .unwrap()
+                .into();
+            let request = SignableRequest::from(&request);
+            let identity = Credentials::for_tests().into();
+            let signing_params = signing_params(&identity, SigningSettings::default());
+            let creq = CanonicalRequest::from(&request, &signing_params).unwrap();
+            let canonical_request = format!("{}", creq.redacted());
+            let signable_request = format!("{request:?}");
+            if canonical_request.contains("SECRETMODELEDMARKER")
+                || signable_request.contains("SECRETMODELEDMARKER")
+            {
+                leaked.push(name);
+            }
+        }
+        assert!(leaked.is_empty(), "logged in clear: {leaked:?}");
     }
 
     #[test]
@@ -1387,12 +1674,61 @@ mod tests {
                 "{output}"
             );
             assert!(output.contains("X-Amz-Expires=60&"), "{output}");
-            assert!(output.contains("color=blue"), "{output}");
+            assert!(
+                output.contains("&color=** redacted (length=4) **"),
+                "{output}"
+            );
             assert!(
                 creq.to_string()
                     .contains(&format!("{param}=notarealsessiontoken")),
                 "the raw canonical request is unchanged"
             );
+        }
+    }
+
+    #[test]
+    fn canonical_request_redacted_display_redacts_overridden_session_token_param() {
+        for (session_token_name_override, expected_params) in [
+            (
+                "X-Custom-Token",
+                "X-Amz-Algorithm=AWS4-HMAC-SHA256\
+                &X-Amz-Credential=ANOTREAL%2F20210511%2Ftest-region%2Ftestservicename%2Faws4_request\
+                &X-Amz-Date=20210511T154045Z&X-Amz-Expires=30\
+                &X-Amz-SignedHeaders=host\
+                &X-Custom-Token=** redacted (length=20) **&list-type=** redacted (length=1) **",
+            ),
+            // The canonical query string holds the percent-encoded name
+            (
+                "X-Amz-Token!",
+                "X-Amz-Algorithm=AWS4-HMAC-SHA256\
+                &X-Amz-Credential=ANOTREAL%2F20210511%2Ftest-region%2Ftestservicename%2Faws4_request\
+                &X-Amz-Date=20210511T154045Z&X-Amz-Expires=30\
+                &X-Amz-SignedHeaders=host\
+                &X-Amz-Token%21=** redacted (length=20) **&list-type=** redacted (length=1) **",
+            ),
+        ] {
+            let request = http::Request::builder()
+                .uri("https://example.amazonaws.com/?list-type=2")
+                .body("")
+                .unwrap()
+                .into();
+            let request = SignableRequest::from(&request);
+            let settings = SigningSettings {
+                signature_location: SignatureLocation::QueryParams,
+                expires_in: Some(Duration::from_secs(30)),
+                session_token_name_override: Some(session_token_name_override),
+                ..Default::default()
+            };
+            let identity = Credentials::for_tests_with_session_token().into();
+            let signing_params = signing_params(&identity, settings);
+            let creq = CanonicalRequest::from(&request, &signing_params).unwrap();
+            let output = format!("{}", creq.redacted());
+            assert_eq!(Some(expected_params), output.lines().nth(2));
+            assert!(
+                !output.contains("notarealsessiontoken"),
+                "session token must not appear in redacted Display output"
+            );
+            assert!(creq.to_string().contains("=notarealsessiontoken&"));
         }
     }
 

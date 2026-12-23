@@ -21,12 +21,39 @@ const DENYLIST: &[&str] = &[
     "x-amz-s3session-token",
     "x-amz-sso_bearer_token",
     "authentication",
+    // EC2 instance metadata (IMDS) session token
+    "x-aws-ec2-metadata-token",
+    // Tokens that service models bind to headers (Connect Participant, Managed Grafana), and the
+    // DPoP proof that the `aws-config` login credentials provider sends
+    "x-amz-bearer",
+    "grafana-token",
+    "dpop",
     "cookie",
     "set-cookie",
     "x-amz-server-side-encryption-customer-key",
     "x-amz-server-side-encryption-customer-key-md5",
     "x-amz-copy-source-server-side-encryption-customer-key",
     "x-amz-copy-source-server-side-encryption-customer-key-md5",
+    // Header values that AWS service models mark `@sensitive`: Amazon S3 SSE-KMS encryption
+    // context and key ID, also as S3 Object Lambda forwards it
+    "x-amz-server-side-encryption-context",
+    "x-amz-server-side-encryption-aws-kms-key-id",
+    "x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id",
+    // Amazon Lex runtime V1 and V2
+    "x-amz-lex-active-contexts",
+    "x-amz-lex-encoded-input-transcript",
+    "x-amz-lex-encoded-message",
+    "x-amz-lex-message",
+    "x-amz-lex-request-attributes",
+    "x-amz-lex-session-attributes",
+    "x-amz-lex-session-state",
+    // Amazon Bedrock runtime request metadata
+    "x-amzn-bedrock-request-metadata",
+    // Amazon SageMaker runtime custom attributes and SageMaker Gateway Runtime identity token
+    "x-amzn-sagemaker-custom-attributes",
+    "x-amzn-sagemaker-customer-identity-token",
+    // AWS Wickr Admin API client token
+    "x-client-token",
 ];
 
 fn is_sensitive(name: &str) -> bool {
@@ -378,6 +405,11 @@ mod sealed {
         {
             Err(self)
         }
+
+        /// Whether this component is an `http` header value marked sensitive
+        fn is_sensitive(&self) -> bool {
+            false
+        }
     }
 
     impl AsHeaderComponent for &'static str {
@@ -429,6 +461,10 @@ mod sealed {
             std::str::from_utf8(self.as_bytes()).map_err(|err| {
                 HttpError::non_utf8_header(NonUtf8Header::new(self.as_bytes().to_vec(), err))
             })
+        }
+
+        fn is_sensitive(&self) -> bool {
+            http_02x::HeaderValue::is_sensitive(self)
         }
     }
 
@@ -486,6 +522,10 @@ mod sealed {
                 Ok(_) => Ok(self),
                 Err(_) => Err(self),
             }
+        }
+
+        fn is_sensitive(&self) -> bool {
+            http_1x::HeaderValue::is_sensitive(self)
         }
     }
 }
@@ -666,23 +706,40 @@ fn into_header_value(
 ) -> Result<HeaderValue, HttpError> {
     match value.repr_as_http1x_header_value() {
         Ok(value) => Ok(HeaderValue::from_http1x(value)),
-        Err(value) => header_value(value.into_maybe_static()?, panic_safe),
+        Err(value) => {
+            // An `http` 0.2 value marked sensitive stays sensitive once stored, and an error about
+            // a value marked sensitive does not repeat it.
+            let sensitive = value.is_sensitive();
+            let value = value.into_maybe_static().map_err(|err| {
+                if sensitive {
+                    err.redact_header_value()
+                } else {
+                    err
+                }
+            })?;
+            header_value(value, panic_safe, sensitive)
+        }
     }
 }
 
-fn header_value(value: MaybeStatic, panic_safe: bool) -> Result<HeaderValue, HttpError> {
+fn header_value(
+    value: MaybeStatic,
+    panic_safe: bool,
+    sensitive: bool,
+) -> Result<HeaderValue, HttpError> {
     // `http` 1.6.0 made `HeaderValue`'s string conversions reject non-ASCII characters. A header
     // value may hold any octet except a control character, and a UTF-8 string is sent as its bytes
     // (https://github.com/awslabs/aws-sdk-rust/issues/226), so convert through the byte constructors.
     // The `from_static` arm is unchanged: `insert` and `append` have always panicked on a non-ASCII
     // `&'static str` (see `panic_insert_invalid_header_value`).
-    let header = match value {
+    let mut header = match value {
         Cow::Borrowed(b) if panic_safe => http_1x::HeaderValue::from_bytes(b.as_bytes())
             .map_err(HttpError::invalid_header_value)?,
         Cow::Borrowed(b) => http_1x::HeaderValue::from_static(b),
         Cow::Owned(s) => http_1x::HeaderValue::from_maybe_shared(bytes::Bytes::from(s))
             .map_err(HttpError::invalid_header_value)?,
     };
+    header.set_sensitive(sensitive);
     // `value` is a `Cow<'static, str>`, so the result is valid UTF-8 by construction.
     Ok(HeaderValue::from_http1x(header))
 }
@@ -1069,6 +1126,10 @@ mod redaction_tests {
             "x-amz-s3session-token",
             // Amazon WorkDocs user authentication token
             "authentication",
+            "x-aws-ec2-metadata-token",
+            "x-amz-bearer",
+            "grafana-token",
+            "dpop",
         ] {
             let mut headers = Headers::new();
             headers.insert(name, "SECRETTOKENMARKER");
@@ -1077,6 +1138,43 @@ mod redaction_tests {
             assert!(output.contains(name), "{name}: {output}");
             assert!(output.contains("** redacted"), "{name}: {output}");
         }
+    }
+
+    #[test]
+    fn debug_redacts_modeled_sensitive_headers() {
+        // `@httpHeader` names whose members target `@sensitive` shapes in AWS service models. By
+        // name, they are also redacted in responses, whose header values clients do not mark.
+        let mut leaked = Vec::new();
+        for name in [
+            // Amazon S3 SSEKMSEncryptionContext and SSEKMSKeyId
+            "x-amz-server-side-encryption-context",
+            "x-amz-server-side-encryption-aws-kms-key-id",
+            "x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id",
+            // Amazon Lex runtime V1 and V2
+            "x-amz-lex-active-contexts",
+            "x-amz-lex-encoded-input-transcript",
+            "x-amz-lex-encoded-message",
+            "x-amz-lex-message",
+            "x-amz-lex-request-attributes",
+            "x-amz-lex-session-attributes",
+            "x-amz-lex-session-state",
+            // Amazon Bedrock runtime request metadata
+            "x-amzn-bedrock-request-metadata",
+            // Amazon SageMaker runtime custom attributes and SageMaker Gateway Runtime identity token
+            "x-amzn-sagemaker-custom-attributes",
+            "x-amzn-sagemaker-customer-identity-token",
+            // AWS Wickr Admin API client token
+            "x-client-token",
+        ] {
+            let mut headers = Headers::new();
+            headers.insert(name, "SECRETMODELEDMARKER");
+            let output = format!("{:?}", headers);
+            assert!(output.contains(name), "{name}: {output}");
+            if output.contains("SECRETMODELEDMARKER") {
+                leaked.push(name);
+            }
+        }
+        assert!(leaked.is_empty(), "logged in clear: {leaked:?}");
     }
 
     #[test]
@@ -1170,5 +1268,57 @@ mod redaction_tests {
         headers.insert("authorization", value);
         let output = format!("{:?}", headers);
         assert!(output.contains("length=20"));
+    }
+
+    #[cfg(feature = "http-02x")]
+    #[test]
+    fn http_02x_values_marked_sensitive_stay_sensitive() {
+        let mut value = http_02x::HeaderValue::from_static("LEGACYMARKER");
+        value.set_sensitive(true);
+        let mut headers = Headers::new();
+        headers.insert("insert", value.clone());
+        headers.append("append", value.clone());
+        headers.try_insert("try-insert", value.clone()).unwrap();
+        headers.try_append("try-append", value).unwrap();
+        headers.insert("plain", http_02x::HeaderValue::from_static("plain-value"));
+        let output = format!("{headers:?}");
+        assert!(!output.contains("LEGACYMARKER"), "{output}");
+        assert!(output.contains("plain-value"), "{output}");
+
+        let converted = headers.http0_headermap();
+        for name in ["insert", "append", "try-insert", "try-append"] {
+            assert!(converted[name].is_sensitive(), "{name}");
+        }
+        assert!(!converted["plain"].is_sensitive());
+    }
+
+    #[test]
+    fn errors_do_not_repeat_values_marked_sensitive() {
+        let marker = b"NONUTF8MARKER";
+        let mut bytes = marker.to_vec();
+        bytes.push(0xff);
+        let mut value = http_1x::HeaderValue::from_bytes(&bytes).unwrap();
+        value.set_sensitive(true);
+
+        let err = Headers::new()
+            .try_insert("x-token", value.clone())
+            .unwrap_err();
+        let display = err.to_string();
+        assert!(!display.contains("NONUTF8MARKER"));
+        assert!(display.contains("length=14"));
+        // `Debug` would hold the value as a list of byte values.
+        let marker_bytes = format!("{:?}", &marker[..]);
+        let marker_bytes = marker_bytes.trim_end_matches(']');
+        assert!(!format!("{err:?}").contains(marker_bytes));
+
+        let err = Headers::new()
+            .try_append("x-token", value.clone())
+            .unwrap_err();
+        assert!(!err.to_string().contains("NONUTF8MARKER"));
+
+        // A value that is not marked sensitive is still reported.
+        value.set_sensitive(false);
+        let err = Headers::new().try_insert("x-token", value).unwrap_err();
+        assert!(err.to_string().contains("NONUTF8MARKER"));
     }
 }

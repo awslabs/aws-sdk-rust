@@ -18,8 +18,7 @@ static CREATETERMSINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-)
-.with_sensitive();
+);
 static CREATETERMSINPUT_MEMBER_TERMS_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#CreateTermsInput$TermsName",
@@ -214,7 +213,6 @@ impl crate::operation::create_terms::CreateTermsInput {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
         builder.user_pool_id = builder.user_pool_id.or(Some(String::new()));
-        builder.client_id = builder.client_id.or(Some(String::new()));
         builder.terms_name = builder.terms_name.or(Some(String::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }

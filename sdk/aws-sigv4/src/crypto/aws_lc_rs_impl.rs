@@ -35,6 +35,27 @@ impl HmacSha256 {
     }
 }
 
+/// SHA-256, computed in one or more `update` steps.
+pub(crate) struct Sha256Hasher {
+    context: digest::Context,
+}
+
+impl Sha256Hasher {
+    pub(crate) fn new() -> Self {
+        Self {
+            context: digest::Context::new(&digest::SHA256),
+        }
+    }
+
+    pub(crate) fn update(&mut self, data: &[u8]) {
+        self.context.update(data);
+    }
+
+    pub(crate) fn finalize(self) -> [u8; SHA256_OUTPUT_SIZE] {
+        fixed_size(self.context.finish().as_ref())
+    }
+}
+
 pub(crate) fn sha256(data: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
     fixed_size(digest::digest(&digest::SHA256, data).as_ref())
 }

@@ -83,6 +83,8 @@ pub(crate) mod shape_dash_configuration;
 
 pub(crate) mod shape_dash_configuration_for_put;
 
+pub(crate) mod shape_dash_node_processor_configuration;
+
 pub(crate) mod shape_dash_playlist_settings;
 
 pub(crate) mod shape_default_segment_delivery_configuration;

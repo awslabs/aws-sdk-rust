@@ -22,7 +22,7 @@ impl crate::operation::update_client_metadata_url_state::builders::UpdateClientM
 }
 /// Fluent builder constructing a request to `UpdateClientMetadataURLState`.
 ///
-/// <p>Changes the cache state of a client metadata document URL for a client ID metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.</p><note>
+/// <p>Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.</p><note>
 /// <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p>
 /// <p class="title"><b>Learn more</b></p>
 /// <ul>
@@ -160,17 +160,35 @@ impl UpdateClientMetadataURLStateFluentBuilder {
     pub fn get_url(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_url()
     }
-    /// <p>The action to take on the cached client metadata document. <code>REFRESH</code> retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached document.</p>
+    /// <p>The action to take on the cached client metadata document. Valid values are as follows:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>REFRESH</code>: Retrieve the document from the URL again.</p></li>
+    /// <li>
+    /// <p><code>INVALIDATE</code>: Remove the cached document.</p></li>
+    /// </ul>
     pub fn action(mut self, input: crate::types::CimdCacheActionType) -> Self {
         self.inner = self.inner.action(input);
         self
     }
-    /// <p>The action to take on the cached client metadata document. <code>REFRESH</code> retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached document.</p>
+    /// <p>The action to take on the cached client metadata document. Valid values are as follows:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>REFRESH</code>: Retrieve the document from the URL again.</p></li>
+    /// <li>
+    /// <p><code>INVALIDATE</code>: Remove the cached document.</p></li>
+    /// </ul>
     pub fn set_action(mut self, input: ::std::option::Option<crate::types::CimdCacheActionType>) -> Self {
         self.inner = self.inner.set_action(input);
         self
     }
-    /// <p>The action to take on the cached client metadata document. <code>REFRESH</code> retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached document.</p>
+    /// <p>The action to take on the cached client metadata document. Valid values are as follows:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>REFRESH</code>: Retrieve the document from the URL again.</p></li>
+    /// <li>
+    /// <p><code>INVALIDATE</code>: Remove the cached document.</p></li>
+    /// </ul>
     pub fn get_action(&self) -> &::std::option::Option<crate::types::CimdCacheActionType> {
         self.inner.get_action()
     }

@@ -22,7 +22,9 @@ impl crate::operation::delete_user_pool_client::builders::DeleteUserPoolClientIn
 }
 /// Fluent builder constructing a request to `DeleteUserPoolClient`.
 ///
-/// <p>Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.</p>
+/// <p>Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.</p><note>
+/// <p>Deleting an app client doesn't delete the managed login branding style or the terms documents that the app client displayed. Those resources remain in your user pool, and you can assign them to other app clients or delete them.</p>
+/// </note>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteUserPoolClientFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

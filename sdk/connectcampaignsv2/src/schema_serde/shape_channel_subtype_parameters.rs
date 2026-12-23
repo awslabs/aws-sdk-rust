@@ -39,6 +39,16 @@ static CHANNELSUBTYPEPARAMETERS_MEMBER_WHATSAPP: ::aws_smithy_schema::Schema<'st
     "whatsApp",
     3,
 );
+static CHANNELSUBTYPEPARAMETERS_MEMBER_TASK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connectcampaignsv2#ChannelSubtypeParameters$task",
+        "com.amazonaws.connectcampaignsv2",
+        "ChannelSubtypeParameters",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "task",
+    4,
+);
 static CHANNELSUBTYPEPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connectcampaignsv2#ChannelSubtypeParameters",
@@ -51,6 +61,7 @@ static CHANNELSUBTYPEPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         &CHANNELSUBTYPEPARAMETERS_MEMBER_SMS,
         &CHANNELSUBTYPEPARAMETERS_MEMBER_EMAIL,
         &CHANNELSUBTYPEPARAMETERS_MEMBER_WHATSAPP,
+        &CHANNELSUBTYPEPARAMETERS_MEMBER_TASK,
     ],
 );
 impl crate::types::ChannelSubtypeParameters {
@@ -80,6 +91,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ChannelSub
             Self::WhatsApp(val) => {
                 ser.write_struct(&CHANNELSUBTYPEPARAMETERS_MEMBER_WHATSAPP, val)?;
             }
+            Self::Task(val) => {
+                ser.write_struct(&CHANNELSUBTYPEPARAMETERS_MEMBER_TASK, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -105,6 +119,7 @@ impl crate::types::ChannelSubtypeParameters {
                 Some(1) => Self::Sms(crate::types::SmsChannelSubtypeParameters::deserialize(deser)?),
                 Some(2) => Self::Email(crate::types::EmailChannelSubtypeParameters::deserialize(deser)?),
                 Some(3) => Self::WhatsApp(crate::types::WhatsAppChannelSubtypeParameters::deserialize(deser)?),
+                Some(4) => Self::Task(crate::types::TaskChannelSubtypeParameters::deserialize(deser)?),
                 _ => Self::Unknown,
             });
             Ok(())

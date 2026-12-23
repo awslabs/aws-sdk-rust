@@ -1,0 +1,4 @@
+AWS4-ECDSA-P256-SHA256
+20150830T123600Z
+20150830/service/aws4_request
+9658ec4bcf7bf11cdecbf486f3b53bdd7abe6ce9d0e9fdf3262ebc029e6cbe44

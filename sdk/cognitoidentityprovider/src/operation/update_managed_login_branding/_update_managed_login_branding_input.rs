@@ -7,6 +7,8 @@ pub struct UpdateManagedLoginBrandingInput {
     pub user_pool_id: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the managed login branding style that you want to update.</p>
     pub managed_login_branding_id: ::std::option::Option<::std::string::String>,
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub managed_login_branding_name: ::std::option::Option<::std::string::String>,
     /// <p>When <code>true</code>, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
     pub use_cognito_provided_values: ::std::option::Option<bool>,
@@ -35,6 +37,10 @@ impl UpdateManagedLoginBrandingInput {
     /// <p>The ID of the managed login branding style that you want to update.</p>
     pub fn managed_login_branding_id(&self) -> ::std::option::Option<&str> {
         self.managed_login_branding_id.as_deref()
+    }
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub fn managed_login_branding_name(&self) -> ::std::option::Option<&str> {
+        self.managed_login_branding_name.as_deref()
     }
     /// <p>When <code>true</code>, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
@@ -68,6 +74,7 @@ impl ::std::fmt::Debug for UpdateManagedLoginBrandingInput {
         let mut formatter = f.debug_struct("UpdateManagedLoginBrandingInput");
         formatter.field("user_pool_id", &self.user_pool_id);
         formatter.field("managed_login_branding_id", &self.managed_login_branding_id);
+        formatter.field("managed_login_branding_name", &self.managed_login_branding_name);
         formatter.field("use_cognito_provided_values", &self.use_cognito_provided_values);
         formatter.field("settings", &self.settings);
         formatter.field("assets", &self.assets);
@@ -103,6 +110,7 @@ impl UpdateManagedLoginBrandingInput {
 pub struct UpdateManagedLoginBrandingInputBuilder {
     pub(crate) user_pool_id: ::std::option::Option<::std::string::String>,
     pub(crate) managed_login_branding_id: ::std::option::Option<::std::string::String>,
+    pub(crate) managed_login_branding_name: ::std::option::Option<::std::string::String>,
     pub(crate) use_cognito_provided_values: ::std::option::Option<bool>,
     pub(crate) settings: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) assets: ::std::option::Option<::std::vec::Vec<crate::types::AssetType>>,
@@ -136,6 +144,20 @@ impl UpdateManagedLoginBrandingInputBuilder {
     /// <p>The ID of the managed login branding style that you want to update.</p>
     pub fn get_managed_login_branding_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.managed_login_branding_id
+    }
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub fn managed_login_branding_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.managed_login_branding_name = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub fn set_managed_login_branding_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.managed_login_branding_name = input;
+        self
+    }
+    /// <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
+    pub fn get_managed_login_branding_name(&self) -> &::std::option::Option<::std::string::String> {
+        &self.managed_login_branding_name
     }
     /// <p>When <code>true</code>, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
@@ -252,6 +274,7 @@ impl UpdateManagedLoginBrandingInputBuilder {
         ::std::result::Result::Ok(crate::operation::update_managed_login_branding::UpdateManagedLoginBrandingInput {
             user_pool_id: self.user_pool_id,
             managed_login_branding_id: self.managed_login_branding_id,
+            managed_login_branding_name: self.managed_login_branding_name,
             use_cognito_provided_values: self.use_cognito_provided_values,
             settings: crate::document_v2_slot::public_value(self.settings_v2.as_ref(), self.settings),
             assets: self.assets,
@@ -264,6 +287,7 @@ impl ::std::fmt::Debug for UpdateManagedLoginBrandingInputBuilder {
         let mut formatter = f.debug_struct("UpdateManagedLoginBrandingInputBuilder");
         formatter.field("user_pool_id", &self.user_pool_id);
         formatter.field("managed_login_branding_id", &self.managed_login_branding_id);
+        formatter.field("managed_login_branding_name", &self.managed_login_branding_name);
         formatter.field("use_cognito_provided_values", &self.use_cognito_provided_values);
         formatter.field("settings", &self.settings);
         formatter.field("assets", &self.assets);

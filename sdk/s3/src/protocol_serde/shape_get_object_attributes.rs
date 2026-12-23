@@ -199,12 +199,13 @@ pub fn ser_get_object_attributes_headers(
     if let ::std::option::Option::Some(inner_7) = &input.sse_customer_key {
         let formatted_8 = inner_7.as_str();
         let header_value = formatted_8;
-        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
+        let mut header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "sse_customer_key",
                 format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
             )
         })?;
+        header_value.set_sensitive(true);
         builder = builder.header("x-amz-server-side-encryption-customer-key", header_value);
     }
     if let ::std::option::Option::Some(inner_9) = &input.sse_customer_key_md5 {
@@ -242,7 +243,8 @@ pub fn ser_get_object_attributes_headers(
     }
     if let ::std::option::Option::Some(inner_15) = &input.object_attributes {
         // Empty vec in header is serialized as an empty string
-        if inner_15.is_empty() {
+        #[allow(clippy::needless_borrow)]
+        if (inner_15).is_empty() {
             builder = builder.header("x-amz-object-attributes", "");
         } else {
             for inner_16 in inner_15 {

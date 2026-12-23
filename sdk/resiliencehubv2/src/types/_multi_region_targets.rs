@@ -4,19 +4,19 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct MultiRegionTargets {
-    /// <p>The recovery time objective (RTO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This is the longest time that your workload can take to recover if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub rto_in_minutes: ::std::option::Option<i32>,
-    /// <p>The recovery point objective (RPO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery point objective (RPO) target for multi-Region, in minutes. This is the most data loss, measured in time, that your workload can tolerate if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub rpo_in_minutes: ::std::option::Option<i32>,
     /// <p>The disaster recovery approach for multi-Region.</p>
     pub disaster_recovery_approach: ::std::option::Option<crate::types::MultiRegionDisasterRecoveryApproach>,
 }
 impl MultiRegionTargets {
-    /// <p>The recovery time objective (RTO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This is the longest time that your workload can take to recover if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn rto_in_minutes(&self) -> ::std::option::Option<i32> {
         self.rto_in_minutes
     }
-    /// <p>The recovery point objective (RPO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery point objective (RPO) target for multi-Region, in minutes. This is the most data loss, measured in time, that your workload can tolerate if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn rpo_in_minutes(&self) -> ::std::option::Option<i32> {
         self.rpo_in_minutes
     }
@@ -41,31 +41,31 @@ pub struct MultiRegionTargetsBuilder {
     pub(crate) disaster_recovery_approach: ::std::option::Option<crate::types::MultiRegionDisasterRecoveryApproach>,
 }
 impl MultiRegionTargetsBuilder {
-    /// <p>The recovery time objective (RTO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This is the longest time that your workload can take to recover if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn rto_in_minutes(mut self, input: i32) -> Self {
         self.rto_in_minutes = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The recovery time objective (RTO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This is the longest time that your workload can take to recover if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn set_rto_in_minutes(mut self, input: ::std::option::Option<i32>) -> Self {
         self.rto_in_minutes = input;
         self
     }
-    /// <p>The recovery time objective (RTO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This is the longest time that your workload can take to recover if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn get_rto_in_minutes(&self) -> &::std::option::Option<i32> {
         &self.rto_in_minutes
     }
-    /// <p>The recovery point objective (RPO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery point objective (RPO) target for multi-Region, in minutes. This is the most data loss, measured in time, that your workload can tolerate if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn rpo_in_minutes(mut self, input: i32) -> Self {
         self.rpo_in_minutes = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The recovery point objective (RPO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery point objective (RPO) target for multi-Region, in minutes. This is the most data loss, measured in time, that your workload can tolerate if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn set_rpo_in_minutes(mut self, input: ::std::option::Option<i32>) -> Self {
         self.rpo_in_minutes = input;
         self
     }
-    /// <p>The recovery point objective (RPO) target for multi-Region, in minutes.</p>
+    /// <p>Specifies the recovery point objective (RPO) target for multi-Region, in minutes. This is the most data loss, measured in time, that your workload can tolerate if a Region fails. Valid values are 0–129,600 (90 days).</p>
     pub fn get_rpo_in_minutes(&self) -> &::std::option::Option<i32> {
         &self.rpo_in_minutes
     }

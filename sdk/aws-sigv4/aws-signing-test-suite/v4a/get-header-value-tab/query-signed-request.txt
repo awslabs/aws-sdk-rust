@@ -1,0 +1,5 @@
+GET /?X-Amz-Algorithm=AWS4-ECDSA-P256-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20150830%2Fservice%2Faws4_request&X-Amz-Date=20150830T123600Z&X-Amz-SignedHeaders=host%3Bmy-header1%3Bmy-header2&X-Amz-Expires=3600&X-Amz-Region-Set=us-east-1&X-Amz-Signature=3044022056a31f136b8318cd2cb290ced56f57624a074e84abcb54e3ea29877df625f64c02201ebd23ede48ab1f07c8fe62791e61d532c3fcf6f8d5a42fb2ebae5faeda95c8d HTTP/1.1
+Host:example.amazonaws.com
+My-Header1:value1	value2
+My-Header2:"a		b 	 c"
+

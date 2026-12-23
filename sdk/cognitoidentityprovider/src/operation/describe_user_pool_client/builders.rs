@@ -22,7 +22,8 @@ impl crate::operation::describe_user_pool_client::builders::DescribeUserPoolClie
 }
 /// Fluent builder constructing a request to `DescribeUserPoolClient`.
 ///
-/// <p>Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App clients</a>.</p><note>
+/// <p>Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App clients</a>.</p>
+/// <p>The response includes <code>ClientSecret</code> only when Amazon Cognito generated the app client's original secret and you haven't deleted it. The response doesn't include custom secrets that you provided, or secrets that you added with <code>AddUserPoolClientSecret</code>. After you delete the original secret with <code>DeleteUserPoolClientSecret</code>, the response doesn't include <code>ClientSecret</code>. To get the IDs and creation dates of all of an app client's secrets without their values, use <code>ListUserPoolClientSecrets</code>.</p><note>
 /// <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p>
 /// <p class="title"><b>Learn more</b></p>
 /// <ul>

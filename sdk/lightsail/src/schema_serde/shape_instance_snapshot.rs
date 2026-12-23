@@ -173,6 +173,16 @@ static INSTANCESNAPSHOT_MEMBER_SIZE_IN_GB: ::aws_smithy_schema::Schema<'static> 
     "sizeInGb",
     15,
 );
+static INSTANCESNAPSHOT_MEMBER_FULL_SNAPSHOT_SIZE_IN_BYTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.lightsail#InstanceSnapshot$fullSnapshotSizeInBytes",
+        "com.amazonaws.lightsail",
+        "InstanceSnapshot",
+    ),
+    ::aws_smithy_schema::ShapeType::Long,
+    "fullSnapshotSizeInBytes",
+    16,
+);
 static INSTANCESNAPSHOT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lightsail#InstanceSnapshot", "com.amazonaws.lightsail", "InstanceSnapshot"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -193,6 +203,7 @@ static INSTANCESNAPSHOT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &INSTANCESNAPSHOT_MEMBER_FROM_BUNDLE_ID,
         &INSTANCESNAPSHOT_MEMBER_IS_FROM_AUTO_SNAPSHOT,
         &INSTANCESNAPSHOT_MEMBER_SIZE_IN_GB,
+        &INSTANCESNAPSHOT_MEMBER_FULL_SNAPSHOT_SIZE_IN_BYTES,
     ],
 );
 impl crate::types::InstanceSnapshot {
@@ -272,6 +283,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::InstanceSn
         }
         if let Some(ref val) = self.size_in_gb {
             ser.write_integer(&INSTANCESNAPSHOT_MEMBER_SIZE_IN_GB, *val)?;
+        }
+        if let Some(ref val) = self.full_snapshot_size_in_bytes {
+            ser.write_long(&INSTANCESNAPSHOT_MEMBER_FULL_SNAPSHOT_SIZE_IN_BYTES, *val)?;
         }
         Ok(())
     }
@@ -414,6 +428,13 @@ impl crate::types::builders::InstanceSnapshotBuilder {
                         deser.read_null()?;
                     } else {
                         self.size_in_gb = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(16) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.full_snapshot_size_in_bytes = Some(deser.read_long(member)?);
                     }
                 }
                 _ => {}

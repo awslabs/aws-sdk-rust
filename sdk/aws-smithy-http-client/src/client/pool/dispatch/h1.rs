@@ -452,15 +452,18 @@ mod tests {
     use crate::client::pool::origin::OriginKey;
     use crate::client::pool::partition::EligibilityGroup;
     use crate::client::pool::partition::Spawn;
-    use crate::client::pool::registry::PartitionState;
+    use crate::client::pool::registry::{PartitionState, MIN_RELEASE_SCAN_CELLS};
     use crate::client::pool::stats::CellConnectionStats;
     use crate::client::pool::{
-        Client, ConnectionId, ConnectionPool, DriverSpawner, Partition, PartitionId,
+        Client, ConnectionEvent, ConnectionId, ConnectionPool, DriverSpawner, LogicalCloseCause,
+        Partition, PartitionId,
     };
     use crate::client::timeout::test::{NeverConnects, NeverReplies};
     use crate::sync::Arc;
     use aws_smithy_async::rt::sleep::TokioSleep;
+    use aws_smithy_async::test_util::tick_advance_sleep::tick_advance_time_and_sleep;
     use aws_smithy_runtime_api::client::connection::CaptureSmithyConnection;
+    use aws_smithy_runtime_api::client::dns::{DnsFuture, ResolveDns};
     use aws_smithy_runtime_api::client::http::{HttpClient, HttpConnector, HttpConnectorSettings};
     use aws_smithy_runtime_api::client::orchestrator::HttpRequest;
     use aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder;
@@ -470,6 +473,7 @@ mod tests {
     use hyper_util::rt::TokioIo;
     use std::future::Future;
     use std::io::{self, IoSlice};
+    use std::net::{IpAddr, Ipv4Addr};
     use std::num::NonZeroUsize;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc as StdArc;
@@ -744,7 +748,9 @@ mod tests {
         }
     }
 
-    async fn serve_connection(mut stream: TcpStream) {
+    async fn serve_connection(
+        mut stream: impl tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
+    ) {
         let mut buffered = Vec::new();
         let mut read = [0_u8; 4096];
         loop {
@@ -1621,6 +1627,479 @@ mod tests {
             .unwrap();
         let body = response.take_body().collect().await.unwrap().to_bytes();
         assert_eq!(hyper::body::Bytes::from_static(b"ok"), body);
+    }
+
+    #[derive(Debug)]
+    struct LoopbackResolver;
+
+    impl ResolveDns for LoopbackResolver {
+        fn resolve_dns<'a>(&'a self, _name: &'a str) -> DnsFuture<'a> {
+            DnsFuture::ready(Ok(vec![IpAddr::V4(Ipv4Addr::LOCALHOST)]))
+        }
+    }
+
+    /// Answers one request on each accepted connection and then closes it.
+    async fn start_closing_server() -> (u16, tokio::task::JoinHandle<()>) {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let task = tokio::spawn(async move {
+            while let Ok((mut stream, _)) = listener.accept().await {
+                tokio::spawn(async move {
+                    if read_request_head(&mut stream).await {
+                        let _ = stream
+                            .write_all(
+                                b"HTTP/1.1 200 OK\r\ncontent-length: 2\r\nconnection: close\r\n\r\nok",
+                            )
+                            .await;
+                    }
+                });
+            }
+        });
+        (port, task)
+    }
+
+    /// How the peer of an [`InMemoryConnector`] connection answers.
+    #[derive(Clone, Copy, Debug)]
+    enum InMemoryPeer {
+        /// Serves HTTP/1 requests and keeps the connection open between them.
+        Http1KeepAlive,
+        /// Serves HTTP/2 over a transport that reports negotiated HTTP/2.
+        Http2,
+        /// Refuses every connection.
+        Refused,
+    }
+
+    /// Transport whose peer runs in the same process, so no socket is used.
+    struct InMemoryIo {
+        io: TokioIo<tokio::io::DuplexStream>,
+        negotiated_h2: bool,
+    }
+
+    impl hyper::rt::Read for InMemoryIo {
+        fn poll_read(
+            mut self: Pin<&mut Self>,
+            cx: &mut Context<'_>,
+            buf: hyper::rt::ReadBufCursor<'_>,
+        ) -> Poll<io::Result<()>> {
+            hyper::rt::Read::poll_read(Pin::new(&mut self.io), cx, buf)
+        }
+    }
+
+    impl hyper::rt::Write for InMemoryIo {
+        fn poll_write(
+            mut self: Pin<&mut Self>,
+            cx: &mut Context<'_>,
+            buf: &[u8],
+        ) -> Poll<io::Result<usize>> {
+            hyper::rt::Write::poll_write(Pin::new(&mut self.io), cx, buf)
+        }
+
+        fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+            hyper::rt::Write::poll_flush(Pin::new(&mut self.io), cx)
+        }
+
+        fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+            hyper::rt::Write::poll_shutdown(Pin::new(&mut self.io), cx)
+        }
+    }
+
+    impl Connection for InMemoryIo {
+        fn connected(&self) -> Connected {
+            if self.negotiated_h2 {
+                Connected::new().negotiated_h2()
+            } else {
+                Connected::new()
+            }
+        }
+    }
+
+    /// Connects every origin to an in-process peer and counts connections.
+    #[derive(Clone, Debug)]
+    struct InMemoryConnector {
+        peer: InMemoryPeer,
+        connections: StdArc<AtomicUsize>,
+    }
+
+    impl InMemoryConnector {
+        fn new(peer: InMemoryPeer) -> Self {
+            Self {
+                peer,
+                connections: StdArc::new(AtomicUsize::new(0)),
+            }
+        }
+
+        fn connections(&self) -> usize {
+            self.connections.load(Ordering::SeqCst)
+        }
+    }
+
+    impl Service<Uri> for InMemoryConnector {
+        type Response = InMemoryIo;
+        type Error = io::Error;
+        type Future =
+            Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send + 'static>>;
+
+        fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
+            Poll::Ready(Ok(()))
+        }
+
+        fn call(&mut self, _uri: Uri) -> Self::Future {
+            let peer = self.peer;
+            let connections = self.connections.clone();
+            Box::pin(async move {
+                let (client, server) = tokio::io::duplex(16 * 1024);
+                match peer {
+                    InMemoryPeer::Http1KeepAlive => drop(tokio::spawn(serve_connection(server))),
+                    InMemoryPeer::Http2 => drop(tokio::spawn(serve_http2_connection(server))),
+                    InMemoryPeer::Refused => {
+                        return Err(io::Error::new(
+                            io::ErrorKind::ConnectionRefused,
+                            "in-memory peer refused the connection",
+                        ));
+                    }
+                }
+                connections.fetch_add(1, Ordering::SeqCst);
+                Ok(InMemoryIo {
+                    io: TokioIo::new(client),
+                    negotiated_h2: matches!(peer, InMemoryPeer::Http2),
+                })
+            })
+        }
+    }
+
+    /// Answers every HTTP/2 request on one connection with `ok`.
+    async fn serve_http2_connection(stream: tokio::io::DuplexStream) {
+        let service = hyper::service::service_fn(|_request| async {
+            Ok::<_, std::convert::Infallible>(Response::new(http_body_util::Full::new(
+                hyper::body::Bytes::from_static(b"ok"),
+            )))
+        });
+        let _ = hyper::server::conn::http2::Builder::new(hyper_util::rt::TokioExecutor::new())
+            .serve_connection(TokioIo::new(stream), service)
+            .await;
+    }
+
+    /// Resolves and drops one cell for each distinct origin, as a request that
+    /// fails before establishment would.
+    fn publish_distinct_origins(
+        pool: &ConnectionPool,
+        partition: &PartitionState,
+        prefix: &str,
+        origins: std::ops::Range<usize>,
+    ) {
+        for index in origins {
+            let uri = format!("http://{prefix}-{index}.example.com/")
+                .parse()
+                .unwrap();
+            drop(pool.inner.registry.resolve_cell(partition, &uri).unwrap());
+        }
+    }
+
+    #[tokio::test]
+    async fn closed_connections_do_not_retain_cells_for_distinct_origins() {
+        const ORIGINS: usize = 300;
+        let (port, server) = start_closing_server().await;
+        let pool = ConnectionPool::builder()
+            .dns_resolver(LoopbackResolver)
+            .build_http()
+            .unwrap();
+        let partition = anonymous_partition(&pool);
+
+        for index in 0..ORIGINS {
+            let uri = format!("http://origin-{index}.example.com:{port}/")
+                .parse()
+                .unwrap();
+            let response = request(&pool, partition.clone(), uri).await;
+            assert_eq!(
+                hyper::body::Bytes::from_static(b"ok"),
+                consume(response).await
+            );
+        }
+
+        assert!(
+            partition.cell_count() <= MIN_RELEASE_SCAN_CELLS,
+            "partition retained {} cells for {ORIGINS} origins whose connections closed",
+            partition.cell_count()
+        );
+        server.abort();
+    }
+
+    #[tokio::test]
+    async fn failed_establishments_do_not_retain_cells_for_distinct_origins() {
+        const ORIGINS: usize = 300;
+        let pool = ConnectionPool::builder()
+            .build_with_connector(InMemoryConnector::new(InMemoryPeer::Refused))
+            .unwrap();
+        let partition = anonymous_partition(&pool);
+
+        for index in 0..ORIGINS {
+            let request = Request::get(format!("http://origin-{index}.example.com/"))
+                .body(SdkBody::empty())
+                .unwrap();
+            let result = pool
+                .send_request(partition.clone(), request, RequestOptions::default())
+                .await;
+            assert!(result.is_err(), "a refused connection returned a response");
+        }
+
+        assert!(
+            partition.cell_count() <= MIN_RELEASE_SCAN_CELLS,
+            "partition retained {} cells for {ORIGINS} origins whose establishment failed",
+            partition.cell_count()
+        );
+    }
+
+    #[tokio::test]
+    async fn idle_connections_stay_reusable_while_other_origins_come_and_go() {
+        let keep_alive = TestServer::start().await;
+        let (port, closing) = start_closing_server().await;
+        let pool = ConnectionPool::builder()
+            .dns_resolver(LoopbackResolver)
+            .build_http()
+            .unwrap();
+        let partition = anonymous_partition(&pool);
+
+        consume(request(&pool, partition.clone(), keep_alive.uri("/first")).await).await;
+        for index in 0..300 {
+            let uri = format!("http://origin-{index}.example.com:{port}/")
+                .parse()
+                .unwrap();
+            consume(request(&pool, partition.clone(), uri).await).await;
+        }
+        consume(request(&pool, partition.clone(), keep_alive.uri("/second")).await).await;
+
+        assert_eq!(
+            1,
+            keep_alive.accepted(),
+            "the idle connection was not reused after other origins were published"
+        );
+        closing.abort();
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn expired_connections_do_not_retain_cells_under_concurrent_requests() {
+        const TASKS: usize = 4;
+        const ROUNDS: usize = 20;
+        const PER_TASK: usize = 125;
+        const PER_ROUND: usize = TASKS * PER_TASK;
+        const IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+        // A release keeps only referenced cells, and the next release waits
+        // until the partition holds twice what the last one kept. During a
+        // round only that round's cells and the one cell maintenance visits
+        // can be referenced, however requests and scans interleave.
+        const BOUND: usize = 2 * (PER_ROUND + 1);
+        let (time, sleep) = tick_advance_time_and_sleep();
+        let partition_id = PartitionId::from_index(7);
+        let tasks_running = StdArc::new(AtomicUsize::new(0));
+        let pool = ConnectionPool::builder()
+            .idle_timeout(IDLE_TIMEOUT)
+            .time_source(time.clone())
+            .sleep_impl(sleep)
+            .partitions([Partition::new(
+                partition_id,
+                DriverSpawner::new(TrackingSpawner {
+                    active: tasks_running.clone(),
+                }),
+            )])
+            .build_with_connector(InMemoryConnector::new(InMemoryPeer::Http1KeepAlive))
+            .unwrap();
+        let partition = pool.inner.registry.partition(partition_id).unwrap();
+
+        for round in 0..ROUNDS {
+            let mut tasks = Vec::new();
+            for task in 0..TASKS {
+                let pool = pool.clone();
+                let partition = partition.clone();
+                tasks.push(tokio::spawn(async move {
+                    for index in 0..PER_TASK {
+                        let uri = format!("http://origin-{round}-{task}-{index}.example.com/")
+                            .parse()
+                            .unwrap();
+                        consume(request(&pool, partition.clone(), uri).await).await;
+                    }
+                }));
+            }
+            // Advancing the clock while the requests run makes idle scans on
+            // other workers overlap their publications. Advancing continues
+            // until only the maintenance task is left, so every connection of
+            // this round has expired and its driver has ended.
+            tokio::time::timeout(std::time::Duration::from_secs(30), async {
+                while !tasks.iter().all(|task| task.is_finished())
+                    || tasks_running.load(Ordering::SeqCst) > 1
+                {
+                    time.tick(IDLE_TIMEOUT).await;
+                    tokio::task::yield_now().await;
+                }
+            })
+            .await
+            .expect("the connections of a round did not expire");
+            for task in tasks {
+                task.await.unwrap();
+            }
+
+            assert!(
+                partition.cell_count() <= BOUND,
+                "partition retained {} cells for {} origins whose connections expired (bound {BOUND})",
+                partition.cell_count(),
+                (round + 1) * PER_ROUND
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn publication_during_an_idle_scan_releases_other_unreferenced_cells() {
+        const UNREFERENCED: usize = 60;
+        const IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+        let (time, sleep) = tick_advance_time_and_sleep();
+        let pool_slot: StdArc<std::sync::Mutex<Option<ConnectionPool>>> = Default::default();
+        let after_release: StdArc<std::sync::Mutex<Option<usize>>> = Default::default();
+        // Idle expiry reports the close from inside the maintenance scan, so
+        // the publications made here overlap that scan.
+        let listener = {
+            let pool_slot = pool_slot.clone();
+            let after_release = after_release.clone();
+            move |event: &ConnectionEvent<'_>| {
+                let ConnectionEvent::LogicalClose(close) = event else {
+                    return;
+                };
+                if close.cause() != LogicalCloseCause::IdleTimeout {
+                    return;
+                }
+                let Some(pool) = pool_slot.lock().unwrap().clone() else {
+                    return;
+                };
+                let partition = anonymous_partition(&pool);
+                let mut previous = partition.cell_count();
+                for index in 0..1_000 {
+                    publish_distinct_origins(&pool, &partition, "published", index..index + 1);
+                    let count = partition.cell_count();
+                    if count < previous {
+                        *after_release.lock().unwrap() = Some(count);
+                        return;
+                    }
+                    previous = count;
+                }
+            }
+        };
+        let pool = ConnectionPool::builder()
+            .idle_timeout(IDLE_TIMEOUT)
+            .time_source(time.clone())
+            .sleep_impl(sleep)
+            .event_listener(listener)
+            .build_with_connector(InMemoryConnector::new(InMemoryPeer::Http1KeepAlive))
+            .unwrap();
+        *pool_slot.lock().unwrap() = Some(pool.clone());
+        let partition = anonymous_partition(&pool);
+
+        let idle = "http://idle.example.com/".parse().unwrap();
+        consume(request(&pool, partition.clone(), idle).await).await;
+        publish_distinct_origins(&pool, &partition, "unreferenced", 0..UNREFERENCED);
+        assert_eq!(
+            UNREFERENCED + 1,
+            partition.cell_count(),
+            "the scan must start with every cell still published"
+        );
+
+        // Advancing past the idle deadline lets the maintenance scan close the
+        // idle connection.
+        time.tick(IDLE_TIMEOUT).await;
+        for _ in 0..100 {
+            if after_release.lock().unwrap().is_some() {
+                break;
+            }
+            tokio::task::yield_now().await;
+        }
+        pool_slot.lock().unwrap().take();
+
+        let after_release = after_release
+            .lock()
+            .unwrap()
+            .expect("no publication during the idle scan released a cell");
+        // Only the cell the scan is visiting and the cell just published stay.
+        assert_eq!(
+            2, after_release,
+            "a publication during the idle scan kept {after_release} cells for {UNREFERENCED} unreferenced origins"
+        );
+    }
+
+    #[tokio::test]
+    async fn expired_http2_connections_do_not_retain_cells_for_distinct_origins() {
+        const ORIGINS: usize = 300;
+        const IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+        let (time, sleep) = tick_advance_time_and_sleep();
+        let tasks_running = StdArc::new(AtomicUsize::new(0));
+        let partition_id = PartitionId::from_index(7);
+        let connector = InMemoryConnector::new(InMemoryPeer::Http2);
+        let pool = ConnectionPool::builder()
+            .idle_timeout(IDLE_TIMEOUT)
+            .time_source(time.clone())
+            .sleep_impl(sleep)
+            .partitions([Partition::new(
+                partition_id,
+                DriverSpawner::new(TrackingSpawner {
+                    active: tasks_running.clone(),
+                }),
+            )])
+            .build_with_connector(connector.clone())
+            .unwrap();
+        let partition = pool.inner.registry.partition(partition_id).unwrap();
+
+        for index in 0..ORIGINS {
+            let uri = format!("http://origin-{index}.example.com/")
+                .parse()
+                .unwrap();
+            let response = request(&pool, partition.clone(), uri).await;
+            assert_eq!(http_1x::Version::HTTP_2, response.version());
+            assert_eq!(
+                hyper::body::Bytes::from_static(b"ok"),
+                consume(response).await
+            );
+        }
+        assert_eq!(ORIGINS, connector.connections());
+
+        // Advancing past every idle deadline lets the maintenance scan close
+        // every connection.
+        time.tick(IDLE_TIMEOUT).await;
+        // Wait until only the maintenance task is left, so every driver has
+        // ended and dropped its cell references.
+        for _ in 0..100 {
+            if tasks_running.load(Ordering::SeqCst) == 1 {
+                break;
+            }
+            tokio::task::yield_now().await;
+        }
+        assert_eq!(
+            1,
+            tasks_running.load(Ordering::SeqCst),
+            "the expired HTTP/2 connections did not close"
+        );
+        publish_distinct_origins(&pool, &partition, "later", 0..ORIGINS);
+
+        assert!(
+            partition.cell_count() <= MIN_RELEASE_SCAN_CELLS,
+            "partition retained {} cells for {ORIGINS} origins whose HTTP/2 connections expired",
+            partition.cell_count()
+        );
+    }
+
+    #[tokio::test]
+    async fn idle_http2_connections_stay_reusable_while_other_origins_come_and_go() {
+        let connector = InMemoryConnector::new(InMemoryPeer::Http2);
+        let pool = ConnectionPool::builder()
+            .build_with_connector(connector.clone())
+            .unwrap();
+        let partition = anonymous_partition(&pool);
+        let kept: Uri = "http://kept.example.com/".parse().unwrap();
+
+        consume(request(&pool, partition.clone(), kept.clone()).await).await;
+        publish_distinct_origins(&pool, &partition, "other", 0..1_000);
+        consume(request(&pool, partition.clone(), kept).await).await;
+
+        assert_eq!(
+            1,
+            connector.connections(),
+            "the idle HTTP/2 connection was not reused after other origins were published"
+        );
     }
 
     #[tokio::test]

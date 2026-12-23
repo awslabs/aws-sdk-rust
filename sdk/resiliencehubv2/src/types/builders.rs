@@ -197,6 +197,8 @@ pub use crate::types::_observability_alarm_summary::ObservabilityAlarmSummaryBui
 
 pub use crate::types::_s3_report_output_configuration::S3ReportOutputConfigurationBuilder;
 
+pub use crate::types::_attributed_resource::AttributedResourceBuilder;
+
 pub use crate::types::_edge_property_summary::EdgePropertySummaryBuilder;
 
 pub use crate::types::_alarm_state_change_detail::AlarmStateChangeDetailBuilder;

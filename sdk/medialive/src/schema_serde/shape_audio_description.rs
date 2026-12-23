@@ -153,6 +153,17 @@ static AUDIODESCRIPTION_MEMBER_DVB_DASH_ACCESSIBILITY: ::aws_smithy_schema::Sche
     12,
 )
 .with_json_name("dvbDashAccessibility");
+static AUDIODESCRIPTION_MEMBER_ARIB_DYNAMIC_AUDIO_TRACK: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#AudioDescription$AribDynamicAudioTrack",
+        "com.amazonaws.medialive",
+        "AudioDescription",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "AribDynamicAudioTrack",
+    13,
+)
+.with_json_name("aribDynamicAudioTrack");
 static AUDIODESCRIPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.medialive#AudioDescription", "com.amazonaws.medialive", "AudioDescription"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -170,6 +181,7 @@ static AUDIODESCRIPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &AUDIODESCRIPTION_MEMBER_STREAM_NAME,
         &AUDIODESCRIPTION_MEMBER_AUDIO_DASH_ROLES,
         &AUDIODESCRIPTION_MEMBER_DVB_DASH_ACCESSIBILITY,
+        &AUDIODESCRIPTION_MEMBER_ARIB_DYNAMIC_AUDIO_TRACK,
     ],
 );
 impl crate::types::AudioDescription {
@@ -232,6 +244,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AudioDescr
         }
         if let Some(ref val) = self.dvb_dash_accessibility {
             ser.write_string(&AUDIODESCRIPTION_MEMBER_DVB_DASH_ACCESSIBILITY, val.as_str())?;
+        }
+        if let Some(ref val) = self.arib_dynamic_audio_track {
+            ser.write_integer(&AUDIODESCRIPTION_MEMBER_ARIB_DYNAMIC_AUDIO_TRACK, *val)?;
         }
         Ok(())
     }
@@ -350,6 +365,13 @@ impl crate::types::builders::AudioDescriptionBuilder {
                         deser.read_null()?;
                     } else {
                         self.dvb_dash_accessibility = Some(crate::types::DvbDashAccessibility::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.arib_dynamic_audio_track = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

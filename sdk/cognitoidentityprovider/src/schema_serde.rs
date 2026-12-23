@@ -151,9 +151,17 @@ pub(crate) mod shape_analytics_metadata_type;
 
 pub(crate) mod shape_asset_type;
 
+pub(crate) mod shape_associate_managed_login_branding_input_input;
+
+pub(crate) mod shape_associate_managed_login_branding_output_output;
+
 pub(crate) mod shape_associate_software_token_input_input;
 
 pub(crate) mod shape_associate_software_token_output_output;
+
+pub(crate) mod shape_associate_terms_input_input;
+
+pub(crate) mod shape_associate_terms_output_output;
 
 pub(crate) mod shape_attribute_type;
 
@@ -385,6 +393,14 @@ pub(crate) mod shape_device_secret_verifier_config_type;
 
 pub(crate) mod shape_device_type;
 
+pub(crate) mod shape_disassociate_managed_login_branding_input_input;
+
+pub(crate) mod shape_disassociate_managed_login_branding_output_output;
+
+pub(crate) mod shape_disassociate_terms_input_input;
+
+pub(crate) mod shape_disassociate_terms_output_output;
+
 pub(crate) mod shape_domain_description_type;
 
 pub(crate) mod shape_duplicate_provider_exception;
@@ -565,6 +581,14 @@ pub(crate) mod shape_list_identity_providers_input_input;
 
 pub(crate) mod shape_list_identity_providers_output_output;
 
+pub(crate) mod shape_list_managed_login_branding_associations_input_input;
+
+pub(crate) mod shape_list_managed_login_branding_associations_output_output;
+
+pub(crate) mod shape_list_managed_login_brandings_input_input;
+
+pub(crate) mod shape_list_managed_login_brandings_output_output;
+
 pub(crate) mod shape_list_point_in_time_recoveries_input_input;
 
 pub(crate) mod shape_list_point_in_time_recoveries_output_output;
@@ -576,6 +600,10 @@ pub(crate) mod shape_list_resource_servers_output_output;
 pub(crate) mod shape_list_tags_for_resource_input_input;
 
 pub(crate) mod shape_list_tags_for_resource_output_output;
+
+pub(crate) mod shape_list_terms_associations_input_input;
+
+pub(crate) mod shape_list_terms_associations_output_output;
 
 pub(crate) mod shape_list_terms_input_input;
 
@@ -621,9 +649,13 @@ pub(crate) mod shape_log_configuration_type;
 
 pub(crate) mod shape_log_delivery_configuration_type;
 
+pub(crate) mod shape_managed_login_branding_association_type;
+
 pub(crate) mod shape_managed_login_branding_exists_exception;
 
 pub(crate) mod shape_managed_login_branding_type;
+
+pub(crate) mod shape_managed_login_brandings_description_type;
 
 pub(crate) mod shape_message_template_type;
 
@@ -780,6 +812,8 @@ pub(crate) mod shape_string_attribute_constraints_type;
 pub(crate) mod shape_tag_resource_input_input;
 
 pub(crate) mod shape_tag_resource_output_output;
+
+pub(crate) mod shape_terms_association_type;
 
 pub(crate) mod shape_terms_description_type;
 

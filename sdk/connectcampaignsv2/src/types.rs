@@ -47,6 +47,8 @@ pub use crate::types::_email_channel_subtype_config::EmailChannelSubtypeConfig;
 
 pub use crate::types::_whats_app_channel_subtype_config::WhatsAppChannelSubtypeConfig;
 
+pub use crate::types::_task_channel_subtype_config::TaskChannelSubtypeConfig;
+
 pub use crate::types::_event_trigger::EventTrigger;
 
 pub use crate::types::_local_time_zone_config::LocalTimeZoneConfig;
@@ -113,6 +115,10 @@ pub use crate::types::_whats_app_outbound_mode::WhatsAppOutboundMode;
 
 pub use crate::types::_whats_app_outbound_config::WhatsAppOutboundConfig;
 
+pub use crate::types::_task_outbound_mode::TaskOutboundMode;
+
+pub use crate::types::_task_outbound_config::TaskOutboundConfig;
+
 pub use crate::types::_local_time_zone_detection_scope::LocalTimeZoneDetectionScope;
 
 pub use crate::types::_open_hours::OpenHours;
@@ -161,6 +167,8 @@ pub use crate::types::_email_channel_subtype_parameters::EmailChannelSubtypePara
 
 pub use crate::types::_whats_app_channel_subtype_parameters::WhatsAppChannelSubtypeParameters;
 
+pub use crate::types::_task_channel_subtype_parameters::TaskChannelSubtypeParameters;
+
 pub use crate::types::_channel_context::ChannelContext;
 
 pub use crate::types::_timeout_config::TimeoutConfig;
@@ -179,7 +187,13 @@ pub use crate::types::_agent_action::AgentAction;
 
 pub use crate::types::_time_range::TimeRange;
 
+pub use crate::types::_task_reference::TaskReference;
+
+pub use crate::types::_segment_attribute_value::SegmentAttributeValue;
+
 pub use crate::types::_abandonment_rate_pacing_config::AbandonmentRatePacingConfig;
+
+pub use crate::types::_reference_type::ReferenceType;
 
 pub use crate::types::_connection_start_point::ConnectionStartPoint;
 
@@ -321,11 +335,15 @@ mod _q_connect_integration_identifier;
 
 mod _q_connect_integration_summary;
 
+mod _reference_type;
+
 mod _restricted_period;
 
 mod _restricted_periods;
 
 mod _schedule;
+
+mod _segment_attribute_value;
 
 mod _sms_channel_subtype_config;
 
@@ -342,6 +360,16 @@ mod _successful_campaign_state_response;
 mod _successful_profile_outbound_request;
 
 mod _successful_request;
+
+mod _task_channel_subtype_config;
+
+mod _task_channel_subtype_parameters;
+
+mod _task_outbound_config;
+
+mod _task_outbound_mode;
+
+mod _task_reference;
 
 mod _telephony_channel_subtype_config;
 

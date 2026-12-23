@@ -50,7 +50,7 @@ use super::super::partition::EligibilityGroup;
 use super::{AcquisitionOutcome, AcquisitionStep, EstablishmentPermit};
 use std::collections::{BTreeSet, HashMap};
 use std::num::NonZeroUsize;
-use std::task::{Context, Poll, Waker};
+use std::task::{Poll, Waker};
 
 /// Local waiter identity within one cell.
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -151,8 +151,6 @@ enum WaiterState {
     /// Cancellation won after reservation while the committed delivery was
     /// outside the lock.
     DeliveryCancelled {
-        /// Task detached for wake after the crossing payload is returned.
-        waker: Option<Waker>,
         /// Protocol outcome returned after the crossing closes, if one arrived first.
         pending_result: Option<AcquisitionOutcome>,
     },
@@ -454,8 +452,11 @@ impl AcquisitionQueue {
             let WaiterState::Waiting { waker, .. } = &mut record.state else {
                 unreachable!("selected requesting waiter left the waiting state");
             };
+            // Build the result while the waker is still state-owned: `result`
+            // can panic, and a detached waker would drop under the cell lock.
+            let outcome = result();
             let waker = waker.take();
-            record.state = WaiterState::Ready(result());
+            record.state = WaiterState::Ready(outcome);
             let retired =
                 DemandSnapshot::inactive(removed.demand.id, removed.demand.version.next());
             self.assert_consistent();
@@ -516,32 +517,50 @@ impl AcquisitionQueue {
     /// Removing another waiting record leaves the active demand unchanged.
     /// Cancellation while delivery is pending leaves a marker for the exact
     /// waiter commit to observe. A ready step is returned for cleanup after unlock.
+    ///
+    /// `released_waker` receives the cancelled waiter's waker. The caller
+    /// declares the slot before it takes the cell lock and drops it after
+    /// unlocking, so the waker's destructor cannot run under the lock, even if
+    /// this method panics. The waker is not woken: cancellation means the
+    /// acquisition future that registered it is being discarded.
+    ///
+    /// # Panics
+    ///
+    /// Panics in debug builds if `released_waker` already holds a waker.
     pub(super) fn cancel_waiter(
         &mut self,
         waiter: WaiterId,
         eligibility_group: &EligibilityGroup,
+        released_waker: &mut Option<Waker>,
     ) -> Option<WaiterCancellation> {
+        debug_assert!(released_waker.is_none());
+        // Move the waker into the caller's slot before any other change.
+        if let WaiterState::Waiting { waker, .. }
+        | WaiterState::DeliveryPending { waker, .. }
+        | WaiterState::Launching { waker, .. } = &mut self.records.get_mut(&waiter)?.state
+        {
+            *released_waker = waker.take();
+        }
         let state = &self.records.get(&waiter)?.state;
         let cancellation = if matches!(state, WaiterState::Waiting { .. }) {
             let is_head = matches!(
                 self.waiting,
                 WaitingQueueState::Active { head, .. } if head == waiter
             );
-            let demand_updates = if is_head {
+            let (demand_updates, record) = if is_head {
                 let removed = self.pop_head(eligibility_group);
                 debug_assert_eq!(waiter, removed.waiter);
                 let record = self
                     .records
                     .remove(&waiter)
                     .expect("cancelled head waiter disappeared");
-                debug_assert!(matches!(record.state, WaiterState::Waiting { .. }));
                 let retired =
                     DemandSnapshot::inactive(removed.demand.id, removed.demand.version.next());
-                [Some(retired), removed.successor]
+                ([Some(retired), removed.successor], record)
             } else {
-                self.remove_non_head(waiter);
-                [None, None]
+                ([None, None], self.remove_non_head(waiter))
             };
+            debug_assert!(matches!(record.state, WaiterState::Waiting { .. }));
             WaiterCancellation {
                 demand_updates,
                 returned_steps: [None, None],
@@ -549,19 +568,11 @@ impl AcquisitionQueue {
         } else if matches!(state, WaiterState::DeliveryPending { .. }) {
             self.remove_protocol_waiters(waiter);
             let record = self.records.get_mut(&waiter)?;
-            let WaiterState::DeliveryPending {
-                waker,
-                pending_result,
-            } = &mut record.state
-            else {
+            let WaiterState::DeliveryPending { pending_result, .. } = &mut record.state else {
                 unreachable!("delivery-pending waiter changed state under the cell lock");
             };
-            let waker = waker.take();
             let pending_result = pending_result.take();
-            record.state = WaiterState::DeliveryCancelled {
-                waker,
-                pending_result,
-            };
+            record.state = WaiterState::DeliveryCancelled { pending_result };
             WaiterCancellation {
                 demand_updates: [None, None],
                 returned_steps: [None, None],
@@ -605,6 +616,12 @@ impl AcquisitionQueue {
 
     /// Returns the next event or records the latest waker for a pending waiter.
     ///
+    /// `waker` carries a clone of the polling task's waker, taken before the
+    /// cell lock. On return it holds whichever waker this poll no longer needs —
+    /// the one it displaced, or the incoming clone when the registered waker
+    /// already wakes the same task. The caller drops it after unlocking so that
+    /// a custom raw-waker `drop` callback cannot re-enter a held cell lock.
+    ///
     /// # Panics
     ///
     /// Panics if `waiter` is unknown, was cancelled, or was already consumed
@@ -612,7 +629,7 @@ impl AcquisitionQueue {
     pub(super) fn poll_waiter(
         &mut self,
         waiter: WaiterId,
-        cx: &mut Context<'_>,
+        waker: &mut Option<Waker>,
     ) -> Poll<AcquisitionStep> {
         if matches!(
             self.records.get(&waiter).map(|record| &record.state),
@@ -651,7 +668,7 @@ impl AcquisitionQueue {
             .records
             .get_mut(&waiter)
             .expect("polled a cancelled, consumed, or unknown acquisition waiter");
-        let waker = match &mut record.state {
+        let registered = match &mut record.state {
             WaiterState::Waiting { waker, .. }
             | WaiterState::DeliveryPending { waker, .. }
             | WaiterState::Launching { waker, .. } => waker,
@@ -662,11 +679,16 @@ impl AcquisitionQueue {
                 unreachable!("ready waiter changed state under the cell lock")
             }
         };
-        if waker
+        let incoming = waker
             .as_ref()
-            .is_none_or(|waker| !waker.will_wake(cx.waker()))
+            .expect("poll_waiter requires the caller's waker clone");
+        if registered
+            .as_ref()
+            .is_none_or(|registered| !registered.will_wake(incoming))
         {
-            *waker = Some(cx.waker().clone());
+            // Leaves the displaced waker in `waker` for the caller to drop
+            // after unlocking; never drops it here.
+            *waker = std::mem::replace(registered, waker.take());
         }
         Poll::Pending
     }
@@ -783,11 +805,7 @@ impl AcquisitionQueue {
                 self.assert_consistent();
                 CellCommitOutcome::Committed { waker }
             }
-            WaiterState::DeliveryCancelled {
-                waker,
-                pending_result,
-            } => {
-                let waker = waker.take();
+            WaiterState::DeliveryCancelled { pending_result } => {
                 let pending_result = pending_result.take();
                 self.records.remove(&waiter);
                 CellCommitOutcome::Refused {
@@ -795,7 +813,7 @@ impl AcquisitionQueue {
                         pending_result.map(AcquisitionStep::Resolved),
                         Some(AcquisitionStep::StartEstablishment(permit)),
                     ],
-                    waker,
+                    waker: None,
                 }
             }
             WaiterState::Waiting { .. }
@@ -846,11 +864,7 @@ impl AcquisitionQueue {
                 self.assert_consistent();
                 CellCommitOutcome::Committed { waker }
             }
-            WaiterState::DeliveryCancelled {
-                waker,
-                pending_result,
-            } => {
-                let waker = waker.take();
+            WaiterState::DeliveryCancelled { pending_result } => {
                 let pending_result = pending_result.take();
                 self.records.remove(&waiter);
                 CellCommitOutcome::Refused {
@@ -858,7 +872,7 @@ impl AcquisitionQueue {
                         pending_result.map(AcquisitionStep::Resolved),
                         Some(AcquisitionStep::Resolved(result)),
                     ],
-                    waker,
+                    waker: None,
                 }
             }
             WaiterState::Waiting { .. }
@@ -924,9 +938,9 @@ impl AcquisitionQueue {
 
     /// Offers an H2 activation to the oldest compatible acquisition.
     ///
-    /// `cutoff` retains peer-route priority. A later waiter is left pending
-    /// until every live acquisition at or before the cutoff has received an
-    /// activation opportunity.
+    /// `cutoff` is the priority boundary of the gate that granted this turn.
+    /// The caller passes one only when the oldest compatible acquisition is at
+    /// or before it, so the offered acquisition is always within the boundary.
     pub(super) fn offer_h2_activation(
         &mut self,
         cutoff: Option<WaiterId>,
@@ -936,9 +950,10 @@ impl AcquisitionQueue {
         let Some(waiter) = self.oldest_h2_compatible_waiter() else {
             return (None, WaiterResolution::empty());
         };
-        if cutoff.is_some_and(|cutoff| waiter > cutoff) {
-            return (None, WaiterResolution::empty());
-        }
+        debug_assert!(
+            cutoff.is_none_or(|cutoff| waiter <= cutoff),
+            "HTTP/2 activation offered past its priority cutoff"
+        );
 
         (
             Some(waiter),
@@ -1317,7 +1332,8 @@ pub(super) enum CellCommitOutcome {
     Refused {
         /// Steps returned after unlocking.
         returned: [Option<AcquisitionStep>; 2],
-        /// Waiting task woken after assignment settlement.
+        /// Waiting task woken after assignment settlement. Present when a
+        /// local result made the waiter ready, absent when it was cancelled.
         waker: Option<Waker>,
     },
     /// The reserved waiter disappeared or entered an impossible state.
@@ -1403,7 +1419,7 @@ mod tests {
         assert!(no_new_demand.is_none());
 
         let cancelled = queue
-            .cancel_waiter(head, &EligibilityGroup::Pool)
+            .cancel_waiter(head, &EligibilityGroup::Pool, &mut None)
             .expect("head waiter was not cancelled");
         assert_eq!(
             Some(DemandSnapshot::active(
@@ -1430,12 +1446,84 @@ mod tests {
             true,
         );
         queue
-            .cancel_waiter(head, &EligibilityGroup::Pool)
+            .cancel_waiter(head, &EligibilityGroup::Pool, &mut None)
             .expect("head waiter was not cancelled");
 
         assert!(matches!(
             queue.reserve_delivery_waiter(DemandId::from_u64(0), &EligibilityGroup::Pool),
             DeliveryReservation::Rejected
         ));
+    }
+
+    /// Cancelling a waiter whose delivery is crossing releases its waker to
+    /// the caller, and the delivery's commit then has no task to wake.
+    #[test]
+    fn cancelling_a_reserved_waiter_releases_its_waker_unwoken() {
+        let mut queue = AcquisitionQueue::default();
+        let (head, _demand) = queue.register_waiter(
+            ProtocolRequirement::H1Compatible,
+            &EligibilityGroup::Pool,
+            true,
+        );
+        assert!(queue
+            .poll_waiter(head, &mut Some(Waker::noop().clone()))
+            .is_pending());
+        assert!(matches!(
+            queue.reserve_delivery_waiter(DemandId::from_u64(0), &EligibilityGroup::Pool),
+            DeliveryReservation::Reserved { waiter, .. } if waiter == head
+        ));
+
+        let mut released = None;
+        assert!(queue
+            .cancel_waiter(head, &EligibilityGroup::Pool, &mut released)
+            .is_some());
+        assert!(
+            released.is_some(),
+            "cancellation did not release the reserved waiter's waker"
+        );
+        let CellCommitOutcome::Refused {
+            returned,
+            waker: None,
+        } = queue.commit_capacity(head, EstablishmentPermit::unbounded())
+        else {
+            panic!("commit against a cancelled waiter was not refused without a waker");
+        };
+        drop(returned);
+    }
+
+    /// A panic while building a waiting record's result leaves its waker in
+    /// the queue, so unwinding does not run the waker's destructor.
+    #[test]
+    fn panicking_result_does_not_detach_the_waiting_waker() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::sync::Arc;
+
+        let mut queue = AcquisitionQueue::default();
+        let (head, _demand) = queue.register_waiter(
+            ProtocolRequirement::H1Compatible,
+            &EligibilityGroup::Pool,
+            true,
+        );
+        let drops = Arc::new(AtomicUsize::new(0));
+        let hook_drops = drops.clone();
+        let waker = crate::client::pool::test_waker::waker_with_drop_hook(move || {
+            hook_drops.fetch_add(1, Ordering::SeqCst);
+        });
+        assert!(queue
+            .poll_waiter(head, &mut Some(waker.clone()))
+            .is_pending());
+
+        let unwound = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            queue.offer_returned_h1(
+                || panic!("synthetic result failure"),
+                &EligibilityGroup::Pool,
+            );
+        }));
+        assert!(unwound.is_err());
+        assert_eq!(
+            0,
+            drops.load(Ordering::SeqCst),
+            "the panic dropped the waiting record's waker"
+        );
     }
 }

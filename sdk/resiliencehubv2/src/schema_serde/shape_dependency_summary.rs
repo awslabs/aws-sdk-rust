@@ -120,6 +120,37 @@ static DEPENDENCYSUMMARY_MEMBER_COMMENT: ::aws_smithy_schema::Schema<'static> = 
     "comment",
     10,
 );
+static DEPENDENCYSUMMARY_MEMBER_TOP_ATTRIBUTED_RESOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#TopAttributedResourceList$member",
+        "com.amazonaws.resiliencehubv2",
+        "TopAttributedResourceList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static DEPENDENCYSUMMARY_MEMBER_TOP_ATTRIBUTED_RESOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#DependencySummary$topAttributedResources",
+        "com.amazonaws.resiliencehubv2",
+        "DependencySummary",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "topAttributedResources",
+    11,
+)
+.with_list_member(&DEPENDENCYSUMMARY_MEMBER_TOP_ATTRIBUTED_RESOURCES_MEMBER);
+static DEPENDENCYSUMMARY_MEMBER_ATTRIBUTED_RESOURCE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#DependencySummary$attributedResourceCount",
+        "com.amazonaws.resiliencehubv2",
+        "DependencySummary",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "attributedResourceCount",
+    12,
+);
 static DEPENDENCYSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2#DependencySummary",
@@ -139,6 +170,8 @@ static DEPENDENCYSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &DEPENDENCYSUMMARY_MEMBER_QUERY_RANGE,
         &DEPENDENCYSUMMARY_MEMBER_CRITICALITY,
         &DEPENDENCYSUMMARY_MEMBER_COMMENT,
+        &DEPENDENCYSUMMARY_MEMBER_TOP_ATTRIBUTED_RESOURCES,
+        &DEPENDENCYSUMMARY_MEMBER_ATTRIBUTED_RESOURCE_COUNT,
     ],
 );
 impl crate::types::DependencySummary {
@@ -205,6 +238,20 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Dependency
         if let Some(ref val) = self.comment {
             ser.write_string(&DEPENDENCYSUMMARY_MEMBER_COMMENT, val)?;
         }
+        if let Some(ref val) = self.top_attributed_resources {
+            ser.write_list(
+                &DEPENDENCYSUMMARY_MEMBER_TOP_ATTRIBUTED_RESOURCES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::AttributedResource::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.attributed_resource_count {
+            ser.write_integer(&DEPENDENCYSUMMARY_MEMBER_ATTRIBUTED_RESOURCE_COUNT, *val)?;
+        }
         Ok(())
     }
 }
@@ -265,6 +312,27 @@ impl crate::types::builders::DependencySummaryBuilder {
                         deser.read_null()?;
                     } else {
                         self.comment = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.top_attributed_resources = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::AttributedResource::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attributed_resource_count = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

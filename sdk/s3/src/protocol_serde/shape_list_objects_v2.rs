@@ -108,7 +108,8 @@ pub fn ser_list_objects_v2_headers(
     }
     if let ::std::option::Option::Some(inner_5) = &input.optional_object_attributes {
         // Empty vec in header is serialized as an empty string
-        if inner_5.is_empty() {
+        #[allow(clippy::needless_borrow)]
+        if (inner_5).is_empty() {
             builder = builder.header("x-amz-optional-object-attributes", "");
         } else {
             for inner_6 in inner_5 {

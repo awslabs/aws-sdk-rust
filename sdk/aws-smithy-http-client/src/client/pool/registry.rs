@@ -3,12 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-//! Pool topology and stable origin-cell publication.
+//! Pool topology and origin-cell publication.
 //!
 //! [`PartitionRegistry`] retains the fixed partition set and one shared
 //! [`OriginAdmission`] for each bounded origin. Each [`PartitionState`] owns
 //! runtime placement and lazily retains one [`OriginCell`] per canonical
-//! origin.
+//! origin. A bounded cell stays until the pool is dropped. An unbounded cell
+//! that nothing else references can be released when the partition publishes
+//! another.
 
 use super::admission::OriginAdmission;
 use super::cell::OriginCell;
@@ -26,6 +28,12 @@ use std::error::Error;
 use std::fmt;
 use std::num::{NonZeroU16, NonZeroUsize};
 use std::sync::{Arc as StdArc, OnceLock};
+
+/// Retained cell count at which publication first scans for releasable cells.
+///
+/// Small enough that the unreferenced cells kept below it cost little memory,
+/// and large enough that a partition reaching only a few origins never scans.
+pub(super) const MIN_RELEASE_SCAN_CELLS: usize = 64;
 
 /// Bounded-origin policy shared by every partition cell for that origin.
 #[derive(Clone, Copy, Debug)]
@@ -154,7 +162,7 @@ impl PartitionRegistry {
         )
     }
 
-    /// Resolves the stable cell for an already-resolved partition and URI.
+    /// Resolves the cell for an already-resolved partition and URI.
     pub(in crate::client::pool) fn resolve_cell(
         &self,
         partition: &PartitionState,
@@ -237,7 +245,7 @@ pub(in crate::client::pool) struct PartitionState {
     spawner: OnceLock<DriverSpawner>,
     /// Network interface used for placement and reuse eligibility.
     interface: Option<StdArc<str>>,
-    /// Cells retained for the lifetime of this partition.
+    /// Retained cells; unreferenced unbounded cells are released on publication.
     origins: RwLock<OriginMap>,
     /// Owner-runtime idle maintenance for this partition.
     maintenance: Arc<PartitionMaintenance>,
@@ -315,8 +323,24 @@ impl PartitionState {
     }
 
     /// Publishes `cell` or returns the value that won concurrent publication.
+    ///
+    /// Publishing an unbounded cell may first release unbounded cells that
+    /// nothing outside the partition references. Their maintenance
+    /// registrations are removed, and the cells dropped, after the origin map
+    /// is unlocked. The admission policy is pool-wide, so a partition that
+    /// publishes bounded cells has none to release and never scans.
     fn publish_cell(&self, cell: Arc<OriginCell>) -> Arc<OriginCell> {
-        self.origins.write().get_or_insert(cell)
+        let (cell, released) = {
+            let mut origins = self.origins.write();
+            let released = if cell.admission().is_none() {
+                origins.release_unreferenced()
+            } else {
+                Vec::new()
+            };
+            (origins.get_or_insert(cell), released)
+        };
+        self.maintenance.unregister(&released);
+        cell
     }
 
     /// Returns the number of cells retained by this partition.
@@ -342,15 +366,60 @@ impl PartitionState {
 }
 
 /// Retained origin cells owned by one partition.
-#[derive(Default, Debug)]
+#[derive(Debug)]
 struct OriginMap {
     /// Host maps grouped by scheme and non-default port for borrowed lookup.
     indexes: HashMap<SchemePortKey, HashMap<StdArc<str>, Arc<OriginCell>>>,
     /// Cached cell total, avoiding a scan across every first-level bucket.
     cell_count: usize,
+    /// Cell total at which the next publication scans for releasable cells.
+    ///
+    /// Each scan sets this to twice the cells it keeps, so scanning costs
+    /// amortized constant work per published cell.
+    release_scan_at: usize,
+}
+
+impl Default for OriginMap {
+    fn default() -> Self {
+        Self {
+            indexes: HashMap::new(),
+            cell_count: 0,
+            release_scan_at: MIN_RELEASE_SCAN_CELLS,
+        }
+    }
 }
 
 impl OriginMap {
+    /// Removes unbounded cells that only this map references.
+    ///
+    /// The caller holds the map's write lock, so no lookup can hand out a new
+    /// reference to a cell while it is examined. Released cells are returned
+    /// so the caller can drop them after unlocking.
+    fn release_unreferenced(&mut self) -> Vec<Arc<OriginCell>> {
+        if self.cell_count < self.release_scan_at {
+            return Vec::new();
+        }
+        let mut released = Vec::new();
+        for hosts in self.indexes.values_mut() {
+            released.extend(
+                hosts
+                    .extract_if(|_, cell| OriginCell::is_unreferenced(cell))
+                    .map(|(_, cell)| cell),
+            );
+            // Removal never shrinks a map, so shrink it once it is mostly empty.
+            if hosts.capacity() > 4 * hosts.len() {
+                hosts.shrink_to(2 * hosts.len());
+            }
+        }
+        self.indexes.retain(|_, hosts| !hosts.is_empty());
+        self.cell_count -= released.len();
+        self.release_scan_at = self
+            .cell_count
+            .saturating_mul(2)
+            .max(MIN_RELEASE_SCAN_CELLS);
+        released
+    }
+
     /// Resolves a cell through borrowed scheme, port, and host components.
     fn get(&self, lookup: &OriginLookup<'_>) -> Option<Arc<OriginCell>> {
         self.indexes
@@ -359,7 +428,7 @@ impl OriginMap {
             .cloned()
     }
 
-    /// Publishes one stable cell and returns an existing concurrent winner.
+    /// Publishes one cell and returns an existing concurrent winner.
     fn get_or_insert(&mut self, cell: Arc<OriginCell>) -> Arc<OriginCell> {
         let lookup = OriginLookup::from_origin(cell.id().origin());
         if let Some(existing) = self.get(&lookup) {
@@ -459,6 +528,7 @@ mod tests {
     use super::*;
     use crate::client::pool::admission::ProtocolRequirement;
     use crate::client::pool::partition::Spawn;
+    use crate::sync::Weak;
     use std::future::Future;
     use std::pin::Pin;
     use std::sync::Barrier;
@@ -873,6 +943,253 @@ mod tests {
         let lease = OriginCell::take_ready_lease(&cells[0], waiter)
             .expect("admission targeted a different cell than the registry retained");
         drop(lease);
+    }
+
+    fn distinct_origin(index: usize) -> Uri {
+        format!("https://origin-{index}.example.com/")
+            .parse()
+            .unwrap()
+    }
+
+    /// Resolves each distinct origin once and drops the returned cell.
+    fn resolve_and_drop_distinct_origins(
+        registry: &PartitionRegistry,
+        partition: &PartitionState,
+        origins: std::ops::Range<usize>,
+    ) {
+        for index in origins {
+            drop(
+                registry
+                    .resolve_cell(partition, &distinct_origin(index))
+                    .unwrap(),
+            );
+        }
+    }
+
+    #[test]
+    fn unreferenced_unbounded_cells_do_not_accumulate() {
+        const ORIGINS: usize = 1_000;
+        let registry =
+            explicit_registry([partition(1)], ConnectionReuseScope::default(), None).unwrap();
+        let partition = explicit_partition(&registry, 1);
+
+        resolve_and_drop_distinct_origins(&registry, &partition, 0..ORIGINS);
+
+        // Each cell lost its last outside reference before later origins were
+        // published, so every scan releases all of them.
+        assert!(
+            partition.cell_count() <= MIN_RELEASE_SCAN_CELLS,
+            "partition retained {} cells for {ORIGINS} unreferenced origins",
+            partition.cell_count()
+        );
+        assert!(
+            partition.maintenance.registered_cell_count_for_test() <= MIN_RELEASE_SCAN_CELLS,
+            "maintenance retained {} registrations for {ORIGINS} unreferenced origins",
+            partition.maintenance.registered_cell_count_for_test()
+        );
+    }
+
+    #[test]
+    fn referenced_cells_keep_their_identity_across_later_publication() {
+        let registry =
+            explicit_registry([partition(1)], ConnectionReuseScope::default(), None).unwrap();
+        let partition = explicit_partition(&registry, 1);
+        let resolve = |uri: &Uri| registry.resolve_cell(&partition, uri).unwrap();
+        let requested_uri: Uri = "https://requested.example.com/".parse().unwrap();
+        let handle_uri: Uri = "https://handle.example.com/".parse().unwrap();
+        let connection_uri: Uri = "https://connection.example.com/".parse().unwrap();
+
+        // An owning reference, as held by an in-flight request.
+        let requested = resolve(&requested_uri);
+        // A non-owning reference, as held by a connection close handle.
+        let handle = Weak::from_arc(&resolve(&handle_uri));
+        // Connection lifetime accounting, as held by a draining connection.
+        let connection_stats = resolve(&connection_uri).connection_stats();
+
+        resolve_and_drop_distinct_origins(&registry, &partition, 0..1_000);
+
+        assert!(Arc::ptr_eq(&requested, &resolve(&requested_uri)));
+        let handle = handle
+            .upgrade()
+            .expect("a cell with a non-owning handle was released");
+        assert!(Arc::ptr_eq(&handle, &resolve(&handle_uri)));
+        assert!(Arc::ptr_eq(
+            &connection_stats,
+            &resolve(&connection_uri).connection_stats()
+        ));
+    }
+
+    #[test]
+    fn bounded_origins_keep_one_admission_authority_across_later_publication() {
+        let registry = explicit_registry(
+            [partition(1)],
+            ConnectionReuseScope::default(),
+            NonZeroUsize::new(1),
+        )
+        .unwrap();
+        let partition = explicit_partition(&registry, 1);
+        let first = distinct_origin(0);
+
+        resolve_and_drop_distinct_origins(&registry, &partition, 0..1_000);
+        // A bounded cell is never released, even after its last reference
+        // is dropped.
+        assert_eq!(1_000, partition.cell_count(), "a bounded cell was released");
+
+        let cell = registry.resolve_cell(&partition, &first).unwrap();
+        let retained = registry
+            .admissions
+            .lock()
+            .get(cell.id().origin())
+            .cloned()
+            .expect("bounded origin lost its admission authority");
+        assert!(Arc::ptr_eq(&retained, cell.admission().unwrap()));
+    }
+
+    #[test]
+    fn bounded_publication_does_not_scan_for_releasable_cells() {
+        let registry = explicit_registry(
+            [partition(1)],
+            ConnectionReuseScope::default(),
+            NonZeroUsize::new(1),
+        )
+        .unwrap();
+        let partition = explicit_partition(&registry, 1);
+        resolve_and_drop_distinct_origins(&registry, &partition, 0..1_000);
+        // A scan sets the next threshold from the cells it keeps, so a scan
+        // that released no bounded cell would have raised it.
+        assert_eq!(
+            MIN_RELEASE_SCAN_CELLS,
+            partition.origins.read().release_scan_at,
+            "a bounded partition scanned its cells for release"
+        );
+    }
+
+    #[test]
+    fn release_resumes_after_cells_held_across_scans_are_dropped() {
+        const ORIGINS: usize = 1_000;
+        let registry =
+            explicit_registry([partition(1)], ConnectionReuseScope::default(), None).unwrap();
+        let partition = explicit_partition(&registry, 1);
+
+        // Every cell stays referenced while later origins are published, so
+        // no scan in this phase can release any of them.
+        let held = (0..ORIGINS)
+            .map(|index| {
+                registry
+                    .resolve_cell(&partition, &distinct_origin(index))
+                    .unwrap()
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(ORIGINS, partition.cell_count());
+        drop(held);
+
+        resolve_and_drop_distinct_origins(&registry, &partition, ORIGINS..4 * ORIGINS);
+
+        assert!(
+            partition.cell_count() <= MIN_RELEASE_SCAN_CELLS,
+            "partition retained {} cells after {ORIGINS} held cells were dropped",
+            partition.cell_count()
+        );
+    }
+
+    #[test]
+    fn unregistering_released_cells_keeps_a_replacement_registered() {
+        let registry =
+            explicit_registry([partition(1)], ConnectionReuseScope::default(), None).unwrap();
+        let partition = explicit_partition(&registry, 1);
+        resolve_and_drop_distinct_origins(&registry, &partition, 0..MIN_RELEASE_SCAN_CELLS);
+
+        // One publication releases the cells. Before it unregisters them,
+        // another request publishes and registers a replacement for one.
+        let released = partition.origins.write().release_unreferenced();
+        assert_eq!(MIN_RELEASE_SCAN_CELLS, released.len());
+        let _replacement = registry
+            .resolve_cell(&partition, &distinct_origin(0))
+            .unwrap();
+        partition.maintenance.unregister(&released);
+
+        assert_eq!(
+            1,
+            partition.maintenance.registered_cell_count_for_test(),
+            "unregistering a released cell removed its replacement's registration"
+        );
+    }
+
+    #[test]
+    fn partitions_release_their_own_cells_for_a_shared_origin() {
+        let registry = explicit_registry(
+            [partition(1), partition(2)],
+            ConnectionReuseScope::default(),
+            None,
+        )
+        .unwrap();
+        let first = explicit_partition(&registry, 1);
+        let second = explicit_partition(&registry, 2);
+        let shared: Uri = "https://shared.example.com/".parse().unwrap();
+
+        // Only the second partition's cell for the shared origin stays referenced.
+        let held = registry.resolve_cell(&second, &shared).unwrap();
+        drop(registry.resolve_cell(&first, &shared).unwrap());
+
+        resolve_and_drop_distinct_origins(&registry, &first, 0..1_000);
+        resolve_and_drop_distinct_origins(&registry, &second, 0..1_000);
+
+        for (name, partition) in [("first", &first), ("second", &second)] {
+            assert!(
+                partition.cell_count() <= MIN_RELEASE_SCAN_CELLS,
+                "the {name} partition retained {} cells for 1001 origins",
+                partition.cell_count()
+            );
+        }
+        assert!(Arc::ptr_eq(
+            &held,
+            &registry.resolve_cell(&second, &shared).unwrap()
+        ));
+    }
+
+    #[test]
+    fn releasing_a_burst_of_cells_returns_its_map_capacity() {
+        const BURST: usize = 10_000;
+        let registry =
+            explicit_registry([partition(1)], ConnectionReuseScope::default(), None).unwrap();
+        let partition = explicit_partition(&registry, 1);
+        // A long-lived origin keeps the https host map in place.
+        let _kept = registry
+            .resolve_cell(&partition, &"https://kept.example.com/".parse().unwrap())
+            .unwrap();
+        // A burst of concurrent requests to distinct origins.
+        let burst = (0..BURST)
+            .map(|index| {
+                registry
+                    .resolve_cell(&partition, &distinct_origin(index))
+                    .unwrap()
+            })
+            .collect::<Vec<_>>();
+        drop(burst);
+        // Requests to new origins then release the burst's cells.
+        let mut next = BURST;
+        while partition.cell_count() > MIN_RELEASE_SCAN_CELLS {
+            drop(
+                registry
+                    .resolve_cell(&partition, &distinct_origin(next))
+                    .unwrap(),
+            );
+            next += 1;
+        }
+
+        let host_capacity: usize = partition
+            .origins
+            .read()
+            .indexes
+            .values()
+            .map(HashMap::capacity)
+            .sum();
+        let registration_capacity = partition.maintenance.registered_cell_capacity_for_test();
+        assert!(
+            host_capacity < BURST / 2 && registration_capacity < BURST / 2,
+            "{} cells kept host map capacity {host_capacity} and registration capacity {registration_capacity}",
+            partition.cell_count()
+        );
     }
 }
 

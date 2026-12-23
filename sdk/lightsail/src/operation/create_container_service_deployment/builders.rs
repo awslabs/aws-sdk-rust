@@ -24,7 +24,9 @@ impl crate::operation::create_container_service_deployment::builders::CreateCont
 ///
 /// <p>Creates a deployment for your Amazon Lightsail container service.</p>
 /// <p>A deployment specifies the containers that will be launched on the container service and their settings, such as the ports to open, the environment variables to apply, and the launch command to run. It also specifies the container that will serve as the public endpoint of the deployment and its settings, such as the HTTP or HTTPS port to use, and the health check configuration.</p>
-/// <p>You can deploy containers to your container service using container images from a public registry such as Amazon ECR Public, or from your local machine. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images">Creating container images for your Amazon Lightsail container services</a> in the <i>Amazon Lightsail Developer Guide</i>.</p>
+/// <p>You can deploy containers to your container service using container images from a public registry such as Amazon ECR Public, or from your local machine. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images">Creating container images for your Amazon Lightsail container services</a> in the <i>Amazon Lightsail Developer Guide</i>.</p><important>
+/// <p>Amazon Lightsail container services run on the <code>x86_64</code> architecture. The container images you deploy must be built for the <code>linux/amd64</code> platform. This matters most if you build on an <code>arm64</code> machine, such as a Mac with Apple silicon or a Graviton instance. Add the <code>--platform linux/amd64</code> option to your <code>docker build</code> command. Containers built for another platform fail to start, and the deployment fails.</p>
+/// </important>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateContainerServiceDeploymentFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

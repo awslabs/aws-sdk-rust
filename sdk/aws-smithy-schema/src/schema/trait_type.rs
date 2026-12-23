@@ -22,10 +22,10 @@ pub trait Trait: Any + Send + Sync + fmt::Debug {
     /// The practical consequence: the typed trait wrappers are generic over
     /// `'a` and so usable on runtime-materialized schemas, but they can only
     /// `impl Trait` for their `'static` instantiation. Custom and unknown
-    /// traits, which reach a schema through the `dyn Trait` map rather than a
-    /// typed accessor, therefore remain `'static`-only. Lifting that means
-    /// replacing `Any`-based downcasting with an explicit tagged
-    /// representation — a larger change, deliberately out of scope here.
+    /// traits stored in a [`TraitMap`](crate::TraitMap) as `dyn Trait` values
+    /// therefore need `'static` IDs. A map built at runtime, whose trait IDs
+    /// are not `'static`, stores their values as runtime entries instead; see
+    /// [`TraitMap::insert_runtime_document`](crate::TraitMap::insert_runtime_document).
     fn trait_id(&self) -> &ShapeId<'static>;
 
     /// Returns this trait as `&dyn Any` for downcasting.
@@ -94,7 +94,11 @@ impl Trait for StringTrait {
 /// A trait with a Document value, used for unknown/custom traits.
 ///
 /// When a trait is included in a schema but has no typed Rust representation,
-/// its value is stored as a [`Document`](aws_smithy_types::Document).
+/// its value is stored as a [`Document`](aws_smithy_types::Document). The ID is
+/// `'static`, as in generated code; a map built at runtime stores a document
+/// under a runtime ID with
+/// [`TraitMap::insert_runtime_document`](crate::TraitMap::insert_runtime_document),
+/// and [`TraitMap::document`](crate::TraitMap::document) reads either kind.
 #[derive(Debug, Clone)]
 #[allow(dead_code)] // Will be used by generated code
 pub struct DocumentTrait {

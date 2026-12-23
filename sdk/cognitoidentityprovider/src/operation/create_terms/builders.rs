@@ -22,7 +22,8 @@ impl crate::operation::create_terms::builders::CreateTermsInputBuilder {
 }
 /// Fluent builder constructing a request to `CreateTerms`.
 ///
-/// <p>Creates terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client.</p>
+/// <p>Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy policy documents are configured, an app client that is assigned them displays links to them in the sign-up page of managed login for the app client.</p>
+/// <p>To assign the new terms documents to an app client immediately, provide a <code>ClientId</code>. To create terms documents that you want to assign to app clients later, omit <code>ClientId</code> and then assign them with .</p>
 /// <p>You can provide URLs for terms documents in the languages that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed login localization</a>. Amazon Cognito directs users to the terms documents for their current language, with fallback to <code>default</code> if no document exists for the language.</p>
 /// <p>Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests.</p>
 /// <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p><note>
@@ -135,17 +136,20 @@ impl CreateTermsFluentBuilder {
     pub fn get_user_pool_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_pool_id()
     }
-    /// <p>The ID of the app client where you want to create terms documents. Must be an app client in the requested user pool.</p>
+    /// <p>The ID of the app client that you want to display the new terms documents. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the terms documents without an app client. Assign them to app clients later with .</p>
     pub fn client_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_id(input.into());
         self
     }
-    /// <p>The ID of the app client where you want to create terms documents. Must be an app client in the requested user pool.</p>
+    /// <p>The ID of the app client that you want to display the new terms documents. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the terms documents without an app client. Assign them to app clients later with .</p>
     pub fn set_client_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_id(input);
         self
     }
-    /// <p>The ID of the app client where you want to create terms documents. Must be an app client in the requested user pool.</p>
+    /// <p>The ID of the app client that you want to display the new terms documents. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the terms documents without an app client. Assign them to app clients later with .</p>
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_id()
     }

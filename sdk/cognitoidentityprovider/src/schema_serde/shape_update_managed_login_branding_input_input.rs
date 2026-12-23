@@ -20,6 +20,17 @@ static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_ID: ::aws_s
         "ManagedLoginBrandingId",
         1,
     );
+static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_NAME: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.cognitoidentityprovider.synthetic#UpdateManagedLoginBrandingInput$ManagedLoginBrandingName",
+            "com.amazonaws.cognitoidentityprovider.synthetic",
+            "UpdateManagedLoginBrandingInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "ManagedLoginBrandingName",
+        2,
+    );
 static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +40,7 @@ static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES: ::aws
         ),
         ::aws_smithy_schema::ShapeType::Boolean,
         "UseCognitoProvidedValues",
-        2,
+        3,
     );
 static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +50,7 @@ static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::Document,
     "Settings",
-    3,
+    4,
 );
 static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -59,7 +70,7 @@ static UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Assets",
-    4,
+    5,
 )
 .with_list_member(&UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS_MEMBER);
 static UPDATEMANAGEDLOGINBRANDINGINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -72,6 +83,7 @@ static UPDATEMANAGEDLOGINBRANDINGINPUT_SCHEMA: ::aws_smithy_schema::Schema<'stat
     &[
         &UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USER_POOL_ID,
         &UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_ID,
+        &UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_NAME,
         &UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES,
         &UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS,
         &UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS,
@@ -98,6 +110,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.managed_login_branding_id {
             ser.write_string(&UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_ID, val)?;
+        }
+        if let Some(ref val) = self.managed_login_branding_name {
+            ser.write_string(&UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_NAME, val)?;
         }
         if let Some(ref val) = self.use_cognito_provided_values {
             ser.write_boolean(&UPDATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES, *val)?;
@@ -153,17 +168,24 @@ impl crate::operation::update_managed_login_branding::builders::UpdateManagedLog
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.use_cognito_provided_values = Some(deser.read_boolean(member)?);
+                        self.managed_login_branding_name = Some(deser.read_string(member)?);
                     }
                 }
                 Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.settings_v2 = Some(deser.read_document_v2(member)?);
+                        self.use_cognito_provided_values = Some(deser.read_boolean(member)?);
                     }
                 }
                 Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.settings_v2 = Some(deser.read_document_v2(member)?);
+                    }
+                }
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

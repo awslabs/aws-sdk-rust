@@ -21,7 +21,16 @@ pub const DEFAULT_GRACE_PERIOD: Duration = Duration::from_secs(20);
 
 /// Configuration for stalled stream protection.
 ///
-/// When enabled, download streams that stall out will be cancelled.
+/// When enabled, upload and download streams that stall for longer than the grace period are
+/// cancelled with an error. An upload whose request body is not yet ready to produce more data
+/// is not stalled, so stalled stream protection:
+///
+/// - does not end an upload because its request body never produces more data;
+/// - if a request body waits to produce more data, detects a server that stops reading only
+///   once the HTTP client stops taking data from the body, which can take several MiB.
+///
+/// Use an operation timeout to bound such uploads, or an operation attempt timeout to bound each
+/// attempt.
 #[derive(Clone, Debug)]
 pub struct StalledStreamProtectionConfig {
     upload_enabled: bool,

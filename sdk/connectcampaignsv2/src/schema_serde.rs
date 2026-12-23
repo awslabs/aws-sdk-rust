@@ -209,6 +209,8 @@ pub(crate) mod shape_resume_campaign_output_output;
 
 pub(crate) mod shape_schedule;
 
+pub(crate) mod shape_segment_attribute_value;
+
 pub(crate) mod shape_service_quota_exceeded_exception;
 
 pub(crate) mod shape_sms_channel_subtype_config;
@@ -242,6 +244,16 @@ pub(crate) mod shape_successful_request;
 pub(crate) mod shape_tag_resource_input_input;
 
 pub(crate) mod shape_tag_resource_output_output;
+
+pub(crate) mod shape_task_channel_subtype_config;
+
+pub(crate) mod shape_task_channel_subtype_parameters;
+
+pub(crate) mod shape_task_outbound_config;
+
+pub(crate) mod shape_task_outbound_mode;
+
+pub(crate) mod shape_task_reference;
 
 pub(crate) mod shape_telephony_channel_subtype_config;
 

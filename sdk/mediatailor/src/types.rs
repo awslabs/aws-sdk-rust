@@ -31,6 +31,8 @@ pub use crate::types::_vast_request_configuration::VastRequestConfiguration;
 
 pub use crate::types::_hls_tag_processor_configuration::HlsTagProcessorConfiguration;
 
+pub use crate::types::_dash_node_processor_configuration::DashNodeProcessorConfiguration;
+
 pub use crate::types::_avail_suppression::AvailSuppression;
 
 pub use crate::types::_bumper::Bumper;
@@ -191,6 +193,8 @@ pub use crate::types::_function_ref::FunctionRef;
 
 pub use crate::types::_hls_tag_name::HlsTagName;
 
+pub use crate::types::_dash_node_filter::DashNodeFilter;
+
 pub use crate::types::_type_::Type;
 
 pub use crate::types::_pre_roll_vast_response::PreRollVastResponse;
@@ -300,6 +304,10 @@ mod _custom_output_configuration;
 mod _dash_configuration;
 
 mod _dash_configuration_for_put;
+
+mod _dash_node_filter;
+
+mod _dash_node_processor_configuration;
 
 mod _dash_playlist_settings;
 

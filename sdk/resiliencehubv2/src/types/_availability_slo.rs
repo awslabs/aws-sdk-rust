@@ -4,11 +4,27 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AvailabilitySlo {
-    /// <p>The target availability percentage, expressed as a value between 0 and 100.</p>
+    /// <p>The target availability percentage. Choose the value that matches how much downtime your service can tolerate. There's no default value. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>99.9 - Allows about 8.8 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.95 - Allows about 4.4 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.99 - Allows about 53 minutes of downtime per year.</p></li>
+    /// </ul>
     pub target: ::std::option::Option<f64>,
 }
 impl AvailabilitySlo {
-    /// <p>The target availability percentage, expressed as a value between 0 and 100.</p>
+    /// <p>The target availability percentage. Choose the value that matches how much downtime your service can tolerate. There's no default value. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>99.9 - Allows about 8.8 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.95 - Allows about 4.4 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.99 - Allows about 53 minutes of downtime per year.</p></li>
+    /// </ul>
     pub fn target(&self) -> ::std::option::Option<f64> {
         self.target
     }
@@ -27,17 +43,41 @@ pub struct AvailabilitySloBuilder {
     pub(crate) target: ::std::option::Option<f64>,
 }
 impl AvailabilitySloBuilder {
-    /// <p>The target availability percentage, expressed as a value between 0 and 100.</p>
+    /// <p>The target availability percentage. Choose the value that matches how much downtime your service can tolerate. There's no default value. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>99.9 - Allows about 8.8 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.95 - Allows about 4.4 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.99 - Allows about 53 minutes of downtime per year.</p></li>
+    /// </ul>
     pub fn target(mut self, input: f64) -> Self {
         self.target = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The target availability percentage, expressed as a value between 0 and 100.</p>
+    /// <p>The target availability percentage. Choose the value that matches how much downtime your service can tolerate. There's no default value. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>99.9 - Allows about 8.8 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.95 - Allows about 4.4 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.99 - Allows about 53 minutes of downtime per year.</p></li>
+    /// </ul>
     pub fn set_target(mut self, input: ::std::option::Option<f64>) -> Self {
         self.target = input;
         self
     }
-    /// <p>The target availability percentage, expressed as a value between 0 and 100.</p>
+    /// <p>The target availability percentage. Choose the value that matches how much downtime your service can tolerate. There's no default value. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>99.9 - Allows about 8.8 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.95 - Allows about 4.4 hours of downtime per year.</p></li>
+    /// <li>
+    /// <p>99.99 - Allows about 53 minutes of downtime per year.</p></li>
+    /// </ul>
     pub fn get_target(&self) -> &::std::option::Option<f64> {
         &self.target
     }

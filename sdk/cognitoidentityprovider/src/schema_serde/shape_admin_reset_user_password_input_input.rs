@@ -54,6 +54,16 @@ static ADMINRESETUSERPASSWORDINPUT_MEMBER_CLIENT_METADATA: ::aws_smithy_schema::
     &ADMINRESETUSERPASSWORDINPUT_MEMBER_CLIENT_METADATA_KEY,
     &ADMINRESETUSERPASSWORDINPUT_MEMBER_CLIENT_METADATA_VALUE,
 );
+static ADMINRESETUSERPASSWORDINPUT_MEMBER_MESSAGE_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.cognitoidentityprovider.synthetic#AdminResetUserPasswordInput$MessageAction",
+        "com.amazonaws.cognitoidentityprovider.synthetic",
+        "AdminResetUserPasswordInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "MessageAction",
+    3,
+);
 static ADMINRESETUSERPASSWORDINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider.synthetic#AdminResetUserPasswordInput",
@@ -65,6 +75,7 @@ static ADMINRESETUSERPASSWORDINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &ADMINRESETUSERPASSWORDINPUT_MEMBER_USER_POOL_ID,
         &ADMINRESETUSERPASSWORDINPUT_MEMBER_USERNAME,
         &ADMINRESETUSERPASSWORDINPUT_MEMBER_CLIENT_METADATA,
+        &ADMINRESETUSERPASSWORDINPUT_MEMBER_MESSAGE_ACTION,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -100,6 +111,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::admin_
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.message_action {
+            ser.write_string(&ADMINRESETUSERPASSWORDINPUT_MEMBER_MESSAGE_ACTION, val.as_str())?;
         }
         Ok(())
     }
@@ -137,6 +151,15 @@ impl crate::operation::admin_reset_user_password::builders::AdminResetUserPasswo
                         deser.read_null()?;
                     } else {
                         self.client_metadata = Some(deser.read_string_string_map(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.message_action = Some(crate::types::AdminResetUserPasswordMessageActionType::from(
+                            deser.read_string(member)?.as_str(),
+                        ));
                     }
                 }
                 _ => {}

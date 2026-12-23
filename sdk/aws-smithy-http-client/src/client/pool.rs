@@ -191,6 +191,8 @@ mod origin;
 mod partition;
 mod registry;
 mod stats;
+#[cfg(all(test, not(smithy_http_client_loom)))]
+mod test_waker;
 
 pub use builder::{BuildError, Builder, HttpsBuilder};
 pub use client::{Client, ClientBuildError};

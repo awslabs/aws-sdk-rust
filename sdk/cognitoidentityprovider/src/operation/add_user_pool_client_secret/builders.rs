@@ -23,6 +23,7 @@ impl crate::operation::add_user_pool_client_secret::builders::AddUserPoolClientS
 /// Fluent builder constructing a request to `AddUserPoolClientSecret`.
 ///
 /// <p>Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.</p>
+/// <p><code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> don't return secrets that you add with this operation.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct AddUserPoolClientSecretFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

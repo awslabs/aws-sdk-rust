@@ -160,31 +160,31 @@ impl UpdateCIMDPolicyFluentBuilder {
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_id()
     }
-    /// <p>A friendly name for the CIMD policy.</p>
+    /// <p>A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps the current name.</p>
     pub fn policy_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.policy_name(input.into());
         self
     }
-    /// <p>A friendly name for the CIMD policy.</p>
+    /// <p>A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps the current name.</p>
     pub fn set_policy_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_policy_name(input);
         self
     }
-    /// <p>A friendly name for the CIMD policy.</p>
+    /// <p>A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps the current name.</p>
     pub fn get_policy_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_policy_name()
     }
-    /// <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
+    /// <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's <code>Cache-Control</code> header doesn't set a <code>max-age</code> between one day and one year. When the header sets a <code>max-age</code> in that range, Amazon Cognito uses the header value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps the current cache duration.</p>
     pub fn cache_duration(mut self, input: i32) -> Self {
         self.inner = self.inner.cache_duration(input);
         self
     }
-    /// <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
+    /// <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's <code>Cache-Control</code> header doesn't set a <code>max-age</code> between one day and one year. When the header sets a <code>max-age</code> in that range, Amazon Cognito uses the header value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps the current cache duration.</p>
     pub fn set_cache_duration(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_cache_duration(input);
         self
     }
-    /// <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
+    /// <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's <code>Cache-Control</code> header doesn't set a <code>max-age</code> between one day and one year. When the header sets a <code>max-age</code> in that range, Amazon Cognito uses the header value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps the current cache duration.</p>
     pub fn get_cache_duration(&self) -> &::std::option::Option<i32> {
         self.inner.get_cache_duration()
     }
@@ -193,17 +193,17 @@ impl UpdateCIMDPolicyFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_url_patterns`](Self::set_url_patterns).
     ///
-    /// <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the <code>*</code> wildcard character.</p>
+    /// <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Each pattern can contain at most one <code>*</code> wildcard, which must replace a whole domain label or path segment. For example, <code>https://*.example.com/client.json</code> or <code>https://client.example.com/cimd/*</code>.</p>
     pub fn url_patterns(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.url_patterns(input.into());
         self
     }
-    /// <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the <code>*</code> wildcard character.</p>
+    /// <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Each pattern can contain at most one <code>*</code> wildcard, which must replace a whole domain label or path segment. For example, <code>https://*.example.com/client.json</code> or <code>https://client.example.com/cimd/*</code>.</p>
     pub fn set_url_patterns(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.inner = self.inner.set_url_patterns(input);
         self
     }
-    /// <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the <code>*</code> wildcard character.</p>
+    /// <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Each pattern can contain at most one <code>*</code> wildcard, which must replace a whole domain label or path segment. For example, <code>https://*.example.com/client.json</code> or <code>https://client.example.com/cimd/*</code>.</p>
     pub fn get_url_patterns(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         self.inner.get_url_patterns()
     }

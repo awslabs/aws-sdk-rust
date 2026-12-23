@@ -5,8 +5,11 @@
 pub struct CreateManagedLoginBrandingInput {
     /// <p>The ID of the user pool where you want to create a new branding style.</p>
     pub user_pool_id: ::std::option::Option<::std::string::String>,
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub client_id: ::std::option::Option<::std::string::String>,
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub managed_login_branding_name: ::std::option::Option<::std::string::String>,
     /// <p>When true, applies the default branding style options. These default options are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
     pub use_cognito_provided_values: ::std::option::Option<bool>,
@@ -32,9 +35,14 @@ impl CreateManagedLoginBrandingInput {
     pub fn user_pool_id(&self) -> ::std::option::Option<&str> {
         self.user_pool_id.as_deref()
     }
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub fn client_id(&self) -> ::std::option::Option<&str> {
         self.client_id.as_deref()
+    }
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub fn managed_login_branding_name(&self) -> ::std::option::Option<&str> {
+        self.managed_login_branding_name.as_deref()
     }
     /// <p>When true, applies the default branding style options. These default options are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
@@ -67,7 +75,8 @@ impl ::std::fmt::Debug for CreateManagedLoginBrandingInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         let mut formatter = f.debug_struct("CreateManagedLoginBrandingInput");
         formatter.field("user_pool_id", &self.user_pool_id);
-        formatter.field("client_id", &"*** Sensitive Data Redacted ***");
+        formatter.field("client_id", &self.client_id);
+        formatter.field("managed_login_branding_name", &self.managed_login_branding_name);
         formatter.field("use_cognito_provided_values", &self.use_cognito_provided_values);
         formatter.field("settings", &self.settings);
         formatter.field("assets", &self.assets);
@@ -103,6 +112,7 @@ impl CreateManagedLoginBrandingInput {
 pub struct CreateManagedLoginBrandingInputBuilder {
     pub(crate) user_pool_id: ::std::option::Option<::std::string::String>,
     pub(crate) client_id: ::std::option::Option<::std::string::String>,
+    pub(crate) managed_login_branding_name: ::std::option::Option<::std::string::String>,
     pub(crate) use_cognito_provided_values: ::std::option::Option<bool>,
     pub(crate) settings: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) assets: ::std::option::Option<::std::vec::Vec<crate::types::AssetType>>,
@@ -124,20 +134,36 @@ impl CreateManagedLoginBrandingInputBuilder {
     pub fn get_user_pool_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.user_pool_id
     }
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
-    /// This field is required.
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub fn client_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub fn set_client_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_id = input;
         self
     }
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_id
+    }
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub fn managed_login_branding_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.managed_login_branding_name = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub fn set_managed_login_branding_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.managed_login_branding_name = input;
+        self
+    }
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub fn get_managed_login_branding_name(&self) -> &::std::option::Option<::std::string::String> {
+        &self.managed_login_branding_name
     }
     /// <p>When true, applies the default branding style options. These default options are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
@@ -254,6 +280,7 @@ impl CreateManagedLoginBrandingInputBuilder {
         ::std::result::Result::Ok(crate::operation::create_managed_login_branding::CreateManagedLoginBrandingInput {
             user_pool_id: self.user_pool_id,
             client_id: self.client_id,
+            managed_login_branding_name: self.managed_login_branding_name,
             use_cognito_provided_values: self.use_cognito_provided_values,
             settings: crate::document_v2_slot::public_value(self.settings_v2.as_ref(), self.settings),
             assets: self.assets,
@@ -265,7 +292,8 @@ impl ::std::fmt::Debug for CreateManagedLoginBrandingInputBuilder {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         let mut formatter = f.debug_struct("CreateManagedLoginBrandingInputBuilder");
         formatter.field("user_pool_id", &self.user_pool_id);
-        formatter.field("client_id", &"*** Sensitive Data Redacted ***");
+        formatter.field("client_id", &self.client_id);
+        formatter.field("managed_login_branding_name", &self.managed_login_branding_name);
         formatter.field("use_cognito_provided_values", &self.use_cognito_provided_values);
         formatter.field("settings", &self.settings);
         formatter.field("assets", &self.assets);

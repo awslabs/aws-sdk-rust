@@ -24,7 +24,9 @@ impl crate::operation::register_container_image::builders::RegisterContainerImag
 ///
 /// <p>Registers a container image to your Amazon Lightsail container service.</p><note>
 /// <p>This action is not required if you install and use the Lightsail Control (lightsailctl) plugin to push container images to your Lightsail container service. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-pushing-container-images">Pushing and managing container images on your Amazon Lightsail container services</a> in the <i>Amazon Lightsail Developer Guide</i>.</p>
-/// </note>
+/// </note> <important>
+/// <p>Amazon Lightsail container services run on the <code>x86_64</code> architecture. You must build a <code>linux/amd64</code> image. This matters most if you build on an <code>arm64</code> machine, such as a Mac with Apple silicon or a Graviton instance. Add the <code>--platform linux/amd64</code> option to your <code>docker build</code> command. Containers built for another platform fail to start, and the deployment fails.</p>
+/// </important>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct RegisterContainerImageFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

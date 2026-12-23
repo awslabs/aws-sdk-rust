@@ -422,6 +422,36 @@ async fn test_configured_proxy_authentication_with_partitioned_connection_pool()
     configured_proxy_authentication_is_applied(&PartitionedConnectionPool).await;
 }
 
+/// Configured credentials that contain URL delimiters reach the configured proxy unchanged.
+async fn configured_proxy_authentication_preserves_url_delimiters(backend: &dyn HttpClientBackend) {
+    const USER: &str = "domain\\user@corp";
+    const PASSWORD: &str = "p@ss:w/rd?#% é";
+
+    let proxy = MockHttpServer::with_auth_validation(USER, PASSWORD).await;
+    let config = ProxyConfig::http(format!("http://{}", proxy.addr()))
+        .expect("valid proxy")
+        .with_basic_auth(USER, PASSWORD);
+    let client = http_client(backend, proxy_backend_config(config));
+
+    assert_eq!(
+        (StatusCode::OK, "authenticated".to_string()),
+        get(&client, "http://service.test/protected")
+            .await
+            .expect("authenticated proxy request succeeds")
+    );
+    assert_eq!(1, proxy.requests().len());
+}
+
+#[tokio::test]
+async fn test_proxy_auth_preserves_url_delimiters_with_hyper_util_legacy_pool() {
+    configured_proxy_authentication_preserves_url_delimiters(&HyperUtilLegacyPool).await;
+}
+
+#[tokio::test]
+async fn test_proxy_auth_preserves_url_delimiters_with_partitioned_connection_pool() {
+    configured_proxy_authentication_preserves_url_delimiters(&PartitionedConnectionPool).await;
+}
+
 async fn caller_proxy_authorization_is_preserved(backend: &dyn HttpClientBackend) {
     let caller_authorization = basic_authorization("caller", "credentials");
     let expected = caller_authorization.clone();
@@ -652,6 +682,44 @@ async fn test_all_traffic_proxy_forwards_http_with_hyper_util_legacy_pool() {
 #[tokio::test]
 async fn test_all_traffic_proxy_forwards_http_with_partitioned_connection_pool() {
     all_traffic_proxy_forwards_http(&PartitionedConnectionPool).await;
+}
+
+/// A client without a TLS provider cannot tunnel through a proxy, so an HTTPS request that
+/// the proxy configuration matches fails without being sent to the proxy. HTTP requests
+/// through the same proxy still succeed.
+async fn cleartext_client_rejects_proxied_https(backend: &dyn HttpClientBackend) {
+    let proxy = MockHttpServer::with_response(StatusCode::OK, "proxied").await;
+    let config = ProxyConfig::all(format!("http://{}", proxy.addr()))
+        .expect("valid proxy")
+        .with_basic_auth("user", "pass");
+    let client = http_client(backend, proxy_backend_config(config));
+
+    assert!(
+        get(&client, "https://secure.example.com/private")
+            .await
+            .is_err(),
+        "an HTTPS request through a proxy requires a TLS provider"
+    );
+    assert!(proxy.requests().is_empty());
+    assert_eq!(0, proxy.connection_count());
+
+    assert_eq!(
+        (StatusCode::OK, "proxied".to_string()),
+        get(&client, "http://service.test/public")
+            .await
+            .expect("HTTP proxy request succeeds")
+    );
+    assert_eq!("http://service.test/public", proxy.requests()[0].uri);
+}
+
+#[tokio::test]
+async fn test_cleartext_client_rejects_proxied_https_with_hyper_util_legacy_pool() {
+    cleartext_client_rejects_proxied_https(&HyperUtilLegacyPool).await;
+}
+
+#[tokio::test]
+async fn test_cleartext_client_rejects_proxied_https_with_partitioned_connection_pool() {
+    cleartext_client_rejects_proxied_https(&PartitionedConnectionPool).await;
 }
 
 async fn unreachable_proxy_fails(backend: &dyn HttpClientBackend) {

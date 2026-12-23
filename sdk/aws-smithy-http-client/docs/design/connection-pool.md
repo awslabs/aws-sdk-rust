@@ -480,8 +480,9 @@ being mapped to a placeholder.
 
 #### Stable identity
 
-A cell is not destroyed while its origin is live, and an origin's state is not destroyed while the pool
-lives.
+A cell is not destroyed while its origin is live, and a bounded origin's state is not destroyed while the pool
+lives. An unbounded origin is live while a request, waiter, establishment, connection, or handle references
+its cell.
 
 Stability is what lets one partition act on another's cell without checking whether it is still there. When a
 request cannot find a connection locally it looks to peer cells for the same origin, and every such
@@ -495,27 +496,32 @@ another; a connection to one origin cannot serve a request for a different one. 
 so an origin and all of its cells form a unit that could in principle be removed together, while removing one
 cell from a live origin could not.
 
-The cost is retained memory. Cells accumulate as the origin set grows and are never reclaimed, bounded by
-partitions × origins ever touched, so a many-core client reaching many origins retains cells long after their
-connections are gone. Stable identity retains those cells; see
-[Reclaiming quiescent origins](#reclaiming-quiescent-origins) for reclamation constraints.
+The cost is retained memory for bounded origins. Their cells accumulate as the origin set grows and are never
+reclaimed, bounded by partitions × bounded origins ever touched, so a many-core client reaching many origins
+retains cells long after their connections are gone. Stable identity retains those cells; see
+[Reclaiming quiescent origins](#reclaiming-quiescent-origins) for reclamation constraints and for how
+unbounded origins are released.
 
 ##### Alternatives
 
 **Evicting individual cells that hold no connections.** Reclaims memory at the granularity that breaks the
 property above: a peer cell selected for a cross-partition operation could be freed before it is used, so
 every such reference would carry a generation and a validity check on the slow path. Whole-origin removal
-needs neither, because nothing outside an origin references its cells.
+needs neither, because nothing outside an origin references its cells. An unbounded origin has no peer
+references, so this hazard does not apply to its cells.
 
 #### Obligations
 
 Cells and their identity:
 
-* **Cell stability** [safety] — a cell is not destroyed while its origin is reachable from the pool.
+* **Cell stability** [safety] — a bounded origin's cell is not destroyed while its origin is reachable from
+  the pool. An unbounded origin's cell is not released while a request, waiter, establishment, connection, or
+  handle references it.
 * **Reference validity** [safety] — a reference to a peer cell for a live origin requires no liveness check
   before use.
-* **Cell uniqueness** [safety] — at most one cell exists per (partition, origin) pair; concurrent first use
-  produces exactly one.
+* **Cell uniqueness** [safety] — at most one published cell exists per (partition, origin) pair; concurrent
+  first use publishes exactly one. A released unbounded cell can briefly coexist with its replacement, but it
+  is no longer published and holds no work.
 * **Lazy cells** [optimization] — a (partition, origin) pair no request has named has no cell.
 
 Partitions:
@@ -729,7 +735,9 @@ only path that releases the permit.
 Admission stores free capacity as a count. Removing one unit creates a non-`Copy` `Permit` with a
 never-reused diagnostic identity. Delivery materializes that value into the `CapacityLease`; lease return
 increments the free count rather than storing returned permits. The representation avoids an allocation
-on capacity return while the permit and lease types preserve linear ownership.
+on capacity return while the permit and lease types preserve linear ownership. Debug and test builds also
+record the identities of outstanding permits, reject a returned identity that is not outstanding, and panic
+when a permit is dropped instead of returned.
 
 The spawned connection driver is wrapped by a **driver lifecycle guard** armed only after the record and its
 generation-specific close authority exist. The guard holds a non-retaining close handle, not the lease. If
@@ -1271,7 +1279,7 @@ returns the supplier to its index and advances or settles the match. Dropping
 an `H1ReservationAction` or `H1CancellationAction` clears the cell reservation
 and settles the admission match. Dropping an `H1Candidate` returns its sender
 before the supplier cell becomes selectable again. Dropping a `DeliveryGuard`
-returns the permit to admission. Fallbacks run no connector, protocol, wake, or
+returns the permit to admission. Fallbacks run no connector, protocol, waker, or
 listener code while a pool lock is held.
 
 A fallback invoked from `Drop` may synchronously acquire a bounded sequence of pool locks to publish its
@@ -1643,9 +1651,12 @@ checks specified in [Appendix B](#appendix-b-validation).
   transition or executes its typed fallback, so a demand assignment cannot remain pending solely because the
   executing future was dropped.
 * **Cross-lock isolation** [safety] — admission and cell locks are never nested, and no pool lock is held
-  across an await or while running connector, protocol, wake, or listener code. A synchronous fallback may
-  visit a bounded sequence of lock domains but holds at most one pool lock at a time; each transition retains
-  an idempotent fallback, and wakes and callbacks remain deferred until after unlock.
+  across an await or while running connector, protocol, waker, or listener code. Waker code includes a
+  waker's `clone` and `drop` as well as its `wake`: a poll clones the task's waker before locking and drops
+  any waker it displaces after unlocking, and cancellation moves the cancelled waiter's waker out of the lock
+  and drops it without waking it. A synchronous fallback may visit a bounded sequence of lock domains but
+  holds at most one pool lock at a time; each transition retains an idempotent fallback, and wakes and
+  callbacks remain deferred until after unlock.
 * **Bounded peer discovery** [optimization] — reuse and route work select connection state from stored
   origin or group heads and validate one cell rather than scanning cells or connections. H1 supply is linked
   once and repaired eagerly; a cell submits again only when its complete returnable or peer-blocked status
@@ -2049,8 +2060,9 @@ A connection retires for one of a few reasons:
 
   The scheduler records the deadline represented by its current sleep. A newly idle connection wakes it only
   for an earlier deadline; ordinary checkout does not force a partition scan. An atomic start gate submits at
-  most one task per partition. The task retains only weak cell registrations between scans, drops each strong
-  scan snapshot before waiting, and exits on explicit partition shutdown even when no cell or deadline remains.
+  most one task per partition. The task retains only weak cell registrations, holds one registered cell at a
+  time while it scans so that publication can still release the others, and exits on explicit partition
+  shutdown even when no cell or deadline remains.
   At the start of a scan, it atomically retires the deadline that triggered the scan while capturing the
   scheduler revision. A connection returned to idle during the unlocked scan therefore advances the revision
   and forces a retry rather than being hidden behind an already elapsed deadline. Shutdown and earlier-deadline
@@ -2451,10 +2463,11 @@ spellings of one server map to one origin. *Rules out:* a request with no cell t
 splitting into two `OriginAdmission`s that each admit the full bound. *Enforced by:* Key totality,
 Canonical key, and Version independence.
 
-**Cell identity is stable.** A cell is never destroyed while its origin is reachable, and at most one cell
-exists per (partition, origin). *Rules out:* a peer reference to a cell that has been freed or whose slot has
-been reused; two cells racing into existence for one pair. *Enforced by:* Cell stability, Reference validity,
-and Cell uniqueness.
+**Cell identity is stable.** A bounded origin's cell is never destroyed while its origin is reachable, an
+unbounded origin's cell is released only once nothing references it, and at most one published cell exists
+per (partition, origin). *Rules out:* a peer reference to a cell that has been freed or whose slot has been
+reused; a request or connection left on a cell that is no longer published; two cells racing into existence
+for one pair. *Enforced by:* Cell stability, Reference validity, and Cell uniqueness.
 
 **I/O stays on its owning partition.** A connection's socket, driver, and Hyper-spawned tasks run only on the
 partition that established it, for the connection's life; reuse moves a dispatch handle and no I/O. *Rules
@@ -2511,10 +2524,10 @@ containment, and Creation before visibility.
 
 ### Reclaiming quiescent origins
 
-The initial pool retains each origin and its cells until pool drop. Retained route memory therefore grows with
-partitions × origins ever touched even after the connections and waiters for those origins are gone. Keeping
-the identities stable is safe: it preserves peer references and guarantees that a bounded origin has exactly
-one admission authority, with no reclamation race on the local acquisition path.
+The pool retains each bounded origin and its cells until pool drop. Retained route memory therefore grows with
+partitions × bounded origins ever touched even after the connections and waiters for those origins are gone.
+Keeping the identities stable is safe: it preserves peer references and guarantees that a bounded origin has
+exactly one admission authority, with no reclamation race on the local acquisition path.
 
 Whole-origin reclamation is the viable future granularity because nothing outside an origin refers to one of
 its cells. It still needs a protocol that makes a request which has resolved the old origin visible before a
@@ -2522,6 +2535,21 @@ concurrent removal can declare every cell quiescent; otherwise old and replaceme
 each admit the full bound. Revisit this after measuring the retained size of an empty cell and realistic
 partition-by-origin cardinality. A cell-count ceiling is not an alternative because it converts memory growth
 into request failure.
+
+**Unbounded origins.** An unbounded origin has no admission, so its cell in a partition is the origin's whole
+state there, and no other partition references it. Before it publishes a new cell, a partition can release its
+unbounded cells that no request, waiter, establishment, connection, or handle references. Publication holds
+the origin map's write lock, so no lookup hands out a new reference while the cells are examined, and the
+released cells are dropped after unlock. A scan runs when the cell count reaches twice what the previous scan
+kept, and at least 64, so its cost is amortized constant per publication and a partition retains at most that
+many cells. The scan also shrinks the host maps and maintenance registrations it leaves mostly empty. A pool
+with a per-origin limit has only bounded cells, so its partitions never scan. Idle maintenance holds one cell
+at a time, so a publication during a scan can still release the others.
+
+Release runs on publication rather than in idle maintenance. Maintenance does not run without an idle
+timeout, and a connection's driver releases its cell references only when its task ends, after the scan that
+closed the connection. After traffic stops, unreferenced cells below the threshold stay until enough new
+origins are published or the pool is dropped.
 
 ### Active HTTP/2 drain for cross-scope reclaim
 

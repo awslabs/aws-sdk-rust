@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+use crate::frame::{MAX_HEADERS_LEN, MAX_PAYLOAD_LEN};
 use aws_smithy_types::DateTime;
 use std::error::Error as StdError;
 use std::fmt;
@@ -10,6 +11,7 @@ use std::fmt;
 #[derive(Debug)]
 pub(crate) enum ErrorKind {
     HeadersTooLong,
+    HeadersLengthExceedsLimit(u32),
     HeaderValueTooLong,
     InvalidHeaderNameLength,
     InvalidHeaderValue,
@@ -20,6 +22,7 @@ pub(crate) enum ErrorKind {
     MessageChecksumMismatch(u32, u32),
     MessageTooLong,
     PayloadTooLong,
+    PayloadLengthExceedsLimit(u32),
     PreludeChecksumMismatch(u32, u32),
     TimestampValueTooLarge(DateTime),
     Marshalling(String),
@@ -80,6 +83,10 @@ impl fmt::Display for Error {
         use ErrorKind::*;
         match &self.kind {
             HeadersTooLong => write!(f, "headers too long to fit in event stream frame"),
+            HeadersLengthExceedsLimit(len) => write!(
+                f,
+                "headers length of {len} bytes exceeds the limit of {MAX_HEADERS_LEN} bytes"
+            ),
             HeaderValueTooLong => write!(f, "header value too long to fit in event stream frame"),
             InvalidHeaderNameLength => write!(f, "invalid header name length"),
             InvalidHeaderValue => write!(f, "invalid header value"),
@@ -93,6 +100,10 @@ impl fmt::Display for Error {
             ),
             MessageTooLong => write!(f, "message too long to fit in event stream frame"),
             PayloadTooLong => write!(f, "message payload too long to fit in event stream frame"),
+            PayloadLengthExceedsLimit(len) => write!(
+                f,
+                "payload length of {len} bytes exceeds the limit of {MAX_PAYLOAD_LEN} bytes"
+            ),
             PreludeChecksumMismatch(expected, actual) => write!(
                 f,
                 "prelude checksum 0x{actual:X} didn't match expected checksum 0x{expected:X}"

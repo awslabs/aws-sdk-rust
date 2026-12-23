@@ -23,26 +23,47 @@ pub(crate) fn truncate_subsecs(time: SystemTime) -> SystemTime {
 /// Formats a `SystemTime` in `YYYYMMDD` format.
 pub(crate) fn format_date(time: SystemTime) -> String {
     let time = OffsetDateTime::from(time);
-    format!(
-        "{:04}{:02}{:02}",
-        time.year(),
-        u8::from(time.month()),
-        time.day()
-    )
+    let mut out = String::with_capacity(8);
+    push_date(&mut out, time.year(), u8::from(time.month()), time.day());
+    out
 }
 
 /// Formats a `SystemTime` in `YYYYMMDD'T'HHMMSS'Z'` format.
 pub(crate) fn format_date_time(time: SystemTime) -> String {
     let time = OffsetDateTime::from(time);
-    format!(
-        "{:04}{:02}{:02}T{:02}{:02}{:02}Z",
-        time.year(),
-        u8::from(time.month()),
-        time.day(),
-        time.hour(),
-        time.minute(),
-        time.second()
-    )
+    let mut out = String::with_capacity(16);
+    push_date(&mut out, time.year(), u8::from(time.month()), time.day());
+    out.push('T');
+    push_two_digits(&mut out, time.hour());
+    push_two_digits(&mut out, time.minute());
+    push_two_digits(&mut out, time.second());
+    out.push('Z');
+    out
+}
+
+/// Appends `YYYYMMDD`, the same text as `format!("{:04}{:02}{:02}", year, month, day)`,
+/// without going through `core::fmt`.
+fn push_date(out: &mut String, year: i32, month: u8, day: u8) {
+    match u16::try_from(year) {
+        Ok(year) if year <= 9999 => {
+            push_two_digits(out, (year / 100) as u8);
+            push_two_digits(out, (year % 100) as u8);
+        }
+        // Years `{:04}` would not render as exactly four digits: keep `core::fmt`.
+        _ => {
+            use std::fmt::Write as _;
+            write!(out, "{year:04}").expect("writing to a String cannot fail");
+        }
+    }
+    push_two_digits(out, month);
+    push_two_digits(out, day);
+}
+
+/// Appends `value` (0..=99) as two digits, like `{:02}`.
+fn push_two_digits(out: &mut String, value: u8) {
+    debug_assert!(value < 100);
+    out.push(char::from(b'0' + value / 10));
+    out.push(char::from(b'0' + value % 10));
 }
 
 /// Parse functions that are only needed for unit tests.
@@ -124,6 +145,49 @@ mod tests {
             .unwrap()
             .into();
         assert_eq!("01000102T000000Z", format_date_time(time));
+    }
+
+    #[test]
+    fn date_formats_match_core_fmt() {
+        // About one day a month, at a spread of times of day, from 1970 to the end of 9999.
+        let mut secs: u64 = 0;
+        while secs < 253_402_300_800 {
+            let time = SystemTime::UNIX_EPOCH + std::time::Duration::from_secs(secs);
+            let t = OffsetDateTime::from(time);
+            assert_eq!(
+                format_date(time),
+                format!("{:04}{:02}{:02}", t.year(), u8::from(t.month()), t.day())
+            );
+            assert_eq!(
+                format_date_time(time),
+                format!(
+                    "{:04}{:02}{:02}T{:02}{:02}{:02}Z",
+                    t.year(),
+                    u8::from(t.month()),
+                    t.day(),
+                    t.hour(),
+                    t.minute(),
+                    t.second()
+                )
+            );
+            secs += 86_399 * 29 + secs % 7;
+        }
+    }
+
+    #[test]
+    fn push_date_matches_core_fmt_for_any_year() {
+        // Years outside 0..=9999 take the `core::fmt` fallback; `time` only produces them with
+        // its `large-dates` feature, so they are checked here directly.
+        for year in [
+            -999_999, -10_000, -9_999, -1_000, -999, -100, -10, -1, 0, 1, 9, 10, 99, 100, 999,
+            1_000, 1_970, 9_999, 10_000, 123_456, 999_999,
+        ] {
+            for (month, day) in [(1, 1), (12, 31)] {
+                let mut out = String::new();
+                push_date(&mut out, year, month, day);
+                assert_eq!(out, format!("{year:04}{month:02}{day:02}"), "year {year}");
+            }
+        }
     }
 
     #[test]

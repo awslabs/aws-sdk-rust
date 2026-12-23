@@ -99,6 +99,16 @@ static GETFUNCTIONOUTPUT_MEMBER_HLS_TAG_PROCESSOR_CONFIGURATION: ::aws_smithy_sc
     "HlsTagProcessorConfiguration",
     9,
 );
+static GETFUNCTIONOUTPUT_MEMBER_DASH_NODE_PROCESSOR_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediatailor.synthetic#GetFunctionOutput$DashNodeProcessorConfiguration",
+        "com.amazonaws.mediatailor.synthetic",
+        "GetFunctionOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "DashNodeProcessorConfiguration",
+    10,
+);
 static GETFUNCTIONOUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediatailor#__mapOf__string$key",
@@ -127,7 +137,7 @@ static GETFUNCTIONOUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::a
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    10,
+    11,
 )
 .with_json_name("tags")
 .with_map_members(&GETFUNCTIONOUTPUT_MEMBER_TAGS_KEY, &GETFUNCTIONOUTPUT_MEMBER_TAGS_VALUE);
@@ -139,7 +149,7 @@ static GETFUNCTIONOUTPUT_MEMBER_ARN: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Arn",
-    11,
+    12,
 );
 static GETFUNCTIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -159,6 +169,7 @@ static GETFUNCTIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &GETFUNCTIONOUTPUT_MEMBER_SEQUENTIAL_EXECUTOR_CONFIGURATION,
         &GETFUNCTIONOUTPUT_MEMBER_VAST_REQUEST_CONFIGURATION,
         &GETFUNCTIONOUTPUT_MEMBER_HLS_TAG_PROCESSOR_CONFIGURATION,
+        &GETFUNCTIONOUTPUT_MEMBER_DASH_NODE_PROCESSOR_CONFIGURATION,
         &GETFUNCTIONOUTPUT_MEMBER_TAGS,
         &GETFUNCTIONOUTPUT_MEMBER_ARN,
     ],
@@ -209,6 +220,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_fu
         }
         if let Some(ref val) = self.hls_tag_processor_configuration {
             ser.write_struct(&GETFUNCTIONOUTPUT_MEMBER_HLS_TAG_PROCESSOR_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.dash_node_processor_configuration {
+            ser.write_struct(&GETFUNCTIONOUTPUT_MEMBER_DASH_NODE_PROCESSOR_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.tags {
             ser.write_map(
@@ -308,10 +322,17 @@ impl crate::operation::get_function::builders::GetFunctionOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.tags = Some(deser.read_string_string_map(member)?);
+                        self.dash_node_processor_configuration = Some(crate::types::DashNodeProcessorConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
+                    }
+                }
+                Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

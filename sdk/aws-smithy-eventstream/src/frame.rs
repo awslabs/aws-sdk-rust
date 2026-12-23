@@ -278,15 +278,23 @@ pub fn write_headers_to<B: BufMut>(headers: &[Header], mut buffer: B) -> Result<
     Ok(())
 }
 
-// Returns (total_len, header_len)
-fn read_prelude_from<B: Buf>(mut buffer: B) -> Result<(u32, u32), Error> {
-    let mut crc_buffer = CrcBuf::new(&mut buffer);
+/// The largest headers section a message may declare. This also bounds how many headers one
+/// message can decode into.
+pub(crate) const MAX_HEADERS_LEN: u32 = 128 * 1024;
+/// The largest payload a message may declare.
+///
+/// The event stream specification sets this and [`MAX_HEADERS_LEN`], and requires services to
+/// enforce them and clients not to.
+pub(crate) const MAX_PAYLOAD_LEN: u32 = 24 * 1024 * 1024;
 
-    // If the buffer doesn't have the entire, then error
+/// Reads and validates a message prelude, returning `(total_len, header_len)`.
+///
+/// Only the prelude is read, so a streaming decoder can reject a message before buffering it.
+/// With `size_limits`, a message that declares more than [`MAX_HEADERS_LEN`] of headers or
+/// [`MAX_PAYLOAD_LEN`] of payload is rejected too.
+fn read_prelude_from<B: Buf>(mut buffer: B, size_limits: bool) -> Result<(u32, u32), Error> {
+    let mut crc_buffer = CrcBuf::new(&mut buffer);
     let total_len = crc_buffer.get_u32();
-    if crc_buffer.remaining() + size_of::<u32>() < total_len as usize {
-        return Err(ErrorKind::InvalidMessageLength.into());
-    }
 
     // Validate the prelude
     let header_len = crc_buffer.get_u32();
@@ -297,6 +305,15 @@ fn read_prelude_from<B: Buf>(mut buffer: B) -> Result<(u32, u32), Error> {
     // The header length can be 0 or >= 2, but must fit within the frame size
     if header_len == 1 || header_len > max_header_len(total_len)? {
         return Err(ErrorKind::InvalidHeadersLength.into());
+    }
+    let payload_len = payload_len(total_len, header_len)?;
+    if size_limits {
+        if header_len > MAX_HEADERS_LEN {
+            return Err(ErrorKind::HeadersLengthExceedsLimit(header_len).into());
+        }
+        if payload_len > MAX_PAYLOAD_LEN {
+            return Err(ErrorKind::PayloadLengthExceedsLimit(payload_len).into());
+        }
     }
     Ok((total_len, header_len))
 }
@@ -310,7 +327,7 @@ pub fn read_message_from<B: Buf>(mut buffer: B) -> Result<Message, Error> {
 
     // Calculate a CRC as we go and read the prelude
     let mut crc_buffer = CrcBuf::new(&mut buffer);
-    let (total_len, header_len) = read_prelude_from(&mut crc_buffer)?;
+    let (total_len, header_len) = read_prelude_from(&mut crc_buffer, false)?;
 
     // Verify we have the full frame before continuing
     let remaining_len = total_len
@@ -1023,12 +1040,25 @@ pub enum DecodedFrame {
 pub struct MessageFrameDecoder {
     prelude: [u8; PRELUDE_LENGTH_BYTES_USIZE],
     prelude_read: bool,
+    size_limits: bool,
 }
 
 impl MessageFrameDecoder {
     /// Returns a new `MessageFrameDecoder`.
     pub fn new() -> Self {
         Default::default()
+    }
+
+    /// Returns a new `MessageFrameDecoder` that also rejects a message whose prelude declares more
+    /// than 128 KiB of headers or 24 MiB of payload.
+    ///
+    /// The event stream specification requires services to enforce these limits, and clients not
+    /// to.
+    pub fn new_with_size_limits() -> Self {
+        Self {
+            size_limits: true,
+            ..Default::default()
+        }
     }
 
     /// Determines if the `buffer` has enough data in it to read a full frame.
@@ -1040,8 +1070,12 @@ impl MessageFrameDecoder {
         buffer: &B,
     ) -> Result<Option<usize>, Error> {
         if self.prelude_read {
-            let remaining_len = (&self.prelude[..])
-                .get_u32()
+            // Validate the prelude before waiting for the rest of the frame, so that a frame that
+            // is corrupt, or larger than the size limits when they apply, is rejected rather than
+            // buffered. This runs on every call, so the decoder keeps returning the error instead
+            // of resuming.
+            let (total_len, _) = read_prelude_from(&self.prelude[..], self.size_limits)?;
+            let remaining_len = total_len
                 .checked_sub(PRELUDE_LENGTH_BYTES)
                 .ok_or_else(|| Error::from(ErrorKind::InvalidMessageLength))?;
             if buffer.remaining() >= remaining_len as usize {
@@ -1065,6 +1099,10 @@ impl MessageFrameDecoder {
     /// position. The state from the reading of the prelude is stored in the decoder so that
     /// the next call will be able to decode the entire message, even though the prelude
     /// is no longer available in the `Buf`.
+    ///
+    /// An invalid prelude is an error as soon as the prelude has been read. So is one that declares
+    /// more than 128 KiB of headers or 24 MiB of payload, if the decoder came from
+    /// [`MessageFrameDecoder::new_with_size_limits`].
     pub fn decode_frame<B: Buf>(&mut self, mut buffer: B) -> Result<DecodedFrame, Error> {
         if !self.prelude_read && buffer.remaining() >= PRELUDE_LENGTH_BYTES_USIZE {
             buffer.copy_to_slice(&mut self.prelude);
@@ -1084,8 +1122,12 @@ impl MessageFrameDecoder {
 
 #[cfg(test)]
 mod message_frame_decoder_tests {
-    use super::{DecodedFrame, MessageFrameDecoder};
-    use crate::frame::read_message_from;
+    use super::{
+        DecodedFrame, MessageFrameDecoder, MAX_HEADERS_LEN, MAX_PAYLOAD_LEN,
+        MESSAGE_CRC_LENGTH_BYTES, PRELUDE_LENGTH_BYTES,
+    };
+    use crate::error::ErrorKind;
+    use crate::frame::{read_message_from, write_message_to, Header, HeaderValue, Message};
     use bytes::Bytes;
     use bytes_utils::SegmentedBuf;
 
@@ -1147,6 +1189,180 @@ mod message_frame_decoder_tests {
         for chunk_size in 1..=11 {
             println!("chunk size: {chunk_size}");
             multiple_streaming_messages_chunk_size(chunk_size);
+        }
+    }
+
+    /// A prelude with a valid checksum that declares the given section lengths.
+    fn prelude(headers_len: u32, payload_len: u32) -> Vec<u8> {
+        let total_len = PRELUDE_LENGTH_BYTES + headers_len + payload_len + MESSAGE_CRC_LENGTH_BYTES;
+        let mut prelude = Vec::new();
+        prelude.extend_from_slice(&total_len.to_be_bytes());
+        prelude.extend_from_slice(&headers_len.to_be_bytes());
+        prelude.extend_from_slice(&crc32fast::hash(&prelude).to_be_bytes());
+        prelude
+    }
+
+    /// Decodes `prelude` followed by `trailing` bytes of payload with `decoder`.
+    fn decode(
+        mut decoder: MessageFrameDecoder,
+        prelude: Vec<u8>,
+        trailing: usize,
+    ) -> Result<DecodedFrame, crate::error::Error> {
+        let mut buffer = prelude;
+        buffer.resize(buffer.len() + trailing, 0);
+        decoder.decode_frame(&mut Bytes::from(buffer))
+    }
+
+    /// Like [`decode`], expecting an error before the declared frame has arrived.
+    fn decode_expect_err(
+        decoder: MessageFrameDecoder,
+        prelude: Vec<u8>,
+        trailing: usize,
+    ) -> crate::error::Error {
+        match decode(decoder, prelude, trailing) {
+            Err(err) => err,
+            Ok(DecodedFrame::Incomplete) => panic!("must not wait for the rest of the frame"),
+            Ok(DecodedFrame::Complete(message)) => panic!("unexpected message: {message:?}"),
+        }
+    }
+
+    #[test]
+    fn prelude_declaring_more_than_the_payload_limit_is_rejected_on_arrival() {
+        let largest = u32::MAX - PRELUDE_LENGTH_BYTES - MESSAGE_CRC_LENGTH_BYTES;
+        for payload_len in [MAX_PAYLOAD_LEN + 1, largest] {
+            let err = decode_expect_err(
+                MessageFrameDecoder::new_with_size_limits(),
+                prelude(0, payload_len),
+                1024,
+            );
+            assert!(
+                matches!(
+                    err.kind(),
+                    ErrorKind::PayloadLengthExceedsLimit(len) if *len == payload_len
+                ),
+                "{err:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn prelude_declaring_more_than_the_headers_limit_is_rejected_on_arrival() {
+        let err = decode_expect_err(
+            MessageFrameDecoder::new_with_size_limits(),
+            prelude(MAX_HEADERS_LEN + 1, 0),
+            1024,
+        );
+        assert!(
+            matches!(
+                err.kind(),
+                ErrorKind::HeadersLengthExceedsLimit(len) if *len == MAX_HEADERS_LEN + 1
+            ),
+            "{err:?}"
+        );
+    }
+
+    #[test]
+    fn size_limits_apply_only_when_asked_for() {
+        // Clients must not enforce the size limits, so the default decoder waits for the rest of
+        // a message over them.
+        for (headers_len, payload_len) in [(0, MAX_PAYLOAD_LEN + 1), (MAX_HEADERS_LEN + 1, 0)] {
+            let frame = decode(
+                MessageFrameDecoder::new(),
+                prelude(headers_len, payload_len),
+                1024,
+            )
+            .unwrap();
+            assert!(matches!(frame, DecodedFrame::Incomplete), "{frame:?}");
+        }
+
+        // Neither does the non-streaming reader: here the only problem is the missing payload.
+        let err = read_message_from(&mut Bytes::from(prelude(0, MAX_PAYLOAD_LEN + 1))).unwrap_err();
+        assert!(
+            matches!(err.kind(), ErrorKind::InvalidMessageLength),
+            "{err:?}"
+        );
+    }
+
+    #[test]
+    fn prelude_with_a_checksum_mismatch_is_rejected_on_arrival() {
+        // Clients and services must both validate the checksum.
+        for decoder in [
+            MessageFrameDecoder::new(),
+            MessageFrameDecoder::new_with_size_limits(),
+        ] {
+            let mut corrupt = prelude(0, MAX_PAYLOAD_LEN);
+            corrupt[11] ^= 0xFF;
+            let err = decode_expect_err(decoder, corrupt, 1024);
+            assert!(
+                matches!(err.kind(), ErrorKind::PreludeChecksumMismatch(..)),
+                "{err:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn decoder_keeps_rejecting_after_an_invalid_prelude() {
+        let mut decoder = MessageFrameDecoder::new_with_size_limits();
+        let mut segmented = SegmentedBuf::new();
+        segmented.push(Bytes::from(prelude(0, MAX_PAYLOAD_LEN + 1)));
+        assert!(decoder.decode_frame(&mut segmented).is_err());
+
+        // More data does not make the frame acceptable, and the decoder does not consume it.
+        let valid = include_bytes!("../test_data/valid_no_headers");
+        segmented.push(Bytes::from_static(valid));
+        assert!(decoder.decode_frame(&mut segmented).is_err());
+        assert_eq!(valid.len(), bytes::Buf::remaining(&segmented));
+    }
+
+    #[test]
+    fn message_at_the_size_limits_decodes() {
+        // Four headers of 1 (name length) + 1 (name) + 1 (type) + 2 (value length) + 32,763
+        // (value) bytes fill the headers section exactly.
+        let mut message = Message::new(vec![7u8; MAX_PAYLOAD_LEN as usize]);
+        for name in ["a", "b", "c", "d"] {
+            message = message.add_header(Header::new(
+                name,
+                HeaderValue::ByteArray(Bytes::from(vec![1u8; 32_763])),
+            ));
+        }
+        let mut frame = Vec::new();
+        write_message_to(&message, &mut frame).unwrap();
+        assert_eq!(MAX_HEADERS_LEN.to_be_bytes(), frame[4..8]);
+
+        let frame = Bytes::from(frame);
+        let mut decoder = MessageFrameDecoder::new_with_size_limits();
+        let mut segmented = SegmentedBuf::new();
+        let mut decoded = None;
+        for start in (0..frame.len()).step_by(1024 * 1024) {
+            segmented.push(frame.slice(start..frame.len().min(start + 1024 * 1024)));
+            if let DecodedFrame::Complete(m) = decoder.decode_frame(&mut segmented).unwrap() {
+                decoded = Some(m);
+            }
+        }
+        assert_eq!(Some(message), decoded);
+    }
+
+    #[test]
+    fn limits_match_the_specification() {
+        // The event stream specification allows at most 131,072 bytes of headers and 25,165,824
+        // bytes of payload in one message.
+        assert_eq!(131_072, MAX_HEADERS_LEN);
+        assert_eq!(25_165_824, MAX_PAYLOAD_LEN);
+    }
+
+    #[test]
+    fn truncated_message_is_an_invalid_length() {
+        let message =
+            Message::new(&b"payload"[..]).add_header(Header::new("a", HeaderValue::Bool(true)));
+        let mut frame = Vec::new();
+        write_message_to(&message, &mut frame).unwrap();
+        // Cut inside the headers, and inside the message checksum.
+        for len in [PRELUDE_LENGTH_BYTES as usize + 1, frame.len() - 1] {
+            let err = read_message_from(&mut Bytes::copy_from_slice(&frame[..len])).unwrap_err();
+            assert!(
+                matches!(err.kind(), ErrorKind::InvalidMessageLength),
+                "{len} bytes: {err:?}"
+            );
         }
     }
 }

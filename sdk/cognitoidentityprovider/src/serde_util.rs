@@ -29,6 +29,32 @@ pub(crate) fn admin_get_user_auth_factors_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn associate_managed_login_branding_output_output_correct_errors(
+    mut builder: crate::operation::associate_managed_login_branding::builders::AssociateManagedLoginBrandingOutputBuilder,
+) -> crate::operation::associate_managed_login_branding::builders::AssociateManagedLoginBrandingOutputBuilder {
+    if builder.managed_login_branding_association.is_none() {
+        builder.managed_login_branding_association = {
+            let builder = crate::types::builders::ManagedLoginBrandingAssociationTypeBuilder::default();
+            crate::serde_util::managed_login_branding_association_type_correct_errors(builder)
+                .build()
+                .ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn associate_terms_output_output_correct_errors(
+    mut builder: crate::operation::associate_terms::builders::AssociateTermsOutputBuilder,
+) -> crate::operation::associate_terms::builders::AssociateTermsOutputBuilder {
+    if builder.terms_association.is_none() {
+        builder.terms_association = {
+            let builder = crate::types::builders::TermsAssociationTypeBuilder::default();
+            crate::serde_util::terms_association_type_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn create_cimd_policy_output_output_correct_errors(
     mut builder: crate::operation::create_cimd_policy::builders::CreateCimdPolicyOutputBuilder,
 ) -> crate::operation::create_cimd_policy::builders::CreateCimdPolicyOutputBuilder {
@@ -224,6 +250,24 @@ pub(crate) fn list_identity_providers_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_managed_login_branding_associations_output_output_correct_errors(
+    mut builder: crate::operation::list_managed_login_branding_associations::builders::ListManagedLoginBrandingAssociationsOutputBuilder,
+) -> crate::operation::list_managed_login_branding_associations::builders::ListManagedLoginBrandingAssociationsOutputBuilder {
+    if builder.managed_login_branding_associations.is_none() {
+        builder.managed_login_branding_associations = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_managed_login_brandings_output_output_correct_errors(
+    mut builder: crate::operation::list_managed_login_brandings::builders::ListManagedLoginBrandingsOutputBuilder,
+) -> crate::operation::list_managed_login_brandings::builders::ListManagedLoginBrandingsOutputBuilder {
+    if builder.managed_login_brandings.is_none() {
+        builder.managed_login_brandings = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_resource_servers_output_output_correct_errors(
     mut builder: crate::operation::list_resource_servers::builders::ListResourceServersOutputBuilder,
 ) -> crate::operation::list_resource_servers::builders::ListResourceServersOutputBuilder {
@@ -238,6 +282,15 @@ pub(crate) fn list_terms_output_output_correct_errors(
 ) -> crate::operation::list_terms::builders::ListTermsOutputBuilder {
     if builder.terms.is_none() {
         builder.terms = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_terms_associations_output_output_correct_errors(
+    mut builder: crate::operation::list_terms_associations::builders::ListTermsAssociationsOutputBuilder,
+) -> crate::operation::list_terms_associations::builders::ListTermsAssociationsOutputBuilder {
+    if builder.terms_associations.is_none() {
+        builder.terms_associations = Some(Default::default())
     }
     builder
 }
@@ -340,6 +393,42 @@ pub(crate) fn update_resource_server_output_output_correct_errors(
             let builder = crate::types::builders::ResourceServerTypeBuilder::default();
             Some(builder.build())
         }
+    }
+    builder
+}
+
+pub(crate) fn managed_login_branding_association_type_correct_errors(
+    mut builder: crate::types::builders::ManagedLoginBrandingAssociationTypeBuilder,
+) -> crate::types::builders::ManagedLoginBrandingAssociationTypeBuilder {
+    if builder.user_pool_id.is_none() {
+        builder.user_pool_id = Some(Default::default())
+    }
+    if builder.managed_login_branding_id.is_none() {
+        builder.managed_login_branding_id = Some(Default::default())
+    }
+    if builder.client_id.is_none() {
+        builder.client_id = Some(Default::default())
+    }
+    if builder.creation_date.is_none() {
+        builder.creation_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn terms_association_type_correct_errors(
+    mut builder: crate::types::builders::TermsAssociationTypeBuilder,
+) -> crate::types::builders::TermsAssociationTypeBuilder {
+    if builder.user_pool_id.is_none() {
+        builder.user_pool_id = Some(Default::default())
+    }
+    if builder.terms_id.is_none() {
+        builder.terms_id = Some(Default::default())
+    }
+    if builder.client_id.is_none() {
+        builder.client_id = Some(Default::default())
+    }
+    if builder.creation_date.is_none() {
+        builder.creation_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }

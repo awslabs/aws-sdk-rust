@@ -5,7 +5,7 @@
 pub struct BatchReplaceClusterNodesInput {
     /// <p>The name or Amazon Resource Name (ARN) of the SageMaker HyperPod cluster containing the nodes to replace.</p>
     pub cluster_name: ::std::option::Option<::std::string::String>,
-    /// <p>A list of EC2 instance IDs to replace with new hardware. You can specify between 1 and 25 instance IDs.</p><important>
+    /// <p>A list of EC2 instance IDs to replace with new instances. You can specify between 1 and 25 instance IDs.</p><important>
     /// <p>Replace operations destroy all instance volumes (root and secondary). Ensure you have backed up any important data before proceeding.</p>
     /// </important> <note>
     /// <ul>
@@ -18,7 +18,7 @@ pub struct BatchReplaceClusterNodesInput {
     /// </ul>
     /// </note>
     pub node_ids: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
-    /// <p>A list of logical node IDs to replace with new hardware. You can specify between 1 and 25 logical node IDs.</p>
+    /// <p>A list of logical node IDs to replace with new instances. You can specify between 1 and 25 logical node IDs.</p>
     /// <p>The <code>NodeLogicalId</code> is a unique identifier that persists throughout the node's lifecycle and can be used to track nodes that are still being provisioned and don't yet have an EC2 instance ID assigned.</p><important>
     /// <ul>
     /// <li>
@@ -36,7 +36,7 @@ impl BatchReplaceClusterNodesInput {
     pub fn cluster_name(&self) -> ::std::option::Option<&str> {
         self.cluster_name.as_deref()
     }
-    /// <p>A list of EC2 instance IDs to replace with new hardware. You can specify between 1 and 25 instance IDs.</p><important>
+    /// <p>A list of EC2 instance IDs to replace with new instances. You can specify between 1 and 25 instance IDs.</p><important>
     /// <p>Replace operations destroy all instance volumes (root and secondary). Ensure you have backed up any important data before proceeding.</p>
     /// </important> <note>
     /// <ul>
@@ -53,7 +53,7 @@ impl BatchReplaceClusterNodesInput {
     pub fn node_ids(&self) -> &[::std::string::String] {
         self.node_ids.as_deref().unwrap_or_default()
     }
-    /// <p>A list of logical node IDs to replace with new hardware. You can specify between 1 and 25 logical node IDs.</p>
+    /// <p>A list of logical node IDs to replace with new instances. You can specify between 1 and 25 logical node IDs.</p>
     /// <p>The <code>NodeLogicalId</code> is a unique identifier that persists throughout the node's lifecycle and can be used to track nodes that are still being provisioned and don't yet have an EC2 instance ID assigned.</p><important>
     /// <ul>
     /// <li>
@@ -105,7 +105,7 @@ impl BatchReplaceClusterNodesInputBuilder {
     ///
     /// To override the contents of this collection use [`set_node_ids`](Self::set_node_ids).
     ///
-    /// <p>A list of EC2 instance IDs to replace with new hardware. You can specify between 1 and 25 instance IDs.</p><important>
+    /// <p>A list of EC2 instance IDs to replace with new instances. You can specify between 1 and 25 instance IDs.</p><important>
     /// <p>Replace operations destroy all instance volumes (root and secondary). Ensure you have backed up any important data before proceeding.</p>
     /// </important> <note>
     /// <ul>
@@ -123,7 +123,7 @@ impl BatchReplaceClusterNodesInputBuilder {
         self.node_ids = ::std::option::Option::Some(v);
         self
     }
-    /// <p>A list of EC2 instance IDs to replace with new hardware. You can specify between 1 and 25 instance IDs.</p><important>
+    /// <p>A list of EC2 instance IDs to replace with new instances. You can specify between 1 and 25 instance IDs.</p><important>
     /// <p>Replace operations destroy all instance volumes (root and secondary). Ensure you have backed up any important data before proceeding.</p>
     /// </important> <note>
     /// <ul>
@@ -139,7 +139,7 @@ impl BatchReplaceClusterNodesInputBuilder {
         self.node_ids = input;
         self
     }
-    /// <p>A list of EC2 instance IDs to replace with new hardware. You can specify between 1 and 25 instance IDs.</p><important>
+    /// <p>A list of EC2 instance IDs to replace with new instances. You can specify between 1 and 25 instance IDs.</p><important>
     /// <p>Replace operations destroy all instance volumes (root and secondary). Ensure you have backed up any important data before proceeding.</p>
     /// </important> <note>
     /// <ul>
@@ -158,7 +158,7 @@ impl BatchReplaceClusterNodesInputBuilder {
     ///
     /// To override the contents of this collection use [`set_node_logical_ids`](Self::set_node_logical_ids).
     ///
-    /// <p>A list of logical node IDs to replace with new hardware. You can specify between 1 and 25 logical node IDs.</p>
+    /// <p>A list of logical node IDs to replace with new instances. You can specify between 1 and 25 logical node IDs.</p>
     /// <p>The <code>NodeLogicalId</code> is a unique identifier that persists throughout the node's lifecycle and can be used to track nodes that are still being provisioned and don't yet have an EC2 instance ID assigned.</p><important>
     /// <ul>
     /// <li>
@@ -175,7 +175,7 @@ impl BatchReplaceClusterNodesInputBuilder {
         self.node_logical_ids = ::std::option::Option::Some(v);
         self
     }
-    /// <p>A list of logical node IDs to replace with new hardware. You can specify between 1 and 25 logical node IDs.</p>
+    /// <p>A list of logical node IDs to replace with new instances. You can specify between 1 and 25 logical node IDs.</p>
     /// <p>The <code>NodeLogicalId</code> is a unique identifier that persists throughout the node's lifecycle and can be used to track nodes that are still being provisioned and don't yet have an EC2 instance ID assigned.</p><important>
     /// <ul>
     /// <li>
@@ -190,7 +190,7 @@ impl BatchReplaceClusterNodesInputBuilder {
         self.node_logical_ids = input;
         self
     }
-    /// <p>A list of logical node IDs to replace with new hardware. You can specify between 1 and 25 logical node IDs.</p>
+    /// <p>A list of logical node IDs to replace with new instances. You can specify between 1 and 25 logical node IDs.</p>
     /// <p>The <code>NodeLogicalId</code> is a unique identifier that persists throughout the node's lifecycle and can be used to track nodes that are still being provisioned and don't yet have an EC2 instance ID assigned.</p><important>
     /// <ul>
     /// <li>

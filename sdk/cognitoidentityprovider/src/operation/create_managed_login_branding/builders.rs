@@ -22,7 +22,8 @@ impl crate::operation::create_managed_login_branding::builders::CreateManagedLog
 }
 /// Fluent builder constructing a request to `CreateManagedLoginBranding`.
 ///
-/// <p>Creates a new set of branding settings for a user pool style and associates it with an app client. This operation is the programmatic option for the creation of a new style in the branding editor.</p>
+/// <p>Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation programmatically creates a new style in the branding editor.</p>
+/// <p>To assign the new style to an app client immediately, provide a <code>ClientId</code>. To create a style that you want to assign to app clients later, omit <code>ClientId</code> and then assign the style with .</p>
 /// <p>Provides values for UI customization in a <code>Settings</code> JSON object and image files in an <code>Assets</code> array. To send the JSON object <code>Document</code> type parameter in <code>Settings</code>, you might need to update to the most recent version of your Amazon Web Services SDK. To create a new style with default settings, set <code>UseCognitoProvidedValues</code> to <code>true</code> and don't provide values for any other options.</p>
 /// <p>This operation has a 2-megabyte request-size limit and include the CSS settings and image assets for your app client. Your branding settings might exceed 2MB in size. Amazon Cognito doesn't require that you pass all parameters in one request and preserves existing style settings that you don't specify. If your request is larger than 2MB, separate it into multiple requests, each with a size smaller than the limit.</p><note>
 /// <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p>
@@ -134,19 +135,36 @@ impl CreateManagedLoginBrandingFluentBuilder {
     pub fn get_user_pool_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_pool_id()
     }
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub fn client_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_id(input.into());
         self
     }
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub fn set_client_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_id(input);
         self
     }
-    /// <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+    /// <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p>
+    /// <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_id()
+    }
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub fn managed_login_branding_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.managed_login_branding_name(input.into());
+        self
+    }
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub fn set_managed_login_branding_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_managed_login_branding_name(input);
+        self
+    }
+    /// <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
+    pub fn get_managed_login_branding_name(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_managed_login_branding_name()
     }
     /// <p>When true, applies the default branding style options. These default options are managed by Amazon Cognito. You can modify them later in the branding editor.</p>
     /// <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>

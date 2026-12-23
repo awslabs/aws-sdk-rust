@@ -25,6 +25,7 @@
 // `--all-features` since those modules contain items only the h2 and TLS tests use.
 mod common {
     pub(crate) mod client;
+    pub(crate) mod polled_body;
 }
 
 use aws_smithy_async::assert_elapsed;
@@ -2129,5 +2130,205 @@ mod dns_resolution {
     #[tokio::test]
     async fn test_unresolvable_hostname_fails_before_connect_with_partitioned_connection_pool() {
         unresolvable_hostname_fails_before_connect(&PartitionedConnectionPool).await;
+    }
+}
+
+/// How the client polls a request body.
+///
+/// The upload stall check in `aws-smithy-runtime` (`src/client/http/body/minimum_throughput.rs`)
+/// relies on these contracts, and `aws-smithy-runtime/tests/stalled_stream_upload.rs` models them
+/// in its fake connector: the client polls the body from its own task, not from the response
+/// future; with the connection otherwise idle, it polls a body that returned `Poll::Pending` again
+/// only after the body wakes it; it stops polling a body that has data ready while the
+/// connection does not accept writes; and it stops polling only after a poll that returned data,
+/// so a body that returned `Poll::Pending` and woke is polled again even then. If a contract here
+/// changes, revisit that model and the check.
+mod request_body_polling {
+    use super::*;
+    use aws_smithy_runtime_api::client::http::HttpConnector;
+    use bytes::Bytes;
+    use common::polled_body::{
+        poll_response_until, poll_response_while_observing, upload_request,
+        wait_until_body_polling_stops, BodyPolls, PolledBody,
+    };
+
+    const CHUNK: usize = 16 * 1024;
+    // Far more than the loopback socket buffers and the client's write buffer hold.
+    const CHUNKS: usize = 2048;
+    const TOTAL: usize = CHUNK * CHUNKS;
+
+    /// A server that reads the request headers, then reads nothing until `read` is released,
+    /// then reads the whole body and responds.
+    fn server_that_reads_the_body_after(read: &ManualGate) -> SocketScript {
+        const READ: usize = 1024 * 1024;
+        let mut script = SocketScript::new()
+            .read_until(b"\r\n\r\n", 16 * 1024)
+            .wait(read.waiter());
+        for _ in 0..TOTAL / READ {
+            script = script.read_exact(READ);
+        }
+        script.write_all(b"HTTP/1.1 200 OK\r\ncontent-length: 0\r\n\r\n")
+    }
+
+    /// Sends `body` (`TOTAL` bytes) to a server that reads nothing at first, and runs `stopped`
+    /// once the client has stopped polling the body. Fails if the client polls it again while the
+    /// server reads nothing, or does not finish once the server reads.
+    async fn upload_until_the_socket_is_full(
+        backend: &dyn HttpClientBackend,
+        body: SdkBody,
+        polls: &BodyPolls,
+        stopped: impl FnOnce(&BodyPolls),
+    ) {
+        let read = ManualGate::new();
+        let harness = ConnectionTestHarness::builder()
+            .endpoint(IP1, server_that_reads_the_body_after(&read))
+            .build()
+            .await
+            .expect("harness should start");
+        let client = backend.build(BackendConfig::default());
+        let connector = test_client::connector(&client);
+
+        let response = connector.call(upload_request(&harness.endpoint_url(), body));
+        let mut response = std::pin::pin!(response);
+        let sent = wait_until_body_polling_stops(response.as_mut(), polls, test_client::WAIT).await;
+        assert!(
+            (sent as usize) < TOTAL,
+            "the client read the whole body ({sent} bytes) while the server read nothing"
+        );
+        let polls_while_full = polls.count();
+
+        poll_response_while_observing(response.as_mut()).await;
+        assert_eq!(
+            polls.count(),
+            polls_while_full,
+            "the client polled the body while the connection accepted no writes"
+        );
+        stopped(polls);
+
+        read.release();
+        let response = tokio::time::timeout(test_client::WAIT, response)
+            .await
+            .expect("the request should finish once the server reads")
+            .expect("the request should succeed");
+        assert_eq!(response.status().as_u16(), 200);
+        assert_eq!(polls.bytes(), TOTAL as u64);
+
+        shutdown_harness(harness, connector, client)
+            .await
+            .expect("clean harness shutdown");
+    }
+
+    /// Polling the response future does not poll a request body that returned `Poll::Pending`.
+    /// With the connection otherwise idle, the client polls the body again once the body wakes.
+    async fn polling_the_response_does_not_poll_a_pending_request_body(
+        backend: &dyn HttpClientBackend,
+    ) {
+        let harness = ConnectionTestHarness::builder()
+            .endpoint(IP1, Http1Script::serve(Http1Response::ok()))
+            .build()
+            .await
+            .expect("harness should start");
+        let client = backend.build(BackendConfig::default());
+        let connector = test_client::connector(&client);
+        let (body, polls, release) = PolledBody::held(b"first-", b"second");
+
+        let response = connector.call(upload_request(&harness.endpoint_url(), body));
+        let mut response = std::pin::pin!(response);
+        poll_response_until(
+            response.as_mut(),
+            test_client::WAIT,
+            "the body returned Pending",
+            || polls.last_poll_pending(),
+        )
+        .await;
+        let polls_while_pending = polls.count();
+
+        poll_response_while_observing(response.as_mut()).await;
+        assert_eq!(
+            polls.count(),
+            polls_while_pending,
+            "the client polled a pending request body that had not woken"
+        );
+
+        release.send(()).expect("the body is still held");
+        let response = tokio::time::timeout(test_client::WAIT, response)
+            .await
+            .expect("the request should finish once the body wakes")
+            .expect("the request should succeed");
+        assert_eq!(response.status().as_u16(), 200);
+        assert!(polls.count() > polls_while_pending);
+        assert_eq!(polls.bytes(), b"first-second".len() as u64);
+
+        shutdown_harness(harness, connector, client)
+            .await
+            .expect("clean harness shutdown");
+    }
+
+    #[tokio::test]
+    async fn test_polling_the_response_does_not_poll_a_pending_request_body_with_hyper_util_legacy_pool(
+    ) {
+        polling_the_response_does_not_poll_a_pending_request_body(&HyperUtilLegacyPool).await;
+    }
+
+    #[tokio::test]
+    async fn test_polling_the_response_does_not_poll_a_pending_request_body_with_partitioned_connection_pool(
+    ) {
+        polling_the_response_does_not_poll_a_pending_request_body(&PartitionedConnectionPool).await;
+    }
+
+    /// The client does not poll a request body that has data ready while the connection does not
+    /// accept writes. Polling resumes once the server reads.
+    async fn ready_request_body_is_not_polled_while_the_socket_is_full(
+        backend: &dyn HttpClientBackend,
+    ) {
+        let (body, polls) = PolledBody::ready(Bytes::from(vec![b'x'; CHUNK]), CHUNKS);
+        upload_until_the_socket_is_full(backend, body, &polls, |_| {}).await;
+    }
+
+    #[tokio::test]
+    async fn test_ready_request_body_is_not_polled_while_the_socket_is_full_with_hyper_util_legacy_pool(
+    ) {
+        ready_request_body_is_not_polled_while_the_socket_is_full(&HyperUtilLegacyPool).await;
+    }
+
+    #[tokio::test]
+    async fn test_ready_request_body_is_not_polled_while_the_socket_is_full_with_partitioned_connection_pool(
+    ) {
+        ready_request_body_is_not_polled_while_the_socket_is_full(&PartitionedConnectionPool).await;
+    }
+
+    /// While the connection accepts no writes, the client stops polling the request body only
+    /// after a poll that returned data: a body that returned `Poll::Pending` and then woke is
+    /// polled again even with the socket full. The upload stall check relies on this, because
+    /// it does not report a stall while the body's last poll returned `Pending`.
+    async fn polling_stops_only_after_the_request_body_returns_data(
+        backend: &dyn HttpClientBackend,
+    ) {
+        let (body, polls) = PolledBody::yielding(Bytes::from(vec![b'x'; CHUNK]), CHUNKS);
+        upload_until_the_socket_is_full(backend, body, &polls, |polls| {
+            assert!(
+                !polls.last_poll_pending(),
+                "the client stopped polling a body that returned Pending and woke"
+            );
+            // One Pending poll before each chunk, so the contract does exercise woken polls.
+            assert_eq!(
+                polls.count() as u64,
+                2 * polls.bytes() / CHUNK as u64,
+                "the body did not return Pending before each chunk"
+            );
+        })
+        .await;
+    }
+
+    #[tokio::test]
+    async fn test_polling_stops_only_after_the_request_body_returns_data_with_hyper_util_legacy_pool(
+    ) {
+        polling_stops_only_after_the_request_body_returns_data(&HyperUtilLegacyPool).await;
+    }
+
+    #[tokio::test]
+    async fn test_polling_stops_only_after_the_request_body_returns_data_with_partitioned_connection_pool(
+    ) {
+        polling_stops_only_after_the_request_body_returns_data(&PartitionedConnectionPool).await;
     }
 }

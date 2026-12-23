@@ -21,15 +21,14 @@ static CREATETABLEINPUT_MEMBER_ATTRIBUTE_DEFINITIONS: ::aws_smithy_schema::Schem
 )
 .with_list_member(&CREATETABLEINPUT_MEMBER_ATTRIBUTE_DEFINITIONS_MEMBER);
 static CREATETABLEINPUT_MEMBER_TABLE_NAME_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
-    let mut map = ::aws_smithy_schema::TraitMap::new();
-    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+    let traits: [::std::boxed::Box<dyn ::aws_smithy_schema::Trait>; 1] = [Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
         ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
             "name".to_string(),
             ::aws_smithy_types::Document::String("ResourceArn".to_string()),
         )])),
-    )));
-    map
+    ))];
+    ::aws_smithy_schema::TraitMap::from_iter(traits)
 });
 static CREATETABLEINPUT_MEMBER_TABLE_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

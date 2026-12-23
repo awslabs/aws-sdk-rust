@@ -114,7 +114,9 @@ macro_rules! to_signed_integer_converter {
 macro_rules! attempt_lossless {
     ($value: expr, $typ: ty) => {{
         let converted = $value as $typ;
-        if (converted as f64 == $value) {
+        // `as` saturates, and `i64::MAX` / `u64::MAX` round up to 2^63 / 2^64 as `f64`, so the
+        // `f64` round trip alone accepts those out-of-range values. `i128` compares them exactly.
+        if (converted as f64 == $value && converted as i128 == $value as i128) {
             Ok(converted)
         } else {
             Err(TryFromNumberErrorKind::FloatToIntegerLossyConversion($value).into())
@@ -264,6 +266,29 @@ mod test {
         }
     }
 
+    // `i64::MAX as f64` and `u64::MAX as f64` round up to 2^63 and 2^64, one past the range.
+    #[test]
+    fn float_one_past_64_bit_max_is_rejected() {
+        let two_pow_63 = 9_223_372_036_854_775_808f64;
+        let two_pow_64 = 18_446_744_073_709_551_616f64;
+        for result in [
+            i64::try_from(Number::Float(two_pow_63)).map(|v| v as i128),
+            u64::try_from(Number::Float(two_pow_64)).map(|v| v as i128),
+        ] {
+            assert!(matches!(
+                result.unwrap_err(),
+                TryFromNumberError {
+                    kind: TryFromNumberErrorKind::FloatToIntegerLossyConversion(..)
+                }
+            ));
+        }
+        assert_eq!(i64::try_from(Number::Float(-two_pow_63)).unwrap(), i64::MIN);
+        assert_eq!(
+            u64::try_from(Number::Float(two_pow_63)).unwrap(),
+            1u64 << 63
+        );
+    }
+
     #[test]
     fn to_u32() {
         to_unsigned_converter_tests!(u32);
@@ -333,7 +358,7 @@ mod test {
 
         for val in range().take(1024).chain(range().rev().take(1024)) {
             // if we can actually represent the value
-            if ((val as f64) as i64) == val {
+            if (val as f64) as i128 == val as i128 {
                 assert_eq!(val, i64::try_from(Number::Float(val as f64)).unwrap());
             }
             let fval = val as f64;

@@ -1,0 +1,5 @@
+GET /?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20150830%2Fus-east-1%2Fservice%2Faws4_request&X-Amz-Date=20150830T123600Z&X-Amz-SignedHeaders=host%3Bmy-header1%3Bmy-header2&X-Amz-Expires=3600&X-Amz-Signature=17999c61161a05375f15e5b55b643fe0b4083c78cd7d964130df3c02f93de1ab HTTP/1.1
+Host:example.amazonaws.com
+My-Header1:value1	value2
+My-Header2:"a		b 	 c"
+

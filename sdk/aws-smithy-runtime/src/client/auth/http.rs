@@ -91,12 +91,18 @@ impl Sign for ApiKeySigner {
             .ok_or("HTTP ApiKey auth requires a `Token` identity")?;
         match self.location {
             ApiKeyLocation::Header => {
+                // Not `HeaderValue::try_from(String)`, which rejects non-ASCII characters since
+                // `http` 1.6.0.
+                let mut value = http_1x::HeaderValue::from_bytes(
+                    format!("{} {}", self.scheme, api_key.token()).as_bytes(),
+                )
+                .map_err(|_| {
+                    "API key contains characters that can't be included in a HTTP header"
+                })?;
+                value.set_sensitive(true);
                 request
                     .headers_mut()
-                    .try_append(
-                        self.name.to_ascii_lowercase(),
-                        format!("{} {}", self.scheme, api_key.token()),
-                    )
+                    .try_append(self.name.to_ascii_lowercase(), value)
                     .map_err(|_| {
                         "API key contains characters that can't be included in a HTTP header"
                     })?;
@@ -319,6 +325,77 @@ mod tests {
             request.headers().get("some-header-name").unwrap()
         );
         assert_eq!("http://example.com/Foobaz", request.uri().to_string());
+    }
+
+    #[test]
+    fn test_api_key_header_is_redacted_from_debug_output() {
+        let signer = ApiKeySigner {
+            scheme: "SomeSchemeName".into(),
+            location: ApiKeyLocation::Header,
+            name: "Some-Header-Name".into(),
+        };
+        let runtime_components = RuntimeComponentsBuilder::for_tests().build().unwrap();
+        let config_bag = ConfigBag::base();
+        let identity = Identity::new(Token::new("some-token", None), None);
+        let mut request: HttpRequest = http_1x::Request::builder()
+            .uri("http://example.com/Foobaz")
+            .body(SdkBody::empty())
+            .unwrap()
+            .try_into()
+            .unwrap();
+        signer
+            .sign_http_request(
+                &mut request,
+                &identity,
+                AuthSchemeEndpointConfig::empty(),
+                &runtime_components,
+                &config_bag,
+            )
+            .expect("success");
+        let debug = format!("{request:?}");
+        assert!(debug.contains("some-header-name"));
+        assert!(!debug.contains("some-token"));
+        let request = request.try_into_http1x().unwrap();
+        assert_eq!(
+            "SomeSchemeName some-token",
+            request.headers()["some-header-name"]
+        );
+        assert!(request.headers()["some-header-name"].is_sensitive());
+    }
+
+    #[test]
+    fn test_api_key_signing_headers_non_ascii_token() {
+        let signer = ApiKeySigner {
+            scheme: "SomeSchemeName".into(),
+            location: ApiKeyLocation::Header,
+            name: "some-header-name".into(),
+        };
+        let runtime_components = RuntimeComponentsBuilder::for_tests().build().unwrap();
+        let config_bag = ConfigBag::base();
+        let sign = |token: &'static str| {
+            let identity = Identity::new(Token::new(token, None), None);
+            let mut request: HttpRequest = http_1x::Request::builder()
+                .body(SdkBody::empty())
+                .unwrap()
+                .try_into()
+                .unwrap();
+            signer
+                .sign_http_request(
+                    &mut request,
+                    &identity,
+                    AuthSchemeEndpointConfig::empty(),
+                    &runtime_components,
+                    &config_bag,
+                )
+                .map(|_| request)
+        };
+
+        let request = sign("tökén").expect("success");
+        assert_eq!(
+            "SomeSchemeName tökén",
+            request.headers().get("some-header-name").unwrap()
+        );
+        sign("a\nb").expect_err("control characters are still rejected");
     }
 
     #[test]

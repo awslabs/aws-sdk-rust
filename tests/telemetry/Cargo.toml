@@ -28,16 +28,16 @@ version = "1.12.0"
 [dev-dependencies.aws-sdk-dynamodb]
 path = "../../sdk/dynamodb"
 features = ["test-util", "behavior-version-latest"]
-version = "1.144.0"
+version = "1.145.0"
 
 [dev-dependencies.aws-sdk-s3]
 path = "../../sdk/s3"
 features = ["test-util", "behavior-version-latest"]
-version = "1.166.0"
+version = "1.167.0"
 
 [dev-dependencies.aws-smithy-observability]
 path = "../../sdk/aws-smithy-observability"
-version = "0.3.1"
+version = "0.3.2"
 
 [dev-dependencies.aws-smithy-observability-otel]
 path = "../../sdk/aws-smithy-observability-otel"
@@ -46,11 +46,11 @@ version = "0.2.3"
 [dev-dependencies.aws-smithy-runtime]
 path = "../../sdk/aws-smithy-runtime"
 features = ["client", "test-util"]
-version = "1.17.1"
+version = "1.17.2"
 
 [dev-dependencies.aws-smithy-types]
 path = "../../sdk/aws-smithy-types"
-version = "1.10.0"
+version = "1.10.1"
 
 [dev-dependencies.opentelemetry]
 version = "0.26.0"

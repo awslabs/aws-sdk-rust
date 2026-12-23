@@ -29,6 +29,8 @@ pub use crate::types::_email_channel_subtype_config::EmailChannelSubtypeConfigBu
 
 pub use crate::types::_whats_app_channel_subtype_config::WhatsAppChannelSubtypeConfigBuilder;
 
+pub use crate::types::_task_channel_subtype_config::TaskChannelSubtypeConfigBuilder;
+
 pub use crate::types::_event_trigger::EventTriggerBuilder;
 
 pub use crate::types::_local_time_zone_config::LocalTimeZoneConfigBuilder;
@@ -75,6 +77,8 @@ pub use crate::types::_email_outbound_config::EmailOutboundConfigBuilder;
 
 pub use crate::types::_whats_app_outbound_config::WhatsAppOutboundConfigBuilder;
 
+pub use crate::types::_task_outbound_config::TaskOutboundConfigBuilder;
+
 pub use crate::types::_customer_profiles_integration_summary::CustomerProfilesIntegrationSummaryBuilder;
 
 pub use crate::types::_q_connect_integration_summary::QConnectIntegrationSummaryBuilder;
@@ -103,6 +107,8 @@ pub use crate::types::_email_channel_subtype_parameters::EmailChannelSubtypePara
 
 pub use crate::types::_whats_app_channel_subtype_parameters::WhatsAppChannelSubtypeParametersBuilder;
 
+pub use crate::types::_task_channel_subtype_parameters::TaskChannelSubtypeParametersBuilder;
+
 pub use crate::types::_channel_context::ChannelContextBuilder;
 
 pub use crate::types::_timeout_config::TimeoutConfigBuilder;
@@ -112,5 +118,9 @@ pub use crate::types::_restricted_period::RestrictedPeriodBuilder;
 pub use crate::types::_web_notification_context::WebNotificationContextBuilder;
 
 pub use crate::types::_time_range::TimeRangeBuilder;
+
+pub use crate::types::_task_reference::TaskReferenceBuilder;
+
+pub use crate::types::_segment_attribute_value::SegmentAttributeValueBuilder;
 
 pub use crate::types::_abandonment_rate_pacing_config::AbandonmentRatePacingConfigBuilder;

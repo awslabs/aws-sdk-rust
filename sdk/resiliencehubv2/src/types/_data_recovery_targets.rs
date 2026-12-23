@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct DataRecoveryTargets {
-    /// <p>The target time between backups, in minutes.</p>
+    /// <p>Specifies the target time between backups, in minutes. This is the longest interval between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).</p>
     pub time_between_backups_in_minutes: ::std::option::Option<i32>,
 }
 impl DataRecoveryTargets {
-    /// <p>The target time between backups, in minutes.</p>
+    /// <p>Specifies the target time between backups, in minutes. This is the longest interval between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).</p>
     pub fn time_between_backups_in_minutes(&self) -> ::std::option::Option<i32> {
         self.time_between_backups_in_minutes
     }
@@ -27,17 +27,17 @@ pub struct DataRecoveryTargetsBuilder {
     pub(crate) time_between_backups_in_minutes: ::std::option::Option<i32>,
 }
 impl DataRecoveryTargetsBuilder {
-    /// <p>The target time between backups, in minutes.</p>
+    /// <p>Specifies the target time between backups, in minutes. This is the longest interval between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).</p>
     pub fn time_between_backups_in_minutes(mut self, input: i32) -> Self {
         self.time_between_backups_in_minutes = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The target time between backups, in minutes.</p>
+    /// <p>Specifies the target time between backups, in minutes. This is the longest interval between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).</p>
     pub fn set_time_between_backups_in_minutes(mut self, input: ::std::option::Option<i32>) -> Self {
         self.time_between_backups_in_minutes = input;
         self
     }
-    /// <p>The target time between backups, in minutes.</p>
+    /// <p>Specifies the target time between backups, in minutes. This is the longest interval between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).</p>
     pub fn get_time_between_backups_in_minutes(&self) -> &::std::option::Option<i32> {
         &self.time_between_backups_in_minutes
     }

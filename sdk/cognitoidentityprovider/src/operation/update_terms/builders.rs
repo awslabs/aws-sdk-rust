@@ -26,6 +26,8 @@ impl crate::operation::update_terms::builders::UpdateTermsInputBuilder {
 /// <p>You can provide URLs for terms documents in the languages that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed login localization</a>. Amazon Cognito directs users to the terms documents for their current language, with fallback to <code>default</code> if no document exists for the language.</p>
 /// <p>Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests.</p>
 /// <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p><note>
+/// <p>You can't rename terms documents that more than one app client displays. To give an app client terms documents with a different name, assign it another set of documents with . To change where the current documents point, update <code>Links</code>.</p>
+/// </note> <note>
 /// <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p>
 /// <p class="title"><b>Learn more</b></p>
 /// <ul>
@@ -149,17 +151,17 @@ impl UpdateTermsFluentBuilder {
     pub fn get_user_pool_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_user_pool_id()
     }
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub fn terms_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.terms_name(input.into());
         self
     }
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub fn set_terms_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_terms_name(input);
         self
     }
-    /// <p>The new name that you want to apply to the requested terms documents.</p>
+    /// <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
     pub fn get_terms_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_terms_name()
     }

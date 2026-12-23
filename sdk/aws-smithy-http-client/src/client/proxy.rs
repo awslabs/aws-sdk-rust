@@ -505,8 +505,28 @@ impl ProxyConfig {
                     // Auth already present, return as-is
                     uri_str
                 } else {
-                    // Add auth to the URI
-                    format!("{}{}:{}@{}", scheme, auth.username, auth.password, rest)
+                    // Add auth to the URI. The credentials are percent-encoded so that
+                    // they cannot change where the URL's authority ends.
+                    let with_auth = format!(
+                        "{}{}:{}@{}",
+                        scheme,
+                        encode_userinfo(&auth.username),
+                        encode_userinfo(&auth.password),
+                        rest
+                    );
+                    if with_auth.parse::<Uri>().is_ok() {
+                        with_auth
+                    } else {
+                        // hyper-util ignores a proxy URL that does not parse (for example,
+                        // one over the maximum URI length), which would send requests
+                        // direct. Keep the configured proxy and leave out the credentials,
+                        // so that the proxy rejects the requests instead.
+                        tracing::warn!(
+                            "proxy credentials could not be added to the proxy URL; \
+                             connecting to the proxy without them"
+                        );
+                        uri_str
+                    }
                 }
             } else {
                 // Invalid URI format, return as-is
@@ -517,6 +537,26 @@ impl ProxyConfig {
             uri_str
         }
     }
+}
+
+/// Percent-encodes a user name or password for the userinfo part of a proxy URL.
+///
+/// Every byte except the RFC 3986 unreserved characters is encoded, so the value cannot
+/// contain a delimiter such as `@`, `:`, `/`, `?`, or `#`. hyper-util decodes the user name
+/// and password again when it builds the `Proxy-Authorization` header.
+fn encode_userinfo(value: &str) -> String {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let mut encoded = String::with_capacity(value.len());
+    for byte in value.bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
+            encoded.push(char::from(byte));
+        } else {
+            encoded.push('%');
+            encoded.push(char::from(HEX[usize::from(byte >> 4)]));
+            encoded.push(char::from(HEX[usize::from(byte & 0x0F)]));
+        }
+    }
+    encoded
 }
 
 #[cfg(test)]
@@ -705,6 +745,24 @@ mod tests {
     }
 
     #[test]
+    fn test_build_proxy_url_percent_encodes_auth() {
+        let uri = "http://proxy.example.com:8080".parse().unwrap();
+        let auth = ProxyAuth {
+            username: "user@corp".to_string(),
+            password: "p@ss:w/rd?#% é".to_string(),
+        };
+        let url = ProxyConfig::build_proxy_url(uri, Some(auth));
+        assert_eq!(
+            url,
+            "http://user%40corp:p%40ss%3Aw%2Frd%3F%23%25%20%C3%A9@proxy.example.com:8080/"
+        );
+
+        let parsed: Uri = url.parse().unwrap();
+        assert_eq!(parsed.host(), Some("proxy.example.com"));
+        assert_eq!(parsed.port_u16(), Some(8080));
+    }
+
+    #[test]
     #[serial_test::serial]
     fn test_into_hyper_util_matcher_from_env() {
         // Save original environment
@@ -769,6 +827,57 @@ mod tests {
 
         // Test that basic auth is available
         assert!(intercept.basic_auth().is_some());
+    }
+
+    #[test]
+    fn test_into_hyper_util_matcher_with_auth_containing_url_delimiters() {
+        use base64::Engine;
+
+        let username = "user@corp";
+        // URL delimiters only, and URL delimiters plus characters a URI cannot contain.
+        for password in ["p@ss:w/rd?#", "p@ss:w/rd?#% é"] {
+            let config = ProxyConfig::http("http://proxy.example.com:8080")
+                .unwrap()
+                .with_basic_auth(username, password);
+            let matcher = config.into_hyper_util_matcher();
+
+            let intercept = matcher
+                .intercept(&"http://example.com".parse().unwrap())
+                .expect("the configured proxy intercepts HTTP requests");
+
+            // The configured proxy is used, and the credentials arrive unchanged.
+            assert_eq!(intercept.uri().host(), Some("proxy.example.com"));
+            assert_eq!(intercept.uri().port_u16(), Some(8080));
+            let expected = format!(
+                "Basic {}",
+                base64::engine::general_purpose::STANDARD.encode(format!("{username}:{password}"))
+            );
+            let header = intercept.basic_auth().expect("basic auth is configured");
+            assert!(
+                header.as_bytes() == expected.as_bytes(),
+                "the Proxy-Authorization value carries the configured credentials"
+            );
+        }
+    }
+
+    #[test]
+    fn test_into_hyper_util_matcher_keeps_proxy_when_auth_is_too_long() {
+        // Percent-encoded, this password is longer than the maximum URI length.
+        let password = "é".repeat(11_000);
+        let config = ProxyConfig::http("http://proxy.example.com:8080")
+            .unwrap()
+            .with_basic_auth("user", password);
+        let matcher = config.into_hyper_util_matcher();
+
+        let intercept = matcher
+            .intercept(&"http://example.com".parse().unwrap())
+            .expect("the configured proxy still intercepts HTTP requests");
+
+        // The configured proxy is used without the credentials, so the proxy rejects the
+        // request instead of the request going direct.
+        assert_eq!(intercept.uri().host(), Some("proxy.example.com"));
+        assert_eq!(intercept.uri().port_u16(), Some(8080));
+        assert!(intercept.basic_auth().is_none());
     }
 
     #[test]

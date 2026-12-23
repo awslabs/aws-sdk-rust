@@ -212,4 +212,18 @@ impl AdminResetUserPasswordFluentBuilder {
     pub fn get_client_metadata(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.inner.get_client_metadata()
     }
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub fn message_action(mut self, input: crate::types::AdminResetUserPasswordMessageActionType) -> Self {
+        self.inner = self.inner.message_action(input);
+        self
+    }
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub fn set_message_action(mut self, input: ::std::option::Option<crate::types::AdminResetUserPasswordMessageActionType>) -> Self {
+        self.inner = self.inner.set_message_action(input);
+        self
+    }
+    /// <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
+    pub fn get_message_action(&self) -> &::std::option::Option<crate::types::AdminResetUserPasswordMessageActionType> {
+        self.inner.get_message_action()
+    }
 }

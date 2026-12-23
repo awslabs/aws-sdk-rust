@@ -23,6 +23,7 @@ impl crate::operation::delete_user_pool_client_secret::builders::DeleteUserPoolC
 /// Fluent builder constructing a request to `DeleteUserPoolClientSecret`.
 ///
 /// <p>Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.</p>
+/// <p>When you delete the secret that the app client had when you created it, <code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> no longer return <code>ClientSecret</code> for the app client.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteUserPoolClientSecretFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

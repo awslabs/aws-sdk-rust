@@ -100,6 +100,16 @@ static PUTFUNCTIONINPUT_MEMBER_HLS_TAG_PROCESSOR_CONFIGURATION: ::aws_smithy_sch
     "HlsTagProcessorConfiguration",
     9,
 );
+static PUTFUNCTIONINPUT_MEMBER_DASH_NODE_PROCESSOR_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediatailor.synthetic#PutFunctionInput$DashNodeProcessorConfiguration",
+        "com.amazonaws.mediatailor.synthetic",
+        "PutFunctionInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "DashNodeProcessorConfiguration",
+    10,
+);
 static PUTFUNCTIONINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediatailor#__mapOf__string$key",
@@ -128,7 +138,7 @@ static PUTFUNCTIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    10,
+    11,
 )
 .with_json_name("tags")
 .with_map_members(&PUTFUNCTIONINPUT_MEMBER_TAGS_KEY, &PUTFUNCTIONINPUT_MEMBER_TAGS_VALUE);
@@ -150,6 +160,7 @@ static PUTFUNCTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &PUTFUNCTIONINPUT_MEMBER_SEQUENTIAL_EXECUTOR_CONFIGURATION,
         &PUTFUNCTIONINPUT_MEMBER_VAST_REQUEST_CONFIGURATION,
         &PUTFUNCTIONINPUT_MEMBER_HLS_TAG_PROCESSOR_CONFIGURATION,
+        &PUTFUNCTIONINPUT_MEMBER_DASH_NODE_PROCESSOR_CONFIGURATION,
         &PUTFUNCTIONINPUT_MEMBER_TAGS,
     ],
 )
@@ -199,6 +210,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::put_fu
         }
         if let Some(ref val) = self.hls_tag_processor_configuration {
             ser.write_struct(&PUTFUNCTIONINPUT_MEMBER_HLS_TAG_PROCESSOR_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.dash_node_processor_configuration {
+            ser.write_struct(&PUTFUNCTIONINPUT_MEMBER_DASH_NODE_PROCESSOR_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.tags {
             ser.write_map(
@@ -300,6 +314,13 @@ impl crate::operation::put_function::builders::PutFunctionInputBuilder {
                     }
                 }
                 Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.dash_node_processor_configuration = Some(crate::types::DashNodeProcessorConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

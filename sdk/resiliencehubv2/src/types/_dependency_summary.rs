@@ -26,6 +26,10 @@ pub struct DependencySummary {
     pub criticality: crate::types::DependencyCriticality,
     /// <p>A user-provided comment about the dependency.</p>
     pub comment: ::std::option::Option<::std::string::String>,
+    /// <p>The resources with the most DNS queries for the dependency over the query range, up to three, in descending order of query count.</p>
+    pub top_attributed_resources: ::std::option::Option<::std::vec::Vec<crate::types::AttributedResource>>,
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to over the query range. If more than 25 resources queried the dependency in any hour of the range, this is a lower bound.</p>
+    pub attributed_resource_count: ::std::option::Option<i32>,
 }
 impl DependencySummary {
     /// <p>The unique identifier of the dependency.</p>
@@ -78,6 +82,16 @@ impl DependencySummary {
     pub fn comment(&self) -> ::std::option::Option<&str> {
         self.comment.as_deref()
     }
+    /// <p>The resources with the most DNS queries for the dependency over the query range, up to three, in descending order of query count.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.top_attributed_resources.is_none()`.
+    pub fn top_attributed_resources(&self) -> &[crate::types::AttributedResource] {
+        self.top_attributed_resources.as_deref().unwrap_or_default()
+    }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to over the query range. If more than 25 resources queried the dependency in any hour of the range, this is a lower bound.</p>
+    pub fn attributed_resource_count(&self) -> ::std::option::Option<i32> {
+        self.attributed_resource_count
+    }
 }
 impl DependencySummary {
     /// Creates a new builder-style object to manufacture [`DependencySummary`](crate::types::DependencySummary).
@@ -101,6 +115,8 @@ pub struct DependencySummaryBuilder {
     pub(crate) query_range: ::std::option::Option<crate::types::QueryRange>,
     pub(crate) criticality: ::std::option::Option<crate::types::DependencyCriticality>,
     pub(crate) comment: ::std::option::Option<::std::string::String>,
+    pub(crate) top_attributed_resources: ::std::option::Option<::std::vec::Vec<crate::types::AttributedResource>>,
+    pub(crate) attributed_resource_count: ::std::option::Option<i32>,
 }
 impl DependencySummaryBuilder {
     /// <p>The unique identifier of the dependency.</p>
@@ -271,6 +287,40 @@ impl DependencySummaryBuilder {
     pub fn get_comment(&self) -> &::std::option::Option<::std::string::String> {
         &self.comment
     }
+    /// Appends an item to `top_attributed_resources`.
+    ///
+    /// To override the contents of this collection use [`set_top_attributed_resources`](Self::set_top_attributed_resources).
+    ///
+    /// <p>The resources with the most DNS queries for the dependency over the query range, up to three, in descending order of query count.</p>
+    pub fn top_attributed_resources(mut self, input: crate::types::AttributedResource) -> Self {
+        let mut v = self.top_attributed_resources.unwrap_or_default();
+        v.push(input);
+        self.top_attributed_resources = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The resources with the most DNS queries for the dependency over the query range, up to three, in descending order of query count.</p>
+    pub fn set_top_attributed_resources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AttributedResource>>) -> Self {
+        self.top_attributed_resources = input;
+        self
+    }
+    /// <p>The resources with the most DNS queries for the dependency over the query range, up to three, in descending order of query count.</p>
+    pub fn get_top_attributed_resources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AttributedResource>> {
+        &self.top_attributed_resources
+    }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to over the query range. If more than 25 resources queried the dependency in any hour of the range, this is a lower bound.</p>
+    pub fn attributed_resource_count(mut self, input: i32) -> Self {
+        self.attributed_resource_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to over the query range. If more than 25 resources queried the dependency in any hour of the range, this is a lower bound.</p>
+    pub fn set_attributed_resource_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.attributed_resource_count = input;
+        self
+    }
+    /// <p>The number of distinct resources that the dependency's DNS queries are attributed to over the query range. If more than 25 resources queried the dependency in any hour of the range, this is a lower bound.</p>
+    pub fn get_attributed_resource_count(&self) -> &::std::option::Option<i32> {
+        &self.attributed_resource_count
+    }
     /// Consumes the builder and constructs a [`DependencySummary`](crate::types::DependencySummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`dependency_id`](crate::types::builders::DependencySummaryBuilder::dependency_id)
@@ -334,6 +384,8 @@ impl DependencySummaryBuilder {
                 )
             })?,
             comment: self.comment,
+            top_attributed_resources: self.top_attributed_resources,
+            attributed_resource_count: self.attributed_resource_count,
         })
     }
 }

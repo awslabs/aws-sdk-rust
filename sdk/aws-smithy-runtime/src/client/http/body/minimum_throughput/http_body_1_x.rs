@@ -133,8 +133,13 @@ where
                 if frame.is_data() {
                     let bytes = frame.into_data().expect("Is data frame");
                     tracing::trace!("received data: {}", bytes.len());
-                    this.throughput
-                        .push_bytes_transferred(now, bytes.len() as u64);
+                    // Skip empty data frames. Recording one marks its bin as transferred, which
+                    // outranks pending, so a body yielding empty frames while it waits would
+                    // read as 0 B/s, below the minimum throughput.
+                    if !bytes.is_empty() {
+                        this.throughput
+                            .push_bytes_transferred(now, bytes.len() as u64);
+                    }
 
                     // hyper will optimistically stop polling when end of stream is reported
                     // (e.g. when content-length amount of data has been consumed) which means
@@ -149,6 +154,11 @@ where
                     }
                     Poll::Ready(Some(Ok(Frame::data(bytes))))
                 } else {
+                    // Trailers are the last frame of a body, and hyper does not poll a body
+                    // again after them, so no more data is expected.
+                    if this.throughput.mark_complete() {
+                        tracing::trace!("stream reported trailers; marking stream complete");
+                    }
                     Poll::Ready(Some(Ok(frame)))
                 }
             }

@@ -5,8 +5,9 @@
 
 use aws_smithy_async::time::{SharedTimeSource, TimeSource};
 use aws_smithy_observability::{
-    global::get_telemetry_provider, instruments::Histogram, AttributeValue, Attributes,
-    ObservabilityError,
+    global::{get_telemetry_provider, is_current_telemetry_provider},
+    instruments::Histogram,
+    AttributeValue, Attributes, TelemetryProvider,
 };
 use aws_smithy_runtime_api::client::http::telemetry::{
     CaptureHttpAttemptTelemetry, ConnectionAcquisitionTelemetry, HttpAttemptTelemetry,
@@ -22,7 +23,12 @@ use aws_smithy_runtime_api::client::{
 };
 use aws_smithy_types::config_bag::{FrozenLayer, Layer, Storable, StoreReplace};
 use aws_smithy_types::telemetry::{CapturedTelemetryAttributes, RequestedTelemetryAttributes};
-use std::{borrow::Cow, sync::Arc, time::SystemTime};
+use std::{
+    borrow::Cow,
+    mem,
+    sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError, Weak},
+    time::SystemTime,
+};
 
 /// Sets the outcome attributes (`error.type` and `http.status_code`) on `attrs` from a
 /// finalizer-phase context.
@@ -85,12 +91,10 @@ pub(crate) struct OperationTelemetry {
 }
 
 impl OperationTelemetry {
-    pub(crate) fn new(scope: &'static str) -> Result<Self, ObservabilityError> {
-        let meter = get_telemetry_provider()?
-            .meter_provider()
-            .get_meter(scope, None);
+    pub(crate) fn new(provider: &TelemetryProvider, scope: &'static str) -> Self {
+        let meter = provider.meter_provider().get_meter(scope, None);
 
-        Ok(Self{
+        Self {
             operation_duration: meter
                 .create_histogram("smithy.client.call.duration")
                 .set_units("s")
@@ -116,7 +120,7 @@ impl OperationTelemetry {
                 .set_units("By")
                 .set_description("Size of the transferred response body, in bytes")
                 .build(),
-        })
+        }
     }
 
     fn record_connection_acquisition(&self, telemetry: &HttpAttemptTelemetry) {
@@ -143,8 +147,8 @@ pub(crate) struct MetricsInterceptor {
 }
 
 impl MetricsInterceptor {
-    pub(crate) fn new(time_source: SharedTimeSource) -> Result<Self, ObservabilityError> {
-        Ok(MetricsInterceptor { time_source })
+    pub(crate) fn new(time_source: SharedTimeSource) -> Self {
+        MetricsInterceptor { time_source }
     }
 
     pub(crate) fn get_attrs_from_cfg(
@@ -339,17 +343,131 @@ impl Intercept for MetricsInterceptor {
 }
 
 /// Runtime plugin that adds an interceptor for collecting metrics
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct MetricsRuntimePlugin {
     scope: &'static str,
-    time_source: SharedTimeSource,
     metadata: Option<Metadata>,
+    // The metrics interceptors only hold the time source, so the components are built once
+    // instead of on every request.
+    runtime_components: RuntimeComponentsBuilder,
+    // The instruments layer for the current global telemetry provider. Runtime plugins are
+    // applied on every request, and OTel instruments are meant to be created once, so the
+    // layer is rebuilt only when the global provider is replaced.
+    config_cache: ConfigCache,
+}
+
+impl Default for MetricsRuntimePlugin {
+    fn default() -> Self {
+        Self::new("", SharedTimeSource::default(), None)
+    }
 }
 
 impl MetricsRuntimePlugin {
     /// Create a [MetricsRuntimePluginBuilder]
     pub fn builder() -> MetricsRuntimePluginBuilder {
         MetricsRuntimePluginBuilder::default()
+    }
+
+    fn new(scope: &'static str, time_source: SharedTimeSource, metadata: Option<Metadata>) -> Self {
+        let runtime_components = RuntimeComponentsBuilder::new("Metrics")
+            .with_interceptor(SharedInterceptor::permanent(MetricsInterceptor::new(
+                time_source,
+            )))
+            // Counts transferred bytes into the bag for the metrics interceptor to read.
+            .with_interceptor(SharedInterceptor::permanent(
+                crate::client::telemetry_bytes::TelemetryBytesInterceptor,
+            ));
+        Self {
+            scope,
+            metadata,
+            runtime_components,
+            config_cache: ConfigCache::default(),
+        }
+    }
+
+    fn build_config(&self, provider: &TelemetryProvider) -> FrozenLayer {
+        let mut cfg = Layer::new("Metrics");
+        cfg.store_put(OperationTelemetry::new(provider, self.scope));
+
+        if let Some(metadata) = &self.metadata {
+            cfg.store_put(metadata.clone());
+        }
+
+        cfg.freeze()
+    }
+}
+
+/// A layer, and a [`Weak`] to the provider it was built from.
+///
+/// The `Weak` does not keep the provider alive. It keeps the provider's allocation, so no later
+/// provider can share its address and [`is_current_telemetry_provider`] cannot mistake one for
+/// the other.
+struct Entry {
+    provider: Weak<TelemetryProvider>,
+    layer: FrozenLayer,
+}
+
+impl Entry {
+    fn new(provider: &Arc<TelemetryProvider>, layer: FrozenLayer) -> Self {
+        Self {
+            provider: Arc::downgrade(provider),
+            layer,
+        }
+    }
+
+    fn current(&self) -> Option<FrozenLayer> {
+        is_current_telemetry_provider(&self.provider).then(|| self.layer.clone())
+    }
+}
+
+/// The instruments layers `config` has built.
+///
+/// Every request reads this, so a hit must not take a lock: under contention, even an
+/// uncontended-looking mutex or read lock here costs more than the rest of the plugin.
+/// - `first` holds the layer for the first provider this plugin built for. Once set, it is read
+///   with a single atomic load. This is the steady state for an application that installs its
+///   provider once.
+/// - `latest` holds the layer for a later provider, behind a mutex. Only clients whose provider is
+///   replaced after they built a layer use it.
+///
+/// After a swap, `first` keeps the old provider's instrument handles until the plugin is dropped,
+/// but never records into them, and it does not keep the provider alive.
+#[derive(Default)]
+struct ConfigCache {
+    first: OnceLock<Entry>,
+    latest: Mutex<Option<Entry>>,
+}
+
+impl std::fmt::Debug for ConfigCache {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ConfigCache").finish_non_exhaustive()
+    }
+}
+
+impl ConfigCache {
+    fn lock(&self) -> MutexGuard<'_, Option<Entry>> {
+        self.latest.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn get(&self) -> Option<FrozenLayer> {
+        // `latest` is only written once `first` is set.
+        let first = self.first.get()?;
+        first
+            .current()
+            .or_else(|| self.lock().as_ref().and_then(Entry::current))
+    }
+
+    fn set(&self, provider: &Arc<TelemetryProvider>, layer: FrozenLayer) {
+        let mut entry = Some(Entry::new(provider, layer));
+        let first = self
+            .first
+            .get_or_init(|| entry.take().expect("not taken yet"));
+        if entry.is_none() || Weak::ptr_eq(&first.provider, &Arc::downgrade(provider)) {
+            return;
+        }
+        let replaced = mem::replace(&mut *self.lock(), entry);
+        // The previous provider's instruments are dropped here, after the lock is released.
+        drop(replaced);
     }
 }
 
@@ -358,36 +476,17 @@ impl RuntimePlugin for MetricsRuntimePlugin {
         &self,
         _current_components: &RuntimeComponentsBuilder,
     ) -> Cow<'_, RuntimeComponentsBuilder> {
-        let interceptor = MetricsInterceptor::new(self.time_source.clone());
-        if let Ok(interceptor) = interceptor {
-            Cow::Owned(
-                RuntimeComponentsBuilder::new("Metrics")
-                    .with_interceptor(SharedInterceptor::permanent(interceptor))
-                    // Counts transferred bytes into the bag for the metrics interceptor to read.
-                    .with_interceptor(SharedInterceptor::permanent(
-                        crate::client::telemetry_bytes::TelemetryBytesInterceptor,
-                    )),
-            )
-        } else {
-            Cow::Owned(RuntimeComponentsBuilder::new("Metrics"))
-        }
+        Cow::Borrowed(&self.runtime_components)
     }
 
     fn config(&self) -> Option<FrozenLayer> {
-        let instruments = OperationTelemetry::new(self.scope);
-
-        if let Ok(instruments) = instruments {
-            let mut cfg = Layer::new("Metrics");
-            cfg.store_put(instruments);
-
-            if let Some(metadata) = &self.metadata {
-                cfg.store_put(metadata.clone());
-            }
-
-            Some(cfg.freeze())
-        } else {
-            None
+        if let Some(layer) = self.config_cache.get() {
+            return Some(layer);
         }
+        let provider = get_telemetry_provider().ok()?;
+        let layer = self.build_config(&provider);
+        self.config_cache.set(&provider, layer.clone());
+        Some(layer)
     }
 }
 
@@ -426,11 +525,11 @@ impl MetricsRuntimePluginBuilder {
         self,
     ) -> Result<MetricsRuntimePlugin, aws_smithy_runtime_api::box_error::BoxError> {
         if let Some(scope) = self.scope {
-            Ok(MetricsRuntimePlugin {
+            Ok(MetricsRuntimePlugin::new(
                 scope,
-                time_source: self.time_source.unwrap_or_default(),
-                metadata: self.metadata,
-            })
+                self.time_source.unwrap_or_default(),
+                self.metadata,
+            ))
         } else {
             Err("Scope is required for MetricsRuntimePlugin.".into())
         }
@@ -482,7 +581,7 @@ mod test {
     }
 
     fn interceptor() -> MetricsInterceptor {
-        MetricsInterceptor::new(SharedTimeSource::new(SystemTimeSource::new())).unwrap()
+        MetricsInterceptor::new(SharedTimeSource::new(SystemTimeSource::new()))
     }
 
     fn cfg_with(layer: Layer) -> ConfigBag {

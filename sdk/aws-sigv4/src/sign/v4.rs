@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-use crate::crypto::{sha256, HmacSha256};
+use crate::crypto::{sha256, HmacSha256, Sha256Hasher};
 use crate::{
     date_time::{format_date, format_date_time},
     http_request::SigningError,
@@ -18,6 +18,22 @@ use std::time::SystemTime;
 #[allow(dead_code)] // Unused when compiling without certain features
 pub(crate) fn sha256_hex_string(bytes: impl AsRef<[u8]>) -> String {
     hex::encode(sha256(bytes.as_ref()))
+}
+
+/// `sha256_hex_string` of `value.to_string()`, without building that string: the
+/// `Display` output is fed to the hasher as it is written.
+pub(crate) fn sha256_hex_string_of_display(value: &impl std::fmt::Display) -> String {
+    struct HashWriter(Sha256Hasher);
+    impl std::fmt::Write for HashWriter {
+        fn write_str(&mut self, s: &str) -> std::fmt::Result {
+            self.0.update(s.as_bytes());
+            Ok(())
+        }
+    }
+    let mut writer = HashWriter(Sha256Hasher::new());
+    std::fmt::write(&mut writer, format_args!("{value}"))
+        .expect("a Display impl returned an error");
+    hex::encode(writer.0.finalize())
 }
 
 /// `sha256_hex_string` of an empty input.

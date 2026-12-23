@@ -6,8 +6,7 @@ static PARAMETERNOTFOUND_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static> = 
     0,
 );
 static PARAMETERNOTFOUND_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
-    let mut map = ::aws_smithy_schema::TraitMap::new();
-    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+    let traits: [::std::boxed::Box<dyn ::aws_smithy_schema::Trait>; 1] = [Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("aws.protocols#awsQueryError", "aws.protocols", "awsQueryError"),
         ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([
             ("code".to_string(), ::aws_smithy_types::Document::String("ParameterNotFound".to_string())),
@@ -16,8 +15,8 @@ static PARAMETERNOTFOUND_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitM
                 ::aws_smithy_types::Document::Number(::aws_smithy_types::Number::PosInt(404u64)),
             ),
         ])),
-    )));
-    map
+    ))];
+    ::aws_smithy_schema::TraitMap::from_iter(traits)
 });
 static PARAMETERNOTFOUND_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ssm#ParameterNotFound", "com.amazonaws.ssm", "ParameterNotFound"),

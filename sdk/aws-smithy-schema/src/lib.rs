@@ -81,7 +81,17 @@
 //! the `LazyLock` must outlive any schema that references it. Codegen places
 //! both in statics (the `LazyLock` is `'static`, the schema is
 //! `Schema<'static>`); runtime-constructed schemas must arrange the lifetimes
-//! manually using standard borrow-check discipline.
+//! manually using standard borrow-check discipline. A runtime-constructed
+//! schema usually borrows a map it has already filled, whose traits are runtime
+//! entries because their IDs are not `'static`; see [`Schema::with_traits`] and
+//! [`TraitMap`]'s static and runtime entries.
+//!
+//! [`TraitMap::get_as`] and [`Schema::get_fallback_trait_as`] find a static entry
+//! of a given type by ID, and [`TraitMap::resolve`] finds an entry of either kind.
+//! [`TraitMap::contains`], [`TraitMap::string`], and [`TraitMap::document`] read a
+//! trait the same way whether generated code stored it as a typed entry or it was
+//! built at runtime as a document, so code that reads core traits such as
+//! `@required` and `@error` works on both.
 //!
 //! # Schema extensions
 //!
@@ -137,7 +147,7 @@ pub use schema::operation_schema::{OperationSchema, OperationSchemaBuilder};
 pub use schema::payload_hint::PayloadHint;
 pub use schema::shape_id::ShapeId;
 pub use schema::shape_type::ShapeType;
-pub use schema::trait_map::TraitMap;
+pub use schema::trait_map::{ResolvedTrait, TraitMap};
 pub use schema::trait_type::Trait;
 pub use schema::trait_type::{AnnotationTrait, DocumentTrait, StringTrait};
 
@@ -590,6 +600,8 @@ assert_wrapper_covariant!(_assert_http_covariant, HttpTrait);
 const _: () = {
     const fn assert_send_sync<T: Send + Sync>() {}
     assert_send_sync::<Schema<'static>>();
+    assert_send_sync::<TraitMap>();
+    assert_send_sync::<ResolvedTrait<'static>>();
     assert_send_sync::<OperationSchema<'static>>();
     assert_send_sync::<OperationSchemaBuilder<'static>>();
 };
@@ -786,6 +798,16 @@ impl<'a> Schema<'a> {
     /// Returns the fallback trait map for unknown/custom traits.
     pub fn traits(&self) -> Option<&TraitMap> {
         self.traits.map(|lazy| &**lazy)
+    }
+
+    /// The typed trait with shape ID `id` in the [fallback trait map](Self::traits), if it
+    /// is a `T`. See [`TraitMap::get_as`].
+    ///
+    /// A trait that has a dedicated accessor, such as `@jsonName`
+    /// ([`json_name`](Self::json_name)), is stored in its own field rather than in the
+    /// map, so this does not find it.
+    pub fn get_fallback_trait_as<T: Trait>(&self, id: &ShapeId<'_>) -> Option<&T> {
+        self.traits()?.get_as(id)
     }
 
     // -- Known trait accessors --
@@ -1192,9 +1214,29 @@ impl<'a> Schema<'a> {
 
     /// Sets the fallback trait map for unknown/custom traits.
     ///
-    /// The schema must outlive the `LazyLock` it references. For codegen-emitted
-    /// schemas this is always `'static` to `'static`. Runtime-built schemas
-    /// must arrange the lifetimes via standard borrow-check discipline.
+    /// The `LazyLock` must outlive the schema. Generated code declares both as
+    /// statics, and the map is built on first use. A schema built at runtime can
+    /// instead borrow a map it has already built, by filling the `LazyLock` with
+    /// [`LazyLock::force_mut`](std::sync::LazyLock::force_mut) first:
+    ///
+    /// ```
+    /// use aws_smithy_schema::{Schema, ShapeId, ShapeType, TraitMap};
+    /// use aws_smithy_types::Document;
+    /// use std::sync::LazyLock;
+    ///
+    /// // Names that only exist at runtime, like from a model loaded at runtime.
+    /// let (fqn, owner) = (String::from("ns#Foo"), String::from("ns#owner"));
+    ///
+    /// let mut traits = LazyLock::<TraitMap>::default();
+    /// LazyLock::force_mut(&mut traits)
+    ///     .insert_runtime_document(owner.as_str(), Document::String("team".into()));
+    ///
+    /// let id = ShapeId::from_parts(&fqn, "ns", "Foo");
+    /// let schema = Schema::new(id, ShapeType::Structure).with_traits(&traits);
+    /// let owner_id = ShapeId::from_parts(&owner, "ns", "owner");
+    /// let value = schema.traits().unwrap().document(&owner_id);
+    /// assert_eq!(value, Some(&Document::String("team".into())));
+    /// ```
     pub const fn with_traits(mut self, traits: &'a std::sync::LazyLock<TraitMap>) -> Self {
         self.traits = Some(traits);
         self
@@ -1463,6 +1505,64 @@ mod test {
         let runtime_id: ShapeId<'_> = ShapeId::from_parts(&owned_fqn, &owned_ns, &owned_name);
         assert!(map.contains(&runtime_id));
         assert!(map.get(&runtime_id).is_some());
+    }
+
+    #[test]
+    fn fallback_trait_lookups() {
+        use crate::traits::{JsonNameTrait, SensitiveTrait};
+        use crate::StringTrait;
+        use std::sync::LazyLock;
+
+        static TRAITS: LazyLock<TraitMap> = LazyLock::new(|| {
+            let mut map = TraitMap::new();
+            map.insert(Box::new(StringTrait::new(shape_id!("ex", "owner"), "team")));
+            map
+        });
+        static SCHEMA: Schema<'static> = Schema::new(shape_id!("ex", "Thing"), ShapeType::String)
+            .with_json_name("thing")
+            .with_traits(&TRAITS);
+
+        let owner = SCHEMA
+            .get_fallback_trait_as::<StringTrait>(&shape_id!("ex", "owner"))
+            .unwrap();
+        assert_eq!(owner.value(), "team");
+        assert!(SCHEMA
+            .get_fallback_trait_as::<SensitiveTrait>(&shape_id!("ex", "owner"))
+            .is_none());
+        // Dedicated fields are not in the fallback map.
+        assert_eq!(SCHEMA.json_name().unwrap().value(), "thing");
+        assert!(SCHEMA
+            .get_fallback_trait_as::<JsonNameTrait<'static>>(&JsonNameTrait::TRAIT_ID)
+            .is_none());
+
+        let bare = Schema::new(shape_id!("ex", "Bare"), ShapeType::String);
+        assert!(bare
+            .get_fallback_trait_as::<StringTrait>(&shape_id!("ex", "owner"))
+            .is_none());
+    }
+
+    /// A schema built at runtime borrows a map it has filled, holding documents under
+    /// trait IDs that only exist at runtime.
+    #[test]
+    fn runtime_schemas_borrow_runtime_trait_maps() {
+        use aws_smithy_types::Document;
+        use std::sync::LazyLock;
+
+        let names = [String::from("ns#Foo"), String::from("ns#owner")];
+        let mut traits = LazyLock::<TraitMap>::default();
+        LazyLock::force_mut(&mut traits)
+            .insert_runtime_document(names[1].as_str(), Document::String("team".into()));
+        let schema = Schema::new(
+            ShapeId::from_parts(&names[0], "ns", "Foo"),
+            ShapeType::Structure,
+        )
+        .with_traits(&traits);
+        let id = ShapeId::from_parts(&names[1], "ns", "owner");
+        let map = schema.traits().unwrap();
+        assert_eq!(map.document(&id), Some(&Document::String("team".into())));
+        assert!(map.get(&id).is_none());
+        // `traits` was filled before it was borrowed, so it is not built again.
+        assert_eq!(LazyLock::get(&traits).map(TraitMap::len), Some(1));
     }
 
     #[test]

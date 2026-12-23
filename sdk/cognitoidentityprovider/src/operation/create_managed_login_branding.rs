@@ -355,6 +355,16 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateManaged
                 captured.insert("UserPoolId", value);
             }
         }
+        if requested.should_capture("ClientId") {
+            if let ::std::option::Option::Some(value) = input.client_id.as_deref() {
+                captured.insert("ClientId", value);
+            }
+        }
+        if requested.should_capture("ManagedLoginBrandingName") {
+            if let ::std::option::Option::Some(value) = input.managed_login_branding_name.as_deref() {
+                captured.insert("ManagedLoginBrandingName", value);
+            }
+        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

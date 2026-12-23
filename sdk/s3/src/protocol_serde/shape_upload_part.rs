@@ -623,12 +623,13 @@ pub fn ser_upload_part_headers(
     if let ::std::option::Option::Some(inner_29) = &input.sse_customer_key {
         let formatted_30 = inner_29.as_str();
         let header_value = formatted_30;
-        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
+        let mut header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "sse_customer_key",
                 format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
             )
         })?;
+        header_value.set_sensitive(true);
         builder = builder.header("x-amz-server-side-encryption-customer-key", header_value);
     }
     if let ::std::option::Option::Some(inner_31) = &input.sse_customer_key_md5 {

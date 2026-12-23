@@ -126,19 +126,21 @@ impl PutFunctionFluentBuilder {
     /// <p>The type of the function, which determines what the function can do at runtime. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>CUSTOM_OUTPUT</code> – Evaluates expressions and produces output bindings with no external calls.</p></li>
+    /// <p><code>CUSTOM_OUTPUT</code> evaluates expressions and produces output bindings with no external calls.</p></li>
     /// <li>
-    /// <p><code>HTTP_REQUEST</code> – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p></li>
+    /// <p><code>HTTP_REQUEST</code> makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p></li>
     /// <li>
-    /// <p><code>AWS_SERVICE_REQUEST</code> – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p></li>
+    /// <p><code>AWS_SERVICE_REQUEST</code> makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p></li>
     /// <li>
-    /// <p><code>HLS_TAG_PROCESSOR</code> – Reads and changes HLS tags in the origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
+    /// <p><code>HLS_TAG_PROCESSOR</code> reads and changes HLS tags in the origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
     /// <li>
-    /// <p><code>VAST_REQUEST</code> – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p></li>
+    /// <p><code>DASH_NODE_PROCESSOR</code> reads and changes nodes in a DASH origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
     /// <li>
-    /// <p><code>SEQUENTIAL_EXECUTOR</code> – Runs a sequence of child functions in order, passing data between steps through temporary data.</p></li>
+    /// <p><code>VAST_REQUEST</code> calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p></li>
     /// <li>
-    /// <p><code>CONCURRENT_EXECUTOR</code> – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p></li>
+    /// <p><code>SEQUENTIAL_EXECUTOR</code> runs a sequence of child functions in order, passing data between steps through temporary data.</p></li>
+    /// <li>
+    /// <p><code>CONCURRENT_EXECUTOR</code> runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p></li>
     /// </ul>
     /// <p>For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html">Function types and composition</a> in the <i>MediaTailor User Guide</i>.</p>
     pub fn function_type(mut self, input: crate::types::FunctionType) -> Self {
@@ -148,19 +150,21 @@ impl PutFunctionFluentBuilder {
     /// <p>The type of the function, which determines what the function can do at runtime. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>CUSTOM_OUTPUT</code> – Evaluates expressions and produces output bindings with no external calls.</p></li>
+    /// <p><code>CUSTOM_OUTPUT</code> evaluates expressions and produces output bindings with no external calls.</p></li>
     /// <li>
-    /// <p><code>HTTP_REQUEST</code> – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p></li>
+    /// <p><code>HTTP_REQUEST</code> makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p></li>
     /// <li>
-    /// <p><code>AWS_SERVICE_REQUEST</code> – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p></li>
+    /// <p><code>AWS_SERVICE_REQUEST</code> makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p></li>
     /// <li>
-    /// <p><code>HLS_TAG_PROCESSOR</code> – Reads and changes HLS tags in the origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
+    /// <p><code>HLS_TAG_PROCESSOR</code> reads and changes HLS tags in the origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
     /// <li>
-    /// <p><code>VAST_REQUEST</code> – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p></li>
+    /// <p><code>DASH_NODE_PROCESSOR</code> reads and changes nodes in a DASH origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
     /// <li>
-    /// <p><code>SEQUENTIAL_EXECUTOR</code> – Runs a sequence of child functions in order, passing data between steps through temporary data.</p></li>
+    /// <p><code>VAST_REQUEST</code> calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p></li>
     /// <li>
-    /// <p><code>CONCURRENT_EXECUTOR</code> – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p></li>
+    /// <p><code>SEQUENTIAL_EXECUTOR</code> runs a sequence of child functions in order, passing data between steps through temporary data.</p></li>
+    /// <li>
+    /// <p><code>CONCURRENT_EXECUTOR</code> runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p></li>
     /// </ul>
     /// <p>For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html">Function types and composition</a> in the <i>MediaTailor User Guide</i>.</p>
     pub fn set_function_type(mut self, input: ::std::option::Option<crate::types::FunctionType>) -> Self {
@@ -170,19 +174,21 @@ impl PutFunctionFluentBuilder {
     /// <p>The type of the function, which determines what the function can do at runtime. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>CUSTOM_OUTPUT</code> – Evaluates expressions and produces output bindings with no external calls.</p></li>
+    /// <p><code>CUSTOM_OUTPUT</code> evaluates expressions and produces output bindings with no external calls.</p></li>
     /// <li>
-    /// <p><code>HTTP_REQUEST</code> – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p></li>
+    /// <p><code>HTTP_REQUEST</code> makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p></li>
     /// <li>
-    /// <p><code>AWS_SERVICE_REQUEST</code> – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p></li>
+    /// <p><code>AWS_SERVICE_REQUEST</code> makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p></li>
     /// <li>
-    /// <p><code>HLS_TAG_PROCESSOR</code> – Reads and changes HLS tags in the origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
+    /// <p><code>HLS_TAG_PROCESSOR</code> reads and changes HLS tags in the origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
     /// <li>
-    /// <p><code>VAST_REQUEST</code> – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p></li>
+    /// <p><code>DASH_NODE_PROCESSOR</code> reads and changes nodes in a DASH origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p></li>
     /// <li>
-    /// <p><code>SEQUENTIAL_EXECUTOR</code> – Runs a sequence of child functions in order, passing data between steps through temporary data.</p></li>
+    /// <p><code>VAST_REQUEST</code> calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p></li>
     /// <li>
-    /// <p><code>CONCURRENT_EXECUTOR</code> – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p></li>
+    /// <p><code>SEQUENTIAL_EXECUTOR</code> runs a sequence of child functions in order, passing data between steps through temporary data.</p></li>
+    /// <li>
+    /// <p><code>CONCURRENT_EXECUTOR</code> runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p></li>
     /// </ul>
     /// <p>For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html">Function types and composition</a> in the <i>MediaTailor User Guide</i>.</p>
     pub fn get_function_type(&self) -> &::std::option::Option<crate::types::FunctionType> {
@@ -299,6 +305,20 @@ impl PutFunctionFluentBuilder {
     /// <p>The configuration for an <code>HLS_TAG_PROCESSOR</code> function. Specifies the runtime, tag filter, optional run condition, and output expressions. Required when <code>FunctionType</code> is <code>HLS_TAG_PROCESSOR</code>.</p>
     pub fn get_hls_tag_processor_configuration(&self) -> &::std::option::Option<crate::types::HlsTagProcessorConfiguration> {
         self.inner.get_hls_tag_processor_configuration()
+    }
+    /// <p>The runtime, node filter, optional run condition, and output expressions that define how this <code>DASH_NODE_PROCESSOR</code> function evaluates nodes. You need to configure this when <code>FunctionType</code> is <code>DASH_NODE_PROCESSOR</code>.</p>
+    pub fn dash_node_processor_configuration(mut self, input: crate::types::DashNodeProcessorConfiguration) -> Self {
+        self.inner = self.inner.dash_node_processor_configuration(input);
+        self
+    }
+    /// <p>The runtime, node filter, optional run condition, and output expressions that define how this <code>DASH_NODE_PROCESSOR</code> function evaluates nodes. You need to configure this when <code>FunctionType</code> is <code>DASH_NODE_PROCESSOR</code>.</p>
+    pub fn set_dash_node_processor_configuration(mut self, input: ::std::option::Option<crate::types::DashNodeProcessorConfiguration>) -> Self {
+        self.inner = self.inner.set_dash_node_processor_configuration(input);
+        self
+    }
+    /// <p>The runtime, node filter, optional run condition, and output expressions that define how this <code>DASH_NODE_PROCESSOR</code> function evaluates nodes. You need to configure this when <code>FunctionType</code> is <code>DASH_NODE_PROCESSOR</code>.</p>
+    pub fn get_dash_node_processor_configuration(&self) -> &::std::option::Option<crate::types::DashNodeProcessorConfiguration> {
+        self.inner.get_dash_node_processor_configuration()
     }
     ///
     /// Adds a key-value pair to `Tags`.

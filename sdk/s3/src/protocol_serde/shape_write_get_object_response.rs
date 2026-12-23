@@ -467,12 +467,13 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_77) = &input.ssekms_key_id {
         let formatted_78 = inner_77.as_str();
         let header_value = formatted_78;
-        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
+        let mut header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "ssekms_key_id",
                 format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
             )
         })?;
+        header_value.set_sensitive(true);
         builder = builder.header("x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id", header_value);
     }
     if let ::std::option::Option::Some(inner_79) = &input.sse_customer_key_md5 {
@@ -546,7 +547,7 @@ pub fn ser_write_get_object_response_headers(
                 let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
                     ::aws_smithy_types::error::operation::BuildError::invalid_field(
                         "metadata",
-                        format!("`{v}` cannot be used as a header value: {err}"),
+                        format!("`{}` cannot be used as a header value: {err}", v),
                     )
                 })?;
                 builder = builder.header(header_name, header_value);

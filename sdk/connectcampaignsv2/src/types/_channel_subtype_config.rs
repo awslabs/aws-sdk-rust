@@ -12,6 +12,8 @@ pub struct ChannelSubtypeConfig {
     pub email: ::std::option::Option<crate::types::EmailChannelSubtypeConfig>,
     /// WhatsApp Channel Subtype config
     pub whats_app: ::std::option::Option<crate::types::WhatsAppChannelSubtypeConfig>,
+    /// Task Channel Subtype config
+    pub task: ::std::option::Option<crate::types::TaskChannelSubtypeConfig>,
 }
 impl ChannelSubtypeConfig {
     /// Telephony Channel Subtype config
@@ -30,6 +32,10 @@ impl ChannelSubtypeConfig {
     pub fn whats_app(&self) -> ::std::option::Option<&crate::types::WhatsAppChannelSubtypeConfig> {
         self.whats_app.as_ref()
     }
+    /// Task Channel Subtype config
+    pub fn task(&self) -> ::std::option::Option<&crate::types::TaskChannelSubtypeConfig> {
+        self.task.as_ref()
+    }
 }
 impl ChannelSubtypeConfig {
     /// Creates a new builder-style object to manufacture [`ChannelSubtypeConfig`](crate::types::ChannelSubtypeConfig).
@@ -46,6 +52,7 @@ pub struct ChannelSubtypeConfigBuilder {
     pub(crate) sms: ::std::option::Option<crate::types::SmsChannelSubtypeConfig>,
     pub(crate) email: ::std::option::Option<crate::types::EmailChannelSubtypeConfig>,
     pub(crate) whats_app: ::std::option::Option<crate::types::WhatsAppChannelSubtypeConfig>,
+    pub(crate) task: ::std::option::Option<crate::types::TaskChannelSubtypeConfig>,
 }
 impl ChannelSubtypeConfigBuilder {
     /// Telephony Channel Subtype config
@@ -104,6 +111,20 @@ impl ChannelSubtypeConfigBuilder {
     pub fn get_whats_app(&self) -> &::std::option::Option<crate::types::WhatsAppChannelSubtypeConfig> {
         &self.whats_app
     }
+    /// Task Channel Subtype config
+    pub fn task(mut self, input: crate::types::TaskChannelSubtypeConfig) -> Self {
+        self.task = ::std::option::Option::Some(input);
+        self
+    }
+    /// Task Channel Subtype config
+    pub fn set_task(mut self, input: ::std::option::Option<crate::types::TaskChannelSubtypeConfig>) -> Self {
+        self.task = input;
+        self
+    }
+    /// Task Channel Subtype config
+    pub fn get_task(&self) -> &::std::option::Option<crate::types::TaskChannelSubtypeConfig> {
+        &self.task
+    }
     /// Consumes the builder and constructs a [`ChannelSubtypeConfig`](crate::types::ChannelSubtypeConfig).
     pub fn build(self) -> crate::types::ChannelSubtypeConfig {
         crate::types::ChannelSubtypeConfig {
@@ -111,6 +132,7 @@ impl ChannelSubtypeConfigBuilder {
             sms: self.sms,
             email: self.email,
             whats_app: self.whats_app,
+            task: self.task,
         }
     }
 }

@@ -6,7 +6,9 @@
 pub struct Container {
     /// <p>The name of the image used for the container.</p>
     /// <p>Container images sourced from your Lightsail container service, that are registered and stored on your service, start with a colon (<code>:</code>). For example, if your container service name is <code>container-service-1</code>, the container image label is <code>mystaticsite</code>, and you want to use the third (<code>3</code>) version of the registered container image, then you should specify <code>:container-service-1.mystaticsite.3</code>. To use the latest version of a container image, specify <code>latest</code> instead of a version number (for example, <code>:container-service-1.mystaticsite.latest</code>). Lightsail will automatically use the highest numbered version of the registered container image.</p>
-    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p>
+    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p><important>
+    /// <p>The container image must be built for the <code>linux/amd64</code> platform, because Amazon Lightsail container services run on the <code>x86_64</code> architecture. An image built for another platform fails to start, and the deployment fails.</p>
+    /// </important>
     pub image: ::std::option::Option<::std::string::String>,
     /// <p>The launch command for the container.</p>
     pub command: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
@@ -18,7 +20,9 @@ pub struct Container {
 impl Container {
     /// <p>The name of the image used for the container.</p>
     /// <p>Container images sourced from your Lightsail container service, that are registered and stored on your service, start with a colon (<code>:</code>). For example, if your container service name is <code>container-service-1</code>, the container image label is <code>mystaticsite</code>, and you want to use the third (<code>3</code>) version of the registered container image, then you should specify <code>:container-service-1.mystaticsite.3</code>. To use the latest version of a container image, specify <code>latest</code> instead of a version number (for example, <code>:container-service-1.mystaticsite.latest</code>). Lightsail will automatically use the highest numbered version of the registered container image.</p>
-    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p>
+    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p><important>
+    /// <p>The container image must be built for the <code>linux/amd64</code> platform, because Amazon Lightsail container services run on the <code>x86_64</code> architecture. An image built for another platform fails to start, and the deployment fails.</p>
+    /// </important>
     pub fn image(&self) -> ::std::option::Option<&str> {
         self.image.as_deref()
     }
@@ -56,21 +60,27 @@ pub struct ContainerBuilder {
 impl ContainerBuilder {
     /// <p>The name of the image used for the container.</p>
     /// <p>Container images sourced from your Lightsail container service, that are registered and stored on your service, start with a colon (<code>:</code>). For example, if your container service name is <code>container-service-1</code>, the container image label is <code>mystaticsite</code>, and you want to use the third (<code>3</code>) version of the registered container image, then you should specify <code>:container-service-1.mystaticsite.3</code>. To use the latest version of a container image, specify <code>latest</code> instead of a version number (for example, <code>:container-service-1.mystaticsite.latest</code>). Lightsail will automatically use the highest numbered version of the registered container image.</p>
-    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p>
+    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p><important>
+    /// <p>The container image must be built for the <code>linux/amd64</code> platform, because Amazon Lightsail container services run on the <code>x86_64</code> architecture. An image built for another platform fails to start, and the deployment fails.</p>
+    /// </important>
     pub fn image(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.image = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The name of the image used for the container.</p>
     /// <p>Container images sourced from your Lightsail container service, that are registered and stored on your service, start with a colon (<code>:</code>). For example, if your container service name is <code>container-service-1</code>, the container image label is <code>mystaticsite</code>, and you want to use the third (<code>3</code>) version of the registered container image, then you should specify <code>:container-service-1.mystaticsite.3</code>. To use the latest version of a container image, specify <code>latest</code> instead of a version number (for example, <code>:container-service-1.mystaticsite.latest</code>). Lightsail will automatically use the highest numbered version of the registered container image.</p>
-    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p>
+    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p><important>
+    /// <p>The container image must be built for the <code>linux/amd64</code> platform, because Amazon Lightsail container services run on the <code>x86_64</code> architecture. An image built for another platform fails to start, and the deployment fails.</p>
+    /// </important>
     pub fn set_image(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.image = input;
         self
     }
     /// <p>The name of the image used for the container.</p>
     /// <p>Container images sourced from your Lightsail container service, that are registered and stored on your service, start with a colon (<code>:</code>). For example, if your container service name is <code>container-service-1</code>, the container image label is <code>mystaticsite</code>, and you want to use the third (<code>3</code>) version of the registered container image, then you should specify <code>:container-service-1.mystaticsite.3</code>. To use the latest version of a container image, specify <code>latest</code> instead of a version number (for example, <code>:container-service-1.mystaticsite.latest</code>). Lightsail will automatically use the highest numbered version of the registered container image.</p>
-    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p>
+    /// <p>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, <code>nginx:latest</code> or <code>nginx</code>.</p><important>
+    /// <p>The container image must be built for the <code>linux/amd64</code> platform, because Amazon Lightsail container services run on the <code>x86_64</code> architecture. An image built for another platform fails to start, and the deployment fails.</p>
+    /// </important>
     pub fn get_image(&self) -> &::std::option::Option<::std::string::String> {
         &self.image
     }

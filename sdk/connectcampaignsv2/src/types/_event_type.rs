@@ -15,6 +15,7 @@
 ///     EventType::CampaignEmail => { /* ... */ },
 ///     EventType::CampaignOrchestration => { /* ... */ },
 ///     EventType::CampaignSms => { /* ... */ },
+///     EventType::CampaignTask => { /* ... */ },
 ///     EventType::CampaignTelephony => { /* ... */ },
 ///     EventType::CampaignWebNotification => { /* ... */ },
 ///     EventType::CampaignWhatsApp => { /* ... */ },
@@ -53,6 +54,8 @@ pub enum EventType {
     #[allow(missing_docs)] // documentation missing in model
     CampaignSms,
     #[allow(missing_docs)] // documentation missing in model
+    CampaignTask,
+    #[allow(missing_docs)] // documentation missing in model
     CampaignTelephony,
     #[allow(missing_docs)] // documentation missing in model
     CampaignWebNotification,
@@ -68,6 +71,7 @@ impl ::std::convert::From<&str> for EventType {
             "Campaign-Email" => EventType::CampaignEmail,
             "Campaign-Orchestration" => EventType::CampaignOrchestration,
             "Campaign-SMS" => EventType::CampaignSms,
+            "Campaign-Task" => EventType::CampaignTask,
             "Campaign-Telephony" => EventType::CampaignTelephony,
             "Campaign-WebNotification" => EventType::CampaignWebNotification,
             "Campaign-WhatsApp" => EventType::CampaignWhatsApp,
@@ -89,6 +93,7 @@ impl EventType {
             EventType::CampaignEmail => "Campaign-Email",
             EventType::CampaignOrchestration => "Campaign-Orchestration",
             EventType::CampaignSms => "Campaign-SMS",
+            EventType::CampaignTask => "Campaign-Task",
             EventType::CampaignTelephony => "Campaign-Telephony",
             EventType::CampaignWebNotification => "Campaign-WebNotification",
             EventType::CampaignWhatsApp => "Campaign-WhatsApp",
@@ -101,6 +106,7 @@ impl EventType {
             "Campaign-Email",
             "Campaign-Orchestration",
             "Campaign-SMS",
+            "Campaign-Task",
             "Campaign-Telephony",
             "Campaign-WebNotification",
             "Campaign-WhatsApp",
@@ -130,6 +136,7 @@ impl ::std::fmt::Display for EventType {
             EventType::CampaignEmail => write!(f, "Campaign-Email"),
             EventType::CampaignOrchestration => write!(f, "Campaign-Orchestration"),
             EventType::CampaignSms => write!(f, "Campaign-SMS"),
+            EventType::CampaignTask => write!(f, "Campaign-Task"),
             EventType::CampaignTelephony => write!(f, "Campaign-Telephony"),
             EventType::CampaignWebNotification => write!(f, "Campaign-WebNotification"),
             EventType::CampaignWhatsApp => write!(f, "Campaign-WhatsApp"),

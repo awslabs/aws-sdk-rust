@@ -28,8 +28,7 @@ static TERMSTYPE_MEMBER_CLIENT_ID: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     2,
-)
-.with_sensitive();
+);
 static TERMSTYPE_MEMBER_TERMS_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.cognitoidentityprovider#TermsType$TermsName",
@@ -247,7 +246,6 @@ impl crate::types::TermsType {
         builder.deserialize_members(deserializer)?;
         builder.terms_id = builder.terms_id.or(Some(String::new()));
         builder.user_pool_id = builder.user_pool_id.or(Some(String::new()));
-        builder.client_id = builder.client_id.or(Some(String::new()));
         builder.terms_name = builder.terms_name.or(Some(String::new()));
         builder.links = builder.links.or(Some(::std::collections::HashMap::new()));
         builder.creation_date = builder.creation_date.or(Some(::aws_smithy_types::DateTime::from_secs(0)));

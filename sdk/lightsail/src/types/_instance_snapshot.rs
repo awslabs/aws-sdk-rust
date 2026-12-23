@@ -38,6 +38,11 @@ pub struct InstanceSnapshot {
     pub is_from_auto_snapshot: ::std::option::Option<bool>,
     /// <p>The size in GB of the SSD.</p>
     pub size_in_gb: ::std::option::Option<i32>,
+    /// <p>The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots of the same disk.</p><important>
+    /// <p>This is <b>not</b> the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.</p>
+    /// </important>
+    /// <p>This value is not returned while the snapshot is being created.</p>
+    pub full_snapshot_size_in_bytes: ::std::option::Option<i64>,
 }
 impl InstanceSnapshot {
     /// <p>The name of the snapshot.</p>
@@ -110,6 +115,13 @@ impl InstanceSnapshot {
     pub fn size_in_gb(&self) -> ::std::option::Option<i32> {
         self.size_in_gb
     }
+    /// <p>The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots of the same disk.</p><important>
+    /// <p>This is <b>not</b> the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.</p>
+    /// </important>
+    /// <p>This value is not returned while the snapshot is being created.</p>
+    pub fn full_snapshot_size_in_bytes(&self) -> ::std::option::Option<i64> {
+        self.full_snapshot_size_in_bytes
+    }
 }
 impl InstanceSnapshot {
     /// Creates a new builder-style object to manufacture [`InstanceSnapshot`](crate::types::InstanceSnapshot).
@@ -138,6 +150,7 @@ pub struct InstanceSnapshotBuilder {
     pub(crate) from_bundle_id: ::std::option::Option<::std::string::String>,
     pub(crate) is_from_auto_snapshot: ::std::option::Option<bool>,
     pub(crate) size_in_gb: ::std::option::Option<i32>,
+    pub(crate) full_snapshot_size_in_bytes: ::std::option::Option<i64>,
 }
 impl InstanceSnapshotBuilder {
     /// <p>The name of the snapshot.</p>
@@ -382,6 +395,29 @@ impl InstanceSnapshotBuilder {
     pub fn get_size_in_gb(&self) -> &::std::option::Option<i32> {
         &self.size_in_gb
     }
+    /// <p>The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots of the same disk.</p><important>
+    /// <p>This is <b>not</b> the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.</p>
+    /// </important>
+    /// <p>This value is not returned while the snapshot is being created.</p>
+    pub fn full_snapshot_size_in_bytes(mut self, input: i64) -> Self {
+        self.full_snapshot_size_in_bytes = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots of the same disk.</p><important>
+    /// <p>This is <b>not</b> the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.</p>
+    /// </important>
+    /// <p>This value is not returned while the snapshot is being created.</p>
+    pub fn set_full_snapshot_size_in_bytes(mut self, input: ::std::option::Option<i64>) -> Self {
+        self.full_snapshot_size_in_bytes = input;
+        self
+    }
+    /// <p>The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots of the same disk.</p><important>
+    /// <p>This is <b>not</b> the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.</p>
+    /// </important>
+    /// <p>This value is not returned while the snapshot is being created.</p>
+    pub fn get_full_snapshot_size_in_bytes(&self) -> &::std::option::Option<i64> {
+        &self.full_snapshot_size_in_bytes
+    }
     /// Consumes the builder and constructs a [`InstanceSnapshot`](crate::types::InstanceSnapshot).
     pub fn build(self) -> crate::types::InstanceSnapshot {
         crate::types::InstanceSnapshot {
@@ -401,6 +437,7 @@ impl InstanceSnapshotBuilder {
             from_bundle_id: self.from_bundle_id,
             is_from_auto_snapshot: self.is_from_auto_snapshot,
             size_in_gb: self.size_in_gb,
+            full_snapshot_size_in_bytes: self.full_snapshot_size_in_bytes,
         }
     }
 }

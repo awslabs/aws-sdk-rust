@@ -5,6 +5,7 @@
 use crate::client::connect;
 use crate::proxy;
 use aws_smithy_runtime_api::box_error::BoxError;
+use http_1x::uri::Scheme;
 use http_1x::{Extensions, HeaderMap, HeaderValue, Uri};
 use hyper::rt::{Read, ReadBufCursor, Write};
 use hyper_util::client::legacy::connect::{Connected, Connection};
@@ -209,7 +210,9 @@ impl Write for Conn {
 /// HTTP-only proxy connector for handling HTTP requests through HTTP proxies
 ///
 /// This connector handles the HTTP proxy logic when no TLS provider is selected,
-/// including request URL modification and proxy authentication.
+/// including request URL modification and proxy authentication. Only HTTP requests are
+/// forwarded to the proxy. Any other request the proxy configuration matches, such as
+/// HTTPS, fails, because it needs TLS through a `CONNECT` tunnel.
 #[derive(Debug, Clone)]
 pub(crate) struct HttpProxyConnector<C> {
     inner: C,
@@ -261,6 +264,13 @@ where
             .and_then(|matcher| matcher.intercept(&dst));
 
         if let Some(intercept) = proxy_intercept {
+            if dst.scheme() != Some(&Scheme::HTTP) {
+                // HTTPS through proxy needs a CONNECT tunnel and a TLS handshake, which
+                // this connector cannot do. Fail rather than forwarding it in cleartext.
+                return Box::pin(std::future::ready(Err(
+                    "only HTTP requests can be sent through a proxy without a TLS provider".into(),
+                )));
+            }
             // HTTP through proxy: Connect to proxy server
             let proxy_uri = intercept.uri().clone();
             let connect_path = ConnectPathInner::forward_proxy(intercept.basic_auth().cloned());

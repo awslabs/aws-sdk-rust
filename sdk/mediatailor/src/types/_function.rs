@@ -24,6 +24,8 @@ pub struct Function {
     pub vast_request_configuration: ::std::option::Option<crate::types::VastRequestConfiguration>,
     /// <p>The configuration for an <code>HLS_TAG_PROCESSOR</code> function.</p>
     pub hls_tag_processor_configuration: ::std::option::Option<crate::types::HlsTagProcessorConfiguration>,
+    /// <p>Provides the saved DASH node processor settings for this item in the <code>ListFunctions</code> response.</p>
+    pub dash_node_processor_configuration: ::std::option::Option<crate::types::DashNodeProcessorConfiguration>,
     /// <p>The tags assigned to the function. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>The Amazon Resource Name (ARN) of the function.</p>
@@ -71,6 +73,10 @@ impl Function {
     pub fn hls_tag_processor_configuration(&self) -> ::std::option::Option<&crate::types::HlsTagProcessorConfiguration> {
         self.hls_tag_processor_configuration.as_ref()
     }
+    /// <p>Provides the saved DASH node processor settings for this item in the <code>ListFunctions</code> response.</p>
+    pub fn dash_node_processor_configuration(&self) -> ::std::option::Option<&crate::types::DashNodeProcessorConfiguration> {
+        self.dash_node_processor_configuration.as_ref()
+    }
     /// <p>The tags assigned to the function. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
@@ -101,6 +107,7 @@ pub struct FunctionBuilder {
     pub(crate) sequential_executor_configuration: ::std::option::Option<crate::types::SequentialExecutorConfiguration>,
     pub(crate) vast_request_configuration: ::std::option::Option<crate::types::VastRequestConfiguration>,
     pub(crate) hls_tag_processor_configuration: ::std::option::Option<crate::types::HlsTagProcessorConfiguration>,
+    pub(crate) dash_node_processor_configuration: ::std::option::Option<crate::types::DashNodeProcessorConfiguration>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) arn: ::std::option::Option<::std::string::String>,
 }
@@ -247,6 +254,20 @@ impl FunctionBuilder {
     pub fn get_hls_tag_processor_configuration(&self) -> &::std::option::Option<crate::types::HlsTagProcessorConfiguration> {
         &self.hls_tag_processor_configuration
     }
+    /// <p>Provides the saved DASH node processor settings for this item in the <code>ListFunctions</code> response.</p>
+    pub fn dash_node_processor_configuration(mut self, input: crate::types::DashNodeProcessorConfiguration) -> Self {
+        self.dash_node_processor_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Provides the saved DASH node processor settings for this item in the <code>ListFunctions</code> response.</p>
+    pub fn set_dash_node_processor_configuration(mut self, input: ::std::option::Option<crate::types::DashNodeProcessorConfiguration>) -> Self {
+        self.dash_node_processor_configuration = input;
+        self
+    }
+    /// <p>Provides the saved DASH node processor settings for this item in the <code>ListFunctions</code> response.</p>
+    pub fn get_dash_node_processor_configuration(&self) -> &::std::option::Option<crate::types::DashNodeProcessorConfiguration> {
+        &self.dash_node_processor_configuration
+    }
     /// Adds a key-value pair to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
@@ -307,6 +328,7 @@ impl FunctionBuilder {
             sequential_executor_configuration: self.sequential_executor_configuration,
             vast_request_configuration: self.vast_request_configuration,
             hls_tag_processor_configuration: self.hls_tag_processor_configuration,
+            dash_node_processor_configuration: self.dash_node_processor_configuration,
             tags: self.tags,
             arn: self.arn,
         })

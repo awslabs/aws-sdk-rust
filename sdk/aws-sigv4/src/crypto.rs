@@ -33,14 +33,14 @@ compile_error!(
 #[cfg(feature = "__aws-lc-rs")]
 mod aws_lc_rs_impl;
 #[cfg(feature = "__aws-lc-rs")]
-pub(crate) use aws_lc_rs_impl::HmacSha256;
+pub(crate) use aws_lc_rs_impl::{HmacSha256, Sha256Hasher};
 
 // Only the selected backend's module is compiled: the two `HmacSha256` re-exports, and the two
 // `imp` aliases below, would otherwise collide.
 #[cfg(all(not(aws_sdk_fips_only), not(feature = "__aws-lc-rs")))]
 mod rustcrypto_impl;
 #[cfg(all(not(aws_sdk_fips_only), not(feature = "__aws-lc-rs")))]
-pub(crate) use rustcrypto_impl::HmacSha256;
+pub(crate) use rustcrypto_impl::{HmacSha256, Sha256Hasher};
 
 pub(crate) use imp::sha256;
 #[cfg(feature = "sigv4a")]
@@ -53,7 +53,7 @@ use rustcrypto_impl as imp;
 
 #[cfg(test)]
 mod tests {
-    use super::{sha256, HmacSha256, SHA256_OUTPUT_SIZE};
+    use super::{sha256, HmacSha256, Sha256Hasher, SHA256_OUTPUT_SIZE};
 
     // Known-answer tests, so whichever backend a build selects is held to the same vectors.
     // `--all-features` legs cover AWS-LC, `additional-ci` the default backend.
@@ -70,6 +70,18 @@ mod tests {
             SHA256_OUTPUT_SIZE,
             sha256(b"the length is fixed regardless of input").len()
         );
+    }
+
+    #[test]
+    fn sha256_incremental_matches_one_shot() {
+        let data = b"GET\n/\n\nhost:example.amazonaws.com\nx-amz-date:20150830T123600Z\n";
+        let mut hasher = Sha256Hasher::new();
+        for chunk in data.chunks(7) {
+            hasher.update(chunk);
+        }
+        hasher.update(b"");
+        assert_eq!(sha256(data), hasher.finalize());
+        assert_eq!(EMPTY_SHA256, hex::encode(Sha256Hasher::new().finalize()));
     }
 
     #[test]

@@ -105,11 +105,24 @@ impl<
     }
 
     fn is_end_stream(&self) -> bool {
-        self.body.is_end_stream()
+        // True only when `poll_frame` would return `None`: a body shorter or longer than its
+        // Content-Length yields the length error first.
+        self.body.is_end_stream() && self.expected_length == self.bytes_received
     }
 
     fn size_hint(&self) -> SizeHint {
-        self.body.size_hint()
+        // Exact only when the inner body's exact size is what the Content-Length still expects. A
+        // consumer that trusts an exact hint, such as hyper writing `Content-Length`, stops polling
+        // once it has that many bytes, so a different exact size would hide the length error.
+        let inner = self.body.size_hint();
+        // `None` once more bytes than the Content-Length were received.
+        let remaining = self.expected_length.checked_sub(self.bytes_received);
+        if remaining.is_some() && inner.exact() == remaining {
+            return inner;
+        }
+        let mut hint = SizeHint::new();
+        hint.set_lower(inner.lower().min(remaining.unwrap_or(0)));
+        hint
     }
 }
 
@@ -284,6 +297,69 @@ mod test {
         let enforced = ContentLengthEnforcingBody::wrap(body, 11);
         let data = enforced.collect().await.unwrap().to_bytes();
         assert_eq!(b"abcdefghijk", data.as_ref());
+    }
+
+    /// Reads the one data frame of `enforced`, whose inner body reports its end after that frame,
+    /// and asserts that neither its end nor an exact size is reported before the length error.
+    async fn assert_length_error_before_end(mut enforced: SdkBody, expected_error: &str) {
+        use http_body_1x::Body;
+        use http_body_util::BodyExt;
+        assert_eq!(enforced.size_hint().exact(), None);
+        enforced.frame().await.unwrap().unwrap();
+        assert!(!enforced.is_end_stream());
+        assert_eq!(enforced.size_hint().exact(), None);
+        let err = enforced.frame().await.unwrap().unwrap_err();
+        assert_str_contains!(format!("{}", DisplayErrorContext(&*err)), expected_error);
+    }
+
+    #[tokio::test]
+    async fn a_short_body_does_not_report_its_end_or_exact_size_before_the_length_error() {
+        let enforced = ContentLengthEnforcingBody::wrap(SdkBody::from("Hello world"), 20);
+        assert_length_error_before_end(enforced, "Expected 20 bytes but 11 bytes were received")
+            .await;
+    }
+
+    #[tokio::test]
+    async fn a_long_body_does_not_report_its_end_or_exact_size_before_the_length_error() {
+        let enforced = ContentLengthEnforcingBody::wrap(SdkBody::from("Hello world"), 5);
+        assert_length_error_before_end(enforced, "Expected 5 bytes but 11 bytes were received")
+            .await;
+    }
+
+    #[tokio::test]
+    async fn an_empty_body_does_not_report_its_end_or_exact_size_before_the_length_error() {
+        use http_body_1x::Body;
+        use http_body_util::BodyExt;
+        let mut enforced = ContentLengthEnforcingBody::wrap(SdkBody::empty(), 20);
+        assert!(!enforced.is_end_stream());
+        assert_eq!(enforced.size_hint().exact(), None);
+        let err = enforced.frame().await.unwrap().unwrap_err();
+        assert_str_contains!(
+            format!("{}", DisplayErrorContext(&*err)),
+            "Expected 20 bytes but 0 bytes were received"
+        );
+    }
+
+    #[tokio::test]
+    async fn a_complete_body_reports_its_exact_size_and_its_end_after_its_last_frame() {
+        use http_body_1x::Body;
+        use http_body_util::BodyExt;
+        let mut enforced = ContentLengthEnforcingBody::wrap(SdkBody::from("Hello world"), 11);
+        assert_eq!(enforced.size_hint().exact(), Some(11));
+        enforced.frame().await.unwrap().unwrap();
+        assert!(enforced.is_end_stream());
+        assert_eq!(enforced.size_hint().exact(), Some(0));
+        assert!(enforced.frame().await.is_none());
+    }
+
+    #[tokio::test]
+    async fn an_empty_body_with_a_zero_content_length_reports_its_end() {
+        use http_body_1x::Body;
+        use http_body_util::BodyExt;
+        let mut enforced = ContentLengthEnforcingBody::wrap(SdkBody::empty(), 0);
+        assert!(enforced.is_end_stream());
+        assert_eq!(enforced.size_hint().exact(), Some(0));
+        assert!(enforced.frame().await.is_none());
     }
 
     async fn expect_body_error(body: SdkBody) -> impl Error {

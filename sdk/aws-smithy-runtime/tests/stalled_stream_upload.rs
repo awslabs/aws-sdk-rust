@@ -31,7 +31,7 @@ async fn upload_success() {
     }
     drop(body_sender);
 
-    assert_eq!(200, result.await.unwrap().expect("success").as_u16());
+    assert_eq!(200, finish(result).await.expect("success").as_u16());
 }
 
 /// Scenario: Upload takes some time to start, but then goes normally.
@@ -59,7 +59,7 @@ async fn upload_slow_start() {
         time.tick(Duration::from_secs(1)).await;
     });
 
-    assert_eq!(200, result.await.unwrap().expect("success").as_u16());
+    assert_eq!(200, finish(result).await.expect("success").as_u16());
 }
 
 /// Scenario: The upload is going fine, but falls below the minimum throughput.
@@ -83,7 +83,7 @@ async fn upload_too_slow() {
         drop(body_sender);
     });
 
-    expect_timeout(result.await.expect("no panics"));
+    expect_timeout(finish(result).await);
 }
 
 /// Scenario: The server stops asking for data, the client maxes out its send buffer,
@@ -109,7 +109,7 @@ async fn upload_stalls() {
         time.tick(Duration::from_secs(1)).await;
     });
 
-    expect_timeout(result.await.expect("no panics"));
+    expect_timeout(finish(result).await);
 }
 
 /// Scenario: Request does not have a body. Server response doesn't start coming through
@@ -130,7 +130,7 @@ async fn empty_request_body_delayed_response() {
         }
     });
 
-    assert_eq!(200, result.await.unwrap().expect("success").as_u16());
+    assert_eq!(200, finish(result).await.expect("success").as_u16());
 }
 
 /// Scenario: All the request data is either uploaded to the server or buffered in the
@@ -159,7 +159,7 @@ async fn complete_upload_delayed_response() {
         tick!(time, Duration::from_secs(2));
     });
 
-    assert_eq!(200, result.await.unwrap().expect("success").as_u16());
+    assert_eq!(200, finish(result).await.expect("success").as_u16());
 }
 
 /// Scenario: Upload all request data and never poll again once content-length has
@@ -189,7 +189,7 @@ async fn complete_upload_stop_polling() {
         tick!(time, Duration::from_secs(2));
     });
 
-    assert_eq!(200, result.await.unwrap().expect("success").as_u16());
+    assert_eq!(200, finish(result).await.expect("success").as_u16());
 }
 
 // Scenario: The server stops asking for data, the client maxes out its send buffer,
@@ -216,7 +216,7 @@ async fn upload_stall_recovery_in_grace_period() {
         drop(body_sender);
     });
 
-    assert_eq!(200, result.await.unwrap().expect("success").as_u16());
+    assert_eq!(200, finish(result).await.expect("success").as_u16());
 }
 
 // Scenario: The customer isn't providing data on the stream fast enough to satisfy
@@ -246,7 +246,7 @@ async fn user_provides_data_too_slowly() {
         tick!(time, Duration::from_secs(1));
     });
 
-    assert_eq!(200, result.await.unwrap().expect("success").as_u16());
+    assert_eq!(200, finish(result).await.expect("success").as_u16());
 }
 
 use upload_test_tools::*;
@@ -254,6 +254,7 @@ mod upload_test_tools {
     use crate::stalled_stream_common::*;
     use aws_smithy_async::rt::sleep::AsyncSleep;
     use http_body_1x::Body;
+    use std::future::Future;
 
     pub fn successful_response() -> HttpResponse {
         HttpResponse::try_from(
@@ -291,8 +292,77 @@ mod upload_test_tools {
             .build()
     }
 
+    /// Polls the wrapped future only after the future itself has woken.
+    ///
+    /// An HTTP client such as hyper polls the request body from its own connection task, which
+    /// runs when the body, the socket, or a timer wakes it. Polling the response future does not
+    /// poll the body. The stall check polls the response future on every check, so a fake server
+    /// that polled the body whenever its response future was polled would re-poll a body that
+    /// returned `Poll::Pending` without the body having woken.
+    ///
+    /// The `request_body_polling` contracts in
+    /// `aws-smithy-http-client/tests/h1_connection_behavior_test.rs` and
+    /// `h2_connection_behavior_test.rs` pin this behavior for the hyper 1.x clients, both the
+    /// hyper-util legacy pool and the partitioned connection pool. If they change, change this
+    /// model too.
+    pub struct PollOnWake<F> {
+        future: Pin<Box<F>>,
+        wake: Arc<WakeFlag>,
+    }
+
+    #[derive(Default)]
+    pub struct WakeFlag {
+        woken: std::sync::atomic::AtomicBool,
+        waker: Mutex<Option<std::task::Waker>>,
+    }
+
+    impl std::task::Wake for WakeFlag {
+        fn wake(self: Arc<Self>) {
+            self.wake_by_ref();
+        }
+
+        fn wake_by_ref(self: &Arc<Self>) {
+            self.woken.store(true, std::sync::atomic::Ordering::SeqCst);
+            if let Some(waker) = self.waker.lock().unwrap().take() {
+                waker.wake();
+            }
+        }
+    }
+
+    impl<F: Future> PollOnWake<F> {
+        pub fn new(future: F) -> Self {
+            let wake = Arc::new(WakeFlag::default());
+            // The first poll starts the future.
+            wake.woken.store(true, std::sync::atomic::Ordering::SeqCst);
+            Self {
+                future: Box::pin(future),
+                wake,
+            }
+        }
+    }
+
+    impl<F: Future> Future for PollOnWake<F> {
+        type Output = F::Output;
+
+        fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+            *self.wake.waker.lock().unwrap() = Some(cx.waker().clone());
+            if !self
+                .wake
+                .woken
+                .swap(false, std::sync::atomic::Ordering::SeqCst)
+            {
+                return Poll::Pending;
+            }
+            let waker = std::task::Waker::from(self.wake.clone());
+            self.future.as_mut().poll(&mut Context::from_waker(&waker))
+        }
+    }
+
     /// Creates a fake HttpConnector implementation that calls the given async $body_fn
     /// to get the response body. This $body_fn is given a request body, time, and sleep.
+    ///
+    /// Like hyper, the fake server polls the request body only when the server future has
+    /// woken, not whenever the stall check polls the response future (see [`PollOnWake`]).
     macro_rules! fake_server {
         ($name:ident, $body_fn:expr) => {
             fake_server!($name, $body_fn, (), ())
@@ -306,7 +376,7 @@ mod upload_test_tools {
                     let sleep = self.1.clone();
                     let params = self.2.clone();
                     let span = tracing::span!(tracing::Level::INFO, "FAKE SERVER");
-                    HttpConnectorFuture::new(
+                    HttpConnectorFuture::new(PollOnWake::new(
                         async move {
                             let mut body = SdkBody::taken();
                             mem::swap(request.body_mut(), &mut body);
@@ -315,7 +385,7 @@ mod upload_test_tools {
                             Ok($body_fn(body, time, sleep, params).await)
                         }
                         .instrument(span),
-                    )
+                    ))
                 }
             }
             let (time, sleep) = tick_advance_time_and_sleep();
@@ -463,6 +533,19 @@ mod upload_test_tools {
             (usize, Option<Duration>),
             (content_len, respond_after)
         )
+    }
+
+    /// Real time a scenario may take before its test fails. The scenarios run on fake time and
+    /// finish in milliseconds, but a server that never responds would hang the test if the stall
+    /// check stopped detecting the stall.
+    const SCENARIO_TIMEOUT: Duration = Duration::from_secs(30);
+
+    /// Waits for the spawned operation, failing instead of hanging if it does not finish.
+    pub async fn finish<T>(operation: tokio::task::JoinHandle<T>) -> T {
+        tokio::time::timeout(SCENARIO_TIMEOUT, operation)
+            .await
+            .unwrap_or_else(|_| panic!("the operation did not finish within {SCENARIO_TIMEOUT:?}"))
+            .expect("no panics")
     }
 
     pub fn expect_timeout(result: Result<StatusCode, SdkError<Infallible, Response<SdkBody>>>) {

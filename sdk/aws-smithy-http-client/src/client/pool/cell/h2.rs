@@ -143,7 +143,7 @@ impl H2Sender {
 
     /// Creates a synthetic sender for state-machine tests.
     #[cfg(test)]
-    fn test(id: u64) -> Self {
+    pub(in crate::client::pool) fn test(id: u64) -> Self {
         Self::Test(id)
     }
 }
@@ -868,9 +868,10 @@ impl H2CellState {
             H2ActivationTurn::Through(cutoff) => Some(cutoff),
         };
         let waiter = waiters.oldest_h2_compatible_waiter()?;
-        if cutoff.is_some_and(|cutoff| waiter > cutoff) {
-            return None;
-        }
+        debug_assert!(
+            cutoff.is_none_or(|cutoff| waiter <= cutoff),
+            "peer HTTP/2 activation prepared past its priority cutoff"
+        );
         let gated = peer.activation_gate.reserve_turn(waiter);
         peer.crossing_waiter = Some(waiter);
         Some(PreparedPeerActivation {
@@ -1892,6 +1893,44 @@ mod tests {
             .expect("generation was not installed")
     }
 
+    /// An HTTP/2 activation wakes its waiter after the cell lock is released.
+    ///
+    /// The parked waiter's `wake` cancels another waiter, which re-enters the
+    /// cell lock if the wake runs while that lock is held.
+    #[test]
+    fn h2_activation_wakes_the_waiter_outside_the_cell_lock() {
+        let cell = cell();
+        let waiter = begin_waiter(&cell);
+        let H2FlightDecision::RunFlight(flight) = cell.converge_h2_flight(waiter) else {
+            panic!("fresh cell did not create an HTTP/2 flight");
+        };
+        let victim = OriginCell::register_waiter(&cell, ProtocolRequirement::H2Required);
+        let hook_cell = cell.clone();
+        let waker = crate::client::pool::test_waker::waker_with_wake_hook(move || {
+            OriginCell::cancel_waiter(&hook_cell, victim);
+        });
+        assert!(cell
+            .poll_waiter(waiter, &mut std::task::Context::from_waker(&waker))
+            .is_pending());
+
+        let (connection, _physical) = connection(1);
+        OriginCell::complete_h2_flight(&cell, flight, connection, H2Sender::test(1), None)
+            .expect("fresh flight did not install");
+        assert!(
+            !OriginCell::cancel_waiter(&cell, victim),
+            "the activated waiter was not woken"
+        );
+        let super::super::AcquisitionStep::Resolved(super::super::AcquisitionOutcome::H2(
+            activation,
+        )) = cell
+            .take_ready_event(waiter)
+            .expect("flight completion did not satisfy its waiter")
+        else {
+            panic!("flight completion produced a non-H2 result");
+        };
+        drop(activation);
+    }
+
     #[test]
     fn flight_converges_participants_and_cancellation() {
         let mut records = H2CellState::default();
@@ -1923,7 +1962,7 @@ mod tests {
         let mut state = cell.state.lock();
         let cancellation = state
             .acquisitions
-            .cancel_waiter(waiter, &cell.eligibility_group)
+            .cancel_waiter(waiter, &cell.eligibility_group, &mut None)
             .expect("launching waiter did not cancel");
         drop(cancellation);
         state.h2.assert_pending_waiters(&state.acquisitions);

@@ -18,8 +18,18 @@ static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_CLIENT_ID: ::aws_smithy_schema::Sc
     ::aws_smithy_schema::ShapeType::String,
     "ClientId",
     1,
-)
-.with_sensitive();
+);
+static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_NAME: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.cognitoidentityprovider.synthetic#CreateManagedLoginBrandingInput$ManagedLoginBrandingName",
+            "com.amazonaws.cognitoidentityprovider.synthetic",
+            "CreateManagedLoginBrandingInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "ManagedLoginBrandingName",
+        2,
+    );
 static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -29,7 +39,7 @@ static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES: ::aws
         ),
         ::aws_smithy_schema::ShapeType::Boolean,
         "UseCognitoProvidedValues",
-        2,
+        3,
     );
 static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +49,7 @@ static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::Document,
     "Settings",
-    3,
+    4,
 );
 static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -59,7 +69,7 @@ static CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Assets",
-    4,
+    5,
 )
 .with_list_member(&CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS_MEMBER);
 static CREATEMANAGEDLOGINBRANDINGINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -72,6 +82,7 @@ static CREATEMANAGEDLOGINBRANDINGINPUT_SCHEMA: ::aws_smithy_schema::Schema<'stat
     &[
         &CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USER_POOL_ID,
         &CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_CLIENT_ID,
+        &CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_NAME,
         &CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES,
         &CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS,
         &CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_ASSETS,
@@ -98,6 +109,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.client_id {
             ser.write_string(&CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_CLIENT_ID, val)?;
+        }
+        if let Some(ref val) = self.managed_login_branding_name {
+            ser.write_string(&CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_MANAGED_LOGIN_BRANDING_NAME, val)?;
         }
         if let Some(ref val) = self.use_cognito_provided_values {
             ser.write_boolean(&CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES, *val)?;
@@ -153,17 +167,24 @@ impl crate::operation::create_managed_login_branding::builders::CreateManagedLog
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.use_cognito_provided_values = Some(deser.read_boolean(member)?);
+                        self.managed_login_branding_name = Some(deser.read_string(member)?);
                     }
                 }
                 Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.settings_v2 = Some(deser.read_document_v2(member)?);
+                        self.use_cognito_provided_values = Some(deser.read_boolean(member)?);
                     }
                 }
                 Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.settings_v2 = Some(deser.read_document_v2(member)?);
+                    }
+                }
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -192,7 +213,6 @@ impl crate::operation::create_managed_login_branding::CreateManagedLoginBranding
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
         builder.user_pool_id = builder.user_pool_id.or(Some(String::new()));
-        builder.client_id = builder.client_id.or(Some(String::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
     }
 }

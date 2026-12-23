@@ -2,13 +2,13 @@
 
 /// <p>The details of a set of terms documents. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct TermsType {
     /// <p>The ID of the terms documents.</p>
     pub terms_id: ::std::string::String,
     /// <p>The ID of the user pool that contains the terms documents.</p>
     pub user_pool_id: ::std::string::String,
-    /// <p>The ID of the app client that the terms documents are assigned to.</p>
+    /// <p>The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an empty string.</p>
     pub client_id: ::std::string::String,
     /// <p>The type and friendly name of the terms documents.</p>
     pub terms_name: ::std::string::String,
@@ -35,7 +35,7 @@ impl TermsType {
         use std::ops::Deref;
         self.user_pool_id.deref()
     }
-    /// <p>The ID of the app client that the terms documents are assigned to.</p>
+    /// <p>The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an empty string.</p>
     pub fn client_id(&self) -> &str {
         use std::ops::Deref;
         self.client_id.deref()
@@ -67,21 +67,6 @@ impl TermsType {
         &self.last_modified_date
     }
 }
-impl ::std::fmt::Debug for TermsType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        let mut formatter = f.debug_struct("TermsType");
-        formatter.field("terms_id", &self.terms_id);
-        formatter.field("user_pool_id", &self.user_pool_id);
-        formatter.field("client_id", &"*** Sensitive Data Redacted ***");
-        formatter.field("terms_name", &self.terms_name);
-        formatter.field("terms_source", &self.terms_source);
-        formatter.field("enforcement", &self.enforcement);
-        formatter.field("links", &self.links);
-        formatter.field("creation_date", &self.creation_date);
-        formatter.field("last_modified_date", &self.last_modified_date);
-        formatter.finish()
-    }
-}
 impl TermsType {
     /// Creates a new builder-style object to manufacture [`TermsType`](crate::types::TermsType).
     pub fn builder() -> crate::types::builders::TermsTypeBuilder {
@@ -90,7 +75,7 @@ impl TermsType {
 }
 
 /// A builder for [`TermsType`](crate::types::TermsType).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 #[non_exhaustive]
 pub struct TermsTypeBuilder {
     pub(crate) terms_id: ::std::option::Option<::std::string::String>,
@@ -134,18 +119,17 @@ impl TermsTypeBuilder {
     pub fn get_user_pool_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.user_pool_id
     }
-    /// <p>The ID of the app client that the terms documents are assigned to.</p>
-    /// This field is required.
+    /// <p>The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an empty string.</p>
     pub fn client_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The ID of the app client that the terms documents are assigned to.</p>
+    /// <p>The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an empty string.</p>
     pub fn set_client_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_id = input;
         self
     }
-    /// <p>The ID of the app client that the terms documents are assigned to.</p>
+    /// <p>The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an empty string.</p>
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_id
     }
@@ -251,7 +235,6 @@ impl TermsTypeBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`terms_id`](crate::types::builders::TermsTypeBuilder::terms_id)
     /// - [`user_pool_id`](crate::types::builders::TermsTypeBuilder::user_pool_id)
-    /// - [`client_id`](crate::types::builders::TermsTypeBuilder::client_id)
     /// - [`terms_name`](crate::types::builders::TermsTypeBuilder::terms_name)
     /// - [`terms_source`](crate::types::builders::TermsTypeBuilder::terms_source)
     /// - [`enforcement`](crate::types::builders::TermsTypeBuilder::enforcement)
@@ -272,12 +255,7 @@ impl TermsTypeBuilder {
                     "user_pool_id was not specified but it is required when building TermsType",
                 )
             })?,
-            client_id: self.client_id.ok_or_else(|| {
-                ::aws_smithy_types::error::operation::BuildError::missing_field(
-                    "client_id",
-                    "client_id was not specified but it is required when building TermsType",
-                )
-            })?,
+            client_id: self.client_id.unwrap_or_default(),
             terms_name: self.terms_name.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "terms_name",
@@ -315,20 +293,5 @@ impl TermsTypeBuilder {
                 )
             })?,
         })
-    }
-}
-impl ::std::fmt::Debug for TermsTypeBuilder {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        let mut formatter = f.debug_struct("TermsTypeBuilder");
-        formatter.field("terms_id", &self.terms_id);
-        formatter.field("user_pool_id", &self.user_pool_id);
-        formatter.field("client_id", &"*** Sensitive Data Redacted ***");
-        formatter.field("terms_name", &self.terms_name);
-        formatter.field("terms_source", &self.terms_source);
-        formatter.field("enforcement", &self.enforcement);
-        formatter.field("links", &self.links);
-        formatter.field("creation_date", &self.creation_date);
-        formatter.field("last_modified_date", &self.last_modified_date);
-        formatter.finish()
     }
 }

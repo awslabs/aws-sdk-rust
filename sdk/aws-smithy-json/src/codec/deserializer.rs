@@ -680,7 +680,8 @@ impl<'a> ShapeDeserializer for JsonDeserializer<'a> {
                             "epoch-seconds value out of range",
                         ));
                     }
-                    Ok(DateTime::from_secs_f64(f))
+                    Ok(crate::deserialize::token::parse_epoch_seconds(num_str)
+                        .unwrap_or_else(|| DateTime::from_secs_f64(f)))
                 } else if num_str.starts_with('-') {
                     let n: i64 = num_str.parse().map_err(|e: std::num::ParseIntError| {
                         SerdeError::invalid_input(e.to_string())
@@ -2554,7 +2555,7 @@ mod tests {
         let mut deser =
             JsonDeserializer::new(b"1.615218678973E9", Arc::new(JsonCodecSettings::default()));
         let ts = deser.read_timestamp(timestamp_schema()).unwrap();
-        assert_eq!(ts, DateTime::from_secs_f64(1.615218678973E9));
+        assert_eq!(ts, DateTime::from_millis(1_615_218_678_973));
     }
 
     #[test]
@@ -2562,7 +2563,39 @@ mod tests {
         let mut deser =
             JsonDeserializer::new(b"1700000000.5", Arc::new(JsonCodecSettings::default()));
         let ts = deser.read_timestamp(timestamp_schema()).unwrap();
-        assert_eq!(ts, DateTime::from_secs_f64(1700000000.5));
+        assert_eq!(ts, DateTime::from_millis(1_700_000_000_500));
+    }
+
+    #[test]
+    fn test_read_timestamp_fraction_is_exact() {
+        for (input, expected) in [
+            (
+                &b"1398796238.123"[..],
+                DateTime::from_millis(1_398_796_238_123),
+            ),
+            (b"1398796238.007", DateTime::from_millis(1_398_796_238_007)),
+            (
+                b"-1398796238.123",
+                DateTime::from_millis(-1_398_796_238_123),
+            ),
+            (
+                b"1.398796238123E9",
+                DateTime::from_millis(1_398_796_238_123),
+            ),
+            (
+                b"1700000000.123456789",
+                DateTime::from_secs_and_nanos(1_700_000_000, 123_456_789),
+            ),
+            // Digits past nanoseconds are truncated.
+            (
+                b"1700000000.1234567891",
+                DateTime::from_secs_and_nanos(1_700_000_000, 123_456_789),
+            ),
+        ] {
+            let mut deser = JsonDeserializer::new(input, Arc::new(JsonCodecSettings::default()));
+            let ts = deser.read_timestamp(timestamp_schema()).unwrap();
+            assert_eq!(ts, expected, "{}", String::from_utf8_lossy(input));
+        }
     }
 
     #[test]
@@ -4164,7 +4197,7 @@ mod union_deserialization_tests {
             );
             assert_eq!(
                 read(true, &DEFAULT, b"1515531081.1234").unwrap(),
-                DateTime::from_secs_f64(1515531081.1234)
+                DateTime::from_secs_and_nanos(T, 123_400_000)
             );
             assert_rejected(
                 &DEFAULT,

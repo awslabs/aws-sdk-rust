@@ -6,9 +6,9 @@
 pub struct ClientMetadataUrlType {
     /// <p>The client metadata document URL.</p>
     pub url: ::std::string::String,
-    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL.</p>
+    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub cached_date: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// <p>The date and time when the cached client metadata document expires.</p>
+    /// <p>The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub expiration_date: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl ClientMetadataUrlType {
@@ -17,11 +17,11 @@ impl ClientMetadataUrlType {
         use std::ops::Deref;
         self.url.deref()
     }
-    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL.</p>
+    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn cached_date(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.cached_date.as_ref()
     }
-    /// <p>The date and time when the cached client metadata document expires.</p>
+    /// <p>The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn expiration_date(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.expiration_date.as_ref()
     }
@@ -57,31 +57,31 @@ impl ClientMetadataUrlTypeBuilder {
     pub fn get_url(&self) -> &::std::option::Option<::std::string::String> {
         &self.url
     }
-    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL.</p>
+    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn cached_date(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.cached_date = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL.</p>
+    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn set_cached_date(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.cached_date = input;
         self
     }
-    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL.</p>
+    /// <p>The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn get_cached_date(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.cached_date
     }
-    /// <p>The date and time when the cached client metadata document expires.</p>
+    /// <p>The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn expiration_date(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.expiration_date = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The date and time when the cached client metadata document expires.</p>
+    /// <p>The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn set_expiration_date(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.expiration_date = input;
         self
     }
-    /// <p>The date and time when the cached client metadata document expires.</p>
+    /// <p>The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub fn get_expiration_date(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.expiration_date
     }

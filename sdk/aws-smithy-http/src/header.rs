@@ -534,7 +534,7 @@ mod test {
 
     #[test]
     fn test_quote_header_value() {
-        assert_eq!("", &quote_header_value(""));
+        assert_eq!("\"\"", &quote_header_value(""));
         assert_eq!("foo", &quote_header_value("foo"));
         assert_eq!("\"  foo\"", &quote_header_value("  foo"));
         assert_eq!("foo bar", &quote_header_value("foo bar"));

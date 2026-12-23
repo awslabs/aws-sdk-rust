@@ -30,8 +30,7 @@ static RESOURCEDATASYNCNOTFOUNDEXCEPTION_MEMBER_MESSAGE: ::aws_smithy_schema::Sc
     2,
 );
 static RESOURCEDATASYNCNOTFOUNDEXCEPTION_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
-    let mut map = ::aws_smithy_schema::TraitMap::new();
-    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+    let traits: [::std::boxed::Box<dyn ::aws_smithy_schema::Trait>; 1] = [Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("aws.protocols#awsQueryError", "aws.protocols", "awsQueryError"),
         ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([
             (
@@ -43,8 +42,8 @@ static RESOURCEDATASYNCNOTFOUNDEXCEPTION_TRAITS: std::sync::LazyLock<::aws_smith
                 ::aws_smithy_types::Document::Number(::aws_smithy_types::Number::PosInt(404u64)),
             ),
         ])),
-    )));
-    map
+    ))];
+    ::aws_smithy_schema::TraitMap::from_iter(traits)
 });
 static RESOURCEDATASYNCNOTFOUNDEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

@@ -241,7 +241,11 @@ mod admin_update_user_attributes;
 
 mod admin_user_global_sign_out;
 
+mod associate_managed_login_branding;
+
 mod associate_software_token;
+
+mod associate_terms;
 
 mod cancel_point_in_time_recovery;
 
@@ -358,6 +362,10 @@ mod describe_user_pool_client;
 
 mod describe_user_pool_domain;
 
+mod disassociate_managed_login_branding;
+
+mod disassociate_terms;
+
 mod forget_device;
 
 mod forgot_password;
@@ -412,6 +420,10 @@ mod list_groups;
 
 mod list_identity_providers;
 
+mod list_managed_login_branding_associations;
+
+mod list_managed_login_brandings;
+
 mod list_point_in_time_recoveries;
 
 mod list_resource_servers;
@@ -419,6 +431,8 @@ mod list_resource_servers;
 mod list_tags_for_resource;
 
 mod list_terms;
+
+mod list_terms_associations;
 
 mod list_user_import_jobs;
 

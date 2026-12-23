@@ -117,10 +117,19 @@ impl fmt::Display for SignatureVersion {
 /// This is returned by signing functions, and the signed output will be
 /// different based on what is being signed (for example, an event stream
 /// message, or an HTTP request).
-#[derive(Debug)]
 pub struct SigningOutput<T> {
     output: T,
     signature: String,
+}
+
+/// Formats the output with the signature redacted.
+impl<T: fmt::Debug> fmt::Debug for SigningOutput<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("SigningOutput")
+            .field("output", &self.output)
+            .field("signature", &"** REDACTED **")
+            .finish()
+    }
 }
 
 impl<T> SigningOutput<T> {

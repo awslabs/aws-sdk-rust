@@ -7,7 +7,7 @@
 
 use ::std::ops::{Deref, DerefMut};
 
-pub(crate) use ::std::sync::atomic::{AtomicBool, Ordering};
+pub(crate) use ::std::sync::atomic::{fence, AtomicBool, Ordering};
 pub(crate) use ::std::sync::Arc;
 
 /// Non-owning reference used by coordination registries.
@@ -24,6 +24,19 @@ impl<T> Weak<T> {
     pub(crate) fn upgrade(&self) -> Option<Arc<T>> {
         self.0.upgrade()
     }
+
+    /// Returns whether this reference was created from `value`'s allocation.
+    pub(crate) fn refers_to(&self, value: &Arc<T>) -> bool {
+        ::std::ptr::eq(self.0.as_ptr(), Arc::as_ptr(value))
+    }
+}
+
+/// Returns the number of non-owning references to `value`'s allocation.
+///
+/// Another thread may change the count after it is read. Callers must already
+/// exclude every path that could create a new reference.
+pub(crate) fn weak_count<T>(value: &Arc<T>) -> usize {
+    Arc::weak_count(value)
 }
 
 impl<T> Clone for Weak<T> {

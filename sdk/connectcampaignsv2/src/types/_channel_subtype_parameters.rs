@@ -8,6 +8,8 @@ pub enum ChannelSubtypeParameters {
     Email(crate::types::EmailChannelSubtypeParameters),
     /// Parameters for the SMS Channel Subtype
     Sms(crate::types::SmsChannelSubtypeParameters),
+    /// Parameters for the Task Channel Subtype
+    Task(crate::types::TaskChannelSubtypeParameters),
     /// Parameters for the Telephony Channel Subtype
     Telephony(crate::types::TelephonyChannelSubtypeParameters),
     /// Parameters for the WhatsApp Channel Subtype
@@ -48,6 +50,19 @@ impl ChannelSubtypeParameters {
     /// Returns true if this is a [`Sms`](crate::types::ChannelSubtypeParameters::Sms).
     pub fn is_sms(&self) -> bool {
         self.as_sms().is_ok()
+    }
+    /// Tries to convert the enum instance into [`Task`](crate::types::ChannelSubtypeParameters::Task), extracting the inner [`TaskChannelSubtypeParameters`](crate::types::TaskChannelSubtypeParameters).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_task(&self) -> ::std::result::Result<&crate::types::TaskChannelSubtypeParameters, &Self> {
+        if let ChannelSubtypeParameters::Task(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`Task`](crate::types::ChannelSubtypeParameters::Task).
+    pub fn is_task(&self) -> bool {
+        self.as_task().is_ok()
     }
     /// Tries to convert the enum instance into [`Telephony`](crate::types::ChannelSubtypeParameters::Telephony), extracting the inner [`TelephonyChannelSubtypeParameters`](crate::types::TelephonyChannelSubtypeParameters).
     /// Returns `Err(&Self)` if it can't be converted.

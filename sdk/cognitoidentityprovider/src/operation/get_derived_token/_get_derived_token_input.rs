@@ -8,7 +8,7 @@ pub struct GetDerivedTokenInput {
     pub client_id: ::std::option::Option<::std::string::String>,
     /// <p>The client secret of the requested app client, if the client has a secret.</p>
     pub client_secret: ::std::option::Option<::std::string::String>,
-    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.</p>
+    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.</p>
     pub subject_token: ::std::option::Option<::std::string::String>,
     /// <p>The type of the <code>SubjectToken</code> that you want to exchange. Valid values:</p>
     /// <ul>
@@ -22,7 +22,7 @@ pub struct GetDerivedTokenInput {
     pub subject_token_type: ::std::option::Option<crate::types::TokenTypeIdentifierType>,
     /// <p>The name of the third-party identity provider that issued the <code>SubjectToken</code>, if the subject token isn't a Amazon Cognito token. Provide this value when your <code>SubjectToken</code> came from a SAML or OIDC provider that you registered with your user pool, so that Amazon Cognito can validate it against that provider's configuration. Omit this parameter for a Amazon Cognito ID or access token.</p>
     pub subject_token_provider_name: ::std::option::Option<::std::string::String>,
-    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.</p>
+    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as <code>SubjectToken</code>.</p>
     pub actor_token: ::std::option::Option<::std::string::String>,
     /// <p>The type of the <code>ActorToken</code> that you provide. Required when you provide an <code>ActorToken</code>. Valid values:</p>
     /// <ul>
@@ -61,7 +61,7 @@ impl GetDerivedTokenInput {
     pub fn client_secret(&self) -> ::std::option::Option<&str> {
         self.client_secret.as_deref()
     }
-    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.</p>
+    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.</p>
     pub fn subject_token(&self) -> ::std::option::Option<&str> {
         self.subject_token.as_deref()
     }
@@ -81,7 +81,7 @@ impl GetDerivedTokenInput {
     pub fn subject_token_provider_name(&self) -> ::std::option::Option<&str> {
         self.subject_token_provider_name.as_deref()
     }
-    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.</p>
+    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as <code>SubjectToken</code>.</p>
     pub fn actor_token(&self) -> ::std::option::Option<&str> {
         self.actor_token.as_deref()
     }
@@ -203,18 +203,18 @@ impl GetDerivedTokenInputBuilder {
     pub fn get_client_secret(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_secret
     }
-    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.</p>
+    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.</p>
     /// This field is required.
     pub fn subject_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.subject_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.</p>
+    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.</p>
     pub fn set_subject_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.subject_token = input;
         self
     }
-    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.</p>
+    /// <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.</p>
     pub fn get_subject_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.subject_token
     }
@@ -271,17 +271,17 @@ impl GetDerivedTokenInputBuilder {
     pub fn get_subject_token_provider_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.subject_token_provider_name
     }
-    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.</p>
+    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as <code>SubjectToken</code>.</p>
     pub fn actor_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.actor_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.</p>
+    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as <code>SubjectToken</code>.</p>
     pub fn set_actor_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.actor_token = input;
         self
     }
-    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.</p>
+    /// <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as <code>SubjectToken</code>.</p>
     pub fn get_actor_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.actor_token
     }

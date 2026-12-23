@@ -8,7 +8,7 @@
 
 use ::std::ops::{Deref, DerefMut};
 
-pub(crate) use loom::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+pub(crate) use loom::sync::atomic::{fence, AtomicBool, AtomicUsize, Ordering};
 pub(crate) use loom::sync::Arc;
 
 loom::thread_local! {
@@ -58,6 +58,19 @@ impl<T> Weak<T> {
     pub(crate) fn upgrade(&self) -> Option<Arc<T>> {
         Some(self.0.clone())
     }
+
+    /// Returns whether this reference was created from `value`'s allocation.
+    pub(crate) fn refers_to(&self, value: &Arc<T>) -> bool {
+        Arc::ptr_eq(&self.0, value)
+    }
+}
+
+/// Returns `usize::MAX`, so a Loom model never treats a value as unreferenced.
+///
+/// Loom has no `Weak`, and the modeled one is owning, so the count of
+/// non-owning references cannot be observed.
+pub(crate) fn weak_count<T>(_value: &Arc<T>) -> usize {
+    usize::MAX
 }
 
 impl<T> Clone for Weak<T> {

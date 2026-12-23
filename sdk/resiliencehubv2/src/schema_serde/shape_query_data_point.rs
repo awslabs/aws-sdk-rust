@@ -19,6 +19,16 @@ static QUERYDATAPOINT_MEMBER_QUERY_COUNT: ::aws_smithy_schema::Schema<'static> =
     "queryCount",
     1,
 );
+static QUERYDATAPOINT_MEMBER_ATTRIBUTED_RESOURCE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.resiliencehubv2#QueryDataPoint$attributedResourceCount",
+        "com.amazonaws.resiliencehubv2",
+        "QueryDataPoint",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "attributedResourceCount",
+    2,
+);
 static QUERYDATAPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.resiliencehubv2#QueryDataPoint",
@@ -26,7 +36,11 @@ static QUERYDATAPOINT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         "QueryDataPoint",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&QUERYDATAPOINT_MEMBER_TIMESTAMP, &QUERYDATAPOINT_MEMBER_QUERY_COUNT],
+    &[
+        &QUERYDATAPOINT_MEMBER_TIMESTAMP,
+        &QUERYDATAPOINT_MEMBER_QUERY_COUNT,
+        &QUERYDATAPOINT_MEMBER_ATTRIBUTED_RESOURCE_COUNT,
+    ],
 );
 impl crate::types::QueryDataPoint {
     /// The schema for this shape.
@@ -50,6 +64,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::QueryDataP
             let val = &self.query_count;
             ser.write_long(&QUERYDATAPOINT_MEMBER_QUERY_COUNT, *val)?;
         }
+        if let Some(ref val) = self.attributed_resource_count {
+            ser.write_integer(&QUERYDATAPOINT_MEMBER_ATTRIBUTED_RESOURCE_COUNT, *val)?;
+        }
         Ok(())
     }
 }
@@ -72,6 +89,13 @@ impl crate::types::builders::QueryDataPointBuilder {
                 }
                 Some(1) => {
                     self.query_count = Some(deser.read_long(member)?);
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attributed_resource_count = Some(deser.read_integer(member)?);
+                    }
                 }
                 _ => {}
             }

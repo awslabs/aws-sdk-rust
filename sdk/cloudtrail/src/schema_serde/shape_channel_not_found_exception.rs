@@ -10,8 +10,7 @@ static CHANNELNOTFOUNDEXCEPTION_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'sta
     0,
 );
 static CHANNELNOTFOUNDEXCEPTION_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
-    let mut map = ::aws_smithy_schema::TraitMap::new();
-    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+    let traits: [::std::boxed::Box<dyn ::aws_smithy_schema::Trait>; 1] = [Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("aws.protocols#awsQueryError", "aws.protocols", "awsQueryError"),
         ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([
             ("code".to_string(), ::aws_smithy_types::Document::String("ChannelNotFound".to_string())),
@@ -20,8 +19,8 @@ static CHANNELNOTFOUNDEXCEPTION_TRAITS: std::sync::LazyLock<::aws_smithy_schema:
                 ::aws_smithy_types::Document::Number(::aws_smithy_types::Number::PosInt(404u64)),
             ),
         ])),
-    )));
-    map
+    ))];
+    ::aws_smithy_schema::TraitMap::from_iter(traits)
 });
 static CHANNELNOTFOUNDEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(

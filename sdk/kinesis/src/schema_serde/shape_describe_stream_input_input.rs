@@ -30,15 +30,14 @@ static DESCRIBESTREAMINPUT_MEMBER_EXCLUSIVE_START_SHARD_ID: ::aws_smithy_schema:
     2,
 );
 static DESCRIBESTREAMINPUT_MEMBER_STREAM_ARN_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
-    let mut map = ::aws_smithy_schema::TraitMap::new();
-    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+    let traits: [::std::boxed::Box<dyn ::aws_smithy_schema::Trait>; 1] = [Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
         ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
             "name".to_string(),
             ::aws_smithy_types::Document::String("StreamARN".to_string()),
         )])),
-    )));
-    map
+    ))];
+    ::aws_smithy_schema::TraitMap::from_iter(traits)
 });
 static DESCRIBESTREAMINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -52,15 +51,14 @@ static DESCRIBESTREAMINPUT_MEMBER_STREAM_ARN: ::aws_smithy_schema::Schema<'stati
 )
 .with_traits(&DESCRIBESTREAMINPUT_MEMBER_STREAM_ARN_TRAITS);
 static DESCRIBESTREAMINPUT_MEMBER_STREAM_ID_TRAITS: std::sync::LazyLock<::aws_smithy_schema::TraitMap> = std::sync::LazyLock::new(|| {
-    let mut map = ::aws_smithy_schema::TraitMap::new();
-    map.insert(Box::new(::aws_smithy_schema::DocumentTrait::new(
+    let traits: [::std::boxed::Box<dyn ::aws_smithy_schema::Trait>; 1] = [Box::new(::aws_smithy_schema::DocumentTrait::new(
         ::aws_smithy_schema::ShapeId::from_parts("smithy.rules#contextParam", "smithy.rules", "contextParam"),
         ::aws_smithy_types::Document::Object(::std::collections::HashMap::from([(
             "name".to_string(),
             ::aws_smithy_types::Document::String("StreamId".to_string()),
         )])),
-    )));
-    map
+    ))];
+    ::aws_smithy_schema::TraitMap::from_iter(traits)
 });
 static DESCRIBESTREAMINPUT_MEMBER_STREAM_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(

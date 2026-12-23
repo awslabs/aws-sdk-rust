@@ -33,6 +33,9 @@ impl<T, E> EventReceiver<T, E> {
     /// returns an `Ok(None)`. If there is a transport layer error, it will return
     /// `Err(SdkError::DispatchFailure)`. Service-modeled errors will be a part of the returned
     /// messages.
+    ///
+    /// After any error other than `Err(SdkError::DispatchFailure)`, the stream has ended and
+    /// later calls return `Ok(None)`.
     pub async fn recv(&mut self) -> Result<Option<T>, SdkError<E, RawMessage>> {
         self.inner.recv().await
     }
