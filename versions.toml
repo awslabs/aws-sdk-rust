@@ -2939,6 +2939,10 @@ source_hash = 'ab9e5266bc55ab53694d21cffd495026dbe18b3147255acbeb22d7a52a70e306'
 category = 'AwsRuntime'
 version = '0.0.0'
 source_hash = '8868389e4af0581eae5ad2381638b2ab1896120cc97ee32b2dc56b91ccbba745'
+
+[release]
+tag = 'release-2026-12-23'
+
 [release.crates]
 aws-sdk-abusesignal = '1.5.0'
 aws-sdk-accessanalyzer = '1.136.0'
