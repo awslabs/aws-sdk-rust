@@ -44,6 +44,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::AgentConfig>(),
                 )
 .insert(
+                    crate::types::AgentContactHandlingConfig::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AgentContactHandlingConfig::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AgentContactHandlingConfig::deserialize(d)?))
+                        },).with_serializable::<crate::types::AgentContactHandlingConfig>(),
+                )
+.insert(
                     crate::types::AgentContactReference::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AgentContactReference::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AgentContactReference::deserialize(d)?))

@@ -12,6 +12,7 @@
 /// ```text
 /// # let mxfprofile = unimplemented!();
 /// match mxfprofile {
+///     MxfProfile::As10 => { /* ... */ },
 ///     MxfProfile::D10 => { /* ... */ },
 ///     MxfProfile::Op1A => { /* ... */ },
 ///     MxfProfile::Xavc => { /* ... */ },
@@ -46,6 +47,8 @@
 )]
 pub enum MxfProfile {
     #[allow(missing_docs)] // documentation missing in model
+    As10,
+    #[allow(missing_docs)] // documentation missing in model
     D10,
     #[allow(missing_docs)] // documentation missing in model
     Op1A,
@@ -62,6 +65,7 @@ pub enum MxfProfile {
 impl ::std::convert::From<&str> for MxfProfile {
     fn from(s: &str) -> Self {
         match s {
+            "AS10" => MxfProfile::As10,
             "D_10" => MxfProfile::D10,
             "OP1A" => MxfProfile::Op1A,
             "XAVC" => MxfProfile::Xavc,
@@ -82,6 +86,7 @@ impl MxfProfile {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            MxfProfile::As10 => "AS10",
             MxfProfile::D10 => "D_10",
             MxfProfile::Op1A => "OP1A",
             MxfProfile::Xavc => "XAVC",
@@ -92,7 +97,7 @@ impl MxfProfile {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["D_10", "OP1A", "XAVC", "XDCAM", "XDCAM_RDD9"]
+        &["AS10", "D_10", "OP1A", "XAVC", "XDCAM", "XDCAM_RDD9"]
     }
 }
 impl ::std::convert::AsRef<str> for MxfProfile {
@@ -115,6 +120,7 @@ impl MxfProfile {
 impl ::std::fmt::Display for MxfProfile {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            MxfProfile::As10 => write!(f, "AS10"),
             MxfProfile::D10 => write!(f, "D_10"),
             MxfProfile::Op1A => write!(f, "OP1A"),
             MxfProfile::Xavc => write!(f, "XAVC"),

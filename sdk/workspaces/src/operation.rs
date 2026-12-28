@@ -316,6 +316,9 @@ pub mod modify_workspace_access_properties;
 /// Types for the `ModifyWorkspaceCreationProperties` operation.
 pub mod modify_workspace_creation_properties;
 
+/// Types for the `ModifyWorkspaceIamProperties` operation.
+pub mod modify_workspace_iam_properties;
+
 /// Types for the `ModifyWorkspaceProperties` operation.
 pub mod modify_workspace_properties;
 

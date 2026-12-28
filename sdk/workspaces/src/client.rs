@@ -373,6 +373,8 @@ mod modify_workspace_access_properties;
 
 mod modify_workspace_creation_properties;
 
+mod modify_workspace_iam_properties;
+
 mod modify_workspace_properties;
 
 mod modify_workspace_state;

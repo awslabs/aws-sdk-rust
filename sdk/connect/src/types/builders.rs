@@ -353,6 +353,8 @@ pub use crate::types::_queue_info_input::QueueInfoInputBuilder;
 
 pub use crate::types::_nullable_additional_recipients::NullableAdditionalRecipientsBuilder;
 
+pub use crate::types::_agent_contact_handling_config::AgentContactHandlingConfigBuilder;
+
 pub use crate::types::_routing_criteria_input::RoutingCriteriaInputBuilder;
 
 pub use crate::types::_update_outbound_email_content::UpdateOutboundEmailContentBuilder;

@@ -3977,6 +3977,49 @@ impl From<crate::operation::modify_workspace_creation_properties::ModifyWorkspac
         }
     }
 }
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError> for Error {
+    fn from(err: crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError) -> Self {
+        match err {
+            crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError::InvalidParameterValuesException(inner) => {
+                Error::InvalidParameterValuesException(inner)
+            }
+            crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError::OperationNotSupportedException(inner) => {
+                Error::OperationNotSupportedException(inner)
+            }
+            crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError::ResourceLimitExceededException(inner) => {
+                Error::ResourceLimitExceededException(inner)
+            }
+            crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::modify_workspace_iam_properties::ModifyWorkspaceIamPropertiesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::modify_workspace_properties::ModifyWorkspacePropertiesError, R>>
     for Error
 where

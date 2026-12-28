@@ -647,6 +647,8 @@ pub use crate::types::_pass_through_settings::PassThroughSettings;
 
 pub use crate::types::_wav_settings::WavSettings;
 
+pub use crate::types::_ac4_settings::Ac4Settings;
+
 pub use crate::types::_dash_role_audio::DashRoleAudio;
 
 pub use crate::types::_scte35_splice_insert_no_regional_blackout_behavior::Scte35SpliceInsertNoRegionalBlackoutBehavior;
@@ -824,6 +826,18 @@ pub use crate::types::_eac3_surround_mode::Eac3SurroundMode;
 pub use crate::types::_mp2_coding_mode::Mp2CodingMode;
 
 pub use crate::types::_wav_coding_mode::WavCodingMode;
+
+pub use crate::types::_ac4_drc_profile::Ac4DrcProfile;
+
+pub use crate::types::_ac4_height_downmix_gain::Ac4HeightDownmixGain;
+
+pub use crate::types::_ac4_height_downmix_target::Ac4HeightDownmixTarget;
+
+pub use crate::types::_ac4_center_mix_level::Ac4CenterMixLevel;
+
+pub use crate::types::_ac4_surround_mix_level::Ac4SurroundMixLevel;
+
+pub use crate::types::_ac4_stereo_downmix::Ac4StereoDownmix;
 
 pub use crate::types::_audio_channel_mapping::AudioChannelMapping;
 
@@ -1149,6 +1163,8 @@ pub use crate::types::_nielsen_watermarks_cbet_stepaside::NielsenWatermarksCbetS
 
 pub use crate::types::_nielsen_watermark_timezones::NielsenWatermarkTimezones;
 
+pub use crate::types::_ac4_presentation::Ac4Presentation;
+
 pub use crate::types::_archive_s3_settings::ArchiveS3Settings;
 
 pub use crate::types::_frame_capture_s3_settings::FrameCaptureS3Settings;
@@ -1267,6 +1283,8 @@ pub use crate::types::_pipeline_id::PipelineId;
 
 pub use crate::types::_scte35_descriptor_settings::Scte35DescriptorSettings;
 
+pub use crate::types::_ac4_bed::Ac4Bed;
+
 pub use crate::types::_input_channel_level::InputChannelLevel;
 
 pub use crate::types::_s3_canned_acl::S3CannedAcl;
@@ -1342,6 +1360,10 @@ pub use crate::types::_caption_rectangle::CaptionRectangle;
 pub use crate::types::_caption_synchronization_mode::CaptionSynchronizationMode;
 
 pub use crate::types::_scte35_segmentation_descriptor::Scte35SegmentationDescriptor;
+
+pub use crate::types::_ac4_bitstream_mode::Ac4BitstreamMode;
+
+pub use crate::types::_ac4_coding_mode::Ac4CodingMode;
 
 pub use crate::types::_ab_watermarking_frequency_mode::AbWatermarkingFrequencyMode;
 
@@ -1496,6 +1518,28 @@ mod _ac3_lfe_filter;
 mod _ac3_metadata_control;
 
 mod _ac3_settings;
+
+mod _ac4_bed;
+
+mod _ac4_bitstream_mode;
+
+mod _ac4_center_mix_level;
+
+mod _ac4_coding_mode;
+
+mod _ac4_drc_profile;
+
+mod _ac4_height_downmix_gain;
+
+mod _ac4_height_downmix_target;
+
+mod _ac4_presentation;
+
+mod _ac4_settings;
+
+mod _ac4_stereo_downmix;
+
+mod _ac4_surround_mix_level;
 
 mod _accept_header;
 

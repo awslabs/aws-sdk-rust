@@ -32,7 +32,7 @@ pub struct Input {
     pub filter_enable: ::std::option::Option<crate::types::InputFilterEnable>,
     /// Specify the strength of the input filter. To apply an automatic amount of filtering based the compression artifacts measured in your input: We recommend that you leave Filter strength blank and set Filter enable to Auto. To manually apply filtering: Enter a value from 1 to 5, where 1 is the least amount of filtering and 5 is the most. The value that you enter applies to the strength of the Deblock or Denoise filters, or to the strength of the Advanced input filter.
     pub filter_strength: ::std::option::Option<i32>,
-    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default.
+    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default. When your input has an odd-numbered width or height and 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave a line of incorrect color along that edge in your output. To avoid this, keep the overlay fully inside the picture, or use an output overlay instead.
     pub image_inserter: ::std::option::Option<crate::types::ImageInserter>,
     /// Contains sets of start and end times that together specify a portion of the input to be used in the outputs. If you provide only a start time, the clip will be the entire input from that point to the end. If you provide only an end time, it will be the entire input up to that point. When you specify more than one input clip, the transcoding service creates the job outputs by stringing the clips together in the order you specify them.
     pub input_clippings: ::std::option::Option<::std::vec::Vec<crate::types::InputClipping>>,
@@ -122,7 +122,7 @@ impl Input {
     pub fn filter_strength(&self) -> ::std::option::Option<i32> {
         self.filter_strength
     }
-    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default.
+    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default. When your input has an odd-numbered width or height and 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave a line of incorrect color along that edge in your output. To avoid this, keep the overlay fully inside the picture, or use an output overlay instead.
     pub fn image_inserter(&self) -> ::std::option::Option<&crate::types::ImageInserter> {
         self.image_inserter.as_ref()
     }
@@ -464,17 +464,17 @@ impl InputBuilder {
     pub fn get_filter_strength(&self) -> &::std::option::Option<i32> {
         &self.filter_strength
     }
-    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default.
+    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default. When your input has an odd-numbered width or height and 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave a line of incorrect color along that edge in your output. To avoid this, keep the overlay fully inside the picture, or use an output overlay instead.
     pub fn image_inserter(mut self, input: crate::types::ImageInserter) -> Self {
         self.image_inserter = ::std::option::Option::Some(input);
         self
     }
-    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default.
+    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default. When your input has an odd-numbered width or height and 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave a line of incorrect color along that edge in your output. To avoid this, keep the overlay fully inside the picture, or use an output overlay instead.
     pub fn set_image_inserter(mut self, input: ::std::option::Option<crate::types::ImageInserter>) -> Self {
         self.image_inserter = input;
         self
     }
-    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default.
+    /// Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default. When your input has an odd-numbered width or height and 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave a line of incorrect color along that edge in your output. To avoid this, keep the overlay fully inside the picture, or use an output overlay instead.
     pub fn get_image_inserter(&self) -> &::std::option::Option<crate::types::ImageInserter> {
         &self.image_inserter
     }

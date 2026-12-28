@@ -132,6 +132,17 @@ static CMAFGROUPSETTINGS_MEMBER_ENCRYPTION: ::aws_smithy_schema::Schema<'static>
     9,
 )
 .with_json_name("encryption");
+static CMAFGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediaconvert#CmafGroupSettings$FinalSegmentFill",
+        "com.amazonaws.mediaconvert",
+        "CmafGroupSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "FinalSegmentFill",
+    10,
+)
+.with_json_name("finalSegmentFill");
 static CMAFGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediaconvert#CmafGroupSettings$FragmentLength",
@@ -140,7 +151,7 @@ static CMAFGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "FragmentLength",
-    10,
+    11,
 )
 .with_json_name("fragmentLength");
 static CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -151,7 +162,7 @@ static CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ImageBasedTrickPlay",
-    11,
+    12,
 )
 .with_json_name("imageBasedTrickPlay");
 static CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -162,7 +173,7 @@ static CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS: ::aws_smithy_sc
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ImageBasedTrickPlaySettings",
-    12,
+    13,
 )
 .with_json_name("imageBasedTrickPlaySettings");
 static CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS_MEMBER: ::aws_smithy_schema::Schema<'static> =
@@ -184,7 +195,7 @@ static CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS: ::aws_smithy_sc
     ),
     ::aws_smithy_schema::ShapeType::List,
     "ImageBasedTrickPlayVariants",
-    13,
+    14,
 )
 .with_json_name("imageBasedTrickPlayVariants")
 .with_list_member(&CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS_MEMBER);
@@ -196,7 +207,7 @@ static CMAFGROUPSETTINGS_MEMBER_MANIFEST_COMPRESSION: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ManifestCompression",
-    14,
+    15,
 )
 .with_json_name("manifestCompression");
 static CMAFGROUPSETTINGS_MEMBER_MANIFEST_DURATION_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -207,7 +218,7 @@ static CMAFGROUPSETTINGS_MEMBER_MANIFEST_DURATION_FORMAT: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ManifestDurationFormat",
-    15,
+    16,
 )
 .with_json_name("manifestDurationFormat");
 static CMAFGROUPSETTINGS_MEMBER_MIN_BUFFER_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -218,7 +229,7 @@ static CMAFGROUPSETTINGS_MEMBER_MIN_BUFFER_TIME: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "MinBufferTime",
-    16,
+    17,
 )
 .with_json_name("minBufferTime");
 static CMAFGROUPSETTINGS_MEMBER_MIN_FINAL_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -229,7 +240,7 @@ static CMAFGROUPSETTINGS_MEMBER_MIN_FINAL_SEGMENT_LENGTH: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::Double,
     "MinFinalSegmentLength",
-    17,
+    18,
 )
 .with_json_name("minFinalSegmentLength");
 static CMAFGROUPSETTINGS_MEMBER_MPD_MANIFEST_BANDWIDTH_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -240,7 +251,7 @@ static CMAFGROUPSETTINGS_MEMBER_MPD_MANIFEST_BANDWIDTH_TYPE: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MpdManifestBandwidthType",
-    18,
+    19,
 )
 .with_json_name("mpdManifestBandwidthType");
 static CMAFGROUPSETTINGS_MEMBER_MPD_PROFILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -251,7 +262,7 @@ static CMAFGROUPSETTINGS_MEMBER_MPD_PROFILE: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MpdProfile",
-    19,
+    20,
 )
 .with_json_name("mpdProfile");
 static CMAFGROUPSETTINGS_MEMBER_PTS_OFFSET_HANDLING_FOR_B_FRAMES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -262,7 +273,7 @@ static CMAFGROUPSETTINGS_MEMBER_PTS_OFFSET_HANDLING_FOR_B_FRAMES: ::aws_smithy_s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "PtsOffsetHandlingForBFrames",
-    20,
+    21,
 )
 .with_json_name("ptsOffsetHandlingForBFrames");
 static CMAFGROUPSETTINGS_MEMBER_SEGMENT_CONTROL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -273,7 +284,7 @@ static CMAFGROUPSETTINGS_MEMBER_SEGMENT_CONTROL: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SegmentControl",
-    21,
+    22,
 )
 .with_json_name("segmentControl");
 static CMAFGROUPSETTINGS_MEMBER_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -284,7 +295,7 @@ static CMAFGROUPSETTINGS_MEMBER_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "SegmentLength",
-    22,
+    23,
 )
 .with_json_name("segmentLength");
 static CMAFGROUPSETTINGS_MEMBER_SEGMENT_LENGTH_CONTROL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -295,7 +306,7 @@ static CMAFGROUPSETTINGS_MEMBER_SEGMENT_LENGTH_CONTROL: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SegmentLengthControl",
-    23,
+    24,
 )
 .with_json_name("segmentLengthControl");
 static CMAFGROUPSETTINGS_MEMBER_STREAM_INF_RESOLUTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -306,7 +317,7 @@ static CMAFGROUPSETTINGS_MEMBER_STREAM_INF_RESOLUTION: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "StreamInfResolution",
-    24,
+    25,
 )
 .with_json_name("streamInfResolution");
 static CMAFGROUPSETTINGS_MEMBER_TARGET_DURATION_COMPATIBILITY_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -317,7 +328,7 @@ static CMAFGROUPSETTINGS_MEMBER_TARGET_DURATION_COMPATIBILITY_MODE: ::aws_smithy
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TargetDurationCompatibilityMode",
-    25,
+    26,
 )
 .with_json_name("targetDurationCompatibilityMode");
 static CMAFGROUPSETTINGS_MEMBER_VIDEO_COMPOSITION_OFFSETS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -328,7 +339,7 @@ static CMAFGROUPSETTINGS_MEMBER_VIDEO_COMPOSITION_OFFSETS: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "VideoCompositionOffsets",
-    26,
+    27,
 )
 .with_json_name("videoCompositionOffsets");
 static CMAFGROUPSETTINGS_MEMBER_WRITE_DASH_MANIFEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -339,7 +350,7 @@ static CMAFGROUPSETTINGS_MEMBER_WRITE_DASH_MANIFEST: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "WriteDashManifest",
-    27,
+    28,
 )
 .with_json_name("writeDashManifest");
 static CMAFGROUPSETTINGS_MEMBER_WRITE_HLS_MANIFEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -350,7 +361,7 @@ static CMAFGROUPSETTINGS_MEMBER_WRITE_HLS_MANIFEST: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "WriteHlsManifest",
-    28,
+    29,
 )
 .with_json_name("writeHlsManifest");
 static CMAFGROUPSETTINGS_MEMBER_WRITE_SEGMENT_TIMELINE_IN_REPRESENTATION: ::aws_smithy_schema::Schema<'static> =
@@ -362,7 +373,7 @@ static CMAFGROUPSETTINGS_MEMBER_WRITE_SEGMENT_TIMELINE_IN_REPRESENTATION: ::aws_
         ),
         ::aws_smithy_schema::ShapeType::String,
         "WriteSegmentTimelineInRepresentation",
-        29,
+        30,
     )
     .with_json_name("writeSegmentTimelineInRepresentation");
 static CMAFGROUPSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -383,6 +394,7 @@ static CMAFGROUPSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &CMAFGROUPSETTINGS_MEMBER_DESTINATION,
         &CMAFGROUPSETTINGS_MEMBER_DESTINATION_SETTINGS,
         &CMAFGROUPSETTINGS_MEMBER_ENCRYPTION,
+        &CMAFGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL,
         &CMAFGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH,
         &CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY,
         &CMAFGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS,
@@ -464,6 +476,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CmafGroupS
         }
         if let Some(ref val) = self.encryption {
             ser.write_struct(&CMAFGROUPSETTINGS_MEMBER_ENCRYPTION, val)?;
+        }
+        if let Some(ref val) = self.final_segment_fill {
+            ser.write_string(&CMAFGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL, val.as_str())?;
         }
         if let Some(ref val) = self.fragment_length {
             ser.write_integer(&CMAFGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH, *val)?;
@@ -640,24 +655,31 @@ impl crate::types::builders::CmafGroupSettingsBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.fragment_length = Some(deser.read_integer(member)?);
+                        self.final_segment_fill = Some(crate::types::CmafFinalSegmentFill::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_based_trick_play = Some(crate::types::CmafImageBasedTrickPlay::from(deser.read_string(member)?.as_str()));
+                        self.fragment_length = Some(deser.read_integer(member)?);
                     }
                 }
                 Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_based_trick_play_settings = Some(crate::types::CmafImageBasedTrickPlaySettings::deserialize(deser)?);
+                        self.image_based_trick_play = Some(crate::types::CmafImageBasedTrickPlay::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.image_based_trick_play_settings = Some(crate::types::CmafImageBasedTrickPlaySettings::deserialize(deser)?);
+                    }
+                }
+                Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -671,35 +693,35 @@ impl crate::types::builders::CmafGroupSettingsBuilder {
                         });
                     }
                 }
-                Some(14) => {
+                Some(15) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.manifest_compression = Some(crate::types::CmafManifestCompression::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(15) => {
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.manifest_duration_format = Some(crate::types::CmafManifestDurationFormat::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(16) => {
+                Some(17) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.min_buffer_time = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(17) => {
+                Some(18) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.min_final_segment_length = Some(deser.read_double(member)?);
                     }
                 }
-                Some(18) => {
+                Some(19) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -707,14 +729,14 @@ impl crate::types::builders::CmafGroupSettingsBuilder {
                             Some(crate::types::CmafMpdManifestBandwidthType::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(19) => {
+                Some(20) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.mpd_profile = Some(crate::types::CmafMpdProfile::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(20) => {
+                Some(21) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -722,35 +744,35 @@ impl crate::types::builders::CmafGroupSettingsBuilder {
                             Some(crate::types::CmafPtsOffsetHandlingForBFrames::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(21) => {
+                Some(22) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_control = Some(crate::types::CmafSegmentControl::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(22) => {
+                Some(23) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_length = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(23) => {
+                Some(24) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_length_control = Some(crate::types::CmafSegmentLengthControl::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(24) => {
+                Some(25) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.stream_inf_resolution = Some(crate::types::CmafStreamInfResolution::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(25) => {
+                Some(26) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -759,28 +781,28 @@ impl crate::types::builders::CmafGroupSettingsBuilder {
                         ));
                     }
                 }
-                Some(26) => {
+                Some(27) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.video_composition_offsets = Some(crate::types::CmafVideoCompositionOffsets::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(27) => {
+                Some(28) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.write_dash_manifest = Some(crate::types::CmafWriteDashManifest::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(28) => {
+                Some(29) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.write_hls_manifest = Some(crate::types::CmafWriteHlsManifest::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(29) => {
+                Some(30) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

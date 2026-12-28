@@ -106,6 +106,9 @@ pub struct Contact {
     pub contact_lens: ::std::option::Option<crate::types::ContactLens>,
     /// <p>If one or more voicemails were recorded for the contact, this contains information about the voicemails.</p>
     pub voicemail_info: ::std::option::Option<crate::types::VoicemailInfo>,
+    /// <p>Information about how after contact work (ACW) is handled for the contact. This value is present only when it was set for the contact.</p>
+    /// <p>This value reports the setting that was requested for the contact. It does not report whether the agent entered ACW.</p>
+    pub agent_contact_handling_config: ::std::option::Option<crate::types::AgentContactHandlingConfig>,
 }
 impl Contact {
     /// <p>The Amazon Resource Name (ARN) for the contact.</p>
@@ -320,6 +323,11 @@ impl Contact {
     pub fn voicemail_info(&self) -> ::std::option::Option<&crate::types::VoicemailInfo> {
         self.voicemail_info.as_ref()
     }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. This value is present only when it was set for the contact.</p>
+    /// <p>This value reports the setting that was requested for the contact. It does not report whether the agent entered ACW.</p>
+    pub fn agent_contact_handling_config(&self) -> ::std::option::Option<&crate::types::AgentContactHandlingConfig> {
+        self.agent_contact_handling_config.as_ref()
+    }
 }
 impl ::std::fmt::Debug for Contact {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -375,6 +383,7 @@ impl ::std::fmt::Debug for Contact {
         formatter.field("global_resiliency_metadata", &self.global_resiliency_metadata);
         formatter.field("contact_lens", &self.contact_lens);
         formatter.field("voicemail_info", &self.voicemail_info);
+        formatter.field("agent_contact_handling_config", &self.agent_contact_handling_config);
         formatter.finish()
     }
 }
@@ -440,6 +449,7 @@ pub struct ContactBuilder {
     pub(crate) global_resiliency_metadata: ::std::option::Option<crate::types::GlobalResiliencyMetadata>,
     pub(crate) contact_lens: ::std::option::Option<crate::types::ContactLens>,
     pub(crate) voicemail_info: ::std::option::Option<crate::types::VoicemailInfo>,
+    pub(crate) agent_contact_handling_config: ::std::option::Option<crate::types::AgentContactHandlingConfig>,
 }
 impl ContactBuilder {
     /// <p>The Amazon Resource Name (ARN) for the contact.</p>
@@ -1208,6 +1218,23 @@ impl ContactBuilder {
     pub fn get_voicemail_info(&self) -> &::std::option::Option<crate::types::VoicemailInfo> {
         &self.voicemail_info
     }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. This value is present only when it was set for the contact.</p>
+    /// <p>This value reports the setting that was requested for the contact. It does not report whether the agent entered ACW.</p>
+    pub fn agent_contact_handling_config(mut self, input: crate::types::AgentContactHandlingConfig) -> Self {
+        self.agent_contact_handling_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. This value is present only when it was set for the contact.</p>
+    /// <p>This value reports the setting that was requested for the contact. It does not report whether the agent entered ACW.</p>
+    pub fn set_agent_contact_handling_config(mut self, input: ::std::option::Option<crate::types::AgentContactHandlingConfig>) -> Self {
+        self.agent_contact_handling_config = input;
+        self
+    }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. This value is present only when it was set for the contact.</p>
+    /// <p>This value reports the setting that was requested for the contact. It does not report whether the agent entered ACW.</p>
+    pub fn get_agent_contact_handling_config(&self) -> &::std::option::Option<crate::types::AgentContactHandlingConfig> {
+        &self.agent_contact_handling_config
+    }
     /// Consumes the builder and constructs a [`Contact`](crate::types::Contact).
     pub fn build(self) -> crate::types::Contact {
         crate::types::Contact {
@@ -1262,6 +1289,7 @@ impl ContactBuilder {
             global_resiliency_metadata: self.global_resiliency_metadata,
             contact_lens: self.contact_lens,
             voicemail_info: self.voicemail_info,
+            agent_contact_handling_config: self.agent_contact_handling_config,
         }
     }
 }
@@ -1319,6 +1347,7 @@ impl ::std::fmt::Debug for ContactBuilder {
         formatter.field("global_resiliency_metadata", &self.global_resiliency_metadata);
         formatter.field("contact_lens", &self.contact_lens);
         formatter.field("voicemail_info", &self.voicemail_info);
+        formatter.field("agent_contact_handling_config", &self.agent_contact_handling_config);
         formatter.finish()
     }
 }

@@ -158,6 +158,16 @@ static UPDATECONTACTINPUT_MEMBER_ADDITIONAL_RECIPIENTS: ::aws_smithy_schema::Sch
     "AdditionalRecipients",
     10,
 );
+static UPDATECONTACTINPUT_MEMBER_AGENT_CONTACT_HANDLING_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#UpdateContactInput$AgentContactHandlingConfig",
+        "com.amazonaws.connect.synthetic",
+        "UpdateContactInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "AgentContactHandlingConfig",
+    11,
+);
 static UPDATECONTACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateContactInput",
@@ -177,6 +187,7 @@ static UPDATECONTACTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &UPDATECONTACTINPUT_MEMBER_CUSTOMER_ENDPOINT,
         &UPDATECONTACTINPUT_MEMBER_SYSTEM_ENDPOINT,
         &UPDATECONTACTINPUT_MEMBER_ADDITIONAL_RECIPIENTS,
+        &UPDATECONTACTINPUT_MEMBER_AGENT_CONTACT_HANDLING_CONFIG,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -250,6 +261,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.additional_recipients {
             ser.write_struct(&UPDATECONTACTINPUT_MEMBER_ADDITIONAL_RECIPIENTS, val)?;
+        }
+        if let Some(ref val) = self.agent_contact_handling_config {
+            ser.write_struct(&UPDATECONTACTINPUT_MEMBER_AGENT_CONTACT_HANDLING_CONFIG, val)?;
         }
         Ok(())
     }
@@ -357,6 +371,13 @@ impl crate::operation::update_contact::builders::UpdateContactInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.additional_recipients = Some(crate::types::NullableAdditionalRecipients::deserialize(deser)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.agent_contact_handling_config = Some(crate::types::AgentContactHandlingConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

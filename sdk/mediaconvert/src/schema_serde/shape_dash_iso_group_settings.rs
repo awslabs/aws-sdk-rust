@@ -123,6 +123,17 @@ static DASHISOGROUPSETTINGS_MEMBER_ENCRYPTION: ::aws_smithy_schema::Schema<'stat
     8,
 )
 .with_json_name("encryption");
+static DASHISOGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediaconvert#DashIsoGroupSettings$FinalSegmentFill",
+        "com.amazonaws.mediaconvert",
+        "DashIsoGroupSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "FinalSegmentFill",
+    9,
+)
+.with_json_name("finalSegmentFill");
 static DASHISOGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediaconvert#DashIsoGroupSettings$FragmentLength",
@@ -131,7 +142,7 @@ static DASHISOGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "FragmentLength",
-    9,
+    10,
 )
 .with_json_name("fragmentLength");
 static DASHISOGROUPSETTINGS_MEMBER_HBBTV_COMPLIANCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -142,7 +153,7 @@ static DASHISOGROUPSETTINGS_MEMBER_HBBTV_COMPLIANCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "HbbtvCompliance",
-    10,
+    11,
 )
 .with_json_name("hbbtvCompliance");
 static DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -153,7 +164,7 @@ static DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ImageBasedTrickPlay",
-    11,
+    12,
 )
 .with_json_name("imageBasedTrickPlay");
 static DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -164,7 +175,7 @@ static DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS: ::aws_smithy
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ImageBasedTrickPlaySettings",
-    12,
+    13,
 )
 .with_json_name("imageBasedTrickPlaySettings");
 static DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS_MEMBER: ::aws_smithy_schema::Schema<'static> =
@@ -186,7 +197,7 @@ static DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS: ::aws_smithy
     ),
     ::aws_smithy_schema::ShapeType::List,
     "ImageBasedTrickPlayVariants",
-    13,
+    14,
 )
 .with_json_name("imageBasedTrickPlayVariants")
 .with_list_member(&DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS_MEMBER);
@@ -198,7 +209,7 @@ static DASHISOGROUPSETTINGS_MEMBER_MIN_BUFFER_TIME: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "MinBufferTime",
-    14,
+    15,
 )
 .with_json_name("minBufferTime");
 static DASHISOGROUPSETTINGS_MEMBER_MIN_FINAL_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -209,7 +220,7 @@ static DASHISOGROUPSETTINGS_MEMBER_MIN_FINAL_SEGMENT_LENGTH: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::Double,
     "MinFinalSegmentLength",
-    15,
+    16,
 )
 .with_json_name("minFinalSegmentLength");
 static DASHISOGROUPSETTINGS_MEMBER_MPD_MANIFEST_BANDWIDTH_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -220,7 +231,7 @@ static DASHISOGROUPSETTINGS_MEMBER_MPD_MANIFEST_BANDWIDTH_TYPE: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MpdManifestBandwidthType",
-    16,
+    17,
 )
 .with_json_name("mpdManifestBandwidthType");
 static DASHISOGROUPSETTINGS_MEMBER_MPD_PROFILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -231,7 +242,7 @@ static DASHISOGROUPSETTINGS_MEMBER_MPD_PROFILE: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MpdProfile",
-    17,
+    18,
 )
 .with_json_name("mpdProfile");
 static DASHISOGROUPSETTINGS_MEMBER_PTS_OFFSET_HANDLING_FOR_B_FRAMES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -242,7 +253,7 @@ static DASHISOGROUPSETTINGS_MEMBER_PTS_OFFSET_HANDLING_FOR_B_FRAMES: ::aws_smith
     ),
     ::aws_smithy_schema::ShapeType::String,
     "PtsOffsetHandlingForBFrames",
-    18,
+    19,
 )
 .with_json_name("ptsOffsetHandlingForBFrames");
 static DASHISOGROUPSETTINGS_MEMBER_SEGMENT_CONTROL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -253,7 +264,7 @@ static DASHISOGROUPSETTINGS_MEMBER_SEGMENT_CONTROL: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SegmentControl",
-    19,
+    20,
 )
 .with_json_name("segmentControl");
 static DASHISOGROUPSETTINGS_MEMBER_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -264,7 +275,7 @@ static DASHISOGROUPSETTINGS_MEMBER_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "SegmentLength",
-    20,
+    21,
 )
 .with_json_name("segmentLength");
 static DASHISOGROUPSETTINGS_MEMBER_SEGMENT_LENGTH_CONTROL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -275,7 +286,7 @@ static DASHISOGROUPSETTINGS_MEMBER_SEGMENT_LENGTH_CONTROL: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SegmentLengthControl",
-    21,
+    22,
 )
 .with_json_name("segmentLengthControl");
 static DASHISOGROUPSETTINGS_MEMBER_VIDEO_COMPOSITION_OFFSETS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -286,7 +297,7 @@ static DASHISOGROUPSETTINGS_MEMBER_VIDEO_COMPOSITION_OFFSETS: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "VideoCompositionOffsets",
-    22,
+    23,
 )
 .with_json_name("videoCompositionOffsets");
 static DASHISOGROUPSETTINGS_MEMBER_WRITE_SEGMENT_TIMELINE_IN_REPRESENTATION: ::aws_smithy_schema::Schema<'static> =
@@ -298,7 +309,7 @@ static DASHISOGROUPSETTINGS_MEMBER_WRITE_SEGMENT_TIMELINE_IN_REPRESENTATION: ::a
         ),
         ::aws_smithy_schema::ShapeType::String,
         "WriteSegmentTimelineInRepresentation",
-        23,
+        24,
     )
     .with_json_name("writeSegmentTimelineInRepresentation");
 static DASHISOGROUPSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -318,6 +329,7 @@ static DASHISOGROUPSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &DASHISOGROUPSETTINGS_MEMBER_DESTINATION,
         &DASHISOGROUPSETTINGS_MEMBER_DESTINATION_SETTINGS,
         &DASHISOGROUPSETTINGS_MEMBER_ENCRYPTION,
+        &DASHISOGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL,
         &DASHISOGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH,
         &DASHISOGROUPSETTINGS_MEMBER_HBBTV_COMPLIANCE,
         &DASHISOGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY,
@@ -391,6 +403,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::DashIsoGro
         }
         if let Some(ref val) = self.encryption {
             ser.write_struct(&DASHISOGROUPSETTINGS_MEMBER_ENCRYPTION, val)?;
+        }
+        if let Some(ref val) = self.final_segment_fill {
+            ser.write_string(&DASHISOGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL, val.as_str())?;
         }
         if let Some(ref val) = self.fragment_length {
             ser.write_integer(&DASHISOGROUPSETTINGS_MEMBER_FRAGMENT_LENGTH, *val)?;
@@ -547,31 +562,38 @@ impl crate::types::builders::DashIsoGroupSettingsBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.fragment_length = Some(deser.read_integer(member)?);
+                        self.final_segment_fill = Some(crate::types::DashIsoFinalSegmentFill::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.hbbtv_compliance = Some(crate::types::DashIsoHbbtvCompliance::from(deser.read_string(member)?.as_str()));
+                        self.fragment_length = Some(deser.read_integer(member)?);
                     }
                 }
                 Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_based_trick_play = Some(crate::types::DashIsoImageBasedTrickPlay::from(deser.read_string(member)?.as_str()));
+                        self.hbbtv_compliance = Some(crate::types::DashIsoHbbtvCompliance::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_based_trick_play_settings = Some(crate::types::DashIsoImageBasedTrickPlaySettings::deserialize(deser)?);
+                        self.image_based_trick_play = Some(crate::types::DashIsoImageBasedTrickPlay::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.image_based_trick_play_settings = Some(crate::types::DashIsoImageBasedTrickPlaySettings::deserialize(deser)?);
+                    }
+                }
+                Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -585,21 +607,21 @@ impl crate::types::builders::DashIsoGroupSettingsBuilder {
                         });
                     }
                 }
-                Some(14) => {
+                Some(15) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.min_buffer_time = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(15) => {
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.min_final_segment_length = Some(deser.read_double(member)?);
                     }
                 }
-                Some(16) => {
+                Some(17) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -607,14 +629,14 @@ impl crate::types::builders::DashIsoGroupSettingsBuilder {
                             Some(crate::types::DashIsoMpdManifestBandwidthType::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(17) => {
+                Some(18) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.mpd_profile = Some(crate::types::DashIsoMpdProfile::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(18) => {
+                Some(19) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -623,28 +645,28 @@ impl crate::types::builders::DashIsoGroupSettingsBuilder {
                         ));
                     }
                 }
-                Some(19) => {
+                Some(20) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_control = Some(crate::types::DashIsoSegmentControl::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(20) => {
+                Some(21) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_length = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(21) => {
+                Some(22) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_length_control = Some(crate::types::DashIsoSegmentLengthControl::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(22) => {
+                Some(23) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -652,7 +674,7 @@ impl crate::types::builders::DashIsoGroupSettingsBuilder {
                             Some(crate::types::DashIsoVideoCompositionOffsets::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(23) => {
+                Some(24) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

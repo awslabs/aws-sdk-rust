@@ -225,6 +225,8 @@ pub(crate) mod shape_modify_workspace_access_properties;
 
 pub(crate) mod shape_modify_workspace_creation_properties;
 
+pub(crate) mod shape_modify_workspace_iam_properties;
+
 pub(crate) mod shape_modify_workspace_properties;
 
 pub(crate) mod shape_modify_workspace_state;
@@ -498,6 +500,8 @@ pub(crate) mod shape_modify_streaming_properties_input;
 pub(crate) mod shape_modify_workspace_access_properties_input;
 
 pub(crate) mod shape_modify_workspace_creation_properties_input;
+
+pub(crate) mod shape_modify_workspace_iam_properties_input;
 
 pub(crate) mod shape_modify_workspace_properties_input;
 
@@ -844,6 +848,8 @@ pub(crate) mod shape_failed_workspace_change_request;
 pub(crate) mod shape_global_accelerator_for_directory;
 
 pub(crate) mod shape_global_accelerator_for_work_space;
+
+pub(crate) mod shape_iam_properties;
 
 pub(crate) mod shape_image_permission;
 

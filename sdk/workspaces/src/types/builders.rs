@@ -191,6 +191,8 @@ pub use crate::types::_terminate_request::TerminateRequestBuilder;
 
 pub use crate::types::_agentic_connector_o_auth_config::AgenticConnectorOAuthConfigBuilder;
 
+pub use crate::types::_iam_properties::IamPropertiesBuilder;
+
 pub use crate::types::_data_replication_settings::DataReplicationSettingsBuilder;
 
 pub use crate::types::_workspaces_pool_error::WorkspacesPoolErrorBuilder;

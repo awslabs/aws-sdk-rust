@@ -62,6 +62,9 @@ pub(crate) fn de_workspace(
                 "WorkspaceName" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                     Ok(builder.set_workspace_name(Some(decoder.string()?)))
                 })?,
+                "IamProperties" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(builder.set_iam_properties(Some(crate::protocol_serde::shape_iam_properties::de_iam_properties(decoder, depth + 1)?)))
+                })?,
                 "WorkspaceProperties" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                     Ok(
                         builder.set_workspace_properties(Some(crate::protocol_serde::shape_workspace_properties::de_workspace_properties(

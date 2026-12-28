@@ -72,6 +72,8 @@ pub struct Workspace {
     pub root_volume_encryption_enabled: ::std::option::Option<bool>,
     /// <p>The name of the user-decoupled WorkSpace.</p>
     pub workspace_name: ::std::option::Option<::std::string::String>,
+    /// <p>The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it uses the default role of its directory.</p>
+    pub iam_properties: ::std::option::Option<crate::types::IamProperties>,
     /// <p>The properties of the WorkSpace.</p>
     pub workspace_properties: ::std::option::Option<crate::types::WorkspaceProperties>,
     /// <p>The modification states of the WorkSpace.</p>
@@ -184,6 +186,10 @@ impl Workspace {
     pub fn workspace_name(&self) -> ::std::option::Option<&str> {
         self.workspace_name.as_deref()
     }
+    /// <p>The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it uses the default role of its directory.</p>
+    pub fn iam_properties(&self) -> ::std::option::Option<&crate::types::IamProperties> {
+        self.iam_properties.as_ref()
+    }
     /// <p>The properties of the WorkSpace.</p>
     pub fn workspace_properties(&self) -> ::std::option::Option<&crate::types::WorkspaceProperties> {
         self.workspace_properties.as_ref()
@@ -241,6 +247,7 @@ pub struct WorkspaceBuilder {
     pub(crate) user_volume_encryption_enabled: ::std::option::Option<bool>,
     pub(crate) root_volume_encryption_enabled: ::std::option::Option<bool>,
     pub(crate) workspace_name: ::std::option::Option<::std::string::String>,
+    pub(crate) iam_properties: ::std::option::Option<crate::types::IamProperties>,
     pub(crate) workspace_properties: ::std::option::Option<crate::types::WorkspaceProperties>,
     pub(crate) modification_states: ::std::option::Option<::std::vec::Vec<crate::types::ModificationState>>,
     pub(crate) related_workspaces: ::std::option::Option<::std::vec::Vec<crate::types::RelatedWorkspaceProperties>>,
@@ -573,6 +580,20 @@ impl WorkspaceBuilder {
     pub fn get_workspace_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.workspace_name
     }
+    /// <p>The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it uses the default role of its directory.</p>
+    pub fn iam_properties(mut self, input: crate::types::IamProperties) -> Self {
+        self.iam_properties = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it uses the default role of its directory.</p>
+    pub fn set_iam_properties(mut self, input: ::std::option::Option<crate::types::IamProperties>) -> Self {
+        self.iam_properties = input;
+        self
+    }
+    /// <p>The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it uses the default role of its directory.</p>
+    pub fn get_iam_properties(&self) -> &::std::option::Option<crate::types::IamProperties> {
+        &self.iam_properties
+    }
     /// <p>The properties of the WorkSpace.</p>
     pub fn workspace_properties(mut self, input: crate::types::WorkspaceProperties) -> Self {
         self.workspace_properties = ::std::option::Option::Some(input);
@@ -696,6 +717,7 @@ impl WorkspaceBuilder {
             user_volume_encryption_enabled: self.user_volume_encryption_enabled,
             root_volume_encryption_enabled: self.root_volume_encryption_enabled,
             workspace_name: self.workspace_name,
+            iam_properties: self.iam_properties,
             workspace_properties: self.workspace_properties,
             modification_states: self.modification_states,
             related_workspaces: self.related_workspaces,

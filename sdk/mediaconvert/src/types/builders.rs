@@ -163,6 +163,8 @@ pub use crate::types::_dvb_tdt_settings::DvbTdtSettingsBuilder;
 
 pub use crate::types::_m2ts_scte35_esam::M2tsScte35EsamBuilder;
 
+pub use crate::types::_mxf_as10_profile_settings::MxfAs10ProfileSettingsBuilder;
+
 pub use crate::types::_mxf_xavc_profile_settings::MxfXavcProfileSettingsBuilder;
 
 pub use crate::types::_av1_settings::Av1SettingsBuilder;

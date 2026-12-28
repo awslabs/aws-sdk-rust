@@ -283,6 +283,8 @@ pub use crate::types::_access_property_value::AccessPropertyValue;
 
 pub use crate::types::_access_endpoint_config::AccessEndpointConfig;
 
+pub use crate::types::_deletable_iam_property::DeletableIamProperty;
+
 pub use crate::types::_running_mode::RunningMode;
 
 pub use crate::types::_global_accelerator_for_work_space::GlobalAcceleratorForWorkSpace;
@@ -322,6 +324,8 @@ pub use crate::types::_model_error_code::ModelErrorCode;
 pub use crate::types::_workspace_enforced_policy_error_code::WorkspaceEnforcedPolicyErrorCode;
 
 pub use crate::types::_workspace_state::WorkspaceState;
+
+pub use crate::types::_iam_properties::IamProperties;
 
 pub use crate::types::_data_replication_settings::DataReplicationSettings;
 
@@ -619,6 +623,8 @@ mod _default_workspace_creation_properties;
 
 mod _deletable_certificate_based_auth_property;
 
+mod _deletable_iam_property;
+
 mod _deletable_saml_property;
 
 mod _describe_workspace_directories_filter;
@@ -648,6 +654,8 @@ mod _failed_workspace_change_request;
 mod _global_accelerator_for_directory;
 
 mod _global_accelerator_for_work_space;
+
+mod _iam_properties;
 
 mod _idc_config;
 

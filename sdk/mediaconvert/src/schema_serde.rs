@@ -397,6 +397,8 @@ pub(crate) mod shape_multi_view_input;
 
 pub(crate) mod shape_multi_view_settings;
 
+pub(crate) mod shape_mxf_as10_profile_settings;
+
 pub(crate) mod shape_mxf_settings;
 
 pub(crate) mod shape_mxf_xavc_profile_settings;

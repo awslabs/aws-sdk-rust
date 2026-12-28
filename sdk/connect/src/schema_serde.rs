@@ -15,6 +15,8 @@ pub(crate) mod shape_after_contact_work_config_per_channel;
 
 pub(crate) mod shape_agent_config;
 
+pub(crate) mod shape_agent_contact_handling_config;
+
 pub(crate) mod shape_agent_contact_reference;
 
 pub(crate) mod shape_agent_first;

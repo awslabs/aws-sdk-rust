@@ -420,6 +420,16 @@ static CONTACT_MEMBER_VOICEMAIL_INFO: ::aws_smithy_schema::Schema<'static> = ::a
     "VoicemailInfo",
     50,
 );
+static CONTACT_MEMBER_AGENT_CONTACT_HANDLING_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#Contact$AgentContactHandlingConfig",
+        "com.amazonaws.connect",
+        "Contact",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "AgentContactHandlingConfig",
+    51,
+);
 static CONTACT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#Contact", "com.amazonaws.connect", "Contact"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -475,6 +485,7 @@ static CONTACT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schem
         &CONTACT_MEMBER_GLOBAL_RESILIENCY_METADATA,
         &CONTACT_MEMBER_CONTACT_LENS,
         &CONTACT_MEMBER_VOICEMAIL_INFO,
+        &CONTACT_MEMBER_AGENT_CONTACT_HANDLING_CONFIG,
     ],
 );
 impl crate::types::Contact {
@@ -697,6 +708,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Contact {
         }
         if let Some(ref val) = self.voicemail_info {
             ser.write_struct(&CONTACT_MEMBER_VOICEMAIL_INFO, val)?;
+        }
+        if let Some(ref val) = self.agent_contact_handling_config {
+            ser.write_struct(&CONTACT_MEMBER_AGENT_CONTACT_HANDLING_CONFIG, val)?;
         }
         Ok(())
     }
@@ -1106,6 +1120,13 @@ impl crate::types::builders::ContactBuilder {
                         deser.read_null()?;
                     } else {
                         self.voicemail_info = Some(crate::types::VoicemailInfo::deserialize(deser)?);
+                    }
+                }
+                Some(51) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.agent_contact_handling_config = Some(crate::types::AgentContactHandlingConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

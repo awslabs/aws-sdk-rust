@@ -76,6 +76,17 @@ static AUDIOCODECSETTINGS_MEMBER_WAV_SETTINGS: ::aws_smithy_schema::Schema<'stat
     6,
 )
 .with_json_name("wavSettings");
+static AUDIOCODECSETTINGS_MEMBER_AC4_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#AudioCodecSettings$Ac4Settings",
+        "com.amazonaws.medialive",
+        "AudioCodecSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "Ac4Settings",
+    7,
+)
+.with_json_name("ac4Settings");
 static AUDIOCODECSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medialive#AudioCodecSettings",
@@ -91,6 +102,7 @@ static AUDIOCODECSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &AUDIOCODECSETTINGS_MEMBER_MP2_SETTINGS,
         &AUDIOCODECSETTINGS_MEMBER_PASS_THROUGH_SETTINGS,
         &AUDIOCODECSETTINGS_MEMBER_WAV_SETTINGS,
+        &AUDIOCODECSETTINGS_MEMBER_AC4_SETTINGS,
     ],
 );
 impl crate::types::AudioCodecSettings {
@@ -127,6 +139,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AudioCodec
         }
         if let Some(ref val) = self.wav_settings {
             ser.write_struct(&AUDIOCODECSETTINGS_MEMBER_WAV_SETTINGS, val)?;
+        }
+        if let Some(ref val) = self.ac4_settings {
+            ser.write_struct(&AUDIOCODECSETTINGS_MEMBER_AC4_SETTINGS, val)?;
         }
         Ok(())
     }
@@ -192,6 +207,13 @@ impl crate::types::builders::AudioCodecSettingsBuilder {
                         deser.read_null()?;
                     } else {
                         self.wav_settings = Some(crate::types::WavSettings::deserialize(deser)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.ac4_settings = Some(crate::types::Ac4Settings::deserialize(deser)?);
                     }
                 }
                 _ => {}

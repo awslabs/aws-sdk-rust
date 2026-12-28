@@ -6,6 +6,8 @@
 pub struct MxfSettings {
     /// Optional. When you have AFD signaling set up in your output video stream, use this setting to choose whether to also include it in the MXF wrapper. Choose Don't copy to exclude AFD signaling from the MXF wrapper. Choose Copy from video stream to copy the AFD values from the video stream for this output to the MXF wrapper. Regardless of which option you choose, the AFD values remain in the video stream. Related settings: To set up your output to include or exclude AFD values, see AfdSignaling, under VideoDescription. On the console, find AFD signaling under the output's video encoding settings.
     pub afd_signaling: ::std::option::Option<crate::types::MxfAfdSignaling>,
+    /// Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF profile to AS-10.
+    pub as10_profile_settings: ::std::option::Option<crate::types::MxfAs10ProfileSettings>,
     /// Specify the MXF profile, also called shim, for this output. To automatically select a profile according to your output video codec and resolution, leave blank. For a list of codecs supported with each MXF profile, see https://docs.aws.amazon.com/mediaconvert/latest/ug/codecs-supported-with-each-mxf-profile.html. For more information about the automatic selection behavior, see https://docs.aws.amazon.com/mediaconvert/latest/ug/default-automatic-selection-of-mxf-profiles.html.
     pub profile: ::std::option::Option<crate::types::MxfProfile>,
     /// Choose the audio frame wrapping mode for PCM tracks in MXF outputs. AUTO (default): Uses codec-appropriate defaults - BWF for H.264/AVC, AES3 for MPEG2/XDCAM. AES3: Use AES3 frame wrapping with SMPTE-compliant descriptors. This setting only takes effect when the MXF profile is OP1a.
@@ -17,6 +19,10 @@ impl MxfSettings {
     /// Optional. When you have AFD signaling set up in your output video stream, use this setting to choose whether to also include it in the MXF wrapper. Choose Don't copy to exclude AFD signaling from the MXF wrapper. Choose Copy from video stream to copy the AFD values from the video stream for this output to the MXF wrapper. Regardless of which option you choose, the AFD values remain in the video stream. Related settings: To set up your output to include or exclude AFD values, see AfdSignaling, under VideoDescription. On the console, find AFD signaling under the output's video encoding settings.
     pub fn afd_signaling(&self) -> ::std::option::Option<&crate::types::MxfAfdSignaling> {
         self.afd_signaling.as_ref()
+    }
+    /// Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF profile to AS-10.
+    pub fn as10_profile_settings(&self) -> ::std::option::Option<&crate::types::MxfAs10ProfileSettings> {
+        self.as10_profile_settings.as_ref()
     }
     /// Specify the MXF profile, also called shim, for this output. To automatically select a profile according to your output video codec and resolution, leave blank. For a list of codecs supported with each MXF profile, see https://docs.aws.amazon.com/mediaconvert/latest/ug/codecs-supported-with-each-mxf-profile.html. For more information about the automatic selection behavior, see https://docs.aws.amazon.com/mediaconvert/latest/ug/default-automatic-selection-of-mxf-profiles.html.
     pub fn profile(&self) -> ::std::option::Option<&crate::types::MxfProfile> {
@@ -43,6 +49,7 @@ impl MxfSettings {
 #[non_exhaustive]
 pub struct MxfSettingsBuilder {
     pub(crate) afd_signaling: ::std::option::Option<crate::types::MxfAfdSignaling>,
+    pub(crate) as10_profile_settings: ::std::option::Option<crate::types::MxfAs10ProfileSettings>,
     pub(crate) profile: ::std::option::Option<crate::types::MxfProfile>,
     pub(crate) uncompressed_audio_wrapping: ::std::option::Option<crate::types::MxfUncompressedAudioWrapping>,
     pub(crate) xavc_profile_settings: ::std::option::Option<crate::types::MxfXavcProfileSettings>,
@@ -61,6 +68,20 @@ impl MxfSettingsBuilder {
     /// Optional. When you have AFD signaling set up in your output video stream, use this setting to choose whether to also include it in the MXF wrapper. Choose Don't copy to exclude AFD signaling from the MXF wrapper. Choose Copy from video stream to copy the AFD values from the video stream for this output to the MXF wrapper. Regardless of which option you choose, the AFD values remain in the video stream. Related settings: To set up your output to include or exclude AFD values, see AfdSignaling, under VideoDescription. On the console, find AFD signaling under the output's video encoding settings.
     pub fn get_afd_signaling(&self) -> &::std::option::Option<crate::types::MxfAfdSignaling> {
         &self.afd_signaling
+    }
+    /// Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF profile to AS-10.
+    pub fn as10_profile_settings(mut self, input: crate::types::MxfAs10ProfileSettings) -> Self {
+        self.as10_profile_settings = ::std::option::Option::Some(input);
+        self
+    }
+    /// Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF profile to AS-10.
+    pub fn set_as10_profile_settings(mut self, input: ::std::option::Option<crate::types::MxfAs10ProfileSettings>) -> Self {
+        self.as10_profile_settings = input;
+        self
+    }
+    /// Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF profile to AS-10.
+    pub fn get_as10_profile_settings(&self) -> &::std::option::Option<crate::types::MxfAs10ProfileSettings> {
+        &self.as10_profile_settings
     }
     /// Specify the MXF profile, also called shim, for this output. To automatically select a profile according to your output video codec and resolution, leave blank. For a list of codecs supported with each MXF profile, see https://docs.aws.amazon.com/mediaconvert/latest/ug/codecs-supported-with-each-mxf-profile.html. For more information about the automatic selection behavior, see https://docs.aws.amazon.com/mediaconvert/latest/ug/default-automatic-selection-of-mxf-profiles.html.
     pub fn profile(mut self, input: crate::types::MxfProfile) -> Self {
@@ -108,6 +129,7 @@ impl MxfSettingsBuilder {
     pub fn build(self) -> crate::types::MxfSettings {
         crate::types::MxfSettings {
             afd_signaling: self.afd_signaling,
+            as10_profile_settings: self.as10_profile_settings,
             profile: self.profile,
             uncompressed_audio_wrapping: self.uncompressed_audio_wrapping,
             xavc_profile_settings: self.xavc_profile_settings,

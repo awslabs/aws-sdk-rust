@@ -6,11 +6,17 @@
 pub struct CmafIngestOutputSettings {
     /// String concatenated to the end of the destination filename. Required for multiple outputs of the same type.
     pub name_modifier: ::std::option::Option<::std::string::String>,
+    /// Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must conform to the CMAF switching set constraints.
+    pub switching_set_id: ::std::option::Option<::std::string::String>,
 }
 impl CmafIngestOutputSettings {
     /// String concatenated to the end of the destination filename. Required for multiple outputs of the same type.
     pub fn name_modifier(&self) -> ::std::option::Option<&str> {
         self.name_modifier.as_deref()
+    }
+    /// Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must conform to the CMAF switching set constraints.
+    pub fn switching_set_id(&self) -> ::std::option::Option<&str> {
+        self.switching_set_id.as_deref()
     }
 }
 impl CmafIngestOutputSettings {
@@ -25,6 +31,7 @@ impl CmafIngestOutputSettings {
 #[non_exhaustive]
 pub struct CmafIngestOutputSettingsBuilder {
     pub(crate) name_modifier: ::std::option::Option<::std::string::String>,
+    pub(crate) switching_set_id: ::std::option::Option<::std::string::String>,
 }
 impl CmafIngestOutputSettingsBuilder {
     /// String concatenated to the end of the destination filename. Required for multiple outputs of the same type.
@@ -41,10 +48,25 @@ impl CmafIngestOutputSettingsBuilder {
     pub fn get_name_modifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.name_modifier
     }
+    /// Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must conform to the CMAF switching set constraints.
+    pub fn switching_set_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.switching_set_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must conform to the CMAF switching set constraints.
+    pub fn set_switching_set_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.switching_set_id = input;
+        self
+    }
+    /// Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must conform to the CMAF switching set constraints.
+    pub fn get_switching_set_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.switching_set_id
+    }
     /// Consumes the builder and constructs a [`CmafIngestOutputSettings`](crate::types::CmafIngestOutputSettings).
     pub fn build(self) -> crate::types::CmafIngestOutputSettings {
         crate::types::CmafIngestOutputSettings {
             name_modifier: self.name_modifier,
+            switching_set_id: self.switching_set_id,
         }
     }
 }

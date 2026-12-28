@@ -18,6 +18,8 @@ pub struct AudioCodecSettings {
     pub pass_through_settings: ::std::option::Option<crate::types::PassThroughSettings>,
     /// Wav Settings
     pub wav_settings: ::std::option::Option<crate::types::WavSettings>,
+    /// Ac4 Settings
+    pub ac4_settings: ::std::option::Option<crate::types::Ac4Settings>,
 }
 impl AudioCodecSettings {
     /// Aac Settings
@@ -48,6 +50,10 @@ impl AudioCodecSettings {
     pub fn wav_settings(&self) -> ::std::option::Option<&crate::types::WavSettings> {
         self.wav_settings.as_ref()
     }
+    /// Ac4 Settings
+    pub fn ac4_settings(&self) -> ::std::option::Option<&crate::types::Ac4Settings> {
+        self.ac4_settings.as_ref()
+    }
 }
 impl AudioCodecSettings {
     /// Creates a new builder-style object to manufacture [`AudioCodecSettings`](crate::types::AudioCodecSettings).
@@ -67,6 +73,7 @@ pub struct AudioCodecSettingsBuilder {
     pub(crate) mp2_settings: ::std::option::Option<crate::types::Mp2Settings>,
     pub(crate) pass_through_settings: ::std::option::Option<crate::types::PassThroughSettings>,
     pub(crate) wav_settings: ::std::option::Option<crate::types::WavSettings>,
+    pub(crate) ac4_settings: ::std::option::Option<crate::types::Ac4Settings>,
 }
 impl AudioCodecSettingsBuilder {
     /// Aac Settings
@@ -167,6 +174,20 @@ impl AudioCodecSettingsBuilder {
     pub fn get_wav_settings(&self) -> &::std::option::Option<crate::types::WavSettings> {
         &self.wav_settings
     }
+    /// Ac4 Settings
+    pub fn ac4_settings(mut self, input: crate::types::Ac4Settings) -> Self {
+        self.ac4_settings = ::std::option::Option::Some(input);
+        self
+    }
+    /// Ac4 Settings
+    pub fn set_ac4_settings(mut self, input: ::std::option::Option<crate::types::Ac4Settings>) -> Self {
+        self.ac4_settings = input;
+        self
+    }
+    /// Ac4 Settings
+    pub fn get_ac4_settings(&self) -> &::std::option::Option<crate::types::Ac4Settings> {
+        &self.ac4_settings
+    }
     /// Consumes the builder and constructs a [`AudioCodecSettings`](crate::types::AudioCodecSettings).
     pub fn build(self) -> crate::types::AudioCodecSettings {
         crate::types::AudioCodecSettings {
@@ -177,6 +198,7 @@ impl AudioCodecSettingsBuilder {
             mp2_settings: self.mp2_settings,
             pass_through_settings: self.pass_through_settings,
             wav_settings: self.wav_settings,
+            ac4_settings: self.ac4_settings,
         }
     }
 }

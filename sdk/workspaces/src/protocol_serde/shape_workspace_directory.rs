@@ -147,6 +147,9 @@ pub(crate) fn de_workspace_directory(
             "WorkspaceOsUserMode" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_workspace_os_user_mode(Some(decoder.string().map(|s| crate::types::WorkspaceOsUserMode::from(s.as_str()))?)))
             })?,
+            "IamProperties" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_iam_properties(Some(crate::protocol_serde::shape_iam_properties::de_iam_properties(decoder, depth + 1)?)))
+            })?,
             "ErrorMessage" => {
                 ::aws_smithy_cbor::decode::set_optional(
                     builder,

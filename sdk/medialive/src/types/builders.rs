@@ -435,6 +435,8 @@ pub use crate::types::_pass_through_settings::PassThroughSettingsBuilder;
 
 pub use crate::types::_wav_settings::WavSettingsBuilder;
 
+pub use crate::types::_ac4_settings::Ac4SettingsBuilder;
+
 pub use crate::types::_arib_destination_settings::AribDestinationSettingsBuilder;
 
 pub use crate::types::_burn_in_destination_settings::BurnInDestinationSettingsBuilder;
@@ -579,6 +581,8 @@ pub use crate::types::_pipeline_pause_state_settings::PipelinePauseStateSettings
 
 pub use crate::types::_scte35_descriptor::Scte35DescriptorBuilder;
 
+pub use crate::types::_ac4_presentation::Ac4PresentationBuilder;
+
 pub use crate::types::_archive_s3_settings::ArchiveS3SettingsBuilder;
 
 pub use crate::types::_frame_capture_s3_settings::FrameCaptureS3SettingsBuilder;
@@ -682,6 +686,8 @@ pub use crate::types::_smart_subtitle_source_settings::SmartSubtitleSourceSettin
 pub use crate::types::_webvtt_source_settings::WebvttSourceSettingsBuilder;
 
 pub use crate::types::_scte35_descriptor_settings::Scte35DescriptorSettingsBuilder;
+
+pub use crate::types::_ac4_bed::Ac4BedBuilder;
 
 pub use crate::types::_input_channel_level::InputChannelLevelBuilder;
 

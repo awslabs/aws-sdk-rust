@@ -377,6 +377,8 @@ pub use crate::types::_mpd_timed_metadata_box_version::MpdTimedMetadataBoxVersio
 
 pub use crate::types::_mxf_afd_signaling::MxfAfdSignaling;
 
+pub use crate::types::_mxf_as10_profile_settings::MxfAs10ProfileSettings;
+
 pub use crate::types::_mxf_profile::MxfProfile;
 
 pub use crate::types::_mxf_uncompressed_audio_wrapping::MxfUncompressedAudioWrapping;
@@ -558,6 +560,8 @@ pub use crate::types::_ttml_destination_settings::TtmlDestinationSettings;
 pub use crate::types::_webvtt_destination_settings::WebvttDestinationSettings;
 
 pub use crate::types::_output_sdt::OutputSdt;
+
+pub use crate::types::_mxf_as10_shim_name::MxfAs10ShimName;
 
 pub use crate::types::_mxf_xavc_duration_mode::MxfXavcDurationMode;
 
@@ -939,6 +943,8 @@ pub use crate::types::_destination_settings::DestinationSettings;
 
 pub use crate::types::_cmaf_encryption_settings::CmafEncryptionSettings;
 
+pub use crate::types::_cmaf_final_segment_fill::CmafFinalSegmentFill;
+
 pub use crate::types::_cmaf_image_based_trick_play::CmafImageBasedTrickPlay;
 
 pub use crate::types::_cmaf_image_based_trick_play_settings::CmafImageBasedTrickPlaySettings;
@@ -973,6 +979,8 @@ pub use crate::types::_dash_iso_group_audio_channel_config_scheme_id_uri::DashIs
 
 pub use crate::types::_dash_iso_encryption_settings::DashIsoEncryptionSettings;
 
+pub use crate::types::_dash_iso_final_segment_fill::DashIsoFinalSegmentFill;
+
 pub use crate::types::_dash_iso_hbbtv_compliance::DashIsoHbbtvCompliance;
 
 pub use crate::types::_dash_iso_image_based_trick_play::DashIsoImageBasedTrickPlay;
@@ -1006,6 +1014,8 @@ pub use crate::types::_hls_codec_specification::HlsCodecSpecification;
 pub use crate::types::_hls_directory_structure::HlsDirectoryStructure;
 
 pub use crate::types::_hls_encryption_settings::HlsEncryptionSettings;
+
+pub use crate::types::_hls_final_segment_fill::HlsFinalSegmentFill;
 
 pub use crate::types::_hls_image_based_trick_play::HlsImageBasedTrickPlay;
 
@@ -1659,6 +1669,8 @@ mod _cmaf_encryption_settings;
 
 mod _cmaf_encryption_type;
 
+mod _cmaf_final_segment_fill;
+
 mod _cmaf_group_settings;
 
 mod _cmaf_image_based_trick_play;
@@ -1758,6 +1770,8 @@ mod _dash_adaptation_set_grouping;
 mod _dash_additional_manifest;
 
 mod _dash_iso_encryption_settings;
+
+mod _dash_iso_final_segment_fill;
 
 mod _dash_iso_group_audio_channel_config_scheme_id_uri;
 
@@ -2157,6 +2171,8 @@ mod _hls_encryption_settings;
 
 mod _hls_encryption_type;
 
+mod _hls_final_segment_fill;
+
 mod _hls_group_settings;
 
 mod _hls_i_frame_only_manifest;
@@ -2448,6 +2464,10 @@ mod _multi_view_input;
 mod _multi_view_settings;
 
 mod _mxf_afd_signaling;
+
+mod _mxf_as10_profile_settings;
+
+mod _mxf_as10_shim_name;
 
 mod _mxf_profile;
 

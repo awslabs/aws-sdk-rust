@@ -7,6 +7,12 @@ pub(crate) mod shape_ab_watermarking_vmask_profile;
 
 pub(crate) mod shape_ac3_settings;
 
+pub(crate) mod shape_ac4_bed;
+
+pub(crate) mod shape_ac4_presentation;
+
+pub(crate) mod shape_ac4_settings;
+
 pub(crate) mod shape_accept_input_device_transfer_input_input;
 
 pub(crate) mod shape_accept_input_device_transfer_output_output;

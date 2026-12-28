@@ -10,6 +10,17 @@ static CMAFINGESTOUTPUTSETTINGS_MEMBER_NAME_MODIFIER: ::aws_smithy_schema::Schem
     0,
 )
 .with_json_name("nameModifier");
+static CMAFINGESTOUTPUTSETTINGS_MEMBER_SWITCHING_SET_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#CmafIngestOutputSettings$SwitchingSetId",
+        "com.amazonaws.medialive",
+        "CmafIngestOutputSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "SwitchingSetId",
+    1,
+)
+.with_json_name("switchingSetId");
 static CMAFINGESTOUTPUTSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medialive#CmafIngestOutputSettings",
@@ -17,7 +28,10 @@ static CMAFINGESTOUTPUTSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         "CmafIngestOutputSettings",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&CMAFINGESTOUTPUTSETTINGS_MEMBER_NAME_MODIFIER],
+    &[
+        &CMAFINGESTOUTPUTSETTINGS_MEMBER_NAME_MODIFIER,
+        &CMAFINGESTOUTPUTSETTINGS_MEMBER_SWITCHING_SET_ID,
+    ],
 );
 impl crate::types::CmafIngestOutputSettings {
     /// The schema for this shape.
@@ -35,6 +49,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CmafIngest
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.name_modifier {
             ser.write_string(&CMAFINGESTOUTPUTSETTINGS_MEMBER_NAME_MODIFIER, val)?;
+        }
+        if let Some(ref val) = self.switching_set_id {
+            ser.write_string(&CMAFINGESTOUTPUTSETTINGS_MEMBER_SWITCHING_SET_ID, val)?;
         }
         Ok(())
     }
@@ -58,6 +75,13 @@ impl crate::types::builders::CmafIngestOutputSettingsBuilder {
                         deser.read_null()?;
                     } else {
                         self.name_modifier = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.switching_set_id = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

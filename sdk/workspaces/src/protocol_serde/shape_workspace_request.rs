@@ -44,6 +44,10 @@ pub fn ser_workspace_request(
     if let Some(var_9) = &input.agentic_persona_configuration_id {
         encoder.str("AgenticPersonaConfigurationId").str(var_9.as_str());
     }
+    if let Some(var_10) = &input.iam_properties {
+        encoder.str("IamProperties");
+        crate::protocol_serde::shape_iam_properties::ser_iam_properties(encoder, var_10)?;
+    }
     encoder.end();
     Ok(())
 }
@@ -96,6 +100,9 @@ pub(crate) fn de_workspace_request(
             }
             "AgenticPersonaConfigurationId" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_agentic_persona_configuration_id(Some(decoder.string()?)))
+            })?,
+            "IamProperties" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_iam_properties(Some(crate::protocol_serde::shape_iam_properties::de_iam_properties(decoder, depth + 1)?)))
             })?,
             _ => {
                 decoder.skip()?;

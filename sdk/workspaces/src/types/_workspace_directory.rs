@@ -62,6 +62,8 @@ pub struct WorkspaceDirectory {
     pub streaming_properties: ::std::option::Option<crate::types::StreamingProperties>,
     /// <p>Indicates how users are set up on the WorkSpace operating system.</p>
     pub workspace_os_user_mode: ::std::option::Option<crate::types::WorkspaceOsUserMode>,
+    /// <p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by <code>IamRoleId</code>.</p>
+    pub iam_properties: ::std::option::Option<crate::types::IamProperties>,
     /// <p>The error message returned.</p>
     pub error_message: ::std::option::Option<::std::string::String>,
 }
@@ -190,6 +192,10 @@ impl WorkspaceDirectory {
     pub fn workspace_os_user_mode(&self) -> ::std::option::Option<&crate::types::WorkspaceOsUserMode> {
         self.workspace_os_user_mode.as_ref()
     }
+    /// <p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by <code>IamRoleId</code>.</p>
+    pub fn iam_properties(&self) -> ::std::option::Option<&crate::types::IamProperties> {
+        self.iam_properties.as_ref()
+    }
     /// <p>The error message returned.</p>
     pub fn error_message(&self) -> ::std::option::Option<&str> {
         self.error_message.as_deref()
@@ -235,6 +241,7 @@ pub struct WorkspaceDirectoryBuilder {
     pub(crate) active_directory_config: ::std::option::Option<crate::types::ActiveDirectoryConfig>,
     pub(crate) streaming_properties: ::std::option::Option<crate::types::StreamingProperties>,
     pub(crate) workspace_os_user_mode: ::std::option::Option<crate::types::WorkspaceOsUserMode>,
+    pub(crate) iam_properties: ::std::option::Option<crate::types::IamProperties>,
     pub(crate) error_message: ::std::option::Option<::std::string::String>,
 }
 impl WorkspaceDirectoryBuilder {
@@ -668,6 +675,20 @@ impl WorkspaceDirectoryBuilder {
     pub fn get_workspace_os_user_mode(&self) -> &::std::option::Option<crate::types::WorkspaceOsUserMode> {
         &self.workspace_os_user_mode
     }
+    /// <p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by <code>IamRoleId</code>.</p>
+    pub fn iam_properties(mut self, input: crate::types::IamProperties) -> Self {
+        self.iam_properties = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by <code>IamRoleId</code>.</p>
+    pub fn set_iam_properties(mut self, input: ::std::option::Option<crate::types::IamProperties>) -> Self {
+        self.iam_properties = input;
+        self
+    }
+    /// <p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by <code>IamRoleId</code>.</p>
+    pub fn get_iam_properties(&self) -> &::std::option::Option<crate::types::IamProperties> {
+        &self.iam_properties
+    }
     /// <p>The error message returned.</p>
     pub fn error_message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.error_message = ::std::option::Option::Some(input.into());
@@ -714,6 +735,7 @@ impl WorkspaceDirectoryBuilder {
             active_directory_config: self.active_directory_config,
             streaming_properties: self.streaming_properties,
             workspace_os_user_mode: self.workspace_os_user_mode,
+            iam_properties: self.iam_properties,
             error_message: self.error_message,
         }
     }

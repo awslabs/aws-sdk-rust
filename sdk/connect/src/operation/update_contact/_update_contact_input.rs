@@ -28,6 +28,11 @@ pub struct UpdateContactInput {
     pub system_endpoint: ::std::option::Option<crate::types::Endpoint>,
     /// <p>The additional recipients of an outbound email. Use this field to update the CC email address recipients of a contact. An empty list clears the existing CC recipients.</p>
     pub additional_recipients: ::std::option::Option<crate::types::NullableAdditionalRecipients>,
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub agent_contact_handling_config: ::std::option::Option<crate::types::AgentContactHandlingConfig>,
 }
 impl UpdateContactInput {
     /// <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -79,6 +84,13 @@ impl UpdateContactInput {
     pub fn additional_recipients(&self) -> ::std::option::Option<&crate::types::NullableAdditionalRecipients> {
         self.additional_recipients.as_ref()
     }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub fn agent_contact_handling_config(&self) -> ::std::option::Option<&crate::types::AgentContactHandlingConfig> {
+        self.agent_contact_handling_config.as_ref()
+    }
 }
 impl ::std::fmt::Debug for UpdateContactInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -94,6 +106,7 @@ impl ::std::fmt::Debug for UpdateContactInput {
         formatter.field("customer_endpoint", &self.customer_endpoint);
         formatter.field("system_endpoint", &self.system_endpoint);
         formatter.field("additional_recipients", &self.additional_recipients);
+        formatter.field("agent_contact_handling_config", &self.agent_contact_handling_config);
         formatter.finish()
     }
 }
@@ -119,6 +132,7 @@ pub struct UpdateContactInputBuilder {
     pub(crate) customer_endpoint: ::std::option::Option<crate::types::Endpoint>,
     pub(crate) system_endpoint: ::std::option::Option<crate::types::Endpoint>,
     pub(crate) additional_recipients: ::std::option::Option<crate::types::NullableAdditionalRecipients>,
+    pub(crate) agent_contact_handling_config: ::std::option::Option<crate::types::AgentContactHandlingConfig>,
 }
 impl UpdateContactInputBuilder {
     /// <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -306,6 +320,29 @@ impl UpdateContactInputBuilder {
     pub fn get_additional_recipients(&self) -> &::std::option::Option<crate::types::NullableAdditionalRecipients> {
         &self.additional_recipients
     }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub fn agent_contact_handling_config(mut self, input: crate::types::AgentContactHandlingConfig) -> Self {
+        self.agent_contact_handling_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub fn set_agent_contact_handling_config(mut self, input: ::std::option::Option<crate::types::AgentContactHandlingConfig>) -> Self {
+        self.agent_contact_handling_config = input;
+        self
+    }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub fn get_agent_contact_handling_config(&self) -> &::std::option::Option<crate::types::AgentContactHandlingConfig> {
+        &self.agent_contact_handling_config
+    }
     /// Consumes the builder and constructs a [`UpdateContactInput`](crate::operation::update_contact::UpdateContactInput).
     pub fn build(
         self,
@@ -322,6 +359,7 @@ impl UpdateContactInputBuilder {
             customer_endpoint: self.customer_endpoint,
             system_endpoint: self.system_endpoint,
             additional_recipients: self.additional_recipients,
+            agent_contact_handling_config: self.agent_contact_handling_config,
         })
     }
 }
@@ -339,6 +377,7 @@ impl ::std::fmt::Debug for UpdateContactInputBuilder {
         formatter.field("customer_endpoint", &self.customer_endpoint);
         formatter.field("system_endpoint", &self.system_endpoint);
         formatter.field("additional_recipients", &self.additional_recipients);
+        formatter.field("agent_contact_handling_config", &self.agent_contact_handling_config);
         formatter.finish()
     }
 }

@@ -293,4 +293,27 @@ impl UpdateContactFluentBuilder {
     pub fn get_additional_recipients(&self) -> &::std::option::Option<crate::types::NullableAdditionalRecipients> {
         self.inner.get_additional_recipients()
     }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub fn agent_contact_handling_config(mut self, input: crate::types::AgentContactHandlingConfig) -> Self {
+        self.inner = self.inner.agent_contact_handling_config(input);
+        self
+    }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub fn set_agent_contact_handling_config(mut self, input: ::std::option::Option<crate::types::AgentContactHandlingConfig>) -> Self {
+        self.inner = self.inner.set_agent_contact_handling_config(input);
+        self
+    }
+    /// <p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p>
+    /// <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p>
+    /// <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>
+    /// <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>
+    pub fn get_agent_contact_handling_config(&self) -> &::std::option::Option<crate::types::AgentContactHandlingConfig> {
+        self.inner.get_agent_contact_handling_config()
+    }
 }

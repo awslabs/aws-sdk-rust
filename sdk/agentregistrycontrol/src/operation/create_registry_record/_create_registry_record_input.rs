@@ -19,7 +19,7 @@ pub struct CreateRegistryRecordInput {
     pub artifact: ::std::option::Option<crate::types::RegistryRecordArtifactUpload>,
     /// <p>The version of the registry record</p>
     pub record_version: ::std::option::Option<::std::string::String>,
-    /// <p>Client token for idempotency</p>
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you. If you call the API directly, you must provide one. If you retry a request with the same client token and the same parameters, the service returns the original record instead of creating a new one.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
     /// <p>The provenance lineage entries for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected.</p>
     pub provenance: ::std::option::Option<::std::vec::Vec<crate::types::Provenance>>,
@@ -62,7 +62,7 @@ impl CreateRegistryRecordInput {
     pub fn record_version(&self) -> ::std::option::Option<&str> {
         self.record_version.as_deref()
     }
-    /// <p>Client token for idempotency</p>
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you. If you call the API directly, you must provide one. If you retry a request with the same client token and the same parameters, the service returns the original record instead of creating a new one.</p>
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
@@ -256,17 +256,17 @@ impl CreateRegistryRecordInputBuilder {
     pub fn get_record_version(&self) -> &::std::option::Option<::std::string::String> {
         &self.record_version
     }
-    /// <p>Client token for idempotency</p>
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you. If you call the API directly, you must provide one. If you retry a request with the same client token and the same parameters, the service returns the original record instead of creating a new one.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Client token for idempotency</p>
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you. If you call the API directly, you must provide one. If you retry a request with the same client token and the same parameters, the service returns the original record instead of creating a new one.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_token = input;
         self
     }
-    /// <p>Client token for idempotency</p>
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you. If you call the API directly, you must provide one. If you retry a request with the same client token and the same parameters, the service returns the original record instead of creating a new one.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }

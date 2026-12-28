@@ -10,6 +10,17 @@ static MXFSETTINGS_MEMBER_AFD_SIGNALING: ::aws_smithy_schema::Schema<'static> = 
     0,
 )
 .with_json_name("afdSignaling");
+static MXFSETTINGS_MEMBER_AS10_PROFILE_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediaconvert#MxfSettings$As10ProfileSettings",
+        "com.amazonaws.mediaconvert",
+        "MxfSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "As10ProfileSettings",
+    1,
+)
+.with_json_name("as10ProfileSettings");
 static MXFSETTINGS_MEMBER_PROFILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediaconvert#MxfSettings$Profile",
@@ -18,7 +29,7 @@ static MXFSETTINGS_MEMBER_PROFILE: ::aws_smithy_schema::Schema<'static> = ::aws_
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Profile",
-    1,
+    2,
 )
 .with_json_name("profile");
 static MXFSETTINGS_MEMBER_UNCOMPRESSED_AUDIO_WRAPPING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -29,7 +40,7 @@ static MXFSETTINGS_MEMBER_UNCOMPRESSED_AUDIO_WRAPPING: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UncompressedAudioWrapping",
-    2,
+    3,
 )
 .with_json_name("uncompressedAudioWrapping");
 static MXFSETTINGS_MEMBER_XAVC_PROFILE_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -40,7 +51,7 @@ static MXFSETTINGS_MEMBER_XAVC_PROFILE_SETTINGS: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "XavcProfileSettings",
-    3,
+    4,
 )
 .with_json_name("xavcProfileSettings");
 static MXFSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -48,6 +59,7 @@ static MXFSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     ::aws_smithy_schema::ShapeType::Structure,
     &[
         &MXFSETTINGS_MEMBER_AFD_SIGNALING,
+        &MXFSETTINGS_MEMBER_AS10_PROFILE_SETTINGS,
         &MXFSETTINGS_MEMBER_PROFILE,
         &MXFSETTINGS_MEMBER_UNCOMPRESSED_AUDIO_WRAPPING,
         &MXFSETTINGS_MEMBER_XAVC_PROFILE_SETTINGS,
@@ -69,6 +81,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MxfSetting
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.afd_signaling {
             ser.write_string(&MXFSETTINGS_MEMBER_AFD_SIGNALING, val.as_str())?;
+        }
+        if let Some(ref val) = self.as10_profile_settings {
+            ser.write_struct(&MXFSETTINGS_MEMBER_AS10_PROFILE_SETTINGS, val)?;
         }
         if let Some(ref val) = self.profile {
             ser.write_string(&MXFSETTINGS_MEMBER_PROFILE, val.as_str())?;
@@ -107,10 +122,17 @@ impl crate::types::builders::MxfSettingsBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.profile = Some(crate::types::MxfProfile::from(deser.read_string(member)?.as_str()));
+                        self.as10_profile_settings = Some(crate::types::MxfAs10ProfileSettings::deserialize(deser)?);
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.profile = Some(crate::types::MxfProfile::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -118,7 +140,7 @@ impl crate::types::builders::MxfSettingsBuilder {
                             Some(crate::types::MxfUncompressedAudioWrapping::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(3) => {
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

@@ -483,6 +483,8 @@ pub use crate::types::_queue_info_input::QueueInfoInput;
 
 pub use crate::types::_nullable_additional_recipients::NullableAdditionalRecipients;
 
+pub use crate::types::_agent_contact_handling_config::AgentContactHandlingConfig;
+
 pub use crate::types::_contact_flow_state::ContactFlowState;
 
 pub use crate::types::_routing_criteria_input::RoutingCriteriaInput;
@@ -1055,6 +1057,8 @@ pub use crate::types::_evaluation_answer_input::EvaluationAnswerInput;
 
 pub use crate::types::_evaluation_note::EvaluationNote;
 
+pub use crate::types::_after_contact_work_handling::AfterContactWorkHandling;
+
 pub use crate::types::_primary_value::PrimaryValue;
 
 pub use crate::types::_update_outbound_email_message_source_type::UpdateOutboundEmailMessageSourceType;
@@ -1433,6 +1437,8 @@ pub use crate::types::_pre_evaluation_filter_operator::PreEvaluationFilterOperat
 
 pub use crate::types::_scenario_known_input::ScenarioKnownInput;
 
+pub use crate::types::_after_contact_work_mode::AfterContactWorkMode;
+
 pub use crate::types::_palette_header::PaletteHeader;
 
 pub use crate::types::_palette_navigation::PaletteNavigation;
@@ -1791,9 +1797,15 @@ mod _after_contact_work_config;
 
 mod _after_contact_work_config_per_channel;
 
+mod _after_contact_work_handling;
+
+mod _after_contact_work_mode;
+
 mod _agent_availability_timer;
 
 mod _agent_config;
+
+mod _agent_contact_handling_config;
 
 mod _agent_contact_reference;
 

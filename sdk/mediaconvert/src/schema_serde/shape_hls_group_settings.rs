@@ -175,6 +175,17 @@ static HLSGROUPSETTINGS_MEMBER_ENCRYPTION: ::aws_smithy_schema::Schema<'static> 
     12,
 )
 .with_json_name("encryption");
+static HLSGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediaconvert#HlsGroupSettings$FinalSegmentFill",
+        "com.amazonaws.mediaconvert",
+        "HlsGroupSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "FinalSegmentFill",
+    13,
+)
+.with_json_name("finalSegmentFill");
 static HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediaconvert#HlsGroupSettings$ImageBasedTrickPlay",
@@ -183,7 +194,7 @@ static HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ImageBasedTrickPlay",
-    13,
+    14,
 )
 .with_json_name("imageBasedTrickPlay");
 static HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -194,7 +205,7 @@ static HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ImageBasedTrickPlaySettings",
-    14,
+    15,
 )
 .with_json_name("imageBasedTrickPlaySettings");
 static HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -215,7 +226,7 @@ static HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::List,
     "ImageBasedTrickPlayVariants",
-    15,
+    16,
 )
 .with_json_name("imageBasedTrickPlayVariants")
 .with_list_member(&HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS_MEMBER);
@@ -227,7 +238,7 @@ static HLSGROUPSETTINGS_MEMBER_MANIFEST_COMPRESSION: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ManifestCompression",
-    16,
+    17,
 )
 .with_json_name("manifestCompression");
 static HLSGROUPSETTINGS_MEMBER_MANIFEST_DURATION_FORMAT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -238,7 +249,7 @@ static HLSGROUPSETTINGS_MEMBER_MANIFEST_DURATION_FORMAT: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ManifestDurationFormat",
-    17,
+    18,
 )
 .with_json_name("manifestDurationFormat");
 static HLSGROUPSETTINGS_MEMBER_MIN_FINAL_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -249,7 +260,7 @@ static HLSGROUPSETTINGS_MEMBER_MIN_FINAL_SEGMENT_LENGTH: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::Double,
     "MinFinalSegmentLength",
-    18,
+    19,
 )
 .with_json_name("minFinalSegmentLength");
 static HLSGROUPSETTINGS_MEMBER_MIN_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -260,7 +271,7 @@ static HLSGROUPSETTINGS_MEMBER_MIN_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "MinSegmentLength",
-    19,
+    20,
 )
 .with_json_name("minSegmentLength");
 static HLSGROUPSETTINGS_MEMBER_OUTPUT_SELECTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -271,7 +282,7 @@ static HLSGROUPSETTINGS_MEMBER_OUTPUT_SELECTION: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "OutputSelection",
-    20,
+    21,
 )
 .with_json_name("outputSelection");
 static HLSGROUPSETTINGS_MEMBER_PROGRAM_DATE_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -282,7 +293,7 @@ static HLSGROUPSETTINGS_MEMBER_PROGRAM_DATE_TIME: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ProgramDateTime",
-    21,
+    22,
 )
 .with_json_name("programDateTime");
 static HLSGROUPSETTINGS_MEMBER_PROGRAM_DATE_TIME_PERIOD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -293,7 +304,7 @@ static HLSGROUPSETTINGS_MEMBER_PROGRAM_DATE_TIME_PERIOD: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "ProgramDateTimePeriod",
-    22,
+    23,
 )
 .with_json_name("programDateTimePeriod");
 static HLSGROUPSETTINGS_MEMBER_PROGRESSIVE_WRITE_HLS_MANIFEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -304,7 +315,7 @@ static HLSGROUPSETTINGS_MEMBER_PROGRESSIVE_WRITE_HLS_MANIFEST: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ProgressiveWriteHlsManifest",
-    23,
+    24,
 )
 .with_json_name("progressiveWriteHlsManifest");
 static HLSGROUPSETTINGS_MEMBER_SEGMENT_CONTROL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -315,7 +326,7 @@ static HLSGROUPSETTINGS_MEMBER_SEGMENT_CONTROL: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SegmentControl",
-    24,
+    25,
 )
 .with_json_name("segmentControl");
 static HLSGROUPSETTINGS_MEMBER_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -326,7 +337,7 @@ static HLSGROUPSETTINGS_MEMBER_SEGMENT_LENGTH: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "SegmentLength",
-    25,
+    26,
 )
 .with_json_name("segmentLength");
 static HLSGROUPSETTINGS_MEMBER_SEGMENT_LENGTH_CONTROL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -337,7 +348,7 @@ static HLSGROUPSETTINGS_MEMBER_SEGMENT_LENGTH_CONTROL: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SegmentLengthControl",
-    26,
+    27,
 )
 .with_json_name("segmentLengthControl");
 static HLSGROUPSETTINGS_MEMBER_SEGMENTS_PER_SUBDIRECTORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -348,7 +359,7 @@ static HLSGROUPSETTINGS_MEMBER_SEGMENTS_PER_SUBDIRECTORY: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "SegmentsPerSubdirectory",
-    27,
+    28,
 )
 .with_json_name("segmentsPerSubdirectory");
 static HLSGROUPSETTINGS_MEMBER_STREAM_INF_RESOLUTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -359,7 +370,7 @@ static HLSGROUPSETTINGS_MEMBER_STREAM_INF_RESOLUTION: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "StreamInfResolution",
-    28,
+    29,
 )
 .with_json_name("streamInfResolution");
 static HLSGROUPSETTINGS_MEMBER_TARGET_DURATION_COMPATIBILITY_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -370,7 +381,7 @@ static HLSGROUPSETTINGS_MEMBER_TARGET_DURATION_COMPATIBILITY_MODE: ::aws_smithy_
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TargetDurationCompatibilityMode",
-    29,
+    30,
 )
 .with_json_name("targetDurationCompatibilityMode");
 static HLSGROUPSETTINGS_MEMBER_TIMED_METADATA_ID3_FRAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -381,7 +392,7 @@ static HLSGROUPSETTINGS_MEMBER_TIMED_METADATA_ID3_FRAME: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TimedMetadataId3Frame",
-    30,
+    31,
 )
 .with_json_name("timedMetadataId3Frame");
 static HLSGROUPSETTINGS_MEMBER_TIMED_METADATA_ID3_PERIOD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -392,7 +403,7 @@ static HLSGROUPSETTINGS_MEMBER_TIMED_METADATA_ID3_PERIOD: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "TimedMetadataId3Period",
-    31,
+    32,
 )
 .with_json_name("timedMetadataId3Period");
 static HLSGROUPSETTINGS_MEMBER_TIMESTAMP_DELTA_MILLISECONDS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -403,7 +414,7 @@ static HLSGROUPSETTINGS_MEMBER_TIMESTAMP_DELTA_MILLISECONDS: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "TimestampDeltaMilliseconds",
-    32,
+    33,
 )
 .with_json_name("timestampDeltaMilliseconds");
 static HLSGROUPSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -427,6 +438,7 @@ static HLSGROUPSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &HLSGROUPSETTINGS_MEMBER_DESTINATION_SETTINGS,
         &HLSGROUPSETTINGS_MEMBER_DIRECTORY_STRUCTURE,
         &HLSGROUPSETTINGS_MEMBER_ENCRYPTION,
+        &HLSGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL,
         &HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY,
         &HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_SETTINGS,
         &HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY_VARIANTS,
@@ -525,6 +537,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::HlsGroupSe
         }
         if let Some(ref val) = self.encryption {
             ser.write_struct(&HLSGROUPSETTINGS_MEMBER_ENCRYPTION, val)?;
+        }
+        if let Some(ref val) = self.final_segment_fill {
+            ser.write_string(&HLSGROUPSETTINGS_MEMBER_FINAL_SEGMENT_FILL, val.as_str())?;
         }
         if let Some(ref val) = self.image_based_trick_play {
             ser.write_string(&HLSGROUPSETTINGS_MEMBER_IMAGE_BASED_TRICK_PLAY, val.as_str())?;
@@ -730,17 +745,24 @@ impl crate::types::builders::HlsGroupSettingsBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_based_trick_play = Some(crate::types::HlsImageBasedTrickPlay::from(deser.read_string(member)?.as_str()));
+                        self.final_segment_fill = Some(crate::types::HlsFinalSegmentFill::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_based_trick_play_settings = Some(crate::types::HlsImageBasedTrickPlaySettings::deserialize(deser)?);
+                        self.image_based_trick_play = Some(crate::types::HlsImageBasedTrickPlay::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(15) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.image_based_trick_play_settings = Some(crate::types::HlsImageBasedTrickPlaySettings::deserialize(deser)?);
+                    }
+                }
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -754,56 +776,56 @@ impl crate::types::builders::HlsGroupSettingsBuilder {
                         });
                     }
                 }
-                Some(16) => {
+                Some(17) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.manifest_compression = Some(crate::types::HlsManifestCompression::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(17) => {
+                Some(18) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.manifest_duration_format = Some(crate::types::HlsManifestDurationFormat::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(18) => {
+                Some(19) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.min_final_segment_length = Some(deser.read_double(member)?);
                     }
                 }
-                Some(19) => {
+                Some(20) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.min_segment_length = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(20) => {
+                Some(21) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.output_selection = Some(crate::types::HlsOutputSelection::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(21) => {
+                Some(22) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.program_date_time = Some(crate::types::HlsProgramDateTime::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(22) => {
+                Some(23) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.program_date_time_period = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(23) => {
+                Some(24) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -811,42 +833,42 @@ impl crate::types::builders::HlsGroupSettingsBuilder {
                             Some(crate::types::HlsProgressiveWriteHlsManifest::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(24) => {
+                Some(25) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_control = Some(crate::types::HlsSegmentControl::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(25) => {
+                Some(26) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_length = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(26) => {
+                Some(27) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segment_length_control = Some(crate::types::HlsSegmentLengthControl::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(27) => {
+                Some(28) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.segments_per_subdirectory = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(28) => {
+                Some(29) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.stream_inf_resolution = Some(crate::types::HlsStreamInfResolution::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(29) => {
+                Some(30) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -855,21 +877,21 @@ impl crate::types::builders::HlsGroupSettingsBuilder {
                         ));
                     }
                 }
-                Some(30) => {
+                Some(31) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.timed_metadata_id3_frame = Some(crate::types::HlsTimedMetadataId3Frame::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(31) => {
+                Some(32) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.timed_metadata_id3_period = Some(deser.read_integer(member)?);
                     }
                 }
-                Some(32) => {
+                Some(33) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

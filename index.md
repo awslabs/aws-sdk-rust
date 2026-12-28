@@ -420,6 +420,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | Inspector Scan | [aws-sdk-inspectorscan](https://crates.io/crates/aws-sdk-inspectorscan) ([docs](https://docs.rs/aws-sdk-inspectorscan)) |
 | Inspector2 | [aws-sdk-inspector2](https://crates.io/crates/aws-sdk-inspector2) ([docs](https://docs.rs/aws-sdk-inspector2)) |
 | Interconnect | [aws-sdk-interconnect](https://crates.io/crates/aws-sdk-interconnect) ([docs](https://docs.rs/aws-sdk-interconnect)) |
+| Kiro Admin | [aws-sdk-kiroadmin](https://crates.io/crates/aws-sdk-kiroadmin) ([docs](https://docs.rs/aws-sdk-kiroadmin)) |
 | Lambda MicroVMs | [aws-sdk-lambdamicrovms](https://crates.io/crates/aws-sdk-lambdamicrovms) ([docs](https://docs.rs/aws-sdk-lambdamicrovms)) |
 | Lambda Web | [aws-sdk-lambdaweb](https://crates.io/crates/aws-sdk-lambdaweb) ([docs](https://docs.rs/aws-sdk-lambdaweb)) |
 | MailManager | [aws-sdk-mailmanager](https://crates.io/crates/aws-sdk-mailmanager) ([docs](https://docs.rs/aws-sdk-mailmanager)) |
