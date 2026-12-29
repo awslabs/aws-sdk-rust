@@ -29,6 +29,8 @@ pub use crate::types::_metric_group_response::MetricGroupResponseBuilder;
 
 pub use crate::types::_version_entry_response::VersionEntryResponseBuilder;
 
+pub use crate::types::_version_entry_request::VersionEntryRequestBuilder;
+
 pub use crate::types::_stream_summary::StreamSummaryBuilder;
 
 pub use crate::types::_timespec::TimespecBuilder;

@@ -39,7 +39,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// <p>The action for a major version of a cluster. The following actions are available:</p> <dl> <dt>DEFAULT</dt> <dd> <p>The version accepts connections and is the default for new connections.</p> </dd> <dt>ALLOW</dt> <dd> <p>The version accepts connections that request it, but isn't the default.</p> </dd> <dt>DRAIN</dt> <dd> <p>The version stops accepting new connections and ends existing connections.</p> </dd> <dt>CANCEL</dt> <dd> <p>Aurora DSQL removes the version because the upgrade to it was canceled.</p> </dd> <dt>DECOMMISSION</dt> <dd> <p>Aurora DSQL retires the version permanently.</p> </dd> </dl>
+/// <p>The action for a major version of a cluster.</p> <p> <code>CANCEL</code> appears only in responses. You can't specify it in an <i>UpdateCluster</i> request. To cancel an upgrade, omit the new version from <code>versions</code>.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
@@ -47,7 +47,7 @@
 pub enum VersionAction {
     /// <p>The version accepts connections that request it, but isn't the default.</p>
     Allow,
-    /// <p>Aurora DSQL removes the version because the upgrade to it was canceled.</p>
+    /// <p>Aurora DSQL removes the version because the upgrade to it was canceled. This action appears only in responses. You can't specify it in an <i>UpdateCluster</i> request.</p>
     Cancel,
     /// <p>Aurora DSQL retires the version permanently.</p>
     Decommission,

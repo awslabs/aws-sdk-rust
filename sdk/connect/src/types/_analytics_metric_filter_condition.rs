@@ -5,6 +5,7 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AnalyticsMetricFilterCondition {
     /// <p>The alias of the metric.</p>
+    /// <p>Valid metrics for filtering include: <code>CURRENT_ACTIVE_SLOTS</code> | <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> | <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> | <code>CURRENT_SLOTS_ACTIVE</code>.</p>
     pub metric_alias: ::std::string::String,
     /// <p>The comparison operator. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>EQUAL</code> | <code>NOT_APPLICABLE</code>.</p>
     pub comparison: crate::types::AnalyticsMetricConditionComparison,
@@ -13,6 +14,7 @@ pub struct AnalyticsMetricFilterCondition {
 }
 impl AnalyticsMetricFilterCondition {
     /// <p>The alias of the metric.</p>
+    /// <p>Valid metrics for filtering include: <code>CURRENT_ACTIVE_SLOTS</code> | <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> | <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> | <code>CURRENT_SLOTS_ACTIVE</code>.</p>
     pub fn metric_alias(&self) -> &str {
         use std::ops::Deref;
         self.metric_alias.deref()
@@ -45,17 +47,20 @@ pub struct AnalyticsMetricFilterConditionBuilder {
 }
 impl AnalyticsMetricFilterConditionBuilder {
     /// <p>The alias of the metric.</p>
+    /// <p>Valid metrics for filtering include: <code>CURRENT_ACTIVE_SLOTS</code> | <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> | <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> | <code>CURRENT_SLOTS_ACTIVE</code>.</p>
     /// This field is required.
     pub fn metric_alias(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.metric_alias = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The alias of the metric.</p>
+    /// <p>Valid metrics for filtering include: <code>CURRENT_ACTIVE_SLOTS</code> | <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> | <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> | <code>CURRENT_SLOTS_ACTIVE</code>.</p>
     pub fn set_metric_alias(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.metric_alias = input;
         self
     }
     /// <p>The alias of the metric.</p>
+    /// <p>Valid metrics for filtering include: <code>CURRENT_ACTIVE_SLOTS</code> | <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> | <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> | <code>CURRENT_SLOTS_ACTIVE</code>.</p>
     pub fn get_metric_alias(&self) -> &::std::option::Option<::std::string::String> {
         &self.metric_alias
     }

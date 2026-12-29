@@ -128,6 +128,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::AgentsCriteria>(),
                 )
 .insert(
+                    crate::types::AggregateReduction::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AggregateReduction::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AggregateReduction::deserialize(d)?))
+                        },).with_serializable::<crate::types::AggregateReduction>(),
+                )
+.insert(
                     crate::types::AiAgentInfo::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::AiAgentInfo::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::AiAgentInfo::deserialize(d)?))
@@ -1724,6 +1730,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::EvaluationTranscriptPointOfInterest>(),
                 )
 .insert(
+                    crate::types::EventAggregate::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::EventAggregate::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::EventAggregate::deserialize(d)?))
+                        },).with_serializable::<crate::types::EventAggregate>(),
+                )
+.insert(
                     crate::types::EventBridgeActionDefinition::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::EventBridgeActionDefinition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::EventBridgeActionDefinition::deserialize(d)?))
@@ -2972,6 +2984,18 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::Reference>(),
                 )
 .insert(
+                    crate::types::RelatedEventSource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::RelatedEventSource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::RelatedEventSource::deserialize(d)?))
+                        },).with_serializable::<crate::types::RelatedEventSource>(),
+                )
+.insert(
+                    crate::types::RelatedEventSourceCondition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::RelatedEventSourceCondition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::RelatedEventSourceCondition::deserialize(d)?))
+                        },).with_serializable::<crate::types::RelatedEventSourceCondition>(),
+                )
+.insert(
                     crate::types::ReplicationConfiguration::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ReplicationConfiguration::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ReplicationConfiguration::deserialize(d)?))
@@ -3354,6 +3378,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::SignInDistribution::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::SignInDistribution::deserialize(d)?))
                         },).with_serializable::<crate::types::SignInDistribution>(),
+                )
+.insert(
+                    crate::types::SingleEventSelection::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::SingleEventSelection::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::SingleEventSelection::deserialize(d)?))
+                        },).with_serializable::<crate::types::SingleEventSelection>(),
                 )
 .insert(
                     crate::types::SingleSelectQuestionAutomationRule::SCHEMA.shape_id().clone(),

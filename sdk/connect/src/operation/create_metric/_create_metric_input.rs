@@ -13,6 +13,10 @@ pub struct CreateMetricInput {
     pub unit: ::std::option::Option<crate::types::MetricUnit>,
     /// <p>The publish status of the metric. Set to <code>PUBLISHED</code> to make the metric available for use in dashboards and reports, or <code>SAVED</code> to keep it in draft state.</p>
     pub status: ::std::option::Option<crate::types::MetricStatus>,
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric. Calculation components and metric filters refer to that data with the related event source's <code>Alias</code> as a prefix. A metric can use at most three related event sources, and each related event source can be at most two relationships away from the primary event source. If you omit this field, the metric uses only its primary event source. When you provide related event sources, each calculation component must name its metric with <code>MetricName</code>, not <code>MetricId</code>.</p>
+    pub related_event_sources: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>,
+    /// <p>The event source whose rows the metric computes values for. Valid values: <code>contact_record</code>, <code>contact_evaluation_record</code>, and <code>contact_flow_events</code>. You must provide it if <code>RelatedEventSources</code> is non-empty, and you can't provide it otherwise. If you omit it, Amazon Connect infers the primary event source from the first calculation component.</p>
+    pub primary_event_source: ::std::option::Option<::std::string::String>,
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
     /// <p>The description of the metric.</p>
@@ -42,6 +46,16 @@ impl CreateMetricInput {
     /// <p>The publish status of the metric. Set to <code>PUBLISHED</code> to make the metric available for use in dashboards and reports, or <code>SAVED</code> to keep it in draft state.</p>
     pub fn status(&self) -> ::std::option::Option<&crate::types::MetricStatus> {
         self.status.as_ref()
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric. Calculation components and metric filters refer to that data with the related event source's <code>Alias</code> as a prefix. A metric can use at most three related event sources, and each related event source can be at most two relationships away from the primary event source. If you omit this field, the metric uses only its primary event source. When you provide related event sources, each calculation component must name its metric with <code>MetricName</code>, not <code>MetricId</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.related_event_sources.is_none()`.
+    pub fn related_event_sources(&self) -> &[crate::types::RelatedEventSource] {
+        self.related_event_sources.as_deref().unwrap_or_default()
+    }
+    /// <p>The event source whose rows the metric computes values for. Valid values: <code>contact_record</code>, <code>contact_evaluation_record</code>, and <code>contact_flow_events</code>. You must provide it if <code>RelatedEventSources</code> is non-empty, and you can't provide it otherwise. If you omit it, Amazon Connect infers the primary event source from the first calculation component.</p>
+    pub fn primary_event_source(&self) -> ::std::option::Option<&str> {
+        self.primary_event_source.as_deref()
     }
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
     pub fn client_token(&self) -> ::std::option::Option<&str> {
@@ -76,6 +90,8 @@ pub struct CreateMetricInputBuilder {
     pub(crate) metric_calculation: ::std::option::Option<crate::types::MetricCalculation>,
     pub(crate) unit: ::std::option::Option<crate::types::MetricUnit>,
     pub(crate) status: ::std::option::Option<crate::types::MetricStatus>,
+    pub(crate) related_event_sources: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>,
+    pub(crate) primary_event_source: ::std::option::Option<::std::string::String>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) positive_trend_indicator: ::std::option::Option<crate::types::TrendIndicator>,
@@ -156,6 +172,40 @@ impl CreateMetricInputBuilder {
     pub fn get_status(&self) -> &::std::option::Option<crate::types::MetricStatus> {
         &self.status
     }
+    /// Appends an item to `related_event_sources`.
+    ///
+    /// To override the contents of this collection use [`set_related_event_sources`](Self::set_related_event_sources).
+    ///
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric. Calculation components and metric filters refer to that data with the related event source's <code>Alias</code> as a prefix. A metric can use at most three related event sources, and each related event source can be at most two relationships away from the primary event source. If you omit this field, the metric uses only its primary event source. When you provide related event sources, each calculation component must name its metric with <code>MetricName</code>, not <code>MetricId</code>.</p>
+    pub fn related_event_sources(mut self, input: crate::types::RelatedEventSource) -> Self {
+        let mut v = self.related_event_sources.unwrap_or_default();
+        v.push(input);
+        self.related_event_sources = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric. Calculation components and metric filters refer to that data with the related event source's <code>Alias</code> as a prefix. A metric can use at most three related event sources, and each related event source can be at most two relationships away from the primary event source. If you omit this field, the metric uses only its primary event source. When you provide related event sources, each calculation component must name its metric with <code>MetricName</code>, not <code>MetricId</code>.</p>
+    pub fn set_related_event_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>) -> Self {
+        self.related_event_sources = input;
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric. Calculation components and metric filters refer to that data with the related event source's <code>Alias</code> as a prefix. A metric can use at most three related event sources, and each related event source can be at most two relationships away from the primary event source. If you omit this field, the metric uses only its primary event source. When you provide related event sources, each calculation component must name its metric with <code>MetricName</code>, not <code>MetricId</code>.</p>
+    pub fn get_related_event_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>> {
+        &self.related_event_sources
+    }
+    /// <p>The event source whose rows the metric computes values for. Valid values: <code>contact_record</code>, <code>contact_evaluation_record</code>, and <code>contact_flow_events</code>. You must provide it if <code>RelatedEventSources</code> is non-empty, and you can't provide it otherwise. If you omit it, Amazon Connect infers the primary event source from the first calculation component.</p>
+    pub fn primary_event_source(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.primary_event_source = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The event source whose rows the metric computes values for. Valid values: <code>contact_record</code>, <code>contact_evaluation_record</code>, and <code>contact_flow_events</code>. You must provide it if <code>RelatedEventSources</code> is non-empty, and you can't provide it otherwise. If you omit it, Amazon Connect infers the primary event source from the first calculation component.</p>
+    pub fn set_primary_event_source(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.primary_event_source = input;
+        self
+    }
+    /// <p>The event source whose rows the metric computes values for. Valid values: <code>contact_record</code>, <code>contact_evaluation_record</code>, and <code>contact_flow_events</code>. You must provide it if <code>RelatedEventSources</code> is non-empty, and you can't provide it otherwise. If you omit it, Amazon Connect infers the primary event source from the first calculation component.</p>
+    pub fn get_primary_event_source(&self) -> &::std::option::Option<::std::string::String> {
+        &self.primary_event_source
+    }
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_token = ::std::option::Option::Some(input.into());
@@ -228,6 +278,8 @@ impl CreateMetricInputBuilder {
             metric_calculation: self.metric_calculation,
             unit: self.unit,
             status: self.status,
+            related_event_sources: self.related_event_sources,
+            primary_event_source: self.primary_event_source,
             client_token: self.client_token,
             description: self.description,
             positive_trend_indicator: self.positive_trend_indicator,

@@ -49,6 +49,94 @@ async fn force_path_style() {
 }
 
 #[tokio::test]
+async fn force_path_style_with_a_path_in_the_endpoint_url() {
+    for endpoint_url in [
+        "https://example.com/storage/v1/s3",
+        "https://example.com/storage/v1/s3/",
+    ] {
+        let (captured_request, client) =
+            test_client(|b| b.force_path_style(true).endpoint_url(endpoint_url));
+        let _ = client
+            .head_object()
+            .bucket("test-bucket")
+            .key("test-key")
+            .send()
+            .await;
+        assert_eq!(
+            captured_request.expect_request().uri().to_string(),
+            "https://example.com/storage/v1/s3/test-bucket/test-key",
+            "endpoint URL: {endpoint_url}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn virtual_hosted_bucket_with_a_path_in_the_endpoint_url() {
+    for endpoint_url in [
+        "https://example.com/storage/v1/s3",
+        "https://example.com/storage/v1/s3/",
+    ] {
+        let (captured_request, client) = test_client(|b| b.endpoint_url(endpoint_url));
+        let _ = client
+            .head_object()
+            .bucket("test-bucket")
+            .key("test-key")
+            .send()
+            .await;
+        assert_eq!(
+            captured_request.expect_request().uri().to_string(),
+            "https://test-bucket.example.com/storage/v1/s3/test-key",
+            "endpoint URL: {endpoint_url}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn presigned_force_path_style_with_a_path_in_the_endpoint_url() {
+    for endpoint_url in [
+        "https://example.com/storage/v1/s3",
+        "https://example.com/storage/v1/s3/",
+    ] {
+        let (_, client) = test_client(|b| b.force_path_style(true).endpoint_url(endpoint_url));
+        let presigned = client
+            .get_object()
+            .bucket("test-bucket")
+            .key("test-key")
+            .presigned(PresigningConfig::expires_in(Duration::from_secs(30)).unwrap())
+            .await
+            .expect("valid request");
+        assert!(
+            presigned
+                .uri()
+                .starts_with("https://example.com/storage/v1/s3/test-bucket/test-key?"),
+            "endpoint URL: {endpoint_url}, presigned URL: {}",
+            presigned.uri()
+        );
+    }
+}
+
+#[tokio::test]
+async fn ip_address_endpoint_url_with_a_path() {
+    for endpoint_url in [
+        "http://127.0.0.1:9000/minio",
+        "http://127.0.0.1:9000/minio/",
+    ] {
+        let (captured_request, client) = test_client(|b| b.endpoint_url(endpoint_url));
+        let _ = client
+            .head_object()
+            .bucket("test-bucket")
+            .key("test-key")
+            .send()
+            .await;
+        assert_eq!(
+            captured_request.expect_request().uri().to_string(),
+            "http://127.0.0.1:9000/minio/test-bucket/test-key",
+            "endpoint URL: {endpoint_url}"
+        );
+    }
+}
+
+#[tokio::test]
 async fn fips() {
     let (captured_request, client) = test_client(|b| b.use_fips(true));
     let _ = client.list_objects_v2().bucket("test-bucket").send().await;

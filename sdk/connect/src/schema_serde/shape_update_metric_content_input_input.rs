@@ -51,6 +51,37 @@ static UPDATEMETRICCONTENTINPUT_MEMBER_POSITIVE_TREND_INDICATOR: ::aws_smithy_sc
     "PositiveTrendIndicator",
     4,
 );
+static UPDATEMETRICCONTENTINPUT_MEMBER_RELATED_EVENT_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#RelatedEventSourceList$member",
+        "com.amazonaws.connect",
+        "RelatedEventSourceList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static UPDATEMETRICCONTENTINPUT_MEMBER_RELATED_EVENT_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#UpdateMetricContentInput$RelatedEventSources",
+        "com.amazonaws.connect.synthetic",
+        "UpdateMetricContentInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "RelatedEventSources",
+    5,
+)
+.with_list_member(&UPDATEMETRICCONTENTINPUT_MEMBER_RELATED_EVENT_SOURCES_MEMBER);
+static UPDATEMETRICCONTENTINPUT_MEMBER_PRIMARY_EVENT_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#UpdateMetricContentInput$PrimaryEventSource",
+        "com.amazonaws.connect.synthetic",
+        "UpdateMetricContentInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "PrimaryEventSource",
+    6,
+);
 static UPDATEMETRICCONTENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateMetricContentInput",
@@ -64,6 +95,8 @@ static UPDATEMETRICCONTENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         &UPDATEMETRICCONTENTINPUT_MEMBER_METRIC_CALCULATION,
         &UPDATEMETRICCONTENTINPUT_MEMBER_UNIT,
         &UPDATEMETRICCONTENTINPUT_MEMBER_POSITIVE_TREND_INDICATOR,
+        &UPDATEMETRICCONTENTINPUT_MEMBER_RELATED_EVENT_SOURCES,
+        &UPDATEMETRICCONTENTINPUT_MEMBER_PRIMARY_EVENT_SOURCE,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -101,6 +134,20 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.positive_trend_indicator {
             ser.write_string(&UPDATEMETRICCONTENTINPUT_MEMBER_POSITIVE_TREND_INDICATOR, val.as_str())?;
+        }
+        if let Some(ref val) = self.related_event_sources {
+            ser.write_list(
+                &UPDATEMETRICCONTENTINPUT_MEMBER_RELATED_EVENT_SOURCES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::RelatedEventSource::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.primary_event_source {
+            ser.write_string(&UPDATEMETRICCONTENTINPUT_MEMBER_PRIMARY_EVENT_SOURCE, val)?;
         }
         Ok(())
     }
@@ -152,6 +199,27 @@ impl crate::operation::update_metric_content::builders::UpdateMetricContentInput
                         deser.read_null()?;
                     } else {
                         self.positive_trend_indicator = Some(crate::types::TrendIndicator::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.related_event_sources = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::RelatedEventSource::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.primary_event_source = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

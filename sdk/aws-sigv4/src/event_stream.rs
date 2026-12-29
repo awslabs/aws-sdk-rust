@@ -48,7 +48,7 @@
 
 use crate::date_time::{format_date, format_date_time, truncate_subsecs};
 use crate::http_request::SigningError;
-use crate::sign::v4::{calculate_signature, generate_signing_key, sha256_hex_string};
+use crate::sign::v4::{sha256_hex_string, try_calculate_signature, try_generate_signing_key};
 use crate::SigningOutput;
 use aws_credential_types::Credentials;
 use aws_smithy_eventstream::frame::{write_headers_to, write_message_to};
@@ -66,7 +66,7 @@ fn calculate_string_to_sign(
     last_signature: &str,
     time: SystemTime,
     params: &SigningParams<'_>,
-) -> Vec<u8> {
+) -> Result<Vec<u8>, SigningError> {
     // Event Stream string to sign format is documented here:
     // https://docs.aws.amazon.com/transcribe/latest/dg/how-streaming.html
     let date_time_str = format_date_time(time);
@@ -86,9 +86,9 @@ fn calculate_string_to_sign(
     let date_header = Header::new(":date", HeaderValue::Timestamp(time.into()));
     let mut date_buffer = Vec::new();
     write_headers_to(&[date_header], &mut date_buffer).unwrap();
-    writeln!(sts, "{}", sha256_hex_string(&date_buffer)).unwrap();
-    write!(sts, "{}", sha256_hex_string(message_payload)).unwrap();
-    sts
+    writeln!(sts, "{}", sha256_hex_string(&date_buffer)?).unwrap();
+    write!(sts, "{}", sha256_hex_string(message_payload)?).unwrap();
+    Ok(sts)
 }
 
 /// Signs an Event Stream message with the given `credentials`.
@@ -135,14 +135,14 @@ fn sign_payload<'a>(
         .ok_or_else(SigningError::unsupported_identity_type)?;
 
     let signing_key =
-        generate_signing_key(creds.secret_access_key(), time, params.region, params.name);
+        try_generate_signing_key(creds.secret_access_key(), time, params.region, params.name)?;
     let string_to_sign = calculate_string_to_sign(
         message_payload.as_ref().map(|v| &v[..]).unwrap_or(&[]),
         last_signature,
         time,
         params,
-    );
-    let signature = calculate_signature(signing_key, &string_to_sign);
+    )?;
+    let signature = try_calculate_signature(signing_key, &string_to_sign)?;
     tracing::trace!(canonical_request = ?message_payload, string_to_sign = ?string_to_sign, "calculated signing parameters");
 
     // Generate the signed wrapper event frame
@@ -192,15 +192,13 @@ mod tests {
             f2eba0f2e95967ee9fbc6db5e678d2fd599229c0d04b11e4fc8e0f2a02a806c6\
         ";
 
-        let last_signature = sha256_hex_string(b"last message sts");
+        let last_signature = sha256_hex_string(b"last message sts").unwrap();
         assert_eq!(
             expected,
-            std::str::from_utf8(&calculate_string_to_sign(
-                &message_payload,
-                &last_signature,
-                params.time,
-                &params
-            ))
+            std::str::from_utf8(
+                &calculate_string_to_sign(&message_payload, &last_signature, params.time, &params)
+                    .unwrap()
+            )
             .unwrap()
         );
     }
@@ -219,7 +217,7 @@ mod tests {
             settings: (),
         };
 
-        let last_signature = sha256_hex_string(b"last message sts");
+        let last_signature = sha256_hex_string(b"last message sts").unwrap();
         let (signed, signature) = sign_message(&message_to_sign, &last_signature, &params)
             .unwrap()
             .into_parts();
@@ -248,7 +246,7 @@ mod tests {
             time: (UNIX_EPOCH + Duration::new(123_456_789_u64, 1234u32)),
             settings: (),
         };
-        let last_signature = sha256_hex_string(b"last message sts");
+        let last_signature = sha256_hex_string(b"last message sts").unwrap();
 
         // A value over the protocol limit, and a name over the 255-byte limit: both must surface as
         // an error from `sign_message` rather than panicking inside the encoder.

@@ -33,7 +33,7 @@ pub(crate) fn into_credentials(
         .expiry(expiration)
         .provider_name(provider_name);
     if let Some(AssumedRoleUser { arn, .. }) = assumed_role_user {
-        builder.set_account_id(Some(parse_account_id(&arn)?));
+        builder.set_account_id(parse_account_id(&arn));
     }
     Ok(builder.build())
 }
@@ -48,23 +48,12 @@ pub(crate) fn default_session_name(base: &str, ts: SystemTime) -> String {
     format!("{}-{}", base, now.as_millis())
 }
 
-// A subset of functionality extracted from `endpoint_lib::arn::Arn::parse`.
-// `Arn` is `pub(crate)` within generated SDKs, making it inaccessible from `aws-config`.
-// As a result, a subset is inlined here, with less defensive verification
-// since it only deals with the string-form ARN returned by STS.
+// The account ID is optional on credentials, and some S3-compatible STS endpoints return
+// an empty ARN, so an ARN without an account ID component is not an error.
 //
 // TODO(https://github.com/smithy-lang/smithy-rs/issues/4090): Consider making a `pub` Arn parser
-fn parse_account_id(arn: &str) -> Result<AccountId, CredentialsError> {
-    let mut split = arn.splitn(6, ':');
-    let invalid_format =
-        || CredentialsError::unhandled("ARN must have 6 components delimited by `:`");
-    let _arn = split.next().ok_or_else(invalid_format)?;
-    let _partition = split.next().ok_or_else(invalid_format)?;
-    let _service = split.next().ok_or_else(invalid_format)?;
-    let _region = split.next().ok_or_else(invalid_format)?;
-    let account_id = split.next().ok_or_else(invalid_format)?;
-
-    Ok(account_id.into())
+fn parse_account_id(arn: &str) -> Option<AccountId> {
+    arn.split(':').nth(4).map(AccountId::from)
 }
 
 // STS error codes that need the caller to act, such as fixing the role or the identity token.
@@ -112,6 +101,40 @@ mod test {
         PackedPolicyTooLargeException, RegionDisabledException,
     };
     use aws_smithy_types::error::ErrorMetadata;
+
+    fn account_id_for(arn: &str) -> Option<String> {
+        let sts_credentials = StsCredentials::builder()
+            .access_key_id("akid")
+            .secret_access_key("secret")
+            .session_token("token")
+            .expiration(aws_smithy_types::DateTime::from_secs(1_000_000_000))
+            .build()
+            .unwrap();
+        let assumed_role_user = AssumedRoleUser::builder()
+            .assumed_role_id("")
+            .arn(arn)
+            .build()
+            .unwrap();
+        let credentials = into_credentials(Some(sts_credentials), Some(assumed_role_user), "test")
+            .expect("the ARN must not fail the credentials");
+        credentials.account_id().map(|id| id.as_str().to_owned())
+    }
+
+    #[test]
+    fn account_id_is_taken_from_the_assumed_role_arn() {
+        assert_eq!(
+            Some("123456789012".to_owned()),
+            account_id_for("arn:aws:sts::123456789012:assumed-role/role/session")
+        );
+    }
+
+    // Some S3-compatible STS endpoints, such as MinIO, return an empty ARN
+    #[test]
+    fn arn_without_account_id_component_still_yields_credentials() {
+        for arn in ["", "FullAccess", "arn:aws:sts:"] {
+            assert_eq!(None, account_id_for(arn), "{arn:?}");
+        }
+    }
 
     fn error_with_code(code: &str) -> ErrorMetadata {
         ErrorMetadata::builder().code(code).build()

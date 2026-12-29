@@ -5,7 +5,7 @@
 pub struct UpdateMetricContentInput {
     /// <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
     pub instance_id: ::std::option::Option<::std::string::String>,
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub metric_id: ::std::option::Option<::std::string::String>,
     /// <p>The updated calculation definition for the metric.</p>
     pub metric_calculation: ::std::option::Option<crate::types::MetricCalculation>,
@@ -13,13 +13,17 @@ pub struct UpdateMetricContentInput {
     pub unit: ::std::option::Option<crate::types::MetricUnit>,
     /// <p>How an increase in the metric value should be interpreted. Valid values: <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>NEGATIVE</code>.</p>
     pub positive_trend_indicator: ::std::option::Option<crate::types::TrendIndicator>,
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    pub related_event_sources: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>,
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub primary_event_source: ::std::option::Option<::std::string::String>,
 }
 impl UpdateMetricContentInput {
     /// <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
     pub fn instance_id(&self) -> ::std::option::Option<&str> {
         self.instance_id.as_deref()
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn metric_id(&self) -> ::std::option::Option<&str> {
         self.metric_id.as_deref()
     }
@@ -34,6 +38,16 @@ impl UpdateMetricContentInput {
     /// <p>How an increase in the metric value should be interpreted. Valid values: <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>NEGATIVE</code>.</p>
     pub fn positive_trend_indicator(&self) -> ::std::option::Option<&crate::types::TrendIndicator> {
         self.positive_trend_indicator.as_ref()
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.related_event_sources.is_none()`.
+    pub fn related_event_sources(&self) -> &[crate::types::RelatedEventSource] {
+        self.related_event_sources.as_deref().unwrap_or_default()
+    }
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub fn primary_event_source(&self) -> ::std::option::Option<&str> {
+        self.primary_event_source.as_deref()
     }
 }
 impl UpdateMetricContentInput {
@@ -52,6 +66,8 @@ pub struct UpdateMetricContentInputBuilder {
     pub(crate) metric_calculation: ::std::option::Option<crate::types::MetricCalculation>,
     pub(crate) unit: ::std::option::Option<crate::types::MetricUnit>,
     pub(crate) positive_trend_indicator: ::std::option::Option<crate::types::TrendIndicator>,
+    pub(crate) related_event_sources: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>,
+    pub(crate) primary_event_source: ::std::option::Option<::std::string::String>,
 }
 impl UpdateMetricContentInputBuilder {
     /// <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -69,18 +85,18 @@ impl UpdateMetricContentInputBuilder {
     pub fn get_instance_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.instance_id
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     /// This field is required.
     pub fn metric_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.metric_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn set_metric_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.metric_id = input;
         self
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn get_metric_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.metric_id
     }
@@ -126,6 +142,40 @@ impl UpdateMetricContentInputBuilder {
     pub fn get_positive_trend_indicator(&self) -> &::std::option::Option<crate::types::TrendIndicator> {
         &self.positive_trend_indicator
     }
+    /// Appends an item to `related_event_sources`.
+    ///
+    /// To override the contents of this collection use [`set_related_event_sources`](Self::set_related_event_sources).
+    ///
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    pub fn related_event_sources(mut self, input: crate::types::RelatedEventSource) -> Self {
+        let mut v = self.related_event_sources.unwrap_or_default();
+        v.push(input);
+        self.related_event_sources = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    pub fn set_related_event_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>) -> Self {
+        self.related_event_sources = input;
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    pub fn get_related_event_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>> {
+        &self.related_event_sources
+    }
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub fn primary_event_source(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.primary_event_source = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub fn set_primary_event_source(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.primary_event_source = input;
+        self
+    }
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub fn get_primary_event_source(&self) -> &::std::option::Option<::std::string::String> {
+        &self.primary_event_source
+    }
     /// Consumes the builder and constructs a [`UpdateMetricContentInput`](crate::operation::update_metric_content::UpdateMetricContentInput).
     pub fn build(
         self,
@@ -137,6 +187,8 @@ impl UpdateMetricContentInputBuilder {
             metric_calculation: self.metric_calculation,
             unit: self.unit,
             positive_trend_indicator: self.positive_trend_indicator,
+            related_event_sources: self.related_event_sources,
+            primary_event_source: self.primary_event_source,
         })
     }
 }

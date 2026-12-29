@@ -137,4 +137,21 @@ impl CompleteResourceTokenAuthFluentBuilder {
     pub fn get_session_uri(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_session_uri()
     }
+    /// <p>The single-use code issued for this authorization session. AgentCore Identity appends this code to the authorization redirect as the <code>completion_code</code> query parameter. Read the value from the redirect that your application endpoint received, and pass that value through unchanged.</p>
+    /// <p>Treat the completion code as a secret for your session, because any system that has the code can complete that session. Don't write the code to logs, metrics, or error messages. Don't store the code. Don't reuse a code for another session.</p>
+    pub fn completion_code(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.completion_code(input.into());
+        self
+    }
+    /// <p>The single-use code issued for this authorization session. AgentCore Identity appends this code to the authorization redirect as the <code>completion_code</code> query parameter. Read the value from the redirect that your application endpoint received, and pass that value through unchanged.</p>
+    /// <p>Treat the completion code as a secret for your session, because any system that has the code can complete that session. Don't write the code to logs, metrics, or error messages. Don't store the code. Don't reuse a code for another session.</p>
+    pub fn set_completion_code(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_completion_code(input);
+        self
+    }
+    /// <p>The single-use code issued for this authorization session. AgentCore Identity appends this code to the authorization redirect as the <code>completion_code</code> query parameter. Read the value from the redirect that your application endpoint received, and pass that value through unchanged.</p>
+    /// <p>Treat the completion code as a secret for your session, because any system that has the code can complete that session. Don't write the code to logs, metrics, or error messages. Don't store the code. Don't reuse a code for another session.</p>
+    pub fn get_completion_code(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_completion_code()
+    }
 }

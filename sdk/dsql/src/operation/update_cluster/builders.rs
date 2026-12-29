@@ -22,7 +22,7 @@ impl crate::operation::update_cluster::builders::UpdateClusterInputBuilder {
 }
 /// Fluent builder constructing a request to `UpdateCluster`.
 ///
-/// <p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. Use the <i>multiRegionProperties</i> parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region.</p><note>
+/// <p>With the <i>UpdateCluster</i> API, you can modify both single-Region and multi-Region cluster configurations. Use the <i>multiRegionProperties</i> parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region. Use the <i>versions</i> parameter to start and manage a major version upgrade.</p><note>
 /// <p><i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster is in the <code>PENDING_SETUP</code> state. After peering completes, <i>UpdateCluster</i> rejects any request that includes <i>multiRegionProperties</i>. To use a different witness Region or peer clusters, create a new multi-Region cluster.</p>
 /// <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p>
 /// </note>
@@ -42,6 +42,15 @@ impl crate::operation::update_cluster::builders::UpdateClusterInputBuilder {
 /// </dt>
 /// <dd>
 /// <p>With this permission, you can set the cluster's recovery period. You need this permission when you specify <code>recoveryPeriodInDays</code>.</p>
+/// <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code></p>
+/// </dd>
+/// </dl>
+/// <dl>
+/// <dt>
+/// dsql:UpdateClusterVersions
+/// </dt>
+/// <dd>
+/// <p>To specify <code>versions</code> in <i>UpdateCluster</i>, you must have the <code>dsql:UpdateClusterVersions</code> permission. You specify <code>versions</code> to start and manage a major version upgrade of the cluster.</p>
 /// <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code></p>
 /// </dd>
 /// </dl>
@@ -305,5 +314,66 @@ impl UpdateClusterFluentBuilder {
     /// <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
     pub fn get_metric_groups(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MetricGroupRequest>> {
         self.inner.get_metric_groups()
+    }
+    ///
+    /// Appends an item to `versions`.
+    ///
+    /// To override the contents of this collection use [`set_versions`](Self::set_versions).
+    ///
+    /// <p>The complete list of major versions for the cluster, with the action for each version. This list replaces the current list. If you omit this parameter, the versions don't change.</p>
+    /// <p>You can specify <code>versions</code> only for a cluster that has the <code>version-upgrades</code> early-access feature. To enable this feature, specify it in <code>earlyAccess</code> when you create the cluster with <i>CreateCluster</i>. You can't add it later. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
+    /// <p>The list can contain at most two versions. Each version can appear only once, and exactly one version must have the <code>DEFAULT</code> action. Use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To start an upgrade, keep the current version as <code>DEFAULT</code> and add the new version with the <code>ALLOW</code> action. You can't add a new version as <code>DEFAULT</code>.</p></li>
+    /// <li>
+    /// <p>To make the new version the default for new connections, specify <code>DEFAULT</code> for the new version and <code>ALLOW</code> for the previous version.</p></li>
+    /// <li>
+    /// <p>To retire the previous version, specify <code>DRAIN</code> for it. After the drain is complete, specify <code>DECOMMISSION</code>. You can't undo <code>DECOMMISSION</code>. After the decommission is complete, <i>GetCluster</i> continues to return the most recently decommissioned version, with the <code>DECOMMISSION</code> action and the <code>COMPLETE</code> status.</p></li>
+    /// <li>
+    /// <p>To cancel an upgrade, omit the new version from the list. You can't specify <code>CANCEL</code>.</p></li>
+    /// </ul>
+    /// <p><i>UpdateCluster</i> returns before the change is complete. To view the action and status of each version, use <i>GetCluster</i>.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
+    pub fn versions(mut self, input: crate::types::VersionEntryRequest) -> Self {
+        self.inner = self.inner.versions(input);
+        self
+    }
+    /// <p>The complete list of major versions for the cluster, with the action for each version. This list replaces the current list. If you omit this parameter, the versions don't change.</p>
+    /// <p>You can specify <code>versions</code> only for a cluster that has the <code>version-upgrades</code> early-access feature. To enable this feature, specify it in <code>earlyAccess</code> when you create the cluster with <i>CreateCluster</i>. You can't add it later. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
+    /// <p>The list can contain at most two versions. Each version can appear only once, and exactly one version must have the <code>DEFAULT</code> action. Use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To start an upgrade, keep the current version as <code>DEFAULT</code> and add the new version with the <code>ALLOW</code> action. You can't add a new version as <code>DEFAULT</code>.</p></li>
+    /// <li>
+    /// <p>To make the new version the default for new connections, specify <code>DEFAULT</code> for the new version and <code>ALLOW</code> for the previous version.</p></li>
+    /// <li>
+    /// <p>To retire the previous version, specify <code>DRAIN</code> for it. After the drain is complete, specify <code>DECOMMISSION</code>. You can't undo <code>DECOMMISSION</code>. After the decommission is complete, <i>GetCluster</i> continues to return the most recently decommissioned version, with the <code>DECOMMISSION</code> action and the <code>COMPLETE</code> status.</p></li>
+    /// <li>
+    /// <p>To cancel an upgrade, omit the new version from the list. You can't specify <code>CANCEL</code>.</p></li>
+    /// </ul>
+    /// <p><i>UpdateCluster</i> returns before the change is complete. To view the action and status of each version, use <i>GetCluster</i>.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
+    pub fn set_versions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::VersionEntryRequest>>) -> Self {
+        self.inner = self.inner.set_versions(input);
+        self
+    }
+    /// <p>The complete list of major versions for the cluster, with the action for each version. This list replaces the current list. If you omit this parameter, the versions don't change.</p>
+    /// <p>You can specify <code>versions</code> only for a cluster that has the <code>version-upgrades</code> early-access feature. To enable this feature, specify it in <code>earlyAccess</code> when you create the cluster with <i>CreateCluster</i>. You can't add it later. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
+    /// <p>The list can contain at most two versions. Each version can appear only once, and exactly one version must have the <code>DEFAULT</code> action. Use this parameter to do the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To start an upgrade, keep the current version as <code>DEFAULT</code> and add the new version with the <code>ALLOW</code> action. You can't add a new version as <code>DEFAULT</code>.</p></li>
+    /// <li>
+    /// <p>To make the new version the default for new connections, specify <code>DEFAULT</code> for the new version and <code>ALLOW</code> for the previous version.</p></li>
+    /// <li>
+    /// <p>To retire the previous version, specify <code>DRAIN</code> for it. After the drain is complete, specify <code>DECOMMISSION</code>. You can't undo <code>DECOMMISSION</code>. After the decommission is complete, <i>GetCluster</i> continues to return the most recently decommissioned version, with the <code>DECOMMISSION</code> action and the <code>COMPLETE</code> status.</p></li>
+    /// <li>
+    /// <p>To cancel an upgrade, omit the new version from the list. You can't specify <code>CANCEL</code>.</p></li>
+    /// </ul>
+    /// <p><i>UpdateCluster</i> returns before the change is complete. To view the action and status of each version, use <i>GetCluster</i>.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
+    pub fn get_versions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::VersionEntryRequest>> {
+        self.inner.get_versions()
     }
 }

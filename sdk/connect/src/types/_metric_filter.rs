@@ -4,7 +4,29 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct MetricFilter {
-    /// <p>The key identifying the field to filter on.</p>
+    /// <p>The key identifying the field to filter on. Without <code>RelatedEventSources</code>, use a filter key that the component's metric supports. When the metric has <code>RelatedEventSources</code>, use one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To filter on an attribute of the primary event source, use a filter key that the component's metric supports. These filters are supported only when <code>PrimaryEventSource</code> is <code>contact_record</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <attribute></attribute>
+    /// </alias></code> filters on an attribute of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> filters on an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>. Use a <code>NumberCondition</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> filters on the number of related rows. Use a <code>NumberCondition</code>. The related event source must have a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$EXISTS
+    /// </alias></code> filters on whether any related row exists. Use a <code>BooleanCondition</code>.</p></li>
+    /// </ul>
     pub metric_filter_key: ::std::string::String,
     /// <p>Specifies whether the filter condition is negated. When set to <code>true</code>, the filter excludes matching data instead of including it.</p>
     pub negate: bool,
@@ -16,7 +38,29 @@ pub struct MetricFilter {
     pub boolean_condition: ::std::option::Option<crate::types::MetricFilterBooleanCondition>,
 }
 impl MetricFilter {
-    /// <p>The key identifying the field to filter on.</p>
+    /// <p>The key identifying the field to filter on. Without <code>RelatedEventSources</code>, use a filter key that the component's metric supports. When the metric has <code>RelatedEventSources</code>, use one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To filter on an attribute of the primary event source, use a filter key that the component's metric supports. These filters are supported only when <code>PrimaryEventSource</code> is <code>contact_record</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <attribute></attribute>
+    /// </alias></code> filters on an attribute of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> filters on an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>. Use a <code>NumberCondition</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> filters on the number of related rows. Use a <code>NumberCondition</code>. The related event source must have a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$EXISTS
+    /// </alias></code> filters on whether any related row exists. Use a <code>BooleanCondition</code>.</p></li>
+    /// </ul>
     pub fn metric_filter_key(&self) -> &str {
         use std::ops::Deref;
         self.metric_filter_key.deref()
@@ -56,18 +100,84 @@ pub struct MetricFilterBuilder {
     pub(crate) boolean_condition: ::std::option::Option<crate::types::MetricFilterBooleanCondition>,
 }
 impl MetricFilterBuilder {
-    /// <p>The key identifying the field to filter on.</p>
+    /// <p>The key identifying the field to filter on. Without <code>RelatedEventSources</code>, use a filter key that the component's metric supports. When the metric has <code>RelatedEventSources</code>, use one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To filter on an attribute of the primary event source, use a filter key that the component's metric supports. These filters are supported only when <code>PrimaryEventSource</code> is <code>contact_record</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <attribute></attribute>
+    /// </alias></code> filters on an attribute of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> filters on an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>. Use a <code>NumberCondition</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> filters on the number of related rows. Use a <code>NumberCondition</code>. The related event source must have a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$EXISTS
+    /// </alias></code> filters on whether any related row exists. Use a <code>BooleanCondition</code>.</p></li>
+    /// </ul>
     /// This field is required.
     pub fn metric_filter_key(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.metric_filter_key = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The key identifying the field to filter on.</p>
+    /// <p>The key identifying the field to filter on. Without <code>RelatedEventSources</code>, use a filter key that the component's metric supports. When the metric has <code>RelatedEventSources</code>, use one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To filter on an attribute of the primary event source, use a filter key that the component's metric supports. These filters are supported only when <code>PrimaryEventSource</code> is <code>contact_record</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <attribute></attribute>
+    /// </alias></code> filters on an attribute of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> filters on an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>. Use a <code>NumberCondition</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> filters on the number of related rows. Use a <code>NumberCondition</code>. The related event source must have a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$EXISTS
+    /// </alias></code> filters on whether any related row exists. Use a <code>BooleanCondition</code>.</p></li>
+    /// </ul>
     pub fn set_metric_filter_key(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.metric_filter_key = input;
         self
     }
-    /// <p>The key identifying the field to filter on.</p>
+    /// <p>The key identifying the field to filter on. Without <code>RelatedEventSources</code>, use a filter key that the component's metric supports. When the metric has <code>RelatedEventSources</code>, use one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To filter on an attribute of the primary event source, use a filter key that the component's metric supports. These filters are supported only when <code>PrimaryEventSource</code> is <code>contact_record</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <attribute></attribute>
+    /// </alias></code> filters on an attribute of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> filters on an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>. Use a <code>NumberCondition</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> filters on the number of related rows. Use a <code>NumberCondition</code>. The related event source must have a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$EXISTS
+    /// </alias></code> filters on whether any related row exists. Use a <code>BooleanCondition</code>.</p></li>
+    /// </ul>
     pub fn get_metric_filter_key(&self) -> &::std::option::Option<::std::string::String> {
         &self.metric_filter_key
     }

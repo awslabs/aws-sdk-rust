@@ -8,6 +8,9 @@ pub struct McpLambdaTargetConfiguration {
     pub lambda_arn: ::std::string::String,
     /// <p>The tool schema for the Lambda function. This schema defines the structure of the tools that the Lambda function provides.</p>
     pub tool_schema: ::std::option::Option<crate::types::ToolSchema>,
+    /// <p>Specifies how the gateway encodes propagated headers and query parameters in the Lambda context object. The gateway adds propagated headers and query parameters to the context object as the <code>bedrockAgentCorePropagatedHeaders</code> and <code>bedrockAgentCorePropagatedQueryParameters</code> fields. If you don't specify a value, the gateway uses <code>JSON_NESTED</code>.</p>
+    /// <p>If your Lambda function uses a strongly typed runtime, such as the Java managed runtime, you must set this value to <code>JSON_STRING</code> so that your function can parse each propagated field into a typed object. If you use <code>JSON_NESTED</code> with a strongly typed runtime, the function fails before your handler runs. To resolve the failure, update the target and set this value to <code>JSON_STRING</code>. When you update the target and include the Lambda configuration, omitting this field resets the encoding to <code>JSON_NESTED</code>. For more information about propagated headers and query parameters encoding, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html#gateway-lambda-propagated-headers-encoding">Propagated headers and query parameters encoding</a>.</p>
+    pub propagated_headers_encoding: ::std::option::Option<crate::types::PropagatedHeadersEncoding>,
 }
 impl McpLambdaTargetConfiguration {
     /// <p>The Amazon Resource Name (ARN) of the Lambda function. This function is invoked by the gateway to communicate with the target.</p>
@@ -18,6 +21,11 @@ impl McpLambdaTargetConfiguration {
     /// <p>The tool schema for the Lambda function. This schema defines the structure of the tools that the Lambda function provides.</p>
     pub fn tool_schema(&self) -> ::std::option::Option<&crate::types::ToolSchema> {
         self.tool_schema.as_ref()
+    }
+    /// <p>Specifies how the gateway encodes propagated headers and query parameters in the Lambda context object. The gateway adds propagated headers and query parameters to the context object as the <code>bedrockAgentCorePropagatedHeaders</code> and <code>bedrockAgentCorePropagatedQueryParameters</code> fields. If you don't specify a value, the gateway uses <code>JSON_NESTED</code>.</p>
+    /// <p>If your Lambda function uses a strongly typed runtime, such as the Java managed runtime, you must set this value to <code>JSON_STRING</code> so that your function can parse each propagated field into a typed object. If you use <code>JSON_NESTED</code> with a strongly typed runtime, the function fails before your handler runs. To resolve the failure, update the target and set this value to <code>JSON_STRING</code>. When you update the target and include the Lambda configuration, omitting this field resets the encoding to <code>JSON_NESTED</code>. For more information about propagated headers and query parameters encoding, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html#gateway-lambda-propagated-headers-encoding">Propagated headers and query parameters encoding</a>.</p>
+    pub fn propagated_headers_encoding(&self) -> ::std::option::Option<&crate::types::PropagatedHeadersEncoding> {
+        self.propagated_headers_encoding.as_ref()
     }
 }
 impl McpLambdaTargetConfiguration {
@@ -33,6 +41,7 @@ impl McpLambdaTargetConfiguration {
 pub struct McpLambdaTargetConfigurationBuilder {
     pub(crate) lambda_arn: ::std::option::Option<::std::string::String>,
     pub(crate) tool_schema: ::std::option::Option<crate::types::ToolSchema>,
+    pub(crate) propagated_headers_encoding: ::std::option::Option<crate::types::PropagatedHeadersEncoding>,
 }
 impl McpLambdaTargetConfigurationBuilder {
     /// <p>The Amazon Resource Name (ARN) of the Lambda function. This function is invoked by the gateway to communicate with the target.</p>
@@ -65,6 +74,23 @@ impl McpLambdaTargetConfigurationBuilder {
     pub fn get_tool_schema(&self) -> &::std::option::Option<crate::types::ToolSchema> {
         &self.tool_schema
     }
+    /// <p>Specifies how the gateway encodes propagated headers and query parameters in the Lambda context object. The gateway adds propagated headers and query parameters to the context object as the <code>bedrockAgentCorePropagatedHeaders</code> and <code>bedrockAgentCorePropagatedQueryParameters</code> fields. If you don't specify a value, the gateway uses <code>JSON_NESTED</code>.</p>
+    /// <p>If your Lambda function uses a strongly typed runtime, such as the Java managed runtime, you must set this value to <code>JSON_STRING</code> so that your function can parse each propagated field into a typed object. If you use <code>JSON_NESTED</code> with a strongly typed runtime, the function fails before your handler runs. To resolve the failure, update the target and set this value to <code>JSON_STRING</code>. When you update the target and include the Lambda configuration, omitting this field resets the encoding to <code>JSON_NESTED</code>. For more information about propagated headers and query parameters encoding, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html#gateway-lambda-propagated-headers-encoding">Propagated headers and query parameters encoding</a>.</p>
+    pub fn propagated_headers_encoding(mut self, input: crate::types::PropagatedHeadersEncoding) -> Self {
+        self.propagated_headers_encoding = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies how the gateway encodes propagated headers and query parameters in the Lambda context object. The gateway adds propagated headers and query parameters to the context object as the <code>bedrockAgentCorePropagatedHeaders</code> and <code>bedrockAgentCorePropagatedQueryParameters</code> fields. If you don't specify a value, the gateway uses <code>JSON_NESTED</code>.</p>
+    /// <p>If your Lambda function uses a strongly typed runtime, such as the Java managed runtime, you must set this value to <code>JSON_STRING</code> so that your function can parse each propagated field into a typed object. If you use <code>JSON_NESTED</code> with a strongly typed runtime, the function fails before your handler runs. To resolve the failure, update the target and set this value to <code>JSON_STRING</code>. When you update the target and include the Lambda configuration, omitting this field resets the encoding to <code>JSON_NESTED</code>. For more information about propagated headers and query parameters encoding, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html#gateway-lambda-propagated-headers-encoding">Propagated headers and query parameters encoding</a>.</p>
+    pub fn set_propagated_headers_encoding(mut self, input: ::std::option::Option<crate::types::PropagatedHeadersEncoding>) -> Self {
+        self.propagated_headers_encoding = input;
+        self
+    }
+    /// <p>Specifies how the gateway encodes propagated headers and query parameters in the Lambda context object. The gateway adds propagated headers and query parameters to the context object as the <code>bedrockAgentCorePropagatedHeaders</code> and <code>bedrockAgentCorePropagatedQueryParameters</code> fields. If you don't specify a value, the gateway uses <code>JSON_NESTED</code>.</p>
+    /// <p>If your Lambda function uses a strongly typed runtime, such as the Java managed runtime, you must set this value to <code>JSON_STRING</code> so that your function can parse each propagated field into a typed object. If you use <code>JSON_NESTED</code> with a strongly typed runtime, the function fails before your handler runs. To resolve the failure, update the target and set this value to <code>JSON_STRING</code>. When you update the target and include the Lambda configuration, omitting this field resets the encoding to <code>JSON_NESTED</code>. For more information about propagated headers and query parameters encoding, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html#gateway-lambda-propagated-headers-encoding">Propagated headers and query parameters encoding</a>.</p>
+    pub fn get_propagated_headers_encoding(&self) -> &::std::option::Option<crate::types::PropagatedHeadersEncoding> {
+        &self.propagated_headers_encoding
+    }
     /// Consumes the builder and constructs a [`McpLambdaTargetConfiguration`](crate::types::McpLambdaTargetConfiguration).
     /// This method will fail if any of the following fields are not set:
     /// - [`lambda_arn`](crate::types::builders::McpLambdaTargetConfigurationBuilder::lambda_arn)
@@ -77,6 +103,7 @@ impl McpLambdaTargetConfigurationBuilder {
                 )
             })?,
             tool_schema: self.tool_schema,
+            propagated_headers_encoding: self.propagated_headers_encoding,
         })
     }
 }

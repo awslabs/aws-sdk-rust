@@ -17,6 +17,10 @@ pub struct UpdateGraphInput {
     pub compute_configuration: ::std::option::Option<crate::types::ComputeConfiguration>,
     /// <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
     pub deletion_protection: ::std::option::Option<bool>,
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub replica_count: ::std::option::Option<i32>,
 }
 impl UpdateGraphInput {
     /// <p>The unique identifier of the Neptune Analytics graph.</p>
@@ -43,6 +47,12 @@ impl UpdateGraphInput {
     pub fn deletion_protection(&self) -> ::std::option::Option<bool> {
         self.deletion_protection
     }
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub fn replica_count(&self) -> ::std::option::Option<i32> {
+        self.replica_count
+    }
 }
 impl UpdateGraphInput {
     /// Creates a new builder-style object to manufacture [`UpdateGraphInput`](crate::operation::update_graph::UpdateGraphInput).
@@ -60,6 +70,7 @@ pub struct UpdateGraphInputBuilder {
     pub(crate) provisioned_memory: ::std::option::Option<i32>,
     pub(crate) compute_configuration: ::std::option::Option<crate::types::ComputeConfiguration>,
     pub(crate) deletion_protection: ::std::option::Option<bool>,
+    pub(crate) replica_count: ::std::option::Option<i32>,
 }
 impl UpdateGraphInputBuilder {
     /// <p>The unique identifier of the Neptune Analytics graph.</p>
@@ -145,6 +156,26 @@ impl UpdateGraphInputBuilder {
     pub fn get_deletion_protection(&self) -> &::std::option::Option<bool> {
         &self.deletion_protection
     }
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub fn replica_count(mut self, input: i32) -> Self {
+        self.replica_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub fn set_replica_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.replica_count = input;
+        self
+    }
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub fn get_replica_count(&self) -> &::std::option::Option<i32> {
+        &self.replica_count
+    }
     /// Consumes the builder and constructs a [`UpdateGraphInput`](crate::operation::update_graph::UpdateGraphInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::update_graph::UpdateGraphInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::update_graph::UpdateGraphInput {
@@ -153,6 +184,7 @@ impl UpdateGraphInputBuilder {
             provisioned_memory: self.provisioned_memory,
             compute_configuration: self.compute_configuration,
             deletion_protection: self.deletion_protection,
+            replica_count: self.replica_count,
         })
     }
 }

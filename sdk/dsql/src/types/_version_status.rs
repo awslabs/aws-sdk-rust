@@ -38,7 +38,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// <p>The status of the most recent action for a major version of a cluster. The following statuses are available:</p> <dl> <dt>IN_PROGRESS</dt> <dd> <p>The action is in progress.</p> </dd> <dt>PENDING_MULTI_REGION_SYNC</dt> <dd> <p>In a multi-Region cluster, the action is waiting for the peer clusters.</p> </dd> <dt>COMPLETE</dt> <dd> <p>The action is complete.</p> </dd> <dt>FAILED</dt> <dd> <p>The action failed.</p> </dd> </dl>
+/// <p>The status of the most recent action for a major version of a cluster.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,

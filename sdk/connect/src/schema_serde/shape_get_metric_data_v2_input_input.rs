@@ -29,6 +29,27 @@ static GETMETRICDATAV2INPUT_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static
     "EndTime",
     2,
 );
+static GETMETRICDATAV2INPUT_MEMBER_SNAPSHOT_TIMES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#SnapshotTimesList$member",
+        "com.amazonaws.connect",
+        "SnapshotTimesList",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "member",
+    0,
+);
+static GETMETRICDATAV2INPUT_MEMBER_SNAPSHOT_TIMES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#GetMetricDataV2Input$SnapshotTimes",
+        "com.amazonaws.connect.synthetic",
+        "GetMetricDataV2Input",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "SnapshotTimes",
+    3,
+)
+.with_list_member(&GETMETRICDATAV2INPUT_MEMBER_SNAPSHOT_TIMES_MEMBER);
 static GETMETRICDATAV2INPUT_MEMBER_INTERVAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#GetMetricDataV2Input$Interval",
@@ -37,7 +58,7 @@ static GETMETRICDATAV2INPUT_MEMBER_INTERVAL: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "Interval",
-    3,
+    4,
 );
 static GETMETRICDATAV2INPUT_MEMBER_FILTERS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#FiltersV2List$member", "com.amazonaws.connect", "FiltersV2List"),
@@ -53,7 +74,7 @@ static GETMETRICDATAV2INPUT_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Filters",
-    4,
+    5,
 )
 .with_list_member(&GETMETRICDATAV2INPUT_MEMBER_FILTERS_MEMBER);
 static GETMETRICDATAV2INPUT_MEMBER_GROUPINGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -70,7 +91,7 @@ static GETMETRICDATAV2INPUT_MEMBER_GROUPINGS: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Groupings",
-    5,
+    6,
 )
 .with_list_member(&GETMETRICDATAV2INPUT_MEMBER_GROUPINGS_MEMBER);
 static GETMETRICDATAV2INPUT_MEMBER_METRICS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -87,7 +108,7 @@ static GETMETRICDATAV2INPUT_MEMBER_METRICS: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Metrics",
-    6,
+    7,
 )
 .with_list_member(&GETMETRICDATAV2INPUT_MEMBER_METRICS_MEMBER);
 static GETMETRICDATAV2INPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -98,7 +119,7 @@ static GETMETRICDATAV2INPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "NextToken",
-    7,
+    8,
 );
 static GETMETRICDATAV2INPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -108,7 +129,7 @@ static GETMETRICDATAV2INPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "MaxResults",
-    8,
+    9,
 );
 static GETMETRICDATAV2INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -121,6 +142,7 @@ static GETMETRICDATAV2INPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &GETMETRICDATAV2INPUT_MEMBER_RESOURCE_ARN,
         &GETMETRICDATAV2INPUT_MEMBER_START_TIME,
         &GETMETRICDATAV2INPUT_MEMBER_END_TIME,
+        &GETMETRICDATAV2INPUT_MEMBER_SNAPSHOT_TIMES,
         &GETMETRICDATAV2INPUT_MEMBER_INTERVAL,
         &GETMETRICDATAV2INPUT_MEMBER_FILTERS,
         &GETMETRICDATAV2INPUT_MEMBER_GROUPINGS,
@@ -154,6 +176,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_me
         }
         if let Some(ref val) = self.end_time {
             ser.write_timestamp(&GETMETRICDATAV2INPUT_MEMBER_END_TIME, val)?;
+        }
+        if let Some(ref val) = self.snapshot_times {
+            ser.write_list(
+                &GETMETRICDATAV2INPUT_MEMBER_SNAPSHOT_TIMES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_timestamp(&aws_smithy_schema::prelude::TIMESTAMP, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         if let Some(ref val) = self.interval {
             ser.write_struct(&GETMETRICDATAV2INPUT_MEMBER_INTERVAL, val)?;
@@ -239,10 +272,24 @@ impl crate::operation::get_metric_data_v2::builders::GetMetricDataV2InputBuilder
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.interval = Some(crate::types::IntervalDetails::deserialize(deser)?);
+                        self.snapshot_times = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(deser.read_timestamp(&::aws_smithy_schema::prelude::TIMESTAMP)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.interval = Some(crate::types::IntervalDetails::deserialize(deser)?);
+                    }
+                }
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -256,14 +303,14 @@ impl crate::operation::get_metric_data_v2::builders::GetMetricDataV2InputBuilder
                         });
                     }
                 }
-                Some(5) => {
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.groupings = Some(deser.read_string_list(member)?);
                     }
                 }
-                Some(6) => {
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -277,14 +324,14 @@ impl crate::operation::get_metric_data_v2::builders::GetMetricDataV2InputBuilder
                         });
                     }
                 }
-                Some(7) => {
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.next_token = Some(deser.read_string(member)?);
                     }
                 }
-                Some(8) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -306,8 +353,6 @@ impl crate::operation::get_metric_data_v2::GetMetricDataV2Input {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
         builder.resource_arn = builder.resource_arn.or(Some(String::new()));
-        builder.start_time = builder.start_time.or(Some(::aws_smithy_types::DateTime::from_secs(0)));
-        builder.end_time = builder.end_time.or(Some(::aws_smithy_types::DateTime::from_secs(0)));
         builder.filters = builder.filters.or(Some(Vec::new()));
         builder.metrics = builder.metrics.or(Some(Vec::new()));
         builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))

@@ -10,7 +10,7 @@ required-features = ["sigv4a"]
 
 [package]
 name = "aws-sigv4"
-version = "1.7.2"
+version = "1.8.0"
 authors = ["AWS Rust SDK Team <aws-sdk-rust@amazon.com>", "David Barsky <me@davidbarsky.com>"]
 description = "SigV4 signer for HTTP requests and Event Stream messages."
 edition = "2021"
@@ -19,10 +19,11 @@ license = "Apache-2.0"
 repository = "https://github.com/smithy-lang/smithy-rs"
 rust-version = "1.94.1"
 [package.metadata.cargo-udeps.ignore]
-normal = ["hmac", "sha2", "p256", "ecdsa"]
-development = ["sha2"]
+normal = ["hmac", "sha2", "p256", "ecdsa", "openssl"]
+development = ["sha2", "p256"]
 [package.metadata.docs.rs]
-all-features = true
+all-features = false
+features = ["http0-compat", "http1", "sign-http", "sign-eventstream", "sigv4a", "aws-lc-rs"]
 targets = ["x86_64-unknown-linux-gnu"]
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 rustdoc-args = ["--cfg", "docsrs"]
@@ -40,6 +41,7 @@ sigv4a = ["dep:p256", "dep:ecdsa", "dep:crypto-bigint", "dep:subtle", "dep:zeroi
 aws-lc-rs = ["__aws-lc-rs", "aws-lc-rs?/aws-lc-sys"]
 aws-lc-rs-fips = ["__aws-lc-rs", "aws-lc-rs?/fips"]
 __aws-lc-rs = ["dep:aws-lc-rs"]
+openssl = ["dep:openssl"]
 
 [dependencies]
 bytes = "1.11.1"
@@ -86,23 +88,19 @@ optional = true
 version = "2.3.1"
 optional = true
 
-[dependencies.p256]
-version = "0.14.0"
-features = ["ecdsa"]
-optional = true
-
-[dependencies.ecdsa]
-version = "0.17.0"
-optional = true
-
 [dependencies.aws-lc-rs]
 version = "1.18.1"
 optional = true
 default-features = false
 
+[dependencies.openssl]
+version = "0.10.82"
+optional = true
+
 [dependencies.crypto-bigint]
 version = "0.7.10"
 optional = true
+features = ["zeroize"]
 
 [dependencies.subtle]
 version = "2.6.0"
@@ -114,6 +112,15 @@ optional = true
 [target."cfg(not(aws_sdk_fips_only))".dependencies]
 hmac = "0.13"
 sha2 = "0.11"
+
+[target."cfg(not(aws_sdk_fips_only))".dependencies.p256]
+version = "0.14.0"
+features = ["ecdsa"]
+optional = true
+
+[target."cfg(not(aws_sdk_fips_only))".dependencies.ecdsa]
+version = "0.17.0"
+optional = true
 [lints.rust.unexpected_cfgs]
 level = "warn"
 check-cfg = ["cfg(aws_sdk_fips_only)"]
@@ -139,6 +146,10 @@ version = "1.4.0"
 path = "../aws-smithy-runtime-api"
 features = ["client", "test-util"]
 version = "1.23.1"
+
+[dev-dependencies.p256]
+version = "0.14.0"
+features = ["ecdsa"]
 
 [dev-dependencies.time]
 version = "0.3.35"

@@ -43,6 +43,8 @@ pub(crate) mod shape_agent_status_summary;
 
 pub(crate) mod shape_agents_criteria;
 
+pub(crate) mod shape_aggregate_reduction;
+
 pub(crate) mod shape_ai_agent;
 
 pub(crate) mod shape_ai_agent_info;
@@ -1315,6 +1317,8 @@ pub(crate) mod shape_evaluation_transcript_point_of_interest;
 
 pub(crate) mod shape_evaluator_user_union;
 
+pub(crate) mod shape_event_aggregate;
+
 pub(crate) mod shape_event_bridge_action_definition;
 
 pub(crate) mod shape_execution_record;
@@ -2137,6 +2141,14 @@ pub(crate) mod shape_reference;
 
 pub(crate) mod shape_reference_summary;
 
+pub(crate) mod shape_related_event_source;
+
+pub(crate) mod shape_related_event_source_attribute_condition;
+
+pub(crate) mod shape_related_event_source_condition;
+
+pub(crate) mod shape_relationship_cardinality_reduction;
+
 pub(crate) mod shape_release_phone_number_input_input;
 
 pub(crate) mod shape_release_phone_number_output_output;
@@ -2414,6 +2426,8 @@ pub(crate) mod shape_service_quota_exceeded_exception_reason;
 pub(crate) mod shape_sign_in_config;
 
 pub(crate) mod shape_sign_in_distribution;
+
+pub(crate) mod shape_single_event_selection;
 
 pub(crate) mod shape_single_select_question_automation_rule;
 

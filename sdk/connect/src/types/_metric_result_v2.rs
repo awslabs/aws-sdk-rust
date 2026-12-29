@@ -4,19 +4,27 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct MetricResultV2 {
+    /// <p>The type of the result. <code>INTERVAL</code> means that the result covers the time range from <code>StartTime</code> to <code>EndTime</code>. <code>SNAPSHOT</code> means that the result is the value at one timestamp from <code>SnapshotTimes</code>.</p>
+    /// <p>Valid values: <code>INTERVAL</code> | <code>SNAPSHOT</code></p>
+    pub metric_result_type: ::std::option::Option<crate::types::MetricResultType>,
     /// <p>The dimension for the metrics.</p>
     pub dimensions: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
-    /// <p>The interval period with the start and end time for the metrics.</p>
+    /// <p>The interval period with the start and end time for the metrics. For a result with a <code>MetricResultType</code> of <code>SNAPSHOT</code>, <code>StartTime</code> and <code>EndTime</code> both equal the snapshot time.</p>
     pub metric_interval: ::std::option::Option<crate::types::MetricInterval>,
     /// <p>The set of metrics.</p>
     pub collections: ::std::option::Option<::std::vec::Vec<crate::types::MetricDataV2>>,
 }
 impl MetricResultV2 {
+    /// <p>The type of the result. <code>INTERVAL</code> means that the result covers the time range from <code>StartTime</code> to <code>EndTime</code>. <code>SNAPSHOT</code> means that the result is the value at one timestamp from <code>SnapshotTimes</code>.</p>
+    /// <p>Valid values: <code>INTERVAL</code> | <code>SNAPSHOT</code></p>
+    pub fn metric_result_type(&self) -> ::std::option::Option<&crate::types::MetricResultType> {
+        self.metric_result_type.as_ref()
+    }
     /// <p>The dimension for the metrics.</p>
     pub fn dimensions(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.dimensions.as_ref()
     }
-    /// <p>The interval period with the start and end time for the metrics.</p>
+    /// <p>The interval period with the start and end time for the metrics. For a result with a <code>MetricResultType</code> of <code>SNAPSHOT</code>, <code>StartTime</code> and <code>EndTime</code> both equal the snapshot time.</p>
     pub fn metric_interval(&self) -> ::std::option::Option<&crate::types::MetricInterval> {
         self.metric_interval.as_ref()
     }
@@ -38,11 +46,29 @@ impl MetricResultV2 {
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 #[non_exhaustive]
 pub struct MetricResultV2Builder {
+    pub(crate) metric_result_type: ::std::option::Option<crate::types::MetricResultType>,
     pub(crate) dimensions: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) metric_interval: ::std::option::Option<crate::types::MetricInterval>,
     pub(crate) collections: ::std::option::Option<::std::vec::Vec<crate::types::MetricDataV2>>,
 }
 impl MetricResultV2Builder {
+    /// <p>The type of the result. <code>INTERVAL</code> means that the result covers the time range from <code>StartTime</code> to <code>EndTime</code>. <code>SNAPSHOT</code> means that the result is the value at one timestamp from <code>SnapshotTimes</code>.</p>
+    /// <p>Valid values: <code>INTERVAL</code> | <code>SNAPSHOT</code></p>
+    pub fn metric_result_type(mut self, input: crate::types::MetricResultType) -> Self {
+        self.metric_result_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the result. <code>INTERVAL</code> means that the result covers the time range from <code>StartTime</code> to <code>EndTime</code>. <code>SNAPSHOT</code> means that the result is the value at one timestamp from <code>SnapshotTimes</code>.</p>
+    /// <p>Valid values: <code>INTERVAL</code> | <code>SNAPSHOT</code></p>
+    pub fn set_metric_result_type(mut self, input: ::std::option::Option<crate::types::MetricResultType>) -> Self {
+        self.metric_result_type = input;
+        self
+    }
+    /// <p>The type of the result. <code>INTERVAL</code> means that the result covers the time range from <code>StartTime</code> to <code>EndTime</code>. <code>SNAPSHOT</code> means that the result is the value at one timestamp from <code>SnapshotTimes</code>.</p>
+    /// <p>Valid values: <code>INTERVAL</code> | <code>SNAPSHOT</code></p>
+    pub fn get_metric_result_type(&self) -> &::std::option::Option<crate::types::MetricResultType> {
+        &self.metric_result_type
+    }
     /// Adds a key-value pair to `dimensions`.
     ///
     /// To override the contents of this collection use [`set_dimensions`](Self::set_dimensions).
@@ -63,17 +89,17 @@ impl MetricResultV2Builder {
     pub fn get_dimensions(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.dimensions
     }
-    /// <p>The interval period with the start and end time for the metrics.</p>
+    /// <p>The interval period with the start and end time for the metrics. For a result with a <code>MetricResultType</code> of <code>SNAPSHOT</code>, <code>StartTime</code> and <code>EndTime</code> both equal the snapshot time.</p>
     pub fn metric_interval(mut self, input: crate::types::MetricInterval) -> Self {
         self.metric_interval = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The interval period with the start and end time for the metrics.</p>
+    /// <p>The interval period with the start and end time for the metrics. For a result with a <code>MetricResultType</code> of <code>SNAPSHOT</code>, <code>StartTime</code> and <code>EndTime</code> both equal the snapshot time.</p>
     pub fn set_metric_interval(mut self, input: ::std::option::Option<crate::types::MetricInterval>) -> Self {
         self.metric_interval = input;
         self
     }
-    /// <p>The interval period with the start and end time for the metrics.</p>
+    /// <p>The interval period with the start and end time for the metrics. For a result with a <code>MetricResultType</code> of <code>SNAPSHOT</code>, <code>StartTime</code> and <code>EndTime</code> both equal the snapshot time.</p>
     pub fn get_metric_interval(&self) -> &::std::option::Option<crate::types::MetricInterval> {
         &self.metric_interval
     }
@@ -100,6 +126,7 @@ impl MetricResultV2Builder {
     /// Consumes the builder and constructs a [`MetricResultV2`](crate::types::MetricResultV2).
     pub fn build(self) -> crate::types::MetricResultV2 {
         crate::types::MetricResultV2 {
+            metric_result_type: self.metric_result_type,
             dimensions: self.dimensions,
             metric_interval: self.metric_interval,
             collections: self.collections,

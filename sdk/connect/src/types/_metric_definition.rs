@@ -38,12 +38,14 @@ pub struct MetricDefinition {
     pub supported_stats: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The default stat aggregation for the metric.</p>
     pub default_stat: ::std::option::Option<::std::string::String>,
-    /// <p>Specifies whether the metric can be used inside aggregating statistical functions (SUM, AVG, etc.) in custom metric calculations.</p>
+    /// <p>Specifies whether the metric can be used inside aggregating statistical functions, such as SUM and AVG, in custom metric calculations.</p>
     pub supports_preaggregate_calculation: bool,
     /// <p>Specifies whether the metric can be used as a component of custom metrics.</p>
     pub supports_custom_calculation: bool,
-    /// <p>The primary event source for the metric data.</p>
+    /// <p>The primary event source for the metric data. For a custom metric with non-empty <code>RelatedEventSources</code>, this is the value that you specified. For other custom metrics, Amazon Connect infers it from the first calculation component.</p>
     pub primary_event_source: ::std::option::Option<::std::string::String>,
+    /// <p>The related event sources that the metric joins onto its primary event source. Calculation components and metric filters can read a related event source's attributes, qualified by its <code>Alias</code>, alongside the primary event source's own attributes.</p>
+    pub related_event_sources: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>,
     /// <p>The timestamp type that determines where the metric appears on a time series.</p>
     pub primary_event_source_effective_timestamp_type: ::std::option::Option<::std::string::String>,
     /// <p>The timestamp of when the metric was created.</p>
@@ -136,7 +138,7 @@ impl MetricDefinition {
     pub fn default_stat(&self) -> ::std::option::Option<&str> {
         self.default_stat.as_deref()
     }
-    /// <p>Specifies whether the metric can be used inside aggregating statistical functions (SUM, AVG, etc.) in custom metric calculations.</p>
+    /// <p>Specifies whether the metric can be used inside aggregating statistical functions, such as SUM and AVG, in custom metric calculations.</p>
     pub fn supports_preaggregate_calculation(&self) -> bool {
         self.supports_preaggregate_calculation
     }
@@ -144,9 +146,15 @@ impl MetricDefinition {
     pub fn supports_custom_calculation(&self) -> bool {
         self.supports_custom_calculation
     }
-    /// <p>The primary event source for the metric data.</p>
+    /// <p>The primary event source for the metric data. For a custom metric with non-empty <code>RelatedEventSources</code>, this is the value that you specified. For other custom metrics, Amazon Connect infers it from the first calculation component.</p>
     pub fn primary_event_source(&self) -> ::std::option::Option<&str> {
         self.primary_event_source.as_deref()
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Calculation components and metric filters can read a related event source's attributes, qualified by its <code>Alias</code>, alongside the primary event source's own attributes.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.related_event_sources.is_none()`.
+    pub fn related_event_sources(&self) -> &[crate::types::RelatedEventSource] {
+        self.related_event_sources.as_deref().unwrap_or_default()
     }
     /// <p>The timestamp type that determines where the metric appears on a time series.</p>
     pub fn primary_event_source_effective_timestamp_type(&self) -> ::std::option::Option<&str> {
@@ -208,6 +216,7 @@ pub struct MetricDefinitionBuilder {
     pub(crate) supports_preaggregate_calculation: ::std::option::Option<bool>,
     pub(crate) supports_custom_calculation: ::std::option::Option<bool>,
     pub(crate) primary_event_source: ::std::option::Option<::std::string::String>,
+    pub(crate) related_event_sources: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>,
     pub(crate) primary_event_source_effective_timestamp_type: ::std::option::Option<::std::string::String>,
     pub(crate) created_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) created_user: ::std::option::Option<crate::types::CreatedByInfo>,
@@ -479,18 +488,18 @@ impl MetricDefinitionBuilder {
     pub fn get_default_stat(&self) -> &::std::option::Option<::std::string::String> {
         &self.default_stat
     }
-    /// <p>Specifies whether the metric can be used inside aggregating statistical functions (SUM, AVG, etc.) in custom metric calculations.</p>
+    /// <p>Specifies whether the metric can be used inside aggregating statistical functions, such as SUM and AVG, in custom metric calculations.</p>
     /// This field is required.
     pub fn supports_preaggregate_calculation(mut self, input: bool) -> Self {
         self.supports_preaggregate_calculation = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies whether the metric can be used inside aggregating statistical functions (SUM, AVG, etc.) in custom metric calculations.</p>
+    /// <p>Specifies whether the metric can be used inside aggregating statistical functions, such as SUM and AVG, in custom metric calculations.</p>
     pub fn set_supports_preaggregate_calculation(mut self, input: ::std::option::Option<bool>) -> Self {
         self.supports_preaggregate_calculation = input;
         self
     }
-    /// <p>Specifies whether the metric can be used inside aggregating statistical functions (SUM, AVG, etc.) in custom metric calculations.</p>
+    /// <p>Specifies whether the metric can be used inside aggregating statistical functions, such as SUM and AVG, in custom metric calculations.</p>
     pub fn get_supports_preaggregate_calculation(&self) -> &::std::option::Option<bool> {
         &self.supports_preaggregate_calculation
     }
@@ -509,19 +518,39 @@ impl MetricDefinitionBuilder {
     pub fn get_supports_custom_calculation(&self) -> &::std::option::Option<bool> {
         &self.supports_custom_calculation
     }
-    /// <p>The primary event source for the metric data.</p>
+    /// <p>The primary event source for the metric data. For a custom metric with non-empty <code>RelatedEventSources</code>, this is the value that you specified. For other custom metrics, Amazon Connect infers it from the first calculation component.</p>
     pub fn primary_event_source(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.primary_event_source = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The primary event source for the metric data.</p>
+    /// <p>The primary event source for the metric data. For a custom metric with non-empty <code>RelatedEventSources</code>, this is the value that you specified. For other custom metrics, Amazon Connect infers it from the first calculation component.</p>
     pub fn set_primary_event_source(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.primary_event_source = input;
         self
     }
-    /// <p>The primary event source for the metric data.</p>
+    /// <p>The primary event source for the metric data. For a custom metric with non-empty <code>RelatedEventSources</code>, this is the value that you specified. For other custom metrics, Amazon Connect infers it from the first calculation component.</p>
     pub fn get_primary_event_source(&self) -> &::std::option::Option<::std::string::String> {
         &self.primary_event_source
+    }
+    /// Appends an item to `related_event_sources`.
+    ///
+    /// To override the contents of this collection use [`set_related_event_sources`](Self::set_related_event_sources).
+    ///
+    /// <p>The related event sources that the metric joins onto its primary event source. Calculation components and metric filters can read a related event source's attributes, qualified by its <code>Alias</code>, alongside the primary event source's own attributes.</p>
+    pub fn related_event_sources(mut self, input: crate::types::RelatedEventSource) -> Self {
+        let mut v = self.related_event_sources.unwrap_or_default();
+        v.push(input);
+        self.related_event_sources = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Calculation components and metric filters can read a related event source's attributes, qualified by its <code>Alias</code>, alongside the primary event source's own attributes.</p>
+    pub fn set_related_event_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>) -> Self {
+        self.related_event_sources = input;
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Calculation components and metric filters can read a related event source's attributes, qualified by its <code>Alias</code>, alongside the primary event source's own attributes.</p>
+    pub fn get_related_event_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>> {
+        &self.related_event_sources
     }
     /// <p>The timestamp type that determines where the metric appears on a time series.</p>
     pub fn primary_event_source_effective_timestamp_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -699,6 +728,7 @@ impl MetricDefinitionBuilder {
             supports_preaggregate_calculation: self.supports_preaggregate_calculation.unwrap_or_default(),
             supports_custom_calculation: self.supports_custom_calculation.unwrap_or_default(),
             primary_event_source: self.primary_event_source,
+            related_event_sources: self.related_event_sources,
             primary_event_source_effective_timestamp_type: self.primary_event_source_effective_timestamp_type,
             created_time: self.created_time,
             created_user: self.created_user,

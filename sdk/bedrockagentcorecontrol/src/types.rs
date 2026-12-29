@@ -829,6 +829,8 @@ pub use crate::types::_s3_configuration::S3Configuration;
 
 pub use crate::types::_tool_schema::ToolSchema;
 
+pub use crate::types::_propagated_headers_encoding::PropagatedHeadersEncoding;
+
 pub use crate::types::_mcp_tool_schema_configuration::McpToolSchemaConfiguration;
 
 pub use crate::types::_api_gateway_tool_configuration::ApiGatewayToolConfiguration;
@@ -2054,6 +2056,8 @@ mod _private_key_jwt_config;
 mod _private_key_source;
 
 mod _privilege_mode;
+
+mod _propagated_headers_encoding;
 
 mod _protocol_configuration;
 

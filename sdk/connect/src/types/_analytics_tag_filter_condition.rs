@@ -5,12 +5,14 @@
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AnalyticsTagFilterCondition {
     /// <p>The resource type that the tags belong to.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub resource_type: ::std::string::String,
     /// <p>The tags to match.</p>
     pub values: ::std::option::Option<::std::vec::Vec<crate::types::AnalyticsTagFilterValue>>,
 }
 impl AnalyticsTagFilterCondition {
     /// <p>The resource type that the tags belong to.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub fn resource_type(&self) -> &str {
         use std::ops::Deref;
         self.resource_type.deref()
@@ -38,17 +40,20 @@ pub struct AnalyticsTagFilterConditionBuilder {
 }
 impl AnalyticsTagFilterConditionBuilder {
     /// <p>The resource type that the tags belong to.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     /// This field is required.
     pub fn resource_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.resource_type = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The resource type that the tags belong to.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub fn set_resource_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.resource_type = input;
         self
     }
     /// <p>The resource type that the tags belong to.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub fn get_resource_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.resource_type
     }

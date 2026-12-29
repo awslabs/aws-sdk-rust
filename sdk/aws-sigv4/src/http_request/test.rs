@@ -19,8 +19,64 @@ use std::time::{Duration, SystemTime};
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
+#[cfg(all(feature = "openssl", not(feature = "__aws-lc-rs")))]
+pub(crate) fn run_with_null_openssl_provider(test_name: &str) -> bool {
+    const CHILD_MARKER: &str = "AWS_SIGV4_NULL_PROVIDER_CHILD";
+    if std::env::var_os(CHILD_MARKER).is_some() {
+        return false;
+    }
+
+    let file_name = test_name.replace("::", "-");
+    let config_path = std::env::temp_dir().join(format!(
+        "aws-sigv4-null-provider-{}-{file_name}.cnf",
+        std::process::id()
+    ));
+    std::fs::write(
+        &config_path,
+        "\
+openssl_conf = openssl_init
+
+[openssl_init]
+providers = provider_sect
+
+[provider_sect]
+null = null_sect
+
+[null_sect]
+activate = 1
+",
+    )
+    .expect("write null-provider OpenSSL configuration");
+
+    let output = std::process::Command::new(
+        std::env::current_exe().expect("test executable must be available"),
+    )
+    .args(["--exact", test_name, "--nocapture"])
+    .env("OPENSSL_CONF", &config_path)
+    .env(CHILD_MARKER, "1")
+    .output();
+    let _ = std::fs::remove_file(&config_path);
+    let output = output.expect("run test with the null OpenSSL provider");
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(
+        output.status.success(),
+        "null-provider test subprocess failed\nstdout:\n{stdout}\nstderr:\n{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    // `--exact` that matches nothing is not an error: libtest runs zero tests and exits 0, so a
+    // renamed or moved test would leave this helper reporting success while injecting the fault
+    // into nothing at all. Hold the child to having actually run the one test it was given.
+    assert!(
+        stdout.contains("1 passed"),
+        "the null-provider subprocess ran no test, so `{test_name}` no longer names the test that \
+         calls this helper\nstdout:\n{stdout}"
+    );
+    true
+}
+
 /// Common test suite collection
 #[derive(Debug, Clone, Copy, Eq, PartialEq)]
+#[cfg_attr(not(feature = "sigv4a"), allow(dead_code))]
 enum Collection {
     V4,
     V4A,
@@ -43,6 +99,7 @@ impl SigningSuiteTest {
     }
 
     /// Create a new test from the V4a test suite
+    #[cfg_attr(not(feature = "sigv4a"), allow(dead_code))]
     pub(crate) fn v4a(test_name: &'static str) -> Self {
         Self {
             test_name,
@@ -181,7 +238,8 @@ pub(crate) fn run_v4_test(test_name: &'static str, signature_location: Signature
     );
 
     let expected_string_to_sign = test.string_to_sign(signature_location);
-    let hashed_creq = &crate::sign::v4::sha256_hex_string(actual_creq.to_string().as_bytes());
+    let hashed_creq =
+        &crate::sign::v4::sha256_hex_string(actual_creq.to_string().as_bytes()).unwrap();
     let actual_string_to_sign = StringToSign::new_v4(
         *params.time(),
         params.region().unwrap(),
@@ -347,7 +405,8 @@ pub(crate) mod v4a {
         );
 
         let expected_string_to_sign = test.string_to_sign(signature_location);
-        let hashed_creq = &crate::sign::v4::sha256_hex_string(actual_creq.to_string().as_bytes());
+        let hashed_creq =
+            &crate::sign::v4::sha256_hex_string(actual_creq.to_string().as_bytes()).unwrap();
         let actual_string_to_sign = StringToSign::new_v4a(
             *params.time(),
             params.region_set().unwrap(),

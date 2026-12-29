@@ -374,7 +374,7 @@ impl CreateClusterFluentBuilder {
     /// version-upgrades
     /// </dt>
     /// <dd>
-    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, specify <code>versions</code> in <i>UpdateCluster</i> or use the Aurora DSQL console. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
     /// </dd>
     /// <dt>
     /// preview-versions
@@ -391,6 +391,7 @@ impl CreateClusterFluentBuilder {
     /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
     /// </ul>
     /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
     pub fn early_access(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.early_access(input.into());
         self
@@ -401,7 +402,7 @@ impl CreateClusterFluentBuilder {
     /// version-upgrades
     /// </dt>
     /// <dd>
-    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, specify <code>versions</code> in <i>UpdateCluster</i> or use the Aurora DSQL console. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
     /// </dd>
     /// <dt>
     /// preview-versions
@@ -418,6 +419,7 @@ impl CreateClusterFluentBuilder {
     /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
     /// </ul>
     /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
     pub fn set_early_access(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.inner = self.inner.set_early_access(input);
         self
@@ -428,7 +430,7 @@ impl CreateClusterFluentBuilder {
     /// version-upgrades
     /// </dt>
     /// <dd>
-    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.</p>
+    /// <p>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, specify <code>versions</code> in <i>UpdateCluster</i> or use the Aurora DSQL console. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
     /// </dd>
     /// <dt>
     /// preview-versions
@@ -445,6 +447,7 @@ impl CreateClusterFluentBuilder {
     /// <p>To create an ephemeral cluster from a source, specify <code>ephemeral</code> and <code>version-upgrades</code> in <code>earlyAccess</code>, and omit <code>versions</code>. You can't specify <code>preview-versions</code> together with <code>source</code>.</p></li>
     /// </ul>
     /// <p>You can't add or remove early-access features after you create the cluster.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
     pub fn get_early_access(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         self.inner.get_early_access()
     }

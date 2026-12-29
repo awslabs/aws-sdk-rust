@@ -51,6 +51,8 @@ pub use crate::types::_version_entry_response::VersionEntryResponse;
 
 pub use crate::types::_cluster_status_reason_code::ClusterStatusReasonCode;
 
+pub use crate::types::_version_entry_request::VersionEntryRequest;
+
 pub use crate::types::_stream_summary::StreamSummary;
 
 pub use crate::types::_stream_failure_error_code::StreamFailureErrorCode;
@@ -126,6 +128,8 @@ mod _validation_exception_field;
 mod _validation_exception_reason;
 
 mod _version_action;
+
+mod _version_entry_request;
 
 mod _version_entry_response;
 

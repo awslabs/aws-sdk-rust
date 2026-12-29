@@ -189,6 +189,8 @@ pub use crate::types::_cidr_mapping::CidrMapping;
 
 pub use crate::types::_operation_configuration_union::OperationConfigurationUnion;
 
+pub use crate::types::_resource_configuration::ResourceConfiguration;
+
 pub use crate::types::_network_migration_analysis_job_details::NetworkMigrationAnalysisJobDetails;
 
 pub use crate::types::_network_migration_analysis_result::NetworkMigrationAnalysisResult;
@@ -306,6 +308,8 @@ pub use crate::types::_source_s3_configuration::SourceS3Configuration;
 pub use crate::types::_security_group_configuration::SecurityGroupConfiguration;
 
 pub use crate::types::_security_group_rule_configuration::SecurityGroupRuleConfiguration;
+
+pub use crate::types::_subnet_configuration::SubnetConfiguration;
 
 pub use crate::types::_network_migration_job_status::NetworkMigrationJobStatus;
 
@@ -759,6 +763,8 @@ mod _replication_configuration_template;
 
 mod _replication_type;
 
+mod _resource_configuration;
+
 mod _s3_bucket_source;
 
 mod _s3_configuration;
@@ -818,6 +824,8 @@ mod _start_network_migration_mapping_update_segment;
 mod _storage_configuration;
 
 mod _storage_type;
+
+mod _subnet_configuration;
 
 mod _target_deployment;
 

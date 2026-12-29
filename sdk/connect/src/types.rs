@@ -613,6 +613,8 @@ pub use crate::types::_hours_of_operation_override_config::HoursOfOperationOverr
 
 pub use crate::types::_recurrence_pattern::RecurrencePattern;
 
+pub use crate::types::_related_event_source::RelatedEventSource;
+
 pub use crate::types::_locale_code::LocaleCode;
 
 pub use crate::types::_participant_role::ParticipantRole;
@@ -1117,6 +1119,10 @@ pub use crate::types::_recurrence_frequency::RecurrenceFrequency;
 
 pub use crate::types::_calculation_component::CalculationComponent;
 
+pub use crate::types::_relationship_cardinality::RelationshipCardinality;
+
+pub use crate::types::_relationship_cardinality_reduction::RelationshipCardinalityReduction;
+
 pub use crate::types::_video_capability::VideoCapability;
 
 pub use crate::types::_screen_share_capability::ScreenShareCapability;
@@ -1265,6 +1271,8 @@ pub use crate::types::_statistic::Statistic;
 
 pub use crate::types::_filter_v2_string_condition::FilterV2StringCondition;
 
+pub use crate::types::_metric_result_type::MetricResultType;
+
 pub use crate::types::_metric_interval::MetricInterval;
 
 pub use crate::types::_distribution::Distribution;
@@ -1412,6 +1420,12 @@ pub use crate::types::_performance_category_name::PerformanceCategoryName;
 pub use crate::types::_evaluation_review_notification_recipient_type::EvaluationReviewNotificationRecipientType;
 
 pub use crate::types::_evaluation_review_notification_recipient_value::EvaluationReviewNotificationRecipientValue;
+
+pub use crate::types::_related_event_source_condition::RelatedEventSourceCondition;
+
+pub use crate::types::_single_event_selection::SingleEventSelection;
+
+pub use crate::types::_aggregate_reduction::AggregateReduction;
 
 pub use crate::types::_behavior_type::BehaviorType;
 
@@ -1585,6 +1599,10 @@ pub use crate::types::_evaluation_form_metric_type::EvaluationFormMetricType;
 
 pub use crate::types::_metric_filter::MetricFilter;
 
+pub use crate::types::_related_event_source_attribute_condition::RelatedEventSourceAttributeCondition;
+
+pub use crate::types::_event_position::EventPosition;
+
 pub use crate::types::_cross_channel_workload_behavior::CrossChannelWorkloadBehavior;
 
 pub use crate::types::_field_value::FieldValue;
@@ -1684,6 +1702,8 @@ pub use crate::types::_metric_filter_number_condition::MetricFilterNumberConditi
 pub use crate::types::_metric_filter_string_condition::MetricFilterStringCondition;
 
 pub use crate::types::_metric_filter_boolean_condition::MetricFilterBooleanCondition;
+
+pub use crate::types::_event_aggregate::EventAggregate;
 
 pub use crate::types::_channel_workload_behavior_type::ChannelWorkloadBehaviorType;
 
@@ -1836,6 +1856,8 @@ mod _agent_status_summary;
 mod _agent_status_type;
 
 mod _agents_criteria;
+
+mod _aggregate_reduction;
 
 mod _ai_agent;
 
@@ -2565,7 +2587,11 @@ mod _evaluation_type;
 
 mod _evaluator_user_union;
 
+mod _event_aggregate;
+
 mod _event_bridge_action_definition;
+
+mod _event_position;
 
 mod _event_source_name;
 
@@ -2800,6 +2826,8 @@ mod _metric_filter_string_condition_comparison;
 mod _metric_filter_v2;
 
 mod _metric_interval;
+
+mod _metric_result_type;
 
 mod _metric_result_v2;
 
@@ -3149,6 +3177,16 @@ mod _reference_type;
 
 mod _rehydration_type;
 
+mod _related_event_source;
+
+mod _related_event_source_attribute_condition;
+
+mod _related_event_source_condition;
+
+mod _relationship_cardinality;
+
+mod _relationship_cardinality_reduction;
+
 mod _replication_configuration;
 
 mod _replication_finding;
@@ -3292,6 +3330,8 @@ mod _session_entity_type;
 mod _sign_in_config;
 
 mod _sign_in_distribution;
+
+mod _single_event_selection;
 
 mod _single_select_question_automation_rule;
 

@@ -191,4 +191,24 @@ impl UpdateGraphFluentBuilder {
     pub fn get_deletion_protection(&self) -> &::std::option::Option<bool> {
         self.inner.get_deletion_protection()
     }
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub fn replica_count(mut self, input: i32) -> Self {
+        self.inner = self.inner.replica_count(input);
+        self
+    }
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub fn set_replica_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.inner = self.inner.set_replica_count(input);
+        self
+    }
+    /// <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p><important>
+    /// <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p>
+    /// </important>
+    pub fn get_replica_count(&self) -> &::std::option::Option<i32> {
+        self.inner.get_replica_count()
+    }
 }

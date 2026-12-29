@@ -33,6 +33,8 @@ pub use crate::types::_scte::ScteBuilder;
 
 pub use crate::types::_encryption::EncryptionBuilder;
 
+pub use crate::types::_ts_id3_configuration::TsId3ConfigurationBuilder;
+
 pub use crate::types::_create_hls_manifest_configuration::CreateHlsManifestConfigurationBuilder;
 
 pub use crate::types::_create_low_latency_hls_manifest_configuration::CreateLowLatencyHlsManifestConfigurationBuilder;

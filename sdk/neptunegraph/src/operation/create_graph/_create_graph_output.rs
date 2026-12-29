@@ -274,6 +274,7 @@ impl CreateGraphOutputBuilder {
         &self.provisioned_memory
     }
     /// <p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>
+    /// This field is required.
     pub fn compute_configuration(mut self, input: crate::types::ComputeConfiguration) -> Self {
         self.compute_configuration = ::std::option::Option::Some(input);
         self

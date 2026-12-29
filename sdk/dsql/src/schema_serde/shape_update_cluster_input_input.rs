@@ -81,6 +81,27 @@ static UPDATECLUSTERINPUT_MEMBER_METRIC_GROUPS: ::aws_smithy_schema::Schema<'sta
     6,
 )
 .with_list_member(&UPDATECLUSTERINPUT_MEMBER_METRIC_GROUPS_MEMBER);
+static UPDATECLUSTERINPUT_MEMBER_VERSIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql#VersionEntryRequestList$member",
+        "com.amazonaws.dsql",
+        "VersionEntryRequestList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static UPDATECLUSTERINPUT_MEMBER_VERSIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#UpdateClusterInput$versions",
+        "com.amazonaws.dsql.synthetic",
+        "UpdateClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "versions",
+    7,
+)
+.with_list_member(&UPDATECLUSTERINPUT_MEMBER_VERSIONS_MEMBER);
 static UPDATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql.synthetic#UpdateClusterInput",
@@ -96,6 +117,7 @@ static UPDATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &UPDATECLUSTERINPUT_MEMBER_MULTI_REGION_PROPERTIES,
         &UPDATECLUSTERINPUT_MEMBER_RECOVERY_PERIOD_IN_DAYS,
         &UPDATECLUSTERINPUT_MEMBER_METRIC_GROUPS,
+        &UPDATECLUSTERINPUT_MEMBER_VERSIONS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("POST", "/cluster/{identifier}", None))
@@ -139,6 +161,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::MetricGroupRequest::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.versions {
+            ser.write_list(
+                &UPDATECLUSTERINPUT_MEMBER_VERSIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::VersionEntryRequest::SCHEMA, item)?;
                     }
                     Ok(())
                 },
@@ -211,6 +244,20 @@ impl crate::operation::update_cluster::builders::UpdateClusterInputBuilder {
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
                                 container.push(crate::types::MetricGroupRequest::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.versions = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::VersionEntryRequest::deserialize(deser)?);
                                 Ok(())
                             })?;
                             container

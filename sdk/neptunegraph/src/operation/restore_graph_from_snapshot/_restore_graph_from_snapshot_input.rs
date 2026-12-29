@@ -149,6 +149,7 @@ impl RestoreGraphFromSnapshotInputBuilder {
         &self.provisioned_memory
     }
     /// <p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>
+    /// This field is required.
     pub fn compute_configuration(mut self, input: crate::types::ComputeConfiguration) -> Self {
         self.compute_configuration = ::std::option::Option::Some(input);
         self

@@ -232,6 +232,7 @@ impl CreateGraphInputBuilder {
         &self.provisioned_memory
     }
     /// <p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>
+    /// This field is required.
     pub fn compute_configuration(mut self, input: crate::types::ComputeConfiguration) -> Self {
         self.compute_configuration = ::std::option::Option::Some(input);
         self

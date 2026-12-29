@@ -13,6 +13,9 @@ enum SigningErrorKind {
     FailedToCreateCanonicalRequest {
         source: CanonicalRequestError,
     },
+    FailedToPerformCryptographicOperation {
+        source: crate::crypto::Error,
+    },
     UnsupportedIdentityType,
     #[cfg(feature = "sign-eventstream")]
     FailedToEncodeMessage {
@@ -33,6 +36,12 @@ impl SigningError {
         }
     }
 
+    pub(crate) fn failed_to_perform_cryptographic_operation(source: crate::crypto::Error) -> Self {
+        Self {
+            kind: SigningErrorKind::FailedToPerformCryptographicOperation { source },
+        }
+    }
+
     #[cfg(feature = "sign-eventstream")]
     pub(crate) fn failed_to_encode_message(source: aws_smithy_eventstream::error::Error) -> Self {
         Self {
@@ -46,6 +55,9 @@ impl fmt::Display for SigningError {
         match self.kind {
             SigningErrorKind::FailedToCreateCanonicalRequest { .. } => {
                 write!(f, "failed to create canonical request")
+            }
+            SigningErrorKind::FailedToPerformCryptographicOperation { .. } => {
+                write!(f, "failed to perform cryptographic operation")
             }
             SigningErrorKind::UnsupportedIdentityType => {
                 write!(f, "only 'AWS credentials' are supported for signing")
@@ -62,6 +74,7 @@ impl Error for SigningError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match &self.kind {
             SigningErrorKind::FailedToCreateCanonicalRequest { source } => Some(source),
+            SigningErrorKind::FailedToPerformCryptographicOperation { source } => Some(source),
             SigningErrorKind::UnsupportedIdentityType => None,
             #[cfg(feature = "sign-eventstream")]
             SigningErrorKind::FailedToEncodeMessage { source } => Some(source),
@@ -77,11 +90,18 @@ impl From<CanonicalRequestError> for SigningError {
     }
 }
 
+impl From<crate::crypto::Error> for SigningError {
+    fn from(source: crate::crypto::Error) -> Self {
+        Self::failed_to_perform_cryptographic_operation(source)
+    }
+}
+
 #[derive(Debug)]
 enum CanonicalRequestErrorKind {
     InvalidHeaderName { source: InvalidHeaderName },
     InvalidHeaderValue { source: InvalidHeaderValue },
     InvalidUri { source: InvalidUri },
+    FailedToPerformCryptographicOperation { source: crate::crypto::Error },
     UnsupportedIdentityType,
 }
 
@@ -97,6 +117,9 @@ impl fmt::Display for CanonicalRequestError {
             InvalidHeaderName { .. } => write!(f, "invalid header name"),
             InvalidHeaderValue { .. } => write!(f, "invalid header value"),
             InvalidUri { .. } => write!(f, "the uri was invalid"),
+            FailedToPerformCryptographicOperation { .. } => {
+                write!(f, "failed to perform cryptographic operation")
+            }
             UnsupportedIdentityType => {
                 write!(f, "only AWS credentials are supported for signing")
             }
@@ -111,6 +134,7 @@ impl Error for CanonicalRequestError {
             InvalidHeaderName { source } => Some(source),
             InvalidHeaderValue { source } => Some(source),
             InvalidUri { source } => Some(source),
+            FailedToPerformCryptographicOperation { source } => Some(source),
             UnsupportedIdentityType => None,
         }
     }
@@ -144,6 +168,14 @@ impl From<InvalidUri> for CanonicalRequestError {
     fn from(source: InvalidUri) -> Self {
         Self {
             kind: CanonicalRequestErrorKind::InvalidUri { source },
+        }
+    }
+}
+
+impl From<crate::crypto::Error> for CanonicalRequestError {
+    fn from(source: crate::crypto::Error) -> Self {
+        Self {
+            kind: CanonicalRequestErrorKind::FailedToPerformCryptographicOperation { source },
         }
     }
 }

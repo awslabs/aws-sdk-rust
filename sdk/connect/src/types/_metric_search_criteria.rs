@@ -12,6 +12,8 @@ pub struct MetricSearchCriteria {
     pub string_condition: ::std::option::Option<crate::types::StringCondition>,
     /// <p>A boolean search condition for Search APIs.</p>
     pub boolean_condition: ::std::option::Option<crate::types::BooleanCondition>,
+    /// <p>A datetime search condition for Search APIs.</p>
+    pub date_time_condition: ::std::option::Option<crate::types::DateTimeCondition>,
 }
 impl MetricSearchCriteria {
     /// <p>A list of conditions to be met, where at least one condition must be satisfied.</p>
@@ -34,6 +36,10 @@ impl MetricSearchCriteria {
     pub fn boolean_condition(&self) -> ::std::option::Option<&crate::types::BooleanCondition> {
         self.boolean_condition.as_ref()
     }
+    /// <p>A datetime search condition for Search APIs.</p>
+    pub fn date_time_condition(&self) -> ::std::option::Option<&crate::types::DateTimeCondition> {
+        self.date_time_condition.as_ref()
+    }
 }
 impl MetricSearchCriteria {
     /// Creates a new builder-style object to manufacture [`MetricSearchCriteria`](crate::types::MetricSearchCriteria).
@@ -50,6 +56,7 @@ pub struct MetricSearchCriteriaBuilder {
     pub(crate) and_conditions: ::std::option::Option<::std::vec::Vec<crate::types::MetricSearchCriteria>>,
     pub(crate) string_condition: ::std::option::Option<crate::types::StringCondition>,
     pub(crate) boolean_condition: ::std::option::Option<crate::types::BooleanCondition>,
+    pub(crate) date_time_condition: ::std::option::Option<crate::types::DateTimeCondition>,
 }
 impl MetricSearchCriteriaBuilder {
     /// Appends an item to `or_conditions`.
@@ -120,6 +127,20 @@ impl MetricSearchCriteriaBuilder {
     pub fn get_boolean_condition(&self) -> &::std::option::Option<crate::types::BooleanCondition> {
         &self.boolean_condition
     }
+    /// <p>A datetime search condition for Search APIs.</p>
+    pub fn date_time_condition(mut self, input: crate::types::DateTimeCondition) -> Self {
+        self.date_time_condition = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>A datetime search condition for Search APIs.</p>
+    pub fn set_date_time_condition(mut self, input: ::std::option::Option<crate::types::DateTimeCondition>) -> Self {
+        self.date_time_condition = input;
+        self
+    }
+    /// <p>A datetime search condition for Search APIs.</p>
+    pub fn get_date_time_condition(&self) -> &::std::option::Option<crate::types::DateTimeCondition> {
+        &self.date_time_condition
+    }
     /// Consumes the builder and constructs a [`MetricSearchCriteria`](crate::types::MetricSearchCriteria).
     pub fn build(self) -> crate::types::MetricSearchCriteria {
         crate::types::MetricSearchCriteria {
@@ -127,6 +148,7 @@ impl MetricSearchCriteriaBuilder {
             and_conditions: self.and_conditions,
             string_condition: self.string_condition,
             boolean_condition: self.boolean_condition,
+            date_time_condition: self.date_time_condition,
         }
     }
 }

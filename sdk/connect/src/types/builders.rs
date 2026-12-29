@@ -457,6 +457,8 @@ pub use crate::types::_hours_of_operation_override_config::HoursOfOperationOverr
 
 pub use crate::types::_recurrence_pattern::RecurrencePatternBuilder;
 
+pub use crate::types::_related_event_source::RelatedEventSourceBuilder;
+
 pub use crate::types::_participant_capabilities::ParticipantCapabilitiesBuilder;
 
 pub use crate::types::_user_quick_connect_config::UserQuickConnectConfigBuilder;
@@ -1053,6 +1055,12 @@ pub use crate::types::_evaluation_form_metric_configuration::EvaluationFormMetri
 
 pub use crate::types::_evaluation_review_notification_recipient_value::EvaluationReviewNotificationRecipientValueBuilder;
 
+pub use crate::types::_related_event_source_condition::RelatedEventSourceConditionBuilder;
+
+pub use crate::types::_single_event_selection::SingleEventSelectionBuilder;
+
+pub use crate::types::_aggregate_reduction::AggregateReductionBuilder;
+
 pub use crate::types::_workload_type_concurrency::WorkloadTypeConcurrencyBuilder;
 
 pub use crate::types::_notification_recipient_type::NotificationRecipientTypeBuilder;
@@ -1222,6 +1230,8 @@ pub use crate::types::_metric_filter_number_condition::MetricFilterNumberConditi
 pub use crate::types::_metric_filter_string_condition::MetricFilterStringConditionBuilder;
 
 pub use crate::types::_metric_filter_boolean_condition::MetricFilterBooleanConditionBuilder;
+
+pub use crate::types::_event_aggregate::EventAggregateBuilder;
 
 pub use crate::types::_field_value_union::FieldValueUnionBuilder;
 

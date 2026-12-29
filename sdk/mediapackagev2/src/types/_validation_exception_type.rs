@@ -140,6 +140,8 @@
 ///     ValidationExceptionType::TooManySecrets => { /* ... */ },
 ///     ValidationExceptionType::TsContainerTypeWithDashManifest => { /* ... */ },
 ///     ValidationExceptionType::TsContainerTypeWithMssManifest => { /* ... */ },
+///     ValidationExceptionType::TsId3ConfigurationIncompatibleContainerType => { /* ... */ },
+///     ValidationExceptionType::TsId3ConfigurationIncompatibleInputType => { /* ... */ },
 ///     ValidationExceptionType::UpdatePeriodSmallerThanSegmentDuration => { /* ... */ },
 ///     ValidationExceptionType::UrlInvalid => { /* ... */ },
 ///     ValidationExceptionType::UrlLinkLocalAddress => { /* ... */ },
@@ -435,6 +437,10 @@ pub enum ValidationExceptionType {
     #[allow(missing_docs)] // documentation missing in model
     TsContainerTypeWithMssManifest,
     #[allow(missing_docs)] // documentation missing in model
+    TsId3ConfigurationIncompatibleContainerType,
+    #[allow(missing_docs)] // documentation missing in model
+    TsId3ConfigurationIncompatibleInputType,
+    #[allow(missing_docs)] // documentation missing in model
     UpdatePeriodSmallerThanSegmentDuration,
     #[allow(missing_docs)] // documentation missing in model
     UrlInvalid,
@@ -595,6 +601,8 @@ impl ::std::convert::From<&str> for ValidationExceptionType {
             "TOO_MANY_SECRETS" => ValidationExceptionType::TooManySecrets,
             "TS_CONTAINER_TYPE_WITH_DASH_MANIFEST" => ValidationExceptionType::TsContainerTypeWithDashManifest,
             "TS_CONTAINER_TYPE_WITH_MSS_MANIFEST" => ValidationExceptionType::TsContainerTypeWithMssManifest,
+            "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE" => ValidationExceptionType::TsId3ConfigurationIncompatibleContainerType,
+            "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE" => ValidationExceptionType::TsId3ConfigurationIncompatibleInputType,
             "UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION" => ValidationExceptionType::UpdatePeriodSmallerThanSegmentDuration,
             "URL_INVALID" => ValidationExceptionType::UrlInvalid,
             "URL_LINK_LOCAL_ADDRESS" => ValidationExceptionType::UrlLinkLocalAddress,
@@ -754,6 +762,8 @@ impl ValidationExceptionType {
             ValidationExceptionType::TooManySecrets => "TOO_MANY_SECRETS",
             ValidationExceptionType::TsContainerTypeWithDashManifest => "TS_CONTAINER_TYPE_WITH_DASH_MANIFEST",
             ValidationExceptionType::TsContainerTypeWithMssManifest => "TS_CONTAINER_TYPE_WITH_MSS_MANIFEST",
+            ValidationExceptionType::TsId3ConfigurationIncompatibleContainerType => "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE",
+            ValidationExceptionType::TsId3ConfigurationIncompatibleInputType => "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE",
             ValidationExceptionType::UpdatePeriodSmallerThanSegmentDuration => "UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION",
             ValidationExceptionType::UrlInvalid => "URL_INVALID",
             ValidationExceptionType::UrlLinkLocalAddress => "URL_LINK_LOCAL_ADDRESS",
@@ -898,6 +908,8 @@ impl ValidationExceptionType {
             "TOO_MANY_SECRETS",
             "TS_CONTAINER_TYPE_WITH_DASH_MANIFEST",
             "TS_CONTAINER_TYPE_WITH_MSS_MANIFEST",
+            "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE",
+            "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE",
             "UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION",
             "URL_INVALID",
             "URL_LINK_LOCAL_ADDRESS",
@@ -1077,6 +1089,8 @@ impl ::std::fmt::Display for ValidationExceptionType {
             ValidationExceptionType::TooManySecrets => write!(f, "TOO_MANY_SECRETS"),
             ValidationExceptionType::TsContainerTypeWithDashManifest => write!(f, "TS_CONTAINER_TYPE_WITH_DASH_MANIFEST"),
             ValidationExceptionType::TsContainerTypeWithMssManifest => write!(f, "TS_CONTAINER_TYPE_WITH_MSS_MANIFEST"),
+            ValidationExceptionType::TsId3ConfigurationIncompatibleContainerType => write!(f, "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE"),
+            ValidationExceptionType::TsId3ConfigurationIncompatibleInputType => write!(f, "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE"),
             ValidationExceptionType::UpdatePeriodSmallerThanSegmentDuration => write!(f, "UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION"),
             ValidationExceptionType::UrlInvalid => write!(f, "URL_INVALID"),
             ValidationExceptionType::UrlLinkLocalAddress => write!(f, "URL_LINK_LOCAL_ADDRESS"),

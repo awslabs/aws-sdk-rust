@@ -50,6 +50,37 @@ static CREATEMETRICINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = :
     "Status",
     4,
 );
+static CREATEMETRICINPUT_MEMBER_RELATED_EVENT_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#RelatedEventSourceList$member",
+        "com.amazonaws.connect",
+        "RelatedEventSourceList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static CREATEMETRICINPUT_MEMBER_RELATED_EVENT_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#CreateMetricInput$RelatedEventSources",
+        "com.amazonaws.connect.synthetic",
+        "CreateMetricInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "RelatedEventSources",
+    5,
+)
+.with_list_member(&CREATEMETRICINPUT_MEMBER_RELATED_EVENT_SOURCES_MEMBER);
+static CREATEMETRICINPUT_MEMBER_PRIMARY_EVENT_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#CreateMetricInput$PrimaryEventSource",
+        "com.amazonaws.connect.synthetic",
+        "CreateMetricInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "PrimaryEventSource",
+    6,
+);
 static CREATEMETRICINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#CreateMetricInput$ClientToken",
@@ -58,7 +89,7 @@ static CREATEMETRICINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ClientToken",
-    5,
+    7,
 );
 static CREATEMETRICINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -68,7 +99,7 @@ static CREATEMETRICINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Description",
-    6,
+    8,
 );
 static CREATEMETRICINPUT_MEMBER_POSITIVE_TREND_INDICATOR: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +109,7 @@ static CREATEMETRICINPUT_MEMBER_POSITIVE_TREND_INDICATOR: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "PositiveTrendIndicator",
-    7,
+    9,
 );
 static CREATEMETRICINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
@@ -100,7 +131,7 @@ static CREATEMETRICINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::a
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    8,
+    10,
 )
 .with_map_members(&CREATEMETRICINPUT_MEMBER_TAGS_KEY, &CREATEMETRICINPUT_MEMBER_TAGS_VALUE);
 static CREATEMETRICINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -116,6 +147,8 @@ static CREATEMETRICINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &CREATEMETRICINPUT_MEMBER_METRIC_CALCULATION,
         &CREATEMETRICINPUT_MEMBER_UNIT,
         &CREATEMETRICINPUT_MEMBER_STATUS,
+        &CREATEMETRICINPUT_MEMBER_RELATED_EVENT_SOURCES,
+        &CREATEMETRICINPUT_MEMBER_PRIMARY_EVENT_SOURCE,
         &CREATEMETRICINPUT_MEMBER_CLIENT_TOKEN,
         &CREATEMETRICINPUT_MEMBER_DESCRIPTION,
         &CREATEMETRICINPUT_MEMBER_POSITIVE_TREND_INDICATOR,
@@ -157,6 +190,20 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.status {
             ser.write_string(&CREATEMETRICINPUT_MEMBER_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.related_event_sources {
+            ser.write_list(
+                &CREATEMETRICINPUT_MEMBER_RELATED_EVENT_SOURCES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::RelatedEventSource::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.primary_event_source {
+            ser.write_string(&CREATEMETRICINPUT_MEMBER_PRIMARY_EVENT_SOURCE, val)?;
         }
         if let Some(ref val) = self.client_token {
             ser.write_string(&CREATEMETRICINPUT_MEMBER_CLIENT_TOKEN, val)?;
@@ -235,24 +282,45 @@ impl crate::operation::create_metric::builders::CreateMetricInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.client_token = Some(deser.read_string(member)?);
+                        self.related_event_sources = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::RelatedEventSource::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.description = Some(deser.read_string(member)?);
+                        self.primary_event_source = Some(deser.read_string(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.positive_trend_indicator = Some(crate::types::TrendIndicator::from(deser.read_string(member)?.as_str()));
+                        self.client_token = Some(deser.read_string(member)?);
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.positive_trend_indicator = Some(crate::types::TrendIndicator::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

@@ -117,4 +117,6 @@ pub(crate) mod shape_validation_exception;
 
 pub(crate) mod shape_validation_exception_field;
 
+pub(crate) mod shape_version_entry_request;
+
 pub(crate) mod shape_version_entry_response;

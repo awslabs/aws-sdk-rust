@@ -16,18 +16,18 @@ pub(crate) struct HmacSha256 {
 }
 
 impl HmacSha256 {
-    pub(crate) fn new(key: &[u8]) -> Self {
-        Self {
+    pub(crate) fn new(key: &[u8]) -> Result<Self, super::Error> {
+        Ok(Self {
             mac: Hmac::<Sha256>::new_from_slice(key).expect("HMAC can take key of any size"),
-        }
+        })
     }
 
     pub(crate) fn update(&mut self, data: &[u8]) {
         self.mac.update(data);
     }
 
-    pub(crate) fn finalize(self) -> [u8; SHA256_OUTPUT_SIZE] {
-        self.mac.finalize_fixed().into()
+    pub(crate) fn finalize(self) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
+        Ok(self.mac.finalize_fixed().into())
     }
 }
 
@@ -37,25 +37,26 @@ pub(crate) struct Sha256Hasher {
 }
 
 impl Sha256Hasher {
-    pub(crate) fn new() -> Self {
-        Self {
+    pub(crate) fn new() -> Result<Self, super::Error> {
+        Ok(Self {
             hasher: Sha256::new(),
-        }
+        })
     }
 
-    pub(crate) fn update(&mut self, data: &[u8]) {
+    pub(crate) fn update(&mut self, data: &[u8]) -> Result<(), super::Error> {
         self.hasher.update(data);
+        Ok(())
     }
 
-    pub(crate) fn finalize(self) -> [u8; SHA256_OUTPUT_SIZE] {
-        self.hasher.finalize_fixed().into()
+    pub(crate) fn finalize(self) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
+        Ok(self.hasher.finalize_fixed().into())
     }
 }
 
-pub(crate) fn sha256(data: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
+pub(crate) fn sha256(data: &[u8]) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
     let mut hasher = Sha256::new();
     hasher.update(data);
-    hasher.finalize_fixed().into()
+    Ok(hasher.finalize_fixed().into())
 }
 
 /// One 256-bit block of the SP 800-108 counter-mode KDF with an HMAC-SHA256 PRF.
@@ -64,8 +65,11 @@ pub(crate) fn sha256(data: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
 /// The AWS-LC backend calls that module's own KDF instead, which is the reason this is a backend
 /// function at all; adding a KDF crate to mirror it here would be a new dependency for one HMAC.
 #[cfg(feature = "sigv4a")]
-pub(crate) fn kdf_ctr_hmac_sha256(secret: &[u8], info: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
-    let mut mac = HmacSha256::new(secret);
+pub(crate) fn kdf_ctr_hmac_sha256(
+    secret: &[u8],
+    info: &[u8],
+) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
+    let mut mac = HmacSha256::new(secret)?;
     mac.update(&1i32.to_be_bytes());
     mac.update(info);
     mac.finalize()
@@ -79,7 +83,10 @@ pub(crate) fn kdf_ctr_hmac_sha256(secret: &[u8], info: &[u8]) -> [u8; SHA256_OUT
 /// # Panics
 /// Panics if `private_key` is not 32 bytes, or is not a valid P-256 private key.
 #[cfg(feature = "sigv4a")]
-pub(crate) fn ecdsa_p256_sha256_sign_der(private_key: &[u8], message: &[u8]) -> Vec<u8> {
+pub(crate) fn ecdsa_p256_sha256_sign_der(
+    private_key: &[u8],
+    message: &[u8],
+) -> Result<Vec<u8>, super::Error> {
     use ecdsa::hazmat::sign_prehashed_rfc6979;
     use p256::{NistP256, NonZeroScalar};
     use sha2::Digest as _;
@@ -113,5 +120,5 @@ pub(crate) fn ecdsa_p256_sha256_sign_der(private_key: &[u8], message: &[u8]) -> 
     );
     let z = Sha256::digest(message);
     let (signature, _recovery_id) = sign_prehashed_rfc6979::<NistP256, Sha256>(&scalar, &z, &[]);
-    signature.to_der().as_bytes().to_vec()
+    Ok(signature.to_der().as_bytes().to_vec())
 }

@@ -26,6 +26,8 @@ pub struct NetworkMigrationMapperSegmentConstruct {
     pub enriched_properties: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     /// <p>The construct-type-specific behavioral configuration. Returned by Get, and by List when includeConfiguration is true.</p>
     pub configuration: ::std::option::Option<crate::types::OperationConfigurationUnion>,
+    /// <p>Details of the AWS resource that the construct represents.</p>
+    pub resource_configuration: ::std::option::Option<crate::types::ResourceConfiguration>,
     enriched_properties_v2:
         crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
@@ -74,6 +76,10 @@ impl NetworkMigrationMapperSegmentConstruct {
     pub fn configuration(&self) -> ::std::option::Option<&crate::types::OperationConfigurationUnion> {
         self.configuration.as_ref()
     }
+    /// <p>Details of the AWS resource that the construct represents.</p>
+    pub fn resource_configuration(&self) -> ::std::option::Option<&crate::types::ResourceConfiguration> {
+        self.resource_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for NetworkMigrationMapperSegmentConstruct {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -89,6 +95,7 @@ impl ::std::fmt::Debug for NetworkMigrationMapperSegmentConstruct {
         formatter.field("properties", &self.properties);
         formatter.field("enriched_properties", &self.enriched_properties);
         formatter.field("configuration", &self.configuration);
+        formatter.field("resource_configuration", &self.resource_configuration);
         formatter.finish()
     }
 }
@@ -132,6 +139,7 @@ pub struct NetworkMigrationMapperSegmentConstructBuilder {
     pub(crate) properties: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) enriched_properties: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) configuration: ::std::option::Option<crate::types::OperationConfigurationUnion>,
+    pub(crate) resource_configuration: ::std::option::Option<crate::types::ResourceConfiguration>,
     pub(crate) enriched_properties_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl NetworkMigrationMapperSegmentConstructBuilder {
@@ -306,6 +314,20 @@ impl NetworkMigrationMapperSegmentConstructBuilder {
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::OperationConfigurationUnion> {
         &self.configuration
     }
+    /// <p>Details of the AWS resource that the construct represents.</p>
+    pub fn resource_configuration(mut self, input: crate::types::ResourceConfiguration) -> Self {
+        self.resource_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Details of the AWS resource that the construct represents.</p>
+    pub fn set_resource_configuration(mut self, input: ::std::option::Option<crate::types::ResourceConfiguration>) -> Self {
+        self.resource_configuration = input;
+        self
+    }
+    /// <p>Details of the AWS resource that the construct represents.</p>
+    pub fn get_resource_configuration(&self) -> &::std::option::Option<crate::types::ResourceConfiguration> {
+        &self.resource_configuration
+    }
     /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `enriched_properties`.
     ///
     /// To override the contents of this collection use
@@ -351,6 +373,7 @@ impl NetworkMigrationMapperSegmentConstructBuilder {
             properties: self.properties,
             enriched_properties: crate::document_v2_slot::public_value(self.enriched_properties_v2.as_ref(), self.enriched_properties),
             configuration: self.configuration,
+            resource_configuration: self.resource_configuration,
             enriched_properties_v2: crate::document_v2_slot::DocumentV2Slot(self.enriched_properties_v2),
         }
     }
@@ -369,6 +392,7 @@ impl ::std::fmt::Debug for NetworkMigrationMapperSegmentConstructBuilder {
         formatter.field("properties", &self.properties);
         formatter.field("enriched_properties", &self.enriched_properties);
         formatter.field("configuration", &self.configuration);
+        formatter.field("resource_configuration", &self.resource_configuration);
         formatter.finish()
     }
 }

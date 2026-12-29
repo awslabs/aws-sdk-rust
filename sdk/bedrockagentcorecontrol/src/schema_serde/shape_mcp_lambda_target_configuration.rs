@@ -19,6 +19,17 @@ static MCPLAMBDATARGETCONFIGURATION_MEMBER_TOOL_SCHEMA: ::aws_smithy_schema::Sch
     "toolSchema",
     1,
 );
+static MCPLAMBDATARGETCONFIGURATION_MEMBER_PROPAGATED_HEADERS_ENCODING: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagentcorecontrol#McpLambdaTargetConfiguration$propagatedHeadersEncoding",
+            "com.amazonaws.bedrockagentcorecontrol",
+            "McpLambdaTargetConfiguration",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "propagatedHeadersEncoding",
+        2,
+    );
 static MCPLAMBDATARGETCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#McpLambdaTargetConfiguration",
@@ -29,6 +40,7 @@ static MCPLAMBDATARGETCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static>
     &[
         &MCPLAMBDATARGETCONFIGURATION_MEMBER_LAMBDA_ARN,
         &MCPLAMBDATARGETCONFIGURATION_MEMBER_TOOL_SCHEMA,
+        &MCPLAMBDATARGETCONFIGURATION_MEMBER_PROPAGATED_HEADERS_ENCODING,
     ],
 );
 impl crate::types::McpLambdaTargetConfiguration {
@@ -51,6 +63,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::McpLambdaT
         }
         if let Some(ref val) = self.tool_schema {
             ser.write_struct(&MCPLAMBDATARGETCONFIGURATION_MEMBER_TOOL_SCHEMA, val)?;
+        }
+        if let Some(ref val) = self.propagated_headers_encoding {
+            ser.write_string(&MCPLAMBDATARGETCONFIGURATION_MEMBER_PROPAGATED_HEADERS_ENCODING, val.as_str())?;
         }
         Ok(())
     }
@@ -77,6 +92,13 @@ impl crate::types::builders::McpLambdaTargetConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.tool_schema = Some(crate::types::ToolSchema::deserialize(deser)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.propagated_headers_encoding = Some(crate::types::PropagatedHeadersEncoding::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

@@ -144,6 +144,17 @@ static NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_CONFIGURATION: ::aws_smithy
     "configuration",
     10,
 );
+static NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_RESOURCE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.mgn#NetworkMigrationMapperSegmentConstruct$resourceConfiguration",
+            "com.amazonaws.mgn",
+            "NetworkMigrationMapperSegmentConstruct",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "resourceConfiguration",
+        11,
+    );
 static NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mgn#NetworkMigrationMapperSegmentConstruct",
@@ -163,6 +174,7 @@ static NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_SCHEMA: ::aws_smithy_schema::Schem
         &NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_PROPERTIES,
         &NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_ENRICHED_PROPERTIES,
         &NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_CONFIGURATION,
+        &NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_RESOURCE_CONFIGURATION,
     ],
 );
 impl crate::types::NetworkMigrationMapperSegmentConstruct {
@@ -240,6 +252,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::NetworkMig
         }
         if let Some(ref val) = self.configuration {
             ser.write_struct(&NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.resource_configuration {
+            ser.write_struct(&NETWORKMIGRATIONMAPPERSEGMENTCONSTRUCT_MEMBER_RESOURCE_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -340,6 +355,13 @@ impl crate::types::builders::NetworkMigrationMapperSegmentConstructBuilder {
                         deser.read_null()?;
                     } else {
                         self.configuration = Some(crate::types::OperationConfigurationUnion::deserialize(deser)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.resource_configuration = Some(crate::types::ResourceConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

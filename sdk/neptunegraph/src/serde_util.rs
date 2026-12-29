@@ -119,6 +119,9 @@ pub(crate) fn create_graph_output_output_correct_errors(
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
     }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
+    }
     builder
 }
 
@@ -181,6 +184,9 @@ pub(crate) fn delete_graph_output_output_correct_errors(
     }
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
+    }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
     }
     builder
 }
@@ -265,6 +271,9 @@ pub(crate) fn get_graph_output_output_correct_errors(
     }
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
+    }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
     }
     builder
 }
@@ -383,6 +392,9 @@ pub(crate) fn reset_graph_output_output_correct_errors(
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
     }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
+    }
     builder
 }
 
@@ -397,6 +409,9 @@ pub(crate) fn restore_graph_from_snapshot_output_output_correct_errors(
     }
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
+    }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
     }
     builder
 }
@@ -440,6 +455,9 @@ pub(crate) fn start_graph_output_output_correct_errors(
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
     }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
+    }
     builder
 }
 
@@ -473,6 +491,9 @@ pub(crate) fn stop_graph_output_output_correct_errors(
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
     }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
+    }
     builder
 }
 
@@ -487,6 +508,9 @@ pub(crate) fn update_graph_output_output_correct_errors(
     }
     if builder.arn.is_none() {
         builder.arn = Some(Default::default())
+    }
+    if builder.compute_configuration.is_none() {
+        builder.compute_configuration = Some(crate::types::ComputeConfiguration::Unknown)
     }
     builder
 }

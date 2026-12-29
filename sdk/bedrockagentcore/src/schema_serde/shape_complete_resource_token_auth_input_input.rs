@@ -19,6 +19,17 @@ static COMPLETERESOURCETOKENAUTHINPUT_MEMBER_SESSION_URI: ::aws_smithy_schema::S
     "sessionUri",
     1,
 );
+static COMPLETERESOURCETOKENAUTHINPUT_MEMBER_COMPLETION_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagentcore.synthetic#CompleteResourceTokenAuthInput$completionCode",
+        "com.amazonaws.bedrockagentcore.synthetic",
+        "CompleteResourceTokenAuthInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "completionCode",
+    2,
+)
+.with_sensitive();
 static COMPLETERESOURCETOKENAUTHINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcore.synthetic#CompleteResourceTokenAuthInput",
@@ -29,6 +40,7 @@ static COMPLETERESOURCETOKENAUTHINPUT_SCHEMA: ::aws_smithy_schema::Schema<'stati
     &[
         &COMPLETERESOURCETOKENAUTHINPUT_MEMBER_USER_IDENTIFIER,
         &COMPLETERESOURCETOKENAUTHINPUT_MEMBER_SESSION_URI,
+        &COMPLETERESOURCETOKENAUTHINPUT_MEMBER_COMPLETION_CODE,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -57,6 +69,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::comple
         }
         if let Some(ref val) = self.session_uri {
             ser.write_string(&COMPLETERESOURCETOKENAUTHINPUT_MEMBER_SESSION_URI, val)?;
+        }
+        if let Some(ref val) = self.completion_code {
+            ser.write_string(&COMPLETERESOURCETOKENAUTHINPUT_MEMBER_COMPLETION_CODE, val)?;
         }
         Ok(())
     }
@@ -87,6 +102,13 @@ impl crate::operation::complete_resource_token_auth::builders::CompleteResourceT
                         deser.read_null()?;
                     } else {
                         self.session_uri = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.completion_code = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

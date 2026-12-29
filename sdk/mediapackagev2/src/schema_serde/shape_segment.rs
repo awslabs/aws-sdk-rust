@@ -75,6 +75,16 @@ static SEGMENT_MEMBER_OUTPUT_TIMESTAMP_MODE: ::aws_smithy_schema::Schema<'static
     "OutputTimestampMode",
     7,
 );
+static SEGMENT_MEMBER_TS_ID3_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediapackagev2#Segment$TsId3Configuration",
+        "com.amazonaws.mediapackagev2",
+        "Segment",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "TsId3Configuration",
+    8,
+);
 static SEGMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mediapackagev2#Segment", "com.amazonaws.mediapackagev2", "Segment"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -87,6 +97,7 @@ static SEGMENT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schem
         &SEGMENT_MEMBER_SCTE,
         &SEGMENT_MEMBER_ENCRYPTION,
         &SEGMENT_MEMBER_OUTPUT_TIMESTAMP_MODE,
+        &SEGMENT_MEMBER_TS_ID3_CONFIGURATION,
     ],
 );
 impl crate::types::Segment {
@@ -126,6 +137,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Segment {
         }
         if let Some(ref val) = self.output_timestamp_mode {
             ser.write_string(&SEGMENT_MEMBER_OUTPUT_TIMESTAMP_MODE, val.as_str())?;
+        }
+        if let Some(ref val) = self.ts_id3_configuration {
+            ser.write_struct(&SEGMENT_MEMBER_TS_ID3_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -198,6 +212,13 @@ impl crate::types::builders::SegmentBuilder {
                         deser.read_null()?;
                     } else {
                         self.output_timestamp_mode = Some(crate::types::OutputTimestampMode::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.ts_id3_configuration = Some(crate::types::TsId3Configuration::deserialize(deser)?);
                     }
                 }
                 _ => {}

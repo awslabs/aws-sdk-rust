@@ -212,6 +212,27 @@ static METRICDEFINITION_MEMBER_PRIMARY_EVENT_SOURCE: ::aws_smithy_schema::Schema
     "PrimaryEventSource",
     19,
 );
+static METRICDEFINITION_MEMBER_RELATED_EVENT_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#RelatedEventSourceList$member",
+        "com.amazonaws.connect",
+        "RelatedEventSourceList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static METRICDEFINITION_MEMBER_RELATED_EVENT_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#MetricDefinition$RelatedEventSources",
+        "com.amazonaws.connect",
+        "MetricDefinition",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "RelatedEventSources",
+    20,
+)
+.with_list_member(&METRICDEFINITION_MEMBER_RELATED_EVENT_SOURCES_MEMBER);
 static METRICDEFINITION_MEMBER_PRIMARY_EVENT_SOURCE_EFFECTIVE_TIMESTAMP_TYPE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -221,7 +242,7 @@ static METRICDEFINITION_MEMBER_PRIMARY_EVENT_SOURCE_EFFECTIVE_TIMESTAMP_TYPE: ::
         ),
         ::aws_smithy_schema::ShapeType::String,
         "PrimaryEventSourceEffectiveTimestampType",
-        20,
+        21,
     );
 static METRICDEFINITION_MEMBER_CREATED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -231,7 +252,7 @@ static METRICDEFINITION_MEMBER_CREATED_TIME: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "CreatedTime",
-    21,
+    22,
 );
 static METRICDEFINITION_MEMBER_CREATED_USER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -241,7 +262,7 @@ static METRICDEFINITION_MEMBER_CREATED_USER: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Union,
     "CreatedUser",
-    22,
+    23,
 );
 static METRICDEFINITION_MEMBER_LAST_MODIFIED_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -251,7 +272,7 @@ static METRICDEFINITION_MEMBER_LAST_MODIFIED_REGION: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "LastModifiedRegion",
-    23,
+    24,
 );
 static METRICDEFINITION_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -261,7 +282,7 @@ static METRICDEFINITION_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastModifiedTime",
-    24,
+    25,
 );
 static METRICDEFINITION_MEMBER_LAST_MODIFIED_USER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -271,7 +292,7 @@ static METRICDEFINITION_MEMBER_LAST_MODIFIED_USER: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Union,
     "LastModifiedUser",
-    25,
+    26,
 );
 static METRICDEFINITION_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
@@ -289,7 +310,7 @@ static METRICDEFINITION_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#MetricDefinition$Tags", "com.amazonaws.connect", "MetricDefinition"),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    26,
+    27,
 )
 .with_map_members(&METRICDEFINITION_MEMBER_TAGS_KEY, &METRICDEFINITION_MEMBER_TAGS_VALUE);
 static METRICDEFINITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -316,6 +337,7 @@ static METRICDEFINITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &METRICDEFINITION_MEMBER_SUPPORTS_PREAGGREGATE_CALCULATION,
         &METRICDEFINITION_MEMBER_SUPPORTS_CUSTOM_CALCULATION,
         &METRICDEFINITION_MEMBER_PRIMARY_EVENT_SOURCE,
+        &METRICDEFINITION_MEMBER_RELATED_EVENT_SOURCES,
         &METRICDEFINITION_MEMBER_PRIMARY_EVENT_SOURCE_EFFECTIVE_TIMESTAMP_TYPE,
         &METRICDEFINITION_MEMBER_CREATED_TIME,
         &METRICDEFINITION_MEMBER_CREATED_USER,
@@ -435,6 +457,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MetricDefi
         }
         if let Some(ref val) = self.primary_event_source {
             ser.write_string(&METRICDEFINITION_MEMBER_PRIMARY_EVENT_SOURCE, val)?;
+        }
+        if let Some(ref val) = self.related_event_sources {
+            ser.write_list(
+                &METRICDEFINITION_MEMBER_RELATED_EVENT_SOURCES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::RelatedEventSource::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         if let Some(ref val) = self.primary_event_source_effective_timestamp_type {
             ser.write_string(&METRICDEFINITION_MEMBER_PRIMARY_EVENT_SOURCE_EFFECTIVE_TIMESTAMP_TYPE, val)?;
@@ -590,45 +623,59 @@ impl crate::types::builders::MetricDefinitionBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.primary_event_source_effective_timestamp_type = Some(deser.read_string(member)?);
+                        self.related_event_sources = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::RelatedEventSource::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 Some(21) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.created_time = Some(deser.read_timestamp(member)?);
+                        self.primary_event_source_effective_timestamp_type = Some(deser.read_string(member)?);
                     }
                 }
                 Some(22) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.created_user = Some(crate::types::CreatedByInfo::deserialize(deser)?);
+                        self.created_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(23) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_region = Some(deser.read_string(member)?);
+                        self.created_user = Some(crate::types::CreatedByInfo::deserialize(deser)?);
                     }
                 }
                 Some(24) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                        self.last_modified_region = Some(deser.read_string(member)?);
                     }
                 }
                 Some(25) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_user = Some(crate::types::CreatedByInfo::deserialize(deser)?);
+                        self.last_modified_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(26) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.last_modified_user = Some(crate::types::CreatedByInfo::deserialize(deser)?);
+                    }
+                }
+                Some(27) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

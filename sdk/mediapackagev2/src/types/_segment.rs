@@ -27,6 +27,8 @@ pub struct Segment {
     /// <p><code>REBASED_TO_CHANNEL_START</code> - Output PTS is rebased relative to the channel start time.</p></li>
     /// </ul>
     pub output_timestamp_mode: ::std::option::Option<crate::types::OutputTimestampMode>,
+    /// <p>This setting controls the ID3 header of packed-audio segments. It applies only to origin endpoints with a <code>ContainerType</code> of <code>TS</code> on channels with an <code>InputType</code> of <code>HLS</code>.</p>
+    pub ts_id3_configuration: ::std::option::Option<crate::types::TsId3Configuration>,
 }
 impl Segment {
     /// <p>The duration (in seconds) of each segment. Enter a value equal to, or a multiple of, the input segment duration. If the value that you enter is different from the input segment duration, MediaPackage rounds segments to the nearest multiple of the input segment duration.</p>
@@ -68,6 +70,10 @@ impl Segment {
     pub fn output_timestamp_mode(&self) -> ::std::option::Option<&crate::types::OutputTimestampMode> {
         self.output_timestamp_mode.as_ref()
     }
+    /// <p>This setting controls the ID3 header of packed-audio segments. It applies only to origin endpoints with a <code>ContainerType</code> of <code>TS</code> on channels with an <code>InputType</code> of <code>HLS</code>.</p>
+    pub fn ts_id3_configuration(&self) -> ::std::option::Option<&crate::types::TsId3Configuration> {
+        self.ts_id3_configuration.as_ref()
+    }
 }
 impl Segment {
     /// Creates a new builder-style object to manufacture [`Segment`](crate::types::Segment).
@@ -88,6 +94,7 @@ pub struct SegmentBuilder {
     pub(crate) scte: ::std::option::Option<crate::types::Scte>,
     pub(crate) encryption: ::std::option::Option<crate::types::Encryption>,
     pub(crate) output_timestamp_mode: ::std::option::Option<crate::types::OutputTimestampMode>,
+    pub(crate) ts_id3_configuration: ::std::option::Option<crate::types::TsId3Configuration>,
 }
 impl SegmentBuilder {
     /// <p>The duration (in seconds) of each segment. Enter a value equal to, or a multiple of, the input segment duration. If the value that you enter is different from the input segment duration, MediaPackage rounds segments to the nearest multiple of the input segment duration.</p>
@@ -223,6 +230,20 @@ impl SegmentBuilder {
     pub fn get_output_timestamp_mode(&self) -> &::std::option::Option<crate::types::OutputTimestampMode> {
         &self.output_timestamp_mode
     }
+    /// <p>This setting controls the ID3 header of packed-audio segments. It applies only to origin endpoints with a <code>ContainerType</code> of <code>TS</code> on channels with an <code>InputType</code> of <code>HLS</code>.</p>
+    pub fn ts_id3_configuration(mut self, input: crate::types::TsId3Configuration) -> Self {
+        self.ts_id3_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>This setting controls the ID3 header of packed-audio segments. It applies only to origin endpoints with a <code>ContainerType</code> of <code>TS</code> on channels with an <code>InputType</code> of <code>HLS</code>.</p>
+    pub fn set_ts_id3_configuration(mut self, input: ::std::option::Option<crate::types::TsId3Configuration>) -> Self {
+        self.ts_id3_configuration = input;
+        self
+    }
+    /// <p>This setting controls the ID3 header of packed-audio segments. It applies only to origin endpoints with a <code>ContainerType</code> of <code>TS</code> on channels with an <code>InputType</code> of <code>HLS</code>.</p>
+    pub fn get_ts_id3_configuration(&self) -> &::std::option::Option<crate::types::TsId3Configuration> {
+        &self.ts_id3_configuration
+    }
     /// Consumes the builder and constructs a [`Segment`](crate::types::Segment).
     pub fn build(self) -> crate::types::Segment {
         crate::types::Segment {
@@ -234,6 +255,7 @@ impl SegmentBuilder {
             scte: self.scte,
             encryption: self.encryption,
             output_timestamp_mode: self.output_timestamp_mode,
+            ts_id3_configuration: self.ts_id3_configuration,
         }
     }
 }

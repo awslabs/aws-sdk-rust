@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-use crate::crypto::{ecdsa_p256_sha256_sign_der, kdf_ctr_hmac_sha256};
+use crate::crypto::{ecdsa_p256_sha256_sign_der, kdf_ctr_hmac_sha256, Error as CryptoError};
 use aws_smithy_runtime_api::client::identity::Identity;
 use bytes::BufMut;
 use crypto_bigint::{CheckedAdd, CheckedSub, Encoding, U256};
@@ -17,13 +17,12 @@ const ALGORITHM: &[u8] = b"AWS4-ECDSA-P256-SHA256";
 const P256_PRIVATE_KEY_SIZE: usize = 32;
 /// Shortest input [`calculate_signature`] accepts, mirroring `elliptic_curve::SecretKey::MIN_SIZE`.
 const P256_PRIVATE_KEY_MIN_SIZE: usize = 24;
+/// The N value from section 3.2.1.3 of NIST SP 800-186.
+pub(crate) const P256_ORDER: U256 =
+    U256::from_be_hex("ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551");
 static BIG_N_MINUS_2: LazyLock<U256> = LazyLock::new(|| {
-    // The N value from section 3.2.1.3 of https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf
-    // Used as the N value for the algorithm described in section A.2.2 of https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf
-    // *(Basically a prime number blessed by the NSA for use in p256)*
-    const ORDER: U256 =
-        U256::from_be_hex("ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551");
-    ORDER.checked_sub(&U256::from(2u32)).unwrap()
+    // Used as the N value for the algorithm described in section A.2.2 of NIST FIPS 186-5.
+    P256_ORDER.checked_sub(&U256::from(2u32)).unwrap()
 });
 
 /// Calculates a Sigv4a signature
@@ -35,8 +34,22 @@ static BIG_N_MINUS_2: LazyLock<U256> = LazyLock::new(|| {
 /// `SecretKey` this used to go through did.
 ///
 /// # Panics
-/// Panics if `signing_key` is not a valid P-256 private key.
+/// Panics if `signing_key` is not a valid P-256 private key, or if the selected cryptographic
+/// backend fails. With OpenSSL, the latter can happen when its provider cannot perform P-256
+/// signing or supply SHA-256.
 pub fn calculate_signature(signing_key: impl AsRef<[u8]>, string_to_sign: &[u8]) -> String {
+    // Two causes, not one: an unusable backend, and -- on OpenSSL, which range-checks the scalar
+    // rather than panicking inside it the way `p256` and aws-lc-rs do -- a `signing_key` outside
+    // `[1, n-1]`. Name both, so a caller passing its own key is not sent after its OpenSSL
+    // installation.
+    try_calculate_signature(signing_key, string_to_sign)
+        .expect("`signing_key` must be a valid P-256 private key and the selected cryptographic backend must be available")
+}
+
+pub(crate) fn try_calculate_signature(
+    signing_key: impl AsRef<[u8]>,
+    string_to_sign: &[u8],
+) -> Result<String, CryptoError> {
     let signing_key = signing_key.as_ref();
     assert!(
         (P256_PRIVATE_KEY_MIN_SIZE..=P256_PRIVATE_KEY_SIZE).contains(&signing_key.len()),
@@ -52,11 +65,26 @@ pub fn calculate_signature(signing_key: impl AsRef<[u8]>, string_to_sign: &[u8])
     let mut repr = Zeroizing::new([0u8; P256_PRIVATE_KEY_SIZE]);
     repr[P256_PRIVATE_KEY_SIZE - signing_key.len()..].copy_from_slice(signing_key);
 
-    hex::encode(ecdsa_p256_sha256_sign_der(&repr[..], string_to_sign))
+    Ok(hex::encode(ecdsa_p256_sha256_sign_der(
+        &repr[..],
+        string_to_sign,
+    )?))
 }
 
 /// Generates a signing key for Sigv4a signing.
+///
+/// # Panics
+/// Panics if the selected cryptographic backend fails. With OpenSSL, this can happen when its
+/// provider configuration cannot supply HMAC-SHA256.
 pub fn generate_signing_key(access_key: &str, secret_access_key: &str) -> impl AsRef<[u8]> {
+    try_generate_signing_key(access_key, secret_access_key)
+        .expect("the selected cryptographic backend must be available")
+}
+
+pub(crate) fn try_generate_signing_key(
+    access_key: &str,
+    secret_access_key: &str,
+) -> Result<impl AsRef<[u8]>, CryptoError> {
     // Capacity is the secret access key length plus the length of "AWS4A"
     let mut input_key = Zeroizing::new(Vec::with_capacity(secret_access_key.len() + 5));
     write!(input_key, "AWS4A{secret_access_key}").unwrap();
@@ -76,7 +104,7 @@ pub fn generate_signing_key(access_key: &str, secret_access_key: &str) -> impl A
         fis.append(&mut kdf_context);
         fis.put_i32(256);
 
-        let k0 = U256::from_be_bytes(kdf_ctr_hmac_sha256(&input_key, &fis).into());
+        let k0 = U256::from_be_bytes(kdf_ctr_hmac_sha256(&input_key, &fis)?.into());
 
         // It would be more secure for this to be a constant time comparison, but because this
         // is for client usage, that's not as big a deal.
@@ -98,7 +126,7 @@ pub fn generate_signing_key(access_key: &str, secret_access_key: &str) -> impl A
             .expect("counter will never get to 255");
     };
 
-    key
+    Ok(key)
 }
 
 /// Parameters to use when signing.
@@ -237,7 +265,11 @@ mod tests {
     use super::{
         calculate_signature, generate_signing_key, P256_PRIVATE_KEY_MIN_SIZE, P256_PRIVATE_KEY_SIZE,
     };
-    #[cfg(all(not(aws_sdk_fips_only), not(feature = "__aws-lc-rs")))]
+    #[cfg(all(
+        not(aws_sdk_fips_only),
+        not(feature = "__aws-lc-rs"),
+        not(feature = "openssl")
+    ))]
     use p256::ecdsa::signature::Signer;
     use p256::ecdsa::signature::Verifier;
     use p256::ecdsa::{DerSignature, SigningKey};
@@ -275,9 +307,14 @@ mod tests {
     /// produce what the old path produced, since a caller may pass its own key.
     ///
     /// Byte-for-byte equality with that path only holds when RustCrypto is the backend, which is
-    /// why this is gated: AWS-LC draws a random `k` rather than RFC 6979's deterministic one, so
-    /// its signatures differ run to run and can only be checked by verifying them.
-    #[cfg(all(not(aws_sdk_fips_only), not(feature = "__aws-lc-rs")))]
+    /// why this is gated: AWS-LC and OpenSSL both draw a random `k` rather than RFC 6979's
+    /// deterministic one, so their signatures differ run to run and can only be checked by
+    /// verifying them.
+    #[cfg(all(
+        not(aws_sdk_fips_only),
+        not(feature = "__aws-lc-rs"),
+        not(feature = "openssl")
+    ))]
     #[test]
     fn short_keys_match_the_signing_key_path() {
         let key = generate_signing_key("AKIDEXAMPLE", "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY");
@@ -326,7 +363,11 @@ mod tests {
         }
     }
 
-    #[cfg(all(not(aws_sdk_fips_only), not(feature = "__aws-lc-rs")))]
+    #[cfg(all(
+        not(aws_sdk_fips_only),
+        not(feature = "__aws-lc-rs"),
+        not(feature = "openssl")
+    ))]
     const CREDENTIALS: &[(&str, &str)] = &[
         (
             "AKIAIOSFODNN7EXAMPLE",
@@ -339,7 +380,11 @@ mod tests {
         ),
     ];
 
-    #[cfg(all(not(aws_sdk_fips_only), not(feature = "__aws-lc-rs")))]
+    #[cfg(all(
+        not(aws_sdk_fips_only),
+        not(feature = "__aws-lc-rs"),
+        not(feature = "openssl")
+    ))]
     const STRINGS_TO_SIGN: &[&[u8]] = &[
         b"",
         b"AWS4-ECDSA-P256-SHA256\n20260101T000000Z\n20260101/lambda/aws4_request\n\
@@ -358,7 +403,11 @@ mod tests {
     /// keys, which `short_keys_match_the_signing_key_path` does.
     ///
     /// Gated for the same reason as that test: only the RustCrypto backend signs deterministically.
-    #[cfg(all(not(aws_sdk_fips_only), not(feature = "__aws-lc-rs")))]
+    #[cfg(all(
+        not(aws_sdk_fips_only),
+        not(feature = "__aws-lc-rs"),
+        not(feature = "openssl")
+    ))]
     #[test]
     fn signature_matches_the_signing_key_path() {
         for (access_key, secret_key) in CREDENTIALS {

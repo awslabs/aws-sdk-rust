@@ -15,6 +15,7 @@ pub struct AnalyticsWidgetMetricConfiguration {
     /// <p>The filters applied to the widget data.</p>
     pub filters: ::std::option::Option<crate::types::AnalyticsFilterSearchCriteria>,
     /// <p>The default resource type of the widget.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub default_resource_type: ::std::option::Option<::std::string::String>,
 }
 impl AnalyticsWidgetMetricConfiguration {
@@ -44,6 +45,7 @@ impl AnalyticsWidgetMetricConfiguration {
         self.filters.as_ref()
     }
     /// <p>The default resource type of the widget.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub fn default_resource_type(&self) -> ::std::option::Option<&str> {
         self.default_resource_type.as_deref()
     }
@@ -156,16 +158,19 @@ impl AnalyticsWidgetMetricConfigurationBuilder {
         &self.filters
     }
     /// <p>The default resource type of the widget.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub fn default_resource_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.default_resource_type = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The default resource type of the widget.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub fn set_default_resource_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.default_resource_type = input;
         self
     }
     /// <p>The default resource type of the widget.</p>
+    /// <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> |</p>
     pub fn get_default_resource_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.default_resource_type
     }

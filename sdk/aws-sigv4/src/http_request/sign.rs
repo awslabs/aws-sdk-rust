@@ -375,20 +375,20 @@ fn calculate_signing_params<'a>(
 ) -> Result<(CalculatedParams, String), SigningError> {
     let creds = params.credentials()?;
     let creq = CanonicalRequest::from(request, params)?;
-    let encoded_creq = &v4::sha256_hex_string_of_display(&creq);
+    let encoded_creq = &v4::sha256_hex_string_of_display(&creq)?;
 
     let (signature, string_to_sign) = match params {
         SigningParams::V4(params) => {
             let string_to_sign =
                 StringToSign::new_v4(params.time, params.region, params.name, encoded_creq)
                     .to_string();
-            let signing_key = v4::generate_signing_key(
+            let signing_key = v4::try_generate_signing_key(
                 creds.secret_access_key(),
                 params.time,
                 params.region,
                 params.name,
-            );
-            let signature = v4::calculate_signature(signing_key, string_to_sign.as_bytes());
+            )?;
+            let signature = v4::try_calculate_signature(signing_key, string_to_sign.as_bytes())?;
             (signature, string_to_sign)
         }
         #[cfg(feature = "sigv4a")]
@@ -398,8 +398,8 @@ fn calculate_signing_params<'a>(
                     .to_string();
 
             let secret_key =
-                v4a::generate_signing_key(creds.access_key_id(), creds.secret_access_key());
-            let signature = v4a::calculate_signature(&secret_key, string_to_sign.as_bytes());
+                v4a::try_generate_signing_key(creds.access_key_id(), creds.secret_access_key())?;
+            let signature = v4a::try_calculate_signature(&secret_key, string_to_sign.as_bytes())?;
             (signature, string_to_sign)
         }
     };
@@ -456,7 +456,7 @@ fn calculate_signing_headers<'a>(
     // Step 1: https://docs.aws.amazon.com/en_pv/general/latest/gr/sigv4-create-canonical-request.html.
     let creq = CanonicalRequest::from(request, params)?;
     // Step 2: https://docs.aws.amazon.com/en_pv/general/latest/gr/sigv4-create-string-to-sign.html.
-    let encoded_creq = v4::sha256_hex_string_of_display(&creq);
+    let encoded_creq = v4::sha256_hex_string_of_display(&creq)?;
     tracing::trace!(canonical_request = %creq.redacted());
     let mut headers = vec![];
 
@@ -470,13 +470,13 @@ fn calculate_signing_headers<'a>(
             );
 
             // Step 3: https://docs.aws.amazon.com/en_pv/general/latest/gr/sigv4-calculate-signature.html
-            let signing_key = v4::generate_signing_key(
+            let signing_key = v4::try_generate_signing_key(
                 creds.secret_access_key(),
                 params.time,
                 params.region,
                 params.name,
-            );
-            let signature = v4::calculate_signature(signing_key, sts.to_string().as_bytes());
+            )?;
+            let signature = v4::try_calculate_signature(signing_key, sts.to_string().as_bytes())?;
 
             // Step 4: https://docs.aws.amazon.com/en_pv/general/latest/gr/sigv4-add-signature-to-request.html
             let values = creq.values.as_headers().expect("signing with headers");
@@ -524,8 +524,8 @@ fn calculate_signing_headers<'a>(
             );
 
             let signing_key =
-                v4a::generate_signing_key(creds.access_key_id(), creds.secret_access_key());
-            let signature = v4a::calculate_signature(&signing_key, sts.to_string().as_bytes());
+                v4a::try_generate_signing_key(creds.access_key_id(), creds.secret_access_key())?;
+            let signature = v4a::try_calculate_signature(&signing_key, sts.to_string().as_bytes())?;
 
             let values = creq.values.as_headers().expect("signing with headers");
             add_header(&mut headers, header::X_AMZ_DATE, &values.date_time, false);
@@ -936,6 +936,82 @@ mod tests {
             .body("")
             .unwrap();
         assert_req_eq!(http: expected, signed);
+    }
+
+    #[cfg(all(feature = "openssl", not(feature = "__aws-lc-rs")))]
+    #[test]
+    fn signing_with_an_unavailable_openssl_provider_returns_an_error_without_panicking() {
+        // Providers arrived in OpenSSL 3, so the null-provider configuration below is inert on
+        // anything older: the fetches succeed, signing returns `Ok`, and the assertion at the end
+        // would fail on a backend that is working correctly. LibreSSL reports `0x20000000` and is
+        // skipped the same way. Only the fault injection is unavailable there -- this backend
+        // itself signs on those versions, it just has no way to be made to fail.
+        if openssl::version::number() < 0x3000_0000 {
+            return;
+        }
+        if crate::http_request::test::run_with_null_openssl_provider(
+            "http_request::sign::tests::signing_with_an_unavailable_openssl_provider_returns_an_error_without_panicking",
+        ) {
+            return;
+        }
+
+        let test = SigningSuiteTest::v4("get-vanilla");
+        let identity = &Credentials::for_tests().into();
+        let params = v4::SigningParams {
+            identity,
+            region: "us-east-1",
+            name: "service",
+            time: parse_date_time("20150830T123600Z").unwrap(),
+            settings: SigningSettings::default(),
+        }
+        .into();
+        let original = test.request();
+
+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            sign(SignableRequest::from(&original), &params).map(|_| ())
+        }));
+        assert!(
+            outcome.is_ok(),
+            "request signing must return an error rather than panic when OpenSSL is unavailable"
+        );
+        assert!(
+            outcome.unwrap().is_err(),
+            "the unavailable OpenSSL provider must be reported as a signing error"
+        );
+    }
+
+    // The SigV4a counterpart, and deliberately not routed through `sign`: SigV4a derives its key
+    // with HMAC before it signs, so an unusable provider fails in the derivation and a `sign` call
+    // never reaches the ECDSA arm -- the same blind spot this test exists to close. Hand
+    // `try_calculate_signature` a key instead, so `ecdsa_p256_sha256_sign_der` is the first thing
+    // to touch OpenSSL. `sigv4a` is the only feature combination that compiles that arm, so
+    // without this it has no fault-injection coverage anywhere.
+    #[cfg(all(feature = "openssl", feature = "sigv4a", not(feature = "__aws-lc-rs")))]
+    #[test]
+    fn sigv4a_ecdsa_with_an_unavailable_openssl_provider_returns_an_error_without_panicking() {
+        // See the SigV4 test above for why anything below OpenSSL 3 is skipped.
+        if openssl::version::number() < 0x3000_0000 {
+            return;
+        }
+        if crate::http_request::test::run_with_null_openssl_provider(
+            "http_request::sign::tests::sigv4a_ecdsa_with_an_unavailable_openssl_provider_returns_an_error_without_panicking",
+        ) {
+            return;
+        }
+
+        // An arbitrary valid P-256 scalar, so the range check passes and OpenSSL is reached.
+        let signing_key = [0x42u8; 32];
+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            crate::sign::v4a::try_calculate_signature(signing_key, b"string to sign").map(|_| ())
+        }));
+        assert!(
+            outcome.is_ok(),
+            "SigV4a signing must return an error rather than panic when OpenSSL is unavailable"
+        );
+        assert!(
+            outcome.unwrap().is_err(),
+            "the unavailable OpenSSL provider must be reported as a signing error"
+        );
     }
 
     #[test]

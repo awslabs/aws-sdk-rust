@@ -215,6 +215,8 @@ pub(crate) mod shape_tag_resource_output_output;
 
 pub(crate) mod shape_throttling_exception;
 
+pub(crate) mod shape_ts_id3_configuration;
+
 pub(crate) mod shape_untag_resource_input_input;
 
 pub(crate) mod shape_untag_resource_output_output;

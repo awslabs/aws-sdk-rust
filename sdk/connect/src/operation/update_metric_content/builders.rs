@@ -123,17 +123,17 @@ impl UpdateMetricContentFluentBuilder {
     pub fn get_instance_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_instance_id()
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn metric_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.metric_id(input.into());
         self
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn set_metric_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_metric_id(input);
         self
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn get_metric_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_metric_id()
     }
@@ -178,5 +178,38 @@ impl UpdateMetricContentFluentBuilder {
     /// <p>How an increase in the metric value should be interpreted. Valid values: <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>NEGATIVE</code>.</p>
     pub fn get_positive_trend_indicator(&self) -> &::std::option::Option<crate::types::TrendIndicator> {
         self.inner.get_positive_trend_indicator()
+    }
+    ///
+    /// Appends an item to `RelatedEventSources`.
+    ///
+    /// To override the contents of this collection use [`set_related_event_sources`](Self::set_related_event_sources).
+    ///
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    pub fn related_event_sources(mut self, input: crate::types::RelatedEventSource) -> Self {
+        self.inner = self.inner.related_event_sources(input);
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    pub fn set_related_event_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>>) -> Self {
+        self.inner = self.inner.set_related_event_sources(input);
+        self
+    }
+    /// <p>The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its <code>Alias</code>. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.</p>
+    pub fn get_related_event_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RelatedEventSource>> {
+        self.inner.get_related_event_sources()
+    }
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub fn primary_event_source(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.primary_event_source(input.into());
+        self
+    }
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub fn set_primary_event_source(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_primary_event_source(input);
+        self
+    }
+    /// <p>The event source whose rows the metric computes values for, for example <code>contact_record</code>. You must provide it if <code>RelatedEventSources</code> in the request is non-empty, and you can't provide it otherwise. If you omit both this field and <code>RelatedEventSources</code>, the primary event source remains unchanged.</p>
+    pub fn get_primary_event_source(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_primary_event_source()
     }
 }

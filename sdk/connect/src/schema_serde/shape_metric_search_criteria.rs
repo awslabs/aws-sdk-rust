@@ -61,6 +61,16 @@ static METRICSEARCHCRITERIA_MEMBER_BOOLEAN_CONDITION: ::aws_smithy_schema::Schem
     "BooleanCondition",
     3,
 );
+static METRICSEARCHCRITERIA_MEMBER_DATE_TIME_CONDITION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#MetricSearchCriteria$DateTimeCondition",
+        "com.amazonaws.connect",
+        "MetricSearchCriteria",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "DateTimeCondition",
+    4,
+);
 static METRICSEARCHCRITERIA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#MetricSearchCriteria",
@@ -73,6 +83,7 @@ static METRICSEARCHCRITERIA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &METRICSEARCHCRITERIA_MEMBER_AND_CONDITIONS,
         &METRICSEARCHCRITERIA_MEMBER_STRING_CONDITION,
         &METRICSEARCHCRITERIA_MEMBER_BOOLEAN_CONDITION,
+        &METRICSEARCHCRITERIA_MEMBER_DATE_TIME_CONDITION,
     ],
 );
 impl crate::types::MetricSearchCriteria {
@@ -116,6 +127,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MetricSear
         }
         if let Some(ref val) = self.boolean_condition {
             ser.write_struct(&METRICSEARCHCRITERIA_MEMBER_BOOLEAN_CONDITION, val)?;
+        }
+        if let Some(ref val) = self.date_time_condition {
+            ser.write_struct(&METRICSEARCHCRITERIA_MEMBER_DATE_TIME_CONDITION, val)?;
         }
         Ok(())
     }
@@ -174,6 +188,13 @@ impl crate::types::builders::MetricSearchCriteriaBuilder {
                         deser.read_null()?;
                     } else {
                         self.boolean_condition = Some(crate::types::BooleanCondition::deserialize(deser)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.date_time_condition = Some(crate::types::DateTimeCondition::deserialize(deser)?);
                     }
                 }
                 _ => {}

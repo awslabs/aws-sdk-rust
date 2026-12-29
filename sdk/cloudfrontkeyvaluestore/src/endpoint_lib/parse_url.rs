@@ -13,6 +13,7 @@ pub(crate) struct Url<'a> {
     uri: Uri,
     url: ParsedUrl,
     raw: &'a str,
+    normalized_path: String,
 }
 
 // individual methods on parse_url might not be used (although the [`parse_url`] itself _MUST_ be used
@@ -30,11 +31,9 @@ impl Url<'_> {
         self.uri.authority().unwrap().as_str()
     }
 
+    /// The path of the URL, which always starts and ends with `/`
     pub(crate) fn normalized_path(&self) -> &str {
-        match self.uri.path() {
-            path if !path.is_empty() => path,
-            _ => "/",
-        }
+        &self.normalized_path
     }
 
     pub(crate) fn path(&self) -> &str {
@@ -58,7 +57,16 @@ pub(crate) fn parse_url<'a>(url: &'a str, e: &mut DiagnosticCollector) -> Option
         e.report_error(format!("URL scheme must be HTTP or HTTPS (found {})", url.scheme()));
         return None;
     }
-    Some(Url { url, uri, raw })
+    let mut normalized_path = uri.path().to_owned();
+    if !normalized_path.ends_with('/') {
+        normalized_path.push('/');
+    }
+    Some(Url {
+        url,
+        uri,
+        raw,
+        normalized_path,
+    })
 }
 
 #[cfg(test)]
@@ -91,10 +99,26 @@ mod test {
         let url = "http://localhost:8000/path";
         let url = parse_url(url, &mut DiagnosticCollector::new()).expect("valid url");
         assert_eq!(url.path(), "/path");
-        assert_eq!(url.normalized_path(), "/path");
+        assert_eq!(url.normalized_path(), "/path/");
         assert_eq!(url.is_ip(), false);
         assert_eq!(url.scheme(), "http");
         assert_eq!(url.authority(), "localhost:8000");
+    }
+
+    #[test]
+    fn normalized_path_starts_and_ends_with_a_slash() {
+        for (url, path, normalized_path) in [
+            ("https://example.com", "", "/"),
+            ("https://example.com/", "/", "/"),
+            ("https://example.com/foo", "/foo", "/foo/"),
+            ("https://example.com/foo/", "/foo/", "/foo/"),
+            ("https://example.com/foo/bar", "/foo/bar", "/foo/bar/"),
+            ("https://example.com/foo%20bar", "/foo%20bar", "/foo%20bar/"),
+        ] {
+            let parsed = parse_url(url, &mut DiagnosticCollector::new()).expect("valid url");
+            assert_eq!(parsed.path(), path, "path of {url}");
+            assert_eq!(parsed.normalized_path(), normalized_path, "normalized path of {url}");
+        }
     }
 
     #[test]

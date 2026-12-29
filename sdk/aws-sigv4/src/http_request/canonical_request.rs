@@ -267,7 +267,7 @@ impl CanonicalRequest<'_> {
             PercentEncodingMode::Double => Cow::Owned(percent_encode_path(&path)),
             PercentEncodingMode::Single => path,
         };
-        let payload_hash = Self::payload_hash(req.body());
+        let payload_hash = Self::payload_hash(req.body())?;
 
         let date_time = format_date_time(*params.time());
         let (signed_headers, canonical_headers) =
@@ -418,7 +418,7 @@ impl CanonicalRequest<'_> {
         Ok((signed_headers, canonical_headers))
     }
 
-    fn payload_hash<'b>(body: &'b SignableBody<'b>) -> Cow<'b, str> {
+    fn payload_hash<'b>(body: &'b SignableBody<'b>) -> Result<Cow<'b, str>, CanonicalRequestError> {
         // Payload hash computation
         //
         // Based on the input body, set the payload_hash of the canonical request:
@@ -430,15 +430,15 @@ impl CanonicalRequest<'_> {
         // - use `StreamingUnsignedPayloadTrailer` for streaming requests with trailers
         // - use `StreamingSignedPayloadTrailer` for streaming requests with trailers
         match body {
-            SignableBody::Bytes([]) => Cow::Borrowed(EMPTY_PAYLOAD_SHA256),
-            SignableBody::Bytes(data) => Cow::Owned(sha256_hex_string(data)),
-            SignableBody::Precomputed(digest) => Cow::Borrowed(digest.as_str()),
-            SignableBody::UnsignedPayload => Cow::Borrowed(UNSIGNED_PAYLOAD),
+            SignableBody::Bytes([]) => Ok(Cow::Borrowed(EMPTY_PAYLOAD_SHA256)),
+            SignableBody::Bytes(data) => Ok(Cow::Owned(sha256_hex_string(data)?)),
+            SignableBody::Precomputed(digest) => Ok(Cow::Borrowed(digest.as_str())),
+            SignableBody::UnsignedPayload => Ok(Cow::Borrowed(UNSIGNED_PAYLOAD)),
             SignableBody::StreamingUnsignedPayloadTrailer => {
-                Cow::Borrowed(STREAMING_UNSIGNED_PAYLOAD_TRAILER)
+                Ok(Cow::Borrowed(STREAMING_UNSIGNED_PAYLOAD_TRAILER))
             }
             SignableBody::StreamingSignedPayloadTrailer => {
-                Cow::Borrowed(STREAMING_SIGNED_PAYLOAD_TRAILER)
+                Ok(Cow::Borrowed(STREAMING_SIGNED_PAYLOAD_TRAILER))
             }
         }
     }
@@ -1062,7 +1062,7 @@ mod tests {
     #[test]
     fn test_empty_payload_hash_is_not_computed() {
         assert!(matches!(
-            CanonicalRequest::payload_hash(&SignableBody::empty()),
+            CanonicalRequest::payload_hash(&SignableBody::empty()).unwrap(),
             Cow::Borrowed(EMPTY_PAYLOAD_SHA256)
         ));
     }
@@ -1120,7 +1120,7 @@ mod tests {
         let test = SigningSuiteTest::v4("get-vanilla-query-order-key-case");
         let creq = test.canonical_request(SignatureLocation::Headers);
         let expected_sts = test.string_to_sign(SignatureLocation::Headers);
-        let encoded = sha256_hex_string(creq.as_bytes());
+        let encoded = sha256_hex_string(creq.as_bytes()).unwrap();
 
         let actual = StringToSign::new_v4(time, "us-east-1", "service", &encoded);
         assert_eq!(expected_sts, actual.to_string());
@@ -1131,7 +1131,7 @@ mod tests {
         let test = SigningSuiteTest::v4("get-vanilla-query-order-key-case");
         let creq = test.canonical_request(SignatureLocation::Headers);
         let expected = "816cd5b414d056048ba4f7c5386d6e0533120fb1fcfa93762cf0fc39e2cf19e0";
-        let actual = sha256_hex_string(creq.as_bytes());
+        let actual = sha256_hex_string(creq.as_bytes()).unwrap();
         assert_eq!(expected, actual);
     }
 

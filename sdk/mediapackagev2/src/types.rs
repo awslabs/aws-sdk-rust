@@ -53,6 +53,8 @@ pub use crate::types::_encryption::Encryption;
 
 pub use crate::types::_output_timestamp_mode::OutputTimestampMode;
 
+pub use crate::types::_ts_id3_configuration::TsId3Configuration;
+
 pub use crate::types::_create_hls_manifest_configuration::CreateHlsManifestConfiguration;
 
 pub use crate::types::_create_low_latency_hls_manifest_configuration::CreateLowLatencyHlsManifestConfiguration;
@@ -82,6 +84,8 @@ pub use crate::types::_scte_in_segments::ScteInSegments;
 pub use crate::types::_encryption_method::EncryptionMethod;
 
 pub use crate::types::_speke_key_provider::SpekeKeyProvider;
+
+pub use crate::types::_sample_aes_audio_setup_information_tag::SampleAesAudioSetupInformationTag;
 
 pub use crate::types::_scte_hls::ScteHls;
 
@@ -317,6 +321,8 @@ mod _resource_type_not_found;
 
 mod _s3_destination_config;
 
+mod _sample_aes_audio_setup_information_tag;
+
 mod _scte;
 
 mod _scte_dash;
@@ -340,6 +346,8 @@ mod _start_tag;
 mod _stream_name_output_mode;
 
 mod _ts_encryption_method;
+
+mod _ts_id3_configuration;
 
 mod _uri_path_type;
 

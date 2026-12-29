@@ -156,35 +156,57 @@ impl GetMetricDataV2FluentBuilder {
     pub fn get_resource_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_resource_arn()
     }
-    /// <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months.</p>
+    /// <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months. Required unless you specify <code>SnapshotTimes</code>.</p>
     pub fn start_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.inner = self.inner.start_time(input);
         self
     }
-    /// <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months.</p>
+    /// <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months. Required unless you specify <code>SnapshotTimes</code>.</p>
     pub fn set_start_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.inner = self.inner.set_start_time(input);
         self
     }
-    /// <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months.</p>
+    /// <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months. Required unless you specify <code>SnapshotTimes</code>.</p>
     pub fn get_start_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         self.inner.get_start_time()
     }
-    /// <p>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp.</p>
+    /// <p>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp. Required unless you specify <code>SnapshotTimes</code>.</p>
     pub fn end_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.inner = self.inner.end_time(input);
         self
     }
-    /// <p>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp.</p>
+    /// <p>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp. Required unless you specify <code>SnapshotTimes</code>.</p>
     pub fn set_end_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.inner = self.inner.set_end_time(input);
         self
     }
-    /// <p>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp.</p>
+    /// <p>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp. Required unless you specify <code>SnapshotTimes</code>.</p>
     pub fn get_end_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         self.inner.get_end_time()
     }
-    /// <p>The interval period and timezone to apply to returned metrics.</p>
+    ///
+    /// Appends an item to `SnapshotTimes`.
+    ///
+    /// To override the contents of this collection use [`set_snapshot_times`](Self::set_snapshot_times).
+    ///
+    /// <p>A list of timestamps, in UNIX Epoch time format, at which to return the value of each metric. Specify <code>SnapshotTimes</code> instead of <code>StartTime</code>, <code>EndTime</code>, and <code>Interval</code>. The list must contain 1 to 100 timestamps. A timestamp cannot be in the future, and the earliest timestamp must be within the last 30 days. Duplicate timestamps are removed. The response contains one result for each timestamp, and each result has a <code>MetricResultType</code> of <code>SNAPSHOT</code>.</p>
+    /// <p>The following metrics support <code>SnapshotTimes</code>: <code>CONTACTS_IN_QUEUE_OBSERVED</code>, <code>CONTACTS_CONNECTED_TO_AGENT_OBSERVED</code>, and <code>CONTACTS_ON_PAUSE_OBSERVED</code>. A request that includes any other metric returns an error.</p>
+    pub fn snapshot_times(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.inner = self.inner.snapshot_times(input);
+        self
+    }
+    /// <p>A list of timestamps, in UNIX Epoch time format, at which to return the value of each metric. Specify <code>SnapshotTimes</code> instead of <code>StartTime</code>, <code>EndTime</code>, and <code>Interval</code>. The list must contain 1 to 100 timestamps. A timestamp cannot be in the future, and the earliest timestamp must be within the last 30 days. Duplicate timestamps are removed. The response contains one result for each timestamp, and each result has a <code>MetricResultType</code> of <code>SNAPSHOT</code>.</p>
+    /// <p>The following metrics support <code>SnapshotTimes</code>: <code>CONTACTS_IN_QUEUE_OBSERVED</code>, <code>CONTACTS_CONNECTED_TO_AGENT_OBSERVED</code>, and <code>CONTACTS_ON_PAUSE_OBSERVED</code>. A request that includes any other metric returns an error.</p>
+    pub fn set_snapshot_times(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DateTime>>) -> Self {
+        self.inner = self.inner.set_snapshot_times(input);
+        self
+    }
+    /// <p>A list of timestamps, in UNIX Epoch time format, at which to return the value of each metric. Specify <code>SnapshotTimes</code> instead of <code>StartTime</code>, <code>EndTime</code>, and <code>Interval</code>. The list must contain 1 to 100 timestamps. A timestamp cannot be in the future, and the earliest timestamp must be within the last 30 days. Duplicate timestamps are removed. The response contains one result for each timestamp, and each result has a <code>MetricResultType</code> of <code>SNAPSHOT</code>.</p>
+    /// <p>The following metrics support <code>SnapshotTimes</code>: <code>CONTACTS_IN_QUEUE_OBSERVED</code>, <code>CONTACTS_CONNECTED_TO_AGENT_OBSERVED</code>, and <code>CONTACTS_ON_PAUSE_OBSERVED</code>. A request that includes any other metric returns an error.</p>
+    pub fn get_snapshot_times(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DateTime>> {
+        self.inner.get_snapshot_times()
+    }
+    /// <p>The interval period and timezone to apply to returned metrics. You cannot specify <code>Interval</code> with <code>SnapshotTimes</code>.</p>
     /// <ul>
     /// <li>
     /// <p><code>IntervalPeriod</code>: An aggregated grouping applied to request metrics. Valid <code>IntervalPeriod</code> values are: <code>FIFTEEN_MIN</code> | <code>THIRTY_MIN</code> | <code>HOUR</code> | <code>DAY</code> | <code>WEEK</code> | <code>TOTAL</code>.</p>
@@ -211,7 +233,7 @@ impl GetMetricDataV2FluentBuilder {
         self.inner = self.inner.interval(input);
         self
     }
-    /// <p>The interval period and timezone to apply to returned metrics.</p>
+    /// <p>The interval period and timezone to apply to returned metrics. You cannot specify <code>Interval</code> with <code>SnapshotTimes</code>.</p>
     /// <ul>
     /// <li>
     /// <p><code>IntervalPeriod</code>: An aggregated grouping applied to request metrics. Valid <code>IntervalPeriod</code> values are: <code>FIFTEEN_MIN</code> | <code>THIRTY_MIN</code> | <code>HOUR</code> | <code>DAY</code> | <code>WEEK</code> | <code>TOTAL</code>.</p>
@@ -238,7 +260,7 @@ impl GetMetricDataV2FluentBuilder {
         self.inner = self.inner.set_interval(input);
         self
     }
-    /// <p>The interval period and timezone to apply to returned metrics.</p>
+    /// <p>The interval period and timezone to apply to returned metrics. You cannot specify <code>Interval</code> with <code>SnapshotTimes</code>.</p>
     /// <ul>
     /// <li>
     /// <p><code>IntervalPeriod</code>: An aggregated grouping applied to request metrics. Valid <code>IntervalPeriod</code> values are: <code>FIFTEEN_MIN</code> | <code>THIRTY_MIN</code> | <code>HOUR</code> | <code>DAY</code> | <code>WEEK</code> | <code>TOTAL</code>.</p>
@@ -622,6 +644,14 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>Required filter key: CASE_TEMPLATE_ARN</p>
     /// <p>Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS</p>
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time">Average case resolution time</a></p>
+    /// </dd>
+    /// <dt>
+    /// AVG_CONNECTED_TO_AGENT_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed">Average connected to agent time (observed)</a></p>
     /// </dd>
     /// <dt>
     /// AVG_CONTACT_DURATION
@@ -1096,6 +1126,22 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time">Average non-talk time</a></p>
     /// </dd>
     /// <dt>
+    /// AVG_PAUSE_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed">Average pause time (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// AVG_QUEUE_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed">Average queue time (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// AVG_QUEUE_ANSWER_TIME
     /// </dt>
     /// <dd>
@@ -1285,6 +1331,24 @@ impl GetMetricDataV2FluentBuilder {
     /// </note>
     /// </dd>
     /// <dt>
+    /// CONTACTS_CONNECTED_TO_AGENT_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts connected to an agent at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed">Contacts connected to agent (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_DEFERRED_SERVICE_LEVEL_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Percent</p>
+    /// <p>Threshold: For <code>ThresholdValue</code>, enter any whole number from 1 to 604800 (inclusive), in seconds. For <code>Comparison</code>, you can use <code>LT</code> (for "Less than") or <code>LTE</code> (for "Less than equal").</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed">Contacts deferred service level (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// CONTACTS_HANDLED
     /// </dt>
     /// <dd>
@@ -1305,12 +1369,39 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp">Contacts handled (connected to agent timestamp)</a></p>
     /// </dd>
     /// <dt>
+    /// CONTACTS_INITIATED_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed">Contacts initiated (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_IN_QUEUE_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts in queue at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed">Contacts in queue (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// CONTACTS_HOLD_ABANDONS
     /// </dt>
     /// <dd>
     /// <p>Unit: Count</p>
     /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect</p>
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect">Contacts hold disconnect</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_ON_PAUSE_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Applies to tasks only.</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts on pause at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed">Contacts on pause (observed)</a></p>
     /// </dd>
     /// <dt>
     /// CONTACTS_ON_HOLD_AGENT_DISCONNECT
@@ -2104,6 +2195,14 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time">Average case resolution time</a></p>
     /// </dd>
     /// <dt>
+    /// AVG_CONNECTED_TO_AGENT_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed">Average connected to agent time (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// AVG_CONTACT_DURATION
     /// </dt>
     /// <dd>
@@ -2576,6 +2675,22 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time">Average non-talk time</a></p>
     /// </dd>
     /// <dt>
+    /// AVG_PAUSE_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed">Average pause time (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// AVG_QUEUE_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed">Average queue time (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// AVG_QUEUE_ANSWER_TIME
     /// </dt>
     /// <dd>
@@ -2765,6 +2880,24 @@ impl GetMetricDataV2FluentBuilder {
     /// </note>
     /// </dd>
     /// <dt>
+    /// CONTACTS_CONNECTED_TO_AGENT_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts connected to an agent at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed">Contacts connected to agent (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_DEFERRED_SERVICE_LEVEL_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Percent</p>
+    /// <p>Threshold: For <code>ThresholdValue</code>, enter any whole number from 1 to 604800 (inclusive), in seconds. For <code>Comparison</code>, you can use <code>LT</code> (for "Less than") or <code>LTE</code> (for "Less than equal").</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed">Contacts deferred service level (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// CONTACTS_HANDLED
     /// </dt>
     /// <dd>
@@ -2785,12 +2918,39 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp">Contacts handled (connected to agent timestamp)</a></p>
     /// </dd>
     /// <dt>
+    /// CONTACTS_INITIATED_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed">Contacts initiated (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_IN_QUEUE_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts in queue at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed">Contacts in queue (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// CONTACTS_HOLD_ABANDONS
     /// </dt>
     /// <dd>
     /// <p>Unit: Count</p>
     /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect</p>
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect">Contacts hold disconnect</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_ON_PAUSE_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Applies to tasks only.</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts on pause at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed">Contacts on pause (observed)</a></p>
     /// </dd>
     /// <dt>
     /// CONTACTS_ON_HOLD_AGENT_DISCONNECT
@@ -3584,6 +3744,14 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time">Average case resolution time</a></p>
     /// </dd>
     /// <dt>
+    /// AVG_CONNECTED_TO_AGENT_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed">Average connected to agent time (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// AVG_CONTACT_DURATION
     /// </dt>
     /// <dd>
@@ -4056,6 +4224,22 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time">Average non-talk time</a></p>
     /// </dd>
     /// <dt>
+    /// AVG_PAUSE_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed">Average pause time (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// AVG_QUEUE_TIME_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Seconds</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed">Average queue time (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// AVG_QUEUE_ANSWER_TIME
     /// </dt>
     /// <dd>
@@ -4245,6 +4429,24 @@ impl GetMetricDataV2FluentBuilder {
     /// </note>
     /// </dd>
     /// <dt>
+    /// CONTACTS_CONNECTED_TO_AGENT_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts connected to an agent at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed">Contacts connected to agent (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_DEFERRED_SERVICE_LEVEL_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Percent</p>
+    /// <p>Threshold: For <code>ThresholdValue</code>, enter any whole number from 1 to 604800 (inclusive), in seconds. For <code>Comparison</code>, you can use <code>LT</code> (for "Less than") or <code>LTE</code> (for "Less than equal").</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed">Contacts deferred service level (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// CONTACTS_HANDLED
     /// </dt>
     /// <dd>
@@ -4265,12 +4467,39 @@ impl GetMetricDataV2FluentBuilder {
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp">Contacts handled (connected to agent timestamp)</a></p>
     /// </dd>
     /// <dt>
+    /// CONTACTS_INITIATED_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed">Contacts initiated (observed)</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_IN_QUEUE_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts in queue at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed">Contacts in queue (observed)</a></p>
+    /// </dd>
+    /// <dt>
     /// CONTACTS_HOLD_ABANDONS
     /// </dt>
     /// <dd>
     /// <p>Unit: Count</p>
     /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect</p>
     /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect">Contacts hold disconnect</a></p>
+    /// </dd>
+    /// <dt>
+    /// CONTACTS_ON_PAUSE_OBSERVED
+    /// </dt>
+    /// <dd>
+    /// <p>Unit: Count</p>
+    /// <p>Applies to tasks only.</p>
+    /// <p>Supports <code>SnapshotTimes</code>. A request with <code>SnapshotTimes</code> returns the number of contacts on pause at each timestamp.</p>
+    /// <p>Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype</p>
+    /// <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed">Contacts on pause (observed)</a></p>
     /// </dd>
     /// <dt>
     /// CONTACTS_ON_HOLD_AGENT_DISCONNECT

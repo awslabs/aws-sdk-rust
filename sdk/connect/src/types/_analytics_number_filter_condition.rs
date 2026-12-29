@@ -4,19 +4,19 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AnalyticsNumberFilterCondition {
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values are a predefined attribute key, followed by a double colon and a value. An example is <code>Language::English</code>.</p>
     pub key: ::std::string::String,
     /// <p>The comparison operator. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>BETWEEN</code> | <code>EQUAL</code>.</p>
     pub comparison: crate::types::AnalyticsNumberConditionComparison,
     /// <p>The values to compare against.</p>
     pub values: ::std::vec::Vec<f64>,
-    /// <p>The type of the filter key.</p>
+    /// <p>The type of the filter key. Valid values: <code>PROFICIENCY</code>.</p>
     pub filter_key_type: ::std::option::Option<::std::string::String>,
     /// <p>The unit of the values. Valid values: <code>SECONDS</code> | <code>MINUTES</code> | <code>HOURS</code> | <code>DAYS</code>.</p>
     pub unit: ::std::option::Option<crate::types::AnalyticsWidgetUnit>,
 }
 impl AnalyticsNumberFilterCondition {
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values are a predefined attribute key, followed by a double colon and a value. An example is <code>Language::English</code>.</p>
     pub fn key(&self) -> &str {
         use std::ops::Deref;
         self.key.deref()
@@ -30,7 +30,7 @@ impl AnalyticsNumberFilterCondition {
         use std::ops::Deref;
         self.values.deref()
     }
-    /// <p>The type of the filter key.</p>
+    /// <p>The type of the filter key. Valid values: <code>PROFICIENCY</code>.</p>
     pub fn filter_key_type(&self) -> ::std::option::Option<&str> {
         self.filter_key_type.as_deref()
     }
@@ -57,18 +57,18 @@ pub struct AnalyticsNumberFilterConditionBuilder {
     pub(crate) unit: ::std::option::Option<crate::types::AnalyticsWidgetUnit>,
 }
 impl AnalyticsNumberFilterConditionBuilder {
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values are a predefined attribute key, followed by a double colon and a value. An example is <code>Language::English</code>.</p>
     /// This field is required.
     pub fn key(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.key = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values are a predefined attribute key, followed by a double colon and a value. An example is <code>Language::English</code>.</p>
     pub fn set_key(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.key = input;
         self
     }
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values are a predefined attribute key, followed by a double colon and a value. An example is <code>Language::English</code>.</p>
     pub fn get_key(&self) -> &::std::option::Option<::std::string::String> {
         &self.key
     }
@@ -107,17 +107,17 @@ impl AnalyticsNumberFilterConditionBuilder {
     pub fn get_values(&self) -> &::std::option::Option<::std::vec::Vec<f64>> {
         &self.values
     }
-    /// <p>The type of the filter key.</p>
+    /// <p>The type of the filter key. Valid values: <code>PROFICIENCY</code>.</p>
     pub fn filter_key_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.filter_key_type = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The type of the filter key.</p>
+    /// <p>The type of the filter key. Valid values: <code>PROFICIENCY</code>.</p>
     pub fn set_filter_key_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.filter_key_type = input;
         self
     }
-    /// <p>The type of the filter key.</p>
+    /// <p>The type of the filter key. Valid values: <code>PROFICIENCY</code>.</p>
     pub fn get_filter_key_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.filter_key_type
     }

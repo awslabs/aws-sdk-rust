@@ -515,6 +515,8 @@ pub(crate) mod shape_replication_configuration_replicated_disk;
 
 pub(crate) mod shape_replication_configuration_template;
 
+pub(crate) mod shape_resource_configuration;
+
 pub(crate) mod shape_resource_not_found_exception;
 
 pub(crate) mod shape_resume_replication_input_input;
@@ -628,6 +630,8 @@ pub(crate) mod shape_stop_replication_input_input;
 pub(crate) mod shape_stop_replication_output_output;
 
 pub(crate) mod shape_storage_configuration;
+
+pub(crate) mod shape_subnet_configuration;
 
 pub(crate) mod shape_tag_resource_input_input;
 

@@ -7,6 +7,19 @@ pub struct MetricCalculation {
     /// <p>The list of component metrics referenced in the calculation formula. Each component has an alias used in the formula expression.</p>
     pub calculation_components: ::std::vec::Vec<crate::types::CalculationComponent>,
     /// <p>The formula expression that defines how the metric is calculated. Uses component aliases (for example, <code>100 * SUM(M1) / SUM(M2)</code>).</p>
+    /// <p>When the metric has <code>RelatedEventSources</code>, the formula must follow these rules:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Wrap every component in a statistic, for example <code>SUM(M1)</code>.</p></li>
+    /// <li>
+    /// <p>Use every declared component.</p></li>
+    /// <li>
+    /// <p>Comparisons aren't allowed inside a statistic.</p></li>
+    /// <li>
+    /// <p><code>COUNT</code> and <code>DISTINCT_COUNT</code> take exactly one component.</p></li>
+    /// <li>
+    /// <p>A statistic applies to a component or an arithmetic expression of components. Don't wrap a single component in extra parentheses, for example use <code>SUM(M1)</code>, not <code>SUM((M1))</code>.</p></li>
+    /// </ul>
     pub calculation: ::std::string::String,
 }
 impl MetricCalculation {
@@ -16,6 +29,19 @@ impl MetricCalculation {
         self.calculation_components.deref()
     }
     /// <p>The formula expression that defines how the metric is calculated. Uses component aliases (for example, <code>100 * SUM(M1) / SUM(M2)</code>).</p>
+    /// <p>When the metric has <code>RelatedEventSources</code>, the formula must follow these rules:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Wrap every component in a statistic, for example <code>SUM(M1)</code>.</p></li>
+    /// <li>
+    /// <p>Use every declared component.</p></li>
+    /// <li>
+    /// <p>Comparisons aren't allowed inside a statistic.</p></li>
+    /// <li>
+    /// <p><code>COUNT</code> and <code>DISTINCT_COUNT</code> take exactly one component.</p></li>
+    /// <li>
+    /// <p>A statistic applies to a component or an arithmetic expression of components. Don't wrap a single component in extra parentheses, for example use <code>SUM(M1)</code>, not <code>SUM((M1))</code>.</p></li>
+    /// </ul>
     pub fn calculation(&self) -> &str {
         use std::ops::Deref;
         self.calculation.deref()
@@ -57,17 +83,56 @@ impl MetricCalculationBuilder {
         &self.calculation_components
     }
     /// <p>The formula expression that defines how the metric is calculated. Uses component aliases (for example, <code>100 * SUM(M1) / SUM(M2)</code>).</p>
+    /// <p>When the metric has <code>RelatedEventSources</code>, the formula must follow these rules:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Wrap every component in a statistic, for example <code>SUM(M1)</code>.</p></li>
+    /// <li>
+    /// <p>Use every declared component.</p></li>
+    /// <li>
+    /// <p>Comparisons aren't allowed inside a statistic.</p></li>
+    /// <li>
+    /// <p><code>COUNT</code> and <code>DISTINCT_COUNT</code> take exactly one component.</p></li>
+    /// <li>
+    /// <p>A statistic applies to a component or an arithmetic expression of components. Don't wrap a single component in extra parentheses, for example use <code>SUM(M1)</code>, not <code>SUM((M1))</code>.</p></li>
+    /// </ul>
     /// This field is required.
     pub fn calculation(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.calculation = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The formula expression that defines how the metric is calculated. Uses component aliases (for example, <code>100 * SUM(M1) / SUM(M2)</code>).</p>
+    /// <p>When the metric has <code>RelatedEventSources</code>, the formula must follow these rules:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Wrap every component in a statistic, for example <code>SUM(M1)</code>.</p></li>
+    /// <li>
+    /// <p>Use every declared component.</p></li>
+    /// <li>
+    /// <p>Comparisons aren't allowed inside a statistic.</p></li>
+    /// <li>
+    /// <p><code>COUNT</code> and <code>DISTINCT_COUNT</code> take exactly one component.</p></li>
+    /// <li>
+    /// <p>A statistic applies to a component or an arithmetic expression of components. Don't wrap a single component in extra parentheses, for example use <code>SUM(M1)</code>, not <code>SUM((M1))</code>.</p></li>
+    /// </ul>
     pub fn set_calculation(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.calculation = input;
         self
     }
     /// <p>The formula expression that defines how the metric is calculated. Uses component aliases (for example, <code>100 * SUM(M1) / SUM(M2)</code>).</p>
+    /// <p>When the metric has <code>RelatedEventSources</code>, the formula must follow these rules:</p>
+    /// <ul>
+    /// <li>
+    /// <p>Wrap every component in a statistic, for example <code>SUM(M1)</code>.</p></li>
+    /// <li>
+    /// <p>Use every declared component.</p></li>
+    /// <li>
+    /// <p>Comparisons aren't allowed inside a statistic.</p></li>
+    /// <li>
+    /// <p><code>COUNT</code> and <code>DISTINCT_COUNT</code> take exactly one component.</p></li>
+    /// <li>
+    /// <p>A statistic applies to a component or an arithmetic expression of components. Don't wrap a single component in extra parentheses, for example use <code>SUM(M1)</code>, not <code>SUM((M1))</code>.</p></li>
+    /// </ul>
     pub fn get_calculation(&self) -> &::std::option::Option<::std::string::String> {
         &self.calculation
     }

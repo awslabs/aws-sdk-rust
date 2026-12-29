@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AnalyticsBooleanFilterCondition {
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values: <code>Q_CONNECT_ENABLED</code>.</p>
     pub key: ::std::string::String,
     /// <p>The comparison operator. Valid values: <code>IS_TRUE</code> | <code>IS_FALSE</code>.</p>
     pub comparison: crate::types::AnalyticsBooleanConditionComparison,
 }
 impl AnalyticsBooleanFilterCondition {
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values: <code>Q_CONNECT_ENABLED</code>.</p>
     pub fn key(&self) -> &str {
         use std::ops::Deref;
         self.key.deref()
@@ -35,18 +35,18 @@ pub struct AnalyticsBooleanFilterConditionBuilder {
     pub(crate) comparison: ::std::option::Option<crate::types::AnalyticsBooleanConditionComparison>,
 }
 impl AnalyticsBooleanFilterConditionBuilder {
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values: <code>Q_CONNECT_ENABLED</code>.</p>
     /// This field is required.
     pub fn key(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.key = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values: <code>Q_CONNECT_ENABLED</code>.</p>
     pub fn set_key(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.key = input;
         self
     }
-    /// <p>The filter key.</p>
+    /// <p>The filter key. Valid values: <code>Q_CONNECT_ENABLED</code>.</p>
     pub fn get_key(&self) -> &::std::option::Option<::std::string::String> {
         &self.key
     }

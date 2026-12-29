@@ -123,17 +123,17 @@ impl UpdateMetricMetadataFluentBuilder {
     pub fn get_instance_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_instance_id()
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn metric_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.metric_id(input.into());
         self
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn set_metric_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_metric_id(input);
         self
     }
-    /// <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+    /// <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>
     pub fn get_metric_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_metric_id()
     }

@@ -20,18 +20,18 @@ pub(crate) struct HmacSha256 {
 }
 
 impl HmacSha256 {
-    pub(crate) fn new(key: &[u8]) -> Self {
-        Self {
+    pub(crate) fn new(key: &[u8]) -> Result<Self, super::Error> {
+        Ok(Self {
             context: hmac::Context::with_key(&hmac::Key::new(hmac::HMAC_SHA256, key)),
-        }
+        })
     }
 
     pub(crate) fn update(&mut self, data: &[u8]) {
         self.context.update(data);
     }
 
-    pub(crate) fn finalize(self) -> [u8; SHA256_OUTPUT_SIZE] {
-        fixed_size(self.context.sign().as_ref())
+    pub(crate) fn finalize(self) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
+        Ok(fixed_size(self.context.sign().as_ref()))
     }
 }
 
@@ -41,23 +41,24 @@ pub(crate) struct Sha256Hasher {
 }
 
 impl Sha256Hasher {
-    pub(crate) fn new() -> Self {
-        Self {
+    pub(crate) fn new() -> Result<Self, super::Error> {
+        Ok(Self {
             context: digest::Context::new(&digest::SHA256),
-        }
+        })
     }
 
-    pub(crate) fn update(&mut self, data: &[u8]) {
+    pub(crate) fn update(&mut self, data: &[u8]) -> Result<(), super::Error> {
         self.context.update(data);
+        Ok(())
     }
 
-    pub(crate) fn finalize(self) -> [u8; SHA256_OUTPUT_SIZE] {
-        fixed_size(self.context.finish().as_ref())
+    pub(crate) fn finalize(self) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
+        Ok(fixed_size(self.context.finish().as_ref()))
     }
 }
 
-pub(crate) fn sha256(data: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
-    fixed_size(digest::digest(&digest::SHA256, data).as_ref())
+pub(crate) fn sha256(data: &[u8]) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
+    Ok(fixed_size(digest::digest(&digest::SHA256, data).as_ref()))
 }
 
 /// One 256-bit block of the SP 800-108 counter-mode KDF with an HMAC-SHA256 PRF.
@@ -67,7 +68,10 @@ pub(crate) fn sha256(data: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
 /// documents its counter as 32-bit big-endian and placed before that string, which is where the
 /// SigV4a derivation wants it.
 #[cfg(feature = "sigv4a")]
-pub(crate) fn kdf_ctr_hmac_sha256(secret: &[u8], info: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
+pub(crate) fn kdf_ctr_hmac_sha256(
+    secret: &[u8],
+    info: &[u8],
+) -> Result<[u8; SHA256_OUTPUT_SIZE], super::Error> {
     use aws_lc_rs::kdf::{get_kbkdf_ctr_hmac_algorithm, kbkdf_ctr_hmac, KbkdfCtrHmacAlgorithmId};
 
     let algorithm = get_kbkdf_ctr_hmac_algorithm(KbkdfCtrHmacAlgorithmId::Sha256)
@@ -75,7 +79,7 @@ pub(crate) fn kdf_ctr_hmac_sha256(secret: &[u8], info: &[u8]) -> [u8; SHA256_OUT
     let mut output = [0u8; SHA256_OUTPUT_SIZE];
     kbkdf_ctr_hmac(algorithm, secret, info, &mut output)
         .expect("a single 32-byte block with a non-empty secret is always derivable");
-    output
+    Ok(output)
 }
 
 /// Copies a SHA-256-sized slice into an array.
@@ -101,18 +105,21 @@ fn fixed_size(bytes: &[u8]) -> [u8; SHA256_OUTPUT_SIZE] {
 /// # Panics
 /// Panics if `private_key` is not 32 bytes, or is not a valid P-256 private key.
 #[cfg(feature = "sigv4a")]
-pub(crate) fn ecdsa_p256_sha256_sign_der(private_key: &[u8], message: &[u8]) -> Vec<u8> {
+pub(crate) fn ecdsa_p256_sha256_sign_der(
+    private_key: &[u8],
+    message: &[u8],
+) -> Result<Vec<u8>, super::Error> {
     use aws_lc_rs::rand::SystemRandom;
     use aws_lc_rs::signature::{EcdsaKeyPair, ECDSA_P256_SHA256_ASN1_SIGNING};
 
     let der = rfc5915_p256_private_key(private_key);
     let key_pair = EcdsaKeyPair::from_private_key_der(&ECDSA_P256_SHA256_ASN1_SIGNING, &der)
         .expect("the scalar is a valid P-256 private key");
-    key_pair
+    Ok(key_pair
         .sign(&SystemRandom::new(), message)
         .expect("signing a SigV4a string to sign cannot fail")
         .as_ref()
-        .to_vec()
+        .to_vec())
 }
 
 /// Wraps a raw P-256 private scalar in the DER encoding aws-lc-rs accepts.

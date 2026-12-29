@@ -50,6 +50,16 @@ static UPDATEGRAPHINPUT_MEMBER_DELETION_PROTECTION: ::aws_smithy_schema::Schema<
     "deletionProtection",
     4,
 );
+static UPDATEGRAPHINPUT_MEMBER_REPLICA_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.neptunegraph.synthetic#UpdateGraphInput$replicaCount",
+        "com.amazonaws.neptunegraph.synthetic",
+        "UpdateGraphInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "replicaCount",
+    5,
+);
 static UPDATEGRAPHINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.neptunegraph.synthetic#UpdateGraphInput",
@@ -63,6 +73,7 @@ static UPDATEGRAPHINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &UPDATEGRAPHINPUT_MEMBER_PROVISIONED_MEMORY,
         &UPDATEGRAPHINPUT_MEMBER_COMPUTE_CONFIGURATION,
         &UPDATEGRAPHINPUT_MEMBER_DELETION_PROTECTION,
+        &UPDATEGRAPHINPUT_MEMBER_REPLICA_COUNT,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("PATCH", "/graphs/{graphIdentifier}", None))
@@ -96,6 +107,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.deletion_protection {
             ser.write_boolean(&UPDATEGRAPHINPUT_MEMBER_DELETION_PROTECTION, *val)?;
+        }
+        if let Some(ref val) = self.replica_count {
+            ser.write_integer(&UPDATEGRAPHINPUT_MEMBER_REPLICA_COUNT, *val)?;
         }
         Ok(())
     }
@@ -147,6 +161,13 @@ impl crate::operation::update_graph::builders::UpdateGraphInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.deletion_protection = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.replica_count = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

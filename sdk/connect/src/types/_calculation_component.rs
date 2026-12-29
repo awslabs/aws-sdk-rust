@@ -6,7 +6,28 @@
 pub struct CalculationComponent {
     /// <p>The alias used to reference this component in the calculation expression.</p>
     pub alias: ::std::string::String,
-    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>.</p>
+    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>. When the metric has <code>RelatedEventSources</code>, every component must use <code>MetricName</code>, not <code>MetricId</code>, in one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The name of an AWS-managed metric of the primary event source, such as <code>FLOW_DURATION_MS</code>, reads that metric.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <metric></metric>
+    /// </alias></code> reads an AWS-managed metric of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>, for example <code>CONTACT.CONTACTS_HANDLED</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> reads an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> returns the number of related rows of a related event source that has a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// </ul>
+    /// <p>A bare <code>$COUNT</code> isn't supported. <code><alias>
+    /// .$EXISTS
+    /// </alias></code> is valid only as a metric filter key, not as a component.</p>
     pub metric_name: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of an AWS-managed metric used in this calculation component. Mutually exclusive with <code>MetricName</code>.</p>
     pub metric_id: ::std::option::Option<::std::string::String>,
@@ -19,7 +40,28 @@ impl CalculationComponent {
         use std::ops::Deref;
         self.alias.deref()
     }
-    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>.</p>
+    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>. When the metric has <code>RelatedEventSources</code>, every component must use <code>MetricName</code>, not <code>MetricId</code>, in one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The name of an AWS-managed metric of the primary event source, such as <code>FLOW_DURATION_MS</code>, reads that metric.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <metric></metric>
+    /// </alias></code> reads an AWS-managed metric of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>, for example <code>CONTACT.CONTACTS_HANDLED</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> reads an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> returns the number of related rows of a related event source that has a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// </ul>
+    /// <p>A bare <code>$COUNT</code> isn't supported. <code><alias>
+    /// .$EXISTS
+    /// </alias></code> is valid only as a metric filter key, not as a component.</p>
     pub fn metric_name(&self) -> ::std::option::Option<&str> {
         self.metric_name.as_deref()
     }
@@ -66,17 +108,80 @@ impl CalculationComponentBuilder {
     pub fn get_alias(&self) -> &::std::option::Option<::std::string::String> {
         &self.alias
     }
-    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>.</p>
+    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>. When the metric has <code>RelatedEventSources</code>, every component must use <code>MetricName</code>, not <code>MetricId</code>, in one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The name of an AWS-managed metric of the primary event source, such as <code>FLOW_DURATION_MS</code>, reads that metric.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <metric></metric>
+    /// </alias></code> reads an AWS-managed metric of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>, for example <code>CONTACT.CONTACTS_HANDLED</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> reads an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> returns the number of related rows of a related event source that has a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// </ul>
+    /// <p>A bare <code>$COUNT</code> isn't supported. <code><alias>
+    /// .$EXISTS
+    /// </alias></code> is valid only as a metric filter key, not as a component.</p>
     pub fn metric_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.metric_name = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>.</p>
+    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>. When the metric has <code>RelatedEventSources</code>, every component must use <code>MetricName</code>, not <code>MetricId</code>, in one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The name of an AWS-managed metric of the primary event source, such as <code>FLOW_DURATION_MS</code>, reads that metric.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <metric></metric>
+    /// </alias></code> reads an AWS-managed metric of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>, for example <code>CONTACT.CONTACTS_HANDLED</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> reads an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> returns the number of related rows of a related event source that has a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// </ul>
+    /// <p>A bare <code>$COUNT</code> isn't supported. <code><alias>
+    /// .$EXISTS
+    /// </alias></code> is valid only as a metric filter key, not as a component.</p>
     pub fn set_metric_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.metric_name = input;
         self
     }
-    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>.</p>
+    /// <p>The name of an AWS-managed metric used in this calculation component (for example, <code>CONTACTS_HANDLED</code>). Mutually exclusive with <code>MetricId</code>. When the metric has <code>RelatedEventSources</code>, every component must use <code>MetricName</code>, not <code>MetricId</code>, in one of these forms:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The name of an AWS-managed metric of the primary event source, such as <code>FLOW_DURATION_MS</code>, reads that metric.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <metric></metric>
+    /// </alias></code> reads an AWS-managed metric of a related event source that has a <code>TO_ONE</code> relationship or uses <code>SingleEventSelection</code>, for example <code>CONTACT.CONTACTS_HANDLED</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .
+    /// <aggregatealias></aggregatealias>
+    /// </alias></code> reads an aggregate <code>Alias</code> of a related event source that uses <code>AggregateReduction</code>.</p></li>
+    /// <li>
+    /// <p><code><alias>
+    /// .$COUNT
+    /// </alias></code> returns the number of related rows of a related event source that has a <code>TO_MANY</code> relationship and no <code>RelationshipCardinalityReduction</code>.</p></li>
+    /// </ul>
+    /// <p>A bare <code>$COUNT</code> isn't supported. <code><alias>
+    /// .$EXISTS
+    /// </alias></code> is valid only as a metric filter key, not as a component.</p>
     pub fn get_metric_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.metric_name
     }
