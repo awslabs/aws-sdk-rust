@@ -2945,6 +2945,10 @@ source_hash = '9935c00c813cf7fe8dceae0792044145950af57a76c792c5b7046214dbdbde8b'
 category = 'AwsRuntime'
 version = '0.0.0'
 source_hash = 'a76a37d6adb7c3bd8147a80a123062bea772c08ea9cf4977909b6cabc5957540'
+
+[release]
+tag = 'release-2026-12-29'
+
 [release.crates]
 aws-config = '1.15.1'
 aws-runtime = '1.12.1'
