@@ -24,6 +24,8 @@ pub struct DescribeHubContentOutput {
     /// <p>A string that provides a description of the hub content. This string can include links, tables, and standard markdown formating.</p>
     pub hub_content_markdown: ::std::option::Option<::std::string::String>,
     /// <p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>
+    /// <p>When you set <code>IncludedData</code> to <code>MetadataOnly</code> in the request, <code>HubContentDocument</code> holds only the document fields that a customer managed key doesn't protect, and can be an empty JSON object (<code>{}</code>). For JsonDoc content, SageMaker returns <code>SubType</code>, <code>ArtifactType</code>, and <code>Metadata</code>, and doesn't return <code>JsonContent</code>. For other content types, SageMaker returns at most the top-level <code>Metadata</code> object.</p>
+    /// <p>To retrieve the complete document, set <code>IncludedData</code> to <code>AllData</code> or omit the parameter.</p>
     pub hub_content_document: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the public hub content.</p>
     pub sage_maker_public_hub_content_arn: ::std::option::Option<::std::string::String>,
@@ -91,6 +93,8 @@ impl DescribeHubContentOutput {
         self.hub_content_markdown.as_deref()
     }
     /// <p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>
+    /// <p>When you set <code>IncludedData</code> to <code>MetadataOnly</code> in the request, <code>HubContentDocument</code> holds only the document fields that a customer managed key doesn't protect, and can be an empty JSON object (<code>{}</code>). For JsonDoc content, SageMaker returns <code>SubType</code>, <code>ArtifactType</code>, and <code>Metadata</code>, and doesn't return <code>JsonContent</code>. For other content types, SageMaker returns at most the top-level <code>Metadata</code> object.</p>
+    /// <p>To retrieve the complete document, set <code>IncludedData</code> to <code>AllData</code> or omit the parameter.</p>
     pub fn hub_content_document(&self) -> ::std::option::Option<&str> {
         self.hub_content_document.as_deref()
     }
@@ -332,17 +336,23 @@ impl DescribeHubContentOutputBuilder {
         &self.hub_content_markdown
     }
     /// <p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>
+    /// <p>When you set <code>IncludedData</code> to <code>MetadataOnly</code> in the request, <code>HubContentDocument</code> holds only the document fields that a customer managed key doesn't protect, and can be an empty JSON object (<code>{}</code>). For JsonDoc content, SageMaker returns <code>SubType</code>, <code>ArtifactType</code>, and <code>Metadata</code>, and doesn't return <code>JsonContent</code>. For other content types, SageMaker returns at most the top-level <code>Metadata</code> object.</p>
+    /// <p>To retrieve the complete document, set <code>IncludedData</code> to <code>AllData</code> or omit the parameter.</p>
     /// This field is required.
     pub fn hub_content_document(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.hub_content_document = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>
+    /// <p>When you set <code>IncludedData</code> to <code>MetadataOnly</code> in the request, <code>HubContentDocument</code> holds only the document fields that a customer managed key doesn't protect, and can be an empty JSON object (<code>{}</code>). For JsonDoc content, SageMaker returns <code>SubType</code>, <code>ArtifactType</code>, and <code>Metadata</code>, and doesn't return <code>JsonContent</code>. For other content types, SageMaker returns at most the top-level <code>Metadata</code> object.</p>
+    /// <p>To retrieve the complete document, set <code>IncludedData</code> to <code>AllData</code> or omit the parameter.</p>
     pub fn set_hub_content_document(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.hub_content_document = input;
         self
     }
     /// <p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>
+    /// <p>When you set <code>IncludedData</code> to <code>MetadataOnly</code> in the request, <code>HubContentDocument</code> holds only the document fields that a customer managed key doesn't protect, and can be an empty JSON object (<code>{}</code>). For JsonDoc content, SageMaker returns <code>SubType</code>, <code>ArtifactType</code>, and <code>Metadata</code>, and doesn't return <code>JsonContent</code>. For other content types, SageMaker returns at most the top-level <code>Metadata</code> object.</p>
+    /// <p>To retrieve the complete document, set <code>IncludedData</code> to <code>AllData</code> or omit the parameter.</p>
     pub fn get_hub_content_document(&self) -> &::std::option::Option<::std::string::String> {
         &self.hub_content_document
     }

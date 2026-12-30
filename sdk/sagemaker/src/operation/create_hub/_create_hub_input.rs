@@ -13,6 +13,8 @@ pub struct CreateHubInput {
     pub hub_search_keywords: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The Amazon S3 storage configuration for the hub.</p>
     pub s3_storage_config: ::std::option::Option<crate::types::HubS3StorageConfig>,
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub security_config: ::std::option::Option<crate::types::HubSecurityConfig>,
     /// <p>Any tags to associate with the hub.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
 }
@@ -39,6 +41,10 @@ impl CreateHubInput {
     pub fn s3_storage_config(&self) -> ::std::option::Option<&crate::types::HubS3StorageConfig> {
         self.s3_storage_config.as_ref()
     }
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub fn security_config(&self) -> ::std::option::Option<&crate::types::HubSecurityConfig> {
+        self.security_config.as_ref()
+    }
     /// <p>Any tags to associate with the hub.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.tags.is_none()`.
@@ -62,6 +68,7 @@ pub struct CreateHubInputBuilder {
     pub(crate) hub_display_name: ::std::option::Option<::std::string::String>,
     pub(crate) hub_search_keywords: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) s3_storage_config: ::std::option::Option<crate::types::HubS3StorageConfig>,
+    pub(crate) security_config: ::std::option::Option<crate::types::HubSecurityConfig>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
 }
 impl CreateHubInputBuilder {
@@ -143,6 +150,20 @@ impl CreateHubInputBuilder {
     pub fn get_s3_storage_config(&self) -> &::std::option::Option<crate::types::HubS3StorageConfig> {
         &self.s3_storage_config
     }
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub fn security_config(mut self, input: crate::types::HubSecurityConfig) -> Self {
+        self.security_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub fn set_security_config(mut self, input: ::std::option::Option<crate::types::HubSecurityConfig>) -> Self {
+        self.security_config = input;
+        self
+    }
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub fn get_security_config(&self) -> &::std::option::Option<crate::types::HubSecurityConfig> {
+        &self.security_config
+    }
     /// Appends an item to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
@@ -171,6 +192,7 @@ impl CreateHubInputBuilder {
             hub_display_name: self.hub_display_name,
             hub_search_keywords: self.hub_search_keywords,
             s3_storage_config: self.s3_storage_config,
+            security_config: self.security_config,
             tags: self.tags,
         })
     }

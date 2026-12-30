@@ -133,6 +133,8 @@ pub use crate::types::_global_inference_gateway_routing::GlobalInferenceGatewayR
 
 pub use crate::types::_hub_s3_storage_config::HubS3StorageConfigBuilder;
 
+pub use crate::types::_hub_security_config::HubSecurityConfigBuilder;
+
 pub use crate::types::_presigned_url_access_config::PresignedUrlAccessConfigBuilder;
 
 pub use crate::types::_ui_template::UiTemplateBuilder;

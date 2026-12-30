@@ -2343,6 +2343,10 @@ pub(crate) mod shape_search_security_profiles_input_input;
 
 pub(crate) mod shape_search_security_profiles_output_output;
 
+pub(crate) mod shape_search_task_templates_input_input;
+
+pub(crate) mod shape_search_task_templates_output_output;
+
 pub(crate) mod shape_search_test_cases_input_input;
 
 pub(crate) mod shape_search_test_cases_output_output;
@@ -2573,6 +2577,10 @@ pub(crate) mod shape_task_action_definition;
 
 pub(crate) mod shape_task_attachment;
 
+pub(crate) mod shape_task_template_attribute_and_condition;
+
+pub(crate) mod shape_task_template_attribute_filter;
+
 pub(crate) mod shape_task_template_constraints;
 
 pub(crate) mod shape_task_template_contact_hooks;
@@ -2588,6 +2596,12 @@ pub(crate) mod shape_task_template_field_identifier;
 pub(crate) mod shape_task_template_info_v2;
 
 pub(crate) mod shape_task_template_metadata;
+
+pub(crate) mod shape_task_template_search_criteria;
+
+pub(crate) mod shape_task_template_search_filter;
+
+pub(crate) mod shape_task_template_search_summary;
 
 pub(crate) mod shape_telephony_config;
 

@@ -49,6 +49,16 @@ static OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_REASONING: ::aws_smithy_schema::
     "reasoning",
     4,
 );
+static OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_PROMPT_CACHING_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagentcorecontrol#OpenResponsesEvaluatorModelConfig$promptCachingConfig",
+        "com.amazonaws.bedrockagentcorecontrol",
+        "OpenResponsesEvaluatorModelConfig",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "promptCachingConfig",
+    5,
+);
 static OPENRESPONSESEVALUATORMODELCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#OpenResponsesEvaluatorModelConfig",
@@ -62,6 +72,7 @@ static OPENRESPONSESEVALUATORMODELCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'st
         &OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_TEMPERATURE,
         &OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_TOP_P,
         &OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_REASONING,
+        &OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_PROMPT_CACHING_CONFIG,
     ],
 );
 impl crate::types::OpenResponsesEvaluatorModelConfig {
@@ -93,6 +104,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::OpenRespon
         }
         if let Some(ref val) = self.reasoning {
             ser.write_struct(&OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_REASONING, val)?;
+        }
+        if let Some(ref val) = self.prompt_caching_config {
+            ser.write_struct(&OPENRESPONSESEVALUATORMODELCONFIG_MEMBER_PROMPT_CACHING_CONFIG, val)?;
         }
         Ok(())
     }
@@ -140,6 +154,13 @@ impl crate::types::builders::OpenResponsesEvaluatorModelConfigBuilder {
                         deser.read_null()?;
                     } else {
                         self.reasoning = Some(crate::types::ReasoningConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.prompt_caching_config = Some(crate::types::PromptCachingConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

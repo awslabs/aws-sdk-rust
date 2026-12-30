@@ -9,6 +9,16 @@ static PARAMETRICS3MONITORINGCONFIGURATION_MEMBER_LOG_URI: ::aws_smithy_schema::
     "logUri",
     0,
 );
+static PARAMETRICS3MONITORINGCONFIGURATION_MEMBER_ENCRYPTION_KEY_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.emrcontainers#ParametricS3MonitoringConfiguration$encryptionKeyArn",
+        "com.amazonaws.emrcontainers",
+        "ParametricS3MonitoringConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "encryptionKeyArn",
+    1,
+);
 static PARAMETRICS3MONITORINGCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#ParametricS3MonitoringConfiguration",
@@ -16,7 +26,10 @@ static PARAMETRICS3MONITORINGCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'
         "ParametricS3MonitoringConfiguration",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&PARAMETRICS3MONITORINGCONFIGURATION_MEMBER_LOG_URI],
+    &[
+        &PARAMETRICS3MONITORINGCONFIGURATION_MEMBER_LOG_URI,
+        &PARAMETRICS3MONITORINGCONFIGURATION_MEMBER_ENCRYPTION_KEY_ARN,
+    ],
 );
 impl crate::types::ParametricS3MonitoringConfiguration {
     /// The schema for this shape.
@@ -34,6 +47,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Parametric
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.log_uri {
             ser.write_string(&PARAMETRICS3MONITORINGCONFIGURATION_MEMBER_LOG_URI, val)?;
+        }
+        if let Some(ref val) = self.encryption_key_arn {
+            ser.write_string(&PARAMETRICS3MONITORINGCONFIGURATION_MEMBER_ENCRYPTION_KEY_ARN, val)?;
         }
         Ok(())
     }
@@ -57,6 +73,13 @@ impl crate::types::builders::ParametricS3MonitoringConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.log_uri = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.encryption_key_arn = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

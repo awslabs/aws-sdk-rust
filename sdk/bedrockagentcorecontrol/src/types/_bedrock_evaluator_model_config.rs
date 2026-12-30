@@ -10,6 +10,8 @@ pub struct BedrockEvaluatorModelConfig {
     pub inference_config: ::std::option::Option<crate::types::InferenceConfiguration>,
     /// <p>Additional model-specific request fields to customize model behavior beyond the standard inference configuration.</p>
     pub additional_model_request_fields: ::std::option::Option<::aws_smithy_types::Document>,
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub prompt_caching_config: ::std::option::Option<crate::types::PromptCachingConfiguration>,
     additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl BedrockEvaluatorModelConfig {
@@ -26,6 +28,10 @@ impl BedrockEvaluatorModelConfig {
     pub fn additional_model_request_fields(&self) -> ::std::option::Option<&::aws_smithy_types::Document> {
         self.additional_model_request_fields.as_ref()
     }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn prompt_caching_config(&self) -> ::std::option::Option<&crate::types::PromptCachingConfiguration> {
+        self.prompt_caching_config.as_ref()
+    }
 }
 impl ::std::fmt::Debug for BedrockEvaluatorModelConfig {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -33,6 +39,7 @@ impl ::std::fmt::Debug for BedrockEvaluatorModelConfig {
         formatter.field("model_id", &self.model_id);
         formatter.field("inference_config", &self.inference_config);
         formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.field("prompt_caching_config", &self.prompt_caching_config);
         formatter.finish()
     }
 }
@@ -69,6 +76,7 @@ pub struct BedrockEvaluatorModelConfigBuilder {
     pub(crate) model_id: ::std::option::Option<::std::string::String>,
     pub(crate) inference_config: ::std::option::Option<crate::types::InferenceConfiguration>,
     pub(crate) additional_model_request_fields: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) prompt_caching_config: ::std::option::Option<crate::types::PromptCachingConfiguration>,
     pub(crate) additional_model_request_fields_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl BedrockEvaluatorModelConfigBuilder {
@@ -115,6 +123,20 @@ impl BedrockEvaluatorModelConfigBuilder {
     pub fn get_additional_model_request_fields(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.additional_model_request_fields
     }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn prompt_caching_config(mut self, input: crate::types::PromptCachingConfiguration) -> Self {
+        self.prompt_caching_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn set_prompt_caching_config(mut self, input: ::std::option::Option<crate::types::PromptCachingConfiguration>) -> Self {
+        self.prompt_caching_config = input;
+        self
+    }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn get_prompt_caching_config(&self) -> &::std::option::Option<crate::types::PromptCachingConfiguration> {
+        &self.prompt_caching_config
+    }
     /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
     ///
     /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
@@ -152,6 +174,7 @@ impl BedrockEvaluatorModelConfigBuilder {
                 self.additional_model_request_fields_v2.as_ref(),
                 self.additional_model_request_fields,
             ),
+            prompt_caching_config: self.prompt_caching_config,
             additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_model_request_fields_v2),
         })
     }
@@ -162,6 +185,7 @@ impl ::std::fmt::Debug for BedrockEvaluatorModelConfigBuilder {
         formatter.field("model_id", &self.model_id);
         formatter.field("inference_config", &self.inference_config);
         formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.field("prompt_caching_config", &self.prompt_caching_config);
         formatter.finish()
     }
 }

@@ -121,6 +121,29 @@ static CREATETASKTEMPLATEINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<
     "ClientToken",
     10,
 );
+static CREATETASKTEMPLATEINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "key",
+    0,
+);
+static CREATETASKTEMPLATEINPUT_MEMBER_TAGS_VALUE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$value", "com.amazonaws.connect", "TagMap"),
+    ::aws_smithy_schema::ShapeType::String,
+    "value",
+    1,
+);
+static CREATETASKTEMPLATEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#CreateTaskTemplateInput$Tags",
+        "com.amazonaws.connect.synthetic",
+        "CreateTaskTemplateInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Map,
+    "Tags",
+    11,
+)
+.with_map_members(&CREATETASKTEMPLATEINPUT_MEMBER_TAGS_KEY, &CREATETASKTEMPLATEINPUT_MEMBER_TAGS_VALUE);
 static CREATETASKTEMPLATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#CreateTaskTemplateInput",
@@ -140,6 +163,7 @@ static CREATETASKTEMPLATEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &CREATETASKTEMPLATEINPUT_MEMBER_STATUS,
         &CREATETASKTEMPLATEINPUT_MEMBER_FIELDS,
         &CREATETASKTEMPLATEINPUT_MEMBER_CLIENT_TOKEN,
+        &CREATETASKTEMPLATEINPUT_MEMBER_TAGS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -203,6 +227,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.client_token {
             ser.write_string(&CREATETASKTEMPLATEINPUT_MEMBER_CLIENT_TOKEN, val)?;
+        }
+        if let Some(ref val) = self.tags {
+            ser.write_map(
+                &CREATETASKTEMPLATEINPUT_MEMBER_TAGS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -303,6 +339,13 @@ impl crate::operation::create_task_template::builders::CreateTaskTemplateInputBu
                         deser.read_null()?;
                     } else {
                         self.client_token = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
                 _ => {}

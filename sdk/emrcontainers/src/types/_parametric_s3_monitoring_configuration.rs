@@ -6,11 +6,17 @@
 pub struct ParametricS3MonitoringConfiguration {
     /// <p>Amazon S3 destination URI for log publishing.</p>
     pub log_uri: ::std::option::Option<::std::string::String>,
+    /// <p>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored in Amazon S3, specified using job template parameters.</p>
+    pub encryption_key_arn: ::std::option::Option<::std::string::String>,
 }
 impl ParametricS3MonitoringConfiguration {
     /// <p>Amazon S3 destination URI for log publishing.</p>
     pub fn log_uri(&self) -> ::std::option::Option<&str> {
         self.log_uri.as_deref()
+    }
+    /// <p>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored in Amazon S3, specified using job template parameters.</p>
+    pub fn encryption_key_arn(&self) -> ::std::option::Option<&str> {
+        self.encryption_key_arn.as_deref()
     }
 }
 impl ParametricS3MonitoringConfiguration {
@@ -25,6 +31,7 @@ impl ParametricS3MonitoringConfiguration {
 #[non_exhaustive]
 pub struct ParametricS3MonitoringConfigurationBuilder {
     pub(crate) log_uri: ::std::option::Option<::std::string::String>,
+    pub(crate) encryption_key_arn: ::std::option::Option<::std::string::String>,
 }
 impl ParametricS3MonitoringConfigurationBuilder {
     /// <p>Amazon S3 destination URI for log publishing.</p>
@@ -41,8 +48,25 @@ impl ParametricS3MonitoringConfigurationBuilder {
     pub fn get_log_uri(&self) -> &::std::option::Option<::std::string::String> {
         &self.log_uri
     }
+    /// <p>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored in Amazon S3, specified using job template parameters.</p>
+    pub fn encryption_key_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.encryption_key_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored in Amazon S3, specified using job template parameters.</p>
+    pub fn set_encryption_key_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.encryption_key_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored in Amazon S3, specified using job template parameters.</p>
+    pub fn get_encryption_key_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.encryption_key_arn
+    }
     /// Consumes the builder and constructs a [`ParametricS3MonitoringConfiguration`](crate::types::ParametricS3MonitoringConfiguration).
     pub fn build(self) -> crate::types::ParametricS3MonitoringConfiguration {
-        crate::types::ParametricS3MonitoringConfiguration { log_uri: self.log_uri }
+        crate::types::ParametricS3MonitoringConfiguration {
+            log_uri: self.log_uri,
+            encryption_key_arn: self.encryption_key_arn,
+        }
     }
 }

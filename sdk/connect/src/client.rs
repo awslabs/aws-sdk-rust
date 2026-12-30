@@ -814,6 +814,8 @@ mod search_rules;
 
 mod search_security_profiles;
 
+mod search_task_templates;
+
 mod search_test_cases;
 
 mod search_user_hierarchy_groups;

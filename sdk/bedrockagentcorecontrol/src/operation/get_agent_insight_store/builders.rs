@@ -22,7 +22,7 @@ impl crate::operation::get_agent_insight_store::builders::GetAgentInsightStoreIn
 }
 /// Fluent builder constructing a request to `GetAgentInsightStore`.
 ///
-/// Returns the account's service-defined default Agent Insight Store. The logical default exists for every enrolled account; its backing state may be initialized on first access.
+/// <p>Gets the default Agent Insight Store for your account. AgentCore provides one Agent Insight Store for each account, so you don't create it yourself.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetAgentInsightStoreFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

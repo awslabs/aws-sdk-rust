@@ -11,6 +11,7 @@ impl super::Client {
     ///   - [`hub_description(Option<String>)`](crate::operation::describe_hub::DescribeHubOutput::hub_description): <p>A description of the hub.</p>
     ///   - [`hub_search_keywords(Option<Vec::<String>>)`](crate::operation::describe_hub::DescribeHubOutput::hub_search_keywords): <p>The searchable keywords for the hub.</p>
     ///   - [`s3_storage_config(Option<HubS3StorageConfig>)`](crate::operation::describe_hub::DescribeHubOutput::s3_storage_config): <p>The Amazon S3 storage configuration for the hub.</p>
+    ///   - [`security_config(Option<HubSecurityConfig>)`](crate::operation::describe_hub::DescribeHubOutput::security_config): <p>The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon Web Services owned key, the response doesn't include <code>SecurityConfig</code>.</p>
     ///   - [`hub_status(Option<HubStatus>)`](crate::operation::describe_hub::DescribeHubOutput::hub_status): <p>The status of the hub.</p>
     ///   - [`failure_reason(Option<String>)`](crate::operation::describe_hub::DescribeHubOutput::failure_reason): <p>The failure reason if importing hub content failed.</p>
     ///   - [`creation_time(Option<DateTime>)`](crate::operation::describe_hub::DescribeHubOutput::creation_time): <p>The date and time that the hub was created.</p>

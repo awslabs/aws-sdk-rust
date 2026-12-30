@@ -178,6 +178,20 @@ impl CreateHubFluentBuilder {
     pub fn get_s3_storage_config(&self) -> &::std::option::Option<crate::types::HubS3StorageConfig> {
         self.inner.get_s3_storage_config()
     }
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub fn security_config(mut self, input: crate::types::HubSecurityConfig) -> Self {
+        self.inner = self.inner.security_config(input);
+        self
+    }
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub fn set_security_config(mut self, input: ::std::option::Option<crate::types::HubSecurityConfig>) -> Self {
+        self.inner = self.inner.set_security_config(input);
+        self
+    }
+    /// <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
+    pub fn get_security_config(&self) -> &::std::option::Option<crate::types::HubSecurityConfig> {
+        self.inner.get_security_config()
+    }
     ///
     /// Appends an item to `Tags`.
     ///

@@ -15,6 +15,8 @@ pub struct DescribeHubOutput {
     pub hub_search_keywords: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The Amazon S3 storage configuration for the hub.</p>
     pub s3_storage_config: ::std::option::Option<crate::types::HubS3StorageConfig>,
+    /// <p>The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon Web Services owned key, the response doesn't include <code>SecurityConfig</code>.</p>
+    pub security_config: ::std::option::Option<crate::types::HubSecurityConfig>,
     /// <p>The status of the hub.</p>
     pub hub_status: ::std::option::Option<crate::types::HubStatus>,
     /// <p>The failure reason if importing hub content failed.</p>
@@ -55,6 +57,10 @@ impl DescribeHubOutput {
     /// <p>The Amazon S3 storage configuration for the hub.</p>
     pub fn s3_storage_config(&self) -> ::std::option::Option<&crate::types::HubS3StorageConfig> {
         self.s3_storage_config.as_ref()
+    }
+    /// <p>The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon Web Services owned key, the response doesn't include <code>SecurityConfig</code>.</p>
+    pub fn security_config(&self) -> ::std::option::Option<&crate::types::HubSecurityConfig> {
+        self.security_config.as_ref()
     }
     /// <p>The status of the hub.</p>
     pub fn hub_status(&self) -> ::std::option::Option<&crate::types::HubStatus> {
@@ -103,6 +109,7 @@ pub struct DescribeHubOutputBuilder {
     pub(crate) hub_description: ::std::option::Option<::std::string::String>,
     pub(crate) hub_search_keywords: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) s3_storage_config: ::std::option::Option<crate::types::HubS3StorageConfig>,
+    pub(crate) security_config: ::std::option::Option<crate::types::HubSecurityConfig>,
     pub(crate) hub_status: ::std::option::Option<crate::types::HubStatus>,
     pub(crate) failure_reason: ::std::option::Option<::std::string::String>,
     pub(crate) creation_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -203,6 +210,20 @@ impl DescribeHubOutputBuilder {
     /// <p>The Amazon S3 storage configuration for the hub.</p>
     pub fn get_s3_storage_config(&self) -> &::std::option::Option<crate::types::HubS3StorageConfig> {
         &self.s3_storage_config
+    }
+    /// <p>The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon Web Services owned key, the response doesn't include <code>SecurityConfig</code>.</p>
+    pub fn security_config(mut self, input: crate::types::HubSecurityConfig) -> Self {
+        self.security_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon Web Services owned key, the response doesn't include <code>SecurityConfig</code>.</p>
+    pub fn set_security_config(mut self, input: ::std::option::Option<crate::types::HubSecurityConfig>) -> Self {
+        self.security_config = input;
+        self
+    }
+    /// <p>The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon Web Services owned key, the response doesn't include <code>SecurityConfig</code>.</p>
+    pub fn get_security_config(&self) -> &::std::option::Option<crate::types::HubSecurityConfig> {
+        &self.security_config
     }
     /// <p>The status of the hub.</p>
     /// This field is required.
@@ -309,6 +330,7 @@ impl DescribeHubOutputBuilder {
             hub_description: self.hub_description,
             hub_search_keywords: self.hub_search_keywords,
             s3_storage_config: self.s3_storage_config,
+            security_config: self.security_config,
             hub_status: self.hub_status,
             failure_reason: self.failure_reason,
             creation_time: self.creation_time,

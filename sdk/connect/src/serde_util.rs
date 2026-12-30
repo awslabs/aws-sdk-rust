@@ -704,6 +704,15 @@ pub(crate) fn search_rules_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn search_task_templates_output_output_correct_errors(
+    mut builder: crate::operation::search_task_templates::builders::SearchTaskTemplatesOutputBuilder,
+) -> crate::operation::search_task_templates::builders::SearchTaskTemplatesOutputBuilder {
+    if builder.task_templates.is_none() {
+        builder.task_templates = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn start_contact_evaluation_output_output_correct_errors(
     mut builder: crate::operation::start_contact_evaluation::builders::StartContactEvaluationOutputBuilder,
 ) -> crate::operation::start_contact_evaluation::builders::StartContactEvaluationOutputBuilder {

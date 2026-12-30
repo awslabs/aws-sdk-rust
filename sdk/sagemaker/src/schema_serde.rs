@@ -1825,6 +1825,8 @@ pub(crate) mod shape_hub_info;
 
 pub(crate) mod shape_hub_s3_storage_config;
 
+pub(crate) mod shape_hub_security_config;
+
 pub(crate) mod shape_human_loop_activation_conditions_config;
 
 pub(crate) mod shape_human_loop_activation_config;

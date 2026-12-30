@@ -916,6 +916,9 @@ pub mod search_rules;
 /// Types for the `SearchSecurityProfiles` operation.
 pub mod search_security_profiles;
 
+/// Types for the `SearchTaskTemplates` operation.
+pub mod search_task_templates;
+
 /// Types for the `SearchTestCases` operation.
 pub mod search_test_cases;
 

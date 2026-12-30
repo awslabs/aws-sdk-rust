@@ -261,6 +261,10 @@ pub use crate::types::_security_profile_search_criteria::SecurityProfileSearchCr
 
 pub use crate::types::_security_profiles_search_filter::SecurityProfilesSearchFilterBuilder;
 
+pub use crate::types::_task_template_search_filter::TaskTemplateSearchFilterBuilder;
+
+pub use crate::types::_task_template_search_criteria::TaskTemplateSearchCriteriaBuilder;
+
 pub use crate::types::_test_case_search_filter::TestCaseSearchFilterBuilder;
 
 pub use crate::types::_test_case_search_criteria::TestCaseSearchCriteriaBuilder;
@@ -771,6 +775,10 @@ pub use crate::types::_rule_search_summary::RuleSearchSummaryBuilder;
 
 pub use crate::types::_security_profile_search_summary::SecurityProfileSearchSummaryBuilder;
 
+pub use crate::types::_task_template_attribute_filter::TaskTemplateAttributeFilterBuilder;
+
+pub use crate::types::_task_template_search_summary::TaskTemplateSearchSummaryBuilder;
+
 pub use crate::types::_control_plane_user_attribute_filter::ControlPlaneUserAttributeFilterBuilder;
 
 pub use crate::types::_list_condition::ListConditionBuilder;
@@ -1020,6 +1028,8 @@ pub use crate::types::_contact_search_summary_queue_info::ContactSearchSummaryQu
 pub use crate::types::_contact_search_summary_agent_info::ContactSearchSummaryAgentInfoBuilder;
 
 pub use crate::types::_rule_attribute_and_condition::RuleAttributeAndConditionBuilder;
+
+pub use crate::types::_task_template_attribute_and_condition::TaskTemplateAttributeAndConditionBuilder;
 
 pub use crate::types::_attribute_and_condition::AttributeAndConditionBuilder;
 

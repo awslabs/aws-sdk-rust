@@ -173,6 +173,8 @@ pub use crate::types::_global_inference_gateway_status::GlobalInferenceGatewaySt
 
 pub use crate::types::_hub_s3_storage_config::HubS3StorageConfig;
 
+pub use crate::types::_hub_security_config::HubSecurityConfig;
+
 pub use crate::types::_hub_content_type::HubContentType;
 
 pub use crate::types::_presigned_url_access_config::PresignedUrlAccessConfig;
@@ -513,6 +515,8 @@ pub use crate::types::_flow_definition_status::FlowDefinitionStatus;
 
 pub use crate::types::_hub_status::HubStatus;
 
+pub use crate::types::_included_data::IncludedData;
+
 pub use crate::types::_hub_content_support_status::HubContentSupportStatus;
 
 pub use crate::types::_hub_content_status::HubContentStatus;
@@ -574,8 +578,6 @@ pub use crate::types::_tracking_server_maintenance_status::TrackingServerMainten
 pub use crate::types::_is_tracking_server_active::IsTrackingServerActive;
 
 pub use crate::types::_deployment_recommendation::DeploymentRecommendation;
-
-pub use crate::types::_included_data::IncludedData;
 
 pub use crate::types::_model_card_processing_status::ModelCardProcessingStatus;
 
@@ -3738,6 +3740,8 @@ mod _hub_content_type;
 mod _hub_info;
 
 mod _hub_s3_storage_config;
+
+mod _hub_security_config;
 
 mod _hub_sort_by;
 

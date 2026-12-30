@@ -10,6 +10,8 @@ pub struct ParametricMonitoringConfiguration {
     pub cloud_watch_monitoring_configuration: ::std::option::Option<crate::types::ParametricCloudWatchMonitoringConfiguration>,
     /// <p>Amazon S3 configuration for monitoring log publishing.</p>
     pub s3_monitoring_configuration: ::std::option::Option<crate::types::ParametricS3MonitoringConfiguration>,
+    /// <p>The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be retained by Amazon Web Services and the encryption key to use, through job template parameters.</p>
+    pub managed_logs: ::std::option::Option<crate::types::ManagedLogs>,
 }
 impl ParametricMonitoringConfiguration {
     /// <p>Monitoring configurations for the persistent application UI.</p>
@@ -23,6 +25,10 @@ impl ParametricMonitoringConfiguration {
     /// <p>Amazon S3 configuration for monitoring log publishing.</p>
     pub fn s3_monitoring_configuration(&self) -> ::std::option::Option<&crate::types::ParametricS3MonitoringConfiguration> {
         self.s3_monitoring_configuration.as_ref()
+    }
+    /// <p>The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be retained by Amazon Web Services and the encryption key to use, through job template parameters.</p>
+    pub fn managed_logs(&self) -> ::std::option::Option<&crate::types::ManagedLogs> {
+        self.managed_logs.as_ref()
     }
 }
 impl ParametricMonitoringConfiguration {
@@ -39,6 +45,7 @@ pub struct ParametricMonitoringConfigurationBuilder {
     pub(crate) persistent_app_ui: ::std::option::Option<::std::string::String>,
     pub(crate) cloud_watch_monitoring_configuration: ::std::option::Option<crate::types::ParametricCloudWatchMonitoringConfiguration>,
     pub(crate) s3_monitoring_configuration: ::std::option::Option<crate::types::ParametricS3MonitoringConfiguration>,
+    pub(crate) managed_logs: ::std::option::Option<crate::types::ManagedLogs>,
 }
 impl ParametricMonitoringConfigurationBuilder {
     /// <p>Monitoring configurations for the persistent application UI.</p>
@@ -86,12 +93,27 @@ impl ParametricMonitoringConfigurationBuilder {
     pub fn get_s3_monitoring_configuration(&self) -> &::std::option::Option<crate::types::ParametricS3MonitoringConfiguration> {
         &self.s3_monitoring_configuration
     }
+    /// <p>The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be retained by Amazon Web Services and the encryption key to use, through job template parameters.</p>
+    pub fn managed_logs(mut self, input: crate::types::ManagedLogs) -> Self {
+        self.managed_logs = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be retained by Amazon Web Services and the encryption key to use, through job template parameters.</p>
+    pub fn set_managed_logs(mut self, input: ::std::option::Option<crate::types::ManagedLogs>) -> Self {
+        self.managed_logs = input;
+        self
+    }
+    /// <p>The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be retained by Amazon Web Services and the encryption key to use, through job template parameters.</p>
+    pub fn get_managed_logs(&self) -> &::std::option::Option<crate::types::ManagedLogs> {
+        &self.managed_logs
+    }
     /// Consumes the builder and constructs a [`ParametricMonitoringConfiguration`](crate::types::ParametricMonitoringConfiguration).
     pub fn build(self) -> crate::types::ParametricMonitoringConfiguration {
         crate::types::ParametricMonitoringConfiguration {
             persistent_app_ui: self.persistent_app_ui,
             cloud_watch_monitoring_configuration: self.cloud_watch_monitoring_configuration,
             s3_monitoring_configuration: self.s3_monitoring_configuration,
+            managed_logs: self.managed_logs,
         }
     }
 }

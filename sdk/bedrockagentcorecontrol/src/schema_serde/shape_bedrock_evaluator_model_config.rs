@@ -30,6 +30,16 @@ static BEDROCKEVALUATORMODELCONFIG_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS: ::aws
         "additionalModelRequestFields",
         2,
     );
+static BEDROCKEVALUATORMODELCONFIG_MEMBER_PROMPT_CACHING_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagentcorecontrol#BedrockEvaluatorModelConfig$promptCachingConfig",
+        "com.amazonaws.bedrockagentcorecontrol",
+        "BedrockEvaluatorModelConfig",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "promptCachingConfig",
+    3,
+);
 static BEDROCKEVALUATORMODELCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagentcorecontrol#BedrockEvaluatorModelConfig",
@@ -41,6 +51,7 @@ static BEDROCKEVALUATORMODELCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &BEDROCKEVALUATORMODELCONFIG_MEMBER_MODEL_ID,
         &BEDROCKEVALUATORMODELCONFIG_MEMBER_INFERENCE_CONFIG,
         &BEDROCKEVALUATORMODELCONFIG_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS,
+        &BEDROCKEVALUATORMODELCONFIG_MEMBER_PROMPT_CACHING_CONFIG,
     ],
 );
 impl crate::types::BedrockEvaluatorModelConfig {
@@ -68,6 +79,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::BedrockEva
             ser.write_document_v2(&BEDROCKEVALUATORMODELCONFIG_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
         } else if let Some(ref val) = self.additional_model_request_fields {
             ser.write_document(&BEDROCKEVALUATORMODELCONFIG_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
+        }
+        if let Some(ref val) = self.prompt_caching_config {
+            ser.write_struct(&BEDROCKEVALUATORMODELCONFIG_MEMBER_PROMPT_CACHING_CONFIG, val)?;
         }
         Ok(())
     }
@@ -101,6 +115,13 @@ impl crate::types::builders::BedrockEvaluatorModelConfigBuilder {
                         deser.read_null()?;
                     } else {
                         self.additional_model_request_fields_v2 = Some(deser.read_document_v2(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.prompt_caching_config = Some(crate::types::PromptCachingConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

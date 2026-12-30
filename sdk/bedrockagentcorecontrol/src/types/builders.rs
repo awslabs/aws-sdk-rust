@@ -605,6 +605,8 @@ pub use crate::types::_evaluation_dimension::EvaluationDimensionBuilder;
 
 pub use crate::types::_inference_configuration::InferenceConfigurationBuilder;
 
+pub use crate::types::_prompt_caching_configuration::PromptCachingConfigurationBuilder;
+
 pub use crate::types::_reasoning_configuration::ReasoningConfigurationBuilder;
 
 pub use crate::types::_match_model_entry::MatchModelEntryBuilder;

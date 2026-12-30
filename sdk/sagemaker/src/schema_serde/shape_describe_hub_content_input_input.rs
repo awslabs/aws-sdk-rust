@@ -39,6 +39,16 @@ static DESCRIBEHUBCONTENTINPUT_MEMBER_HUB_CONTENT_VERSION: ::aws_smithy_schema::
     "HubContentVersion",
     3,
 );
+static DESCRIBEHUBCONTENTINPUT_MEMBER_INCLUDED_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeHubContentInput$IncludedData",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeHubContentInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "IncludedData",
+    4,
+);
 static DESCRIBEHUBCONTENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#DescribeHubContentInput",
@@ -51,6 +61,7 @@ static DESCRIBEHUBCONTENTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &DESCRIBEHUBCONTENTINPUT_MEMBER_HUB_CONTENT_TYPE,
         &DESCRIBEHUBCONTENTINPUT_MEMBER_HUB_CONTENT_NAME,
         &DESCRIBEHUBCONTENTINPUT_MEMBER_HUB_CONTENT_VERSION,
+        &DESCRIBEHUBCONTENTINPUT_MEMBER_INCLUDED_DATA,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -80,6 +91,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.hub_content_version {
             ser.write_string(&DESCRIBEHUBCONTENTINPUT_MEMBER_HUB_CONTENT_VERSION, val)?;
+        }
+        if let Some(ref val) = self.included_data {
+            ser.write_string(&DESCRIBEHUBCONTENTINPUT_MEMBER_INCLUDED_DATA, val.as_str())?;
         }
         Ok(())
     }
@@ -124,6 +138,13 @@ impl crate::operation::describe_hub_content::builders::DescribeHubContentInputBu
                         deser.read_null()?;
                     } else {
                         self.hub_content_version = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.included_data = Some(crate::types::IncludedData::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

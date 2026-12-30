@@ -3506,6 +3506,18 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::TaskAttachment>(),
                 )
 .insert(
+                    crate::types::TaskTemplateAttributeAndCondition::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TaskTemplateAttributeAndCondition::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TaskTemplateAttributeAndCondition::deserialize(d)?))
+                        },).with_serializable::<crate::types::TaskTemplateAttributeAndCondition>(),
+                )
+.insert(
+                    crate::types::TaskTemplateAttributeFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TaskTemplateAttributeFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TaskTemplateAttributeFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::TaskTemplateAttributeFilter>(),
+                )
+.insert(
                     crate::types::TaskTemplateConstraints::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TaskTemplateConstraints::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TaskTemplateConstraints::deserialize(d)?))
@@ -3552,6 +3564,24 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TaskTemplateMetadata::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TaskTemplateMetadata::deserialize(d)?))
                         },).with_serializable::<crate::types::TaskTemplateMetadata>(),
+                )
+.insert(
+                    crate::types::TaskTemplateSearchCriteria::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TaskTemplateSearchCriteria::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TaskTemplateSearchCriteria::deserialize(d)?))
+                        },).with_serializable::<crate::types::TaskTemplateSearchCriteria>(),
+                )
+.insert(
+                    crate::types::TaskTemplateSearchFilter::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TaskTemplateSearchFilter::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TaskTemplateSearchFilter::deserialize(d)?))
+                        },).with_serializable::<crate::types::TaskTemplateSearchFilter>(),
+                )
+.insert(
+                    crate::types::TaskTemplateSearchSummary::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::TaskTemplateSearchSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::TaskTemplateSearchSummary::deserialize(d)?))
+                        },).with_serializable::<crate::types::TaskTemplateSearchSummary>(),
                 )
 .insert(
                     crate::types::TelephonyConfig::SCHEMA.shape_id().clone(),

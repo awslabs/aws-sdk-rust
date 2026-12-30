@@ -14,6 +14,7 @@
 /// match stringcomparisontype {
 ///     StringComparisonType::Contains => { /* ... */ },
 ///     StringComparisonType::Exact => { /* ... */ },
+///     StringComparisonType::Relevance => { /* ... */ },
 ///     StringComparisonType::StartsWith => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -48,6 +49,8 @@ pub enum StringComparisonType {
     #[allow(missing_docs)] // documentation missing in model
     Exact,
     #[allow(missing_docs)] // documentation missing in model
+    Relevance,
+    #[allow(missing_docs)] // documentation missing in model
     StartsWith,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -58,6 +61,7 @@ impl ::std::convert::From<&str> for StringComparisonType {
         match s {
             "CONTAINS" => StringComparisonType::Contains,
             "EXACT" => StringComparisonType::Exact,
+            "RELEVANCE" => StringComparisonType::Relevance,
             "STARTS_WITH" => StringComparisonType::StartsWith,
             other => StringComparisonType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -76,13 +80,14 @@ impl StringComparisonType {
         match self {
             StringComparisonType::Contains => "CONTAINS",
             StringComparisonType::Exact => "EXACT",
+            StringComparisonType::Relevance => "RELEVANCE",
             StringComparisonType::StartsWith => "STARTS_WITH",
             StringComparisonType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CONTAINS", "EXACT", "STARTS_WITH"]
+        &["CONTAINS", "EXACT", "RELEVANCE", "STARTS_WITH"]
     }
 }
 impl ::std::convert::AsRef<str> for StringComparisonType {
@@ -107,6 +112,7 @@ impl ::std::fmt::Display for StringComparisonType {
         match self {
             StringComparisonType::Contains => write!(f, "CONTAINS"),
             StringComparisonType::Exact => write!(f, "EXACT"),
+            StringComparisonType::Relevance => write!(f, "RELEVANCE"),
             StringComparisonType::StartsWith => write!(f, "STARTS_WITH"),
             StringComparisonType::Unknown(value) => write!(f, "{value}"),
         }

@@ -22,7 +22,7 @@ impl crate::operation::list_agent_insight_stores::builders::ListAgentInsightStor
 }
 /// Fluent builder constructing a request to `ListAgentInsightStores`.
 ///
-/// Lists the account's service-defined default Agent Insight Store. The singleton backing state may be initialized on first access.
+/// <p>Lists the Agent Insight Stores in your account. Each account has one default Agent Insight Store, so the response contains at most one store.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListAgentInsightStoresFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

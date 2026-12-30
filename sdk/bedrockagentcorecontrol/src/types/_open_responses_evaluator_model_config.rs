@@ -14,6 +14,8 @@ pub struct OpenResponsesEvaluatorModelConfig {
     pub top_p: ::std::option::Option<f32>,
     /// <p>The reasoning configuration for reasoning models. Non-reasoning models ignore this configuration.</p>
     pub reasoning: ::std::option::Option<crate::types::ReasoningConfiguration>,
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub prompt_caching_config: ::std::option::Option<crate::types::PromptCachingConfiguration>,
 }
 impl OpenResponsesEvaluatorModelConfig {
     /// <p>The identifier of the model to use for evaluation.</p>
@@ -37,6 +39,10 @@ impl OpenResponsesEvaluatorModelConfig {
     pub fn reasoning(&self) -> ::std::option::Option<&crate::types::ReasoningConfiguration> {
         self.reasoning.as_ref()
     }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn prompt_caching_config(&self) -> ::std::option::Option<&crate::types::PromptCachingConfiguration> {
+        self.prompt_caching_config.as_ref()
+    }
 }
 impl OpenResponsesEvaluatorModelConfig {
     /// Creates a new builder-style object to manufacture [`OpenResponsesEvaluatorModelConfig`](crate::types::OpenResponsesEvaluatorModelConfig).
@@ -54,6 +60,7 @@ pub struct OpenResponsesEvaluatorModelConfigBuilder {
     pub(crate) temperature: ::std::option::Option<f32>,
     pub(crate) top_p: ::std::option::Option<f32>,
     pub(crate) reasoning: ::std::option::Option<crate::types::ReasoningConfiguration>,
+    pub(crate) prompt_caching_config: ::std::option::Option<crate::types::PromptCachingConfiguration>,
 }
 impl OpenResponsesEvaluatorModelConfigBuilder {
     /// <p>The identifier of the model to use for evaluation.</p>
@@ -127,6 +134,20 @@ impl OpenResponsesEvaluatorModelConfigBuilder {
     pub fn get_reasoning(&self) -> &::std::option::Option<crate::types::ReasoningConfiguration> {
         &self.reasoning
     }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn prompt_caching_config(mut self, input: crate::types::PromptCachingConfiguration) -> Self {
+        self.prompt_caching_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn set_prompt_caching_config(mut self, input: ::std::option::Option<crate::types::PromptCachingConfiguration>) -> Self {
+        self.prompt_caching_config = input;
+        self
+    }
+    /// <p>The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>.</p>
+    pub fn get_prompt_caching_config(&self) -> &::std::option::Option<crate::types::PromptCachingConfiguration> {
+        &self.prompt_caching_config
+    }
     /// Consumes the builder and constructs a [`OpenResponsesEvaluatorModelConfig`](crate::types::OpenResponsesEvaluatorModelConfig).
     /// This method will fail if any of the following fields are not set:
     /// - [`model_id`](crate::types::builders::OpenResponsesEvaluatorModelConfigBuilder::model_id)
@@ -142,6 +163,7 @@ impl OpenResponsesEvaluatorModelConfigBuilder {
             temperature: self.temperature,
             top_p: self.top_p,
             reasoning: self.reasoning,
+            prompt_caching_config: self.prompt_caching_config,
         })
     }
 }

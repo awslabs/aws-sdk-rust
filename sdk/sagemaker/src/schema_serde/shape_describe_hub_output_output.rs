@@ -70,6 +70,16 @@ static DESCRIBEHUBOUTPUT_MEMBER_S3_STORAGE_CONFIG: ::aws_smithy_schema::Schema<'
     "S3StorageConfig",
     5,
 );
+static DESCRIBEHUBOUTPUT_MEMBER_SECURITY_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeHubOutput$SecurityConfig",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeHubOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SecurityConfig",
+    6,
+);
 static DESCRIBEHUBOUTPUT_MEMBER_HUB_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#DescribeHubOutput$HubStatus",
@@ -78,7 +88,7 @@ static DESCRIBEHUBOUTPUT_MEMBER_HUB_STATUS: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::String,
     "HubStatus",
-    6,
+    7,
 );
 static DESCRIBEHUBOUTPUT_MEMBER_FAILURE_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -88,7 +98,7 @@ static DESCRIBEHUBOUTPUT_MEMBER_FAILURE_REASON: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "FailureReason",
-    7,
+    8,
 );
 static DESCRIBEHUBOUTPUT_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -98,7 +108,7 @@ static DESCRIBEHUBOUTPUT_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "CreationTime",
-    8,
+    9,
 );
 static DESCRIBEHUBOUTPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -108,7 +118,7 @@ static DESCRIBEHUBOUTPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastModifiedTime",
-    9,
+    10,
 );
 static DESCRIBEHUBOUTPUT_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -118,7 +128,7 @@ static DESCRIBEHUBOUTPUT_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "CreatedBy",
-    10,
+    11,
 );
 static DESCRIBEHUBOUTPUT_MEMBER_LAST_MODIFIED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -128,7 +138,7 @@ static DESCRIBEHUBOUTPUT_MEMBER_LAST_MODIFIED_BY: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "LastModifiedBy",
-    11,
+    12,
 );
 static DESCRIBEHUBOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -144,6 +154,7 @@ static DESCRIBEHUBOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &DESCRIBEHUBOUTPUT_MEMBER_HUB_DESCRIPTION,
         &DESCRIBEHUBOUTPUT_MEMBER_HUB_SEARCH_KEYWORDS,
         &DESCRIBEHUBOUTPUT_MEMBER_S3_STORAGE_CONFIG,
+        &DESCRIBEHUBOUTPUT_MEMBER_SECURITY_CONFIG,
         &DESCRIBEHUBOUTPUT_MEMBER_HUB_STATUS,
         &DESCRIBEHUBOUTPUT_MEMBER_FAILURE_REASON,
         &DESCRIBEHUBOUTPUT_MEMBER_CREATION_TIME,
@@ -192,6 +203,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.s3_storage_config {
             ser.write_struct(&DESCRIBEHUBOUTPUT_MEMBER_S3_STORAGE_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.security_config {
+            ser.write_struct(&DESCRIBEHUBOUTPUT_MEMBER_SECURITY_CONFIG, val)?;
         }
         if let Some(ref val) = self.hub_status {
             ser.write_string(&DESCRIBEHUBOUTPUT_MEMBER_HUB_STATUS, val.as_str())?;
@@ -274,38 +288,45 @@ impl crate::operation::describe_hub::builders::DescribeHubOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.hub_status = Some(crate::types::HubStatus::from(deser.read_string(member)?.as_str()));
+                        self.security_config = Some(crate::types::HubSecurityConfig::deserialize(deser)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.failure_reason = Some(deser.read_string(member)?);
+                        self.hub_status = Some(crate::types::HubStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.creation_time = Some(deser.read_timestamp(member)?);
+                        self.failure_reason = Some(deser.read_string(member)?);
                     }
                 }
                 Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                        self.creation_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.created_by = Some(crate::types::UserContext::deserialize(deser)?);
+                        self.last_modified_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.created_by = Some(crate::types::UserContext::deserialize(deser)?);
+                    }
+                }
+                Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

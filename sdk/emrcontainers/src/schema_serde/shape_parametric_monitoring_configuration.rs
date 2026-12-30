@@ -31,6 +31,16 @@ static PARAMETRICMONITORINGCONFIGURATION_MEMBER_S3_MONITORING_CONFIGURATION: ::a
         "s3MonitoringConfiguration",
         2,
     );
+static PARAMETRICMONITORINGCONFIGURATION_MEMBER_MANAGED_LOGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.emrcontainers#ParametricMonitoringConfiguration$managedLogs",
+        "com.amazonaws.emrcontainers",
+        "ParametricMonitoringConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "managedLogs",
+    3,
+);
 static PARAMETRICMONITORINGCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#ParametricMonitoringConfiguration",
@@ -42,6 +52,7 @@ static PARAMETRICMONITORINGCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'st
         &PARAMETRICMONITORINGCONFIGURATION_MEMBER_PERSISTENT_APP_UI,
         &PARAMETRICMONITORINGCONFIGURATION_MEMBER_CLOUD_WATCH_MONITORING_CONFIGURATION,
         &PARAMETRICMONITORINGCONFIGURATION_MEMBER_S3_MONITORING_CONFIGURATION,
+        &PARAMETRICMONITORINGCONFIGURATION_MEMBER_MANAGED_LOGS,
     ],
 );
 impl crate::types::ParametricMonitoringConfiguration {
@@ -66,6 +77,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Parametric
         }
         if let Some(ref val) = self.s3_monitoring_configuration {
             ser.write_struct(&PARAMETRICMONITORINGCONFIGURATION_MEMBER_S3_MONITORING_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.managed_logs {
+            ser.write_struct(&PARAMETRICMONITORINGCONFIGURATION_MEMBER_MANAGED_LOGS, val)?;
         }
         Ok(())
     }
@@ -104,6 +118,13 @@ impl crate::types::builders::ParametricMonitoringConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.s3_monitoring_configuration = Some(crate::types::ParametricS3MonitoringConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.managed_logs = Some(crate::types::ManagedLogs::deserialize(deser)?);
                     }
                 }
                 _ => {}

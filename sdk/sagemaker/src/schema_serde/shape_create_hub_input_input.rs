@@ -60,6 +60,16 @@ static CREATEHUBINPUT_MEMBER_S3_STORAGE_CONFIG: ::aws_smithy_schema::Schema<'sta
     "S3StorageConfig",
     4,
 );
+static CREATEHUBINPUT_MEMBER_SECURITY_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#CreateHubInput$SecurityConfig",
+        "com.amazonaws.sagemaker.synthetic",
+        "CreateHubInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SecurityConfig",
+    5,
+);
 static CREATEHUBINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#TagList$member", "com.amazonaws.sagemaker", "TagList"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -74,7 +84,7 @@ static CREATEHUBINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Tags",
-    5,
+    6,
 )
 .with_list_member(&CREATEHUBINPUT_MEMBER_TAGS_MEMBER);
 static CREATEHUBINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -90,6 +100,7 @@ static CREATEHUBINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &CREATEHUBINPUT_MEMBER_HUB_DISPLAY_NAME,
         &CREATEHUBINPUT_MEMBER_HUB_SEARCH_KEYWORDS,
         &CREATEHUBINPUT_MEMBER_S3_STORAGE_CONFIG,
+        &CREATEHUBINPUT_MEMBER_SECURITY_CONFIG,
         &CREATEHUBINPUT_MEMBER_TAGS,
     ],
 )
@@ -131,6 +142,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.s3_storage_config {
             ser.write_struct(&CREATEHUBINPUT_MEMBER_S3_STORAGE_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.security_config {
+            ser.write_struct(&CREATEHUBINPUT_MEMBER_SECURITY_CONFIG, val)?;
         }
         if let Some(ref val) = self.tags {
             ser.write_list(
@@ -196,6 +210,13 @@ impl crate::operation::create_hub::builders::CreateHubInputBuilder {
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.security_config = Some(crate::types::HubSecurityConfig::deserialize(deser)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

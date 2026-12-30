@@ -385,6 +385,10 @@ pub use crate::types::_security_profile_search_criteria::SecurityProfileSearchCr
 
 pub use crate::types::_security_profiles_search_filter::SecurityProfilesSearchFilter;
 
+pub use crate::types::_task_template_search_filter::TaskTemplateSearchFilter;
+
+pub use crate::types::_task_template_search_criteria::TaskTemplateSearchCriteria;
+
 pub use crate::types::_test_case_search_filter::TestCaseSearchFilter;
 
 pub use crate::types::_test_case_search_criteria::TestCaseSearchCriteria;
@@ -987,6 +991,10 @@ pub use crate::types::_rule_search_summary::RuleSearchSummary;
 
 pub use crate::types::_security_profile_search_summary::SecurityProfileSearchSummary;
 
+pub use crate::types::_task_template_attribute_filter::TaskTemplateAttributeFilter;
+
+pub use crate::types::_task_template_search_summary::TaskTemplateSearchSummary;
+
 pub use crate::types::_control_plane_user_attribute_filter::ControlPlaneUserAttributeFilter;
 
 pub use crate::types::_list_condition::ListCondition;
@@ -1364,6 +1372,8 @@ pub use crate::types::_contact_search_summary_agent_info::ContactSearchSummaryAg
 pub use crate::types::_date_comparison_type::DateComparisonType;
 
 pub use crate::types::_rule_attribute_and_condition::RuleAttributeAndCondition;
+
+pub use crate::types::_task_template_attribute_and_condition::TaskTemplateAttributeAndCondition;
 
 pub use crate::types::_attribute_and_condition::AttributeAndCondition;
 
@@ -3397,6 +3407,10 @@ mod _task_action_definition;
 
 mod _task_attachment;
 
+mod _task_template_attribute_and_condition;
+
+mod _task_template_attribute_filter;
+
 mod _task_template_constraints;
 
 mod _task_template_contact_hooks;
@@ -3414,6 +3428,12 @@ mod _task_template_field_type;
 mod _task_template_info_v2;
 
 mod _task_template_metadata;
+
+mod _task_template_search_criteria;
+
+mod _task_template_search_filter;
+
+mod _task_template_search_summary;
 
 mod _task_template_status;
 

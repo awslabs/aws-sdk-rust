@@ -1227,6 +1227,8 @@ pub(crate) mod shape_private_key_jwt_config;
 
 pub(crate) mod shape_private_key_source;
 
+pub(crate) mod shape_prompt_caching_configuration;
+
 pub(crate) mod shape_protocol_configuration;
 
 pub(crate) mod shape_provider_prefix;

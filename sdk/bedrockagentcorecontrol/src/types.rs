@@ -947,6 +947,8 @@ pub use crate::types::_evaluation_dimension::EvaluationDimension;
 
 pub use crate::types::_inference_configuration::InferenceConfiguration;
 
+pub use crate::types::_prompt_caching_configuration::PromptCachingConfiguration;
+
 pub use crate::types::_reasoning_configuration::ReasoningConfiguration;
 
 pub use crate::types::_period::Period;
@@ -1040,6 +1042,8 @@ pub use crate::types::_capacity_reservation_target::CapacityReservationTarget;
 pub use crate::types::_nested_virtualization::NestedVirtualization;
 
 pub use crate::types::_dimension_rating_scale::DimensionRatingScale;
+
+pub use crate::types::_prompt_caching_mode::PromptCachingMode;
 
 pub use crate::types::_interceptor_payload_exclusion_selector::InterceptorPayloadExclusionSelector;
 
@@ -2056,6 +2060,10 @@ mod _private_key_jwt_config;
 mod _private_key_source;
 
 mod _privilege_mode;
+
+mod _prompt_caching_configuration;
+
+mod _prompt_caching_mode;
 
 mod _propagated_headers_encoding;
 
